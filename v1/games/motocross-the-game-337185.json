@@ -1,0 +1,741 @@
+{
+ "game": {
+  "id": "motocross-the-game-337185",
+  "igdbId": 337185,
+  "name": "Motocross The Game",
+  "cover": {
+   "imageId": "co9mw6",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9mw6.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar4iyn",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar4iyn.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "motocross-the-game-337185@major-2026-12-17",
+   "gameId": "motocross-the-game-337185",
+   "displayName": "Major Physics Update Now Available",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-17T17:30:28.000Z",
+   "notes": [
+    {
+     "title": "FIX TO A CRASH ON LAUNCH",
+     "items": [
+      {
+       "text": "Some players crash when launching the game since the update, because of a saved graphics setting (Frame Generation). To fix it, close the game, use Win+R and delete GameUserSettings.ini in",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "%LOCALAPPDATA%MotocrossTheGameSavedConfigWindows",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "and MTGVideoSettingsGameSave.sav in",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "%LOCALAPPDATA%MotocrossTheGameSavedSaveGames",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": ", then relaunch. Only your graphics settings are reset, and your progress is not affected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "PHYSICS UPDATE",
+     "items": [
+      {
+       "text": "This is the part we most want your feedback on.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "IMPORTANT: ADJUST YOUR SETTINGS",
+     "items": [
+      {
+       "text": "The steering settings have been retuned: a value between -5 and 5 in \"Gain\" or \"Sensitivity\" does not mean the same as on the previous build, so you will have to adjust your settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Suspension",
+     "items": [
+      {
+       "text": "Several bug fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Springs, dampers and sag have been retuned",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Anti-squat torque added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Tires",
+     "items": [
+      {
+       "text": "Fixed a bug on tire load",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved lateral grip",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Better slide control",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reworked rolling resistance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Steering",
+     "items": [
+      {
+       "text": "Increased slide control",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "New settings",
+     "items": [
+      {
+       "text": "Flick Speed: softly limits very large stick movements to avoid overreaction. Set it to 5 (maximum) to disable it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Lean Angle Mode: 100 = Angle Mode: the stick position sets the target lean angle / 0 = Speed Mode: the stick sets how fast the target angle changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "In Air Steer Speed: how fast the handlebars move in the air",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Invert in air: whether the steering is inverted in the air",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Tip: use Sensitivity to set how fast the bike leans, and Lean Angle Mode to set how fast it returns to the center",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "3 presets: Beginner, Intermediate and Pro",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Rider",
+     "items": [
+      {
+       "text": "New settings: Forward/Backward Sensitivity, Lateral Sensitivity, Deadzone",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Brakes",
+     "items": [
+      {
+       "text": "New setting Combined Brake Ratio: how much rear brake is used when you press the front brake",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Landings and crashes",
+     "items": [
+      {
+       "text": "Improved bump and landing behavior",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "New Landing Assist: takes control of the steering, the rider and the throttle/brake mid-air to help you land the bike. A clear indicator shows when it is active. Enable it in Settings Menu > Gameplay tab > Riding Aids (it is on by default in the Beginner preset)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Crashes are now harder to trigger",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "New content",
+     "items": [
+      {
+       "text": "Freeride mode, with the Reche Canyon map available as a preview (WIP). Freeride is available in solo and in private events",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The VMX450 has a brand new engine sound",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Engine",
+     "items": [
+      {
+       "text": "The game engine has been updated. Performance may differ from the previous build, so please let us know how the game runs on your setup",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Racing, gameplay and interface",
+     "items": [
+      {
+       "text": "New DNS (Did Not Start) status: returning to the pit or abandoning before the gate drops now counts as a DNS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Casual session timings have been reduced: Practice: 10 minutes → 5 minutes / Race: 15 minutes → 12 minutes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Gate Selection: confirmation popup when abandoning the race, and navigation with the directional pad",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Estrella is now the first track displayed in the menus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Graphics and performance",
+     "items": [
+      {
+       "text": "Estrella: MegaLights and pylon shadows",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "High preset: now uses Lumen instead of SSGI/SSR",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Frame Generation: now an option in the Video settings, disabled by default",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Wheel, tire track and animation optimisations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The rider now looks at the landing zone",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixing",
+     "items": [
+      {
+       "text": "Fixed a bug that made the bike flip too fast in the air",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The rider's hands no longer leave the handlebars",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Safer respawns: close to the line, on the correct side, on flat ground even under bridges, and never on a steep climb",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a rare crash at startup, and the window now opens in the correct mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the maximum resolution on some displays (super ultrawide was limited to 1080p)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed lighting on Pacific Crown and Estrella",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Lumen and MegaLights flickering in the garage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ghosts and replays now record and replay the rider's ragdoll during crashes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added missing translations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Rider name and number are now correctly displayed on the bike",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the carbon texture on the JVDL AXIOM helmet",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Clearer error message when Steam authentication fails",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "The website leaderboards currently display results from the previous patch. We are working on a fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Frame Generation with FSR can cause the game to crash. We recommend keeping Frame Generation disabled for now",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The game is still in Early Access and everything is subject to change. We would especially like your feedback on the physics and on performance. We recommend playing a few hours with the new physics before sharing your impressions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 12,
+    "fixed": 19,
+    "balance": 2,
+    "other": 16,
+    "ps5": 0
+   },
+   "headline": "In Air Steer Speed: how fast the handlebars move in the air",
+   "keyChanges": [
+    "Invert in air: whether the steering is inverted in the air",
+    "3 presets: Beginner, Intermediate and Pro",
+    "New settings: Forward/Backward Sensitivity, Lateral Sensitivity, Deadzone"
+   ],
+   "sourceIds": [
+    "steam-3188660"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3188660/view/1852363463730977"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-17T17:30:28.000Z",
+      "verification": "official",
+      "sourceId": "steam-3188660",
+      "checkedAt": "2026-12-18T01:26:26.821Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-18T01:26:26.821Z"
+  },
+  {
+   "id": "motocross-the-game-337185@patch-2026-11-21",
+   "gameId": "motocross-the-game-337185",
+   "displayName": "Early Access Week 1 Patch",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-21T10:10:27.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A new patch will be available. It improves several points you reported to us during this first week, so that we can quickly improve the game you have in your hands. Thank you for your feedback!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Multiplayer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug that capped games at 16 players. Casual games can now host up to 20 players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Increased the capacity of our dedicated servers, to welcome more players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed game connection issues. Error codes are also now more detailed, so that we can help you faster if you are unable to connect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue preventing players from setting themselves as Ready after some races, which required restarting the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Games now close automatically. Once all players have finished the race, the game closes after 5 minutes and the remaining players are sent back to the menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New splash screen at launch, offering a beginner preset. It enables all riding aids with the following settings:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Gain: -4",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sensitivity: -5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Linearity: -1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Deadzone: 10",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "\"MTG Explained\" button added to the Home menu and to the Pit menu in Practice. It opens the MTG Explained YouTube playlist outside the game, until the in-game tutorial arrives later during the Early Access.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixes and improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Pit > Events tables that stayed empty after some races have been fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Menu inputs that did not work correctly with some devices have been fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Head look-at improvements (still work in progress)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Text overflowing the screen or overlapping in some languages has been fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Moving rows in the results table of the Pit menu have been fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various other minor fixes and improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There have been no changes to the physics in this patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Known bugs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some crashes seem to be caused by FSR being enabled. We recommend disabling it for the moment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Due to the server issue we had this week, we are currently in a degraded mode. As a result:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some casual games may start in peer-to-peer mode instead of on a dedicated server.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Other players' ghosts no longer appear in Practice mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Leaderboards are not available for the moment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Our team is working on fixing these issues as soon as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "What's next",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We will keep improving the Early Access and fixing as many bugs as possible in the coming weeks. We are also continuing to gather data and feedback on the physics, to plan a dedicated physics update. Finally, we are working on the roadmap for the coming months, which we will share once we have a solid version.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please keep in mind that the game is still in Early Access and everything is subject to change.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 4,
+    "balance": 1,
+    "other": 26,
+    "ps5": 0
+   },
+   "headline": "Increased the capacity of our dedicated servers, to welcome more players",
+   "keyChanges": [
+    "Fixed a bug that capped games at 16 players. Casual games can now host up to 20 players",
+    "Fixed game connection issues. Error codes are also now more detailed, so that we can help you faster if you are unable to connect",
+    "Fixed an issue preventing players from setting themselves as Ready after some races, which required restarting the game"
+   ],
+   "sourceIds": [
+    "steam-3188660"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3188660/view/1849827110435085"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-21T10:10:27.000Z",
+      "verification": "official",
+      "sourceId": "steam-3188660",
+      "checkedAt": "2026-12-02T16:24:49.091Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:49.092Z"
+  }
+ ],
+ "issues": [
+  {
+   "id": "534760f175fe",
+   "text": "The website leaderboards currently display results from the previous patch. We are working on a fix",
+   "status": "open",
+   "firstReleaseId": "motocross-the-game-337185@major-2026-12-17"
+  },
+  {
+   "id": "dc0c3eb7a877",
+   "text": "The game is still in Early Access and everything is subject to change. We would especially like your feedback on the physics and on performance. We recommend playing a few hours with the new physics before sharing your impressions.",
+   "status": "open",
+   "firstReleaseId": "motocross-the-game-337185@major-2026-12-17"
+  }
+ ]
+}

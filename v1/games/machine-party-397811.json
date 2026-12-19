@@ -1,0 +1,582 @@
+{
+ "game": {
+  "id": "machine-party-397811",
+  "igdbId": 397811,
+  "name": "Machine Party",
+  "cover": {
+   "imageId": "cobwhs",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobwhs.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar71qu",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar71qu.jpg"
+  },
+  "ps5Release": "2026-11-26",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "machine-party-397811@2.1.2",
+   "gameId": "machine-party-397811",
+   "displayName": "Hotfix 2.1.2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-14T12:40:11.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed the vessel insertion intro cutscene not playing in Original in Local Mode: Thank you for playing!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed the vessel insertion intro cutscene not playing in Original in Local Mode: Thank you for…",
+   "sourceIds": [
+    "steam-4108000"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4108000/view/1840944183779517"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-14T12:40:11.000Z",
+      "verification": "official",
+      "sourceId": "steam-4108000",
+      "checkedAt": "2026-12-15T03:24:35.753Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:35.753Z"
+  },
+  {
+   "id": "machine-party-397811@2.1.1",
+   "gameId": "machine-party-397811",
+   "displayName": "Patch 2.1.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-13T15:09:49.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Added a 'SHUFFLE' option to Custom, visible in the Playlist UI. Enabling this setting will randomly shuffle the order of simulations once the game starts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed potential local lobby controller disconnect crash",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some localization errors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed achievements not registering in Local",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Potentially fixed inputs behaving strangely after v2.0 in The Filter. We were unable to reproduce this on our end. It's pinned in the Steam discussions.: Thank you for playing!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mike & GDeavid",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 3,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Fixed potential local lobby controller disconnect crash",
+   "keyChanges": [
+    "Fixed achievements not registering in Local",
+    "Potentially fixed inputs behaving strangely after v2.0 in The Filter. We were unable to reproduce this on our end. It's pinned in the Steam…",
+    "Added a 'SHUFFLE' option to Custom, visible in the Playlist UI. Enabling this setting will randomly shuffle the order of simulations once…"
+   ],
+   "sourceIds": [
+    "steam-4108000"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4108000/view/1840944183777061"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-13T15:09:49.000Z",
+      "verification": "official",
+      "sourceId": "steam-4108000",
+      "checkedAt": "2026-12-15T03:24:35.752Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:35.752Z"
+  },
+  {
+   "id": "machine-party-397811@2.0",
+   "gameId": "machine-party-397811",
+   "displayName": "Update 2.0",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-08-12T16:14:30.000Z",
+   "notes": [
+    {
+     "title": "Couch co-op",
+     "items": [
+      {
+       "text": "To access couch co-op: connect up to 4 controllers, navigate to Local in the menu, and select either Original, Custom, or Arcade. Once you're in the lobby screen, press any button on one of the controllers to join.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "One player can also be on keyboard & mouse, so for a group of 4, you only need 3 controllers!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Note that in the couch co-op mode some lobby functionality, as well as some of the simulations, have been slightly tweaked. You can have a look in the changelog below.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Here is a simple diagram for how to setup your hardware accordingly:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "Online",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Infected players in Inside Job (including the syringe person) are now slightly faster (1.15* the normal speed), instead of being the same speed as hiding players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Local",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Lobby functionality has been adjusted",
+     "items": [
+      {
+       "text": "Joined players have to input their name, and select cosmetics afterwards before being able to ready up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A countdown of 5 seconds will begin once all players have readied up, once it reaches 0, the game starts. Lobby changes will interrupt the countdown.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Regardless of the gamemode, all players will return to the lobby with their names and customization settings intact once the game is over.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Intermission functionality has been adjusted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All players are able to change the current page of the briefing screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The 'READY' button is replaced with custom UI to suit couch co-op.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Simulation changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Minefield: The camera now follows players based on the distance between all players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Chisel Gauntlet: The camera goes between one screen, or split screen, depending on whether the jumbotron is being viewed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Duck Hunt: The screen is split in half, where the left side is the runners, and the right side is the hunter. For the runners, the camera has been placed farther, and it follows players depending on player distance similar to Minefield.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Inside Job and The Filter now work in split screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Firearm Factory: The required ingredient for gun assembly is now visible on the workbenches for all players, instead of being at the bottom of the factory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The rest of the simulations behave the same as online.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have also crossed over 1,000,000 copies sold. Thank you so much for the support! It makes us super happy hearing all the kind words from the folks that gave our grungy, violent party game a spin. We hope that even more chaos and laughter will emerge from the new couch co-op mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We'd also like to take this moment to share some awesome fan art:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "by пупище",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "by Amigo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mike & GDeavid",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 24,
+    "ps5": 0
+   },
+   "headline": "Intermission functionality has been adjusted",
+   "keyChanges": [
+    "All players are able to change the current page of the briefing screen",
+    "Minefield: The camera now follows players based on the distance between all players",
+    "Inside Job and The Filter now work in split screen"
+   ],
+   "sourceIds": [
+    "steam-4108000"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4108000/view/1840944183774444"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-12T16:14:30.000Z",
+      "verification": "official",
+      "sourceId": "steam-4108000",
+      "checkedAt": "2026-12-15T03:24:35.751Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:35.751Z"
+  },
+  {
+   "id": "machine-party-397811@1.5",
+   "gameId": "machine-party-397811",
+   "displayName": "Update 1.5",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-08-04T15:38:36.000Z",
+   "notes": [
+    {
+     "title": "New changes",
+     "items": [
+      {
+       "text": "Added the 'Arcade' mode: A quick session of 10 random simulations, random rounds, and with the intro and outro segments removed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "When launching the game, players can choose between running the game normally or with Direct3D 12. We recommend running it normally, but if you run into graphical issues, you can try running it with the second launch option which will hopefully fix it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated the Godot Engine version to 4.5.2 - this fixes a number of graphical issues for different hardware configurations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed issues with players getting stuck in geometry in some simulations, or even clipping out of the map in the case of 'Tunnel Hazard'.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed the \"flashbang\" effect that happens if all players ready up as soon as possible after the intro segment in 'Original'.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue with character animation blend trees that caused uncanny visuals in some cases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Public matchmaking / random lobbies",
+     "items": [
+      {
+       "text": "For players that are looking for other people to play with, there is now a pinned Steam discussion post that links to an official 'Looking for group' Discord server. There you can gather a group to try and survive.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Since the beginning of development we've designed and written the game for groups of friends due to the nature of party games, so while we hear your requests for public matchmaking and lobby lists, it was unfortunately not part of our core vision when we set out to make this game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We truly appreciate the overwhelming response to the game, and it's great to see players looking to group together, but as far as in-game matchmaking functionality goes, we're unfortunately unable to support it due to how we envisioned the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "That being said, we invite you to join in case you're looking for a group to play with!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Couch co-op news",
+     "items": [
+      {
+       "text": "Machine Party on the big screen is coming together nicely, and will be released in the next few weeks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We're almost ready to start testing and polishing all of the simulations, and once that's done, you can grab a controller, sit back, and try to relax!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you for the continued support, and for sharing all of the bug reports!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More news soon,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mike & GDeavid",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 0,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue with character animation blend trees that caused uncanny visuals in some cases",
+   "keyChanges": [
+    "Added the 'Arcade' mode: A quick session of 10 random simulations, random rounds, and with the intro and outro segments removed",
+    "Updated the Godot Engine version to 4.5.2 - this fixes a number of graphical issues for different hardware configurations",
+    "Fixed issues with players getting stuck in geometry in some simulations, or even clipping out of the map in the case of 'Tunnel Hazard'"
+   ],
+   "sourceIds": [
+    "steam-4108000"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4108000/view/1839676055897684"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-04T15:38:36.000Z",
+      "verification": "official",
+      "sourceId": "steam-4108000",
+      "checkedAt": "2026-12-15T03:24:35.750Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:35.750Z"
+  },
+  {
+   "id": "machine-party-397811@1.0.7",
+   "gameId": "machine-party-397811",
+   "displayName": "Hotfix 1.0.7",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-01T14:32:17.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed incorrect credits on Estonian, Finnish, and Swedish translations: We are working toward the next patch that will fix more reports, including gameplay and graphics related issues.: If you're having trouble with graphical issues, there is a pinned Steam discussion post with a temporary fix that should hopefully help.: Thank you for playing the game!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-4108000"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4108000/view/1839676055890833"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-01T14:32:17.000Z",
+      "verification": "official",
+      "sourceId": "steam-4108000",
+      "checkedAt": "2026-12-15T03:24:35.749Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:35.749Z"
+  }
+ ],
+ "issues": []
+}

@@ -1,0 +1,500 @@
+{
+ "game": {
+  "id": "rhythm-storm-239180",
+  "igdbId": 239180,
+  "name": "Rhythm Storm",
+  "cover": {
+   "imageId": "co7dnz",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7dnz.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar277o",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar277o.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "rhythm-storm-239180@1.1.03",
+   "gameId": "rhythm-storm-239180",
+   "displayName": "Update 1.1.03",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-09-11T21:58:51.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Some balance tweaks, and some bug fixes in this fairly minor update:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased hunter damage while increasing energy usage (slight homing reduction and other minor tweaks)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced vehicle speed while using hunter, but increased speed bonus from POWER MAGNET upgrade slightly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced hunter trail length slightly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Electric trails no longer stop rendering after a while",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Electric trails now render correctly during pause and don't go funky when unpausing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Storm and Pulse not being affected by Stationary upgrade (damage portion)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Increased base damage but significantly reduced knockback for Pulse",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Split Pulse damage upgrade in 4 Super and 4 Ultra versions (+1 for first 4, + 2 for second 4)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed knockback to be based on weapon/upgrade, and rely far less on damage amount",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased enemy HP for higher worlds for each Bring It On modifier enabled (3-6 HP instead of always 3)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed achievement for unlocking vehicles not working (Choices)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 5,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Reduced hunter trail length slightly",
+   "keyChanges": [
+    "Increased base damage but significantly reduced knockback for Pulse",
+    "Increased hunter damage while increasing energy usage (slight homing reduction and other minor tweaks)",
+    "Reduced vehicle speed while using hunter, but increased speed bonus from POWER MAGNET upgrade slightly"
+   ],
+   "sourceIds": [
+    "steam-2135960"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2135960/view/1810503566429230"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-11T21:58:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-2135960",
+      "checkedAt": "2026-12-02T16:25:06.189Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:06.189Z"
+  },
+  {
+   "id": "rhythm-storm-239180@1.1.02",
+   "gameId": "rhythm-storm-239180",
+   "displayName": "Update 1.1.02",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-08-19T12:44:35.000Z",
+   "notes": [
+    {
+     "title": "1.1.02 Changelist",
+     "items": [
+      {
+       "text": "Added 3 weapon +1 damage bonus (hidden)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Made Breakdown Ultra give both weapons +2 damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made Breakthru +5 (from +4) for Spread, and 5x (from 3x) damage for Ultras",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made Air Bounce on Vector add +2 damage when it bounces",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Double Ricochet Ultra shots now add an extra +2 damage per ricochet",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ricochet Damage Ultra now does 2x damage per ricochet",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reflection Ultra (Plasma) now does 2x damage per bounce (instead of +5)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Saber Steady Hand Ultra adds up to +2 bonus damage when not rotating",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made all ionic effects deal 1 extra damage (silent non-destructive)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased default Hunter Damage by 1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added Hunter Super Piercing as a potential upgrade to get Shocking Pierce Ultra",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added 2 bonus damage to both weapons for Shared Fractions Ultra",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Increased Pulse default fire rate by 11%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Converge default fire rate by 9%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Burst default fire rate by 6%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed a couple weapon Ultras not having quite the right requirements (wrong count or missing one)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Corrected Sweeper Ultra dual firing description (doesn't reduce range)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "NOTES",
+     "items": [
+      {
+       "text": "Mostly boosted a number of Ultra Combos, particularly ones that require 2 specific Ultras to unlock. Also added a minor damage boost for having 3+ weapons, since that makes the game a bit more difficult (upgrades combine exponentially, so you're making it harder to gain that exponential advantage). Basically trying to make it more worthwhile to do more diverse builds and make multiple Ultra Combos worth going for, compared to maxing out a single weapon (or maybe a power).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 2,
+    "balance": 4,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "Added 3 weapon +1 damage bonus (hidden)",
+   "keyChanges": [
+    "Added Hunter Super Piercing as a potential upgrade to get Shocking Pierce Ultra",
+    "Added 2 bonus damage to both weapons for Shared Fractions Ultra",
+    "Increased default Hunter Damage by 1"
+   ],
+   "sourceIds": [
+    "steam-2135960"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2135960/view/1808061939501327"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-19T12:44:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-2135960",
+      "checkedAt": "2026-12-02T16:25:06.188Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:06.188Z"
+  },
+  {
+   "id": "rhythm-storm-239180@1.0.05",
+   "gameId": "rhythm-storm-239180",
+   "displayName": "Patch 1.0.05",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-07-28T21:50:22.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "CHANGELIST",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Renamed Ultra Combos to Ultra Library, and added all Ultra upgrades to it (32 combos, 20 power, 40 weapon, and 8 others)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added Ultra Library to the pause menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Made Ultra Library track both discovering and using an Ultra (instead of just discovering it)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed Guardian 1st body weapon from (Pulse) to Cyclone, and changed 3rd body weapon (Cyclone) to Orbital",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed Blaze 2nd body weapon (Orbital) to Pulse",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Doubled power of Revenge Mode upgrade (and reduced max count from 5 to 4)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added two new Ultra upgrades: Ultra Blasts and Ultra Survivor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added saving/restoring of scrolling position on modifiers/vehicles/ultras separately (resets on game restart)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Changed how shield around player syncs to music (subtler and more in sync)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced Pulse inner ring brightness",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added a cheat code for adding sparks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a backup save file that the game uses if loading the main save file fails",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed \"In a Hurry\" modifier to always work, and to update and display correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed first-run (after a restart) vehicle speed being too slow by a bit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug with startup and save file being blank",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The first update to the game focuses on the number 1 issue: Ultra Combos not being visible in the pause menu. I also added all the Ultra upgrades to that and renamed it Ultra Library, and it also tracks whether you've actually used it (instead of only if you discovered it). Unfortunately that means you'll see things marked as \"undiscovered/unused\" when you have discovered/used them already, because that data didn't exist previously. 2 new Ultra upgrades were added so the total is now 100 exactly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I decided against adding the Epic (shiny blue) upgrades to the library for now, since there's already so much to show. I'll try to indicate those in a more subtle way next time (like a small icon on the upgrade you need to max out to see the improved Epic version).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There were a number of other minor changes/fixes in the update. One thing I didn't get to yet, but I expect to for next time: Letting you use more powers for the current ships. Not yet sure how it'll work, but I'll figure out something.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[I'm also thinking about how to add more replayability in terms of new worlds/music. That's a longer-term thing (2-3 months).]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If something seems especially easy/busted, please let me know. I haven't seen much feedback about balance (aside from it being slightly off and some non-specific things being too OP).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Not sure when the next update will be, but it shouldn't be more than a week or two, depending on what else comes up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enjoy! -Luke",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 3,
+    "balance": 1,
+    "other": 14,
+    "ps5": 0
+   },
+   "headline": "Added two new Ultra upgrades: Ultra Blasts and Ultra Survivor",
+   "keyChanges": [
+    "Added a cheat code for adding sparks",
+    "Added a backup save file that the game uses if loading the main save file fails",
+    "Added saving/restoring of scrolling position on modifiers/vehicles/ultras separately (resets on game restart)"
+   ],
+   "sourceIds": [
+    "steam-2135960"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2135960/view/1806064758750742"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-28T21:50:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-2135960",
+      "checkedAt": "2026-12-02T16:25:06.186Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:06.186Z"
+  }
+ ],
+ "issues": []
+}

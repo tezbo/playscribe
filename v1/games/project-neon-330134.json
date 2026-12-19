@@ -1,0 +1,114 @@
+{
+ "game": {
+  "id": "project-neon-330134",
+  "igdbId": 330134,
+  "name": "Project Neon",
+  "cover": {
+   "imageId": "co9cqm",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9cqm.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar6hdl",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar6hdl.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "project-neon-330134@1.2.13",
+   "gameId": "project-neon-330134",
+   "displayName": "Update 1.2.13",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-14T03:41:35.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone 👋😇, thanks so much for all the reports and feedback! Here is what's new for v1.2.13:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Windows: fixed a silent crash every time the game was quit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Linux: the game now runs on more distributions, including Ubuntu 22.04 and Debian 12.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Removed keyboard keys that could turn on invincibility or change your weapon level by accident.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Music plays even closer to the original YM2610 compositions, with better timing, volume and fades.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More updates coming soon. Happy Xmas! 🎄",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Windows: fixed a silent crash every time the game was quit",
+   "keyChanges": [
+    "Music plays even closer to the original YM2610 compositions, with better timing, volume and fades",
+    "More updates coming soon. Happy Xmas! 🎄"
+   ],
+   "sourceIds": [
+    "steam-3362800"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3362800/view/1851729137127917"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-14T03:41:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-3362800",
+      "checkedAt": "2026-12-14T05:24:46.689Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-14T05:24:46.689Z"
+  }
+ ],
+ "issues": []
+}

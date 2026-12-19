@@ -1,0 +1,1494 @@
+{
+ "game": {
+  "id": "bunny-minesweeper-106579",
+  "igdbId": 106579,
+  "name": "Bunny Minesweeper",
+  "cover": {
+   "imageId": "co2hwn",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2hwn.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "arrf0",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/arrf0.jpg"
+  },
+  "ps5Release": "2026-11-26",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "bunny-minesweeper-106579@16.3",
+   "gameId": "bunny-minesweeper-106579",
+   "displayName": "Update 16.3",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-11-05T10:10:53.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "fixed some localization strings in German, French and Japanese that were out of bounds its place",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed that football gate counted 1 ball twice",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed that postprocess didn't cover all the maps",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "fixed that football gate counted 1 ball twice",
+   "keyChanges": [
+    "fixed that postprocess didn't cover all the maps",
+    "fixed some localization strings in German, French and Japanese that were out of bounds its place"
+   ],
+   "sourceIds": [
+    "steam-900790"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/900790/view/1848664643340603"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-05T10:10:53.000Z",
+      "verification": "official",
+      "sourceId": "steam-900790",
+      "checkedAt": "2026-12-15T03:24:20.062Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.062Z"
+  },
+  {
+   "id": "bunny-minesweeper-106579@16.2",
+   "gameId": "bunny-minesweeper-106579",
+   "displayName": "Update 16.2",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-08-19T17:41:20.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "now counter for kicking chickens is total sum of all kicked ones and not just during current game as it was before",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fixed bug that bunny speed wasn't change until run button is pressed even when using option always run",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "now the save is asynchronous - it means less lags",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fixed bug with the achivement Speedster when it could be granted at any time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "added 14 new achievements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "now there are kicked chickens, opened cells and flags counters in the menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fixed that the timer showed time of previous match for idle game (when field is build but a cell is not opened)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 3,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "fixed bug with the achivement Speedster when it could be granted at any time",
+   "keyChanges": [
+    "fixed that the timer showed time of previous match for idle game (when field is build but a cell is not opened)",
+    "now the save is asynchronous - it means less lags",
+    "now counter for kicking chickens is total sum of all kicked ones and not just during current game as it was before"
+   ],
+   "sourceIds": [
+    "steam-900790"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/900790/view/1841579228663391"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-19T17:41:20.000Z",
+      "verification": "official",
+      "sourceId": "steam-900790",
+      "checkedAt": "2026-12-15T03:24:20.061Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.061Z"
+  },
+  {
+   "id": "bunny-minesweeper-106579@16.1",
+   "gameId": "bunny-minesweeper-106579",
+   "displayName": "Update 16.1",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-04-09T12:01:23.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "fixed that on Linux the event on controller connection didn't fired so the controls hints was only for keyboard",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Controls hints now will show correct glyphs on SteamDeck",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "fixed that some text was not localized",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed that the grass was visible in the menu even on low setting untill you press low settings again",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed that some chinese and japanese hieroglyphs were absent in the font",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "now Esc and B-button in the pause menu can be used to return to the previous menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "added VSync and max FPS option to the Menu. Now there is common menu for all video setting including Quality",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "fixed missing controls hint for \"Build Field\" and \"Difficulty\" in the Default Controls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 4,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "fixed missing controls hint for \"Build Field\" and \"Difficulty\" in the Default Controls",
+   "keyChanges": [
+    "added VSync and max FPS option to the Menu. Now there is common menu for all video setting including Quality",
+    "fixed that some text was not localized",
+    "fixed that the grass was visible in the menu even on low setting untill you press low settings again"
+   ],
+   "sourceIds": [
+    "steam-900790"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/900790/view/1829528821306438"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-09T12:01:23.000Z",
+      "verification": "official",
+      "sourceId": "steam-900790",
+      "checkedAt": "2026-12-15T03:24:20.060Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.060Z"
+  },
+  {
+   "id": "bunny-minesweeper-106579@16",
+   "gameId": "bunny-minesweeper-106579",
+   "displayName": "Update 16",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-03T14:15:55.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Update v 16",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "migrated to Unreal Engine 4.27 from 4.19",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "migrated to Steam Leaderboards and Stats. All your previous results will be imported from your save to the new leaderboard when you enter the game. This will probably fix that some players had crash upon completing the match.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fixed that long player's name doesn't fit into the statistics at the end of the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "now you can see your player's name in the pause menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "game time and best time as will as the time in the Leaderboard (except survival) will be formatted as mins:secs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fixed the image slider on mouse focus (it was just grey before)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "fixed that some text was out of its bounds when it has too many symbols",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed partially working buttons highlight in the main menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed visual bug in chicken mini game when instead of chickens you had to catch keyboard keys",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "fixed bug in checken mini game when controls hint don't change correctly for the keyboard",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "fixed that long player's name doesn't fit into the statistics at the end of the game",
+   "keyChanges": [
+    "fixed that some text was out of its bounds when it has too many symbols",
+    "migrated to Unreal Engine 4.27 from 4.19",
+    "fixed partially working buttons highlight in the main menu"
+   ],
+   "sourceIds": [
+    "steam-900790"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/900790/view/1828894815560442"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-03T14:15:55.000Z",
+      "verification": "official",
+      "sourceId": "steam-900790",
+      "checkedAt": "2026-12-15T03:24:20.059Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.060Z"
+  },
+  {
+   "id": "bunny-minesweeper-106579@15.3",
+   "gameId": "bunny-minesweeper-106579",
+   "displayName": "Patch 15.3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2022-07-09T14:55:04.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "fixed crash that some players may face after 1 minute of gameplay (thanks to the player @ラスト・ソローズ for the reports and tests)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed missing kick and end-match carrots effect",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "fixed missing kick and end-match carrots effect",
+   "keyChanges": [
+    "fixed crash that some players may face after 1 minute of gameplay (thanks to the player @ラスト・ソローズ for the reports and tests)"
+   ],
+   "sourceIds": [
+    "steam-900790"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/900790/view/4539082035566659312"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-07-09T14:55:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-900790",
+      "checkedAt": "2026-12-15T03:24:20.059Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.059Z"
+  },
+  {
+   "id": "bunny-minesweeper-106579@15.2",
+   "gameId": "bunny-minesweeper-106579",
+   "displayName": "Patch 15.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2021-11-04T19:18:54.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "fixed crash on linux",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "optimized the way the holidays are defined",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fixed the the clients' names were invisible",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed the the button in only friends mode was overlaped and sometimes couldn't be pressed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "fixed the the clients' names were invisible",
+   "keyChanges": [
+    "optimized the way the holidays are defined",
+    "fixed the the button in only friends mode was overlaped and sometimes couldn't be pressed"
+   ],
+   "sourceIds": [
+    "steam-900790"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/900790/view/4186652991110421023"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-11-04T19:18:54.000Z",
+      "verification": "official",
+      "sourceId": "steam-900790",
+      "checkedAt": "2026-12-15T03:24:20.058Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.058Z"
+  },
+  {
+   "id": "bunny-minesweeper-106579@15.1",
+   "gameId": "bunny-minesweeper-106579",
+   "displayName": "Update 15.1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2021-10-23T19:41:38.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "added a new item for tier 2: Angry Bunny",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "added a new item foir tier 4: Pumpkin Bunny",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "chat removed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "now you can back from hello and kill me emotes by pressing the emote button again",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "partially localization of items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "added a new item for tier 2: Angry Bunny",
+   "keyChanges": [
+    "added a new item foir tier 4: Pumpkin Bunny",
+    "partially localization of items",
+    "now you can back from hello and kill me emotes by pressing the emote button again"
+   ],
+   "sourceIds": [
+    "steam-900790"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/900790/view/4103335143113904895"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-10-23T19:41:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-900790",
+      "checkedAt": "2026-12-15T03:24:20.057Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.057Z"
+  },
+  {
+   "id": "bunny-minesweeper-106579@15",
+   "gameId": "bunny-minesweeper-106579",
+   "displayName": "Update 15",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2021-10-10T20:43:37.000Z",
+   "notes": [
+    {
+     "title": "This is Brainy",
+     "items": [
+      {
+       "text": "Math shapes instead of your eyes you can get only if you're been winning minesweeper really many times!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "added 4 new items for tier 2: Brainy, Round Eye, Quare Eye, Triangular Eye",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "added option \"always run\" to the Main Menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "now Esc and B-button on gamepad works as \"back\"- button in the Main Menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "added German, French and Japanese",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "other minor fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "added 4 new items for tier 2: Brainy, Round Eye, Quare Eye, Triangular Eye",
+   "keyChanges": [
+    "added German, French and Japanese",
+    "Math shapes instead of your eyes you can get only if you're been winning minesweeper really many times!",
+    "added option \"always run\" to the Main Menu"
+   ],
+   "sourceIds": [
+    "steam-900790"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/900790/view/4069556867216348935"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-10-10T20:43:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-900790",
+      "checkedAt": "2026-12-15T03:24:20.056Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.056Z"
+  },
+  {
+   "id": "bunny-minesweeper-106579@14",
+   "gameId": "bunny-minesweeper-106579",
+   "displayName": "Update 14",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2021-02-13T16:21:24.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "New item for tier 1 appeared in the game - Wings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "And don't forget you can paint chicken into pink after kicking the baskets!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added invert Y option into the Main Menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "New item for tier 1 appeared in the game - Wings",
+   "keyChanges": [
+    "And don't forget you can paint chicken into pink after kicking the baskets!",
+    "Added invert Y option into the Main Menu"
+   ],
+   "sourceIds": [
+    "steam-900790"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/900790/view/4703417046207264065"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-02-13T16:21:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-900790",
+      "checkedAt": "2026-12-15T03:24:20.055Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.055Z"
+  },
+  {
+   "id": "bunny-minesweeper-106579@13.8",
+   "gameId": "bunny-minesweeper-106579",
+   "displayName": "Patch 13.8",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2020-10-31T17:25:41.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "fixed \"Crazy Chicken\" achievement",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "fixed \"Crazy Chicken\" achievement",
+   "sourceIds": [
+    "steam-900790"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/900790/view/3884878205222351878"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2020-10-31T17:25:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-900790",
+      "checkedAt": "2026-12-15T03:24:20.054Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.055Z"
+  },
+  {
+   "id": "bunny-minesweeper-106579@13.7",
+   "gameId": "bunny-minesweeper-106579",
+   "displayName": "Update 13.7",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2020-10-16T20:27:39.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "added gamepad remapping: One note: if you assign a gamepad key that is already in use, it will autochange it to the one with which you are assigning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "minor remake keys remapping for keyboard",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "added missing remapping localization",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "fixed speed up for chicken mini game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "added gamepad remapping: One note: if you assign a gamepad key that is already in use, it will…",
+   "keyChanges": [
+    "fixed speed up for chicken mini game",
+    "added missing remapping localization"
+   ],
+   "sourceIds": [
+    "steam-900790"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/900790/view/5422856308616524051"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2020-10-16T20:27:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-900790",
+      "checkedAt": "2026-12-15T03:24:20.054Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.054Z"
+  },
+  {
+   "id": "bunny-minesweeper-106579@13.6",
+   "gameId": "bunny-minesweeper-106579",
+   "displayName": "Update 13.6",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2020-10-12T21:50:15.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Added remapping keys functionality for keyboard for movement and main actions.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Remapping for gamepad will come later",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Edited: added some missing actions (run, building field etc), now hints show real key if you remapped it (not the default one as it was before)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Edited: added some missing actions (run, building field etc), now hints show real key if you…",
+   "keyChanges": [
+    "Remapping for gamepad will come later"
+   ],
+   "sourceIds": [
+    "steam-900790"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/900790/view/3853351107565089456"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2020-10-12T21:50:15.000Z",
+      "verification": "official",
+      "sourceId": "steam-900790",
+      "checkedAt": "2026-12-15T03:24:20.053Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.053Z"
+  },
+  {
+   "id": "bunny-minesweeper-106579@13.5",
+   "gameId": "bunny-minesweeper-106579",
+   "displayName": "Update 13.5",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2020-10-07T14:00:34.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "added 2 emotes: \"Hello\" and \"Kill me\":",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "reworked and optimized the save-system (it doesn't affect the save-files itself, it changes the way we read and get data from save and how we save the data to them)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "fixed that RGB sliders were not highlighted when focused with gamepad",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed quality setting that didn't worked (resolution, view distance and antialiasing)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "added 2 missing items to the bot's clothes list",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "now bot can use new emotes too",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "added missing localization",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 2,
+    "balance": 1,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "added 2 missing items to the bot's clothes list",
+   "keyChanges": [
+    "reworked and optimized the save-system (it doesn't affect the save-files itself, it changes the way we read and get data from save and how…",
+    "fixed that RGB sliders were not highlighted when focused with gamepad",
+    "fixed quality setting that didn't worked (resolution, view distance and antialiasing)"
+   ],
+   "sourceIds": [
+    "steam-900790"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/900790/view/3853351107545838320"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2020-10-07T14:00:34.000Z",
+      "verification": "official",
+      "sourceId": "steam-900790",
+      "checkedAt": "2026-12-15T03:24:20.052Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.053Z"
+  },
+  {
+   "id": "bunny-minesweeper-106579@major-2020-10-05",
+   "gameId": "bunny-minesweeper-106579",
+   "displayName": "Chicken Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2020-10-05T22:54:55.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Update v13.4",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We totally changed chicken mini game. Now you can play with gamepad, with keyboard or with a mouse. We also changed the condition for the corresponding achievement.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Also playing this mini-game will reward a chicken head but you should find out the condition yourself.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "made some optimization to the loading of hats (or whatever you put on your head) and its materials",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "made some optimization to the loading of hats (or whatever you put on your head) and its materials",
+   "keyChanges": [
+    "Also playing this mini-game will reward a chicken head but you should find out the condition yourself"
+   ],
+   "sourceIds": [
+    "steam-900790"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/900790/view/3807188575864861579"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2020-10-05T22:54:55.000Z",
+      "verification": "official",
+      "sourceId": "steam-900790",
+      "checkedAt": "2026-12-15T03:24:20.052Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.052Z"
+  },
+  {
+   "id": "bunny-minesweeper-106579@13.3",
+   "gameId": "bunny-minesweeper-106579",
+   "displayName": "Patch 13.3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2020-10-05T12:06:40.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "fixed that instead of building loading screen you could chicken loading screen on crazy map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed missing localization elements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed some overlapping other element localized text",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed that focus from grass button went into the unknown place when game is not paused",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "changed the order of button in the pause menu to more logical",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "optimized snowman particles - now it's only 1 emmiter and it is loaded only when you wear the skin",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "fixed that instead of building loading screen you could chicken loading screen on crazy map",
+   "keyChanges": [
+    "optimized snowman particles - now it's only 1 emmiter and it is loaded only when you wear the skin",
+    "fixed missing localization elements",
+    "fixed some overlapping other element localized text"
+   ],
+   "sourceIds": [
+    "steam-900790"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/900790/view/3807188575863234483"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2020-10-05T12:06:40.000Z",
+      "verification": "official",
+      "sourceId": "steam-900790",
+      "checkedAt": "2026-12-15T03:24:20.051Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.051Z"
+  },
+  {
+   "id": "bunny-minesweeper-106579@13.2",
+   "gameId": "bunny-minesweeper-106579",
+   "displayName": "Patch 13.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2020-10-04T18:13:46.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "fixed choosing clothes and disable grass and music when playing with gamepad",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed that no list of friends were available when you were looking for friends' games even if they exist",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "now you can close pause menus using esc button (menu button on gamepad)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fixed that one the chicken slicer side was broken",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "now when you press game mode or loading to the game other menu's button are unavailable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "remove collision of the candle in the halloween maps",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "now if the bot's summon buttons are not availalbe there won't be sound when you overlap on the summon place",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "added missing loading screen when you join to the game through Steam invitations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "fixed double loading screen that a client had when joining to server",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed that back button in friends mode menu didn't clear focus when hovering other buttons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "added players name to the main menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "fixed that when you use SOS button on Survival map you were teleported underground if the game is not started yet",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "minor fixed of some ui bugs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 6,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "added missing loading screen when you join to the game through Steam invitations",
+   "keyChanges": [
+    "fixed choosing clothes and disable grass and music when playing with gamepad",
+    "fixed that one the chicken slicer side was broken",
+    "fixed double loading screen that a client had when joining to server"
+   ],
+   "sourceIds": [
+    "steam-900790"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/900790/view/3807188575860542007"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2020-10-04T18:13:46.000Z",
+      "verification": "official",
+      "sourceId": "steam-900790",
+      "checkedAt": "2026-12-15T03:24:20.050Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.050Z"
+  },
+  {
+   "id": "bunny-minesweeper-106579@13",
+   "gameId": "bunny-minesweeper-106579",
+   "displayName": "Update 13",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2020-10-04T00:11:02.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "full rework of the main menu ui",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fully removed virtual cursor and controller support now is more \"native\" and based on buttons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "now the dance starts at number",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "now, after building the field, the game will immediately switch to the main gameplay mode with tips on what to click",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fixedthat bunny continue to getting cold after finishing survival",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "added sound response for choosing mode and building field",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "minor change to many other ui elements: Bug fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fixed compatibility of voodoo skin with some other parts of skins (glasses, pacifier)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed that you cannot play with gamepad after the previous update: Notes: there are some bugs with putting clothes on (no visual update of the clothes button) when using gamepad and changing RGB slider.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 2,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "added sound response for choosing mode and building field",
+   "keyChanges": [
+    "now the dance starts at number",
+    "fixedthat bunny continue to getting cold after finishing survival",
+    "now, after building the field, the game will immediately switch to the main gameplay mode with tips on what to click"
+   ],
+   "sourceIds": [
+    "steam-900790"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/900790/view/3807188575857825000"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2020-10-04T00:11:02.000Z",
+      "verification": "official",
+      "sourceId": "steam-900790",
+      "checkedAt": "2026-12-15T03:24:20.046Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.047Z"
+  }
+ ],
+ "issues": []
+}

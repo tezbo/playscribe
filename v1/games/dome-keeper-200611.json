@@ -1,0 +1,2201 @@
+{
+ "game": {
+  "id": "dome-keeper-200611",
+  "igdbId": 200611,
+  "name": "Dome Keeper",
+  "cover": {
+   "imageId": "co4tbs",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4tbs.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar6xhg",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar6xhg.jpg"
+  },
+  "ps5Release": "2026-12-14",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "dome-keeper-200611@5.0.8",
+   "gameId": "dome-keeper-200611",
+   "displayName": "Patch 5.0.8",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-03T12:59:03.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Added direction indicators for Multiplayer to show in which directions your fellow Keepers are. The indicator can be disabled in the Options.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an option in the Infiltrator Input Settings to toggle between auto and manual pick-up of Kunai Carriers. The Infiltrator now can manually pick up Kunai Carriers using the interaction input. For that reason, Kunai Carriers get a highlight like other Carryables when in interaction range.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Disabled the automatic pick-up of flying Kunai Carriers. They can be caught with manual pick-up. This should prevent unintentional pick-ups, especially in Multiplayer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added an option for the Assessor, Infiltrator and Beastmaster to toggle whether resources or gadgets should be dropped first. The Engineer will still always drop the carried objects based on their distance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an option to scale the overall Loadout and most text in a run when playing in splitscreen. It's disabled by default and can be enabled if the text is too small in splitscreen, e.g. when playing with Steam Deck on a TV.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Keeper Icons are now colored during the Keeper Selection screen when loading a save game or joining an active run.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "BUGFIXES",
+     "items": [
+      {
+       "text": "Fixed tree seed sometimes glitching through the ground for clients.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue that prevented Prestige mode from continuing with 3 or more players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed infiltrator resource pickup after using the Sidedrill.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Kunai Carrier behavior during pause.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed goblin holes not closing in some cases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed unlocks of Skins sometimes unlocking for the wrong Keeper in Multiplayer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Orchard status not properly loading for clients when rejoining a run.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Gadgets becoming uninteractable for clients after entering the Dome Station.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Interactable Highlight showing for all players, when they should only show for the Beastmaster player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed title music sometimes playing in a run.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed regular Keeper music playing even after the Relic has been found.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the mouse back button sometimes not working in the Upgrade window.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed camera not scrolling to the dome when losing in Versus mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed 'Thorough' achievement to be completable in the loadout.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed pet greeting sound to play during the landing sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thanks as always for all the feedback so we can make these changes!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Lots of leaves,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Team Dome Keeper",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 17,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Added direction indicators for Multiplayer to show in which directions your fellow Keepers are. The…",
+   "keyChanges": [
+    "Added an option for the Assessor, Infiltrator and Beastmaster to toggle whether resources or gadgets should be dropped first. The Engineer…",
+    "Fixed tree seed sometimes glitching through the ground for clients",
+    "Fixed issue that prevented Prestige mode from continuing with 3 or more players"
+   ],
+   "sourceIds": [
+    "steam-1637320"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1637320/view/1842846814443206"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-03T12:59:03.000Z",
+      "verification": "official",
+      "sourceId": "steam-1637320",
+      "checkedAt": "2026-12-15T03:24:24.282Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:24.282Z"
+  },
+  {
+   "id": "dome-keeper-200611@5.0.7",
+   "gameId": "dome-keeper-200611",
+   "displayName": "Patch 5.0.7",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-30T12:01:08.000Z",
+   "notes": [
+    {
+     "title": "CHANGES",
+     "items": [
+      {
+       "text": "Prestige can now be played with more than 2 players in a casual way. Scores of Prestige Runs with 3 or more players are not uploaded.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reworked Kunai Carriers to not collide with each other anymore for better usability and performance. Also the Kunai Carrier now stays intact when the connected tile is destroyed, so that you don't have to pick up all the resources again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Infiltrator can now pick up carryables while at max carry capacity, replacing the last carryable in the Kunai Carrier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Versus modifier 'No Relics': No relics will spawn, removing relic stealing for a less competitive Versus experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Relic Hunt modifier 'Short Cycles': Cycles will be way shorter overall, presenting a new challenge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Relic Hunt modifier 'Tough Start': The initial wave strength is increased, presenting a new challenge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an option to toggle the Infiltrator's auto pickup. The setting is found in the Keeper Input Options.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "BUGFIXES",
+     "items": [
+      {
+       "text": "Fixed kunai carrier not dissolving when entering the gravitational lift.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed client being incorrectly marked as a cheater in Prestige Miner mode. This also caused the score not to upload for the client.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed sessions claiming to be full if a player disconnects during landing stage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed goblin holes being dug out while the game is paused.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed parasitic drone nest being invisible when rejoining a game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed visual glitches with World7 background in Versus mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed droneyard station clipping through artillery dome.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed infiltrator chain stretching when gadget/supplement popup opens.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed catgoblins and vines to be on top of the shaft gadgets to match the goblin holes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed resources getting stuck in the loadout when tiles were mined while the game mode changed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash for the host that sometimes appeared when tiles were mined while the game mode changed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed resources carried by gravitational lift not counting towards the achievement 'My good Mule'.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed relic animation not triggering for the clients.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed gadget selection not being remembered between multiple assignment runs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed loaded runs playing the wrong keeper's music.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed drops falling off the map when a Beastmaster tried to take drops from another Beastmaster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Kunai Carrier getting stuck at edges sometimes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Hope everyone's having a good summer,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Team Dome",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 19,
+    "balance": 1,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "New Versus modifier 'No Relics': No relics will spawn, removing relic stealing for a less…",
+   "keyChanges": [
+    "New Relic Hunt modifier 'Short Cycles': Cycles will be way shorter overall, presenting a new challenge",
+    "New Relic Hunt modifier 'Tough Start': The initial wave strength is increased, presenting a new challenge",
+    "Added an option to toggle the Infiltrator's auto pickup. The setting is found in the Keeper Input Options"
+   ],
+   "sourceIds": [
+    "steam-1637320"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1637320/view/1839676055885016"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-30T12:01:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-1637320",
+      "checkedAt": "2026-12-15T03:24:24.281Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:24.281Z"
+  },
+  {
+   "id": "dome-keeper-200611@5.0.6",
+   "gameId": "dome-keeper-200611",
+   "displayName": "Patch 5.0.6",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-21T08:58:30.000Z",
+   "notes": [
+    {
+     "title": "MAJOR",
+     "items": [
+      {
+       "text": "Improved the physics synchronization between client and host, which improves the network stability greatly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a ping label in the pause menu for clients to check the current ping from client to server.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reworked the Beastmaster carry and throw to be as before v5.0.5.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "When twin-stick is enabled, the Assessor and Infiltrator will still use the current move direction for their abilities if no aim direction is given.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "MINOR",
+     "items": [
+      {
+       "text": "Myzel now spawns Mushrooms faster the more players are in the team to make it viable in multiplayer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Catgoblins now climb down the vine not being upside down.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Prevent binding Escape / Start Button to any action.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Packed drops now deal the proper damage when shredded in the 'Hurtful Iron' assignment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When a client drops during the landing stage, the others will still be able to continue the game and the disconnected client can re-join.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tracking damage from the Spire in the detailed statistics now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the Kunai Carrier delivery distance for shredding.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Some performance improvements on the Infiltrators Kunai Carrier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "BUGFIXES",
+     "items": [
+      {
+       "text": "Fixed a bug where Input was broken in a loaded multiplayer savegame after switching keepers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash that happened when leaving to title stage while a Kunai Carrier was flying.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some battle abilities not loading properly when a client joins an active run.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed tiles spawning multiple drops due to high latency.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed projectiles being stuck on sword dome's surface after being reflected with the sword shield.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed artillery gun shooting for other clients when exiting while keeping the shoot button pressed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed multiplayer boards not loading for previous seasons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed one-way teleporter being off when loading a savegame with an active portal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed clients breaking the game when they join right when the host starts the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the leaderboard for multiplayer prestige not loading properly sometimes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed drops getting stuck with the gravitational lift in some cases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed goblin entrance hole appearing even if there is no Beastmaster currently selected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed partially opened goblin holes closing animation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Keeper changing the color at some places in the loadout.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed dome ambience not playing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed starting camera being off.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various bugs that were caused by throwing gadgets and relics into the opposing team's dome.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Infiltrator run animations when playing with controller.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the upgrade tree showing wrong values when there are multiple predecessor branches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed the mini dome in the background of the landing scene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed visual sorting for some dome elements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed sound of Stunlaser.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Infiltrator aim indicator showing while at dome station.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some game ending tracks not looping properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the laser dome weapon starting with the wrong animation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed secondary station not showing when restarting in split-screen mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed clients not being able to buy any upgrades after a lag spike.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some pixel bleeding with one of the Engineer skins.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the music cycle option not working properly. Music now plays at the set amount of cycles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Chainsaw particles and audio to play during a soft pause (e.g. when in station).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed packed drops from the Resource Packer becoming invisible for clients.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed clients keeper not getting removed when a gamepad controller disconnects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed keeper gadgets not being spawned for players that rejoin a run.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed upgrades not being saved when a player rejoined a restarted run.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Suitblaster Tutorial showing for the whole team, not just the owning player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash due to interaction between the Kunai Carrier and the Ressource Packer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Suitblaster and Resource Packer charges resetting when a player rejoins a run.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Team Dome",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 38,
+    "balance": 2,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Improved the physics synchronization between client and host, which improves the network stability…",
+   "keyChanges": [
+    "Reworked the Beastmaster carry and throw to be as before v5.0.5",
+    "Adjusted the Kunai Carrier delivery distance for shredding",
+    "Fixed a bug where Input was broken in a loaded multiplayer savegame after switching keepers"
+   ],
+   "sourceIds": [
+    "steam-1637320"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1637320/view/1838407329268481"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-21T08:58:30.000Z",
+      "verification": "official",
+      "sourceId": "steam-1637320",
+      "checkedAt": "2026-12-15T03:24:24.280Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:24.280Z"
+  },
+  {
+   "id": "dome-keeper-200611@5.0.5",
+   "gameId": "dome-keeper-200611",
+   "displayName": "Patch 5.0.5",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-16T11:26:35.000Z",
+   "notes": [
+    {
+     "title": "MAJOR CHANGES",
+     "items": [
+      {
+       "text": "Improved performance of catgoblins, especially for larger maps",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Second Station now is available in multiplayer games right from the start, but with its weapon disabled. The weapon can be enabled via the same upgrade as before. This change allows multiple keepers to buy upgrades at the same time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New modifier for Versus, which enables the second station's weapon right from the start.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New modifier for coop Relic Hunt, which enables the second station's weapon right from the start.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New modifier for Relic Hunt, which enhances the monsters damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added the option to unbind keybindings.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Reworked the network synchronization for Drops, which should improve the network stability greatly and fix several issues around drops in multiplayer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Improved performance for longer runs and larger maps.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "MINOR CHANGES",
+     "items": [
+      {
+       "text": "Updated some music tracks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Catgoblins will flee the dome when it gets destroyed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Orchard Buff now also depletes while a wave is active in multiplayer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various text adjustments.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Damage from Electrified Hull now is tracked in the run statistics.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "BUGFIXES",
+     "items": [
+      {
+       "text": "Fixed keeper selection to not be stored between game starts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Underground Station revealing always Team1 resources in multiplayer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed resources mined by Assessors Exploding Spheres and Drillbert not tracked as mined resources in the run statistics, which was especially relevant for Prestige Miner Mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed catgoblins revealing tiles that should remain hidden.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the interaction with the Sidedrillers when multiple players tried to interact with it at once.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed drones flying on the worlds surface in Versus mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed gadget and supplement dropping when using the One Way Teleporter with the Infiltrator.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Orchard Canopy and Shields to properly sync in loaded multiplayer savegames.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Beastmaster dropping resources in multiplayer unintentional.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several interaction cases between Lift and Infitrators Kunai Carrier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Auto Repair in the 'Brutal Monsters' assignment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the timer showing false values for the Client when loading a multiplayer savegame of some Assignments like 'Iron Contribution' and 'Logistical Nightmare'.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Infiltrator's Rope Camera.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Resource Packer upgrades not scaling as intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed synchronization issues with Drillbert and other gadgets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues with continue multiplayer savegame when a peer changed the keeper selection.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Team Dome",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 17,
+    "balance": 1,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Improved performance of catgoblins, especially for larger maps",
+   "keyChanges": [
+    "New modifier for Versus, which enables the second station's weapon right from the start",
+    "New modifier for coop Relic Hunt, which enables the second station's weapon right from the start",
+    "New modifier for Relic Hunt, which enhances the monsters damage"
+   ],
+   "sourceIds": [
+    "steam-1637320"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1637320/view/1835236783573943"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-16T11:26:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-1637320",
+      "checkedAt": "2026-12-15T03:24:24.278Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:24.278Z"
+  },
+  {
+   "id": "dome-keeper-200611@5.0.4",
+   "gameId": "dome-keeper-200611",
+   "displayName": "Patch 5.0.4",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-21T13:03:42.000Z",
+   "notes": [
+    {
+     "title": "Hey Keepers",
+     "items": [
+      {
+       "text": "we have been reading your plentiful reports and feedback, thank you so much!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We got a proper chunky patch out now, read all about it below.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As you can see we are slowly doing more quality of life improvements, like the ability to play your DLC character even if the host does not have the DLC.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "What's next",
+     "items": [
+      {
+       "text": "more small improvements, for example always having the second station so that you can at least buy upgrades even if you do not have a second main weapon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "a complete rewrite of how we handle resource drops over the network, which should massively improve performance related to that",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "buggixes of course!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are also getting ready to work on the enabling mods again for multiplayer, and generally improving mod support. If you have modded dome before and found some friction or things that were hard to mod or colliding with other mods, now is a great time to tell us so we can improve it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "MAJOR",
+     "items": [
+      {
+       "text": "Allow clients to share their unlocked elements with the host for a combined loadout.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fixed balance of relic hunt and assignments. There was a bug that made the monster waves too easy in these modes. Thank you ericpenn for reporting! We rebalanced the new assignments for that, as we balanced them to the accidentally easier balance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed prestige runs getting false marked as cheated when the 'Send Cobalt' upgrade was used.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed one skin of beastmaster not unlockering properly when buying all normal catgoblins",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "tiny bird will now be unlockable in any normal run that has nests (containing an egg)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "MINOR",
+     "items": [
+      {
+       "text": "instead of the orchard buff lasting super long with multiple players in a team, the fruit grows much faster instead",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "interaction between infiltrator rope and side drill removed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "beastmaster tentacle wobble improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Don't stop Steam users from hosting Steam or LAN games just because their Playfab connection failed. Gracefully disable crossplay on host in such scenarios. Also removed crossplay checkbox from join for Steam users as it adds friction with no benefit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Infiltator's Rope Camera will now follow the keeper once it's finished pulling, preventing the keeper to get off screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enabled punisher waves in Survival of the Fittest",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "BUGFIXES",
+     "items": [
+      {
+       "text": "fixed infiltrator wall slide when tile below is destroyed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed most beastmaster and infiltrator music not looping correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed iron tiles in dense iron assignment still being super hard after being dug out by catgoblins or iron worms",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed infiltrator gadget drop direction",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed teleport cancelling for infiltrator and beastmaster",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed gadget slot visualization in gadget selection popup not working",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed icons missing from emergency guild assignment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed infiltrator carried gadget droping on drone",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "reduced how much the infiltrator throws the teleporter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed infiltrator sometimes carrying gadgets to inside the dome",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed infiltrator chain inside tesla dome",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed a potential crash when a keeper4 leaves during loadout",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "invisible tentacles on teleport cancel fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed probe to take two cellar slots in multiplayer if selected twice",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed damage dealt and damage received not properly displayed when finishing a saved game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed transport drones to continue collecting resources when game is over",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed custom supplement order from prestige getting transferred into other game modes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed visual bug with orchard fruit not showing the correct remaining buff duration",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed orchard fruit not depleting with mining when loading a saved game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed ending music suddenly stopping",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed cobalt cave replenishing with loading a saved game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed spawning redundand keepers when client continues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed some slider labels in the options to not properly update",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed first iron tile in multiplayer not granting the intended iron amount",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed keeper getting stuck in multiplayer when loading probe while other player picks probe supplement",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed random gadgets getting spawned with save games",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed portal caves sometimes not adding drops to the inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Best Wishes,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "René",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Also please note that we provide patches early on the staging beta branch. There is no code required to access it. It was code-protected at first, so the first time you switch to the branch you probably need to re-install the game (don't ask me why, it's a Steam thing). It won't wipe your save.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 33,
+    "balance": 0,
+    "other": 15,
+    "ps5": 0
+   },
+   "headline": "fixed prestige runs getting false marked as cheated when the 'Send Cobalt' upgrade was used",
+   "keyChanges": [
+    "fixed infiltrator wall slide when tile below is destroyed",
+    "fixed most beastmaster and infiltrator music not looping correctly",
+    "fixed infiltrator gadget drop direction"
+   ],
+   "sourceIds": [
+    "steam-1637320"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1637320/view/1833334318568863"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-21T13:03:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-1637320",
+      "checkedAt": "2026-12-15T03:24:24.277Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:24.277Z"
+  },
+  {
+   "id": "dome-keeper-200611@5.0.3",
+   "gameId": "dome-keeper-200611",
+   "displayName": "Patch 5.0.3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-07T15:01:00.000Z",
+   "notes": [
+    {
+     "title": "Hey Keepers",
+     "items": [
+      {
+       "text": "Thank you for the continued stream of feedback and bug reports! We are still working hard to fix and improve what we can, and will continue to do so.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Also please note that we provide patches early on the staging beta branch. There is no code required to access it. It was code-protected at first, so the first time you switch to the branch you probably need to re-install the game (don't ask me why, it's a Steam thing). It won't wipe your save.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "BALANCE",
+     "items": [
+      {
+       "text": "infiltrator orchard + mushroom combo nerfed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "time based assignments down to 15% less time per player instead of 20% (multiplicative)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "acid rain dow to 25% extra damage per player instead of 30% (multiplicative)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "THE LOST KEEPERS",
+     "items": [
+      {
+       "text": "correct Beastmaster 'Mining problem' challenge techtree",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "catgobling loadout error on keeper switch fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "infiltrator relic delivery visuals fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "catgoblins now collect resources from the converter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "kunai carrier are not destroyed anymore when the resource they are attached to on another kunai carrier gets released",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "replaced three songs in the beastmaser OST. We are still improving that one a bit :)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "CONTROLS",
+     "items": [
+      {
+       "text": "twin stick now optional again for Infiltrator",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "focus on reroll option in gadget choice will not switch when rerolling",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "always show keybindings for all keepers, as you can also play them without owning the DLC",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "BUGS",
+     "items": [
+      {
+       "text": "fixed assignment limitations sometimes affecting relic hunt runs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed rare null pointer on local player disconnection",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed 'gamertag' issue on rejoin",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed burrowers spawned for team 2 not respecting minDistanceToDome for when they should burrow",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed versus iron delivery costs on iron inflation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed permanently locking PowerCoreChamber when goblin carries water near it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "goblins now render behind everything properly while in cellar",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed shuriken cooldown happening when paused",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "increased the size of the mine in loadout to accomodate the new assignments and xbox icons in the assignment leaderboard",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "fixed infiltrator triggering supplement on enter mobile station",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed infiltrator interaction with side drill after kunai carrier thrown",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed beastmaster tentacle stretch on telepor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed kunai carrier auto throw when inside battle station",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "OTHER",
+     "items": [
+      {
+       "text": "updated localization and credits",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "updated loc credits",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Best Wishes,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "René",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 13,
+    "balance": 3,
+    "other": 14,
+    "ps5": 0
+   },
+   "headline": "infiltrator orchard + mushroom combo nerfed",
+   "keyChanges": [
+    "time based assignments down to 15% less time per player instead of 20% (multiplicative)",
+    "acid rain dow to 25% extra damage per player instead of 30% (multiplicative)",
+    "fixed assignment limitations sometimes affecting relic hunt runs"
+   ],
+   "sourceIds": [
+    "steam-1637320"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1637320/view/1832065502812414"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-07T15:01:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-1637320",
+      "checkedAt": "2026-12-15T03:24:24.276Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:24.276Z"
+  },
+  {
+   "id": "dome-keeper-200611@5.0.2",
+   "gameId": "dome-keeper-200611",
+   "displayName": "Patch 5.0.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-23T12:08:39.000Z",
+   "notes": [
+    {
+     "title": "Hey Keepers",
+     "items": [
+      {
+       "text": "Thank you for the continued stream of feedback and bug reports! We are still working hard to fix and improve what we can, and will continue to do so.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For this patch, apart from the bugfixes, we discovered that the game was overscaling difficulty quite a bit. That meant in some assignments the monsters were a bit crazy, and more importantly the rock hardness generally was too high in multiplayer. Together with the non-shared upgrades, this led to way slower gameplay than intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is much softer now and should feel like a way better progress, without the game outscaling your ability to dig.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Also please note that we provide patches early on the staging beta branch. There is no code required to access it. It was code-protected at first, so the first time you switch to the branch you probably need to re-install the game (don't ask me why, it's a Steam thing). It won't wipe your save.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "BALANCE",
+     "items": [
+      {
+       "text": "removed additional hardness of tiles scaling with the amount of players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "slightly reduced the monster modifiers on upside down assignment challenge mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "KEEPERS",
+     "items": [
+      {
+       "text": "catgoblins will now take resources out of kunai carriers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fixed catgoblins crashing the game in the loadout screen if summoned",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed catgoblins grabbing resources at an invalid distance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed kunai carrier eventually slowing and stopping when using rocket carrier supplement",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "CONTROLS",
+     "items": [
+      {
+       "text": "fixed some inputs only working on the first gamepad",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix infiltrator stuck in loadout start area if first entering a multiplayer game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix infiltrator multiple gamepad trigger jumps",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed beastmaster dropping carryables when using speed boost from mushroom farm, and separate impulse values for the type of drop held to pull stronger for slower carryables",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "BUGS",
+     "items": [
+      {
+       "text": "fix running regular assignments overriding challenge assignment progress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix terrible GPU artifacts (random textures / sprite sheets) on some integrated graphics.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix eggs being shredded when carried to the dome by Infiltrator (what an evil bug!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "kunai + sidedriller save file corruption fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "do not allow to remove all split",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "screen players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix MineralTrees assignment for multiplayer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed infiltrator entering tiles during rope retraction",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "properly position orchard Vine Canopy on both teams.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "don't show drop player button when there is only one player on a team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed crash when picking up seed after destroying its targetedTile",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Best Wishes,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "René",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 20,
+    "balance": 2,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "removed additional hardness of tiles scaling with the amount of players",
+   "keyChanges": [
+    "slightly reduced the monster modifiers on upside down assignment challenge mode",
+    "fixed catgoblins crashing the game in the loadout screen if summoned",
+    "fixed catgoblins grabbing resources at an invalid distance"
+   ],
+   "sourceIds": [
+    "steam-1637320"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1637320/view/1830797770232962"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-23T12:08:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-1637320",
+      "checkedAt": "2026-12-15T03:24:24.274Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:24.275Z"
+  },
+  {
+   "id": "dome-keeper-200611@5.0.1",
+   "gameId": "dome-keeper-200611",
+   "displayName": "Patch 5.0.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-16T11:58:13.000Z",
+   "notes": [
+    {
+     "title": "MULTIPLAYER",
+     "items": [
+      {
+       "text": "After joining a multiplayer session, the correct loadout will be loaded when going back to singleplayer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed that a temporary buff became permanent when rejoining a multiplayer session.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed players spawning in the wrong dome in Versus.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix goblins spawning Beastmaster players that aren't present when a save is continued.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix client side kunai resource shredding sometimes leaving a phantom resource.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix other players not seeing your drill animation on your last hit of the tile as keeper1 - which is of course worse when you can one hit the tile.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "New icon for the additional dome station upgrade.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New icons for the versus upgrades.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "BEASTMASTER",
+     "items": [
+      {
+       "text": "Improved catgoblin pathfinding. They should now be smarter when selecting which hole to enter the mine with.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Catgoblins now have much less impact on performance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Beastmaster should not drop the carried things anymore.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added more soundtracks for the Beastmaster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved the mining sounds for the Beastmaster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The carryables do not drop randomly anymore.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed the drill buff to be the intended faster speedup and improved it to shift to extra damage once a high speed is reached.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "INFILTRATOR",
+     "items": [
+      {
+       "text": "Fixed the Input for the Infiltrator, so that it now also is able to throw kunais even if you hold the throw action beforeaiming.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed jump triggering twice on right trigger use.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Mouse and twin-stick controls are now always on. This is the intended way to play but it was possible to have a configuration in the options with which this keeper was essentially broken.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The Infiltrator will not pick up bundled resources that are still flying nicely.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed interaction with the sidedriller so that it properly locks into a single row.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved the Infiltator sounds for multiplayer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed Infiltrator falling through the ground or being stuck in the dome wall in certain versus mode configurations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "OTHER",
+     "items": [
+      {
+       "text": "Fixed the Iron Worms to properly attach to iron tiles from all directions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed the global input settings. Input settings are now individual for each keeper. This was optional before, but allowed too much bad configurations and the defaults were not good anyway.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the engine build on windows to prevent certain crashes during Steam instability or when exiting the game.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed a destruction race condition that resulted in a crash on exit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the autonomous weapon received from guild rewards and run modifier and also included the Buzzsaw to be affected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Hide buff visuals when inside the dome.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved Engineer carry lines for the Tesla Dome.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reduced shake duration on dome landing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The tutorial videos for the Infiltrator are now in correct order",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated localization",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed vignette, especially for the darkness assignment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Your camera will not shake anymore if another keeper is mining close to you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "With this patch out, we are already working on the next one. Key things we are looking into right now is erroneous cheat detection, more performance optimization as well as the graphical glitches that happen on some hardware.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Team Dome Keeper",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 7,
+    "fixed": 13,
+    "balance": 1,
+    "other": 13,
+    "ps5": 0
+   },
+   "headline": "Added more soundtracks for the Beastmaster",
+   "keyChanges": [
+    "Improved the mining sounds for the Beastmaster",
+    "Improved the Infiltator sounds for multiplayer",
+    "Improved Engineer carry lines for the Tesla Dome"
+   ],
+   "sourceIds": [
+    "steam-1637320"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1637320/view/1830163047257223"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-16T11:58:13.000Z",
+      "verification": "official",
+      "sourceId": "steam-1637320",
+      "checkedAt": "2026-12-15T03:24:24.273Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:24.273Z"
+  }
+ ],
+ "issues": []
+}

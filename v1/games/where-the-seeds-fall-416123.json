@@ -1,0 +1,184 @@
+{
+ "game": {
+  "id": "where-the-seeds-fall-416123",
+  "igdbId": 416123,
+  "name": "Where the Seeds Fall",
+  "cover": {
+   "imageId": "coctkd",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coctkd.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar6olz",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar6olz.jpg"
+  },
+  "ps5Release": "2026-11-05",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "where-the-seeds-fall-416123@1.0.2",
+   "gameId": "where-the-seeds-fall-416123",
+   "displayName": "Update 1.0.2",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-07T03:07:56.000Z",
+   "notes": [
+    {
+     "title": "Version Display",
+     "items": [
+      {
+       "text": "Upon upgrading the game, the version number (Ver 1.0.2) will now be displayed on the title screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Game Balance Adjustments and Improvements",
+     "items": [
+      {
+       "text": "Adjusted deceleration when stopping while running.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted deceleration when stopping upon landing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted how flower buds are held and camera behavior when throwing one.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted camera behavior when performing Flower Dives.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Improved visibility of flower blossoms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted energy consumption when gliding.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced screen blackout duration after falling off the World Tree.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue where the protagonist would sometimes move in the opposite direction when sliding down.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed other minor issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "- Deceleration Adjustments",
+     "items": [
+      {
+       "text": "When releasing the directional input (returning to neutral) while running or landing, the player keeps moving with their existing momentum while slowing down. This update adjusts the rate at which the player decelerates. To preserve the tension of anticipating momentum near platform edges, movement inertia has been kept in place.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "- Flower Bud Adjustments",
+     "items": [
+      {
+       "text": "When holding a flower bud, its tip now aligns with the center of the player's body. When thrown, it flies in the direction the tip is pointing. The camera angle during throws has also been adjusted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 9,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Adjusted deceleration when stopping while running",
+   "keyChanges": [
+    "Adjusted deceleration when stopping upon landing",
+    "Adjusted how flower buds are held and camera behavior when throwing one",
+    "Adjusted camera behavior when performing Flower Dives"
+   ],
+   "sourceIds": [
+    "steam-4139580"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4139580/view/1851095567585964"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-07T03:07:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-4139580",
+      "checkedAt": "2026-12-07T07:23:51.126Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-07T03:07:56.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-4139580",
+      "checkedAt": "2026-12-07T07:23:51.142Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-07T03:07:56.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-07T07:23:51.140Z"
+  }
+ ],
+ "issues": []
+}

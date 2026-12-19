@@ -1,0 +1,520 @@
+{
+ "game": {
+  "id": "archons-283933",
+  "igdbId": 283933,
+  "name": "Archons",
+  "cover": {
+   "imageId": "co8ta0",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8ta0.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar75e9",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar75e9.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "archons-283933@post-2025-06-08",
+   "gameId": "archons-283933",
+   "displayName": "Achievement bug fix",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-06-08T19:45:16.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "* Fixed some Achievements not unlocking correctly for some players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed some Achievements not unlocking correctly for some players",
+   "sourceIds": [
+    "steam-2779570"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2779570/view/1801617199499819"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-08T19:45:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-2779570",
+      "checkedAt": "2026-12-15T03:24:16.372Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:16.372Z"
+  },
+  {
+   "id": "archons-283933@patch-2025-06-06",
+   "gameId": "archons-283933",
+   "displayName": "Small patch",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-06-06T06:04:02.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "* Visual tweaks to ice level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "* Fixed russian language not showing correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "* Fixed 'Retry', not resetting some values correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "* Fixed 'Unstoppable' achievement not unlocking for some players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "* Fixed health amount sometimes not show up correctly in the sacrifice menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "* Fixed 'Sawblade' ability sometimes getting stuck on geometry",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "* Fixed 'Isolate' ability being able to target health orbs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 6,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed russian language not showing correctly",
+   "keyChanges": [
+    "Fixed 'Retry', not resetting some values correctly",
+    "Fixed 'Unstoppable' achievement not unlocking for some players",
+    "Fixed 'Sawblade' ability sometimes getting stuck on geometry"
+   ],
+   "sourceIds": [
+    "steam-2779570"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2779570/view/1801617199415411"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-06T06:04:02.000Z",
+      "verification": "official",
+      "sourceId": "steam-2779570",
+      "checkedAt": "2026-12-15T03:24:16.367Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:16.367Z"
+  },
+  {
+   "id": "archons-283933@post-2025-06-03",
+   "gameId": "archons-283933",
+   "displayName": "Ice Level Bug",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-06-03T18:51:05.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "* Fixed ice level not appearing for all users",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed ice level not appearing for all users",
+   "sourceIds": [
+    "steam-2779570"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2779570/view/1800991756481716"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-03T18:51:05.000Z",
+      "verification": "official",
+      "sourceId": "steam-2779570",
+      "checkedAt": "2026-12-15T03:24:16.366Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:16.366Z"
+  },
+  {
+   "id": "archons-283933@major-2025-06-03",
+   "gameId": "archons-283933",
+   "displayName": "Check out our new free update and ICE Level!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-06-03T13:04:48.000Z",
+   "notes": [
+    {
+     "title": "Hi folks,",
+     "items": [
+      {
+       "text": "We just launched our latest free update including a new endless level!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Endless Ice Level",
+     "items": [
+      {
+       "text": "The level includes the regular waves of enemies, but also adds bulky special enemies generating persistent ice stains that build up over time, gradually turning the map into an icy deathtrap. Kill them before they generate too much of it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Luckily, there are rewards in the form of in-game cosmetic items waiting for those that manage to survive long enough. It’s a pretty tricky one!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Change Log",
+     "items": [
+      {
+       "text": "Ice level added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New rewards added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Minor performance and visual updates",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Music DLC",
+     "items": [
+      {
+       "text": "The Archons Original soundtrack by Oliver Orand is now also available to buy separately on Steam. Find it here:",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Minor performance and visual updates",
+   "keyChanges": [
+    "Luckily, there are rewards in the form of in-game cosmetic items waiting for those that manage to survive long enough. It’s a pretty tricky…",
+    "The level includes the regular waves of enemies, but also adds bulky special enemies generating persistent ice stains that build up over…"
+   ],
+   "sourceIds": [
+    "steam-2779570"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2779570/view/1800991756473527"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-03T13:04:48.000Z",
+      "verification": "official",
+      "sourceId": "steam-2779570",
+      "checkedAt": "2026-12-15T03:24:16.365Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:16.365Z"
+  },
+  {
+   "id": "archons-283933@post-2024-12-25",
+   "gameId": "archons-283933",
+   "displayName": "framerate limit",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-12-25T15:35:46.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "* added framerate limit settings to graphics settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "added framerate limit settings to graphics settings",
+   "sourceIds": [
+    "steam-2779570"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2779570/view/1786573930818486"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-25T15:35:46.000Z",
+      "verification": "official",
+      "sourceId": "steam-2779570",
+      "checkedAt": "2026-12-15T03:24:16.363Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:16.363Z"
+  },
+  {
+   "id": "archons-283933@1.1",
+   "gameId": "archons-283933",
+   "displayName": "Patch 1.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-12-24T08:50:51.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "* General performance updates",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "* Fixed a load / save game issue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "* Fixed a level up issue in endless mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "* Added missing localization strings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "* Increased resource window size",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 2,
+    "balance": 1,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Increased resource window size",
+   "keyChanges": [
+    "Fixed a load / save game issue",
+    "Fixed a level up issue in endless mode",
+    "Added missing localization strings"
+   ],
+   "sourceIds": [
+    "steam-2779570"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2779570/view/1786573930777781"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-24T08:50:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-2779570",
+      "checkedAt": "2026-12-15T03:24:16.362Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:16.362Z"
+  },
+  {
+   "id": "archons-283933@post-2024-12-10",
+   "gameId": "archons-283933",
+   "displayName": "Crash fix",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-12-10T20:58:38.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "* Fixed crash when opening a coop file",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed crash when opening a coop file",
+   "sourceIds": [
+    "steam-2779570"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2779570/view/1785321795778147"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-10T20:58:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-2779570",
+      "checkedAt": "2026-12-15T03:24:16.361Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:16.361Z"
+  }
+ ],
+ "issues": []
+}

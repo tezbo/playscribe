@@ -1,0 +1,584 @@
+{
+ "game": {
+  "id": "tattoo-tycoon-312271",
+  "igdbId": 312271,
+  "name": "Tattoo Tycoon",
+  "cover": {
+   "imageId": "coaoxr",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaoxr.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar32rr",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar32rr.jpg"
+  },
+  "ps5Release": "2025-10-24",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "tattoo-tycoon-312271@1.0.6.9504",
+   "gameId": "tattoo-tycoon-312271",
+   "displayName": "Patch 1.0.6.9504",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-08T14:18:20.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Added \"-nocontroller\" launch option to deactivate controller input completely.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Modified Graveyard paths to improve navigation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Added \"-nocontroller\" launch option to deactivate controller input completely",
+   "keyChanges": [
+    "Modified Graveyard paths to improve navigation"
+   ],
+   "sourceIds": [
+    "steam-2375260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2375260/view/1842846814455796"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-08T14:18:20.000Z",
+      "verification": "official",
+      "sourceId": "steam-2375260",
+      "checkedAt": "2026-12-15T03:24:47.425Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-08T14:18:20.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2375260",
+      "checkedAt": "2026-12-15T03:24:47.425Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-08T14:18:20.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.425Z"
+  },
+  {
+   "id": "tattoo-tycoon-312271@1.0.6.9499",
+   "gameId": "tattoo-tycoon-312271",
+   "displayName": "Patch 1.0.6.9499",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-06T12:59:22.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed keyboard remapping not working for camera movement (WASD).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-2375260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2375260/view/1832065502808805"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-06T12:59:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-2375260",
+      "checkedAt": "2026-12-15T03:24:47.424Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-06T12:59:22.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2375260",
+      "checkedAt": "2026-12-15T03:24:47.424Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-06T12:59:22.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.424Z"
+  },
+  {
+   "id": "tattoo-tycoon-312271@1.0.5.9496",
+   "gameId": "tattoo-tycoon-312271",
+   "displayName": "Patch 1.0.5.9496",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-01-19T16:15:19.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed widescreen layouts wider than 21:9 cutting off certain important UI elements.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed tattoo minigame ending in a black screen when you have already finished the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed potential progression blocker in last Downtown quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed tattoo minigame ending in a black screen when you have already finished the game",
+   "keyChanges": [
+    "Fixed potential progression blocker in last Downtown quest"
+   ],
+   "sourceIds": [
+    "steam-2375260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2375260/view/1821922921821572"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-01-19T16:15:19.000Z",
+      "verification": "official",
+      "sourceId": "steam-2375260",
+      "checkedAt": "2026-12-15T03:24:47.423Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-01-19T16:15:19.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2375260",
+      "checkedAt": "2026-12-15T03:24:47.423Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-01-19T16:15:19.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.423Z"
+  },
+  {
+   "id": "tattoo-tycoon-312271@1.0.4.9492",
+   "gameId": "tattoo-tycoon-312271",
+   "displayName": "Patch 1.0.4.9492",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-15T14:15:47.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed an issue where some voicelines could be skipped when playing with unlimited framerate and without VSYNC.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed button prompts to close consultation and tattoo result screens being cut off.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed white flash during booster opening not disappearing when clicking in the exact moment it appears, hiding the stencils you get.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where some voicelines could be skipped when playing with unlimited framerate and…",
+   "keyChanges": [
+    "Fixed white flash during booster opening not disappearing when clicking in the exact moment it appears, hiding the stencils you get",
+    "Fixed button prompts to close consultation and tattoo result screens being cut off"
+   ],
+   "sourceIds": [
+    "steam-2375260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2375260/view/1818752592133050"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-15T14:15:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-2375260",
+      "checkedAt": "2026-12-15T03:24:47.422Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-15T14:15:47.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2375260",
+      "checkedAt": "2026-12-15T03:24:47.422Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-12-15T14:15:47.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.422Z"
+  },
+  {
+   "id": "tattoo-tycoon-312271@1.0.4.9491",
+   "gameId": "tattoo-tycoon-312271",
+   "displayName": "Patch 1.0.4.9491",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-25T13:57:16.000Z",
+   "notes": [
+    {
+     "title": "Patch 1.0.4.9491 contains the following changes/bugfixes",
+     "items": [
+      {
+       "text": "Fixed Reginald dialog in the \"Bold\" quest not triggering correctly when a day has passed since the quest started.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Fortune Teller not working correctly and getting all costumers stuck that want to interact with it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reduced Fortune Teller repair costs to $5 per charge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fortune Teller now only has two charges, but only loses them with a 5% chance after each use.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a softlock that could occur when you open the character editor at the same time as going home.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Increased size of very small texts to make them easier to read on Steam Deck.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 5,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Reduced Fortune Teller repair costs to $5 per charge",
+   "keyChanges": [
+    "Fortune Teller now only has two charges, but only loses them with a 5% chance after each use",
+    "Fixed a softlock that could occur when you open the character editor at the same time as going home",
+    "Fixed Reginald dialog in the \"Bold\" quest not triggering correctly when a day has passed since the quest started"
+   ],
+   "sourceIds": [
+    "steam-2375260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2375260/view/1816849002023537"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-25T13:57:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-2375260",
+      "checkedAt": "2026-12-15T03:24:47.421Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-25T13:57:16.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2375260",
+      "checkedAt": "2026-12-15T03:24:47.422Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-11-25T13:57:16.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.422Z"
+  },
+  {
+   "id": "tattoo-tycoon-312271@1.0.2.9476",
+   "gameId": "tattoo-tycoon-312271",
+   "displayName": "Patch 1.0.2.9476",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-05T16:13:17.000Z",
+   "notes": [
+    {
+     "title": "Patch 1.0.2.9476 contains the following changes/bugfixes",
+     "items": [
+      {
+       "text": "Reduced requirement for Tattoo Master achievement from 1000 to 250.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Assigning staff now also works by clicking on the workstation itself instead of just clicking on the arrow above.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed number of legendary tattoos for Convention Center requirement only being increased if consultation AND tattooing was done manually.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed blocked parlor buff slot when upgrading a parlor to 3 stars while its 2 star buff is active.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a potential softlock in the Convention Center 1 star upgrade.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed not being able to remove tattoos from the player character.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed duplicate tutorial text for decoration rating.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added Localization Coordination role to credits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We also added Steam Community Items (Badges, Trading Cards, Emoticons, Backgrounds)!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 9,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Reduced requirement for Tattoo Master achievement from 1000 to 250",
+   "keyChanges": [
+    "Fixed blocked parlor buff slot when upgrading a parlor to 3 stars while its 2 star buff is active",
+    "Fixed a potential softlock in the Convention Center 1 star upgrade",
+    "Fixed not being able to remove tattoos from the player character"
+   ],
+   "sourceIds": [
+    "steam-2375260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2375260/view/1815580768232737"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-05T16:13:17.000Z",
+      "verification": "official",
+      "sourceId": "steam-2375260",
+      "checkedAt": "2026-12-15T03:24:47.420Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-05T16:13:17.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2375260",
+      "checkedAt": "2026-12-15T03:24:47.421Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-11-05T16:13:17.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.421Z"
+  }
+ ],
+ "issues": []
+}

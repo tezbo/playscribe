@@ -1,0 +1,154 @@
+{
+ "game": {
+  "id": "the-dark-queen-of-mortholme-325202",
+  "igdbId": 325202,
+  "name": "The Dark Queen of Mortholme",
+  "cover": {
+   "imageId": "co9ck1",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9ck1.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar40si",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar40si.jpg"
+  },
+  "ps5Release": "2026-12-03",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "the-dark-queen-of-mortholme-325202@post-2026-09-09",
+   "gameId": "the-dark-queen-of-mortholme-325202",
+   "displayName": "NVIDIA Driver Slowdown [Bug Fix]",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-09-09T19:52:33.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Some players were reporting slowdowns near the end of the game. This ended up being an NVIDIA driver issue. As a result, we switched the default renderer from GL Compatibility to Forward+ to resolve rendering and crash issues caused by recent NVIDIA driver updates.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-3587610"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3587610/view/1843481262690266"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-09T19:52:33.000Z",
+      "verification": "official",
+      "sourceId": "steam-3587610",
+      "checkedAt": "2026-12-03T00:23:52.414Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T00:23:52.414Z"
+  },
+  {
+   "id": "the-dark-queen-of-mortholme-325202@post-2025-10-22",
+   "gameId": "the-dark-queen-of-mortholme-325202",
+   "displayName": "The Dark Queen gets Native Linux Support",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-10-22T13:35:13.000Z",
+   "notes": [
+    {
+     "title": "CITIZENS OF MORTHOLME",
+     "items": [
+      {
+       "text": "In my quest for complete GAMES STOREFRONT SATURATION, I am now informing you that you can gaze upon my spectral form on not only Windows, but Linux.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "I am told that you are looking forward to seeing my powers on display on Mac.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "That is coming.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For now, however, please enjoy the Linux build.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "I am told that you are looking forward to seeing my powers on display on Mac",
+   "sourceIds": [
+    "steam-3587610"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3587610/view/1814309641411478"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-22T13:35:13.000Z",
+      "verification": "official",
+      "sourceId": "steam-3587610",
+      "checkedAt": "2026-12-03T00:23:52.412Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T00:23:52.412Z"
+  }
+ ],
+ "issues": []
+}

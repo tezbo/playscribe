@@ -1,0 +1,515 @@
+{
+ "game": {
+  "id": "autobahn-police-simulator-4-413250",
+  "igdbId": 413250,
+  "name": "Autobahn Police Simulator 4",
+  "cover": {
+   "imageId": "cocobo",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocobo.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar6tm4",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar6tm4.jpg"
+  },
+  "ps5Release": "2026-11-12",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "autobahn-police-simulator-4-413250@6",
+   "gameId": "autobahn-police-simulator-4-413250",
+   "displayName": "Update 6",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-15T16:00:26.000Z",
+   "notes": [
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Vehicle Repair: Added a new \"Repair Vehicle\" option to the garage menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Language Selection: Added the ability to manually select the game's language in the settings. If the game launches in a different language than expected, especially on Steam, you can now select your preferred language directly.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "FPS Limit: Added an FPS limit option for PC players.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Display Settings: Added brightness and color blindness accessibility options.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Keybindings: Added the ability to customize keyboard controls.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Input Hints: Added live input hints for interactions, the radial menu, and focus view.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Crash Reporting: Added an option to send crash reports to the development team if the application crashes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "System Compatibility: Added a startup check to verify that the system supports Nanite rendering. The game will not launch on systems that do not meet this requirement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Steam Integration: Improved the startup process to ensure the game always launches correctly through Steam.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay Improvements",
+     "items": [
+      {
+       "text": "Procedural Missions: Changing shifts or the time of day now correctly refreshes the available procedural missions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Traffic Stops & Car Chases: Both activities are now handled as proper missions, displaying their specific objectives in the user interface.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Traffic Stop Evaluation: Added a skip/close button to the evaluation screen. The evaluation no longer closes automatically.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Partner AI: Improved the partner's pathfinding behavior.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "NPC Interactions: Improved the process of NPC vehicles pulling over during police interactions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Vehicle Damage: Fixed an issue where disabling vehicle damage allowed players to clip into vehicles and push them around.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Interactions: Fixed an issue that could prevent players from interacting with objects multiple times while an interactor was active.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "NPC Animations: Fixed an issue where NPCs using their phones sometimes appeared without holding a phone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Vehicles & Traffic",
+     "items": [
+      {
+       "text": "Traffic AI: Improved NPC driving behavior. Vehicles are now less likely to obstruct players by entering their highway lane.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Lane Changes: Improved traffic AI decision-making when changing lanes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Vehicle Collisions: Improved the behavior of vehicle bumpers during collisions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Vehicle Windows: Fixed an issue where dirty windows on traffic vehicles became clean when starting a car chase or traffic stop.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Emergency Equipment: Fixed an issue where the vehicle UI did not correctly display the current siren and emergency light modes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Traffic Lights: Fixed invisible traffic lights in Waldbruck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Pedestrian Crossings: Fixed pedestrian crossing lights incorrectly displaying vehicle traffic light phases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Dangerous Games",
+     "items": [
+      {
+       "text": "Corrected the positioning of ambulance and firefighter vehicles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where a firefighter appeared to be holding an invisible fire extinguisher.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Ready for Anything",
+     "items": [
+      {
+       "text": "Fixed an issue that prevented players from completing the mission with vehicles other than the standard patrol car.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Slippery Puzzle",
+     "items": [
+      {
+       "text": "Fixed several issues in the mission logic that could prevent subsequent objectives from being triggered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The player now starts at a fixed position after arriving at the accident scene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Mountain Accident near Waldbruck",
+     "items": [
+      {
+       "text": "Fixed an issue where one of the vehicles could occasionally spawn partially on a guardrail.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "First Aid Missions",
+     "items": [
+      {
+       "text": "Improved the placement of personal belongings, such as bags and mobile phones, on the ground.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Illegal Garbage",
+     "items": [
+      {
+       "text": "Fixed an issue where optional garbage could spawn inside a house.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Navigation",
+     "items": [
+      {
+       "text": "Improved the continuity of navigation routes on the map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved navigation line rendering on both the main map and minimap.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The player's vehicle is now displayed on the map even when it is not currently being controlled by the player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Roads & Environment",
+     "items": [
+      {
+       "text": "Added a missing barrier segment to the highway divider.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjusted a sidewalk at one of the entrances to Waldbruck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Corrected the positioning of several Autobahn road signs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted two traffic lights near the Waldbruck police station that were positioned too low in the ground.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed grass appearing on roads near bridges.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed unnecessary concrete barriers from bridges.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed additional grass from highways.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed grass tufts from roads at various locations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed various landscape issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed an invisible collision object from a wooden structure at the castle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Lighting",
+     "items": [
+      {
+       "text": "Enabled the airport booth sign lighting during evening and nighttime.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Action Menu",
+     "items": [
+      {
+       "text": "Fixed an issue where mouse clicks could interact with background elements while the Action Menu was open.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an issue where the Action Menu could be opened during screen fade transitions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Action Menu could be opened during cutscenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Notebook",
+     "items": [
+      {
+       "text": "The minimap now automatically hides when the notebook is opened.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Long text entries now scroll automatically to prevent text overflow.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Settings",
+     "items": [
+      {
+       "text": "Improved the layout and visual appearance of the settings screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved the highlighting of selected options in settings with multiple values.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where opening a settings tab containing a slider could incorrectly register a settings change.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "General UI",
+     "items": [
+      {
+       "text": "Fixed incorrect highlighting on certain action buttons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed display issues with the Polish and French flags.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 23,
+    "fixed": 18,
+    "balance": 2,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "Display Settings: Added brightness and color blindness accessibility options",
+   "keyChanges": [
+    "Partner AI: Improved the partner's pathfinding behavior",
+    "NPC Interactions: Improved the process of NPC vehicles pulling over during police interactions",
+    "Lane Changes: Improved traffic AI decision-making when changing lanes"
+   ],
+   "sourceIds": [
+    "steam-4218970"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4218970/view/1851729137134085"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-15T16:00:26.000Z",
+      "verification": "official",
+      "sourceId": "steam-4218970",
+      "checkedAt": "2026-12-15T20:24:34.946Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-15T16:00:26.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-4218970",
+      "checkedAt": "2026-12-15T20:24:34.960Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-15T16:00:26.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T20:24:34.960Z"
+  }
+ ],
+ "issues": []
+}

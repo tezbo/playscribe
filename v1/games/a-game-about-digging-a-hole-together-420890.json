@@ -1,0 +1,622 @@
+{
+ "game": {
+  "id": "a-game-about-digging-a-hole-together-420890",
+  "igdbId": 420890,
+  "name": "A Game About Digging A Hole Together",
+  "cover": {
+   "imageId": "cod0sp",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cod0sp.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar6orc",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar6orc.jpg"
+  },
+  "ps5Release": "2026-12-04",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "a-game-about-digging-a-hole-together-420890@1.0.4",
+   "gameId": "a-game-about-digging-a-hole-together-420890",
+   "displayName": "Patch 1.0.4",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-18T20:00:12.000Z",
+   "notes": [
+    {
+     "title": "🛠️ Improvements",
+     "items": [
+      {
+       "text": "Xbox: Better game performance on Xbox.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "Smoother intro cutscene on Steam Deck thanks to a new loading order.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Moles and Archaeological Sets now show up more often. You can now collect all sets within three runs. 🦴",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New tutorial posters on the board! They explain the Radar, which tool works best on which soil, the Sticky Steps, and how to share items and money with your friends.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🐞 Bug Fixes",
+     "items": [
+      {
+       "text": "Missing keys: We added a failsafe. If a key doesn't spawn correctly, you'll now get it anyway. 🔑",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Achievements like \"Collector\" now unlock in multiplayer too.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Achievements now unlock on the Epic Games Store.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "PS5: We submitted a fix for the progress saving issue on PS5.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed",
+       "platforms": [
+        "ps5"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "⚠️ Known Issues",
+     "items": [
+      {
+       "text": "Xbox: Some players still lose progress on Xbox. Some save files get too big for the system to save them. More on this below.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "Depending on your connection and Steam Deck firmware, the game can sometimes disconnect.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "💾 About saving on Xbox",
+     "items": [
+      {
+       "text": "We know how frustrating it is to lose hours of digging, and we're sorry. This one is tricky. We need to fix it without breaking anyone's existing saves or progress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "The team has built a new save system and is testing it internally right now. The first results look promising. We hope to release a fix next week, but we can't promise it yet. We want to be sure it works before we ship it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "🎮 About crossplay with Nintendo Switch 2",
+     "items": [
+      {
+       "text": "Crossplay with Switch 2 players doesn't work right now, because the Switch 2 version is on a different game version than the other platforms. Patches always take a lot longer to get approved on Nintendo than on other platforms. We're sorry, and we'll bring the Switch 2 version up to date as soon as we can.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "💛 Thank you!",
+     "items": [
+      {
+       "text": "What a launch month! Thank you to every single one of you who dug with us this year.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A special thanks to everyone who sent us bug reports, save files and logs. Many of the fixes in this update only exist because you took the time to tell us what went wrong. Please keep them coming, even if a bug is already known. It helps us see how often it happens and what to fix first: Report a bug",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We also read every review. If you're enjoying the game, a Steam review helps us a lot. And if something bugs you, tell us there too. We're listening. 💛",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "📖 Questions? Check out our FAQ and help center.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Happy digging,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 3,
+    "balance": 0,
+    "other": 9,
+    "ps5": 1,
+    "topNew": [
+     "Xbox: Better game performance on Xbox.",
+     "Moles and Archaeological Sets now show up more often. You can now collect all sets within three runs. 🦴"
+    ]
+   },
+   "headline": "Xbox: Better game performance on Xbox",
+   "keyChanges": [
+    "Moles and Archaeological Sets now show up more often. You can now collect all sets within three runs. 🦴",
+    "New tutorial posters on the board! They explain the Radar, which tool works best on which soil, the Sticky Steps, and how to share items…",
+    "Missing keys: We added a failsafe. If a key doesn't spawn correctly, you'll now get it anyway. 🔑"
+   ],
+   "sourceIds": [
+    "steam-4018610"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4018610/view/1852363463738928"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-18T20:00:12.000Z",
+      "verification": "official",
+      "sourceId": "steam-4018610",
+      "checkedAt": "2026-12-19T03:24:31.983Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-18T20:00:12.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-4018610",
+      "checkedAt": "2026-12-19T03:24:32.000Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-18T20:00:12.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-19T03:24:32.000Z"
+  },
+  {
+   "id": "a-game-about-digging-a-hole-together-420890@major-2026-12-12",
+   "gameId": "a-game-about-digging-a-hole-together-420890",
+   "displayName": "Second Quick Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-12T02:17:05.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey Community,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've heard your feedback, and we know there's room for improvement. We're listening and actively working to make A Game About Digging A Hole Together a better experience for everyone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We're reading your reviews, comments and bug reports, and today's small patch addresses some of the issues we were able to tackle right away.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Patch Notes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased backpack capacity across all upgrade levels (3, 6, 12, 20, 30, 50, 75)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Improved jetpack synchronization in multiplayer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed a freezing issue related to autosaving",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made adjustments to Steam achievements",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added a Helpdesk link to make reporting bugs easier",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Some minor optimization improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Known Issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Crossplay with Nintendo Switch 2 players is currently unavailable. We're aware of the issue and are working to resolve it as soon as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is just a first step. We'll continue working on the game based on your feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you to everyone who has taken the time to share their feedback with us. We hear you, and we're working on it! :heart:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Happy digging,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 1,
+    "balance": 1,
+    "other": 10,
+    "ps5": 0
+   },
+   "headline": "Improved jetpack synchronization in multiplayer",
+   "keyChanges": [
+    "Added a Helpdesk link to make reporting bugs easier",
+    "Increased backpack capacity across all upgrade levels (3, 6, 12, 20, 30, 50, 75)",
+    "Fixed a freezing issue related to autosaving"
+   ],
+   "sourceIds": [
+    "steam-4018610"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4018610/view/1851729137121987"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-12T02:17:05.000Z",
+      "verification": "official",
+      "sourceId": "steam-4018610",
+      "checkedAt": "2026-12-12T03:24:48.280Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-12T02:17:05.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-4018610",
+      "checkedAt": "2026-12-12T03:24:48.282Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-12T02:17:05.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-12T03:24:48.282Z"
+  },
+  {
+   "id": "a-game-about-digging-a-hole-together-420890@major-2026-12-07",
+   "gameId": "a-game-about-digging-a-hole-together-420890",
+   "displayName": "A Game About Digging A Hole Together – First Quick Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-07T16:29:52.000Z",
+   "notes": [
+    {
+     "title": "Hey, fellow diggers! 🏖️",
+     "items": [
+      {
+       "text": "Our first update since launch is LIVE NOW! Thank you for grabbing your shovels, digging together and sharing your feedback with us.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've been busy making your underground adventures even smoother, with automatic saves, performance improvements, visual updates and a bunch of bug fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Here's what's new in A Game About Digging A Hole Together!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "💾 Save Game Improvements",
+     "items": [
+      {
+       "text": "Your game now automatically saves every 5 minutes. This feature can be disabled in the settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a save icon above the postcards to make save points easier to spot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed a potential crash when saving while the level was still loading.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🕹️ Gameplay & Performance",
+     "items": [
+      {
+       "text": "Improved Steam Deck performance.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Adjusted tool cooldowns to recover faster at first and more gradually towards the end.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Improved collision in buried structures, such as mineshafts, to better match their visual models.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated the Sticky Step model to make it look more like a step and less like a ladder.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "💥 Visual Improvements",
+     "items": [
+      {
+       "text": "Added new fuse particles, explosion effects and lighting to dynamite, making it easier to tell lit dynamite apart from dropped sticks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Water balloon particle effects now consistently appear for all players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🎥 Cutscene Improvements",
+     "items": [
+      {
+       "text": "Fixed lighting issues that caused some cutscenes to appear too dark.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Gameplay vignette effects are now hidden during cutscenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjusted the camera position in the intro cutscene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🔥 What's Next?",
+     "items": [
+      {
+       "text": "We're already working on another update planned for the coming days, so stay tuned!: Thank you for all your support since launch! Keep sharing your feedback and, most importantly, keep digging!: Happy digging, everyone! 🏖️",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 9,
+    "fixed": 0,
+    "balance": 1,
+    "other": 5,
+    "ps5": 0,
+    "topNew": [
+     "Your game now automatically saves every 5 minutes. This feature can be disabled in the settings.",
+     "Added a save icon above the postcards to make save points easier to spot.",
+     "Fixed a potential crash when saving while the level was still loading."
+    ]
+   },
+   "headline": "Your game now automatically saves every 5 minutes. This feature can be disabled in the settings",
+   "keyChanges": [
+    "Fixed a potential crash when saving while the level was still loading",
+    "Improved collision in buried structures, such as mineshafts, to better match their visual models",
+    "Water balloon particle effects now consistently appear for all players"
+   ],
+   "sourceIds": [
+    "steam-4018610"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4018610/view/1851095567588091"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-07T16:29:52.000Z",
+      "verification": "official",
+      "sourceId": "steam-4018610",
+      "checkedAt": "2026-12-07T21:24:16.810Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-07T16:29:52.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-4018610",
+      "checkedAt": "2026-12-07T21:24:16.824Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-07T16:29:52.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-07T21:24:16.824Z"
+  }
+ ],
+ "issues": [
+  {
+   "id": "2abe754b5344",
+   "text": "Xbox: Some players still lose progress on Xbox. Some save files get too big for the system to save them. More on this below.",
+   "status": "open",
+   "firstReleaseId": "a-game-about-digging-a-hole-together-420890@1.0.4"
+  }
+ ]
+}

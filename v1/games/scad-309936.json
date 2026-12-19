@@ -1,0 +1,445 @@
+{
+ "game": {
+  "id": "scad-309936",
+  "igdbId": 309936,
+  "name": "SCAD",
+  "cover": {
+   "imageId": "coc55n",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc55n.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar31ka",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar31ka.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "scad-309936@hotfix-2026-11-18",
+   "gameId": "scad-309936",
+   "displayName": "Hotfix: Collision/hit box of trees and some others fixed",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-18T15:38:23.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Trees and some other collisions (hit boxes) gitches have been fixed. Sorry for the inconvenience!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "NAISU",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Trees and some other collisions (hit boxes) gitches have been fixed. Sorry for the inconvenience!",
+   "sourceIds": [
+    "steam-2854620"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2854620/view/1849827110424707"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-18T15:38:23.000Z",
+      "verification": "official",
+      "sourceId": "steam-2854620",
+      "checkedAt": "2026-12-02T16:25:10.353Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:10.353Z"
+  },
+  {
+   "id": "scad-309936@0.9.1",
+   "gameId": "scad-309936",
+   "displayName": "Update 0.9.1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-13T08:58:42.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’re getting ready for SCAD’s full release! As we work toward leaving Early Access, this update brings a major balance pass, Zombie Altar encounters, and improvements across combat, visuals, and sound.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Here’s what’s changed",
+     "items": [
+      {
+       "text": "Added Zombie Altar encounters with enemy waves and bonus loot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Rebalanced the economy, item prices, resource drops, and difficulty.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted boss health to better match player damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed Tower Defense loot drops, turret availability, and leftover enemies preventing completion.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed difficulty scaling incorrectly counting unequipped weapons and applying to uncleared levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved enemy pathfinding and targeting, including a fix for monsters attacking empty space.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved Zombie Friend movement and combat behavior. Shaman zombies can now buff special enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved boss introductions and animations, including Kraken animations and Nemesis’s death sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated expedition results, salvage, Tower Defense, and save slot interfaces.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added and updated sound effects for hovercrafts, helicopters, bosses, and abilities.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed skill card selection getting stuck when multiple selections overlap, alongside card animation issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed scientists not appearing in the bar at later progression stages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed altar loot spawning, level object spawning, and a Nemesis tutorial error.: Thank you for playing and sharing your feedback! Keep sending us your reports and suggestions.: NAISU",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 5,
+    "balance": 2,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Added Zombie Altar encounters with enemy waves and bonus loot",
+   "keyChanges": [
+    "Improved enemy pathfinding and targeting, including a fix for monsters attacking empty space",
+    "Improved Zombie Friend movement and combat behavior. Shaman zombies can now buff special enemies",
+    "Added and updated sound effects for hovercrafts, helicopters, bosses, and abilities"
+   ],
+   "sourceIds": [
+    "steam-2854620"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2854620/view/1849192144186389"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-13T08:58:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-2854620",
+      "checkedAt": "2026-12-02T16:25:10.352Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:10.352Z"
+  },
+  {
+   "id": "scad-309936@0.8.7",
+   "gameId": "scad-309936",
+   "displayName": "Update 0.8.7",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-01T13:06:47.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We continue to move as in our road map. Here are the improvements in this v.0.8.7 patch:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tower defense mode overhauled, Tower Defense maps updated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "General improvements to zombie spawns across all modes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Harder difficulty modes now increase loot drops",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Objective tree bugs fixed and renewed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Selected turrets appearing in wrong order on hovercraft fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A few no-name cards have names now",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some Chinese font characters overlapping fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "Tower defense mode overhauled, Tower Defense maps updated",
+   "keyChanges": [
+    "General improvements to zombie spawns across all modes",
+    "Harder difficulty modes now increase loot drops",
+    "Objective tree bugs fixed and renewed"
+   ],
+   "sourceIds": [
+    "steam-2854620"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2854620/view/1842212951313355"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-01T13:06:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-2854620",
+      "checkedAt": "2026-12-02T16:25:10.351Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:10.351Z"
+  },
+  {
+   "id": "scad-309936@0.8.3",
+   "gameId": "scad-309936",
+   "displayName": "Update 0.8.3",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-12T12:14:33.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are moving according to our road map. Here are the improvements in this v.0.8.3 patch:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a one new level to the story mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Difficulty options (like: normal, hard, extreme)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More dynamic difficulty system",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various bug fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Chinese/Japanese/Korean localization",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Crew reroll and selling crews",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New updates are on the way!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "Added a one new level to the story mode",
+   "keyChanges": [
+    "New updates are on the way!",
+    "Difficulty options (like: normal, hard, extreme)",
+    "More dynamic difficulty system"
+   ],
+   "sourceIds": [
+    "steam-2854620"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2854620/view/1837955055361031"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-12T12:14:33.000Z",
+      "verification": "official",
+      "sourceId": "steam-2854620",
+      "checkedAt": "2026-12-02T16:25:10.350Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:10.350Z"
+  }
+ ],
+ "issues": []
+}

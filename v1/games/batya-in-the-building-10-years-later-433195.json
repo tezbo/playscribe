@@ -1,0 +1,121 @@
+{
+ "game": {
+  "id": "batya-in-the-building-10-years-later-433195",
+  "igdbId": 433195,
+  "name": "Batya in the Building: 10 Years Later",
+  "cover": {
+   "imageId": "codv83",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/codv83.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar75x3",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar75x3.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "batya-in-the-building-10-years-later-433195@1.01",
+   "gameId": "batya-in-the-building-10-years-later-433195",
+   "displayName": "Update 1.01",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-11-19T15:00:28.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "changes the appearance of messages",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fixed bug that the quest menu didn't updated after returning from pause menu that was opened during dialogue typing effect in hidden object mini-game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "added attempts to minigames Shooter and Platformer. After 3 defeats you can give up and continue with reading (without achievements)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "fixed focus problem on yes-no button when offering minigame second time after positively chosen previous offer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "added throbber to end game screen in platformer ahd shooter minigames",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 2,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "added throbber to end game screen in platformer ahd shooter minigames",
+   "keyChanges": [
+    "added attempts to minigames Shooter and Platformer. After 3 defeats you can give up and continue with reading (without achievements)",
+    "changes the appearance of messages",
+    "fixed bug that the quest menu didn't updated after returning from pause menu that was opened during dialogue typing effect in hidden object…"
+   ],
+   "sourceIds": [
+    "steam-2836670"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2836670/view/1849827110428688"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-19T15:00:28.000Z",
+      "verification": "official",
+      "sourceId": "steam-2836670",
+      "checkedAt": "2026-12-15T03:24:17.514Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-19T15:00:28.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2836670",
+      "checkedAt": "2026-12-15T03:24:17.514Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-19T15:00:28.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:17.514Z"
+  }
+ ],
+ "issues": []
+}

@@ -1,0 +1,2667 @@
+{
+ "game": {
+  "id": "pizza-slice-370982",
+  "igdbId": 370982,
+  "name": "Pizza Slice",
+  "cover": {
+   "imageId": "coalk4",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coalk4.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar4ccp",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar4ccp.jpg"
+  },
+  "ps5Release": "2026-12-08",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "pizza-slice-370982@major-2026-11-30",
+   "gameId": "pizza-slice-370982",
+   "displayName": "Oven Ready Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-30T13:06:34.000Z",
+   "notes": [
+    {
+     "title": "Ciao Chefs!",
+     "items": [
+      {
+       "text": "Thank you so much for your continued patience, feedback, and bug reports! Since the Rebaked Update, we’ve kept our sleeves rolled up and focused heavily on making your kitchen runs smoother, safer, and much more reliable—especially when cooking together in Co-op.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We also have some exciting news to share: Pizza Slice is coming to PlayStation 5 and Xbox Series X|S on December 8th!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5",
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "This update tackles connection stability, host-client synchronization, save file safety, and full gamepad navigation across the menus, alongside a long list of fixes for workstations, story events, and performance. Whether you're running a solo pizzeria or managing the dinner rush with a friend, everything should feel noticeably tighter and more responsive.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Let’s dive right into what’s new!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Co-op: Connection, Disconnections, and Pop-ups",
+     "items": [
+      {
+       "text": "Connection Issues & Host Disconnection: Added pop-up windows when the connection drops (allowing the host to save or exit to the menu) and when the host disconnects during gameplay (closing other windows so the client isn't stuck in a frozen game). Fixed cursor visibility, mouse click responsiveness, and button selection on these pop-ups.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Connection Monitoring & Messages: The game now actively monitors the connection with adjusted timers so brief stutters don't kick players out. Short connection messages (such as a player leaving) now appear one after another in one spot instead of overlapping.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lobby & Session Exits: Fixed screen reloading and session errors when exiting lobbies or the game. Loaded saves are now canceled upon leaving a lobby, and exiting the game while using workstations no longer causes errors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Server Regions: Disabled the Mainland China region in the server selector.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player Disconnect Handling: When a player leaves mid-game, their workstations are freed up, held items (peels, mops) are returned to their spots or counters (and stink bombs are removed), store carts are cleared without charging money so shops can close properly, and pending day-change requests are either completed or canceled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Co-op: Gameplay Synchronization",
+     "items": [
+      {
+       "text": "Finances, Purchases & Events: Calendar event cash, marketing campaigns, security guards, loans, bailouts, phone booth sabotage, and sanitary inspection results are now handled by the host so both players see the exact same amounts and results without double charges or duplicate loans. Shop purchases are verified by the host, preventing clients without enough money from buying items. Guarding against rival sabotage now works the same for both players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cleanliness & Spoilage: Spoilage for pizzas, containers, and ingredients is now synchronized between players. Floor stains cleaned by the client are properly removed for the host without briefly reappearing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Orders, Customers & Waitress: Order timers now properly pause for the client while customers eat or the waitress carries pizzas, and the waitress icon appears on order bubbles. Fixed clients receiving incorrect star ratings when multiple orders finish at once, missing custom pizza orders, and false Margherita entries in the menu. Synced customer eating animations, prevented pedestrians from appearing out of nowhere in front of the client, stopped doors from closing on leaving customers, and ensured customer speech bubbles don't duplicate or cause errors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Custom Pizzas: Set a limit of 15 custom pizzas in co-op, and fixed host pizza edits creating duplicates for the client when renamed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Workstations & Items: Enforced a one-player-per-workstation rule so players cannot use the same station at the same time or accidentally unlock a station the other player is still using. Fixed placing workstations, loading items on stations after joining, disappearing items, delayed ingredient appearances, and ingredient placement in ovens, on dough, in containers, and on topping tables. Improved sauce pouring, underbaked pizza syncing, oven timers, host cursor visibility when a client leaves the cutting board, client-held container visuals (hiding fake ingredient pieces and showing spoilage), second-player mop positioning, and dishwashing progress bar resets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Time, End Game & Endless Mode: Fixed time and day-number differences between players. Starting Endless mode after winning now begins the new day for both players at the same time, with updated waiting prompts. Exiting the victory screen now requires holding Esc. Disabled clicks on the Game Over screen after losing a session, and fixed issues when leaving a level during a cutscene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Calendar, Missions, and Story",
+     "items": [
+      {
+       "text": "Day 21: Fixed dirty plate counting, ensured stain-cleaning tasks appear in co-op, and fixed the fourth inspector appearing during the final inspection.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Calendar & Co-op Missions: Fixed recurring calendar events and co-op missions so they trigger properly instead of being skipped or reusing old progress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Events & Campaigns: Fixed time-freezing events (such as on Day 10) after loading a save, and prevented failed customer poisonings from blocking future story events after reloading. Fixed marketing campaign duration and Alfonso's looping animation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Tutorial: Prevented the tutorial from turning on when loading a co-op save and starting a new single-player game, fixed ingredient counting on pizzas after loading a save, and improved a prompt step.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Workstations and Pizza Preparation",
+     "items": [
+      {
+       "text": "Ingredients & Containers: Fixed removing toppings from pizzas, matched red onions to their respective orders, fixed red onion containers in co-op, and resolved errors when transferring contents from an empty container to another.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Workstations & Serving: Fixed visual errors on the dough station in single-player, fixed exiting workstations, and sped up unpacking workstations. Replaced the custom pizza creation button on the topping station with a prompt and improved how the station works. Drinks can now be added to an order by clicking a pizza on a separate plate, and drink orders match properly at the serving window. Fixed plate interaction areas, appearance, and sound errors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Saving and Loading",
+     "items": [
+      {
+       "text": "Save Safety & Functionality: Added safer saving on PC by saving to a temporary folder before replacing old saves to prevent lost or broken save files. Fixed manual saving when autosave is turned off, added an on-screen saving icon, and fixed container spoilage on shelves.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Loaded Game State: Fixed cheese, toppings, baked pizza visuals, and customer pizza states when loading a save. In co-op, saved pizza sauce and sauce can levels now load properly for the client. Fixed file errors when saving custom pizza photos, ensuring photos stay attached when pizzas are renamed and the cookbook updates after edits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "UI and Prompts",
+     "items": [
+      {
+       "text": "Menus & Windows: Improved the multiplayer menu, quick-access menu prompts, Greasy Pizza confrontation window, Alfonso window, and order receipt layout. Prevented the confrontation window from opening while the menu is open, and stopped the new game panel from appearing while loading a level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Tooltips & Counters: Updated prompts for Alfonso, day summaries, restaurant menus, hovered items/crates, clients, and tutorials. Package content tooltips now update live during unpacking (including for clients) and disappear when the box is gone. Fixed the money counter staying red when the amount doesn't change, added missing coin icons to the day summary, and updated pizza editing to show current profit margins and update menu appeal when prices change.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Settings & General UI: Fixed the settings window setup, added missing font characters for different languages, and fixed UI errors when exiting the game. The graphics resolution list now shows all resolutions supported by your system (including multi-monitor setups like NVIDIA Surround).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Controls and Navigation (Gamepad / Keyboard)",
+     "items": [
+      {
+       "text": "Gamepad & Input: Added full menu navigation using a gamepad and D-pad, reduced analog stick dead zones, moved the X action to the right trigger, fixed X/Y axis inversion translations, updated button prompt icons, and fixed the loading screen \"press any key\" prompt.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Menu Navigation & Gestures: Improved navigation in the restaurant customization menu (fixing a Day 4 bug and an inaccessible waitress panel), the settings menu for the second player in co-op, and dialogue button selection. Added cooldowns to customer gestures and prevented the \"more time\" gesture cooldown from carrying over to a customer's next visit.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Audio",
+     "items": [
+      {
+       "text": "Multiplayer & NPC Audio: Enabled and improved customer sounds for both players in co-op, stopped customer sounds from playing multiple times at once, and made the other player's footsteps audible based on distance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Optimization",
+     "items": [
+      {
+       "text": "Graphics & Performance: Optimized textures and UI icons to improve performance and loading times, removed unused Papa painting textures, stopped the game from rendering hidden objects, optimized lighting and shadows on streetlights and visual effects, and improved memory cleanup when changing levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Co-op Loading & Smoothness: Preloaded co-op files for smoother loading, optimized how object positions sync in multiplayer, and improved overall game code performance for cameras, dialogues, triggers, and object interactions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Stability",
+     "items": [
+      {
+       "text": "General Fixes: Improved how the game handles reused objects to prevent duplicates and errors, fixed errors when thrown items hit targets that disappear mid-air, fixed single-player shop loading, ensured customers sit straight on chairs, and prevented errors when a client finishes a task while the host has no active task.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We couldn’t have made it without you! Your patience, bug reports, and support keep the ovens burning—thank you so much for sticking with us!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 11,
+    "balance": 0,
+    "other": 16,
+    "ps5": 1
+   },
+   "headline": "Day 21: Fixed dirty plate counting, ensured stain-cleaning tasks appear in co-op, and fixed the…",
+   "keyChanges": [
+    "Calendar & Co-op Missions: Fixed recurring calendar events and co-op missions so they trigger properly instead of being skipped or reusing…",
+    "Tutorial: Prevented the tutorial from turning on when loading a co-op save and starting a new single-player game, fixed ingredient counting…",
+    "Let’s dive right into what’s new!"
+   ],
+   "sourceIds": [
+    "steam-1385290"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1385290/view/1850460852998884"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-30T13:06:34.000Z",
+      "verification": "official",
+      "sourceId": "steam-1385290",
+      "checkedAt": "2026-12-15T03:24:41.070Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:41.070Z"
+  },
+  {
+   "id": "pizza-slice-370982@major-2026-08-25",
+   "gameId": "pizza-slice-370982",
+   "displayName": "Rebaked Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-25T09:53:27.000Z",
+   "notes": [
+    {
+     "title": "Ciao Chefs!",
+     "items": [
+      {
+       "text": "Thank you for your patience and sorry we’ve been on the quiet side recently. Since the last update we’ve been hard at work digging deep into the game’s code and redoing a lot of it to finally resolve some glaring issues that made your experience “less than ideal”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game now works as was intended for the game’s initial launch and remains in a state that we’re finally happy with. We humbly recommend checking out the changes for yourselves. We hope you will have fun playing Pizza Slice!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ok, it’s time to get to the good stuff!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The changes made today should resolve all of the crashing, save file corrupting and day restart issues that could have happened previously in specific circumstances in the game. We’ve improved Co-Op gameplay on basically all possible fronts, making sure the experience is enjoyable, engaging and less frustrating. Single player has also seen some improvements, so whether it’s your first time launching the game or you’re here to give it a second chance - now’s the perfect opportunity to dive in!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "GLOBAL GAME CHANGES",
+     "items": [
+      {
+       "text": "Fixed the ‘Reset’ option for all Settings sections to restore default settings as intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved grabbing objects which are in boxes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where grabbing an unboxing item during the store box unboxing animation would break the interaction and lock the box.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Minor UI fixes across the entire game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved game reaction times when players interact with a work station - moving to a station should feel smoother now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed issues with UI scaling.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various game build stability issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various small issues occurring in very niche situations connected to saving and loading the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed small UI issues occurring in very niche situations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "A few headliners first",
+     "items": [
+      {
+       "text": "Fixed an issue where the game would not properly run events in co-op.Events would repeat the next day or proper events would not trigger at all in co-op.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where players could not see their gestures being displayed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with loading the game after a “Failed Mission” screen during the Turf War with Greasy’s. The game will no longer corrupt and load Day 01 of the war and will now properly load the save file to replay the failed mission.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where an angry customer could block other customers in the restaurant. This issue could softlock the game as the NPC would get stuck and not leave the restaurant.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues when loading the game with unfinished actions / quests having multiple completion steps. The game will now properly save and load the actual state of the quest. This includes all actions that count multiple items, like ingredients on a pizza or ingredients left in a container. The resolution fixes various issues with in-game events and softlocking of the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues where loading the game could result in skipping a quest and cutscene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added other player animations when working on a station.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue when in certain circumstances moving tools from the table would lock the slot for any other interactions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Disabled collisions between players for easier movement in the kitchen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved synchronization between the host and the guest - both players should now see all of the actions performed by the other player or by the game (e.g. unpacking of the box).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where the game would not freeze the time during certain events after loading the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where ingredients left on shelves would change placement after loading the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where a player could get stuck on the restaurant menu screen when a new pizza was added to the menu at the same time by another player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where a custom made pizza’s image would not properly display in the menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the sauce on a pizza could disappear after loading the game. Fixed various other small issues connected with saucing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the time would not freeze after 0:00 after loading the game that was saved after midnight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Day Summary Screen would not properly display the Bills paid section.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted some in-game texts and localization wording which could be confusing for players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed an issue when a cleaned stain would remain on screen, if the player was cleaning when standing on the stain.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue when sabotaging Greasy’s where a stink bomb could result in NPCs getting stuck in the door.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the slot machine could close before the player picked their reward.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the pizza peel could get permanently stuck for a player - could no longer be picked up if the game was saved when the player was holding it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the game would bill the player once again, if the game was saved after 19:00/07:00PM and loaded.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue in which the game would change the difficulty level to EASY after loading the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various localization and text issues in the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where emoticons of the restaurant’s clients would not display properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the particles emitting from ingredients scattered across the town would not display correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where ingredients could fall off from a pizza.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where ingredients would disappear visually from a pizza (they were still counted as being on the pizza).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues connected with picking ingredients from the pizza in the toppings station and putting them back in containers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues where an ingredient could be counted twice on a pizza.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the phone booth was available at the beginning of the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where opening the pause menu by one player would immediately pause the game for the second player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues caused when a player tried to kick out a customer before they even made an order.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues with NPCs floating above ground level when walking on the streets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the player could interact with game elements while the second player was still reading through a dialogue scene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where hiring a bodyguard would not prevent Greasy’s sabotage from happening.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed mixer’s VFX and SFX for the guest player when playing in co-op.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where loading the game on Day 13 would reset the whole kitchen for the players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the game would not properly count the number of washed dishes on Day 21.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where interacting with a work station with a pizza in hand would not put the pizza automatically on the station.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted the positioning of the upgraded fridge to not clip with other objects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed an issue where players in certain circumstances could see different ingredients available to buy in shops.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where in certain circumstances after loading the game all work stations would disappear.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the game could freeze after buying the juice machine for the kitchen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the waitress would not spawn after buying her station.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where a player could get stuck in a shop after it closed for the day.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added missing sound effects from the single player mode to the co-op mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "And again, a few headliners to kick things off",
+     "items": [
+      {
+       "text": "Fixed an issue where a pizza left on a counter or table was not saved after loading the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues occurring after loading the game, including pizza scoring problems of items left on work stations (dough left in the mixer, sauce on an uncooked pizza, etc.).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the tutorial events would not launch properly in Single Player if the player came back from a Multiplayer session first.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where in some circumstances the game would crash when buying additional tables for the restaurant.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where in some circumstances the player could not hire the waitress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the game could crash after expanding the restaurant with the waitress station.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the rat poison (object) and rat poison quest in Day 7 would disappear if the game was saved and loaded before completing the quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an interaction issue with a pizza left on the topping station, which had to be picked up first before being able to interact with it, after loading the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the game would not immediately count star progress during the “War with Greasy”",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Changed how the turf war with Greasy pizza counts the money objective - now the game counts how much money was earned that day only, previously it was balance based, meaning that the spent was deduced from earnings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where the statistics for the Turf War with Greasy’s could revert back to Day 01.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where an empty jar of pesto would disappear when left on the table or counter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where using pesto would not properly display the amount of pesto left in the jar.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the tutorial in Day 3 did not properly count ingredients added to the pizza.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues where the game would not allow creating a new custom pizza that shares the name with a previously created and deleted pizza.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where white mozzarella was invisible when trying to place it on the pizza in the toppings station.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a dialogue issue with poisoning the client. If the player doesn’t poison the client the sanitation check happening later will provide an alternative dialogue now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where zucchini placed on a pizza would immediately turn into an eggplant.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the phone booth could be completely locked out, if the player was interacting with it during a cutscene dialogue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where loading an autosave game state would instead load a manual save.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made rebalance changes for the Turf War against Greasy’s.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where the player could not create a manual save on Day 01.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where in some instances the ingredients stored in containers in the upgraded fridge would spoil on day change.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various issues connected to the juice machine.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where in certain circumstances the dough could survive outside of the fridge without spoiling to the next day.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues with key bindings - after changing the bindings the game should now display the new buttons correctly on tooltips.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an issue where in certain circumstances purchased drinks couldn’t be unpacked, leading to a game crash and save file corruption.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the juice machine would play out the animation of pouring drinks indefinitely until the player came to make a drink for the first time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Alfonso’s marketing animation could break, resulting in an animation loop of trying to pick the sign up and immediately dropping it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We couldn’t have made it without you! Your endless patience and words of support kept us going - we truly thank you for it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "See you at the table!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 74,
+    "balance": 2,
+    "other": 10,
+    "ps5": 0
+   },
+   "headline": "Improved grabbing objects which are in boxes",
+   "keyChanges": [
+    "Added other player animations when working on a station",
+    "Added missing sound effects from the single player mode to the co-op mode",
+    "Improved game reaction times when players interact with a work station - moving to a station should feel smoother now"
+   ],
+   "sourceIds": [
+    "steam-1385290"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1385290/view/1841579228677799"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-25T09:53:27.000Z",
+      "verification": "official",
+      "sourceId": "steam-1385290",
+      "checkedAt": "2026-12-15T03:24:41.068Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:41.068Z"
+  },
+  {
+   "id": "pizza-slice-370982@1.3.0",
+   "gameId": "pizza-slice-370982",
+   "displayName": "Patch 1.3.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-26T16:05:14.000Z",
+   "notes": [
+    {
+     "title": "Ciao Chefs!",
+     "items": [
+      {
+       "text": "We’re continuing to improve the game’s experience. Today we have a lot of fixes primarily focused on the co-op part of the game, including adjustments for a multitude of reported synchronization issues between the game’s host and guest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’re sorry for taking so much time in bringing you the update but we’re taking additional precautions and development steps to ensure all of the fixes, adjustments and improvements are working as intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As we promise to continue working on improving the game, we are aware some issues may still occur. If you ever find yourself in a situation in which starting a new day did not synchronise correctly between players in co-op mode, a simple reload of the last save file will most likely fix the issue for you. We’re continuing to pinpoint these problems and resolve them as fast as we can.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "GENERAL ADJUSTMENTS",
+     "items": [
+      {
+       "text": "Fixed Quick Match matchmaking issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Improved the global co-op event save system.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added second player animations while working at stations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Players are now hidden in Co-Op mode when overlapping with each other to prevent visual clipping.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed crashes occurring after loading a co-op save with the third table upgrade purchased.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed crashes occurring after loading a co-op save with the waitress window upgrade purchased.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed player detection issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced object flickering when players place items in co-op.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added safeguards against co-op interaction errors that could block gameplay when entering or leaving ingredient and sauce stations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed mop cleaning animations for both the host and guest in Co-Op mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed the upgraded oven visuals after loading a game for the guest in co-op mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "SYNCHRONIZATION ADJUSTMENTS",
+     "items": [
+      {
+       "text": "Improved synchronization and save support for co-op events.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Improved synchronization of game time and event progression in co-op.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed synchronization issues when placing pizzas, dough, and using pizza preparation stations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed synchronization of refrigerator door animations while unpacking groceries and when another player is nearby.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed an issue where the restaurant sign would desynchronize between open and closed states after loading a save.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed an issue where plates could desynchronize in co-op.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed an issue where an incorrect time would display for players after loading a co-op save.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Improved synchronization of refrigerator door animations in co-op.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "UI / UX",
+     "items": [
+      {
+       "text": "Added notification when an interaction is temporarily locked for clients during dialogue events started by the host.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed the loading notification on the dough state in co-op.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added confirmation step requiring other player's response before changing the day.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed duplicate pizza summary displays for players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Locked upgrade purchases while the host is engaged in dialogue events.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the black backgrounds appearing instead of an ordered pizza image above a restaurant client’s head.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "GAMEPLAY",
+     "items": [
+      {
+       "text": "Fixed an issue where in certain situations the waitress could make an incorrect pizza delivery.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed pizza deliveries performed by the waitress not reaching Table 3.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue preventing pizzas from being picked up when ingredient lists became too long.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect loading of a prosciutto box instead of a small pesto sauce crate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue with unpacking groceries into the refrigerator in single-player mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the marketing billboard would not display correctly in game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed an unnecessary dialogue in Co-Op Play during Day 2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Moved the Day 2 event earlier to prevent players from purchasing containers before the related quest starts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the flame regulator on the oven not displaying correct values for the guest in co-op play.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Tier 1 refrigerator door clipping issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added multiple safeguards preventing gameplay-stopping interaction issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved overall stability of co-op station interactions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We’re here for you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We understand that the game had a rough start but we’re very much dedicated to fixing all of the issues still present and improving the general enjoyment of the game. We expect to release patches more often from now on.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "See you at the table!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 11,
+    "balance": 19,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "Added confirmation step requiring other player's response before changing the day",
+   "keyChanges": [
+    "Added multiple safeguards preventing gameplay-stopping interaction issues",
+    "Improved overall stability of co-op station interactions",
+    "Added notification when an interaction is temporarily locked for clients during dialogue events started by the host"
+   ],
+   "sourceIds": [
+    "steam-1385290"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1385290/view/1836506165554483"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-26T16:05:14.000Z",
+      "verification": "official",
+      "sourceId": "steam-1385290",
+      "checkedAt": "2026-12-15T03:24:41.066Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:41.066Z"
+  },
+  {
+   "id": "pizza-slice-370982@1.2.0",
+   "gameId": "pizza-slice-370982",
+   "displayName": "Patch 1.2.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-14T15:05:48.000Z",
+   "notes": [
+    {
+     "title": "Ciao!",
+     "items": [
+      {
+       "text": "Before we start, a huge thank you to everyone who jumped back to the game after the recent major update! Your support means the world to us!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve read your comments, suggestions, bug reports and today we have a brand new patch for you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The main star of the show is the added support for Steam Deck. We've improved UI readability and made some general improvements to tooltip scaling and icon sizes so that playing on the go is far more approachable and enjoyable.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "We’ve also fixed a few major issues, including a possible blocker in Co-Op where the waitress delivery window interaction could crash the client.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Steam Deck Improvements",
+     "items": [
+      {
+       "text": "Improved Steam Deck support and UI readability.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Scaled tooltips correctly for Steam Deck resolution in menus/windows.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Increased tutorial and tooltip font sizes.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Increased font sizes in Twitch Menu window.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Adjusted gamepad button sprite sizes for better visibility.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed a crash related to the waitress delivery window.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where a pizza could remain on a plate after loading a save file.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a progression issue blocking purchase of Table 3 when Table 2 was already owned in an existing save file.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Oven Upgrade (Heater/Regulator) issues after purchasing Tier 1 Oven in co-op sessions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added additional safe guards against game client crashes when using interaction controller gestures in co-op.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added additional safe guards against game client crashes for the Cookbook UI in the main menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added the missing Xbox “A” button icon to the tooltips.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "Fixed Alfonso’s “One-Job” binding and tooltip issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Replaced the region selection dropdown menu with a radial UI during multiplayer session creation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved navigation flow when creating Inferno Kitchen co-op sessions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Main Menu button is now correctly selected after canceling out of the Quit Game popup screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We continue to add improvements and are vigilant for any new reports coming from the community.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "See you at the table!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 13,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Fixed a crash related to the waitress delivery window",
+   "keyChanges": [
+    "Fixed an issue where a pizza could remain on a plate after loading a save file",
+    "Fixed the Oven Upgrade (Heater/Regulator) issues after purchasing Tier 1 Oven in co-op sessions",
+    "Improved navigation flow when creating Inferno Kitchen co-op sessions"
+   ],
+   "sourceIds": [
+    "steam-1385290"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1385290/view/1832700592789362"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-14T15:05:48.000Z",
+      "verification": "official",
+      "sourceId": "steam-1385290",
+      "checkedAt": "2026-12-15T03:24:41.064Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:41.064Z"
+  },
+  {
+   "id": "pizza-slice-370982@1.1.0",
+   "gameId": "pizza-slice-370982",
+   "displayName": "Patch 1.1.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-30T15:03:05.000Z",
+   "notes": [
+    {
+     "title": "Ciao Chefs!",
+     "items": [
+      {
+       "text": "We know it took us a while to get here, but finally Pizza Slice has reached a stage where we’re happy with the experience. The save system has undergone a complete rework, which fixed most of the impactful issues you had to face, on top of that we’ve redone tutorials, made some gameplay mechanics improvements, polished the overall new player experience and fixed a lot of other bugs that have been plaguing the game since launch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’re really sorry that your initial playthroughs of the game left a lot to be desired - it was never our intention to provide a sub-par experience and with this patch we hope you will give the game another chance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Before we dive into the details of the patch though: our work doesn’t end here - we’re continuing to polish the game further and promise to support Pizza Slice in the upcoming months ahead.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Patch Notes",
+     "items": [
+      {
+       "text": "Introduced a fully upgraded save system",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Players can now save the game at any moment during gameplay, instead of only at the end of the day.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved save loading reliability and overall data safety.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed issues that could lead to corrupted saves, crashes, or blocked progression.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "New Player Experience & Tutorial Improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reworked the tutorial flow to better explain core mechanics step by step.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added new tutorial objectives for smoother progression.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Increased the number of markers and indicators showing what to do next.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Improved pacing and order of tutorial events.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Modified existing tutorial steps and added new ones covering restaurant opening, customer service, pizza preparation, and item interactions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed multiple tutorial softlocks and progression blockers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "UI / UX Improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved the tooltip system across menus and gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed missing button icons in tooltips.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Tooltips now refresh correctly after changing keybindings or controller input.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Improved shop UI navigation for decorations, tables, tools, and upgrades.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new UI elements to the end-of-day summary.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added stars progress display (earned / max stars).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved summary screen layout and localization.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Gameplay Improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved overall feel and intuitiveness of multiple gameplay systems.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated the camera angle after leaving the table service mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The refrigerator now opens only when directly looked at. Added safeguards against accidental fridge closing while unpacking.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved the item pickup system for crates and picking up multiple items at the same time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved topping placement usability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Customers now spawn instantly after opening the restaurant on Day 1.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved hold interactions – progress bar appears instantly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved interaction hitboxes on machines.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Co-op Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed pizzas in players’ hands showing no ingredients in co-op mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed waitress not functioning correctly in co-op mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added additional co-op stability improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Economy & Progression Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed oven upgrades disappearing after ending the day.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where disappeared oven upgrades could not be purchased again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed drinks not generating profit correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "AI / Staff Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where the waitress could become stuck on chairs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved pathfinding and movement behavior for all staff NPCs..",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bug Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed missing trigger on refrigerator drawer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed crate tooltip hover issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed particles moving incorrectly while using kitchenware.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the recipe preview being covered by ordered pizzas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the loading screen related null errors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed multiple tutorial null reference crashes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Day 3 slicing tutorial issue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing shop localization text for the ladle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed pooled grabbed objects not activating correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a missing pizza sprite after buying the Italian Style Restaurant skin.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Day 4 dialogue art inconsistency.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "IMPORTANT! In co-op mode, after purchasing the waitress, you may encounter an issue saving and resuming the game. We are working on fixing this issue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you for your patience, all the bug reports and feedback provided since launch. A big shout-out to all of the people who remained positive about the upcoming changes and the faith in us to bring the game around! This update improves the game in many core areas and lays groundwork for future content.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "See you at the table!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 17,
+    "fixed": 20,
+    "balance": 2,
+    "other": 17,
+    "ps5": 0
+   },
+   "headline": "Introduced a fully upgraded save system",
+   "keyChanges": [
+    "Improved save loading reliability and overall data safety",
+    "Added new tutorial objectives for smoother progression",
+    "Improved pacing and order of tutorial events"
+   ],
+   "sourceIds": [
+    "steam-1385290"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1385290/view/1831432155568536"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-30T15:03:05.000Z",
+      "verification": "official",
+      "sourceId": "steam-1385290",
+      "checkedAt": "2026-12-15T03:24:41.062Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:41.062Z"
+  },
+  {
+   "id": "pizza-slice-370982@major-2026-04-07",
+   "gameId": "pizza-slice-370982",
+   "displayName": "Major Patch. Co-Op Update.",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-07T18:09:52.000Z",
+   "notes": [
+    {
+     "title": "Ciao Chefs!",
+     "items": [
+      {
+       "text": "We know we’ve taken our time but we have had to ensure that all systems are working as intended with this new update. Alongside the first iteration of co-op we are also introducing a bunch of very much needed fixes, so you can finally experience Pizza Slice as it should be.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Patch Notes",
+     "items": [
+      {
+       "text": "Added Co-Op mode to the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We’ve added co-op mode to the game. For the time being it’s set in a free play or Endless Mode if you will. There’s no tutorial nor story but you can play with your buddy for as long as you want. It’s recommended to play through a few days in single player for the tutorial before you jump into co-op.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We found some unexpected issues with the campaign in co-op that could cause game breaking bugs or soft locks. We decided to postpone adding the story in, until we can resolve all of the issues. We’re already patching it up and expect the story mode to fully launch in co-op in the next update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed dialogue and cutscene issues which may have caused soft locks for some players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Instances in which a cutscene or a dialog would not launch have been fixed. This includes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Days 4, 16, 17, 18 - all tasks have been fixed and should properly display during gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the cutscene not launching properly for every player on Days 13, 14.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues with events occurring on Day 10: the waitress dialogue will now appear properly; the waitress pop-up image will now display properly; the tutorial with the phone works now as intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues on Day 21: all dialogues should now appear properly; all tasks will now properly display for the player; any ongoing tasks will now be properly recorded by the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issues in Endless Mode where the game would not save past Day 21",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The game will now properly save the game past day 21, allowing you to continue playing in Endless Mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added missing dialogue strings to the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added missing localisation strings to the loading tips.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a simple scale for the saucing station when using the starting ladle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Now every 25% is marked on the saucing progress bar. To see the progress in percentages you still need to buy the upgrade from the shop.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted and rebalanced the prices in the Mario Décor Shop.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Upcoming further fixes and updates",
+     "items": [
+      {
+       "text": "Story Mode / Campaign for Co-Op play",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "As mentioned above, we removed the story for now to not delay the patch further. We are already working on resolving these issues and hope to launch the co-op campaign with the next update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Additional fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We are aware that there are more issues that can impact your playthrough. We diligently note down your reports and we will now start addressing them. Expect more fixes soon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "For any questions, doubts or simply for conversations about the game please head to our Discord server, where you can talk with us directly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "See you at the table!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 11,
+    "balance": 1,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "Added Co-Op mode to the game",
+   "keyChanges": [
+    "Added missing dialogue strings to the game",
+    "Added a simple scale for the saucing station when using the starting ladle",
+    "Fixed dialogue and cutscene issues which may have caused soft locks for some players"
+   ],
+   "sourceIds": [
+    "steam-1385290"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1385290/view/1828894815568129"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-07T18:09:52.000Z",
+      "verification": "official",
+      "sourceId": "steam-1385290",
+      "checkedAt": "2026-12-15T03:24:41.061Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:41.061Z"
+  },
+  {
+   "id": "pizza-slice-370982@02",
+   "gameId": "pizza-slice-370982",
+   "displayName": "Hotfix 02",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-23T17:16:35.000Z",
+   "notes": [
+    {
+     "title": "Ciao!",
+     "items": [
+      {
+       "text": "As promised we’re back with another dose of game fixes and requested adjustments. We’re monitoring all of your communication across Steam Forums, Discord and emails and we’re reacting as fast as we can to any new bug reports or requests you might have.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’re preparing for a bigger update in the following days that will resolve some more complex issues, which require additional development and testing time on our end. We thank you for your patience!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Patch Notes",
+     "items": [
+      {
+       "text": "Build No.: 0.60.99",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where mafia sabotages could occur without any story or gameplay prompt on Day 13.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Sabotages will now start occurring in the game starting from Day 14 as was intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed localisation issues in the Day Summary screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Correct localization should now be visible in all languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where the player couldn’t take out more than one product from the crate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The products unpacked into crates will now unpack from the bottom of the crate up, resolving this issue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the mixed up dialogues in Day 17",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The dialogues will now display properly with appropriate characters assigned to their lines. Any localisation issues connected to them have been fixed as well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the dialogue localisation on Day 04.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "REBALANCING",
+     "items": [
+      {
+       "text": "Adjusted the prices for Drink Vending Machines to better showcase their quality.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The most simplest looking machine will now be the cheapest with better looking selection being a little more expensive.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Decreased the chances for an ingredient to be locked down for a day.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "You’ve reported that too many ingredients were being locked down for a day and it happened too often. We scaled it down a little bit to make your restaurant a little more predictable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Extended the patience (wait time) for the customers on normal and easy difficulty settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The customers will now wait longer for their order before they leave the restaurant unsatisfied.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Rebalanced the prices for work station upgrades",
+     "items": [
+      {
+       "text": "Topping Space: 200 -> 50",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dough Kneading Machine 2A: 450 -> 350",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dough Kneading Machine 2B: 1500 -> 1000",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pizza Oven Tier 1: 1500 -> 1100",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slicing Space Tier: 250 -> 50",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slicing Machine Tier 2B: 1750 -> 1000",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ladle: 100 -> 50",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Deluxe Ladle: 125 -> 75",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rebalanced the value of bills you had to pay each day to keep running the restaurant.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Easy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Waitress: 15 -> 5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Billing: 50 -> 25",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Med",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Billing: 105 -> 75",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hard",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Billing: 180 -> 130",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Containers costs",
+     "items": [
+      {
+       "text": "Medium: 40 -> 45",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hard: 30 -> 40",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rebalanced the evening peak for clients entering the restaurant.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The evening client peak will now begin 2 hours earlier - during peak hours more clients will enter the restaurant.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The overall amount of clients entering the restaurant during peak hours has been reduced by about 10%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Ongoing work",
+     "items": [
+      {
+       "text": "We’re continuing to work on fixes that have been widely reported but require a bit more time debugging and testing. We estimate to have a bigger patch in a little over a week from now, in which most of them should be resolved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "These, among others, include",
+     "items": [
+      {
+       "text": "The remaining issues connected to dialogues or tutorial screens to not appear on screen. These issues can occur on various Days and are not 100% reproducible, meaning not all players encounter them and not all happen on the same days. However, for those unlucky to trigger them, they can create a situation in which the time freezes, locking the players from progressing further. In almost all cases a simple game reload from the autosave should fix the problem, nonetheless we’ve heard reports that some are more malicious. Resolving these bugs is currently our biggest priority and we will be rolling a patch to resolve them as soon as we make sure the solution works properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Endless mode autosaving past Day 21. Currently the game stops autosaving after completing the Campaign. We are working on a solution for this problem right now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixes to the oven upgrades - currently they reset the following day after they have been installed in your kitchen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We’re also doing the final touches on the Co-Op mode and you should expect it to come to the game very soon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are deeply grateful for your patience as we continue to improve the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you have any questions, are in need of assistance, or just want to discuss the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "See you at the table!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 6,
+    "balance": 4,
+    "other": 37,
+    "ps5": 0
+   },
+   "headline": "Adjusted the prices for Drink Vending Machines to better showcase their quality",
+   "keyChanges": [
+    "Decreased the chances for an ingredient to be locked down for a day",
+    "Rebalanced the value of bills you had to pay each day to keep running the restaurant",
+    "Rebalanced the evening peak for clients entering the restaurant"
+   ],
+   "sourceIds": [
+    "steam-1385290"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1385290/view/1827626365764058"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-23T17:16:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-1385290",
+      "checkedAt": "2026-12-15T03:24:41.059Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:41.060Z"
+  },
+  {
+   "id": "pizza-slice-370982@01",
+   "gameId": "pizza-slice-370982",
+   "displayName": "Hotfix 01",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-16T18:01:22.000Z",
+   "notes": [
+    {
+     "title": "Ciao Chefs!",
+     "items": [
+      {
+       "text": "We’ve worked throughout the weekend and we think we have a solution ready for the corrupting save files.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The patch just went live, so please update your game!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "SAVE FILE SYSTEM",
+     "items": [
+      {
+       "text": "We’ve removed manual saves altogether.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Manually saved games previously have loaded the game at the start of the day, even if it has been saved at the end of the day. We felt the system was redundant and only caused issues, which was also the prime reason for save file corruption.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We removed the button to manually save the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We added a fix for the corrupted save files.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "IMPORTANT!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There’s a chance that your save files are fixed after applying this patch, however certain circumstances need to be met:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The easiest way to check if the fix was applied properly is to load the game from the latest autosave and check if the day displayed on screen matches the day when the game was actually saved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The first indication that the save file was corrupted was when the day loaded as Day 01 and the game wanted to run the beginning tutorial once again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you stopped playing immediately after you’ve seen the bug occur and waited for the fix you should be totally fine to resume your playthrough.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you continued to play the game despite the bug occurring and you moved to the next day, the save file is most likely corrupted and the playthrough cannot be retrieved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you’ve tried to brute force your way through the bug or If you’re unsure whether the fix worked properly, it is our recommendation to manually remove the save files from your hard drive and start anew.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "You can find the game save files in the following folder",
+     "items": [
+      {
+       "text": "[DRIVE]:\\Users\\[USER NAME]\\AppData\\LocalLow\\GamingFactory\\PizzaSlice",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "(please replace the bolded names in brackets to your system specific naming and drive convention]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Remove the entire /Saves folder.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Once again, we’re deeply sorry that this bug has influenced your experience. We thank you for your patience and understanding.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "MARIO DECOR",
+     "items": [
+      {
+       "text": "Fixed issues with the Mario Decor Shop",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Mario Decor will now properly open and display all available options to the players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please let us know, if the fix has worked for you and you can progress the game as intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "See you at the table!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 20,
+    "ps5": 0
+   },
+   "headline": "The patch just went live, so please update your game!",
+   "keyChanges": [
+    "(please replace the bolded names in brackets to your system specific naming and drive convention]",
+    "Remove the entire /Saves folder",
+    "Mario Decor will now properly open and display all available options to the players"
+   ],
+   "sourceIds": [
+    "steam-1385290"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1385290/view/1826992588602171"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-16T18:01:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-1385290",
+      "checkedAt": "2026-12-15T03:24:41.058Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:41.058Z"
+  }
+ ],
+ "issues": []
+}

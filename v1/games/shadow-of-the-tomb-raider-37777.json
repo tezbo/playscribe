@@ -1,0 +1,883 @@
+{
+ "game": {
+  "id": "shadow-of-the-tomb-raider-37777",
+  "igdbId": 37777,
+  "name": "Shadow of the Tomb Raider",
+  "cover": {
+   "imageId": "co1vcn",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1vcn.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar5jfo",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar5jfo.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "shadow-of-the-tomb-raider-37777@major-2023-07-12",
+   "gameId": "shadow-of-the-tomb-raider-37777",
+   "displayName": "July 12th, 2023 Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-07-12T22:47:57.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Updated to XeSS version 1.1",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Removed erroneous message on game start-up that resulted from disconnecting Square-Enix Members services. The Tomb Raider online servers are still operational.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Removed erroneous message on game start-up that resulted from disconnecting Square-Enix Members…",
+   "sourceIds": [
+    "steam-750920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/750920/view/5124582150179610222"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-07-12T22:47:57.000Z",
+      "verification": "official",
+      "sourceId": "steam-750920",
+      "checkedAt": "2026-12-02T16:25:12.636Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-07-12T22:47:57.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-750920",
+      "checkedAt": "2026-12-02T16:25:12.636Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-07-12T22:47:57.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:12.636Z"
+  },
+  {
+   "id": "shadow-of-the-tomb-raider-37777@major-2023-01-24",
+   "gameId": "shadow-of-the-tomb-raider-37777",
+   "displayName": "Jan. 24th, 2023 Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-01-24T23:46:19.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fix for crash affecting some users on Intel Arc GPUs.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-750920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/750920/view/5035622109503620908"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-01-24T23:46:19.000Z",
+      "verification": "official",
+      "sourceId": "steam-750920",
+      "checkedAt": "2026-12-02T16:25:12.635Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-01-24T23:46:19.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-750920",
+      "checkedAt": "2026-12-02T16:25:12.635Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-01-24T23:46:19.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:12.635Z"
+  },
+  {
+   "id": "shadow-of-the-tomb-raider-37777@major-2022-09-30",
+   "gameId": "shadow-of-the-tomb-raider-37777",
+   "displayName": "Sep. 30, 2022 Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2022-09-30T22:50:34.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed startup crash occurring on some systems. Upgrade XeSS to 1.01",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-750920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/750920/view/4588629064115717593"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-30T22:50:34.000Z",
+      "verification": "official",
+      "sourceId": "steam-750920",
+      "checkedAt": "2026-12-02T16:25:12.634Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-30T22:50:34.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-750920",
+      "checkedAt": "2026-12-02T16:25:12.634Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-09-30T22:50:34.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:12.634Z"
+  },
+  {
+   "id": "shadow-of-the-tomb-raider-37777@2",
+   "gameId": "shadow-of-the-tomb-raider-37777",
+   "displayName": "Update 2",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2022-09-27T21:22:37.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fix unintentionally regressed mac and linux executable depot data.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-750920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/750920/view/4589754330751493783"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-27T21:22:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-750920",
+      "checkedAt": "2026-12-02T16:25:12.633Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-27T21:22:37.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-750920",
+      "checkedAt": "2026-12-02T16:25:12.634Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-09-27T21:22:37.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:12.634Z"
+  },
+  {
+   "id": "shadow-of-the-tomb-raider-37777@major-2022-09-27",
+   "gameId": "shadow-of-the-tomb-raider-37777",
+   "displayName": "Update notes for Sept. 27, 2022",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2022-09-27T17:43:51.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fix to deprecated online authentication method.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added XeSS graphics support for DX12-compatible systems",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fix to deprecated online authentication method",
+   "sourceIds": [
+    "steam-750920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/750920/view/4589754330750940175"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-27T17:43:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-750920",
+      "checkedAt": "2026-12-02T16:25:12.633Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-27T17:43:51.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-750920",
+      "checkedAt": "2026-12-02T16:25:12.633Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-09-27T17:43:51.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:12.633Z"
+  },
+  {
+   "id": "shadow-of-the-tomb-raider-37777@1.0.458.0",
+   "gameId": "shadow-of-the-tomb-raider-37777",
+   "displayName": "Patch 1.0.458.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2021-12-16T14:01:07.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We have just released a PC patch for Shadow of the Tomb Raider, build 458.0.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This patch will be applied by Steam automatically when you next start the game. If your game does not update, please restart the Steam client.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New features and upgrades in this patch include",
+     "items": [
+      {
+       "text": "Improved the look of raytraced shadows on High or Ultra settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue with RTX crashing when enabled for some systems",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue with AMD FidelityFX CAS causing interact prompts to flicker on DX12",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an issue with AMD FidelityFX CAS not working on DX11",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed achievements progress not showing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue with SMAA crashing when enabled for some systems",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Epic and Steam account linking and crossplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "1) If you’ve never linked your Steam and Epic accounts, you can launch and play Tomb Raider through Steam just as you always could.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "2) If you have previously linked your Steam and Epic accounts the game will not automatically use your linked account. If you wish make use of your linked accounts, please enable the feature from the options menu>>multiplayer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "3) You can unlink your Steam account via your Epic account settings, or disable the use of it from the in-game menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We will keep monitoring for feedback and will release further patches as it seems required. We always welcome your feedback!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The previous build has been made available through a Steam beta branch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 10,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0,
+    "topNew": [
+     "Improved the look of raytraced shadows on High or Ultra settings.",
+     "Fixed an issue with RTX crashing when enabled for some systems",
+     "Fixed achievements progress not showing"
+    ]
+   },
+   "headline": "Improved the look of raytraced shadows on High or Ultra settings",
+   "keyChanges": [
+    "Fixed an issue with RTX crashing when enabled for some systems",
+    "Fixed achievements progress not showing",
+    "Fixed an issue with SMAA crashing when enabled for some systems"
+   ],
+   "sourceIds": [
+    "steam-750920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/750920/view/5320438099036014931"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-12-16T14:01:07.000Z",
+      "verification": "official",
+      "sourceId": "steam-750920",
+      "checkedAt": "2026-12-02T16:25:12.632Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:12.632Z"
+  },
+  {
+   "id": "shadow-of-the-tomb-raider-37777@20",
+   "gameId": "shadow-of-the-tomb-raider-37777",
+   "displayName": "Patch 20",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2021-11-16T14:06:37.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "[11-11-2021] PC Patch Notes for patch Shadow of the Tomb Raider, build 1.0.453.0 (Patch #20)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have just released the a PC patch for Shadow of the Tomb Raider, build 453.0.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This patch will be applied by Steam automatically when you next start the game. If your game does not update, please restart the Steam client.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is an update of the previous patch 443.0, reintroducing the features added in that patch while avoiding the issues reported by players after the last release.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New features and upgrades in this patch include",
+     "items": [
+      {
+       "text": "Upgraded NVIDIA DLSS to the latest version.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "New improved shadow denoiser for use with ray traced shadows.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updates to multiplayer infrastructure to use Epic Online Services. Use of an Epic account is entirely optional.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed specific compatibility issues with Intel GPU hardware.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Epic and Steam account linking and crossplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "1) If you’ve never linked your Steam and Epic accounts, you can launch and play Tomb Raider through Steam just as you always could.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "2) If you have previously linked your Steam and Epic accounts the game will not automatically use your linked account. If you wish make use of your linked accounts, please enable the feature from the options menu>>multiplayer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "3) You can unlink your Steam account via your Epic account settings, or disable the use of it from the in-game menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We will keep monitoring for feedback and will release further patches as it seems required. We always welcome your feedback!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The previous build has been made available through a Steam beta branch. Build298.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 9,
+    "fixed": 0,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0,
+    "topNew": [
+     "New improved shadow denoiser for use with ray traced shadows.",
+     "Updates to multiplayer infrastructure to use Epic Online Services. Use of an Epic account is entirely optional.",
+     "Fixed specific compatibility issues with Intel GPU hardware."
+    ]
+   },
+   "headline": "New improved shadow denoiser for use with ray traced shadows",
+   "keyChanges": [
+    "Fixed specific compatibility issues with Intel GPU hardware",
+    "Epic and Steam account linking and crossplay",
+    "The previous build has been made available through a Steam beta branch. Build298"
+   ],
+   "sourceIds": [
+    "steam-750920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/750920/view/4971406207537080277"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-11-16T14:06:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-750920",
+      "checkedAt": "2026-12-02T16:25:12.631Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:12.631Z"
+  },
+  {
+   "id": "shadow-of-the-tomb-raider-37777@449.0",
+   "gameId": "shadow-of-the-tomb-raider-37777",
+   "displayName": "Patch 449.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2021-10-18T13:08:08.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We have just released the a PC patch for Shadow of the Tomb Raider, build 449.0. This patch focuses on fixing a number of compatibility issues with specific hardware setups.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This patch will be applied by Steam automatically when you next start the game. If your game does not update, please restart the Steam client.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixes included in this patch",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Upgraded NVIDIA DLSS to the latest version.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "New improved shadow denoiser for use with ray traced shadows.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updates to multiplayer infrastructure to use Epic Online Services.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed specific compatibility issues with Intel GPU hardware.: We will keep monitoring for feedback and will release further patches as it seems required. We always welcome your feedback!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 2,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "New improved shadow denoiser for use with ray traced shadows",
+   "keyChanges": [
+    "Fixes included in this patch",
+    "Fixed specific compatibility issues with Intel GPU hardware.: We will keep monitoring for feedback and will release further patches as it…",
+    "Updates to multiplayer infrastructure to use Epic Online Services"
+   ],
+   "sourceIds": [
+    "steam-750920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/750920/view/4698935641769763228"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-10-18T13:08:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-750920",
+      "checkedAt": "2026-12-02T16:25:12.630Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:12.630Z"
+  },
+  {
+   "id": "shadow-of-the-tomb-raider-37777@1.0.298",
+   "gameId": "shadow-of-the-tomb-raider-37777",
+   "displayName": "Patch 1.0.298",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2020-05-26T16:01:38.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We have just released the eighteenth PC patch for Shadow of the Tomb Raider, build 1.0.298. This patch focuses primarily on a fix for support for the next Window 10 update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This patch will be applied by Steam automatically when you next start the game. If your game does not update, please restart the Steam client.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New fixes included in this patch",
+     "items": [
+      {
+       "text": "Adds a fix for support of the next Window 10 update;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "While we expect this patch to be an improvement for everyone, if you do have trouble with this patch and prefer to stay on the old version, we have made a Beta available on Steam, Build 294, that can be used to switch back to the previous version.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "We will keep monitoring for feedback and will release further patches as it seems required. We always welcome your feedback!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Adds a fix for support of the next Window 10 update",
+   "sourceIds": [
+    "steam-750920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/750920/view/3112496866899404957"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2020-05-26T16:01:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-750920",
+      "checkedAt": "2026-12-02T16:25:12.629Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:12.629Z"
+  }
+ ],
+ "issues": []
+}

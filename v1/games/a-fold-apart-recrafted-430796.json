@@ -1,0 +1,565 @@
+{
+ "game": {
+  "id": "a-fold-apart-recrafted-430796",
+  "igdbId": 430796,
+  "name": "A Fold Apart: Recrafted",
+  "cover": {
+   "imageId": "codf5e",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/codf5e.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar72fq",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar72fq.jpg"
+  },
+  "ps5Release": "2026-11-24",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "a-fold-apart-recrafted-430796@post-2026-12-06",
+   "gameId": "a-fold-apart-recrafted-430796",
+   "displayName": "Expanded Gamepad Image Support",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-12-06T05:02:07.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Added display support for Dual Shock 4, Dual Sense, Switch Pro, and Xbox Series controllers. Previously, the game would only show buttons and images for Xbox 360 gamepads regardless of what controller was plugged in.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new",
+       "platforms": [
+        "xboxSeries"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Added display support for Dual Shock 4, Dual Sense, Switch Pro, and Xbox Series controllers…",
+   "sourceIds": [
+    "steam-451310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/451310/view/1851095567583531"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-06T05:02:07.000Z",
+      "verification": "official",
+      "sourceId": "steam-451310",
+      "checkedAt": "2026-12-15T03:24:14.955Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-06T05:02:07.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-451310",
+      "checkedAt": "2026-12-15T03:24:14.955Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-06T05:02:07.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:14.955Z"
+  },
+  {
+   "id": "a-fold-apart-recrafted-430796@post-2026-11-24",
+   "gameId": "a-fold-apart-recrafted-430796",
+   "displayName": "First Day Updates",
+   "kind": "dayOne",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-11-24T20:57:52.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Players diving back found a couple of small bugs in the Epilogue. One, if you asked for help on a puzzle, the paper would spin and throw the character out. We agreed that this was VERY FUNNY, but that it needed to be fixed. We also closed off one unintended solution to Epilogue puzzle 2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Players diving back found a couple of small bugs in the Epilogue",
+   "sourceIds": [
+    "steam-451310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/451310/view/1849827110447812"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-24T20:57:52.000Z",
+      "verification": "official",
+      "sourceId": "steam-451310",
+      "checkedAt": "2026-12-15T03:24:14.941Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-24T20:57:52.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-451310",
+      "checkedAt": "2026-12-15T03:24:14.954Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-24T20:57:52.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:14.954Z"
+  },
+  {
+   "id": "a-fold-apart-recrafted-430796@post-2020-08-15",
+   "gameId": "a-fold-apart-recrafted-430796",
+   "displayName": "Patch Notes for A Fold Apart - 15 Aug 2020",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2020-08-15T03:19:33.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed a crash caused by viewing a detailed controller layout in a Scene 1 puzzle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed a crash caused by viewing a detailed controller layout in a Scene 1 puzzle",
+   "sourceIds": [
+    "steam-451310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/451310/view/4828375451924799639"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2020-08-15T03:19:33.000Z",
+      "verification": "official",
+      "sourceId": "steam-451310",
+      "checkedAt": "2026-12-15T03:24:14.939Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:14.939Z"
+  },
+  {
+   "id": "a-fold-apart-recrafted-430796@post-2020-07-14",
+   "gameId": "a-fold-apart-recrafted-430796",
+   "displayName": "Patch Notes for A Fold Apart - 14 Jul 2020",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2020-07-14T21:15:05.000Z",
+   "notes": [
+    {
+     "title": "Quality of Life Improvements",
+     "items": [
+      {
+       "text": "Puzzles can now be replayed from the Load Game menu after beating the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Diagonal folds are now easier to start with a controller",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed Spanish localizations that were using the incorrect gender",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "Puzzles can now be replayed from the Load Game menu after beating the game",
+     "Diagonal folds are now easier to start with a controller"
+    ]
+   },
+   "headline": "Diagonal folds are now easier to start with a controller",
+   "keyChanges": [
+    "Puzzles can now be replayed from the Load Game menu after beating the game",
+    "Fixed Spanish localizations that were using the incorrect gender"
+   ],
+   "sourceIds": [
+    "steam-451310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/451310/view/3516698970147466482"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2020-07-14T21:15:05.000Z",
+      "verification": "official",
+      "sourceId": "steam-451310",
+      "checkedAt": "2026-12-15T03:24:14.936Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:14.936Z"
+  },
+  {
+   "id": "a-fold-apart-recrafted-430796@post-2020-05-18",
+   "gameId": "a-fold-apart-recrafted-430796",
+   "displayName": "Patch Notes for A Fold Apart - 18 May 2020",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2020-05-18T21:02:42.000Z",
+   "notes": [
+    {
+     "title": "Quality of Life Improvements",
+     "items": [
+      {
+       "text": "Alternate solutions to puzzles should more reliably work",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Mouse controls are now more accurate and responsive",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Diagonal folds are now easier to start with a controller",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Climbing up and down blocks can now be completed much quicker",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "There is now a significantly shorter delay after unfolding the paper before regaining control of the character, especially when unfolding them to the back of the paper",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Tutorials can now be closed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Papers will now always rotate in the center of the screen regardless of their current size or shape",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Cameras",
+     "items": [
+      {
+       "text": "Puzzle cameras no longer remain active once the character leaves the puzzle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Characters",
+     "items": [
+      {
+       "text": "Fixed an issue with the Teacher’s arm in climbing animations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Characters no longer get stuck in infinite fall loops after unfolding",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Localization",
+     "items": [
+      {
+       "text": "Fixed strings in Brazilian Portguese and Arabic that were using an incorrect quotation symbol",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a text message in Arabic that was left-aligned",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Papers",
+     "items": [
+      {
+       "text": "Papers in Chapter 6 no longer clip through the camera when they rotate",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It is no longer possible to fold over characters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It is no longer possible to solve a puzzle in such a way that the character cannot walk out of it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Glowing edges will now only appear when input is allowed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Physics",
+     "items": [
+      {
+       "text": "It is no longer possible to create a situation where the physics of a level do not align with the visuals",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It is no longer possible to trigger a star while falling out of a puzzle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Significantly reduced the possibility of characters and blocks falling out of puzzles when they are flipped",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Pushable Blocks",
+     "items": [
+      {
+       "text": "Resolved a potential crash when a puzzle was unfolded with the character standing next to a pushable block",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Characters no longer teleport or get stuck inside blocks when rotating next to them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Blocks can no longer be pushed off ledges",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Characters can now grab a block that has a one unit space above it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Roadblocks",
+     "items": [
+      {
+       "text": "Roadblocks no longer have a chance to permanently lock the Teacher after swiping at them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Roadblocks no longer swipe at the Teacher every time the paper is flipped or unfolded",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Tutorials",
+     "items": [
+      {
+       "text": "The reset puzzle tutorial is now only shown once per play session",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "User Interface",
+     "items": [
+      {
+       "text": "Continue button no longer appears unless there is an active game in progress",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 4,
+    "balance": 0,
+    "other": 16,
+    "ps5": 0,
+    "topNew": [
+     "Alternate solutions to puzzles should more reliably work",
+     "Diagonal folds are now easier to start with a controller",
+     "Climbing up and down blocks can now be completed much quicker"
+    ]
+   },
+   "headline": "Alternate solutions to puzzles should more reliably work",
+   "keyChanges": [
+    "Diagonal folds are now easier to start with a controller",
+    "Climbing up and down blocks can now be completed much quicker",
+    "Tutorials can now be closed"
+   ],
+   "sourceIds": [
+    "steam-451310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/451310/view/4742798964251530063"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2020-05-18T21:02:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-451310",
+      "checkedAt": "2026-12-15T03:24:14.930Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:14.931Z"
+  }
+ ],
+ "issues": []
+}

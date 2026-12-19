@@ -1,0 +1,1956 @@
+{
+ "game": {
+  "id": "beastlink-400902",
+  "igdbId": 400902,
+  "name": "BeastLink",
+  "cover": {
+   "imageId": "coc1ge",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc1ge.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar5ue2",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar5ue2.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "beastlink-400902@0.19586",
+   "gameId": "beastlink-400902",
+   "displayName": "Patch 0.19586",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-11-20T21:48:33.000Z",
+   "notes": [
+    {
+     "title": "Here’s what’s included in v0.19586",
+     "items": [
+      {
+       "text": "New Brute Type: Drones - Two new flying enemies have arrived!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Laser Drone sweeps the area with red laser sheets and pings when it locks on. It then fires an explosive orb down its beam that knocks you back and can smash into buildings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The smaller, faster Grenade Drone fires crackling electric grenades from a salvaged rebel launcher.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When they lose sight of you, drones go looking: they check around corners and inside holes in buildings, and throw grenades where you’re most likely hiding. They spark and arc as they take damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Watch for them in Colony Purge capture zones, around downed wild beasts in Hazard Pay PVE, and guarding landed serum drops in Beast Brawl. Bots now fight back against them with pistols, rifles and shotguns.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Extensive Performance Improvements - We’ve reworked how the city’s props and buildings are handled behind the scenes. Tens of thousands of props across San Francisco are now drawn and simulated far more efficiently. Building detail now loads in before you get close, so buildings no longer pop in and their shadows no longer flicker. In our testing we’re seeing over 50% FPS improvements on lower end hardware!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stealth Fighter Controls and Cockpit View - The Stealth Fighter now flies with mouse aim:",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Point where you want to go and the jet banks and steers itself there, with a marker on your crosshair showing your aim. Hold Left Ctrl to look around without changing course.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Press G (D-pad down on gamepad) to switch to the new cockpit view. It has a working flight display showing attitude, speed, altitude, heading and throttle, and your view leans with the horizon as you bank.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Handling has been tuned to be less twitchy, and abandoned jets now crash instead of bouncing along the ground.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Beast Size Experiment - As an experimental feature, try changing Beast sizes in Battle Arena for some crazy combinations! The host can set Beasts to 50%, 75% or 100% size from the lobby. Players and CPU Beasts spawn at that size with health scaled to match, and keep it when they respawn. This also comes with Beast Combat improvements. Attacks connect more reliably, new physics based hit reacts, and attacks can no longer cut off more important actions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Beast Brawl now places the players with the most serum on each team straight into a Beast, next to their teammates. Beast Brawl Beasts are now 75% size.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved Stryker physics so it smashes through buildings like other vehicles instead of climbing up onto them. It’s also much faster going forward and slower in reverse.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed player positioning when exiting a vehicle near or inside a building",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed vehicle aiming reticle jitter, and vehicle projectiles now appear instantly for clients.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed player and passenger positioning when driving the Armored Truck",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Building rubble no longer lands on rooftops, and destroyed building pieces no longer reappear standing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed gaps in roads and ground that players and vehicles could fall through, and a building blocking an SF North bunker station.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed voice chat not working in larger player sessions until you rejoined.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed flickering UI in the death camera and a black screen if the game mode ended during the respawn timer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the camera sliding instead of cutting to your respawn after dying in a vehicle thrown by a Beast.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Spider corpses now react to weapon fire and explosions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Crash and stability fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sincerely,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Team GSG",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 7,
+    "balance": 0,
+    "other": 15,
+    "ps5": 0
+   },
+   "headline": "New Brute Type: Drones - Two new flying enemies have arrived!",
+   "keyChanges": [
+    "Improved Stryker physics so it smashes through buildings like other vehicles instead of climbing up onto them. It’s also much faster going…",
+    "Fixed player positioning when exiting a vehicle near or inside a building",
+    "Fixed vehicle aiming reticle jitter, and vehicle projectiles now appear instantly for clients"
+   ],
+   "sourceIds": [
+    "steam-2962780"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2962780/view/1849827110433804"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-20T21:48:33.000Z",
+      "verification": "official",
+      "sourceId": "steam-2962780",
+      "checkedAt": "2026-12-02T16:23:55.199Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:55.199Z"
+  },
+  {
+   "id": "beastlink-400902@0.19406",
+   "gameId": "beastlink-400902",
+   "displayName": "Patch 0.19406",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-11-13T19:49:29.000Z",
+   "notes": [
+    {
+     "title": "Here’s what’s included in v0.19406",
+     "items": [
+      {
+       "text": "Vehicle Physics Overhaul - Helicopters and Stealth Fighters now use full physics when flying... and crashing! Tanks drive on real treads, plowing through buildings is much smoother and realistic, and cars can drive up ramps and onto roofs. Vehicles will flip back over when stuck, and hacking into vehicles is now twice as fast. Cars and tanks no longer flip out over curbs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Damage and Destruction Improvements - Buildings now lean toward the damaged side when they collapse. Vehicles dent more realistically and their windows shatter, bullet holes and scorch marks now show up on them, and they flash red when you take damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spiders and Lampreys - Spiders come in new visual varieties, have smarter AI, and get knocked back more smoothly from weapon fire. Lampreys now smash through buildings to reach you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Beast Interactions - Beast attack ranges and targeting are significantly improved, they will bend down to attack lower targets, and Beasts can now block and move at the same time (except the Bat)! Skills show their time remaining on the skill bar. Players also get a better camera angle when a Beast picks up their vehicle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved Beast grabbing and throwing of vehicles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Mandrill’s bone throw is now more accurate to where you’re aiming and uses your selected colors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Beasts targeting players inside Safe Area Bunkers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed player positioning issues while riding ziplines",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Destroyed buildings show on the map as soon as they collapse",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Partied players now show as green points of interest in Playgrounds and the Player HUB",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Playgrounds earnings not showing in the top bar",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Water footstep sfx and environment ambient sound effects added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Crash and stability fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sincerely,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Team GSG",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 3,
+    "balance": 0,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "Improved Beast grabbing and throwing of vehicles",
+   "keyChanges": [
+    "Fixed Beasts targeting players inside Safe Area Bunkers",
+    "Fixed player positioning issues while riding ziplines",
+    "Fixed Playgrounds earnings not showing in the top bar"
+   ],
+   "sourceIds": [
+    "steam-2962780"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2962780/view/1849192144188903"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-13T19:49:29.000Z",
+      "verification": "official",
+      "sourceId": "steam-2962780",
+      "checkedAt": "2026-12-02T16:23:55.198Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:55.198Z"
+  },
+  {
+   "id": "beastlink-400902@0.19202",
+   "gameId": "beastlink-400902",
+   "displayName": "Patch 0.19202",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-11-03T18:23:22.000Z",
+   "notes": [
+    {
+     "title": "Here’s what’s included in v0.19202",
+     "items": [
+      {
+       "text": "Nightfall event deactivated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-2962780"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2962780/view/1847920302253224"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-03T18:23:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-2962780",
+      "checkedAt": "2026-12-02T16:23:55.197Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:55.197Z"
+  },
+  {
+   "id": "beastlink-400902@0.19150",
+   "gameId": "beastlink-400902",
+   "displayName": "Patch 0.19150",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-10-30T16:39:40.000Z",
+   "notes": [
+    {
+     "title": "Here’s what’s included in v0.19150",
+     "items": [
+      {
+       "text": "Fixed map being accessible in menus it shouldn't have been",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Can no longer respawn into another player’s stealth fighter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Bat’s Pin & Bite attack to properly apply damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved human hit reacts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed Lamprey’s repeating emergence animations if players joined in progress",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed interact animation continuing if player stopped midway",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed instance where serum boost wouldn’t apply to player on first spawn",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed ally Beast health bar issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Battle Arena custom names UI issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Battle Arena end game results",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed ammo UI issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Enemy player POIs are visible if they are within render distance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved Brute spawning",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved weapon reloading sfx",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved Beast heavy attacks sfx",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved map sound ambiences",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed naming issues in Trainstation HUB map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added notifications if players leave parties",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Sincerely,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Team GSG",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 10,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Improved human hit reacts",
+   "keyChanges": [
+    "Improved weapon reloading sfx",
+    "Improved Beast heavy attacks sfx",
+    "Improved map sound ambiences"
+   ],
+   "sourceIds": [
+    "steam-2962780"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2962780/view/1847920302239348"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-30T16:39:40.000Z",
+      "verification": "official",
+      "sourceId": "steam-2962780",
+      "checkedAt": "2026-12-02T16:23:55.196Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:55.196Z"
+  },
+  {
+   "id": "beastlink-400902@0.19087",
+   "gameId": "beastlink-400902",
+   "displayName": "Patch 0.19087",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-10-26T17:28:01.000Z",
+   "notes": [
+    {
+     "title": "Here’s what’s included in v0.19087",
+     "items": [
+      {
+       "text": "Map is now accessible in-game again via M button or D-Pad Up on game pads",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Map is now accessible in-game again via M button or D-Pad Up on game pads",
+   "sourceIds": [
+    "steam-2962780"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2962780/view/1847286114045968"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-26T17:28:01.000Z",
+      "verification": "official",
+      "sourceId": "steam-2962780",
+      "checkedAt": "2026-12-02T16:23:55.195Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:55.195Z"
+  },
+  {
+   "id": "beastlink-400902@0.19079",
+   "gameId": "beastlink-400902",
+   "displayName": "Patch 0.19079",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-10-23T20:25:47.000Z",
+   "notes": [
+    {
+     "title": "Here’s what’s included in v0.19079",
+     "items": [
+      {
+       "text": "Human combat rework - Shooting while sprinting is now allowed! Running has been made slightly slower. Accuracy and reload speed are both significantly reduced while sprinting. Aiming down scopes is no longer instantaneous to balance this new mechanic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Beast Special Fixes - Bat cyclone special and heavy air slap now properly damage buildings, vehicles and humans. The Bat heavy air slap also has improved attack visuals and sound effects. The Mandrill has a new heavy attack in his arsenal: a roundhouse kick!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pause menu redesign (still WIP as we are adding a separate map key)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed passenger camera issues while district lighting cutscene plays in Blackout game mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed helipads healing destroyed helicopters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Stealth Fighter crosshair",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bot issues in campaign missions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved night time skyscraper windows",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed some camera offsets when respawning",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Translations added for Nightfall related game modes, items, and twists.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Crash and stability fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sincerely,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Team GSG",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 5,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "Improved night time skyscraper windows",
+   "keyChanges": [
+    "Fixed passenger camera issues while district lighting cutscene plays in Blackout game mode",
+    "Fixed helipads healing destroyed helicopters",
+    "Fixed Stealth Fighter crosshair"
+   ],
+   "sourceIds": [
+    "steam-2962780"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2962780/view/1847286114037880"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-23T20:25:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-2962780",
+      "checkedAt": "2026-12-02T16:23:55.194Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:55.194Z"
+  },
+  {
+   "id": "beastlink-400902@0.19039",
+   "gameId": "beastlink-400902",
+   "displayName": "Patch 0.19039",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-10-21T17:55:56.000Z",
+   "notes": [
+    {
+     "title": "Here’s what’s included in v0.19039",
+     "items": [
+      {
+       "text": "Event Changes - All Nightfall scenarios are now in full night for the event. Fixed various bugs that can happen in the Blackout multiplayer mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Helicopter Improvements - Adjusted the helicopter player camera and reticle to be a lot more usable. Fixed the guns on the helicopter to reliably aim at the object you have targeted in your reticle. Both passenger and pilot will have control of separate guns when controlling a heavy Helicopter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed soft locks playing new Emergency Repairs campaign mission",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed targeting issues with Beasts, can no longer retarget during attacks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "QoL Improvements to the Augmentation Suite UI",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed some points of interest UI that were missing text",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed UI text misalignments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved Beast spawn locations on Missionhold map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Crash and stability fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sincerely,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Team GSG",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 4,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Improved Beast spawn locations on Missionhold map",
+   "keyChanges": [
+    "Fixed soft locks playing new Emergency Repairs campaign mission",
+    "Fixed targeting issues with Beasts, can no longer retarget during attacks",
+    "Crash and stability fixes"
+   ],
+   "sourceIds": [
+    "steam-2962780"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2962780/view/1847286114029850"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-21T17:55:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-2962780",
+      "checkedAt": "2026-12-02T16:23:55.193Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:55.193Z"
+  },
+  {
+   "id": "beastlink-400902@0.19008",
+   "gameId": "beastlink-400902",
+   "displayName": "Patch 0.19008",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-10-19T17:03:15.000Z",
+   "notes": [
+    {
+     "title": "Here’s what’s included in v0.19008",
+     "items": [
+      {
+       "text": "Nightfall Event Added - Welcome to BeastLink: Nightfall!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Find the new special Nightfall game mode, Blackout, in Convergence PVE and Playgrounds!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bring night to your other games via the Nightfall Scenario Twist.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Only during the event, unlock special Halloween Masks in the Augmentation Suite.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Play during Nightfall to enjoy Halloween themed Beast colors!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Look out for eerie and festive items in the containment areas and Player Hub.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Brute Changes - Brutes all now experience significantly more knockback from Human weapons, making the game feel a lot more arcadey. Spiders now have special sfx when they are jump attacking. Lampreys have had a health nerf to make them easier to kill.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved Beast grabbing and throwing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an infinite hang that could happen spawning in or leaving a map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Sincerely,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Team GSG",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 1,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "Improved Beast grabbing and throwing",
+   "keyChanges": [
+    "Fixed an infinite hang that could happen spawning in or leaving a map",
+    "Nightfall Event Added - Welcome to BeastLink: Nightfall!",
+    "Find the new special Nightfall game mode, Blackout, in Convergence PVE and Playgrounds!"
+   ],
+   "sourceIds": [
+    "steam-2962780"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2962780/view/1846651706691524"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-19T17:03:15.000Z",
+      "verification": "official",
+      "sourceId": "steam-2962780",
+      "checkedAt": "2026-12-02T16:23:55.192Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:55.192Z"
+  },
+  {
+   "id": "beastlink-400902@0.18944",
+   "gameId": "beastlink-400902",
+   "displayName": "Patch 0.18944",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-10-15T13:35:53.000Z",
+   "notes": [
+    {
+     "title": "Here’s what’s included in v0.18944",
+     "items": [
+      {
+       "text": "Unreal Engine upgraded to 5.8 - We just upgraded the game engine to the latest version of Unreal. This will possibly cause some players to have new issues, so please let us know if you experience technical problems! Overall though, we have a bunch of new tools with this engine version that will allow us to improve the game performance over time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Interface Improvements - Check out the new interfaces in the respawn menu, Convergence Lobby, and Playgrounds, giving you more choices and a cleaner experience going in and out of each game. Additionally, points of interest in the in-game HUD have had a rework: Circles are other players, Diamonds are objectives, and triangles are wild Beasts and Brutes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Brute Combat - Lots of changes to Brute combat have been made to help Brute fighting feel more natural. Brutes now all get knockback from most weapons, bots attack them more reliably, and little details like making sure the spider legs remain detachable after death all help the brutes to feel more polished.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Beast attacks no longer consume mind sync until the attack is carried out",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated iconography for player death, helicopters and tanks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Amplifier upgrade to unlock when the Bat reaches level 5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Accumulator upgrade to award correct credit amounts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed certain upgrades not unequipping properly in the map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed player not being correctly removed from game if exiting session while a passenger in vehicles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved Beast behavior to not repeatedly kill same players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved bot accuracy at closer proximities",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved bot pathing exiting Safe Area Bunkers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved player interaction timings and sliding animations when canceled",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved Serumatic Indicator visuals, as well as making this upgrade work while you are in a vehicle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed player positioning and ability to aim and fire weapons while in the Cable Car",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed UI issues when swapping between mouse/keyboard and game pad inputs",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed Battle Arena UI to properly reflect active Beasts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed UI issues for passengers in helicopters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Bat stun mini-game resolution issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Weapon arsenal now displays weapon part rarity",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tardigrade collectibles are now invisible while BeastLinked",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed UI issues if player BeastLinks shortly after exiting safe area bunker",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed errant game pad haptics when using m/kb inputs if connected",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Numerous crash and stability fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sincerely,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Team GSG",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 10,
+    "balance": 0,
+    "other": 10,
+    "ps5": 0
+   },
+   "headline": "Improved Beast behavior to not repeatedly kill same players",
+   "keyChanges": [
+    "Improved bot accuracy at closer proximities",
+    "Improved bot pathing exiting Safe Area Bunkers",
+    "Improved player interaction timings and sliding animations when canceled"
+   ],
+   "sourceIds": [
+    "steam-2962780"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2962780/view/1846651706677747"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-15T13:35:53.000Z",
+      "verification": "official",
+      "sourceId": "steam-2962780",
+      "checkedAt": "2026-12-02T16:23:55.191Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:55.191Z"
+  },
+  {
+   "id": "beastlink-400902@0.18565",
+   "gameId": "beastlink-400902",
+   "displayName": "Patch 0.18565",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-09-18T21:02:50.000Z",
+   "notes": [
+    {
+     "title": "Here’s what’s included in v0.18565",
+     "items": [
+      {
+       "text": "New Safe Area Bunkers - The old giant map Safe Area has now been replaced by underground bunkers in city metro stations. Now, Beasts can traverse the entire map, and humans have multiple safe areas accessible all over the map. See our Steam post for more info!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Armory, Pack Station and Fast Travel In Game - Available in the new bunkers are stations allowing for swapping your load-out mid game, as well as fast travel access to the metro stations throughout the containment area. See our Steam post for more info!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spawn Improvements - Select specific teammates to spawn near, or safe areas to spawn in. Additionally, ALL military vehicles are now available for instant spawn in exchange for Serum.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Beast Battle XP - Assisting in taking down opponent Beasts with a team member will now reward you with assist XP (more than 50% health). Defeating a higher level or lower level opponent Beast will now reward proportional experience based on your current level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved end game results screen and flow",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved bot behaviors in Beast Brawl and Colony Purge game modes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed Bat’s Apex Drop attack so it properly picks up and drops opponents.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Beast Brawl is now 4v4 Beasts by default",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Beasts are now represented via their portrait on in-game minimap",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed camera issues respawning as passenger in vehicles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed voice chat UI not appearing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed on screen POIs from flickering at certain proximities",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Numerous crash and stability fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sincerely,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Team GSG",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 4,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Improved end game results screen and flow",
+   "keyChanges": [
+    "Improved bot behaviors in Beast Brawl and Colony Purge game modes",
+    "Fixed Bat’s Apex Drop attack so it properly picks up and drops opponents",
+    "Fixed camera issues respawning as passenger in vehicles"
+   ],
+   "sourceIds": [
+    "steam-2962780"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2962780/view/1844115010496029"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-18T21:02:50.000Z",
+      "verification": "official",
+      "sourceId": "steam-2962780",
+      "checkedAt": "2026-12-02T16:23:55.189Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:55.189Z"
+  },
+  {
+   "id": "beastlink-400902@0.18379",
+   "gameId": "beastlink-400902",
+   "displayName": "Patch 0.18379",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-09-09T19:21:21.000Z",
+   "notes": [
+    {
+     "title": "Here’s what’s included in v0.18379",
+     "items": [
+      {
+       "text": "Performance Improvements - We’ve been working on performance improvements when there is a lot of action going on in the game. We’ve made improvements to how humans manage their physics and hit reacts, how props destroy and process their damaged pieces when off screen, and a change to how the game is being built (Link-Time Code Generation)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Small Jank Fixes - You can now interact a lot more cleanly by running up to vehicles and Serum Drops without needing to separately press the interact key after stopping. Going into the transport drone now animates a lot more cleanly. We fixed a bug with the camera when you are in a Beast that would make it jump out of position for a frame.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "End Game Flow - When matches end, there is now a victory and defeat flow showing you all of your rewards, which then progresses into the overall match results.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added FPS Limit graphics option to allow players to throttle the game to their monitor refresh rates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed edge cases with EOS not being available which could screw up player account data",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug with Research Weapons if a player logged out while holding one",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Opening the scoreboard via the Tab key no longer blocks the rest of your inputs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added build version in the bottom right corner of the title screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Sincerely,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Team GSG",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 2,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Added build version in the bottom right corner of the title screen",
+   "keyChanges": [
+    "Added FPS Limit graphics option to allow players to throttle the game to their monitor refresh rates",
+    "Fixed edge cases with EOS not being available which could screw up player account data",
+    "Fixed a bug with Research Weapons if a player logged out while holding one"
+   ],
+   "sourceIds": [
+    "steam-2962780"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2962780/view/1843481262690204"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-09T19:21:21.000Z",
+      "verification": "official",
+      "sourceId": "steam-2962780",
+      "checkedAt": "2026-12-02T16:23:55.188Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:55.188Z"
+  },
+  {
+   "id": "beastlink-400902@0.18312",
+   "gameId": "beastlink-400902",
+   "displayName": "Patch 0.18312",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-09-04T17:29:17.000Z",
+   "notes": [
+    {
+     "title": "Here’s what’s included in v0.18312",
+     "items": [
+      {
+       "text": "More Improvements to Jank and Game Feel - Fixed significant Beast server networking and animation issues. Made a pass on on-foot movement and flow to make PvP and PvE combat feel a lot more solid.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Scenario Twist - Another new Twist is available in this update",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Destruction Derby - This twist will show up in all modes. In this mode vehicle damage from hitting other vehicles and buildings is disabled, making for more destruction mayhem. Known Issue: Collapsing buildings do damage vehicles still with this twist, that will be fixed in the next patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Driver Version Check - You may be prompted to install the latest nVidia drivers with this new build. We’ve updated the driver requirements as we’ve noticed a number of performance improvements when we install the latest version from nVidia in the studio on some hardware.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Vehicle Improvements -",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Vehicles will much more reliably plow through buildings and get turned around and get flipped less often (but it can still happen if you are going totally crazy).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Armored Truck gets a huge new buff: -75% damage from projectiles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A bug with the tank that could happen where forward or reverse gears would stop working has been resolved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Nvidia GeForce Now support - Owners of BeastLink on Steam may now access the game through the Nvidia GeForce Now streaming service.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed bug where Vampire Bat stun minigame would sometimes not happen correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed aiming of Horned Lizard Corneal Beams when free roaming",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed player reported bad collision in HUB where you could get stuck behind deployment pods",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Hazard Pay PVP completion cap lowered to 2500, increasing urgency when enemy team has the scientist.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added colorization to Puffer outfit given when collecting tardigrades",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed typing E in chat throwing grenades in-game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Various crash and misc environment fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sincerely,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Team GSG",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 4,
+    "balance": 0,
+    "other": 10,
+    "ps5": 0
+   },
+   "headline": "New Scenario Twist - Another new Twist is available in this update",
+   "keyChanges": [
+    "Fixed bug where Vampire Bat stun minigame would sometimes not happen correctly",
+    "Fixed aiming of Horned Lizard Corneal Beams when free roaming",
+    "Fixed player reported bad collision in HUB where you could get stuck behind deployment pods"
+   ],
+   "sourceIds": [
+    "steam-2962780"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2962780/view/1842846814447362"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-04T17:29:17.000Z",
+      "verification": "official",
+      "sourceId": "steam-2962780",
+      "checkedAt": "2026-12-02T16:23:55.187Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:55.187Z"
+  },
+  {
+   "id": "beastlink-400902@0.18274",
+   "gameId": "beastlink-400902",
+   "displayName": "Patch 0.18274",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-09-02T19:35:03.000Z",
+   "notes": [
+    {
+     "title": "Here’s what’s included in v0.18274",
+     "items": [
+      {
+       "text": "Beast Building Movement Changes - Big change to how Beast’s move! Beasts will no longer get stuck on buildings as they walk around. Instead, the more stuff your Beast is actively destroying by moving, the slower they move as they have to work through a building or obstacle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Human Networking Improvements - As part of our effort to improve ‘jank’ the Human movement system will get a lot of fixes in this patch. When on-foot, your player will be much more in sync with the server and should give you some smoother gameplay. Additionally, dashing forwards no longer forces you forward so you can now move into a strafe or backwards while holding the dash button.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Scenario Twists - In Convergence, enjoy these changes to the possible twists:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Beat The Count - In this Beast Brawl PVE twist, wild Beasts get back up much more quickly and have less health! You’ll have less time to regroup, but will have more opportunities to win the game at higher PvE levels!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Radioactive Scan - In this Hazard Pay twist, actively scanning a Beast will give it damage! Extending on this idea for PvP, your radioactive scanning can now be applied to Beasts on the enemy team!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Double Team - This Colony Purge purge twist gets a fun new nuance in PvP. Yes, you must still have two players in the zone to capture it, but the enemy team must also have two players in the zone to contest it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Low RAM Stability - We looked into what was causing stability issues for players with Minimum Required RAM, and changed the recommended settings and which Graphics options are available for players with the minimum memory specifications. Limiting these options and setting different recommended specs should help these players’ performance and stability enormously.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bat wingtips no longer damage humans and vehicles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Beast Brawl PVE: Wake up timer on Beasts now scales with the server level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Only one Research Weapon can be held at a time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The tutorial now properly awards you with your collected Weapon Part",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Armory now shows parts remaining to collect for each Part type",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Collecting 50 and 150 Tardigrades now unlocks a special jacket and pants",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed parachute deploying when going up and down ziplines",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed UI bugs related to being the gunner as a passenger in the heli",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Tanks, helis and cars use different icons for the waypoints and on the minimap",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Downed Beasts don’t retain their old player names on death",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various miscellaneous content and bug fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tardigrades no longer float in the air when attached to a building.. they go down with the building",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sincerely,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Team GSG",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 2,
+    "balance": 0,
+    "other": 18,
+    "ps5": 0
+   },
+   "headline": "Fixed parachute deploying when going up and down ziplines",
+   "keyChanges": [
+    "Bat wingtips no longer damage humans and vehicles",
+    "Beast Brawl PVE: Wake up timer on Beasts now scales with the server level",
+    "Only one Research Weapon can be held at a time"
+   ],
+   "sourceIds": [
+    "steam-2962780"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2962780/view/1842846814441355"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-02T19:35:03.000Z",
+      "verification": "official",
+      "sourceId": "steam-2962780",
+      "checkedAt": "2026-12-02T16:23:55.185Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:55.185Z"
+  },
+  {
+   "id": "beastlink-400902@0.18203",
+   "gameId": "beastlink-400902",
+   "displayName": "Patch 0.18203",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-08-28T19:15:52.000Z",
+   "notes": [
+    {
+     "title": "Here’s what’s included in v0.18203",
+     "items": [
+      {
+       "text": "Performance Improvements - Gains were made for performance improvements when there are a lot of humans on screen at the same time, and more improvements were made to Beast/Building collision performance in this patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Building Remnants Polish - Building remnants are now damageable with non-projectile weapons. Blow a hole in the side and use it as a cover point! Improved physics makes pieces that have no support structure fall to the ground.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Brute Jank Pass - Mosquitoes can now be run through and be pushed away by players instead of preventing you from moving. Spiders' death effects have been improved, and their legs detach properly when shooting them off. Brutes no longer will spawn in the air on top of buildings in Colony Purge, and the other boss brute types (Prime Lamprey and Queen Mosquito) can now appear in Colony Purge zones.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Convergence Region Selection - As requested by players, we added the ability to change your search region in the Convergence interface to find more players. We also included a player count so you can see if anyone is actively playing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "SPECIAL NOTE: The .exe name changed in this patch, so Windows Security or your Antivirus software may request permissions for network access again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where graphical settings would not always apply",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved end of match gameplay flow so players aren’t ‘dying’ after the match ends.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed bug where mission timers could go negative",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Bat hologram playing wing flap sfx",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved rubble spawning so the game doesn’t spawn rubble on top of metro entrances.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Misc UI and menu/text fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "PSA - At the time of this patch, you'll notice that Australia is a selectable region. Note that there are actually NO Australian servers at this time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sincerely,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Team GSG",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 3,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "Improved end of match gameplay flow so players aren’t ‘dying’ after the match ends",
+   "keyChanges": [
+    "Improved rubble spawning so the game doesn’t spawn rubble on top of metro entrances",
+    "Fixed a bug where graphical settings would not always apply",
+    "Fixed bug where mission timers could go negative"
+   ],
+   "sourceIds": [
+    "steam-2962780"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2962780/view/1842212951304168"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-28T19:15:52.000Z",
+      "verification": "official",
+      "sourceId": "steam-2962780",
+      "checkedAt": "2026-12-02T16:23:55.183Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:55.184Z"
+  }
+ ],
+ "issues": []
+}

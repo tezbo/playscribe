@@ -1,0 +1,2141 @@
+{
+ "game": {
+  "id": "ad-fundum-273626",
+  "igdbId": 273626,
+  "name": "Ad Fundum",
+  "cover": {
+   "imageId": "co8g54",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8g54.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2lis",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2lis.jpg"
+  },
+  "ps5Release": "2025-11-07",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "ad-fundum-273626@1.2.2a",
+   "gameId": "ad-fundum-273626",
+   "displayName": "Update 1.2.2a",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-07T01:46:53.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "A new update is out to address a recently discovered security issue in the Unity engine. While this issue didn’t affect gameplay or cause any known harm, it could potentially allow unsafe file loading under certain conditions. I’ve updated the game to the fixed version of Unity to keep everything secure and running smoothly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can read more about the issue on Unity’s official website",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you’ve disabled automatic updates, please make sure to download this update manually to stay protected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "You can read more about the issue on Unity’s official website",
+   "keyChanges": [
+    "If you’ve disabled automatic updates, please make sure to download this update manually to stay protected",
+    "A new update is out to address a recently discovered security issue in the Unity engine"
+   ],
+   "sourceIds": [
+    "steam-2647820"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2647820/view/1811772772623702"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-07T01:46:53.000Z",
+      "verification": "official",
+      "sourceId": "steam-2647820",
+      "checkedAt": "2026-12-19T21:11:16.420Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:15.620Z"
+  },
+  {
+   "id": "ad-fundum-273626@1.2.2",
+   "gameId": "ad-fundum-273626",
+   "displayName": "Update 1.2.2",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-08-11T13:17:34.000Z",
+   "notes": [
+    {
+     "title": "Hey dieselminers!",
+     "items": [
+      {
+       "text": "Long time no see!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It's been a while since I announced the end of support for Ad Fundum, and I expected that there would be no further content updates or improvements, except for bug fixes. However, when I was approached by one of our Turkish players, Samet, with an offer to translate the game, I simply couldn't say no.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So, what's new in the patch 1.2.2?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug fixes",
+     "items": [
+      {
+       "text": "Fixed a bug where Terrain depth monitor displayed incorrect altitude at which the player's mech would hit the ground (thanks to leforeg for the report);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ore at the bottom of level 3 can no longer become invisible when Claustrophobia safe mode on (thanks to leforeg for the report);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Heat and cold auras are no longer producing a \"ghosting\" effect after new thruster upgrades are installed;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Uninstalling certain special upgrades now removes their effects correctly;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the game sometimes considered player to be out of the base upon loading. This bug was preventing saving and producing fuel drain issues at the base;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Several text typos and misleading upgrade descriptions have been corrected;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Laser defense system is now more effective at destroying chemotrophic plant seeds while the player is mining.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Balance changes",
+     "items": [
+      {
+       "text": "Laser defense system is now more effective at destroying chemotrophic plant seeds while the player is mining;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "LEVEL 8 SPOILER WARNING: The duration of \"normal\" gravity in the level 8 has been increased from 25 to 35 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance",
+       "spoiler": true
+      },
+      {
+       "text": "And, most importantly, the game now supports Turkish!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "This has become possible thanks to the efforts of Samet Hüseyin Erdoğan and his friend Kerem Ün, who have voluntarily translated dozens of thousands of words of the game's text. Let's salute their valiant efforts!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Now, a word to Samet, who wants to reach out to the Turkish community:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Hello everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Today I want to share a very exciting development with you. Recently, I discovered that Ad Fundum, a game I love to play in the browser, is also on Steam. I immediately thought that this great game should have Turkish language support and I took action.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "balance",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "I reached out to dear Denis, the developer of the game, and offered to translate the game into Turkish. He responded positively to my offer and thanked me for this initiative.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "I do not claim that this translation is completely professional or error-free. I have been careful as much as I could, but I know that there may be minor errors. That's where I need your help! I would like you to share with me any translation errors or suggestions you notice while playing the game. Thanks to your feedback, we can further improve and update the Turkish language support.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "I'd like to take this opportunity to make a call to the entire Turkish gaming community: Let's all take concrete steps to bring Turkish-language support to other games we love! I've contacted over 50 game developers so far, but unfortunately, most of them rejected me. Perhaps by combining our efforts, we can make an even stronger impact.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "I hope you enjoy the Turkish translation of Ad Fundum and help us make it better with your feedback!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "P.S. If you want to help bringing new languages to Ad Fundum or want to report issues with existing translations, please contact me at sergeev.denis.an@gmail.com",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "P.P.S. Stay tuned for the news about the console release of Ad Fundum ;)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 7,
+    "balance": 12,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "And, most importantly, the game now supports Turkish!",
+   "keyChanges": [
+    "P.P.S. Stay tuned for the news about the console release of Ad Fundum ;)",
+    "Laser defense system is now more effective at destroying chemotrophic plant seeds while the player is mining",
+    "I reached out to dear Denis, the developer of the game, and offered to translate the game into Turkish. He responded positively to my offer…"
+   ],
+   "sourceIds": [
+    "steam-2647820"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2647820/view/1807332909700136"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-11T13:17:34.000Z",
+      "verification": "official",
+      "sourceId": "steam-2647820",
+      "checkedAt": "2026-12-19T21:11:16.419Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:15.619Z"
+  },
+  {
+   "id": "ad-fundum-273626@1.2.1d",
+   "gameId": "ad-fundum-273626",
+   "displayName": "Hotfix 1.2.1d",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-04-07T20:56:56.000Z",
+   "notes": [
+    {
+     "title": "Bug fixes",
+     "items": [
+      {
+       "text": "Fixed a bug that limited the movement of the camera. This will now allow players to see more clearly what is below them when they are falling, helping them avoid taking fall damage;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the game would sometimes not detect that the player was on the base, preventing them from saving their game and draining fuel on Overcoming difficulty (thanks to Techbane for reporting this);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Addressed an issue with the main menu, where the loader truck was visible outside the menu art at certain screen resolutions. Additionally, resolved an issue where players could see parts of the map while loading the game on certain resolutions;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Resolved a problem where random location music theme could begin playing during the game loading process.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed a bug that limited the movement of the camera. This will now allow players to see more…",
+   "keyChanges": [
+    "Fixed an issue where the game would sometimes not detect that the player was on the base, preventing them from saving their game and…",
+    "Resolved a problem where random location music theme could begin playing during the game loading process",
+    "Addressed an issue with the main menu, where the loader truck was visible outside the menu art at certain screen resolutions"
+   ],
+   "sourceIds": [
+    "steam-2647820"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2647820/view/1795917897464055"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-04-07T20:56:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-2647820",
+      "checkedAt": "2026-12-19T21:11:16.418Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:15.618Z"
+  },
+  {
+   "id": "ad-fundum-273626@1.2.1c",
+   "gameId": "ad-fundum-273626",
+   "displayName": "Hotfix 1.2.1c",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-02-17T10:32:39.000Z",
+   "notes": [
+    {
+     "title": "Bug fixes",
+     "items": [
+      {
+       "text": "Fixed an issue where the Difficulty settings menu was displayed incorrectly at certain screen resolutions. (thanks to UndecidedTrout for the report);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the player couldn’t use Esc to leave the Keyboard controls menu after rebinding a button (thanks to UndecidedTrout for the report);",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an issue where UI elements at the top and bottom of the Controls settings menu were not visible;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused the Yes, No, and Cancel buttons in the Apply settings window to appear as white rectangles;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Resolved a problem where using Threat analyzer at level 4 with the Claustrophobia safe mode enabled would cause most tiles to become invisible (thanks to for 肯定ペンギン the report);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Addressed a situation where loading backups multiple times after completing the game could cause the boss fight becoming unavailable (thanks to UndecidedTrout again for the report).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 5,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Resolved a problem where using Threat analyzer at level 4 with the Claustrophobia safe mode enabled…",
+   "keyChanges": [
+    "Addressed a situation where loading backups multiple times after completing the game could cause the boss fight becoming unavailable…",
+    "Fixed an issue where the Difficulty settings menu was displayed incorrectly at certain screen resolutions. (thanks to UndecidedTrout for…",
+    "Fixed an issue where UI elements at the top and bottom of the Controls settings menu were not visible"
+   ],
+   "sourceIds": [
+    "steam-2647820"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2647820/view/1791580426089296"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-02-17T10:32:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-2647820",
+      "checkedAt": "2026-12-19T21:11:16.417Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:15.618Z"
+  },
+  {
+   "id": "ad-fundum-273626@1.2.1b",
+   "gameId": "ad-fundum-273626",
+   "displayName": "Hotfix 1.2.1b",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-02-13T11:46:12.000Z",
+   "notes": [
+    {
+     "title": "Bug fixes",
+     "items": [
+      {
+       "text": "Fixed a bug where ore piles sometimes wouldn't drop from stones falling during an earthquake (thanks to SPEED RUNNER - Z for the report).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Other changes",
+     "items": [
+      {
+       "text": "The message telling that ore piles will not drop from stones if Seismic Charge is used twice in a row has been updated to flash red, making it more noticeable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hopefully, this would be the last hotfix for the game :)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Fixed a bug where ore piles sometimes wouldn't drop from stones falling during an earthquake…",
+   "keyChanges": [
+    "Hopefully, this would be the last hotfix for the game :)",
+    "The message telling that ore piles will not drop from stones if Seismic Charge is used twice in a row has been updated to flash red, making…"
+   ],
+   "sourceIds": [
+    "steam-2647820"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2647820/view/1791580425962086"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-02-13T11:46:12.000Z",
+      "verification": "official",
+      "sourceId": "steam-2647820",
+      "checkedAt": "2026-12-19T21:11:16.416Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:15.617Z"
+  },
+  {
+   "id": "ad-fundum-273626@1.2.1a",
+   "gameId": "ad-fundum-273626",
+   "displayName": "Hotfix 1.2.1a",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-02-12T12:40:12.000Z",
+   "notes": [
+    {
+     "title": "Bug fixes",
+     "items": [
+      {
+       "text": "Fixed an issue where player's mech could sometimes pass through dirt or get stuck in empty tiles after an earthquake (thanks to Torum for the report).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "That's it. Only one, but an important fix :)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where player's mech could sometimes pass through dirt or get stuck in empty tiles…",
+   "sourceIds": [
+    "steam-2647820"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2647820/view/1791482680857089"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-02-12T12:40:12.000Z",
+      "verification": "official",
+      "sourceId": "steam-2647820",
+      "checkedAt": "2026-12-19T21:11:16.415Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:15.616Z"
+  },
+  {
+   "id": "ad-fundum-273626@1.2.1",
+   "gameId": "ad-fundum-273626",
+   "displayName": "Update 1.2.1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-02-06T08:00:09.000Z",
+   "notes": [
+    {
+     "title": "Hey dieselminers!",
+     "items": [
+      {
+       "text": "It's been a while since the last Ad Fundum update was released. That is because this would be the final major update for the game and I wanted to include as many improvements and fixes as possible - and some of these required significant changes to the game's code.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Major improvements",
+     "items": [
+      {
+       "text": "The game's performance has been significantly improved, with an average increase in FPS of approximately 20-40% depending on the device;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The game over screen now includes contextual hints about what killed the player and how they can find a counter-measure to this threat;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Thanks to Tangcuzhuzhu’s efforts, a Chinese translator, the Chinese localization of the game has been improved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Other improvements",
+     "items": [
+      {
+       "text": "The loading screen now correctly displays the progress of the game loading, so it no longer feels like the game has frozen;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The visual design of buttons to access backup saves has been revised. They now look similar to other buttons, making it easier to locate and use them;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Colors for walls and dirt on level 7 have been adjusted to make them easier to distinguish from empty spaces (thanks to Gauche for the feedback).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance changes",
+     "items": [
+      {
+       "text": "Seismic Charge now has no cooldown, but falling rocks during an earthquake will not drop ore piles if the player has not waited for a \"natural\" earthquake before using Seismic Charge again (thanks to Gauche for the feedback);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The mining speed after running out of fuel (with “Running out of fuel leads to game over” option turned off) is now significantly lower.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug fixes",
+     "items": [
+      {
+       "text": "Fixed an issue with \"People's Person\" achievement being unobtainable in NG+ (thanks to Pistachio, Besl, and J M for their reports and save files that helped me track down this problem);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where several NG+ exclusive special upgrades could be destroyed by explosives (thanks to Hemorrhage for bringing this to my attention);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where using Quantum phasing and Harmonized recovery system could result in infinite phasing despite having 0 fuel (thanks to BadSniper for their multiple reports);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Addressed an issue with the Object 62-0's beacon appearing too far away from the player in one of the game endings;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with dirt tiles sometimes displaying incorrectly in the level 5;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Eliminated a bug where a player's mech could keep moving after fuel ran out and the game was over;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where Laser defense system would shoot at chemotrophic plant seeds that were already destroyed;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the cannons of Object 62-0 sometimes wouldn’t rotate during the fight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "As I mentioned previously, this will unfortunately be the last major update for Ad Fundum. However, I may still release additional hotfixes in the future if any new bugs are reported. This has been a great experience for me, but at this point, I really need to move on to other projects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "That said, the journey of Ad Fundum is not over. Stay tuned for news about the release of Ad Fundum on other platforms!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 10,
+    "balance": 2,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "The game's performance has been significantly improved, with an average increase in FPS of…",
+   "keyChanges": [
+    "The game over screen now includes contextual hints about what killed the player and how they can find a counter-measure to this threat",
+    "The loading screen now correctly displays the progress of the game loading, so it no longer feels like the game has frozen",
+    "Colors for walls and dirt on level 7 have been adjusted to make them easier to distinguish from empty spaces (thanks to Gauche for the…"
+   ],
+   "sourceIds": [
+    "steam-2647820"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2647820/view/1790848102611426"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-02-06T08:00:09.000Z",
+      "verification": "official",
+      "sourceId": "steam-2647820",
+      "checkedAt": "2026-12-19T21:11:16.365Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:15.615Z"
+  },
+  {
+   "id": "ad-fundum-273626@1.2.0b",
+   "gameId": "ad-fundum-273626",
+   "displayName": "Hotfix 1.2.0b",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-12-24T10:43:33.000Z",
+   "notes": [
+    {
+     "title": "Bug fixes",
+     "items": [
+      {
+       "text": "Fixed an issue where players could load a save game file in which they had already completed the game by pressing the \"Continue\" button (thanks to Robbe for the report);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Main menu buttons can no longer be pressed when a message about unlocking New Game + appears.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Balance adjustments",
+     "items": [
+      {
+       "text": "Energy conservation module now also reduces the amount of fuel received, except for refueling at a maintenance station. This was done in order to prevent the \"cheese\", where players could combine several special upgrades to achieve infinite fuel (thanks to BadSniper for bringing this to my attention).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 1,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Main menu buttons can no longer be pressed when a message about unlocking New Game + appears",
+   "keyChanges": [
+    "Fixed an issue where players could load a save game file in which they had already completed the game by pressing the \"Continue\" button…",
+    "Energy conservation module now also reduces the amount of fuel received, except for refueling at a maintenance station"
+   ],
+   "sourceIds": [
+    "steam-2647820"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2647820/view/1786573930780125"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-24T10:43:33.000Z",
+      "verification": "official",
+      "sourceId": "steam-2647820",
+      "checkedAt": "2026-12-19T21:11:16.363Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:15.614Z"
+  },
+  {
+   "id": "ad-fundum-273626@1.2.0a",
+   "gameId": "ad-fundum-273626",
+   "displayName": "Hotfix 1.2.0a",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-12-23T13:56:25.000Z",
+   "notes": [
+    {
+     "title": "Bug fixes",
+     "items": [
+      {
+       "text": "Fixed an issue where the player's mech could become stuck in ground textures while mining a tile at the end of an earthquake (thanks to Pico and vivan for their reports);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Addressed a problem where ore could not be added to inventory if it exceeded available cargo storage capacity and the player had the Cargo Cleanse Protocol upgrade installed (thanks to SandBag for the report);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with one of the boss dialogue lines being displayed incorrectly in English localization (thanks to supaserrin for noticing);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Resolved a glitch where several control bindings in the gamepad settings were overlapping each other (thanks to vivan for the report);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug with Elevator sometimes getting -100% discount even though the player hadn't acquired that discount yet (thanks to SocialModo and Robbe for their help tracking down this problem);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "An issue with ore piles occasionally clipping through the ground has been fixed;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug in the Ore processing facility menu where selling one piece of ore would cause the ore price bonus to be displayed in each row instead of just the top row.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Other changes",
+     "items": [
+      {
+       "text": "A space to the left from the boss has been filled with rocks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 7,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "An issue with ore piles occasionally clipping through the ground has been fixed",
+   "keyChanges": [
+    "Fixed an issue where the player's mech could become stuck in ground textures while mining a tile at the end of an earthquake (thanks to…",
+    "Addressed a problem where ore could not be added to inventory if it exceeded available cargo storage capacity and the player had the Cargo…",
+    "Resolved a glitch where several control bindings in the gamepad settings were overlapping each other (thanks to vivan for the report)"
+   ],
+   "sourceIds": [
+    "steam-2647820"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2647820/view/1786573930752808"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-23T13:56:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-2647820",
+      "checkedAt": "2026-12-19T21:11:16.362Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:15.613Z"
+  },
+  {
+   "id": "ad-fundum-273626@1.2.0",
+   "gameId": "ad-fundum-273626",
+   "displayName": "Update 1.2.0",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-12-19T14:01:28.000Z",
+   "notes": [
+    {
+     "title": "Hey dieselminers!",
+     "items": [
+      {
+       "text": "Great news! New Game+ is finally available in the main version of the game!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So, what does Update 1.2.0 include?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Game+ features",
+     "items": [
+      {
+       "text": "New Game+ is aimed to make Ad Fundum endlessly replayable, so it includes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Endless restarts. After completing New Game+, you can start again in New Game++ and New Game +3 and so on. There is no limit to how many times you can restart, and the game adjusts tile hardness, ore prices and boss damage to keep up with your progress. Moreover, starting from New Game++, ore prices will randomly change providing a new challenge for you - to find ores that will yield maximum profits.: Of course, theoretically, at some point beyond NG+50, numbers in the game might break... but no one can reach that far, right?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Infinite upgrades. In New Game+, you will unlock infinite upgrades for your mech. The mining speed, fuel regeneration rate, anti-gravity effect duration, and 9 other parameters of your mech can all be upgraded indefinitely. These upgrades will allow you to become the ultimate mining god!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New special upgrades. Also, in New Game+, you can discover new special upgrades with game-changing (or even game-breaking) effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New achievements. New Game+ comes with several new achievements, some of which require skill to unlock. Sorry, folks with 100% achievements, but you can't rest on your laurels!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Improvements since Open Beta",
+     "items": [
+      {
+       "text": "Compared to 1.2.0.beta.6, Update 1.2.0 includes the following improvements:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed a bug with the Cargo Cleanse protocol working inconsistently (thanks to Wylab and Sandbag for their help in tracking down the issue);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Ore minimap colors when using the Ore Detector have been adjusted to make them more distinguishable;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "An issue where returning to the save slots menu after New Game+ settings menu would make the save slots not interactable has been fixed;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A problem with aggressive plants at level 5 randomly turning off when the player leaves their attack range has been resolved (thanks to Pico for the report).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Open Beta version of the game will be discontinued today, as it is no longer required. Steam should automatically change the version of your game to the main branch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "What's next?",
+     "items": [
+      {
+       "text": "Unfortunately, this is the last content update for Ad Fundum. There are still things in the game that I want to improve and bugs to fix, so there will be 1 or 2 more updates aimed at increasing the game's performance and adding some small QoL features, but that would be it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After that, however, I will focus on bringing Ad Fundum to other platforms. Right now, I cannot say exactly which platforms Ad Fundum will visit, as this depends on a publisher that I have not found yet. However, I can assure you that I will aim for as many platforms as I can.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 11,
+    "fixed": 0,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Ore minimap colors when using the Ore Detector have been adjusted to make them more distinguishable",
+   "keyChanges": [
+    "New special upgrades. Also, in New Game+, you can discover new special upgrades with game-changing (or even game-breaking) effects",
+    "New achievements. New Game+ comes with several new achievements, some of which require skill to unlock. Sorry, folks with 100%…",
+    "Fixed a bug with the Cargo Cleanse protocol working inconsistently (thanks to Wylab and Sandbag for their help in tracking down the issue)"
+   ],
+   "sourceIds": [
+    "steam-2647820"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2647820/view/1786409468877099"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-19T14:01:28.000Z",
+      "verification": "official",
+      "sourceId": "steam-2647820",
+      "checkedAt": "2026-12-19T21:11:16.361Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:15.611Z"
+  },
+  {
+   "id": "ad-fundum-273626@1.1.4",
+   "gameId": "ad-fundum-273626",
+   "displayName": "Update 1.1.4",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-12-17T15:56:35.000Z",
+   "notes": [
+    {
+     "title": "Hey dieselminers!",
+     "items": [
+      {
+       "text": "Today's update includes many bug fixes and improvements, but the most significant one is that New Game+ has reached its final form. Based on your feedback from the Open Beta, I have significantly rebalanced the progression in New Game+, and I think the new version is much improved. I even believe New Game+ is now ready to be integrated into the main game, but I have decided to keep it in the Open Beta for another few days just to be sure.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New features & improvements",
+     "items": [
+      {
+       "text": "It is now possible to collect more than one piece of ore using the Cargo Cleanse protocol when the cargo storage is full (thanks to SandBag for the suggestion);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "To make it clearer how to access the vaults, a new feature has been added. Now, the first earthquake occurs after the player receives a call from Nathaniel Forge near one of the vaults;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The automated refueller now has a higher priority when the game decides what to use to fuel the mech when the fuel level drops to zero. Additionally, a message is displayed whenever Ignitium is used to restore the fuel level, and the amount of fuel restored has been doubled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug fixes",
+     "items": [
+      {
+       "text": "Explosives can no longer be used in the boss area before the start of the boss fight (thanks to beazermyst for letting me know this was possible);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A bug has been fixed where teleporting from the final level while affected by metal spikes could cause the mech to slow down on the surface;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Another bug has also been fixed, where the elevator would sometimes deliver the player to the wrong platform if they hadn't found one of the upper platforms (thanks to Robbe for reporting it);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where consumable items could accidentally be used multiple times if the player entered a dialogue while holding the item button;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where player sometimes didn't take damage when falling onto closed gates;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused players to take damage during earthquakes while mining through tiles with falling stones spawned inside;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Drills are nolonger slowly moving away from their original position due to incorrect animation resets (thanks again to SandBag for reporting this);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where exploding multiple mines at the same time on level 4 could cause the game to crash (thanks to Pico for the report);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The magnetic field inverter now shuts off whenever an earthquake begins (thanks to Pico for noticing the problem);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "ENDGAME SPOILER WARNING: I made an attempt to fix a bug where the \"Slay that monster\" button appeared not interactive despite meeting all the requirements for the \"secret\" ending. However, as I have not managed to reproduce this issue, I cannot guarantee that it has been fixed. Please let me know if you experience this bug again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed",
+       "spoiler": true
+      },
+      {
+       "text": "Beta update 1.2.0.beta.5 includes all the features of Update 1.1.4, as well as the following:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Mines at level 4 will no longer produce ore piles after explosion if the player has the Industrial explosive charges special upgrade installed;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the names of Alien ore and Experimental alloys being displayed as \"???\" in the Statistics and Ore detector menus in New Game + (thanks to Pico and SandBag for their reports).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Also, a few hours after beta.5 was released, beta.6 was released to fix an issue with the inventory not working properly when loading an old save from NG++ and later.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "New Game+ rebalance",
+     "items": [
+      {
+       "text": "New Game+ has been significantly rebalanced. Here are the main changes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The price of infinite upgrades has been doubled, and they progress geometrically. The effects of most infinite upgrades, except for those increasing additional ore chances and hull strength, have also been doubled. Overall, this means that the price of upgrades grows faster but the value of each upgrade is much higher;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The effect of the infinite drill upgrade on the mining rate has increased, while the progression of tiles hardness between new games has been adjusted. Now, players will feel like their mech is mining a little bit faster with each new game;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Ore prices in NG++ and beyond now grow in geometric progression, and ores in these games will receive random buffs and debuffs to their prices for the entire playthrough, adding a new challenge for players to find the most profitable ore;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Boss fights in NG+ have become harder, and the hit points and damage of boss modules now grow faster with each new game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Other improvements",
+     "items": [
+      {
+       "text": "Increased regeneration effect of the Alien metal hull from 2 to 5 HP per second;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Prices of some NG+ exclusive special upgrades have been increased;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The combined ore enrichment system bonus for additional ore chance has been reduced from 10% to 5% per mined tile. However, you now have 2 seconds to keep the combo instead of 1. Also, the current combo bonus is now displayed in the ore message;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Buying infinite upgrades that increase the maximum fuel amount/hit points now fully refuels/repairs the mech.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "mergedGroups": [
+    "Bug fixes"
+   ],
+   "digest": {
+    "new": 12,
+    "fixed": 14,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Increased regeneration effect of the Alien metal hull from 2 to 5 HP per second",
+   "keyChanges": [
+    "Prices of some NG+ exclusive special upgrades have been increased",
+    "It is now possible to collect more than one piece of ore using the Cargo Cleanse protocol when the cargo storage is full (thanks to SandBag…",
+    "To make it clearer how to access the vaults, a new feature has been added. Now, the first earthquake occurs after the player receives a…"
+   ],
+   "sourceIds": [
+    "steam-2647820"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2647820/view/1785774543690489"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-17T15:56:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-2647820",
+      "checkedAt": "2026-12-19T21:11:16.360Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:15.610Z"
+  },
+  {
+   "id": "ad-fundum-273626@1.1.3b",
+   "gameId": "ad-fundum-273626",
+   "displayName": "Hotfix 1.1.3b",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-12-01T10:39:14.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Added a line to the dialogue with Tobias that gives a hint on how to earn his forgiveness if the player makes him angry;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed a bug that could cause the player to get stuck while mining crystal on level 3 if they tried to cancel mining (thanks to jaworeq for helping to track down this issue);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Addressed an issue where stalactites would continue to fall even if the player had Vibration suppressor 1.0 or 2.0 installed (thanks to SandBag for pointing this out);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Resolved an issue with elevator platforms not being displayed on the Terrain Depth Monitor (thanks to Lingluo for bringing this to my attention);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with navigation with controller or keyboard not working in the Shop menu (thanks to Mysterio28 for reporting the issue);",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Eliminated a visual glitch that caused a blue rectangle to appear above the player's mech after downgrading the thruster from S-tier (thanks to Pico for reporting this issue).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Beta update 1.2.0.beta.4 includes all the features of Hotfix 1.1.3b, as well as the following:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug that prevented terrain from shuffling after earthquakes when the Earthquake survival system was installed (thanks to mashtong54 and SandBag for reporting this issue).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Treasure detection system would continue to point to ID chips on Level 7 even after they were destroyed (thanks again to SandBag for bringing this to my attention).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 5,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Added a line to the dialogue with Tobias that gives a hint on how to earn his forgiveness if the…",
+   "keyChanges": [
+    "Fixed a bug that could cause the player to get stuck while mining crystal on level 3 if they tried to cancel mining (thanks to jaworeq for…",
+    "Addressed an issue where stalactites would continue to fall even if the player had Vibration suppressor 1.0 or 2.0 installed (thanks to…",
+    "Resolved an issue with elevator platforms not being displayed on the Terrain Depth Monitor (thanks to Lingluo for bringing this to my…"
+   ],
+   "sourceIds": [
+    "steam-2647820"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2647820/view/1784506359107246"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-01T10:39:14.000Z",
+      "verification": "official",
+      "sourceId": "steam-2647820",
+      "checkedAt": "2026-12-19T21:11:16.359Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:15.609Z"
+  },
+  {
+   "id": "ad-fundum-273626@1.1.3a",
+   "gameId": "ad-fundum-273626",
+   "displayName": "Hotfix 1.1.3a",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-11-28T08:03:29.000Z",
+   "notes": [
+    {
+     "title": "Hotfix 1.1.3a (for the main version of the game) contains",
+     "items": [
+      {
+       "text": "Fixed an issue where the player could accidentally replace a chassis with a lower-tier upgrade, causing chassis overload (thanks to Pico for the report);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the Cargo cleanse protocol treated wreckage as the cheapest ore in the game (thanks to Lingluo for reporting);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed a feature where the weight text increased each time the player tried to leave the Workshop menu with a chassis overload. This was a silly feature that I added as a joke, but it confused many players, so I have decided to remove it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Update 1.2.0.beta.2 contains the same fixes as the main version, as well as:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed bugs with infinite upgrades not updating correctly after loading a previous save or starting a New Game++ (thanks to Lingluo and Sandbag for reporting);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where mech stats would not update correctly after installing an infinite upgrade (thanks to mashtong54 and Sandbag for their reports);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Addressed an issue where surviving an earthquake with the Earthquake survival system installed would turn off the earthquakes (thanks to Lingluo for reporting this).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Another update for Open beta has also been released today. Update 1.2.0.beta.3 includes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Once again, fixed an issue with infinite upgrades not transferring from NG+ to NG++ (thanks to Sandbag for reporting this again);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where supercapacitors weren't displayed on the mini-map with Ore Detector installed (thanks to Sandbag for the report);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A bug with alternative music for building menus not playing has been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 6,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where the player could accidentally replace a chassis with a lower-tier upgrade…",
+   "keyChanges": [
+    "Fixed a bug where the Cargo cleanse protocol treated wreckage as the cheapest ore in the game (thanks to Lingluo for reporting)",
+    "Fixed bugs with infinite upgrades not updating correctly after loading a previous save or starting a New Game++ (thanks to Lingluo and…",
+    "Fixed an issue where mech stats would not update correctly after installing an infinite upgrade (thanks to mashtong54 and Sandbag for their…"
+   ],
+   "sourceIds": [
+    "steam-2647820"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2647820/view/1784506359005439"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-28T08:03:29.000Z",
+      "verification": "official",
+      "sourceId": "steam-2647820",
+      "checkedAt": "2026-12-19T21:11:16.358Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:15.608Z"
+  },
+  {
+   "id": "ad-fundum-273626@1.1.3",
+   "gameId": "ad-fundum-273626",
+   "displayName": "Update 1.1.3",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-11-27T13:27:35.000Z",
+   "notes": [
+    {
+     "title": "Hey dieselminers!",
+     "items": [
+      {
+       "text": "It's been a while since the last update of Ad Fundum, and since New Game+ still requires testing and balancing, I have decided to split Update 1.2.0 into two parts. Changes to the main game are be included in Update 1.1.3, and New Game+ is available in open beta.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To join the beta, select Ad Fundum in your library, then go to \"Properties\" and select \"Betas\". In the \"Beta participation\", choose \"Open beta\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "NOTE: The new Game+ update will introduce new achievements. The game will track your progress using internal statistics and award you with the relevant achievements when you load the game after the 1.2.0 update. However, the list of new achievements has not been finalized yet, so some of them may not be acquired during the open beta.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Feel free to leave your feedback here",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Or on my Discord channel in the General discussion section",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Now, what's new in the 1.1.3? This is the biggest update for Ad Fundum so far, as it includes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New features",
+     "items": [
+      {
+       "text": "Added One-Life mode for those looking for an extra challenge. This mode erases your save file upon game over;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "0.5 second time window added to use the extra fuel tank after running out of fuel (thanks to the author of this post for the idea);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Mech's temperature has an impact on its visuals, making it easier to see when it reaches dangerous thresholds and use thermal stabilizers before taking damage;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an option to skip the entire story - useful for players who have completed the game and already know the story.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "UI improvements",
+     "items": [
+      {
+       "text": "Added a comparison of the current mech stats with the stats of selected upgrades to make it easier to understand the differences between upgrades;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The shield strength is now shown on the HUD if the player has an S-tier hull upgrade installed;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Purchased mech upgrades are now highlighted in the workshop menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Sound improvements",
+     "items": [
+      {
+       "text": "The sound of Afterburner has been reworked, so it is now easy to tell when it is active;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The sound of the laser drill has been adjusted to be less noisy;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The sound of the locator has been reworked to make it easier to differentiate from the low fuel warning;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New sound alert has been added to indicate low health levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance adjustments",
+     "items": [
+      {
+       "text": "The cash rewards for finding S-tier upgrade blueprints have been adjusted. On levels 3 to 6, players will receive less money, but on levels 7 to 8, they will receive more;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "After buying a special upgrade, finding its blueprint will now give a 25% reward of the upgrade's cost;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Threat Analyzer has been moved to level 4 and its price has been reduced to 1 million;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The reload time of charging stations on level 7 has increased from 5 seconds to 7, and their \"charged\" state duration has decreased from 4 seconds to 3;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Metal spike generation chance on level 8 has been reduced, and there are more ground tiles on the level. These changes only affect maps created after the update;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Earthquake duration in deeper levels has decreased to make them more challenging in the late game;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Being electrocuted with Electric power accumulator upgradeinstalled now gives much more fuel;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The amount of fuel generated by Thermal energy converter has been increased from 0.0075 to 0.025 liters per degree of excess heat per second;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fuel reproduction tank now generates 0.1 liter of fuel per second, up from 0.06 liters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Light energy converter now produces 20% more fuel, and it can also generate fuel in vertical mines connected to the surface. In addition, it generates a huge amount of fuel on the surface;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Biofuel production module now generates significantly more fuel from each tile;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "High level Fixed-Cutter, Dredge, and Laser drills now consume significantly more fuel. This makes it more likely for your mech to run out of fuel in the later stages of the game. However, with the changes to fuel producing special upgrades, it is also easier to obtain fuel while underground;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Magnetic field inverter now costs 50 liters of fuel per use;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The recharge rate of the energy shield has been decreased from 10 per second to 5. On the other hand, visiting the Maintenance station now completely restores the charge of the anti-gravity engine and maglev chassis, as well as fully replenishing the energy shield;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The damage dealt by the Object 62-0 weapons has been significantly increased. Additionally, rotation and reload speeds of the weapong have been slightly improved. However, the health of energy cores has been significantly decreased. Overall, this makes the final battle more challenging, but also less grindy, giving the player a chance to defeat Object 62-0 even without taking out its weapons. The weapons' damage has not been changed for lower difficulty levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug fixes",
+     "items": [
+      {
+       "text": "Fixed an issue with consumable items sometimes appearing on top of each other when dragged to the 1-9 slots from the inventory menu;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the player could get hit by Object 62-0's hull while it wasn’t moving;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Resolved an issue where the drilling animation sometimes didn't play when damaging parts of Object 62-0;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Several spots in level 7 that were previously inaccessible without the S-tier thruster have been redesigned;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Player can no longer take damage while falling on the ground and not being able to control the mech due to an earthquake;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Addressed a problem where ore messages showed \"+0 \" when using the Cargo Cleanse protocol and automatically discarding the cheapest ore;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Eliminated an issue where charging station lamps appeared above a mech when mining through them in level 7;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where players could sometimes access buildings after game over;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the mech could sometimes get stuck in one of the tiles near the final level of the game (thanks to rOdyNZ for the report);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the elevator ride price sometimes being displayed incorrectly (thanks to AlexGamingPleb for the report);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused stalactites from level 3 to get stuck on the elevator platform sometimes (thanks to Dystopia Dweller for reporting);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where cables would sometimes remain after destroying a bomb;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where bomb fuses would sometimes disappear after destroying one of the bombs;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "New game settings menu no longer flickers when changing difficulty preset;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where tracks would sometimes keep spinning after game over;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the money counter sometimes behaved incorrectly (thanks to Dystopia Dweller for reporting);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a glitch with clicking sound and navigation issues after changing VSync settings (thanks to AlexGamingPleb for the report);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that allowed the Expedition headquarters to be upgraded beyond the maximum level;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the names of some buildings in the Expedition headquarters menu were displayed incorrectly when they reached the maximum level;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues with refueling and repairing prices sometimes being displayed incorrectly;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the single-page text would not display after the player switched from a text with multiple pages (thanks to AlexGamingPleb for the report);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The \"Can't Mine\" sound will no longer be played when a player is trying to mine near a reinforcement beam (thanks to Dystopia Dweller for the report);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug with item selector sometimes selecting wrong items (thanks to Dystopia Dweller again for the report).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Other changes",
+     "items": [
+      {
+       "text": "The locator no longer detects collectibles inside the vaults unless they are opened during an earthquake;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Elevator platforms now appear broken until the player upgrades the elevator to the required level;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some dialogues in level 7 can no longer be triggered after visiting level 8. This dialogues are not required for the \"People Person\" achievement and make no sense story-wise after visiting level 8;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A new in-game timer has been added. It displays the time spent in the current playthrough, including time in menus (but excluding the pause menu). The timer can be accessed by pressing the ~ button. NOTE: the timer is only accessible in runs started after the update, and the time displayed is different from the ingame time shown in save slots and statistics menus;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The response time for radio calls has been increased from 20 seconds to 40;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Magnetic field inverter and Threat analyzer can now be used from the inventory or assigned to slots 1-9 for easier use;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The player can no longer purchase upgrades which lead to chassis overload (thanks to Dystopia Dweller for the suggestion).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 11,
+    "fixed": 23,
+    "balance": 15,
+    "other": 13,
+    "ps5": 0,
+    "topNew": [
+     "Added One-Life mode for those looking for an extra challenge. This mode erases your save file upon game over;",
+     "Added an option to skip the entire story - useful for players who have completed the game and already know the story.",
+     "The shield strength is now shown on the HUD if the player has an S-tier hull upgrade installed;"
+    ]
+   },
+   "headline": "The shield strength is now shown on the HUD if the player has an S-tier hull upgrade installed",
+   "keyChanges": [
+    "The sound of Afterburner has been reworked, so it is now easy to tell when it is active",
+    "The sound of the laser drill has been adjusted to be less noisy",
+    "New sound alert has been added to indicate low health levels"
+   ],
+   "sourceIds": [
+    "steam-2647820"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2647820/view/1784506358978339"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-27T13:27:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-2647820",
+      "checkedAt": "2026-12-19T21:11:16.356Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:15.606Z"
+  },
+  {
+   "id": "ad-fundum-273626@1.1.2b",
+   "gameId": "ad-fundum-273626",
+   "displayName": "Hotfix 1.1.2b",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-08-26T23:33:52.000Z",
+   "notes": [
+    {
+     "title": "Bug fixes",
+     "items": [
+      {
+       "text": "Fixed an issue where the player's current money balance could be displayed wrong due to incorrect rounding (thanks to Dystopia Dweller for reporting);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused the \"Continue\" button to become grayed out after deleting a save file (thanks to Dystopia Dweller for reporting);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where navigation in the Collections menu could stop working if the player had not found an Ancient vase before finding any other artifact (thanks to Dystopia Dweller for reporting);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where charging stations at level 7 sometimes stopped working (again, thanks to Dystopia Dweller for reporting);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the number of Reinforcement beams item was sometimes displayed incorrectly (and this was reported by Dystopia Dweller too, thanks again);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where chemotrophic plants at level 5 could continue attacking the player even after they left their attack range;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Automated air deceleration system could activate right before hitting the elevator platform, even if the player was pressing the S button;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The damaged save check system has been improved to prevent the \"Load save\" menu from breaking if the save file is empty.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 8,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where the player's current money balance could be displayed wrong due to incorrect…",
+   "keyChanges": [
+    "Fixed an issue where charging stations at level 7 sometimes stopped working (again, thanks to Dystopia Dweller for reporting)",
+    "Fixed an issue where the number of Reinforcement beams item was sometimes displayed incorrectly (and this was reported by Dystopia Dweller…",
+    "Fixed an issue where chemotrophic plants at level 5 could continue attacking the player even after they left their attack range"
+   ],
+   "sourceIds": [
+    "steam-2647820"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2647820/view/5875595438704342544"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-08-26T23:33:52.000Z",
+      "verification": "official",
+      "sourceId": "steam-2647820",
+      "checkedAt": "2026-12-19T21:11:16.354Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:15.603Z"
+  }
+ ],
+ "issues": []
+}

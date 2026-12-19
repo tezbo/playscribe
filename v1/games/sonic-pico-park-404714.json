@@ -1,0 +1,98 @@
+{
+ "game": {
+  "id": "sonic-pico-park-404714",
+  "igdbId": 404714,
+  "name": "Sonic Pico Park",
+  "cover": {
+   "imageId": "cocowo",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocowo.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar6vrz",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar6vrz.jpg"
+  },
+  "ps5Release": "2026-11-12",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "sonic-pico-park-404714@1.0.2",
+   "gameId": "sonic-pico-park-404714",
+   "displayName": "Update 1.0.2",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-08T06:00:05.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Digitally signed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Minor bug fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-4304060"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4304060/view/1851095567590069"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-08T06:00:05.000Z",
+      "verification": "official",
+      "sourceId": "steam-4304060",
+      "checkedAt": "2026-12-08T09:25:17.910Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-08T06:00:05.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-4304060",
+      "checkedAt": "2026-12-08T09:25:17.913Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-08T06:00:05.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-08T09:25:17.913Z"
+  }
+ ],
+ "issues": []
+}

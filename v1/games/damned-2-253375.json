@@ -1,0 +1,2450 @@
+{
+ "game": {
+  "id": "damned-2-253375",
+  "igdbId": 253375,
+  "name": "Damned 2",
+  "cover": {
+   "imageId": "co8enw",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8enw.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2ctq",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2ctq.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "damned-2-253375@0002",
+   "gameId": "damned-2-253375",
+   "displayName": "Hotfix 0002",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-20T16:39:32.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "0.8.0002",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved Stats/Achievement system.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed printing spam in debug chat from Survivor AI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed monster AI banner when Shapeshifter is enabled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some translations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 3,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed printing spam in debug chat from Survivor AI",
+   "keyChanges": [
+    "Fixed monster AI banner when Shapeshifter is enabled"
+   ],
+   "sourceIds": [
+    "steam-2221390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2221390/view/1846651706695981"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-20T16:39:32.000Z",
+      "verification": "official",
+      "sourceId": "steam-2221390",
+      "checkedAt": "2026-12-02T16:24:07.892Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:07.892Z"
+  },
+  {
+   "id": "damned-2-253375@major-2026-10-19",
+   "gameId": "damned-2-253375",
+   "displayName": "The Fallen Update is Here!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-19T15:58:25.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The Fallen Update is here!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Meet The Fallen, explore the completely redesigned UI, experience our new Survivor AI, and get ready for Halloween with new skins and gameplay changes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Here's everything included in this update for Damned 2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "THE FALLEN",
+     "items": [
+      {
+       "text": "A new monster joins the hunt.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Fallen brings a new set of mechanics to Damned 2. She can raise pillars from the ground to block passages, throw boulders to knock survivors down, and summon statues to expand her area of surveillance. She can also command her statues to march toward the nearest survivor, putting them under pressure and forcing them to keep moving.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Survivors can use a crowbar to destroy her pillars and statues, buying themselves some time. But don't mistake this for a way to fight back. In Damned 2, survivors are still defenseless against monsters. Every second spent dealing with The Fallen's abilities is another second they need to survive.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "A COMPLETELY REDESIGNED UI",
+     "items": [
+      {
+       "text": "We've completely redesigned the game's interface, including the main menu, lobby, character selection, collection, and end-game screens.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The new UI gives Damned 2 a fresh look while bringing a consistent visual style across the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "INTRODUCING THE CROWBAR",
+     "items": [
+      {
+       "text": "The crowbar is a new gameplay mechanic in Damned 2, giving survivors a new way to interact with the environment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Use it to break physical objects, wooden planks, pillars, and The Fallen's statues. It opens up new possibilities during a match, and we may expand its uses with additional mechanics in the future.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "NEW SURVIVOR AI & IMPROVED MONSTER AI",
+     "items": [
+      {
+       "text": "For the first time in Damned 2, AI-controlled survivors are joining the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "They can explore maps, search for items, break planks, revive downed teammates, and flee from monsters. They also take part in Relic Hunt, collecting relics and bringing them to the elevator.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Monster AI has also received significant improvements. Our goal is to make monsters behave more like real players, reacting more naturally to situations and using their abilities more effectively.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "There's still room for improvement, but this update is a big step forward for both sides of the hunt.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "NEW SKINS TO COLLECT",
+     "items": [
+      {
+       "text": "We've added two new flashlight skins inspired by The Fallen, along with a collection of crowbar skins.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "There are seven crowbar skins in total, including the default skin. One of the skins, the Candle Holder, lights up after hitting something.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "THE HALLOWEEN EVENT",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Halloween has arrived in Damned 2!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "All maps now feature Halloween decorations, bringing a different atmosphere to your next hunt.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The event also features an exclusive crowbar skin, available through the Halloween event.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Alongside the major additions, this update also includes",
+     "items": [
+      {
+       "text": "Monster balance adjustments.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Map layout and navigation improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Two new animated banners to unlock.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue that caused VOIP to stop working between matches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Numerous bug fixes and general gameplay improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We hope you enjoy this update!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "See you in the hunt!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Daniel & Henrique - 9heads Games",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 21,
+    "fixed": 0,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0,
+    "topNew": [
+     "The crowbar is a new gameplay mechanic in Damned 2, giving survivors a new way to interact with the environment.",
+     "For the first time in Damned 2, AI-controlled survivors are joining the game.",
+     "There's still room for improvement, but this update is a big step forward for both sides of the hunt."
+    ]
+   },
+   "headline": "For the first time in Damned 2, AI-controlled survivors are joining the game",
+   "keyChanges": [
+    "Halloween has arrived in Damned 2!",
+    "All maps now feature Halloween decorations, bringing a different atmosphere to your next hunt",
+    "Map layout and navigation improvements"
+   ],
+   "sourceIds": [
+    "steam-2221390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2221390/view/1846651706690916"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-19T15:58:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-2221390",
+      "checkedAt": "2026-12-02T16:24:07.889Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:07.889Z"
+  },
+  {
+   "id": "damned-2-253375@0.8",
+   "gameId": "damned-2-253375",
+   "displayName": "Hotfix 0.8",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-15T19:10:22.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed an issue where players were unable to enter the secret room.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the chance of relics spawning inside the secret room.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where players were unable to enter the secret room",
+   "keyChanges": [
+    "Fixed the chance of relics spawning inside the secret room"
+   ],
+   "sourceIds": [
+    "steam-2221390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2221390/view/1830163047255821"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-15T19:10:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-2221390",
+      "checkedAt": "2026-12-02T16:24:07.886Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:07.886Z"
+  },
+  {
+   "id": "damned-2-253375@0.8.1",
+   "gameId": "damned-2-253375",
+   "displayName": "Update 0.8.1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-14T18:05:30.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Update 0.8.1 is now live for Damned 2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is one of our biggest gameplay-focused updates so far in Early Access. It brings a full Blight rework, a new Light Visibility System, the first version of our Replay System, new survivor interaction animations, and a wide range of fixes and optimizations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The main focus of this update is Blight. He now has more ways to control the map, track survivors, and build pressure before entering Hunt Mode. At the same time, the new visibility system adds a new layer to how survivors manage darkness, light, and sanity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "BLIGHT REWORK",
+     "items": [
+      {
+       "text": "Blight has been fully reworked with new abilities, new mechanics, and improved feedback across all 3 stages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In Stage 1, he can absorb light, place Void portals, and use Floating Light to control space, reveal survivors, and gather energy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Once he reaches Stage 2, Blight becomes faster, gains access to Jump, and becomes the only monster able to interact with light switches through Light Possession. This allows him to turn lights on and absorb their energy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stage 2 also introduces a new layer of counterplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If Blight is illuminated by any light source, he becomes partially visible to survivors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But using a flashlight against him is risky. If a survivor shines a flashlight directly on Blight, he can briefly see a ghostly image of that player, absorb the flashlight's light, cause the flashlight to flicker, and gain a significant burst of energy toward Hunt Mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In other words, light can expose Blight, but it can also help him reach Hunt Mode faster. At full energy, Blight can enter Hunt Mode. His energy drains over time until he returns to Stage 1.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Blight can also create a Void portal in front of him and instantly teleport back to it at any time. This opens up new possibilities for ambushes, repositioning, and mind games.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "NEW LIGHT VISIBILITY SYSTEM",
+     "items": [
+      {
+       "text": "This update also adds a new Light Visibility System that directly affects survivors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A new eye-shaped icon at the center of the screen now shows how exposed your character is to light.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The darker you are, the more closed the eye becomes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "As you become illuminated, the eye gradually opens",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Light from the environment, another survivor's flashlight, or even your own flashlight can affect visibility",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "This system helps players understand two things at once",
+     "items": [
+      {
+       "text": "How visible they are",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "How much danger they are in while moving through darkness",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you are deep in the dark, your sanity drains faster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you are fully exposed to light, you are easier to detect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "During Blight's Hunt Mode, if a survivor becomes fully illuminated, the eye turns red and Blight can track that survivor even through walls until they return to darkness.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This system is also an important foundation for more light-based mechanics we want to expand on in future updates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "IMPROVED HUNT FEEDBACK",
+     "items": [
+      {
+       "text": "We also improved how survivors read dangerous moments against Blight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When Blight spots a survivor during Hunt Mode, survivors now hear hunt music and receive a red eye warning. This makes those encounters clearer and more intense.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "REPLAY SYSTEM (FIRST VERSION)",
+     "items": [
+      {
+       "text": "The first version of the Replay System is now available.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Matches are now recorded automatically",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A new Replay Manager button has been added to the main menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Players can store up to 5 replays at a time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Since this is the first version of the system, you may still run into bugs or limitations while we continue improving it throughout Early Access. We wanted to get it into players' hands now and start building on it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "SURVIVOR GAMEPLAY IMPROVEMENTS",
+     "items": [
+      {
+       "text": "This update also includes several improvements for survivors and general gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Light switches are now highlighted when visible",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New interaction animations when picking up items, interacting with doors, and placing objects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Pressure Puzzle is now available again across all difficulty presets",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Flashlight sanity flicker now happens faster (around 90s instead of 130s), and survivors with flickering flashlights can now be seen by Blight",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "FIXES AND OPTIMIZATION",
+     "items": [
+      {
+       "text": "Update 0.8.1 also includes a wide range of bug fixes and optimizations across gameplay, lighting, AI, maps, and interactions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "This includes improvements for Blight, Clandestine Hospital, The Great Vault, Warehouse, map creation, and the highlight object system.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "As always, we will be watching feedback closely. Jump in, try the new systems, and let us know what you think.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Damned 2 is available now in Early Access.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 10,
+    "fixed": 4,
+    "balance": 0,
+    "other": 24,
+    "ps5": 0,
+    "topNew": [
+     "A new eye-shaped icon at the center of the screen now shows how exposed your character is to light.",
+     "The darker you are, the more closed the eye becomes",
+     "As you become illuminated, the eye gradually opens"
+    ]
+   },
+   "headline": "The darker you are, the more closed the eye becomes",
+   "keyChanges": [
+    "As you become illuminated, the eye gradually opens",
+    "Light switches are now highlighted when visible",
+    "New interaction animations when picking up items, interacting with doors, and placing objects"
+   ],
+   "sourceIds": [
+    "steam-2221390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2221390/view/1829528821318613"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-14T18:05:30.000Z",
+      "verification": "official",
+      "sourceId": "steam-2221390",
+      "checkedAt": "2026-12-02T16:24:07.885Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:07.885Z"
+  },
+  {
+   "id": "damned-2-253375@0.7.5700",
+   "gameId": "damned-2-253375",
+   "displayName": "Update 0.7.5700",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-02-02T19:17:31.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We just released a small update for Damned 2, focused on wrapping up the Christmas event, improving visuals, and fixing some important technical issues reported by the community.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changelog",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Christmas End Event",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed all normal gifts from all maps",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed most Christmas decorations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Visuals",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New walk and idle animations for Mary in haunt mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New fog effect added to all maps",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New fog effect added to altars",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Graphics scalability on Low and Medium has been improved significantly. The game should now look much better on these settings, with a small impact on performance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This new fog system is the foundation for upcoming features. Soon, both survivors and the monster will be able to interact with the fog, leaving trails as they move through the environment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Blight camera colliding with an invisible altar",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Alba’s Motel spawning two unique gifts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Windowed and Borderless mode resolutions. This should help players who were seeing unsupported resolutions listed in the settings",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed plastic curtain playing sound from too far away",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "As always, thank you for the feedback. If you notice anything off, please let us know.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 4,
+    "balance": 0,
+    "other": 10,
+    "ps5": 0
+   },
+   "headline": "New walk and idle animations for Mary in haunt mode",
+   "keyChanges": [
+    "New fog effect added to all maps",
+    "New fog effect added to altars",
+    "Fixed Blight camera colliding with an invisible altar"
+   ],
+   "sourceIds": [
+    "steam-2221390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2221390/view/1823191198612145"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-02T19:17:31.000Z",
+      "verification": "official",
+      "sourceId": "steam-2221390",
+      "checkedAt": "2026-12-02T16:24:07.883Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:07.883Z"
+  },
+  {
+   "id": "damned-2-253375@major-2025-12-18",
+   "gameId": "damned-2-253375",
+   "displayName": "Damned 2 – Christmas Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-18T18:23:26.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The Christmas Update is now live in Damned 2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This update focuses on two main goals. First, a complete rework of Mary, shifting her gameplay away from invisibility and toward constant pressure, unpredictability, and map control. Second, the start of the Christmas Event, bringing limited-time rewards and new objectives across all maps.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Christmas Event",
+     "items": [
+      {
+       "text": "The Christmas Event is available for a limited time and is designed to encourage exploration and interaction across the maps.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added 3 new flashlight skins and 1 animated banner to unlock.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Gifts have been added to all maps.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Each map contains one unique special gift required to complete the event tasks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Gifts can be seen by both survivors and the monster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Mary Remake",
+     "items": [
+      {
+       "text": "Mary has been completely redesigned to create a more active and strategic hunter. Instead of relying on invisibility, she now focuses on presence, pressure, and unpredictability throughout the match.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Core Changes",
+     "items": [
+      {
+       "text": "These changes redefine how Mary moves through the map and manages her resources.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed Mary’s invisible form.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mary can now possess objects and use dolls while in Haunt form.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mary loses Haunt energy at the same rate she gains berserk energy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When Haunt energy reaches zero, Mary randomly teleports every 50 seconds, then refills her energy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Random teleport does not select the current room, elevators, or survivors’ starting rooms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Abilities",
+     "items": [
+      {
+       "text": "Mary’s abilities were adjusted to reward positioning, timing, and decision-making rather than constant aggression.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mind Trace",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cooldown reduced from 90 to 45 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Teleports Mary to a random room when no survivors are inside a Cursed Doll’s vision.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Can be used while on cooldown by consuming berserk energy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mind Reach",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pull cooldown increased from 4 to 6 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Blink",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cooldown increased from 4 to 18 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mary can now phase through locked doors while visible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a new visual effect when phasing through doors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Cursed Dolls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Drop distance increased from 300 to 400.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Additional Changes",
+     "items": [
+      {
+       "text": "To reinforce her identity as a map-controlling threat, Mary also received the following adjustments.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mary can now interact with doors from afar using her mind.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Berserk energy gain over time while haunting has been reduced by 60%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Simplified Mary",
+     "items": [
+      {
+       "text": "The simplified version of Mary was adjusted to better communicate her core mechanics while remaining accessible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Gains more berserk energy when close to survivors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Gains less berserk energy when extremely close to survivors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Passive berserk energy gain increased from 180 to 220.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "No longer slides while berserk.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Can use Mind Trace.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Simplified Lurker",
+     "items": [
+      {
+       "text": "Lurker’s simplified version was tuned to feel more aggressive and consistent during hunts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Invisible movement speed increased from 660 to 700.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hunt duration increased to 40 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Time to reach full energy reduced from 145 to 120.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Energy loss when transforming increased from 6 to 10.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "General Balance",
+     "items": [
+      {
+       "text": "Several systemic changes were made to improve consistency, readability, and player control during encounters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added a new game option: No Door Knockback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Survivors are no longer pushed when monsters force doors open.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Monsters now move doors with the same strength as survivors at Normal Strength.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "At Strong Strength, monsters move doors faster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Monster AI difficulty no longer affects door-moving speed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Monster AI can now see flashlight light through glass.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "AI Improvements",
+     "items": [
+      {
+       "text": "AI behavior was adjusted to better reflect player expectations and improve overall fairness.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Door push strength now scales with monster strength, only being slower at Faint strength.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Monster AI can now hear objects being hit or broken.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "UI",
+     "items": [
+      {
+       "text": "A small quality-of-life improvement was added to communication.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a button to switch teams directly in the in-game chat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "This update also includes multiple fixes and consistency improvements across the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed monsters being unable to interact with some lids.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed physics objects highlighting while being held.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Blight jumping through walls.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect key display in Game Help on Low.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "Fixed monster AI attacking after the match ended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed heart becoming invisible for the monster when returning from invisibility.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed minor tutorial issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed collision problems.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved consistency of the number of objects that can be possessed by the monster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added some extra bugs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "What’s Next",
+     "items": [
+      {
+       "text": "With Mary’s rework complete, our focus now shifts to what comes next for Damned 2. We are currently working on a full rework of Blight, while also bringing back Fallen, a monster originally introduced in Damned 1, redesigned and reimagined to fit Damned 2’s gameplay and systems. More details will be shared as development progresses.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "From the two of us at 9heads Games, we wish you a great holiday season.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 11,
+    "balance": 7,
+    "other": 42,
+    "ps5": 1
+   },
+   "headline": "Added 3 new flashlight skins and 1 animated banner to unlock",
+   "keyChanges": [
+    "Added a new visual effect when phasing through doors",
+    "AI behavior was adjusted to better reflect player expectations and improve overall fairness",
+    "Door push strength now scales with monster strength, only being slower at Faint strength"
+   ],
+   "sourceIds": [
+    "steam-2221390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2221390/view/1819386365091806"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-18T18:23:26.000Z",
+      "verification": "official",
+      "sourceId": "steam-2221390",
+      "checkedAt": "2026-12-02T16:24:07.882Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:07.882Z"
+  },
+  {
+   "id": "damned-2-253375@major-2025-12-16",
+   "gameId": "damned-2-253375",
+   "displayName": "Damned 2 Christmas Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-16T20:40:57.000Z",
+   "notes": [
+    {
+     "title": "A New Mary Awaits",
+     "items": [
+      {
+       "text": "Something has changed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "On December 18, a new Mary arrives in Damned 2, bringing a more unpredictable and relentless hunt. Alongside her, the Christmas Event begins, hiding gifts across the maps and unlocking limited-time rewards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Face the new Mary.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Destroy the gifts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Escape before it’s too late.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "December 18.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "Something has changed.",
+     "Face the new Mary.",
+     "Destroy the gifts."
+    ]
+   },
+   "headline": "Face the new Mary",
+   "keyChanges": [
+    "Escape before it’s too late",
+    "On December 18, a new Mary arrives in Damned 2, bringing a more unpredictable and relentless hunt. Alongside her, the Christmas Event…"
+   ],
+   "sourceIds": [
+    "steam-2221390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2221390/view/1818752592137150"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-16T20:40:57.000Z",
+      "verification": "official",
+      "sourceId": "steam-2221390",
+      "checkedAt": "2026-12-02T16:24:07.880Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:07.880Z"
+  },
+  {
+   "id": "damned-2-253375@patch-2025-11-10",
+   "gameId": "damned-2-253375",
+   "displayName": "Post-Halloween Patch – Bug Fixes and Improvements",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-10T20:26:04.000Z",
+   "notes": [
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "Halloween",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed most Halloween decorations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed the Halloween achievement banner (no longer obtainable).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "UI",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Task UI now shows the “Escape” objective when the escape room is open.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed chair collision blocking the yellow safe door.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed initial keys from the 4th Floor appearing on the Task UI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Level and AI selections not saving when a preset is chosen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed statues not showing for clients when the server is the monster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed chance of physical objects spawning outside bounds in The Great Vault.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Relic Hunt options appearing when Escape Room is selected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed secret keys appearing on the Task UI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed safe disappearing when unlocked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Possible fix for voice chat crashing when no devices are connected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 9,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Fixed chair collision blocking the yellow safe door",
+   "keyChanges": [
+    "Fixed Level and AI selections not saving when a preset is chosen",
+    "Fixed statues not showing for clients when the server is the monster",
+    "Fixed chance of physical objects spawning outside bounds in The Great Vault"
+   ],
+   "sourceIds": [
+    "steam-2221390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2221390/view/1815580768401230"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-10T20:26:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-2221390",
+      "checkedAt": "2026-12-02T16:24:07.879Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:07.879Z"
+  },
+  {
+   "id": "damned-2-253375@4",
+   "gameId": "damned-2-253375",
+   "displayName": "Patch 4",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-31T17:37:08.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Changelog",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Feature – Survivor Objective List (Game Help: Default Mode)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "When playing with Game Help set to Default, survivors now have access to an Objective List that guides them throughout the match.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Details",
+     "items": [
+      {
+       "text": "Added a new Objective List for survivors when Game Help is set to Default.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "Displays key locations, active puzzles, and usable items during gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Helps players track their progress and find their next objective more easily.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Designed to make gameplay smoother and more accessible, especially for new players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 3
+   },
+   "headline": "Added a new Objective List for survivors when Game Help is set to Default",
+   "keyChanges": [
+    "Displays key locations, active puzzles, and usable items during gameplay",
+    "Helps players track their progress and find their next objective more easily",
+    "Designed to make gameplay smoother and more accessible, especially for new players"
+   ],
+   "sourceIds": [
+    "steam-2221390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2221390/view/1815034432911030"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-31T17:37:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-2221390",
+      "checkedAt": "2026-12-02T16:24:07.878Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:07.878Z"
+  },
+  {
+   "id": "damned-2-253375@3",
+   "gameId": "damned-2-253375",
+   "displayName": "Patch 3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-28T18:21:25.000Z",
+   "notes": [
+    {
+     "title": "Gameplay",
+     "items": [
+      {
+       "text": "The Radio Frequency puzzle has been improved and made easier to solve.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Pressure Pump puzzle has been simplified.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved general survivor visibility with better lighting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Flashlights now maintain 100% brightness while the battery is above 30%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased the minimum flashlight brightness from 20% to 50%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Updated the Flashlight UI to display when the battery drops below 50%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the Sanity UI to display when sanity falls below 60%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed the camera effect from the Floating Shine hit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed negative visual effects and movement slowdown when inside the Void.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced the Unstable EMP camera effect duration from 5 seconds to 2 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Halloween",
+     "items": [
+      {
+       "text": "Improved collision with Halloween decorations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue where rotators were not being locked correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 1,
+    "balance": 2,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "Improved general survivor visibility with better lighting",
+   "keyChanges": [
+    "Improved collision with Halloween decorations",
+    "Increased the minimum flashlight brightness from 20% to 50%",
+    "Reduced the Unstable EMP camera effect duration from 5 seconds to 2 seconds"
+   ],
+   "sourceIds": [
+    "steam-2221390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2221390/view/1814309641614989"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-28T18:21:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-2221390",
+      "checkedAt": "2026-12-02T16:24:07.877Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:07.877Z"
+  },
+  {
+   "id": "damned-2-253375@2",
+   "gameId": "damned-2-253375",
+   "displayName": "Patch 2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-27T14:48:36.000Z",
+   "notes": [
+    {
+     "title": "Patch Notes",
+     "items": [
+      {
+       "text": "Increased Last Door maximum angle from 90° to 130°",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Improved door synchronization",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed collision issues with some Relic interactions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed objects not disappearing for clients in Relic Hunt – The Great Vault",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed rotators getting stuck when a player disconnected while interacting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Virtual Shadow Map setting being unintentionally enabled",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Corrected several Chinese localization texts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 5,
+    "balance": 1,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Increased Last Door maximum angle from 90° to 130°",
+   "keyChanges": [
+    "Fixed collision issues with some Relic interactions",
+    "Fixed objects not disappearing for clients in Relic Hunt – The Great Vault",
+    "Fixed rotators getting stuck when a player disconnected while interacting"
+   ],
+   "sourceIds": [
+    "steam-2221390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2221390/view/1814309641572609"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-27T14:48:36.000Z",
+      "verification": "official",
+      "sourceId": "steam-2221390",
+      "checkedAt": "2026-12-02T16:24:07.876Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:07.876Z"
+  },
+  {
+   "id": "damned-2-253375@2025",
+   "gameId": "damned-2-253375",
+   "displayName": "Update 2025",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-20T18:51:01.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Halloween has arrived in Damned 2! This major update introduces the new Relic Hunt mode, flashlight cosmetics, banners, and dozens of new tasks, along with haunted decorations across every map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Game Mode: Relic Hunt",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A brand-new way to escape!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Search the maps for hidden relics, deliver them to the elevator, and escape once you’ve gathered enough Tribute.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Each relic has a physical presence and may carry a curse, making the journey harder.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Work together — multiple survivors can carry the same relic, but heavy objects will slow you down.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Customize the challenge with new Relic Hunt Difficulty Options to adjust how demanding each match feels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Cosmetics: Flashlights & Banners",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Flashlights now join the cosmetic lineup!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Eight new designs are available to unlock through the Halloween tasks:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Oldy Rusty",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Orange Can",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Space Toy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sugar Moon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Gold",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Royal Decay",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Catlight",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Devil’s Torch",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Also unlock three special animated banners",
+     "items": [
+      {
+       "text": "Marked by the Flame — Exclusive to players who join the Halloween 2025 Event.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Host of the Relics — New banner celebrating the Relic Hunt mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Blood God (Remade) — Reworked with new art and visual effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay & Map Updates",
+     "items": [
+      {
+       "text": "New weight system affects how survivors carry physical items.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Great Vault has been reworked — smaller starting area and new Relic-only doors to improve pacing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Halloween decorations now fill every map, lobby, and the main menu!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "UI Improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Flashlight cosmetic tab in the player profile.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated tooltips with real-time task progress feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added unlock notifications for completed tasks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Revamped difficulty selection menu with a new custom options button (look for the gear icon next to the difficulty button!).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monster UI now displays energy values.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added option to use default flashlight colors for skins.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Lobbies now show the selected game mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixes & Quality of Life",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed preset not updating on the UI lobby button.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added “How to Play” mini-tutorial for survivors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "General polish and optimizations for smoother matches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Join the Halloween Event !",
+     "items": [
+      {
+       "text": "This update marks the start of the Halloween 2025 Event, live from October 20 to December 1.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Earn limited-time rewards, explore haunted maps, and unlock the exclusive “Marked by the Flame” banner before it disappears.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 7,
+    "fixed": 2,
+    "balance": 0,
+    "other": 33,
+    "ps5": 0
+   },
+   "headline": "New weight system affects how survivors carry physical items",
+   "keyChanges": [
+    "Added unlock notifications for completed tasks",
+    "Added option to use default flashlight colors for skins",
+    "Added “How to Play” mini-tutorial for survivors"
+   ],
+   "sourceIds": [
+    "steam-2221390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2221390/view/1813674389075938"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-20T18:51:01.000Z",
+      "verification": "official",
+      "sourceId": "steam-2221390",
+      "checkedAt": "2026-12-02T16:24:07.875Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:07.875Z"
+  },
+  {
+   "id": "damned-2-253375@major-2025-10-17",
+   "gameId": "damned-2-253375",
+   "displayName": "Halloween Update Announcement 🎃",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-17T17:55:46.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Starting October 20, players can experience the Halloween Update, bringing a new game mode, new challenges, and seasonal decorations across every map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Game Mode: Relic Hunt",
+     "items": [
+      {
+       "text": "In this new mode, survivors must explore the maps searching for relics and carry them to the escape elevator to earn Tribute Points.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Only those who reach the required tribute can escape. Some relics are cursed and will make the journey far more unpredictable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "New Challenges and Rewards",
+     "items": [
+      {
+       "text": "Players can now complete special tasks to unlock new cosmetics and test their skills in different ways.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "These challenges mark the beginning of our in-game progression and reward system, which will expand in future updates",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Lantern Skins",
+     "items": [
+      {
+       "text": "Complete challenges to earn lantern skins, each featuring unique light colors and UV variations that change the way you illuminate the darkness.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Animated Banners",
+     "items": [
+      {
+       "text": "Earn new animated banners to display in the lobby.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Two banners can be unlocked permanently through achievements, while one special banner will be available only during the Halloween event.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Halloween Decorations",
+     "items": [
+      {
+       "text": "All maps have been decorated for Steam Scream Fest 2025, filled with spooky details and hidden messages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some secrets can only be revealed under the UV light of your lantern.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stay tuned for the full changelog and more details about our Halloween Update coming next Monday, October 20!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 0,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "In this new mode, survivors must explore the maps searching for relics and carry them to the escape…",
+   "keyChanges": [
+    "Only those who reach the required tribute can escape. Some relics are cursed and will make the journey far more unpredictable",
+    "Players can now complete special tasks to unlock new cosmetics and test their skills in different ways",
+    "Earn new animated banners to display in the lobby"
+   ],
+   "sourceIds": [
+    "steam-2221390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2221390/view/1813674388978095"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-17T17:55:46.000Z",
+      "verification": "official",
+      "sourceId": "steam-2221390",
+      "checkedAt": "2026-12-02T16:24:07.873Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:49.316Z"
+  }
+ ],
+ "issues": []
+}

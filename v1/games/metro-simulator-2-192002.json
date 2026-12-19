@@ -1,0 +1,757 @@
+{
+ "game": {
+  "id": "metro-simulator-2-192002",
+  "igdbId": 192002,
+  "name": "Metro Simulator 2",
+  "cover": {
+   "imageId": "co5lbj",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5lbj.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar1gvu",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar1gvu.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "metro-simulator-2-192002@1.5.4",
+   "gameId": "metro-simulator-2-192002",
+   "displayName": "Patch 1.5.4",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2023-05-24T18:40:30.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The new patch is available for Metro Simulator 2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "List of changes",
+     "items": [
+      {
+       "text": "Fixed textures right before and after Turgenevskaya station",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed red light when entering New Cheryomushki",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Now you can assemble a route for turnaround from Oktyabrskaya station",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the bug that caused Nomernoy camera to clip through textures of Oktyabrskaya",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed \"Doors closed\" lamp on Oka train",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed rear view camera refresh issue on Oka train",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the emergency brake switch on Oka so that now it actually moves when triggered",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the position of doors side selection on Nomernoy train",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Other minor fixes: *Screenshot by EP09 from Steam Community.: Here's the link: And a page on Twitter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 7,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Fixed textures right before and after Turgenevskaya station",
+   "keyChanges": [
+    "Fixed red light when entering New Cheryomushki",
+    "Fixed the bug that caused Nomernoy camera to clip through textures of Oktyabrskaya",
+    "Fixed \"Doors closed\" lamp on Oka train"
+   ],
+   "sourceIds": [
+    "steam-1787480"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1787480/view/5151600576585237729"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-05-24T18:40:30.000Z",
+      "verification": "official",
+      "sourceId": "steam-1787480",
+      "checkedAt": "2026-12-02T16:24:46.646Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:46.646Z"
+  },
+  {
+   "id": "metro-simulator-2-192002@1.5.3",
+   "gameId": "metro-simulator-2-192002",
+   "displayName": "Patch 1.5.3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2023-04-11T10:56:20.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Patch 1.5.3 which fixes lots of known issues is available on Steam. Our main task now is to fix bugs that can prevent you from playing with comfort.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Changelist",
+     "items": [
+      {
+       "text": "Fixed railroad switches animations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The running line on auto-informer display now only scrolls if the text doesn't fit into the screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed arrow on the route sheet on Kitay-Gorod station (towards center) in Free Mode and in 4th scenario",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug which made it hard to change the position of railroad switch on the second track of VDNkH towards the dead end",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Mouse sensitivity is now equal in driving mode and walking mode",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed a problem that sometimes caused no reward for announcing stations in time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved Auto-informer logics in scenarios #2 and #4 (route on the route sheet is automatically set when needed)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed navigation banners on Leninskiy Prospect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you set the schedule soon to 1:00 AM, when Metro closes, the time in route sheet no longer jumps to morning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed rare problems in traffic light system.: *Screenshot by ER2T-7217 from Steam Community.: Here's the link: And a page on Twitter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 6,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Improved Auto-informer logics in scenarios #2 and #4 (route on the route sheet is automatically set…",
+   "keyChanges": [
+    "Fixed railroad switches animations",
+    "Fixed a problem that sometimes caused no reward for announcing stations in time",
+    "Fixed navigation banners on Leninskiy Prospect"
+   ],
+   "sourceIds": [
+    "steam-1787480"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1787480/view/5121196841306311408"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-04-11T10:56:20.000Z",
+      "verification": "official",
+      "sourceId": "steam-1787480",
+      "checkedAt": "2026-12-02T16:24:46.640Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:46.641Z"
+  },
+  {
+   "id": "metro-simulator-2-192002@patch-2023-01-26",
+   "gameId": "metro-simulator-2-192002",
+   "displayName": "New patch is already available!",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2023-01-26T12:11:56.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "A new patch has been released!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "What's new",
+     "items": [
+      {
+       "text": "Increased brake efficiency on lower speeds for Nomernoy train",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed a bug that allowed you to depart with driver cabin doors open in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed a bug that caused emergency brakes to engage when leaving Novye Cheryomuski dead end for Track 2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed a bug that caused emergency brakes to engage when leaving VDNkH dead ebd for Track 1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed incorrect traffic light indication when plotting route from Novye Cheryomushki while turning around.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed impossibility to open doors between cars when train is stopped in certain places",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Restored routing for НЧ-333 traffic light",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed wrong 80km/h speed restriction when driving into any dead end after Belyaevo: Here's the link: And a page on Twitter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 8,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "Increased brake efficiency on lower speeds for Nomernoy train",
+     "Fixed a bug that allowed you to depart with driver cabin doors open in some cases",
+     "Fixed a bug that caused emergency brakes to engage when leaving Novye Cheryomuski dead end for Track 2"
+    ]
+   },
+   "headline": "Increased brake efficiency on lower speeds for Nomernoy train",
+   "keyChanges": [
+    "Fixed a bug that allowed you to depart with driver cabin doors open in some cases",
+    "Fixed a bug that caused emergency brakes to engage when leaving VDNkH dead ebd for Track 1",
+    "Fixed impossibility to open doors between cars when train is stopped in certain places"
+   ],
+   "sourceIds": [
+    "steam-1787480"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1787480/view/5035622109509153773"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-01-26T12:11:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-1787480",
+      "checkedAt": "2026-12-02T16:24:46.639Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:46.639Z"
+  },
+  {
+   "id": "metro-simulator-2-192002@patch-2023-01-13",
+   "gameId": "metro-simulator-2-192002",
+   "displayName": "The first patch of 2023!",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2023-01-13T13:02:57.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We released a minor patch on Steam. It fixes the following flaws:",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Traffic lights passed by the train now open after it fully passes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the bug that caused achievements for perfectly driving accross the line not to unlock",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed indicated speed limit for traffic light 516 between VDNKh and Alekseevskaya",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed behavior of passengers that could become stuck in a column",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "On Turgenevskaya, passengers no longer get stuck under the staircase",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Minor edits for French translations.: Here's the link: And a page on Twitter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Fixed the bug that caused achievements for perfectly driving accross the line not to unlock",
+   "keyChanges": [
+    "Fixed indicated speed limit for traffic light 516 between VDNKh and Alekseevskaya",
+    "Traffic lights passed by the train now open after it fully passes",
+    "On Turgenevskaya, passengers no longer get stuck under the staircase"
+   ],
+   "sourceIds": [
+    "steam-1787480"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1787480/view/5035620840534665535"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-01-13T13:02:57.000Z",
+      "verification": "official",
+      "sourceId": "steam-1787480",
+      "checkedAt": "2026-12-02T16:24:46.638Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:46.638Z"
+  },
+  {
+   "id": "metro-simulator-2-192002@major-2022-12-27",
+   "gameId": "metro-simulator-2-192002",
+   "displayName": "A new update is available!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2022-12-27T11:31:03.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Another patch for Metro Simulator 2 is here!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "Indication of distance between you and next traffic light has been added under the next speed limit indicator.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Speed limit indicator now flashes when you pass a traffic light so that it's easier to notice when the speed limit changes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug that could skip the step in Nomernoy tutorial if you jump near the cabin.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed passengers' behavior on Novye Cheryomushki.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed walk animation for one of the passenger types.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If any language except for Russian is selected, station names are now easier to read in the main menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted logics of scoring points in Train transfer scenario so that required score is not negative.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted logics of some lamps in Nomernoy cabin.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "When train approaches speed limit, it automatically disables acceleration circuits, but it takes some time. This time was shortened to better match the real experience.: *Screenshot by ER2T-7217: Here's the link: And a page on Twitter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 2,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Adjusted logics of scoring points in Train transfer scenario so that required score is not negative",
+   "keyChanges": [
+    "Adjusted logics of some lamps in Nomernoy cabin",
+    "Fixed a bug that could skip the step in Nomernoy tutorial if you jump near the cabin",
+    "Fixed passengers' behavior on Novye Cheryomushki"
+   ],
+   "sourceIds": [
+    "steam-1787480"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1787480/view/5000716037460353593"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-12-27T11:31:03.000Z",
+      "verification": "official",
+      "sourceId": "steam-1787480",
+      "checkedAt": "2026-12-02T16:24:46.635Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:46.636Z"
+  },
+  {
+   "id": "metro-simulator-2-192002@patch-2022-12-22",
+   "gameId": "metro-simulator-2-192002",
+   "displayName": "The first patch with numerous fixes is available!",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2022-12-22T15:20:02.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "A patch has been released on Steam, fixing the following issues:",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed Nomernoy sound when accelerating at a slow rate",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Switching between Fullscreen and Windowed mode now works instantly in the pause menu settings",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added sound for displacement brake on Nomernoy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Red lights now flash above the doors on Oka train when announcing the next station and closing them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed emergency brake force on Nomernoy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed passengers' sitting points on Nomernoy so that passengers won't have their legs going through the seats",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed independent brake crane sounds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem that could prevent you from disabling Bloom in settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Now, if you lose, scenario restarts instead of throwing you out back to main menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Contact rail lamp on Oka train",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the achievement for transferring 1000 passengers. Before, it was completable even without transferring any passengers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Message about cancelling emergency brakes can now be dismissed by re-enabling reverser",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed lighting issue on ammeter in Nomernoy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "By default, Motion Blur is now off",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed multiple errors that could lock up scenarios",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Other minor improvements: As you can see, now we're concentrated on fixing known bugs. In the next update, we'd like to add the indication of distance between you and the next traffic light.: If you found a bug in the game, please report it to us. Thanks in advance!: *Screenshot by ER2T-7217.: Here's the link: And a page on Twitter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 9,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Added sound for displacement brake on Nomernoy",
+   "keyChanges": [
+    "Fixed Nomernoy sound when accelerating at a slow rate",
+    "Fixed emergency brake force on Nomernoy",
+    "Fixed independent brake crane sounds"
+   ],
+   "sourceIds": [
+    "steam-1787480"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1787480/view/5000716037442713338"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-12-22T15:20:02.000Z",
+      "verification": "official",
+      "sourceId": "steam-1787480",
+      "checkedAt": "2026-12-02T16:24:46.634Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:46.634Z"
+  }
+ ],
+ "issues": []
+}

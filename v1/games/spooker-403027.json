@@ -1,0 +1,3227 @@
+{
+ "game": {
+  "id": "spooker-403027",
+  "igdbId": 403027,
+  "name": "Spooker",
+  "cover": {
+   "imageId": "coc48z",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc48z.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar5xns",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar5xns.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "spooker-403027@0.0.311",
+   "gameId": "spooker-403027",
+   "displayName": "Update 0.0.311",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-02T10:58:56.000Z",
+   "notes": [
+    {
+     "title": "🎮 The Demo Is Now on Xbox",
+     "items": [
+      {
+       "text": "The Spooker Demo is live on Xbox! You can grab it here: Spooker Demo on the Xbox Store.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "The demo is now out on PC, Linux, Mac, PS5 and Xbox!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "And... wait... what's that, Ralphie? ...Oh, I can't tell them yet? Are you sure? Well, if you say so…..",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "👑 New Options & Mechanics",
+     "items": [
+      {
+       "text": "Aim Line: Now I know I've pushed back on this since pretty much day one, but we've finally given in. Plenty of you asked for it, and we want you to know you're being heard. When you aim at a ball, a small impact line now shows the direction that ball is likely to roll after being hit. The line changes colour and size as your shot's force changes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We still think it might make the game a bit too easy, so it's optional. If you'd rather keep things hardcore, you can toggle it off in the settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Run Progress Bar: A new bar shows how far into the run you are. You can see how close you're getting to Ralphie's exit sign and when the boss tables are coming up, so you can plan ahead. It's also optional and can be toggled in the settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Using Items From the Case: When you use an Item from the case, the game now shows you the table for a few seconds so you can watch the effect trigger, like balls being cloned or pockets changing. A couple of Items are the exception. The transition still needs a bit of work before it feels right, but you can see what your items are actually doing now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🌍 Localisation",
+     "items": [
+      {
+       "text": "Translation Update: We've pushed a big localisation update with the help of the localisation team at All Correct. Some of our previous in house translations weren't landing as well as they should have, and those have been reworked. Thank you to the team at All Correct!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "LQA Has Started: All Correct have also started the LQA (language quality assurance) process. It has already turned up problems with some of our fonts and with how French, German and Russian and others were handling them. You should notice better readability in every language, and there are more improvements coming over the next few weeks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "⚙️ Performance & Size",
+     "items": [
+      {
+       "text": "2.4GB Smaller: This patch is a fairly big download. What you might not realise is that it also shrinks the game by 2.4GB, and we didn't delete a single asset to get there. We actually added some. The saving comes from improvements to how the game handles and groups data. I’m writing up a technical deep dive into how we did this, stay tuned!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Why We Bother: We've been pushing on this since day one. We want the game to run well, go easy on battery life for Steam Deck players (myself included) and load quickly for anyone who jumps in and out of runs until they get the starter reward they want. A nice side effect is that future updates should be much smaller downloads than they have been.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "💡 Under the Hood Note: The Steam review still hasn't finished, so we'll probably not return to our weekly release schedule until it does.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Good luck on the tables, and we'll see you next week! 🎱",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 0,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Good luck on the tables, and we'll see you next week! 🎱",
+   "keyChanges": [
+    "💡 Under the Hood Note: The Steam review still hasn't finished, so we'll probably not return to our weekly release schedule until it does",
+    "The Spooker Demo is live on Xbox! You can grab it here: Spooker Demo on the Xbox Store",
+    "Aim Line: Now I know I've pushed back on this since pretty much day one, but we've finally given in"
+   ],
+   "sourceIds": [
+    "steam-4571310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4571310/view/1851095567567996"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-02T10:58:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-4571310",
+      "checkedAt": "2026-12-15T03:24:46.014Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-02T10:58:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-4571310",
+      "checkedAt": "2026-12-15T03:24:46.014Z"
+     },
+     "bundles": [],
+     "verification": "official",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-02T10:58:56.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:46.014Z"
+  },
+  {
+   "id": "spooker-403027@0.0.287",
+   "gameId": "spooker-403027",
+   "displayName": "Update 0.0.287",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-11T22:35:01.000Z",
+   "notes": [
+    {
+     "title": "⚙️ Rail Physics",
+     "items": [
+      {
+       "text": "Curved Rail Colliders: We got a report from the community, along with a great video showing it, that many of the newer tables with curved rails would often dampen the impact of a ball, or stop it rolling correctly around the curve. When we investigated, we found the script we use to apply colliders automatically wasn't handling certain curves properly. It was applying straight-edged box colliders where it should have used multiple sphere colliders, the same approach we already use for pockets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixing it meant regenerating the colliders on all 178 tables. Rather than work out exactly which tables were affected, we refined the system and pushed the update across every table, so they all play the same. After some testing, it looks like that was the right call.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🐛 Bug Fixes",
+     "items": [
+      {
+       "text": "French and Spanish Text: Some words weren't loading the correct characters on the loading screen. It turned out to be a faulty font file, so that was a quick fix on our end.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Stuck Ball on the Pine Table: A ball could get stuck behind a bumper and have no way out. That's fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "📅 The Streak, and the Next Two Weeks",
+     "items": [
+      {
+       "text": "27 Weeks in a Row: We've pushed an update every week for the last 27 weeks, ever since the demo announcement, and the team is insanely proud of that. Over our careers, our little team has worked on some fairly large projects where releases landed once a month, or even every 6 weeks. We know how frustrating it is for players when the developers have a fix ready and can't release it for weeks. That's why we committed early to a player-first schedule, getting updates out as quickly as we could while a solid QA process kept the build stable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Steam Review: The streak has to end next week, but for a good reason. We're submitting the build for Steam review and we're hopeful it goes well! It could take up to 10 days, and the build has to sit as is until we hear back. That means next week, and potentially the week after, won't have a regular update. The game is almost almost almost complete (at least for 1.0).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Discord Preview Branch: All is not lost. I'll keep updating the preview branch over the next two weeks. If you want early access to our updates, jump into our Discord, head to the preview channel and grab access to the branch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please keep the feedback coming. Reports like the rail physics one are what drive us to make the game as good as we can for you. That, and the looming threat from Ralphie that if we don't make his game, the greatest pool-like roguelite on the planet, we might be his next victims... I mean players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Good luck on the tables, and we'll see you next week! 🎱",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "Stuck Ball on the Pine Table: A ball could get stuck behind a bumper and have no way out. That's…",
+   "keyChanges": [
+    "Good luck on the tables, and we'll see you next week! 🎱",
+    "French and Spanish Text: Some words weren't loading the correct characters on the loading screen. It turned out to be a faulty font file…",
+    "Fixing it meant regenerating the colliders on all 178 tables"
+   ],
+   "sourceIds": [
+    "steam-4571310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4571310/view/1849192144180661"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-11T22:35:01.000Z",
+      "verification": "official",
+      "sourceId": "steam-4571310",
+      "checkedAt": "2026-12-15T03:24:46.009Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-11T22:35:01.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-4571310",
+      "checkedAt": "2026-12-15T03:24:46.010Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-11T22:35:01.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:46.010Z"
+  },
+  {
+   "id": "spooker-403027@0.0.281",
+   "gameId": "spooker-403027",
+   "displayName": "Update 0.0.281",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-05T11:20:00.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The demo is now available on PS5, and seeing the response has been awesome. We worked really hard on the port, so thank you to everyone who has already jumped in. If you missed the announcement, here's the store link.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "👑 New Hazards",
+     "items": [
+      {
+       "text": "Cursed Pocket: Every table now has a chance of one, or more, turning up, and the chance climbs as your run goes on. A Cursed Pocket keeps its original colour (Red, Orange, Yellow, Green, Blue, Purple or Neutral), so sinking a matching ball still earns you the multiplier bonus. The catch: a ball from your case that drops in a Cursed Pocket goes back into the case cursed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Curse Balls gain point value every table, so with a bit of strategy and some coloured chalk items you can build something monstrously powerful. Do you risk it?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bumper: It repels your ball when hit, and it paints that ball the Bumper's colour. After a hit, the Bumper changes colour as well, so the next ball it touches might get a different one (Rainbow excluded). White and Black balls can't change colour, so use them strategically to cycle the Bumper when you need to.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bumpers have a 1 in 10 chance of carrying a multiplier, giving the next ball they hit a 3x until it's sunk. It doesn't stack with an existing 2x or 3x, so you only get one. Ralphie doesn't like it when you get greedy!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "But be careful, a Bumper may also be cursed! We'll let you work out how to manage that one.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Beta players will find them on many tables already. In the Demo they only show up on some boss tables.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🏆 Runs, Conceding & Rewards",
+     "items": [
+      {
+       "text": "Concede Button: It's finally here! Highly requested over many months, it now sits in the pause menu just above Quit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Quit vs Concede: We get asked this one constantly: if you quit instead of conceding, do you keep your loyalty cards and points? Yes, you do. You keep them the moment you beat a table. The only difference is that conceding counts as a loss and sends you to the bar after the cutscene, while quitting drops you straight to the main menu. That's how I like to use it, roll-scumming until I get the exact Trophy, Item or Ball I wanted to start with. Ralphie's not a monster... I think. He wouldn't take your hard-earned points… right?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Loss Cutscene: For anyone who loses to Ralphie more often than they win, there's been some polish to the cutscene before you're sent back to the bar. It changes across the 3 Acts of the game and we will be continuing to polish this in coming updates. We hope you enjoy it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🎮 Controller Haptics",
+     "items": [
+      {
+       "text": "Initial Haptics Support: After many weeks of being planned and slipping into the next release, it's in! Yes, you read that right, you can now feel every scratch you make. I kid. This is the first pass:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A tap on some UI navigation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "An impact when you hit the ball, with intensity based on how hard the shot is",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A small impact for a foul",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A heartbeat for jump scares",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🎨 Visuals & Tables",
+     "items": [
+      {
+       "text": "Final Table (Beta): A few of you spotted something interesting on the final table and told us in Discord. We've done a bit more work on the \"physics\" and animation there. Let us know what you think, but please don't spoil it for everyone else!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Table Colours: The tables have new colours. It's purely visual, but we've arranged them by which ones we think are harder. See if you can work out the order.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Table Rotations: Some tables now point towards the exit sign, and we'll likely do this for more in future.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Direction Selection Images: The table images at Ralphie's direction selection scene have been updated. Some of them look a bit shiny right now, so another polish pass is probably in order.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Socky's Store Table: The material was looking a little off. It should look far more mahogany now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "💡 Under the Hood Note: And not just any mahogany, but mahogany from the planet, Malchior 7! Where the trees are three-hundred feet tall and breathe fire!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "From these trees, this desk was forged 2,000 years ago! Using ancient blood-rituals of the Malchior people! Not only does this make the desk nigh indestructible, but it can bend the fabric of the universe itself! Also, it's a very fine material, very expensive.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🐛 Bug Fixes",
+     "items": [
+      {
+       "text": "Ball Score Overflow: Text overflow on ball scores was stopping their true scores from showing on the really big scores. Even if your ball has a million points (is that even possible anymore?), the real value now displays.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "💡 Under the Hood Note: Haptics are only a first pass, and there's more on the way. The new loss cutscenes will continue to get pushed further, they’re great but we know we can get them even better and those table selection images still need some TLC too.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Good luck on the tables, and we'll see you next week! 🎱",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 3,
+    "balance": 0,
+    "other": 16,
+    "ps5": 1
+   },
+   "headline": "But be careful, a Bumper may also be cursed! We'll let you work out how to manage that one",
+   "keyChanges": [
+    "Bumpers have a 1 in 10 chance of carrying a multiplier, giving the next ball they hit a 3x until it's sunk. It doesn't stack with an…",
+    "Beta players will find them on many tables already. In the Demo they only show up on some boss tables",
+    "Good luck on the tables, and we'll see you next week! 🎱"
+   ],
+   "sourceIds": [
+    "steam-4571310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4571310/view/1848664643340881"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-05T11:20:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-4571310",
+      "checkedAt": "2026-12-15T03:24:46.008Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-05T11:20:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-4571310",
+      "checkedAt": "2026-12-15T03:24:46.008Z"
+     },
+     "bundles": [],
+     "verification": "official",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-05T11:20:00.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:46.008Z"
+  },
+  {
+   "id": "spooker-403027@0.0.260",
+   "gameId": "spooker-403027",
+   "displayName": "Update 0.0.260",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-28T09:04:09.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I keep saying it's been a big week, but blimey... this one really is. The environments have finally landed, the beta is now completable, the table count has gone through the roof, and there's a surprise at the very end. Here's the full list, so grab a drink and settle in!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "👑 Environments, Ralphie & a Completable Beta",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New environments: We've been cooking on these for the last few weeks, and they're finally coming in with this build. Demo players get a face lift for the Demo-specific environments, with a bit more variation, closer to what you'll see in the full game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Evolving vignettes (Beta, all 3 Acts): If you've got a beta key with access to the full 3 acts, you are in for a treat. There are some very cool scenes that change as you play, and I won't spoil too much. These evolving vignettes reveal a bit more about the history and true nature of the Speakeasy, and about the player character themselves.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hidden stuff: We've started our pass on hiding cool things around the Speakeasy. It might be worth remembering, for this and future updates, that Free Cam mode exists.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Exit door: It's had a face lift, now with chains, a padlock, and an ominous contraption mounted above the door with Ralphie's face on it. Don't think about that too much. I'm sure it's fine.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Ralphie hiding spots: You may notice Ralphie is hiding in a BUNCH of new spots.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Beta is completable: For the first time, the game is ACTUALLY COMPLETABLE for beta players!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Main menu: It got a HUGE visual upgrade, and it's now even easier to see Ralphie and his smug face... I mean... sorry Ralphie... your friendly smile.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🎱 Tables, Tables and More Tables",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please sir, can I have some more?: The total table count goes from 60 to a staggering 178. It was going to be 180, but 2 tables aren't done yet. Still, damn, that's impressive, right? We are insanely excited to show off the new tables, and we aren't even done with them yet!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Demo: We hear you loud and clear, you wanted more tables too, so you haven't been left out. The number of tables you can see in the demo is now 68. It was going to be 70, but, well, 2 tables aren't done yet (have I said this already?). We hope that's enough to tide you over before launch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "💡 Under the Hood Note: There is lots more on the way for tables. I won't spoil it all, but Ralphie has a lot more hazards and tricks to throw at you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🎵 Audio & Performance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Music for Jessocka and Joanna: They finally have their own tracks! That's 2 more new music tracks in the game. Along with the tracks for the other characters and the different environments, the core soundtrack is now rounded out. We still have a couple of cool things coming, so it's not totally done just yet, but the core soundtrack is fully in the game for you to enjoy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Smaller textures: We reduced some of the texture sizes in the game to save memory. We've mentioned a few times that we've been really focused on performance throughout the project, and I'm happy to report that our in-house Steam Decks are still getting a solid 60fps at about 3.5 hours of battery life. Keeping those stats is a huge priority for the team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "⚙️ Balance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After last week's economy patch, I adjusted a few more values.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Coin generation (Beta): Slightly higher in Acts 2 and 3.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Overscore base restriction (Beta and Demo): Increased from 80 to 100.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For demo players, we think the economy is already in a good spot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🎮 One More Thing: Keep an eye here tomorrow ;)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Good luck on the tables, and we'll see you next week! 🎱",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 0,
+    "other": 27,
+    "ps5": 0
+   },
+   "headline": "New Ralphie hiding spots: You may notice Ralphie is hiding in a BUNCH of new spots",
+   "keyChanges": [
+    "👑 Environments, Ralphie & a Completable Beta",
+    "The Beta is completable: For the first time, the game is ACTUALLY COMPLETABLE for beta players!",
+    "🎱 Tables, Tables and More Tables"
+   ],
+   "sourceIds": [
+    "steam-4571310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4571310/view/1847920302230168"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-28T09:04:09.000Z",
+      "verification": "official",
+      "sourceId": "steam-4571310",
+      "checkedAt": "2026-12-15T03:24:46.006Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:46.006Z"
+  },
+  {
+   "id": "spooker-403027@0.0.250",
+   "gameId": "spooker-403027",
+   "displayName": "Update 0.0.250",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-20T12:13:23.000Z",
+   "notes": [
+    {
+     "title": "👑 Ralphie Has Had a Glow-Up",
+     "items": [
+      {
+       "text": "New Ralphie: Model, texture and materials, all redone. This was a massive job, and our \"main\" character is looking absolutely glorious now. Even possessed puppets deserve a fresh look.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Something changes across the Acts: If you're in the Beta with access to the Acts, you'll notice something about Ralphie changes as they progress. We're not saying what. Go and find out, then send us your best screenshots!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Boss ending dialogue: Acts 1, 2 and 3 now have their boss ending dialogue. There's still a little more needed before the story is fully complete, but we are SO close.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "⚙️ Economy Balance",
+     "items": [
+      {
+       "text": "Yes, we've done this before. It was time to do it again, and a lot of values came down. We know not everyone will be happy about that, and we'll probably need to adjust again once we see how it plays out. After playtesting it, though, it feels a LOT better. Spin tables and Coin Safes are worth a lot more now too.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Upgrade",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Lvl 1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Lvl 2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Lvl 3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Interest (permanent upgrade)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "2.5%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "5%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "8%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Starting Coins (permanent upgrade)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "20",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "40",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "80",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Overscore Multiplier (permanent upgrade)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "1.5x",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "2x",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "2.5x",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Little Saver (Trophy)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "2.5%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "5%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "8%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Overscore Base Restriction: Changed from 50 to 80. This is the value before the multiplier is calculated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "We are also planning next week a few changes for Act 2, Act 3 coin generation per table, and we are planning to reduce the table target scores for these acts as well, after getting thoroughly whooped by Ralphie when testing this build in act 3.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "🌏 Localisation",
+     "items": [
+      {
+       "text": "Localisation is a full-on job, and not a \"hit it once and it's done\" kind of thing. Sorry we didn't catch some of this sooner! Here's what got sorted:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Chinese and Russian characters: Some fonts weren't showing them. All characters in all supported languages should now appear correctly anywhere in the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Text layout pass: We fixed the spacing, sizing and position of text across the game, so every language looks and feels polished.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Missing translations: We hunted down the spots where localisation was missing, like the ball warning message and reward signs. These are all still in-progress translations, and we're committed to keeping them touched up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Wrong trophy translations: Some trophies had the wrong text because I connected the wrong localisation string. Human error, entirely mine, and sorry for the mix-up! They're now correct.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Infinite Mode strike-out: It wasn't being applied in non-English languages. Infinite Mode now always shows as struck out in the Demo.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ball Case text size: Chinese, French and German strings were showing up SUPER small in the Ball Case, because Unity isn't very good at best-fit calculations for those languages. We now handle it ourselves, so the text is a lot larger and more consistent. I'm bilingual, but not in any of those three, so I'm relying on our awesome QA team and your feedback to tell us if we missed anything.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We also have another translation pass scheduled for a couple of weeks from now, which should smooth out more of the rough edges. I'm super excited for that one, so stay tuned!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🎮 Controls, Navigation & Steam Deck",
+     "items": [
+      {
+       "text": "True pause: You know what's awesome? Pausing the game and having it actually stop, instead of carrying on in the background and only blocking input. We listened to the feedback, and runs now have a true pause. If you disconnect your controller, the game pauses too and shows a controller disconnected message.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Reward selection navigation: Hitting up on the rewards didn't navigate the way you'd think it would, with controller or keyboard. Fixed. Today I also added some MAJOR touch-ups to the whole selection navigation system, so it should feel MUCH better, especially in the reward and shop scenes.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Quick Shop navigation: Also got a major navigation fix-up.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Mouse hover detection: We added a ticker to mouse detection, so it's a LOT more accurate at working out what you're hovering over. This was especially annoying in the reward scene, where it was easy to misclick a reward. I'm still working on this one, but it's significantly better than it was.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Mouse lock: It could be unreliable when switching between controller and mouse. Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "PlayStation touchpad: The PS controller touchpad is now a supported button for triggering Free Cam.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "DualShock detection on Steam Deck: We added some logic so the game correctly shows the PlayStation controller when one is connected, and not an Xbox one.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Virtual keyboard: Added for Steam Deck and Steam in Big Picture mode, which should help when sending us bug reports in game. BTW, we read EVERY one of those. Keep them coming, they help us a bunch!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "🐛 Bug Fixes",
+     "items": [
+      {
+       "text": "Skip dialogue in the Bar: Hitting skip could exit the Bar early instead of just cancelling the dialogue. Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Blue Trophy score prediction: Blue Trophies weren't predicting scores correctly. Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Curse Balls on Infinite Mode: Thanks to everyone who reported that they scored 0 once you reached table 66. Wasn't I surprised to find I'd been miscalculating the logic completely! It's fixed now. If you're curious, here are the curse ball values, which I'm not sure we've ever published.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Table",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Points",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "7",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "10",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "14",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "4",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "19",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "26",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "6",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "37",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "7",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "51",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "8",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "72",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "9",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "100",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "10",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "139",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "11",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "195",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "12",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "271",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "13",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "379",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "14",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "528",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "15",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "737",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "16",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "1,028",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "17",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "1,434",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "18",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "2,000",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "20",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "2,080",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "30",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "2,531",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "40",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "3,080",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "50",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "3,748",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "60",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "4,561",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "70",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "5,549",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "80",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "6,753",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "90",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "8,217",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "100",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "9,999",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "110",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "12,167",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "120",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "14,806",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "130",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "18,016",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "136+",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "20,000 (cap)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "💡 Under the Hood Note",
+     "items": [
+      {
+       "text": "Yellow Trophies have a similar score prediction problem, and that fix is on the way next week. I'm also looking into a custom input setup for Steam Deck, maybe next week as well, so the trackpads can be an officially supported way to play. Stay tuned!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The economy changes are a big shift, and we'll likely update them again once we see the results.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Good luck on the tables, and we'll see you next week! 🎱",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 67,
+    "balance": 23,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "New Ralphie: Model, texture and materials, all redone. This was a massive job, and our \"main\"…",
+   "keyChanges": [
+    "Starting Coins (permanent upgrade)",
+    "Overscore Multiplier (permanent upgrade)",
+    "Overscore Base Restriction: Changed from 50 to 80. This is the value before the multiplier is calculated"
+   ],
+   "sourceIds": [
+    "steam-4571310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4571310/view/1846651706694996"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-20T12:13:23.000Z",
+      "verification": "official",
+      "sourceId": "steam-4571310",
+      "checkedAt": "2026-12-15T03:24:46.005Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:46.005Z"
+  },
+  {
+   "id": "spooker-403027@0.0.228",
+   "gameId": "spooker-403027",
+   "displayName": "Update 0.0.228",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-15T01:25:38.000Z",
+   "notes": [
+    {
+     "title": "🎥 Camera & Control Overhauls",
+     "items": [
+      {
+       "text": "Free Cam at the Upgrade Bar: Just like in your runs, the Free Cam is now accessible right at the upgrade bar! Press F on keyboard or Select on controller while in the main camera view to pan around, inspect Trophies and Items up close, or get a little extra personal with Hubert and Maurice.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Contextual Controller Layouts: Added a dynamic controller layout display in the pause menu during runs. It automatically adapts to show only the controls relevant to your current screen (e.g., separating reward navigation from active table gameplay) so you always know your exact inputs without screen clutter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Seamless Input Swapping: Controller Layouts swap out instantly the moment you toggle between Mouse/Keyboard and Controller.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Keybindable Spin Controls: You can now position your spin pre-shot using IKJL on keyboard or the Right Joystick on controller without needing to click and hold! Don't worry if you're set in your ways—the classic click-and-hold method is still right there for those who prefer it.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "⚙️ Balance Changes & QoL",
+     "items": [
+      {
+       "text": "Optional Speedrun Timer: You can now toggle the speedrun game timer in the settings menu. Current developer record to beat: 56 seconds to clear the demo! Think you can beat it? Maybe it's time to start recording my runs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "(Ok… maybe unfair, I had all Trophies at max level with all permanent upgrades…)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Hover Tooltips for Items: Added detailed description tooltips when hovering over anything in the case or rewards, making it significantly easier to read Trophy, Item and Ball details even when the case is partially obscured.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "UI Toggle Keybind Remap: Rebound the \"Disable UI\" shortcut from I to O on keyboard.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "balance",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "UI Popup Clean-Up: Warnings, tooltips, and other UI popups now correctly vanish when the UI is toggled off.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "💡 Under the Hood Note: We know the community has been asking for updated, more intuitive controls for a while now! This layout overhaul and the dedicated spin keys lay the groundwork for much smoother controller support across all table interactions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Good luck on the tables, and we'll see you next week! 🎱",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 6,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "(Ok… maybe unfair, I had all Trophies at max level with all permanent upgrades…)",
+   "keyChanges": [
+    "Good luck on the tables, and we'll see you next week! 🎱",
+    "UI Popup Clean-Up: Warnings, tooltips, and other UI popups now correctly vanish when the UI is toggled off",
+    "💡 Under the Hood Note: We know the community has been asking for updated, more intuitive controls for a while now!"
+   ],
+   "sourceIds": [
+    "steam-4571310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4571310/view/1846651706676032"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-15T01:25:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-4571310",
+      "checkedAt": "2026-12-15T03:24:46.003Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:46.003Z"
+  },
+  {
+   "id": "spooker-403027@0.0.220",
+   "gameId": "spooker-403027",
+   "displayName": "Update 0.0.220",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-09T02:28:26.000Z",
+   "notes": [
+    {
+     "title": "👑 New Features / Mechanics",
+     "items": [
+      {
+       "text": "New Publisher Partnership: We are beyond thrilled with our partnership with Untold Tales! They're stepping up to help us make Spooker the absolute best game possible, and you'll even spot their logo on the splash screen and a bunch of new names appearing in our credits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Full Story Localization Integration: All 2,700+ dialogue lines have officially been migrated over to localized lines for both the beta version and the demo!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Beta Content Rollout: While the story and certain narrative elements are still actively cooking, environments, story beats, and acts 1-3 are now playable for our beta players. Demo players, hang tight—your story reveal is just around the corner!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "⚙️ Balance Changes & QoL",
+     "items": [
+      {
+       "text": "Ralphie Got Nerfed (For Now!): We heard your feedback on early-game difficulty! Ralphie's brain at early tables has received a major nerf, dropping both his starting accuracy and best ball selection down to 30% on the first tables. This ramps up smoothly to 90% by the end of the run. For beta players this means your tables up to the first boss are a little easier than the demo players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "But don’t fret demo players! A prioritized difficulty patch just for you, for those late tables, is in the works for next week!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Instant Dopamine Scoreboard Updates: Seeing your points on the scoreboard now triggers on every single ball sunk, delivering an even stronger \"Big Score Go Up\" hit!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "🎥 Camera & Control Overhauls",
+     "items": [
+      {
+       "text": "Cue Stick Force Lock: Fixed an issue where you could accidentally change the force of your cue stick while in free cam mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ghost Mouse Exorcised: Banish the pesky bug where the mouse cursor would stubbornly linger on screen during controller mode.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Deadzone Savior: Squashed the annoying bug where control detection would endlessly flicker between mouse/keyboard and controller mode if you had a gamepad plugged in with stick drift. Thank you, deadzones!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "🐛 Bug Fixes & Visual Clean-up",
+     "items": [
+      {
+       "text": "Starter Trophy Initialization: Fixed an issue where a trophy selected as your starter trophy failed to initialize properly, causing its effect to fail.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Graceful OOM Timeout: Added a graceful timeout for the save system in case your device runs out of memory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Credits Text Cleanup: Fixed up overlapping text in the credits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "💡 Under the Hood Note: Partnering with Untold Tales means we now have the incredible Untold Tales QA team on our side to help squash bugs faster than ever. While we finalize table placement, hazards, and boss fight tuning for the upcoming acts, expect a lot of translation movement and a prioritized Ralphie difficulty patch for the demo next week!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "🎱",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 6,
+    "balance": 3,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "But don’t fret demo players! A prioritized difficulty patch just for you, for those late tables, is…",
+   "keyChanges": [
+    "Instant Dopamine Scoreboard Updates: Seeing your points on the scoreboard now triggers on every single ball sunk, delivering an even…",
+    "Credits Text Cleanup: Fixed up overlapping text in the credits",
+    "Cue Stick Force Lock: Fixed an issue where you could accidentally change the force of your cue stick while in free cam mode"
+   ],
+   "sourceIds": [
+    "steam-4571310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4571310/view/1846018067931976"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-09T02:28:26.000Z",
+      "verification": "official",
+      "sourceId": "steam-4571310",
+      "checkedAt": "2026-12-15T03:24:46.002Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:46.002Z"
+  },
+  {
+   "id": "spooker-403027@0.0.212",
+   "gameId": "spooker-403027",
+   "displayName": "Update 0.0.212",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-02T00:50:01.000Z",
+   "notes": [
+    {
+     "title": "🏆 Achievements & Content Updates",
+     "items": [
+      {
+       "text": "Achievements are Live: You can now hunt for achievements across both the Demo and Beta versions of the game!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Community Tips: Want a leg up on grabbing those extra-tricky achievements? Jump into our Discord! Players with preview access have been test-driving achievements over the last couple of days and already have tips and tricks ready for you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🎥 Camera & Control Overhauls",
+     "items": [
+      {
+       "text": "First Pass Free Camera Mode: You can now break free from the table!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Press F on your keyboard or Select on your gamepad during a run to inspect the room freely. We are planning to update the controller layouts next week, so whilst these aren’t reflected YET in the controls in game, expect this in the near future.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Get Up Close and Personal: While in Free Camera mode, you CAN take a shot (though aiming is disabled). Use this chance to get right up close with Ralphie, Socky, or any of the other characters during your run!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Controller Cursor Polish: Fixed that pesky bug where the mouse cursor would frustratingly pop up between shots when playing with a controller.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "🎨 Visual Clean-up & Polish",
+     "items": [
+      {
+       "text": "House Whiskey Refresh: House Whiskey got a sleek model update this week—keep an eye out for it during your runs, it's looking absolutely top-shelf!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "(I get a couple of freebie dad jokes a year, I'll add that terrible one to my quota….)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "💡 Under the Hood Note: Free Camera is still in its early days, it's been a top feature request almost since day one! We're already looking to expand this feature to the bar over the next week or two so you can get nice and personal with Hubert and Maurice next.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Plus, we have a BIG announcement coming very soon... keep your eyes and ears peeled!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Good luck on the tables, and we'll see you next week! 🎱",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "First Pass Free Camera Mode: You can now break free from the table!",
+   "keyChanges": [
+    "(I get a couple of freebie dad jokes a year, I'll add that terrible one to my quota….)",
+    "Plus, we have a BIG announcement coming very soon... keep your eyes and ears peeled!",
+    "Good luck on the tables, and we'll see you next week! 🎱"
+   ],
+   "sourceIds": [
+    "steam-4571310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4571310/view/1845383656384512"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-02T00:50:01.000Z",
+      "verification": "official",
+      "sourceId": "steam-4571310",
+      "checkedAt": "2026-12-15T03:24:46.000Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:46.001Z"
+  },
+  {
+   "id": "spooker-403027@0.0.206",
+   "gameId": "spooker-403027",
+   "displayName": "Update 0.0.206",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-23T23:03:48.000Z",
+   "notes": [
+    {
+     "title": "🎥 Camera, Controls & Quality of Life",
+     "items": [
+      {
+       "text": "Smoother Pause Menu: The pause menu is now disabled during screen transitions and re-enables right after dialogue. For all the menu-spammers out there, pressing ESC during dialogue now skips it directly!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Top-Down Camera Zooming: Added full camera zoom controls in top-down mode! Use Up/Down arrows or W/S on keyboard, or the right joystick on gamepads. Horizontal movement still adjusts your aim while tracking the camera position alongside the ghost ball. (Remember: switch back to the main table camera when you're ready to shoot!)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Bug Report Verification: Added a long-requested confirmation message! You’ll now get an official thank-you message in-game whenever you submit a bug report so you know it reached us.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Clearer Shop Text: Updated the \"Buy Pocket\" text for quick shop items in the case to explicitly state Red Pockets, Yellow Pockets, Orange Pockets, etc. This clarifies that buying these items changes all pockets to that color for a single turn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🎱 Aiming & Ghost Ball Physics",
+     "items": [
+      {
+       "text": "Precision Aim Calibration: Resolved edge-case targeting issues where aiming at the extreme edge of a ball showed a false collision, or where aiming at a ball slightly behind another would hit the front ball instead. We added an extra skin layer (~0.76mm after extensive QA testing) alongside a minor Hysteresis overlap check so the ghost ball snaps to targets much more accurately.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "💡 Under the Hood Note: Regarding a second aim line to predict ghost ball bounces after impact—our team feels this would make prediction a bit too easy, so we're unlikely to implement a full second line. However, we're very open to exploring alternative shot-prediction ideas! Keep the feedback coming.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "⚙️ Balance Changes & Table Tweaks",
+     "items": [
+      {
+       "text": "Spins Delayed to Reward 3+: Based on community feedback about the Spin Reward offering non-selectable negative outcomes early on, it will now only appear as an option from Reward 3 onwards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Hubert & Maurice Table Overhauls: To give you a sporting chance against Ralphie, both Hubert and Maurice tables have been widened! We added 2 extra pockets to each table, smoothed out the edges, and expanded the table arms so balls won't get trapped as easily.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "🐛 Bug Fixes & Visual Clean-Up",
+     "items": [
+      {
+       "text": "Real-Time Score Updates: Hovering over balls or toggling the score overlay now updates ball values immediately in real time whenever scores are modified by trophies or items!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Turbo Score Ticking: Sped up the score-ticking system significantly and added an end-of-table breakdown showing your earned overscore coins. (Note: The Overscore permanent upgrade multiplier applies to these! For example, beating Ralphie’s target by 5 with a 2x multiplier yields 10 coins).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Safe Capacity Fix: Resolved the incorrect coin limit displays on both Medium and Large Safes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Visual Polish: Gave Socky’s Shop and Jessocka’s dress some fresh visual touch-ups!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "💡 Under the Hood Note: We have a known bug where Boss tables are currently displaying overscore coins at the end of those tables without actually awarding them (since Boss tables aren't meant to yield overscore coins). A fix for this is already queued up for next week's patch!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thank you all again for your amazing feedback and bug reports—you make cooking up these updates a blast!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Good luck on the tables, and we'll see you next week! 🎱",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 8,
+    "balance": 2,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Bug Report Verification: Added a long-requested confirmation message! You’ll now get an official…",
+   "keyChanges": [
+    "Spins Delayed to Reward 3+: Based on community feedback about the Spin Reward offering non-selectable negative outcomes early on, it will…",
+    "Safe Capacity Fix: Resolved the incorrect coin limit displays on both Medium and Large Safes",
+    "Good luck on the tables, and we'll see you next week! 🎱"
+   ],
+   "sourceIds": [
+    "steam-4571310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4571310/view/1844751498219785"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-23T23:03:48.000Z",
+      "verification": "official",
+      "sourceId": "steam-4571310",
+      "checkedAt": "2026-12-15T03:24:45.999Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:45.999Z"
+  },
+  {
+   "id": "spooker-403027@0.0.203",
+   "gameId": "spooker-403027",
+   "displayName": "Update 0.0.203",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-17T02:14:40.000Z",
+   "notes": [
+    {
+     "title": "🎭 New Characters & Story Content",
+     "items": [
+      {
+       "text": "Meet the Shadow Puppet Host: A brand-new character has officially taken up residence! While she’s still keeping her name a secret for now, she is easily one of the pool hall’s oldest remaining inhabitants (even if her memory is a bit foggy).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "You will now find her hosting from her shadowy puppet theater at the start of each run, handing out starter rewards and dropping mysterious hints about the hall's forgotten history.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🗺️ Act Previews & Environment Updates",
+     "items": [
+      {
+       "text": "3-Act Story Sneak Peek: For everyone playing on our beta branch (note: not in the main demo just yet!), we’ve added a batch of brand-new environments laying the foundation for our 3-act story progression! While they aren't fully accessible in-game quite yet, check out below some exclusive preview screenshots!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Act 1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Act 2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Act 3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Our three act structure is shaping up quite nicely and we're keen to show more sneak peaks in the coming weeks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "⚙️ Performance & QoL",
+     "items": [
+      {
+       "text": "Lightning-Fast Loading Times: We heard your reports loud and clear—loading into the game scene felt a bit sluggish in the last patch while we prepped for the new environment art. Our little team jumped on this immediately! Environments now cleverly pre-load in the background during the main menu scene, putting an end to those pesky delays and restoring the quick load times you're used to.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "👁️ Accessibility Overhaul",
+     "items": [
+      {
+       "text": "Full Colorblind Mode Support: Color coordination between balls and pockets is key to winning your runs, so accessibility is a huge priority for us. You can now toggle Colorblind Mode directly in the Settings menu!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pattern Recognition: Balls and pockets now feature distinct patterns to help identify them without relying solely on color.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pocket Indicators: Pockets display a floating, patterned ball above them to signal matching types. Hovering over a colored pocket reveals explicit color labels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ball Identification: Hovering over any ball or activating Score Mode displays text labels detailing the exact color.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Localized Text: All color labels are fully translated across all currently supported languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🛍️ Shop Visual Upgrades",
+     "items": [
+      {
+       "text": "Socky’s Cardboard Counter: Socky’s in-game shop got a massive visual facelift! Moving away from the old drab setup, Socky now sets up shop in a custom, fully animated cardboard storefront that unfolds as you arrive to sell you your run upgrades in style.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "💡 Under the Hood Note: With this new host character in place, our character lineup is (maybe?) set for the near future! We're officially shifting gears to bunker down, polish the remaining rough edges, and do all our QA to bring Spooker across the finish line.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We couldn't do this without all your amazing feedback! Be sure to drop into our Discord server to let us know how the new colorblind options and loading fixes feel on your end.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Good luck on the tables, and we'll see you next week! 🎱",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 0,
+    "other": 15,
+    "ps5": 0
+   },
+   "headline": "You will now find her hosting from her shadowy puppet theater at the start of each run, handing out…",
+   "keyChanges": [
+    "Good luck on the tables, and we'll see you next week! 🎱",
+    "Our three act structure is shaping up quite nicely and we're keen to show more sneak peaks in the coming weeks",
+    "Pattern Recognition: Balls and pockets now feature distinct patterns to help identify them without relying solely on color"
+   ],
+   "sourceIds": [
+    "steam-4571310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4571310/view/1844115010490655"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-17T02:14:40.000Z",
+      "verification": "official",
+      "sourceId": "steam-4571310",
+      "checkedAt": "2026-12-15T03:24:45.998Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:45.998Z"
+  },
+  {
+   "id": "spooker-403027@0.0.195",
+   "gameId": "spooker-403027",
+   "displayName": "Update 0.0.195",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-10T01:02:37.000Z",
+   "notes": [
+    {
+     "title": "👑 New Features & Mechanics",
+     "items": [
+      {
+       "text": "Meet Jessocka at the Spin Wheel: The Spin Wheel reward area has received a complete environment makeover, featuring our brand-new character, Jessocka! She's a showgirl (and a literal sock puppet) forced to dish out prizes and punishments at the whim of Ralphie. Drop by to take a spin and meet her—just don't expect her to bring you any luck!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Hubert & Maurice Boss Tables: Two brand-new boss encounters featuring our favorite finger puppet duo are now live in both the Demo and the Beta! These new encounters will help keep your runs feeling fresh and unpredictable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Pool Ball Dialogue Audio: We’ve officially tossed out the old typewriter text sound! When characters speak, you'll now hear the satisfying, thematic clack of pool balls impacting. Trust us, it sounds so much better.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "⚙️ Balance Changes & QoL",
+     "items": [
+      {
+       "text": "Beta Progression Expansion: For our Beta testers, the total run length has expanded from 15 to 18 tables! Score targets have been rebalanced across the board, and Boss Battles now require 3 table victories instead of 2. Boss encounters now trigger at tables 6, 12, and 18. (The Demo remains unchanged, with its single boss battle resting firmly at table 7).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Spin Wheel Odds Tweak: We adjusted the odds on the Spin Wheel—we’ve reduced the \"Lose a Trophy\" punishment by 1 and increased the \"Gain a Curse Ball\" punishment by 1. We plan to expand the wheel options even further in future updates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Dynamic Finger Puppets: Hubert and Maurice got a subtle visual physics upgrade. Watch them jiggle with glee whenever they laugh in the bar!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "🐛 Bug Fixes & Visual Clean-up",
+     "items": [
+      {
+       "text": "Warning UI Re-Anchored: Fixed an issue where the \"Not enough points on table\" warning message was floating off into space instead of staying cleanly anchored to the side of the screen—a pesky holdover from last week’s UI scaling update that finally got hunted down!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "💡 Under the Hood Note: Behind the scenes, our team has officially started laying the groundwork for a massive 3-Act Story structure reserved for the full release, complete with changing puppet interactions, evolving environments, dynamic score targets, and deep lore! On top of that, we’ve begun wiring up Steam Achievements—you might see a few test achievements pop up in your library over the coming days as we prepare to push them live in the next few weeks!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Lots more is on the way as we march toward the next big milestone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Good luck on the tables, and we'll see you next week! 🎱",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 3,
+    "balance": 3,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Pool Ball Dialogue Audio: We’ve officially tossed out the old typewriter text sound! When…",
+   "keyChanges": [
+    "Dynamic Finger Puppets: Hubert and Maurice got a subtle visual physics upgrade. Watch them jiggle with glee whenever they laugh in the bar!",
+    "Lots more is on the way as we march toward the next big milestone",
+    "Good luck on the tables, and we'll see you next week! 🎱"
+   ],
+   "sourceIds": [
+    "steam-4571310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4571310/view/1843481262690730"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-10T01:02:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-4571310",
+      "checkedAt": "2026-12-15T03:24:45.997Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:45.997Z"
+  },
+  {
+   "id": "spooker-403027@0.0.188",
+   "gameId": "spooker-403027",
+   "displayName": "Update 0.0.188",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-03T10:55:22.000Z",
+   "notes": [
+    {
+     "title": "👑 New Features / Mechanics",
+     "items": [
+      {
+       "text": "Meet Hubert & Maurice: Head on over to the upgrade bar to meet the game's newest double act! Sitting on a pair of hands, these two mysterious finger puppets are here to critique your play, keep your spirits high, and push that loyalty program.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Hubert: Warm, polite, and genuinely trying to help, but unfortunately he keeps accidentally setting up a joke at your expense without meaning to.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Maurice: Short, dry, and brutally honest. He loves the game and just wants to see it played right!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "⚙️ Balance Changes & QoL",
+     "items": [
+      {
+       "text": "UI Scaling is Live: We finally tackled the big one! You can now adjust your UI Size directly in the Settings menu. This is a massive win for readability, making playing on handheld platforms like the Steam Deck a breeze! As always, there are still touchups to be done here, so expect more in this area in the weeks to come!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "balance",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Bigger 'Buy Pocket' Buttons: We resized the Buy Pocket buttons inside the ball case to make them much bolder and clearer. No more accidentally missing them between rounds!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "🐛 Bug Fixes & Visual Clean-up",
+     "items": [
+      {
+       "text": "Starting Trinket Persistence: Fixed a pesky bug where your starting trinket wasn't saving properly between game loads. Your loadout is now completely safe!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Tutorial Table Makeover: We swapped out some of the tables in Tutorial Mode for a fresh, eerie new look. Jump in and check them out!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "💡 Under the Hood Note: Doing all our QA in-house means UI pass-throughs take a lot of patience, but bringing full scaling to handheld players was a massive priority for us. As for our new puppet duo... let's just say they have a lot more history, and tragedy, carved into them than Ralphie lets on. Pay close attention to how they behave as your runs stack up!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Good luck on the tables, don't let Hubert and Maurice roast you too hard, and we'll see you next week!🎱",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 4,
+    "balance": 1,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Maurice: Short, dry, and brutally honest. He loves the game and just wants to see it played right!",
+   "keyChanges": [
+    "Hubert: Warm, polite, and genuinely trying to help, but unfortunately he keeps accidentally setting up a joke at your expense without…",
+    "Starting Trinket Persistence: Fixed a pesky bug where your starting trinket wasn't saving properly between game loads. Your loadout is now…",
+    "Tutorial Table Makeover: We swapped out some of the tables in Tutorial Mode for a fresh, eerie new look. Jump in and check them out!"
+   ],
+   "sourceIds": [
+    "steam-4571310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4571310/view/1842846814442921"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-03T10:55:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-4571310",
+      "checkedAt": "2026-12-15T03:24:45.995Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:45.995Z"
+  },
+  {
+   "id": "spooker-403027@0.0.185",
+   "gameId": "spooker-403027",
+   "displayName": "Update 0.0.185",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-28T00:06:47.000Z",
+   "notes": [
+    {
+     "title": "⚙️ Balance Changes & QoL",
+     "items": [
+      {
+       "text": "Table Population Cap: Capped the maximum number of balls on the table at 35. This balance change reigns in extreme cloning mechanics from certain trophies and items—sorry to everyone spawning hundreds of balls at once, but we have to keep things fair for poor old Ralphie!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Engine Upgrade: Upgraded the game to a brand-new Unity engine version under the hood. While this mostly brings back-end stability and performance improvements, our small QA process is keeping a close eye out for any strange anomalies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "🏆 Community Tables & Content Updates",
+     "items": [
+      {
+       "text": "4 New Community Tables: Added four fantastic new custom tables to the game rotation—Pine, Saucer, Fish, and Retro Square!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Hall of Fame: Massive congratulations to Marvin and Raf for having their custom table designs selected this week. You can now spot their names officially listed in the credits!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🐛 Bug Fixes & Visual Clean-up",
+     "items": [
+      {
+       "text": "Store Dialogue Polishing: Fixed an issue where Socky would trigger an extra unintended line of dialogue if you rerolled the store and immediately selected a ball.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "💡 Under the Hood Note: Upgrading engine versions can sometimes unleash pesky hidden bugs! If you spot anything behaving strangely on the tables after this update, please give us a shout in our Discord channel so we can hunt it down right away.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "That's all for this week, but there is so much more cooking behind the scenes. 🎱",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 3,
+    "balance": 2,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "4 New Community Tables: Added four fantastic new custom tables to the game rotation—Pine, Saucer…",
+   "keyChanges": [
+    "Hall of Fame: Massive congratulations to Marvin and Raf for having their custom table designs selected this week. You can now spot their…",
+    "Store Dialogue Polishing: Fixed an issue where Socky would trigger an extra unintended line of dialogue if you rerolled the store and…",
+    "Table Population Cap: Capped the maximum number of balls on the table at 35"
+   ],
+   "sourceIds": [
+    "steam-4571310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4571310/view/1842212951301608"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-28T00:06:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-4571310",
+      "checkedAt": "2026-12-15T03:24:45.994Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:45.994Z"
+  },
+  {
+   "id": "spooker-403027@0.0.181",
+   "gameId": "spooker-403027",
+   "displayName": "Update 0.0.181",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-20T06:06:51.000Z",
+   "notes": [
+    {
+     "title": "🐛 Bug Fixes & Visual Clean-up",
+     "items": [
+      {
+       "text": "The Great Rail Collider Overhaul: You know that long-standing, super annoying rail bug where a ball would randomly lose all velocity and drop to zero upon hitting a cushion? We are thrilled to report it is mostly defeated! We went through every single table in the game and completely rebuilt the rail colliders using simpler primitive shapes. While you might still see a rare edge-case stop when a ball is already crawling at ultra-low speeds, the days of your high-speed shots abruptly dying on the rail are behind us.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "💡 Under the Hood Note: Why primitive colliders? High-density mesh colliders look accurate around complex objects, but they are notorious for physics math errors when calculating fast collisions. Replacing them with multiple simple primitive colliders keeps things accurate, runs significantly cheaper on your system, and avoids those brutal physics math freakouts!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "⚙️ Balance Changes & QoL",
+     "items": [
+      {
+       "text": "Lit Cigarette Butt: Rebalanced from \"All balls gain +1 score this round\" to \"All balls on the table gain x2 score.\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Smoldering Cigar Butt: Rebalanced from \"All balls gain +3 score this round\" to \"All balls on the table gain x4 score.\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Weighted Dice: Adjusted from \"Whenever your white hits a ball this turn, gain 5 coins\" to \"Whenever your white hits a ball this turn, gain 5% coins.\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Colored Candles: Updated from \"All pockets become {that color} until the end of the round\" to \"Clone all {that color} balls on the table.\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "(Don't worry—the pocket-color-altering abilities are still available in the Quick Shop anytime during a table from within the case!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Lucky Rabbit's Foot: Toned down from \"Prevent fouls this turn\" to \"Prevent one instance of a foul this turn.\" - However this stacks, so use it wisely!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Smart Reward Selection: If your trophies or item slots are maxed out, the direction screen will now intelligently hide Trophy and Item rewards so you don't waste your pick. You will always be offered Spin, Ball, and Shop rewards instead. Free up a slot by selling or using something, and those rewards will pop right back up on your next direction screen!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Audio Polish: Added brand-new custom SFX to the spin wheel for extra satisfying feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "👑 New Features & Items",
+     "items": [
+      {
+       "text": "Lightly Used Monkey's Paw: Prevent all fouls this turn, but lose 10% of your total coins for each prevented foul. A risky curse, but it might just save your run!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Socky's Billiard Ball Restorer: Increase the base score of all balls in your case by 20%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 2,
+    "balance": 8,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Socky's Billiard Ball Restorer: Increase the base score of all balls in your case by 20%",
+   "keyChanges": [
+    "Lightly Used Monkey's Paw: Prevent all fouls this turn, but lose 10% of your total coins for each prevented foul. A risky curse, but it…",
+    "Audio Polish: Added brand-new custom SFX to the spin wheel for extra satisfying feedback",
+    "Lit Cigarette Butt: Rebalanced from \"All balls gain +1 score this round\" to \"All balls on the table gain x2 score.\""
+   ],
+   "sourceIds": [
+    "steam-4571310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4571310/view/1841579228664486"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-20T06:06:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-4571310",
+      "checkedAt": "2026-12-15T03:24:45.993Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:45.993Z"
+  },
+  {
+   "id": "spooker-403027@0.0.179",
+   "gameId": "spooker-403027",
+   "displayName": "Update 0.0.179",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-12T06:45:34.000Z",
+   "notes": [
+    {
+     "title": "🎮 Control Overhauls",
+     "items": [
+      {
+       "text": "Smarter Controller Navigation: We heard your feedback loud and clear—controller support needed some TLC! You no longer need to perform button gymnastics using a confusing combo of the D-Pad, joysticks, and shoulder buttons just to get around the menus. You can now navigate up, down, and across UI sections naturally using just the D-Pad or joystick.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optional Shoulder Buttons: Prefer the quick-jump functionality? Don’t worry! The shoulder buttons still let you skip between sections, but it’s completely optional now. Move through menus the way that feels best to you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "👑 New Features & Mechanics",
+     "items": [
+      {
+       "text": "New Reward Table – The Spin Wheel: Ready to test your luck? The Spin Wheel reward table has officially arrived!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Rewards: Spin it right and you could double your run's earned coins—or hit the massive Jackpot for a monstrous payout! 💰",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Risks: Beware... Ralphie is watching. A bad spin might lead to Ralphie swapping one of your standard balls with a nasty Curse Ball, or outright snatching away a trophy you earned during the run!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Risk vs. Reward: This feature can be a total run-maker or a run-ender, so spin at your own peril!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "No Real-Money Gambling: Don't worry, folks—this is purely an in-game risk/reward mechanic using your run-earned coins. No microtransactions or real cash involved here, just pure high-stakes gameplay!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "While we love high-stakes gameplay in our spooky billiards world, our team does not promote or condone real-world gambling in any way. Keep the bets on Ralphie's tables!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "💡 Under the Hood Note: Because the Spin Wheel is brand new, all coin multipliers, jackpot values, and negative rewards are currently undergoing QA and balance testing. Expect us to tune these numbers over the coming updates based on your feedback and run data!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "⚙️ Balance Changes & QoL",
+     "items": [
+      {
+       "text": "New Permanent Upgrade – Starting Trophy: You can now unlock the ability to select your starting trophy right from the bar! Simply click on an unlocked trophy and hit the \"Set as Starting Trophy\" button. Swap it out or remove it whenever you like.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Overscore Permanent Upgrade Buff: Maxed out your Overscore upgrade? It now yields a juicy 5x coins (up from 4x)!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Progression & Upgrade Costs Rebalance: To make sure you don't just steamroll Ralphie after your first few loyalty point spends, we’ve increased the upgrade costs for Trophies and permanent unlocks in the bar. This creates a much smoother, more rewarding sense of long-term progression.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "🏆 Trophies & Content Updates",
+     "items": [
+      {
+       "text": "Demo Trophy Rotation: Time for a fresh coat of paint! We’ve swapped out some of the trophies available in the demo as part of our regular rotation. (Note: Players with preview access to the full build still have access to the complete trophy pool).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🐛 Bug Fixes & Visual Clean-up",
+     "items": [
+      {
+       "text": "Run Loading Hang Fix: We hunted down that pesky issue causing the start of a run to occasionally hang on loading screens! We implemented a prewarming system for starting tables to ensure assets are fully loaded into memory before your run begins. Expect butter-smooth transitions going forward, especially on mobile and lower-spec devices!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Good luck on the tables, and we'll see you next week! 🎱",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 8,
+    "fixed": 2,
+    "balance": 3,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Risk vs. Reward: This feature can be a total run-maker or a run-ender, so spin at your own peril!",
+   "keyChanges": [
+    "The Rewards: Spin it right and you could double your run's earned coins—or hit the massive Jackpot for a monstrous payout! 💰",
+    "The Risks: Beware... Ralphie is watching. A bad spin might lead to Ralphie swapping one of your standard balls with a nasty Curse Ball, or…",
+    "No Real-Money Gambling: Don't worry, folks—this is purely an in-game risk/reward mechanic using your run-earned coins. No microtransactions…"
+   ],
+   "sourceIds": [
+    "steam-4571310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4571310/view/1840944183773137"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-12T06:45:34.000Z",
+      "verification": "official",
+      "sourceId": "steam-4571310",
+      "checkedAt": "2026-12-15T03:24:45.992Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:45.992Z"
+  },
+  {
+   "id": "spooker-403027@0.0.174",
+   "gameId": "spooker-403027",
+   "displayName": "Update 0.0.174",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-06T01:24:13.000Z",
+   "notes": [
+    {
+     "title": "👑 New Features & Mechanics",
+     "items": [
+      {
+       "text": "On-Screen Touch Controller (Experimental): Tablets and touch-device users rejoice! You can now toggle an on-screen touch controller directly in the settings menu. It’s still very early in development, so expect plenty of polish, visual, and feel tweaks in upcoming patches—but you can now play completely controller-free!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Main Soundtrack Overhaul: We’ve officially updated the game's main music track! Clocking in at almost 50 minutes long, this massive audio update features live-recorded solos across multiple instruments and tons of love baked in to keep your late-night runs feeling fresh and non-repetitive. Keep your ears open on the tables—we hope you love the new vibe!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "⚙️ Balance Changes & QoL",
+     "items": [
+      {
+       "text": "Massive Economy Overhaul: Shop prices, sell values, and mid-run gold gains, now dynamically scale alongside your table progress. Early tables encourage steady financial growth, while late-game purchases and rerolls will require smart money management rather than feeling like pocket change.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Dynamic Item & Utility Pricing: Higher rarity items and special ball modifiers now multiply the base price rather than adding a flat cost, ensuring rare items always feel premium and impactful to buy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Liquidate & Pivot Late-Game: Sell values for your trophies are now directly tied to table inflation and rarity multipliers! Selling off old build pieces on later tables now refunds a meaningful amount of gold so you can pivot your strategy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Scalable Mid-Run Gold Sinks: Ball respawns now scale exponentially per loss in a match. The first is cheap and forgiving, but subsequent respawns will sting your wallet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Smoother Early Game Curve: Based on awesome community feedback, we decreased early AI skill levels to give you a smoother ramp-up before the tables turn truly sinister.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Uncapped Pocket Visual Limit: Hit the ceiling no more! We bumped the pocket counter display limit from 99 to as high as you can possibly stack it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "🐛 Bug Fixes & Visual Clean-up",
+     "items": [
+      {
+       "text": "Calmed Down Ralphie: Fixed a terrifying issue where the Spook Factor was accidentally maxed out, causing Ralphie to jump-scare you after literally every single foul. He’s been pulled back into the shadows to wait his turn properly!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "💡 Under the Hood Note: Doing all our QA in-house means big economy updates like this need plenty of eyes! This balance overhaul is a work in progress, and numbers will likely shift as we monitor run data and read through your thoughts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Good luck on the tables, and we'll see you next week! 🎱",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 3,
+    "balance": 6,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Scalable Mid-Run Gold Sinks: Ball respawns now scale exponentially per loss in a match. The first…",
+   "keyChanges": [
+    "Smoother Early Game Curve: Based on awesome community feedback, we decreased early AI skill levels to give you a smoother ramp-up before…",
+    "Uncapped Pocket Visual Limit: Hit the ceiling no more! We bumped the pocket counter display limit from 99 to as high as you can possibly…",
+    "Good luck on the tables, and we'll see you next week! 🎱"
+   ],
+   "sourceIds": [
+    "steam-4571310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4571310/view/1840310314340564"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-06T01:24:13.000Z",
+      "verification": "official",
+      "sourceId": "steam-4571310",
+      "checkedAt": "2026-12-15T03:24:45.990Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:45.990Z"
+  },
+  {
+   "id": "spooker-403027@0.0.165",
+   "gameId": "spooker-403027",
+   "displayName": "Hotfix 0.0.165",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-03T02:32:07.000Z",
+   "notes": [
+    {
+     "title": "Ralphie, Take a Chill Pill! - Hotfix 0.0.165 🔥🔨",
+     "items": [
+      {
+       "text": "Hey everyone! Our team has been cooking away in the development dungeons, but we needed to pop out quickly to deploy a swift hotfix.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thanks so much to our amazing community for catching a few pesky issues—your heart rates (and your win rates) should finally return to normal now!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "👑 Audio & Sneak Peeks",
+     "items": [
+      {
+       "text": "Stealth Track Drop: We’ve quietly slipped a brand-new musical track into the pool hall's rotation! Keep your ears open while you play—we’ll share plenty more details about this fresh beat in our next big update announcement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "⚙️ Balance Change & Quality of Life",
+     "items": [
+      {
+       "text": "Easier Early Tables: Based on awesome community feedback, we’ve decreased the AI skill level by about 20% at the start of a run. You should have a much smoother ramp-up now before the tables start turning truly sinister!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Uncapped Pocket Limits: We noticed some of you were hitting the visual ceiling, so we increased the pocket number visual limit from 99 to as high as it ever needs to go. Stack those digits to your heart's content!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "🐛 Bug Fixes & Spook Adjustments",
+     "items": [
+      {
+       "text": "Calmed Down Ralphie: Fixed a terrifying issue where the Spook Factor was accidentally maxed out at 100% instead of the intended ~20%. This caused Ralphie to jumpscare you after every single foul. He’s been pulled back into the shadows to wait his turn properly!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "💡 Under the Hood Note: Doing all our QA in-house means a rogue spooky variable or overtuned AI opponent occasionally sneaks past us during testing! We're constantly tuning run progression and scare frequencies to keep the table vibes balanced, spooky, and fun.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "🎱",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 2,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Easier Early Tables: Based on awesome community feedback, we’ve decreased the AI skill level by…",
+   "keyChanges": [
+    "Uncapped Pocket Limits: We noticed some of you were hitting the visual ceiling, so we increased the pocket number visual limit from 99 to…",
+    "Calmed Down Ralphie: Fixed a terrifying issue where the Spook Factor was accidentally maxed out at 100% instead of the intended ~20%",
+    "💡 Under the Hood Note: Doing all our QA in-house means a rogue spooky variable or overtuned AI opponent occasionally sneaks past us during…"
+   ],
+   "sourceIds": [
+    "steam-4571310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4571310/view/1839676055893666"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-03T02:32:07.000Z",
+      "verification": "official",
+      "sourceId": "steam-4571310",
+      "checkedAt": "2026-12-15T03:24:45.989Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:45.989Z"
+  }
+ ],
+ "issues": []
+}

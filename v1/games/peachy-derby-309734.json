@@ -1,0 +1,347 @@
+{
+ "game": {
+  "id": "peachy-derby-309734",
+  "igdbId": 309734,
+  "name": "Peachy Derby",
+  "cover": {
+   "imageId": "co8jz6",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8jz6.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar31em",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar31em.jpg"
+  },
+  "ps5Release": "2025-11-07",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "peachy-derby-309734@20241029",
+   "gameId": "peachy-derby-309734",
+   "displayName": "Update 20241029",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-10-29T06:11:35.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed the error where the game could not start in special circumstances",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed the error where the game could not start in special circumstances",
+   "sourceIds": [
+    "steam-3049580"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3049580/view/6212245217911975367"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-29T06:11:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-3049580",
+      "checkedAt": "2026-12-15T03:24:40.713Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:40.713Z"
+  },
+  {
+   "id": "peachy-derby-309734@20241027",
+   "gameId": "peachy-derby-309734",
+   "displayName": "Update 20241027",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-10-27T07:04:59.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Added five new Pretty Derby character mods in the Workshop: \"Taiki Shuttle,\" \"Tokai Teio,\" \"Gold Ship,\" \"Narita Brian,\" and \"Daiwa Scarlet.\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Lowered the probability for the first place to obtain \"Ice Fang\" from 90% to 70%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reversed the inner and outer starting lanes on \"Ice Arena,\" \"Toy Arena,\" and \"Dream Temple\" courses. Now, the inner-lane players start further ahead.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 1,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Added five new Pretty Derby character mods in the Workshop: \"Taiki Shuttle,\" \"Tokai Teio,\" \"Gold…",
+   "keyChanges": [
+    "Lowered the probability for the first place to obtain \"Ice Fang\" from 90% to 70%",
+    "Reversed the inner and outer starting lanes on \"Ice Arena,\" \"Toy Arena,\" and \"Dream Temple\" courses. Now, the inner-lane players start…"
+   ],
+   "sourceIds": [
+    "steam-3049580"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3049580/view/6212245217911911576"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-27T07:04:59.000Z",
+      "verification": "official",
+      "sourceId": "steam-3049580",
+      "checkedAt": "2026-12-15T03:24:40.712Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:40.712Z"
+  },
+  {
+   "id": "peachy-derby-309734@20241026b",
+   "gameId": "peachy-derby-309734",
+   "displayName": "Update 20241026B",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-10-26T13:02:12.000Z",
+   "notes": [
+    {
+     "title": "New Additions",
+     "items": [
+      {
+       "text": "1.Added an option to hide the UI in the character selection interface of the Bounty Derby.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "2.Added “Tayu Momoko” to the Steam Workshop.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Optimizations",
+     "items": [
+      {
+       "text": "Reduced the number of laps in the third season of the Bounty Derby Race from 2 to 1.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "1.Fixed a UI error caused by pressing the “Retry” or “Exit Level” buttons in the pause menu before reaching the finish line.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "2.Fixed a UI error that occurred when the player crossed the finish line after being lapped by an opponent.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "3.Fixed the issue where Anubis had no shadow.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "4.Fixed the issue where holding both the backward and forward buttons simultaneously triggered the initial acceleration effect incorrectly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "5.Fixed the display error of action reward names in the Bounty Race after switching languages in the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 5,
+    "balance": 1,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "1.Added an option to hide the UI in the character selection interface of the Bounty Derby."
+    ]
+   },
+   "headline": "Reduced the number of laps in the third season of the Bounty Derby Race from 2 to 1",
+   "keyChanges": [
+    "3.Fixed the issue where Anubis had no shadow",
+    "5.Fixed the display error of action reward names in the Bounty Race after switching languages in the game",
+    "1.Added an option to hide the UI in the character selection interface of the Bounty Derby"
+   ],
+   "sourceIds": [
+    "steam-3049580"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3049580/view/6212245217911887870"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-26T13:02:12.000Z",
+      "verification": "official",
+      "sourceId": "steam-3049580",
+      "checkedAt": "2026-12-15T03:24:40.711Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:40.711Z"
+  },
+  {
+   "id": "peachy-derby-309734@major-2024-10-25",
+   "gameId": "peachy-derby-309734",
+   "displayName": "Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-10-25T19:13:30.000Z",
+   "notes": [
+    {
+     "title": "Optimization",
+     "items": [
+      {
+       "text": "1、Reduced the original season laps of the Bounty Derby from (1, 2, 1, 2, 1, 3) to (1, 1, 2, 1, 1, 2). The total number of laps decreased from 11 to 8.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2、Slightly enhanced the turning sensitivity of the Nun and Yuko.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3、Optimized the achievement activation method. Story-related achievements can now unlock lower-level achievements by completing advanced tasks, compensating for Steam errors that caused achievement activation failures.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "4、Optimized some scene collisions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "1、Fixed the issue where the cursor occasionally appeared twice in the random panels of the 2nd, 3rd, and 4th Bounty Derby Race.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "1、Fixed the issue where the cursor occasionally appeared twice in the random panels of the 2nd…",
+   "keyChanges": [
+    "2、Slightly enhanced the turning sensitivity of the Nun and Yuko",
+    "4、Optimized some scene collisions",
+    "1、Reduced the original season laps of the Bounty Derby from (1, 2, 1, 2, 1, 3) to (1, 1, 2, 1, 1, 2). The total number of laps decreased…"
+   ],
+   "sourceIds": [
+    "steam-3049580"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3049580/view/6212245217911864514"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-25T19:13:30.000Z",
+      "verification": "official",
+      "sourceId": "steam-3049580",
+      "checkedAt": "2026-12-15T03:24:40.710Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:40.710Z"
+  }
+ ],
+ "issues": []
+}

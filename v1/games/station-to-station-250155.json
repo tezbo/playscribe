@@ -1,0 +1,1237 @@
+{
+ "game": {
+  "id": "station-to-station-250155",
+  "igdbId": 250155,
+  "name": "Station to Station",
+  "cover": {
+   "imageId": "codgut",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/codgut.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2bua",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2bua.jpg"
+  },
+  "ps5Release": "2026-11-26",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "station-to-station-250155@1.4.2",
+   "gameId": "station-to-station-250155",
+   "displayName": "Update 1.4.2",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-06-07T11:15:22.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Creative levels now need to have a description before you can upload them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cities in creative mode can now only rotate 90 degrees to prevent problems with houses that spawn around the cities.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added that you can now brush decorations with an even lower density.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added three possible random cards to new creative levels by default: cheap rails, cheap bridges and heavy freight train.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed that diorama mode would persist in campaign levels after playing a creative level with diorama mode active.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that the game might boot up a VR device or that it might crash if you have a VR device installed. (Please let us know if the issue persists!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that you could open a broken state of a level when you open a save of a creative level that has been deleted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various models not turning red on invalid locations in creative mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that clicking the “open level page in browser” would sometimes give the browser a wrong URL.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that the “sort by” dropdown in the mod browser would add additional dropdown entries on reopening the mod browser.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that the density setting didn’t do enough for “dense forest” and “impenetrable rocks”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that “no building connection” pins on stations would reappear when you removed them, by disabling and enabling the HUD or taking a Steam screenshot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that the controller becomes unresponsive during the credits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that the credits wouldn’t scroll all the way up before it disappears.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that changing the graphics options using a controller wouldn’t save the new options.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that animals would sometimes be invisible while placing them in creative mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various texts and naming improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various localization issues in which the text wouldn’t fit in their box.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 14,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Added that you can now brush decorations with an even lower density",
+   "keyChanges": [
+    "Added three possible random cards to new creative levels by default: cheap rails, cheap bridges and heavy freight train",
+    "Fixed various models not turning red on invalid locations in creative mode",
+    "Fixed that clicking the “open level page in browser” would sometimes give the browser a wrong URL"
+   ],
+   "sourceIds": [
+    "steam-2272400"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2272400/view/5746109972552214662"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-07T11:15:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-2272400",
+      "checkedAt": "2026-12-15T03:24:46.437Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:46.437Z"
+  },
+  {
+   "id": "station-to-station-250155@1.3.1",
+   "gameId": "station-to-station-250155",
+   "displayName": "Patch 1.3.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-03-15T12:50:05.000Z",
+   "notes": [
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed a bug preventing the achievement in Sunrise Island level 7 unlocking",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed rails behaving erratically in some situations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed exploit in Sunscorch Sands dreamland level where it was possible to build stations at angles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed exploit with dragging a station on top of trees",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed UI issue in tutorial when using controller",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed UI issue where train button would not be properly activated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed graphical issue with particles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed graphical issue with cliffs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 8,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed a bug preventing the achievement in Sunrise Island level 7 unlocking",
+   "keyChanges": [
+    "Fixed rails behaving erratically in some situations",
+    "Fixed exploit in Sunscorch Sands dreamland level where it was possible to build stations at angles",
+    "Fixed exploit with dragging a station on top of trees"
+   ],
+   "sourceIds": [
+    "steam-2272400"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2272400/view/7309977427438442375"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-03-15T12:50:05.000Z",
+      "verification": "official",
+      "sourceId": "steam-2272400",
+      "checkedAt": "2026-12-15T03:24:46.436Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:46.436Z"
+  },
+  {
+   "id": "station-to-station-250155@1.2.2",
+   "gameId": "station-to-station-250155",
+   "displayName": "Patch 1.2.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2023-12-20T14:51:02.000Z",
+   "notes": [
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "Improved the alignment of the custom game menu text in Arabic",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved the text when leaving photo mode on the controller",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved the icon when leaving photo mode on the controller",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Trapped animals will no longer walk on water or through buildings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that when using the D-pad on the dropdown menus your selection would sometimes not highlight correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where UI was visible when making a screenshot on steamdeck",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed that setting blur to 0 in photomode didn't remove blur entirely",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that the achievement descriptions of Eveningstar Valley level 4 and 5 were turned around",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that you could end up underneath the level in photo mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that sometimes star challenges would read {TITLE} in arabic",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that the button to move the camera forward would sometimes not save",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that when swapping the keyboard buttons for moving camera left and right, one would become empty when loading a level. Same for camera up/down.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed that the photo mode button would appear when removing an anchor point",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that repeatedly clicking inside the train would get you stuck outside of the train (Now clicking will not do anything)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 9,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "Improved the alignment of the custom game menu text in Arabic",
+     "Improved the text when leaving photo mode on the controller",
+     "Improved the icon when leaving photo mode on the controller"
+    ]
+   },
+   "headline": "Improved the text when leaving photo mode on the controller",
+   "keyChanges": [
+    "Trapped animals will no longer walk on water or through buildings",
+    "Fixed that setting blur to 0 in photomode didn't remove blur entirely",
+    "Fixed that the achievement descriptions of Eveningstar Valley level 4 and 5 were turned around"
+   ],
+   "sourceIds": [
+    "steam-2272400"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2272400/view/5410576585126565086"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-12-20T14:51:02.000Z",
+      "verification": "official",
+      "sourceId": "steam-2272400",
+      "checkedAt": "2026-12-15T03:24:46.434Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:46.434Z"
+  },
+  {
+   "id": "station-to-station-250155@1.2.1",
+   "gameId": "station-to-station-250155",
+   "displayName": "Patch 1.2.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2023-12-13T13:24:07.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello conductors!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you for your speedy bug reports for our latest update!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug fixes",
+     "items": [
+      {
+       "text": "Fixed that the new achievements would not register on Steam",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-2272400"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2272400/view/5397065151386018889"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-12-13T13:24:07.000Z",
+      "verification": "official",
+      "sourceId": "steam-2272400",
+      "checkedAt": "2026-12-15T03:24:46.432Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:46.432Z"
+  },
+  {
+   "id": "station-to-station-250155@major-2023-12-06",
+   "gameId": "station-to-station-250155",
+   "displayName": "An Early Look at our December Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-12-06T15:33:16.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello conductors,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "One of the most requested features for Station to Station has always been a photo mode, followed very closely by a ride-along cam.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’re pleased to share that our free December update will include both of these features, along with more content that will be detailed below!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The brand-new photo mode will offer a few different options to help you craft the perfect photo opportunity in game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve also added 4 new optional tiny levels sprinkled across 4 different regions in the game and custom mode has received a huge update to make it even more customisable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This new update will launch in less than a week on Tuesday 12th of December!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This will be our last update of 2023, but there will be more content coming in 2024! We have a lot planned as a way to say thank you for all your support.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope to see you there!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "One of the most requested features for Station to Station has always been a photo mode, followed…",
+   "keyChanges": [
+    "The brand-new photo mode will offer a few different options to help you craft the perfect photo opportunity in game"
+   ],
+   "sourceIds": [
+    "steam-2272400"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2272400/view/5395938616791151507"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-12-06T15:33:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-2272400",
+      "checkedAt": "2026-12-15T03:24:46.431Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:46.431Z"
+  },
+  {
+   "id": "station-to-station-250155@post-2023-11-14",
+   "gameId": "station-to-station-250155",
+   "displayName": "Saddle up for our new Gold Rush region!",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-11-14T14:10:24.000Z",
+   "notes": [
+    {
+     "title": "Other New Features and Updates",
+     "items": [
+      {
+       "text": "There are also an abundance of new features, like adaptive stations that visually change depending on whether it’s a freight or passenger station.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The number of freight and passenger rails connected to a station now changes the appearance of the station, meaning a small station can change to a large one with a roof above the trains or even a huge animated freight crane on rails.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Custom Game Mode has also received an update with 2 new industry types: mining & farming and mining & wood.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We’ve also listened to feedback from players that the first region is too easy, so we’ve completely remade Greendale 4 and 5 to introduce cards earlier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Sadly, this new update also comes with a goodbye to our terrifying Choo Choo Charles mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The full patch notes for this update can be found at the bottom of this update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Future Updates",
+     "items": [
+      {
+       "text": "In case you haven’t seen it yet, here’s our current roadmap for Station to Station. Our November update is out now and we have one more update coming this year in December!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This will add a lot of new features that were requested by our community - including photo mode and ride-along mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New region: Nugget Creek!",
+     "items": [
+      {
+       "text": "5 new levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A new animal: the bison",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "4 new industries:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Stable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Corn farm",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Outpost",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Gold mine",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New obstacle: Impenetrable rocks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A new TNT card for blowing through those impenetrable rocks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "7 new achievements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "New features",
+     "items": [
+      {
+       "text": "Stations now change based on how many freight and passengers rails are connected to them. They go from a small station to a large one with a roof above the trains or even a huge animating freight crane on rails.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added 2 new industry types for custom games: Mining + farming, Mining + wood",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Levels Greendale 4 and 5 have been completely remade to make the first region more varied and to introduce cards one level earlier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Controller improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Made it clearer which buttons have been selected in the main menu, the level select and in the settings menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "You can now scroll through all UI menus by holding the stick",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The camera and cursor speed have been tweaked, cursor speed now accelerates when you hold down",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Other",
+     "items": [
+      {
+       "text": "Choo Choo Charles has now left Station to Station.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bugfixes",
+     "items": [
+      {
+       "text": "The save system now stores backups and loads them automatically, hopefully fixing extremely rare issues where players lost all of their progress",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that the Passenger Terminal station was missing its clocks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Birds no longer cast shadows on the landscape on the low shadow quality setting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The tool factory no longer has smoke while it's not activated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The water pump no longer plays sound while it's not activated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where water would sometimes disappear",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where water would sometimes come out from underneath the terrain",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that trains were permanently slightly transparent after having turned around at a station for the first time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that cliffs were sometimes made over water",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that fund medals would sometimes not unlock despite having enough funds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the lighting issue in Flint hills 3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that when two buildings dropped next to each other, the first one would sometimes partially disappear under the ground.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "All videos now work on steamdeck",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Changes to save system:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed gameplay props would sometimes be in different positions when loading a new save",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that deleting a manual save would duplicate the manual saves in the UI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed express train would sometimes not save",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that older saves would sometimes not work",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Changes to the railroad generation:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Taken measures to prevent ground going over the rails",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that railroads would sometimes create a square pattern around them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that sometimes grass would stick out of the railroads",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 23,
+    "fixed": 21,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0,
+    "topNew": [
+     "Custom Game Mode has also received an update with 2 new industry types: mining & farming and mining & wood.",
+     "Sadly, this new update also comes with a goodbye to our terrifying Choo Choo Charles mode.",
+     "The full patch notes for this update can be found at the bottom of this update."
+    ]
+   },
+   "headline": "Sadly, this new update also comes with a goodbye to our terrifying Choo Choo Charles mode",
+   "keyChanges": [
+    "The full patch notes for this update can be found at the bottom of this update",
+    "A new animal: the bison",
+    "New obstacle: Impenetrable rocks"
+   ],
+   "sourceIds": [
+    "steam-2272400"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2272400/view/5302486388016453812"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-11-14T14:10:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-2272400",
+      "checkedAt": "2026-12-15T03:24:46.429Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:46.430Z"
+  },
+  {
+   "id": "station-to-station-250155@major-2023-11-07",
+   "gameId": "station-to-station-250155",
+   "displayName": "Prepare for Prospecting in the Upcoming Station to Station Update!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-11-07T17:00:14.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello conductors,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you for an incredible first month of Station to Station! We’ve been overwhelmed by the positive support from you all so far and we can’t wait to share more content with you in the future.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So, this is the perfect time to introduce our next region - Nugget Creek!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Our new update will take you to the Gold Rush era for 5 new levels, and 4 new industries, as well as a new animal and a new environmental obstacle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve also squeezed in an update to the custom game mode and you’ll be able to try all of these new features out when the new update releases in just one week!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "This new update will launch on the 14th of November 2023",
+     "items": [
+      {
+       "text": "In case you haven’t seen it yet, here’s our current roadmap for Station to Station. Nugget Creek is our November update and there’ll be another update coming next month as well!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "In case you haven’t seen it yet, here’s our current roadmap for Station to Station. Nugget Creek is…",
+   "keyChanges": [
+    "So, this is the perfect time to introduce our next region - Nugget Creek!",
+    "Our new update will take you to the Gold Rush era for 5 new levels, and 4 new industries, as well as a new animal and a new environmental…"
+   ],
+   "sourceIds": [
+    "steam-2272400"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2272400/view/5288974951225325284"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-11-07T17:00:14.000Z",
+      "verification": "official",
+      "sourceId": "steam-2272400",
+      "checkedAt": "2026-12-15T03:24:46.428Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:46.428Z"
+  },
+  {
+   "id": "station-to-station-250155@1.0.2",
+   "gameId": "station-to-station-250155",
+   "displayName": "Patch 1.0.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2023-10-18T08:45:20.000Z",
+   "notes": [
+    {
+     "title": "Here's a full list of fixes for this patch",
+     "items": [
+      {
+       "text": "Added some more variation to trees in Riverbend Woods.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that completing the fund challenge would in rare circumstances sometimes not save.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made an automatic backup system for saves, hopefully fixing the issue that in extremely rare cases all progress would be lost. Please contact us if this issue still happens to you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that parallel tracks would sometimes not be recognized.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that while creating a railroad, hovering over lost goods or building spawn indicators would block the railroad.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that you could have multiple keys assigned to the same key binding after pressing \"reset to defaults\".",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed that the game would not respond to gamepad input when you press select on the level completed popup while using gamepad.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that the bridge warning would sometimes not appear in level Greendale 4.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that entering station mode while choosing an industry to build would spawn the new industry in the corner of the map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Optimized performance while creating a new railroad. Long railroads now reduce the framerate much less.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Minor tweaks and fixes to railroad visuals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing lines in the localization.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that enabling and disabling cards using gamepad forced the train selection wheel to re-open after it has been closed, causing some issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that a dragged station would automatically be placed when you clicked on the pause button.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that certain tooltips would persist on the screen during Create Industry and Upgrade City mode while using gamepad.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that you could break the tutorial by entering station mode in the first second of the first tutorial.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that the gamepad cursor would sometimes be visible when it should be hidden.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "User interface tweaks to remove overlapping UI and out of bound texts in certain cases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 17,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Added some more variation to trees in Riverbend Woods",
+   "keyChanges": [
+    "Fixed that completing the fund challenge would in rare circumstances sometimes not save",
+    "Fixed that parallel tracks would sometimes not be recognized",
+    "Fixed that the bridge warning would sometimes not appear in level Greendale 4"
+   ],
+   "sourceIds": [
+    "steam-2272400"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2272400/view/5218041989038630942"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-10-18T08:45:20.000Z",
+      "verification": "official",
+      "sourceId": "steam-2272400",
+      "checkedAt": "2026-12-15T03:24:46.426Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:46.427Z"
+  }
+ ],
+ "issues": []
+}

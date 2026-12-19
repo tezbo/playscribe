@@ -1,0 +1,535 @@
+{
+ "game": {
+  "id": "raider-kid-and-the-ruby-chest-130287",
+  "igdbId": 130287,
+  "name": "Raider Kid and the Ruby Chest",
+  "cover": {
+   "imageId": "co2lxs",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lxs.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "aref8",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/aref8.jpg"
+  },
+  "ps5Release": "2026-12-08",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "raider-kid-and-the-ruby-chest-130287@1.0.3",
+   "gameId": "raider-kid-and-the-ruby-chest-130287",
+   "displayName": "Patch 1.0.3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-28T11:51:38.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi there, explorers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Last week we had to roll back a patch with many features people were expecting, such as the Dowsing Pendulum reacting to unvisited rooms. It also had important fixes related to uncapped framerates and Steam achievements. Over the past weekend we tested the patch thoroughly, and we also sneaked in some adjustments that should improve the overall experience. Below is the full list of features and fixes for both 1.0.2 and 1.0.3",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "🛠️ Major Bug Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "High Framerate Physics: Fixed a severe physics engine instability bug caused by uncapped framerates on powerful PCs. This happened when vsync was disabled at the driver level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Platform clipping: Fixed a bug that made Alex clip platforms when walking over them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Alchemist Encounter: Fixed a game-freezing bug triggered when entering the cistern alchemist boss fight after flooding the ruins (wait, is this even possible?).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Sticker Issues: Fixed a game-freezing bug that happened when a sticker that was selected without having been found (?????? in the Border menu) was found. Also fixed a bug in borderless mode that prevented stickers from being persisted and later on selected with border active.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Save Data: Greatly hardened the save system to make it more robust and prevent data loss.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Achievements: Steam achievements will now work properly in offline mode and will pop up the moment their trigger condition is met. Previously achievements were unlocked only after closing the game.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "✨ Minor Fixes & Polish",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hero Recovery: Alex now fully heals upon respawning in every checkpoint.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pendulum: The dowsing pendulum now reacts to secrets found in unvisited rooms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sun/moon tiles: Enemies crossing sun/moon tiles will not clip walls any more.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Platforming: Slightly increased wall clinging tolerance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cutscenes: Made camera panning in cutscenes smoother. Also adjusted the position of some objects in the scene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Audio: Polished ending song. Spiders now have an attack sound effect. Fixed door unlock sound effect not playing under certain circumstances. Removed unintended compression from sound effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "UI: Moved border menu to the top level of the options.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Performance: Drastically reduced loading time from title screen to the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "UX: Added a required key press to skip the completion screen, so people have time to screenshot them and brag with their friends.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Armadillo (Rolly) offset: Fixed a bug that made armadillos roll a bit detached from the ground.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thank you again for all your support and feedback, and also for the patience with the previous patch. Our next patch should take a bit longer, but it should include long-requested features (from even before the game's release) such as multiple save files, and having a dedicated button for the javelin.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For fans of Raider Kid music, please remember that on Friday the game's soundtrack should be available on all platforms. Don't forget to check it out!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Finally, if you enjoyed our game (or not!), please leave a review. Every written feedback is very important for us.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you run into any other issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Happy exploring!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 4,
+    "balance": 0,
+    "other": 17,
+    "ps5": 0
+   },
+   "headline": "UX: Added a required key press to skip the completion screen, so people have time to screenshot…",
+   "keyChanges": [
+    "Platform clipping: Fixed a bug that made Alex clip platforms when walking over them",
+    "Armadillo (Rolly) offset: Fixed a bug that made armadillos roll a bit detached from the ground",
+    "High Framerate Physics: Fixed a severe physics engine instability bug caused by uncapped framerates on powerful PCs. This happened when…"
+   ],
+   "sourceIds": [
+    "steam-1085040"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1085040/view/1830797770245045"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-28T11:51:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-1085040",
+      "checkedAt": "2026-12-15T03:24:41.630Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:41.631Z"
+  },
+  {
+   "id": "raider-kid-and-the-ruby-chest-130287@1.0.2",
+   "gameId": "raider-kid-and-the-ruby-chest-130287",
+   "displayName": "Patch 1.0.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-24T02:51:37.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi there, explorers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you again for playing our game and continuing to share your feedback. We're back with patch 1.0.2 to address some deeper bugs, improve performance on high-end setups, and add a lot of overall polish to the experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🛠️ Major Bug Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "High Framerate Physics: Fixed a severe physics engine instability bug caused by uncapped framerates on powerful PCs. This happened when vsync was disabled at the driver level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Alchemist Encounter: Fixed a game-freezing bug triggered when entering the cistern alchemist boss fight after flooding the ruins (wait, is this even possible?).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Sticker Issues: Fixed a game-freezing bug that happened when a sticker that was selected without having been found (?????? in the Border menu) was found. Also fixed a bug in borderless mode that prevented stickers from being persisted and later on selected with border active.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Save Data: Greatly hardened the save system to make it more robust and prevent data loss.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Achievements: Steam achievements will now work properly in offline mode and will pop up the moment their trigger condition is met. Previously achievements were unlocked only after closing the game.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "✨ Minor Fixes & Polish",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hero Recovery: Alex now fully heals upon respawning in every checkpoint.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pendulum: The dowsing pendulum now reacts to secrets found in unvisited rooms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sun/moon tiles: Enemies crossing sun/moon tiles will not clip walls any more.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Platforming: Slightly increased wall clinging tolerance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cutscenes: Made camera panning in cutscenes smoother.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Audio: Polished ending song. Spiders now have an attack sound effect. Fixed door unlock sound effect not playing under certain circumstances. Removed unintended compression from sound effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "UI: Moved border menu to the top level of the options.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Performance: Drastically reduced loading time from title screen to the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "UX: Added a required key press to skip the completion screen, so people have time to screenshot them and brag with their friends.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "On top of those there were many small fixes that aren't worth mentioning but, in aggregation, should sum up to a better experience. Thank you again for all your support and feedback. We are reading all your suggestions, and some of them will probably pop up in the next patch. If you run into any other issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Happy exploring!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 2,
+    "balance": 0,
+    "other": 15,
+    "ps5": 0
+   },
+   "headline": "UX: Added a required key press to skip the completion screen, so people have time to screenshot…",
+   "keyChanges": [
+    "High Framerate Physics: Fixed a severe physics engine instability bug caused by uncapped framerates on powerful PCs. This happened when…",
+    "Alchemist Encounter: Fixed a game-freezing bug triggered when entering the cistern alchemist boss fight after flooding the ruins (wait, is…",
+    "Save Data: Greatly hardened the save system to make it more robust and prevent data loss"
+   ],
+   "sourceIds": [
+    "steam-1085040"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1085040/view/1830797770234778"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-24T02:51:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-1085040",
+      "checkedAt": "2026-12-15T03:24:41.628Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:41.628Z"
+  },
+  {
+   "id": "raider-kid-and-the-ruby-chest-130287@1.0.1",
+   "gameId": "raider-kid-and-the-ruby-chest-130287",
+   "displayName": "Patch 1.0.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-02T06:01:10.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi there, explorers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you very much for playing our game and sending us so much feedback. We have been paying attention, and this early patch addresses some critical issues (and some minor ones that we could sneak in).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🛠️ Major Bug Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Purple Area Boss: Fixed an issue where poop would float during the encounter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "High Refresh Rate Monitors: Fixed a bug causing the dowsing pendulum to get stuck for players with higher framerates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "✨ Minor Fixes & Polish",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ending Cutscenes: Added extra polish for a smoother viewing experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Final Boss Fight: Resolved a visual glitch that occurred during the battle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Blue Area Boss: Adjusted balancement",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Purple Area Boss: Adjusted balancement",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Thank you again for all your support and feedback. If you run into any other issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Happy exploring!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 3,
+    "balance": 2,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Ending Cutscenes: Added extra polish for a smoother viewing experience",
+   "keyChanges": [
+    "Blue Area Boss: Adjusted balancement",
+    "Purple Area Boss: Adjusted balancement",
+    "Purple Area Boss: Fixed an issue where poop would float during the encounter"
+   ],
+   "sourceIds": [
+    "steam-1085040"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1085040/view/1828894815556516"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-02T06:01:10.000Z",
+      "verification": "official",
+      "sourceId": "steam-1085040",
+      "checkedAt": "2026-12-15T03:24:41.626Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:41.626Z"
+  }
+ ],
+ "issues": []
+}

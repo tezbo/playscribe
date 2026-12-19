@@ -1,0 +1,1449 @@
+{
+ "game": {
+  "id": "chickens-madness-71189",
+  "igdbId": 71189,
+  "name": "Chickens Madness",
+  "cover": {
+   "imageId": "co28wh",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co28wh.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "arcyk",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/arcyk.jpg"
+  },
+  "ps5Release": "2026-02-04",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "chickens-madness-71189@patch-2025-05-21",
+   "gameId": "chickens-madness-71189",
+   "displayName": "2025 Patch is here!!",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-05-21T12:58:53.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Welcome back chickens! The 2025 Patch was mainly targeting consoles, but PC could benefit from improvements too! Here are a shortlist of changes in the new version:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Multiple languages localization",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Performance improvements specially in loading times",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Game moved to most recent version of Unreal Engine (5.6 which is not YET released!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug fixing, and most notably reduce the amount of times chickens can get stuck & refuse to move",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Update physics engine to a new one (same for the sound engine).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Performance improvements specially in loading times",
+   "keyChanges": [
+    "Game moved to most recent version of Unreal Engine (5.6 which is not YET released!)",
+    "Bug fixing, and most notably reduce the amount of times chickens can get stuck & refuse to move"
+   ],
+   "sourceIds": [
+    "steam-645650"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/645650/view/1800357164374080"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-05-21T12:58:53.000Z",
+      "verification": "official",
+      "sourceId": "steam-645650",
+      "checkedAt": "2026-12-15T03:24:20.918Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.919Z"
+  },
+  {
+   "id": "chickens-madness-71189@16",
+   "gameId": "chickens-madness-71189",
+   "displayName": "Update 16",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2020-01-04T04:47:35.000Z",
+   "notes": [
+    {
+     "title": "Content",
+     "items": [
+      {
+       "text": "The entire game content been reworked, not remade, but reworked and re-organized, and optimized in a better way. So while this mean there isn't any new content been added to the game, but...Well,...a more tiny game size...Yup!! that is happening once more..If you can recall an old update (Update #3 -- Build[1.5a-SmallerChickenBox]) the game managed to make it after a lot of hard work, from over 2 GB to almost half that size. But during the following updates in the past year, the game started to grow again few hundreds of megabytes due to the new content and parties. But that never been a satisfying note to take as a developer. So I did put in mind to take a pause, and re-consider a lot of things within Chickens Madness as a game project that has thousands of files, and that was mostly the core task for this update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The original goal was to take the game again back to the same size we ended up with during the update #3, but not long time since I started in that task, and my hopes changed to totally go beyond that goal, and now the orientation is to take the game to the smallest package size possible at the meantime! And try as much as possible to make it as small as possible for such a game that has a wide range of models, animations,...etc with high quality console/HD ready-assest. That will be super useful in load time, and in a smoother experience for the less capable computers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The outcome for that epic reworking task of the entire project files, was a total of near 850 MB zipped game file (the one uploaded to steam, and the one you download before it get unzipped to your common folder) instead of 1.4 GB from the last update (or instead of 1.2 GB from update #3)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Experience",
+     "items": [
+      {
+       "text": "There been as always some performance optimization tricks to implement in the game, where most of it won't affect you if you running on a beast PC, but that will be super useful for other players who have complains from using less powerful cards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The most important one to mention, is the running/racing party, this party for a long time been using a very naive method to render all the players into a single screen, which was a huge cause for a very noticeable low framerate during this party among the entire game parties. This implementation been re-worked, TOTALLY from scratch, and the game now having a very optimized way that can grantee a solid and stable high framerate while playing this racing party.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This previous screenshot is from the previous implementation that you were able to experience till the last update. You can see the \"pixelation\" at some areas of the screen, the very wide camera angle & the super dense-like green fog, all those technique was there to minimize the framerate issues in the method used to render the final composed splitscreen, and was not even enough to get good fps...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is a screenshot form this update, you will notice a very clean quality that match the rest of the game. No dense thick fog and no pixelation at tires round edges, and overall super nice and sharp edges with a good color blend in the background that match the rest of the game...And after all that, a good framerate without a single drop!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "V.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "The entire game content been reworked, not remade, but reworked and re-organized, and optimized in…",
+   "sourceIds": [
+    "steam-645650"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/645650/view/2592316573903907423"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2020-01-04T04:47:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-645650",
+      "checkedAt": "2026-12-15T03:24:20.917Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.917Z"
+  },
+  {
+   "id": "chickens-madness-71189@15",
+   "gameId": "chickens-madness-71189",
+   "displayName": "Update 15",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2019-11-04T04:28:12.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "With A Lucky Chicken, there are few bug fixes and enhancements, but the most important element in that update, is a brand new party in hands. This new party was carefully crafted as well, to balance between the core 3 elements I care about in the game (Fun, Mastery of Controls, and the Idea).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Egged Out",
+     "items": [
+      {
+       "text": "In Egged out, you've to be the last one to survive. The only ability available in that new party is the egg dropping, besides the jump of course. Dropping eggs however in that new party is being handled as shooting, each egg will be strong enough to kick other players out of the playground. You'll really need to try hard to master the ability of shooting eggs with a chicken butt in order to be the true king of that party!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Below is a short video, with only one active player vs 3 none-connected players. Just to show how aiming works and how it can be a challenge even against static opponents. But with some dedication, it can be mastered! Don't hesitate to put that party in a \"A Party of Choice\" mode, and give it ago for enough time to get the grasp of it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "V.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "In Egged out, you've to be the last one to survive",
+   "keyChanges": [
+    "With A Lucky Chicken, there are few bug fixes and enhancements, but the most important element in that update, is a brand new party in hands"
+   ],
+   "sourceIds": [
+    "steam-645650"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/645650/view/2451574645871099703"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2019-11-04T04:28:12.000Z",
+      "verification": "official",
+      "sourceId": "steam-645650",
+      "checkedAt": "2026-12-15T03:24:20.916Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.916Z"
+  },
+  {
+   "id": "chickens-madness-71189@14",
+   "gameId": "chickens-madness-71189",
+   "displayName": "Update 14",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2019-10-23T22:48:36.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Well! Did you think it will be a Halloween without some Spooky Chickens!!! Enjoy the event, have fun & get your treat!!!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "V.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Well! Did you think it will be a Halloween without some Spooky Chickens!!! Enjoy the event, have…",
+   "sourceIds": [
+    "steam-645650"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/645650/view/2504491307401387291"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2019-10-23T22:48:36.000Z",
+      "verification": "official",
+      "sourceId": "steam-645650",
+      "checkedAt": "2026-12-15T03:24:20.915Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.915Z"
+  },
+  {
+   "id": "chickens-madness-71189@13",
+   "gameId": "chickens-madness-71189",
+   "displayName": "Update 13",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2019-07-06T15:05:44.000Z",
+   "notes": [
+    {
+     "title": "Parties",
+     "items": [
+      {
+       "text": "The Playground: The playground isn't actually a party, but it is a party! This seems like a puzzle, but let's explain it!: Within the main menu, you probably used to see the button called \"Know The Buttons\" which always show a hint of the game inputs when you hover it with the mouse or controller (you can't press this button yet). If you don't know this already, then congrats!!! You knew something new about the game!: Now here is the deal, for long time this button used to work as button, which means it can be pressed, but only for the developer builds, and never been shipped. Within this new update, the decision came to clean up the \"Playground\" map, which is what that button lead to, and ship it with the game!!!!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "So what is the playground?",
+     "items": [
+      {
+       "text": "The playground is kind of a sandbox level, where you can do pretty much every thing the game can offer, all mechanics (almost all of them to be more accurate) are available in this map, some still not exist, while others been taken out from shipping to you in 1.9a, as they were either broken or work in specific hacky way. It was meant to be the place where mechanics gets tested, and also to make sure that a mechanic can work on multiple scenarios; like, can the bomb kill a chick? If I can kick a chicken, can I kick a chick? Perhaps kick an egg?...etc.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Single player, two players or even more can join in the same map, enjoy the chaos and different scenarios the game can offer. This map is a place that was meant first place for testing mechanics, but also as a safe environment where you can get more familiar with the controller system with an infinite time, and infinite amount of re-spawning. And because there, you can really master the controller, its the reason it used to be hidden under the \"Know The Buttons\" menu section.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You will notice that this map have extra custom inputs, which is explained on the map floor, and once more here:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "(A) For Spawning or Re-Spawning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "(Y) To change the type of drop items .",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "for longer version of the video, to know more about how it looks or feels, you can watch here:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "While there were multiple fixes in this version, but the most annoying ones that been fixed were:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The issue where the game audio never play, until you go to the option menu and re-apply audio setting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The issue where in 4 players, the 3rd and 4th players are randomly losing control until the entire game closed, and re-launched through steam again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Content",
+     "items": [
+      {
+       "text": "Since the game went live into the early access, majority of the BGM(Background music) was placeholders to testify with the gameplay feel and the overall rhythm, and you probably used to hear some annoying type of watermark within the music every few seconds. This is not the case anymore, within this version, all been sorted, and the game got all the rights for the music, which means there is no more noisy watermark sounds across the experience!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "V.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 3,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "The issue where in 4 players, the 3rd and 4th players are randomly losing control until the entire…",
+   "keyChanges": [
+    "(A) For Spawning or Re-Spawning",
+    "(Y) To change the type of drop items",
+    "The issue where the game audio never play, until you go to the option menu and re-apply audio setting"
+   ],
+   "sourceIds": [
+    "steam-645650"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/645650/view/2436926440599711223"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2019-07-06T15:05:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-645650",
+      "checkedAt": "2026-12-15T03:24:20.914Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.914Z"
+  },
+  {
+   "id": "chickens-madness-71189@12",
+   "gameId": "chickens-madness-71189",
+   "displayName": "Update 12",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2019-05-26T03:03:39.000Z",
+   "notes": [
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Multiple fixes been made within this version, in order to take the game to a better and better state. The most common issues that been fixed within A Chicken On Track includes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Escape button now functioning in all the menus, you won't have the scenario of being stuck in a menu without being able to go back!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The party video display within parties menus, now working fine. Previously most of the time was stretched and look odd, and sometimes covering the text, that was annoying bug specially to see in YouTube videos.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Players can't fall to an infinite dimension if go outside of the boundaries in the Basketball party.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Mouse cursors not showing anymore as long as there is no active menu or input that requires it. It was annoying to see some people on YouTube making fun of the cursor still on screen while they are playing, personally don't see any problem in that, but have to respect their willing, so now it never shows unless you need it. Just like a Batman!!!!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Features",
+     "items": [
+      {
+       "text": "Fair Mode: That was the HUGE work that took quite sometime for this version. A lot of you been complaining about the game being unfair in terms of the score and balancing, and while this was not an issue at all, or in another word, that was made in purpose, and the game was meant to be harsh and unfair, to drive the winners to ego and the less scoring people to insanity, but finally started to edit the score balancing and patch it with the game builds. With that said, I didn't want to lose all the old work, there are many people still love the way the game punishing, so that new mode been wrapped into an entire new game mode called the \"Fair Mode\" which is enabled by default. For new comers & returning players, the game will always make sure to notify you with that at first!: And you'll be always able to turn that mode On/Off from within the gameplay menu!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Cursor: This isn't a huge improvement, but it means a lot to me and to every one who was playing games since the early 90th! A good game always have it's own mouse cursor that reflects it's identity, we all know that!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Core",
+     "items": [
+      {
+       "text": "The game engine been updated to the most recent version, all the SDKs that are used with the game been updated accordingly to the most recent version, which means a bit boost in the performance at all aspects, better visuals, less crashing situations on lower end computers, and much more!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "V.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 4,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Players can't fall to an infinite dimension if go outside of the boundaries in the Basketball party",
+   "keyChanges": [
+    "Escape button now functioning in all the menus, you won't have the scenario of being stuck in a menu without being able to go back!",
+    "The party video display within parties menus, now working fine. Previously most of the time was stretched and look odd, and sometimes…",
+    "Fair Mode: That was the HUGE work that took quite sometime for this version"
+   ],
+   "sourceIds": [
+    "steam-645650"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/645650/view/2408775863528438181"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2019-05-26T03:03:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-645650",
+      "checkedAt": "2026-12-15T03:24:20.913Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.913Z"
+  },
+  {
+   "id": "chickens-madness-71189@11",
+   "gameId": "chickens-madness-71189",
+   "displayName": "Update 11",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2019-01-12T08:18:39.000Z",
+   "notes": [
+    {
+     "title": "Parties",
+     "items": [
+      {
+       "text": "Stage of Decay",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Aaaand YUP!!!! a new party is here. Stage of Decay is another new party that is as well based on a new idea that was not presented yet in any of the previous Chickens Madness parties. The level is decaying, and obstacles are there, the decay is fast, and you can get a super-chicken-kick from your opponents, what could be more stressful!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "There are several fixes been made within the series of 1.6a, and while this update was mainly targeting a new feature or parties, still within this new update there are some fixes, in order to make sure the experience getting more solid. The major annoying issues that been fixed within this build are:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Rework most of the graphics options within the options screen. Now the game will be sure to not only correctly apply those settings, but every single option will be synced to your account in order to save your preferred setup.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix the UI issue with all the sliders in the game, previously hovering a slider will show a square image, this been fixed, and the behavior of the sliders is consistent across the entire game UI",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Features",
+     "items": [
+      {
+       "text": "There are two main features been added to this build, as listed below:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "VSync: VSync is very important for PC players, it have always been one of my targeted settings changes I personally apply in any game before playing it. So decided to take the time and put it within our game option screen.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Preview Parties: When you try (yet) to choose a party from the selection screen to play it, you get into that long list of text, if you are not familir with the party names, you might get hard time in recoginizing the party you wanna play. And while the game already have the tutorial screen runs before each party, and contain a previw of the current party, decided to make a use of those nice fast-forwarded previews and display them at the main menu while picking a party to play!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Core",
+     "items": [
+      {
+       "text": "The game engine have been upated to the most stable version available at this moment (while writing this worddddd), in order to make sure we get the win of the most recent optimizations and features.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "V.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 3,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "The game engine have been upated to the most stable version available at this moment (while writing…",
+   "keyChanges": [
+    "Fix the UI issue with all the sliders in the game, previously hovering a slider will show a square image, this been fixed, and the behavior…",
+    "Rework most of the graphics options within the options screen",
+    "Aaaand YUP!!!! a new party is here"
+   ],
+   "sourceIds": [
+    "steam-645650"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/645650/view/2711631078220072152"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2019-01-12T08:18:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-645650",
+      "checkedAt": "2026-12-15T03:24:20.912Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.912Z"
+  },
+  {
+   "id": "chickens-madness-71189@10",
+   "gameId": "chickens-madness-71189",
+   "displayName": "Update 10",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2018-12-30T07:18:07.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Once more; an update within the 1.6 series. Still adding more to the overall package optimizations, and this could be the last iteration within the 1.6 branch!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Also updated to the most recent engine version for better stability across all the available hardware and graphic cards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "V.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Once more; an update within the 1.6 series. Still adding more to the overall package optimizations…",
+   "keyChanges": [
+    "Also updated to the most recent engine version for better stability across all the available hardware and graphic cards"
+   ],
+   "sourceIds": [
+    "steam-645650"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/645650/view/2417769111318770660"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2018-12-30T07:18:07.000Z",
+      "verification": "official",
+      "sourceId": "steam-645650",
+      "checkedAt": "2026-12-15T03:24:20.911Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.911Z"
+  },
+  {
+   "id": "chickens-madness-71189@9",
+   "gameId": "chickens-madness-71189",
+   "displayName": "Update 9",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2018-12-18T15:09:38.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Yet another minor patch for the 1.6a version (Yup! the fourth one).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There were few bugs been fixed for the build, but most of the effort were going to some progress (can't be tested now at your end) on Mac & Linux compatibility (mostly shader changes for now to make sure visuals will be consistent at all systems) Which means, YES the game will support Mac and Linux at some point.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Also made a Credits screen for my HUGE team of me!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "V.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Yet another minor patch for the 1.6a version (Yup! the fourth one)",
+   "keyChanges": [
+    "Also made a Credits screen for my HUGE team of me!"
+   ],
+   "sourceIds": [
+    "steam-645650"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/645650/view/3244179105178244925"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2018-12-18T15:09:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-645650",
+      "checkedAt": "2026-12-15T03:24:20.910Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.910Z"
+  },
+  {
+   "id": "chickens-madness-71189@8",
+   "gameId": "chickens-madness-71189",
+   "displayName": "Update 8",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2018-11-04T13:56:02.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "This is another quick minor update/patch for the 1.6a version. While it contains some bug fixing and some of the on going optimizations, which usually not adding to the game size. Or evn better sometimes when it reduces the final game size on disk. But you'll notice that the update size is quite large for a bug fixing update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The only thing I can mention right now, that those 35mb are for the new upcoming features. Yet you've no access directly to those future implementations, but it's worth it, and important to keep in the game from now on!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Be tuned!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "V.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-645650"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/645650/view/2407631646382731664"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2018-11-04T13:56:02.000Z",
+      "verification": "official",
+      "sourceId": "steam-645650",
+      "checkedAt": "2026-12-15T03:24:20.909Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.909Z"
+  },
+  {
+   "id": "chickens-madness-71189@7",
+   "gameId": "chickens-madness-71189",
+   "displayName": "Update 7",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2018-10-27T06:11:10.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Another lite update here!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "While working on a brand new party that is based on some new mechanics (probably will be released within the next update) which makes it takes some more time to create, I decided to handle the request came from several players regarding adding a new game interface (menu) based on the BucketHeads party screenshot shared couple of weeks ago. And it was really worth it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "While working on this new menu, I decided to work a new small system to handle all those menus. So far the game can show you only one menu until I release a new one. So, the new system (which is still in progress) will be always shuffling between your menus gallery, so you gonna see all of them all the time!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "V.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Another lite update here!",
+   "keyChanges": [
+    "While working on this new menu, I decided to work a new small system to handle all those menus"
+   ],
+   "sourceIds": [
+    "steam-645650"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/645650/view/2403127338435208073"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2018-10-27T06:11:10.000Z",
+      "verification": "official",
+      "sourceId": "steam-645650",
+      "checkedAt": "2026-12-15T03:24:20.908Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.908Z"
+  },
+  {
+   "id": "chickens-madness-71189@6",
+   "gameId": "chickens-madness-71189",
+   "displayName": "Update 6",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2018-10-20T16:21:50.000Z",
+   "notes": [
+    {
+     "title": "Gameplay",
+     "items": [
+      {
+       "text": "As I kept getting some feedback regarding the blood in the game, and it might be harsh sometime for a family experience, specially if the kids are very young. And sadly seen that on some YT videos that the full-of-blood parties getting skipped. So, a new gameplay option been added, which is called Enable Kids Mode, and as the name implies, this mode will adapt the game more for kids experience if one of the players or even all of them are kids.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So far, what this feature manipulates is the blood effects across the entire game. Regardless if they are caused to a chicken or a chick, or even regardless the reason (bomb, butt-bash, landmine,...etc.).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In order to make this working, I decided to rework some parts of the spawning system, and bend it to work based on the new condition, and adding some new FX, Color handlers,...etc. to make sure any new conditions will be added later that can affects the spawning process can be handled easily in the future. Not to mention re-working most of the FX themselves to optimize them, as for example the group of FX used for a bomb, are different from the ones used for the mine, and different from the other ones used for butt-bash. Now all unified, and encapsulated into a single place, that can be called from any where in the game. So if in the future we got a different death cause, it will recycle and reuse the same functions and FX files. Technically Excited!!!!!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Become colorful like that",
+     "items": [
+      {
+       "text": "Still going to add more gameplay experience adaption based on that option being enabled or disabled. Also thinking about making the color different every time for every blood splatter, so not only green-yellow color, but more of rainbow colorful environment! Let me know what do you think. Leave your comments and feedback below, in the discussions or simply by the email.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "V.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "So far, what this feature manipulates is the blood effects across the entire game. Regardless if…",
+   "keyChanges": [
+    "Still going to add more gameplay experience adaption based on that option being enabled or disabled",
+    "As I kept getting some feedback regarding the blood in the game, and it might be harsh sometime for a family experience, specially if the…",
+    "In order to make this working, I decided to rework some parts of the spawning system, and bend it to work based on the new condition, and…"
+   ],
+   "sourceIds": [
+    "steam-645650"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/645650/view/2403126706523857673"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2018-10-20T16:21:50.000Z",
+      "verification": "official",
+      "sourceId": "steam-645650",
+      "checkedAt": "2026-12-15T03:24:20.907Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.907Z"
+  },
+  {
+   "id": "chickens-madness-71189@5",
+   "gameId": "chickens-madness-71189",
+   "displayName": "Update 5",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2018-10-13T16:02:25.000Z",
+   "notes": [
+    {
+     "title": "Parties",
+     "items": [
+      {
+       "text": "Its been a while since last time I've added a new party. But this doesn't mean there weren't any parties in the make! A TON of party design & prototyping been in the progress;during this silence time, and all will be translated into playable bits one by one. I wanted to make sure to put the most funny ideas for you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bucket Heads: Yes!!!! a new party is here. Bucket Heads is a new party that is based on a new idea that not presented yet in any of the previous parties, which is the inverted controllers. With all the chickens having buckets on their heads, it is clearly not going to be easy challenge to race in that condition!: The party experience is different, and been in the work for a long time in order to put it right. For a long time it used to support kicking and other times jumping, but the final decision came on just keep it navigation based, and put the challenge in the environment itself. While the challenge seems about controller only, but it is not! Everything in that party (even it looks nice) but it is against you! The way the camera move, the way the level been designed, the size and placement of the assets, the environment, the limitations of the chicken control system...!!!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Experience",
+     "items": [
+      {
+       "text": "There were several improvements been presented within this new build, thigs that won't break your experience, but will be better to have them while playing the game. Thigs such as:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All the night time based parties used to have improper visuals. There were some updates been made in 1.5.1a hat didn't reflect well on those parties, and was hard to notice them without longer tests. Parties such as the basketball or putting eggs in the tires, now have better visuals and light quality. Below is a comparison between 1.5.1a and 1.6a to get an idea about what I mean.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your favorite pipes level, where you choose one of the four pipes to try your luck. In the past you used to get your chicken run to the chosen pipe. and every time you change your choice, the chicken will run away to the pipe to stay in the queue. Unfortunately due to the AI updates made within 1.5.1a this was not working anymore, and chickens would jump right away into the pipe after the count down, but they won't queue together near to the pipes entrance. This was fixed to work as it used to be, and that was a good chance to improve more on the AI!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The landmines in the \"Watch Your Steps\" party distribution used to be chaotic, and sometimes makes it super impossible to pass them! Not to mention the issue where some players getting lucky that their mines are not totally hidden under the ground!: The behavior of the way the mines spawning and moving down been changes, and they should be working now in a proper way that 100% fits the design.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Workflow",
+     "items": [
+      {
+       "text": "There were a slight update been made in the game settings (this section still gonna get a ton on improvements!). The new update was about allowing you to enable or disable the display of the party description. So how this is useful?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Well..if you ask me about the best way to play a game, is to explore it. Yes after playing the entire game one time or more, you will have a clear idea. But for such a game where you always get new levels and new mechanics that are not a familiar face for you. You might would like to play in that way. Just exploring while being in challenge,. It's like putting all the toppings you like on your favorite food..!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Inputs",
+     "items": [
+      {
+       "text": "Starting from this version, there isn't any support for keyboard inputs. Previously only P1 used to be able to have a full control over the keyboard, which is not fair. And even worst that at some parties (such as the Pipes) when P1 used to input A,B,X or Y in the keyboard, they used to affect all other users. So in order to make things clear, consistent and friendly, I decided to clean up all the inputs, and re-define them I the game from scratch & cleaning up the entire game codebase from any keyboard inputs.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Music",
+     "items": [
+      {
+       "text": "A new soundtrack been added to the game!! you could recognize it from the latest \"Release Your Madness\" trailer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "V.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 10,
+    "ps5": 0
+   },
+   "headline": "A new soundtrack been added to the game!! you could recognize it from the latest \"Release Your…",
+   "keyChanges": [
+    "Its been a while since last time I've added a new party",
+    "All the night time based parties used to have improper visuals",
+    "Your favorite pipes level, where you choose one of the four pipes to try your luck"
+   ],
+   "sourceIds": [
+    "steam-645650"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/645650/view/3594328263093438804"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2018-10-13T16:02:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-645650",
+      "checkedAt": "2026-12-15T03:24:20.906Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.906Z"
+  },
+  {
+   "id": "chickens-madness-71189@4",
+   "gameId": "chickens-madness-71189",
+   "displayName": "Update 4",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2018-10-07T06:43:34.000Z",
+   "notes": [
+    {
+     "title": "Performance",
+     "items": [
+      {
+       "text": "Updated the Engine to the latest stable version.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the steam SDK and update the steam integration layer used with the game engine.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Update the navigation (for AI) integration. Now you shall not find chicks stuck anymore with no response.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reworked some of the collisions in the maps, so you can get more accurate collision detection with the environment (this is an on going tweak, and will work on more of it in the coming versions).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bugfixing",
+     "items": [
+      {
+       "text": "Fixed latency issue that occurs with some controllers that are not Xbox360/Xbox1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some of the causes for the issue where the chicken stuck in the kicking pose while doing the super kick.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "New Content",
+     "items": [
+      {
+       "text": "Added new different main menu, now there are total of 4, they are not dynamically changing yet, but they will do at some point. The new menu was meant to give the game a different look, not to complete the menus system. The new menu is based on the party \"Watch your Steps\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "V.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 2,
+    "balance": 1,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Reworked some of the collisions in the maps, so you can get more accurate collision detection with…",
+   "keyChanges": [
+    "Fixed latency issue that occurs with some controllers that are not Xbox360/Xbox1",
+    "Fixed some of the causes for the issue where the chicken stuck in the kicking pose while doing the super kick",
+    "Updated the Engine to the latest stable version"
+   ],
+   "sourceIds": [
+    "steam-645650"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/645650/view/2447035533304373534"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2018-10-07T06:43:34.000Z",
+      "verification": "official",
+      "sourceId": "steam-645650",
+      "checkedAt": "2026-12-15T03:24:20.905Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.905Z"
+  },
+  {
+   "id": "chickens-madness-71189@3",
+   "gameId": "chickens-madness-71189",
+   "displayName": "Update 3",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2018-06-10T17:55:41.000Z",
+   "notes": [
+    {
+     "title": "Performance",
+     "items": [
+      {
+       "text": "The full game size now been downsized by 50%! Same game, same visuals (if not better and more vivid quality), but a lot smaller!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There are a ton of shaders/materials (aka what define the shapes you seeing) been recreated in a more GPU friendly way, which means you shall not see some surfaces with a checkerboard while playing (unless it was intended).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game performance been optimized to be as stable as possible on 60 fps on the average (in the requirements section of the store page) computers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the engine to the most recent version, which includes more performance optimizations and visuals treats, which required some gameplay items to be updates. With the coming game releases there will be more graphics options implemented to give you more control over the new implemented rendering techniques",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "V.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "The full game size now been downsized by 50%! Same game, same visuals (if not better and more vivid…",
+   "keyChanges": [
+    "The game performance been optimized to be as stable as possible on 60 fps on the average (in the requirements section of the store page)…",
+    "Updated the engine to the most recent version, which includes more performance optimizations and visuals treats, which required some…"
+   ],
+   "sourceIds": [
+    "steam-645650"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/645650/view/2431262152946335778"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2018-06-10T17:55:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-645650",
+      "checkedAt": "2026-12-15T03:24:20.903Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:20.904Z"
+  }
+ ],
+ "issues": []
+}

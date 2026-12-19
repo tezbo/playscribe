@@ -1,0 +1,869 @@
+{
+ "game": {
+  "id": "ghost-keeper-312187",
+  "igdbId": 312187,
+  "name": "Ghost Keeper",
+  "cover": {
+   "imageId": "cobd1k",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobd1k.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar6n89",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar6n89.jpg"
+  },
+  "ps5Release": "2026-12-08",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "ghost-keeper-312187@major-2026-03-19",
+   "gameId": "ghost-keeper-312187",
+   "displayName": "Ratahell Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-19T14:51:04.000Z",
+   "notes": [
+    {
+     "title": "Greetings Keepers!",
+     "items": [
+      {
+       "text": "We’ve got a big patch lined up for you today and I’m here to present its contents. The two main stars of today’s update are a new location - City Sewers, and a new character - Ratahell.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "What is that? Where are the Imps you ask?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Another Keeper needed them, I assume they’re moving dung from one pile to another… who even cares about them? Stop asking nonsense and let’s move to the…",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Patch Notes",
+     "items": [
+      {
+       "text": "Added a new location - City Sewers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A small, claustrophobic section of the sewers, where the air smells of dampness and rust. Water gurgles quietly in dark hollows, and shadows writhe between old pipes and broken grates. At every step, the scratching and whisper of tiny paws can be heard — as if something is watching your every move.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Here, the line between the human world and the realm of rats grows thin. One careless step could awaken the true lord of the darkness — Ratahell, lurking in the deepest corner.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a new Ghost - Ratahell",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Ratahell – an oversized, hellish lord of rats. His body is covered in fur resembling flames born from the abyss, and his eyes glow with a sinister light. Wherever he appears, hundreds of obedient rats crawl out from every crack and crevice.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Gifted with dark magic, he can amplify fear, summon swarms of rodents, and turn the darkest corners into a nightmare for humans. His presence is heralded by scratching within the walls, flickering lights, and rising panic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ratahell is no ordinary monster — he is a living nightmare who commands a horde of rats and spreads terror wherever he goes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added Sewers Sandbox",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added achievements for unlocking Ratahell and the Sewers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "AUDIO",
+     "items": [
+      {
+       "text": "Added a New Dialogue audio system.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed non-working audio for dialogue/hints.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added missing audio to the hint in William’s Residence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added SFX for Whispers of Doubt and assigned the correct audio in the first hint in the Village.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Changed the SFX for a burning Mortal to a normal scream.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed missing “Behind You” SFX.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "GAMEPLAY",
+     "items": [
+      {
+       "text": "Improved level unlocking.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Now, when entering the Hideout, the player unlocks levels which requirements have been met (i.e., the previous level has been completed). This ensures that when a new map is added to the game, it will automatically unlock if the player has completed the previous one.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When selecting missions that don’t have the required monsters/skills, an empty Overview Tab will no longer be shown.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the Village intro dialogue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved synchronization between creature movement and movement animations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added checks for unlocked monsters in the Hideout.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed hints in William’s Residence",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "They will no longer trigger when the feather is moved with telekinesis.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed duplicate objects in William’s Residence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved the inspector’s reaction when calling GH in the Fish Market.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "It will no longer trigger the spawn sequence twice, and he should not run away before making the call (the reaction works only if there are ≤ 2 GH on the map)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Telekinesis points for several objects in the dentist and cemetery scenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "They were slightly outside the gameplay area, so they weren’t assigned to any sector.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug with the Light Of Doom Lamp when interrupting the skill.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug with POI when changing scenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug with using a skill on a Mortal when they leave the gameplay area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "VISUALS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a run animation for some creatures",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Currently Percival and Shadowmaw have running animations; the rest of the characters use the same animations as walking.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Disabled the ability to enter a Mortal’s PoV outside the gameplay area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "if the Mortal leaves the PoV area, PoV is disabled",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "SYSTEM",
+     "items": [
+      {
+       "text": "Fixed an issue where a new save file was being created and copied every time the game was launched in the editor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We hope you enjoy this update, Keepers! And dare I say, go and see the new content in action. Now!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Oh, and if you’re feeling like it, we have a Discord server, just for you! Please join to ask us questions directly or just mingle alongside your fellow Keepers and discuss your distaste with mankind.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your affectionate developers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 12,
+    "fixed": 8,
+    "balance": 0,
+    "other": 24,
+    "ps5": 0
+   },
+   "headline": "Added a new location - City Sewers",
+   "keyChanges": [
+    "Added a new Ghost - Ratahell",
+    "Added achievements for unlocking Ratahell and the Sewers",
+    "Added a New Dialogue audio system"
+   ],
+   "sourceIds": [
+    "steam-2708880"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2708880/view/1827626365753678"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-19T14:51:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-2708880",
+      "checkedAt": "2026-12-15T03:24:28.762Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:28.762Z"
+  },
+  {
+   "id": "ghost-keeper-312187@03",
+   "gameId": "ghost-keeper-312187",
+   "displayName": "Hotfix 03",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-02-10T15:21:35.000Z",
+   "notes": [
+    {
+     "title": "Clever Imp",
+     "items": [
+      {
+       "text": "Greetings Keepers! The Overlords have sent an urgent message, which your humble Imp will now present to you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Because, it’s important! And people want to know the details, so here we go!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you for supporting the game Dear Keeper! Your dedication in getting rid of those pesky humans is worthy of praise! Your tactical prowess, patience and…",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Pesky Imp",
+     "items": [
+      {
+       "text": "Updates have come to the game! That’s the message, why the fanfare Clever?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Oh, for the love of everything that’s unholy… Enough Clever! Yes, we appreciate our players. Now goodbye!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Best,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Change list",
+     "items": [
+      {
+       "text": "Made changes to unlocking maps in the sandbox mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added timestamps to the save system.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added the ability to collapse and expand tooltips (keybindings, missions).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Increased the size of dialogue fonts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Improved the camera movement in the Hideout.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added the missing button translations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved overall game performance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Made additional minor fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "mergedGroups": [
+    "Clever Imp",
+    "Clever Imp",
+    "Pesky Imp"
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 0,
+    "balance": 1,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Added timestamps to the save system",
+   "keyChanges": [
+    "Improved the camera movement in the Hideout",
+    "Improved overall game performance",
+    "Because, it’s important! And people want to know the details, so here we go!"
+   ],
+   "sourceIds": [
+    "steam-2708880"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2708880/view/1823825466508720"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-10T15:21:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-2708880",
+      "checkedAt": "2026-12-15T03:24:28.761Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:28.761Z"
+  },
+  {
+   "id": "ghost-keeper-312187@02",
+   "gameId": "ghost-keeper-312187",
+   "displayName": "Hotfix 02",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-01-30T15:15:20.000Z",
+   "notes": [
+    {
+     "title": "Greetings!",
+     "items": [
+      {
+       "text": "We got a small gift for you before the weekend!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Voraglast now properly spawns in Hideout if unlocked",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed level beginning to load multiple times if the player clicked fast enough on the confirmation button in the level selection popup",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed monsters sometimes not playing the movement animation while moving -",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the skill selection panel, which sometimes breaks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Flickering Lights skill for William",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Mortals only escape once after seeing a body",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed village bags not being destroyed sometimes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Active pause no longer blocks the sequences",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Best,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 5,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Fixed monsters sometimes not playing the movement animation while moving -",
+   "keyChanges": [
+    "Fixed the skill selection panel, which sometimes breaks",
+    "Fixed Flickering Lights skill for William",
+    "Fixed village bags not being destroyed sometimes"
+   ],
+   "sourceIds": [
+    "steam-2708880"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2708880/view/1823191198605581"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-01-30T15:15:20.000Z",
+      "verification": "official",
+      "sourceId": "steam-2708880",
+      "checkedAt": "2026-12-15T03:24:28.760Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:28.760Z"
+  },
+  {
+   "id": "ghost-keeper-312187@01",
+   "gameId": "ghost-keeper-312187",
+   "displayName": "Hotfix 01",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-01-28T22:34:49.000Z",
+   "notes": [
+    {
+     "title": "Greetings!",
+     "items": [
+      {
+       "text": "We are not slowing down, here is the first hotfix for the game!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Voraglast Greasy Hands skill - VFX fix.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Change of objectives on the village map (small quest description changes).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ending screen fix (the ending screen was showing after the dentist location, but it should have been after the vilege location only).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Greasy Hands and Menu Cards Change skill description changes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added disabling of the Voraglast fork during certain skills.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Menu Cards Change now targets only barrels and wine (food).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Sandbox missions to properly exit to the main menu when ended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed tutorial hint in Hideout about unlocking more levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bug in sandbox menu, which allowed skipping monster and skill selection without assigning anything.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added default monster assignment to sandbox levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added 2 missing sandbox maps.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Taking advantage of the opportunity, we would like to thank everyone who has already supported us!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Best,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 3,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Added disabling of the Voraglast fork during certain skills",
+   "keyChanges": [
+    "Added default monster assignment to sandbox levels",
+    "Added 2 missing sandbox maps",
+    "Fixed tutorial hint in Hideout about unlocking more levels"
+   ],
+   "sourceIds": [
+    "steam-2708880"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2708880/view/1823191198600879"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-01-28T22:34:49.000Z",
+      "verification": "official",
+      "sourceId": "steam-2708880",
+      "checkedAt": "2026-12-15T03:24:28.759Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:28.759Z"
+  },
+  {
+   "id": "ghost-keeper-312187@1",
+   "gameId": "ghost-keeper-312187",
+   "displayName": "Hotfix 1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-05-30T09:13:59.000Z",
+   "notes": [
+    {
+     "title": "Hey Keepers!",
+     "items": [
+      {
+       "text": "Thank you so much for playing the demo and providing feedback. Here's a small hotfix to improve your demo expierience:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed default audio mix settings;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed game icon;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased delay between Phineas' cues;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Improved camera settings - movement and rotation sensitivity sliders offer a wider range;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved camera logic - camera will no longer move on the edges of the screen when rotating, and mouse movement speeds relative to keyboard have been adjusted;",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed ghost exposure reduction not working when they were sent back;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect movement and rotation camera hotkey icons;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added pause when minimizing (solves an issue with the audio queue after minimizing it for a while)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 2,
+    "balance": 1,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Improved camera settings - movement and rotation sensitivity sliders offer a wider range",
+   "keyChanges": [
+    "Added pause when minimizing (solves an issue with the audio queue after minimizing it for a while)",
+    "Increased delay between Phineas' cues",
+    "Fixed ghost exposure reduction not working when they were sent back"
+   ],
+   "sourceIds": [
+    "steam-2708880"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2708880/view/1800991756338855"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-05-30T09:13:59.000Z",
+      "verification": "official",
+      "sourceId": "steam-2708880",
+      "checkedAt": "2026-12-15T03:24:28.754Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:28.754Z"
+  }
+ ],
+ "issues": []
+}

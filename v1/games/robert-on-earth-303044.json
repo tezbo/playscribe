@@ -1,0 +1,371 @@
+{
+ "game": {
+  "id": "robert-on-earth-303044",
+  "igdbId": 303044,
+  "name": "Robert on Earth",
+  "cover": {
+   "imageId": "coa6s8",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coa6s8.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar3wls",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar3wls.jpg"
+  },
+  "ps5Release": "2026-12-10",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "robert-on-earth-303044@major-2025-11-19",
+   "gameId": "robert-on-earth-303044",
+   "displayName": "French localization update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-19T09:36:52.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "French localization update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-3003050"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3003050/view/1816849002007099"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-19T09:36:52.000Z",
+      "verification": "official",
+      "sourceId": "steam-3003050",
+      "checkedAt": "2026-12-15T03:24:43.512Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:43.512Z"
+  },
+  {
+   "id": "robert-on-earth-303044@post-2025-09-02",
+   "gameId": "robert-on-earth-303044",
+   "displayName": "Font bug fix",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-09-02T12:26:12.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fix the bug of missing fonts when switching between Simplified and Traditional Chinese",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fix the bug of missing fonts when switching between Simplified and Traditional Chinese",
+   "sourceIds": [
+    "steam-3003050"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3003050/view/1809235871747958"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-02T12:26:12.000Z",
+      "verification": "official",
+      "sourceId": "steam-3003050",
+      "checkedAt": "2026-12-15T03:24:43.512Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:43.512Z"
+  },
+  {
+   "id": "robert-on-earth-303044@8.24",
+   "gameId": "robert-on-earth-303044",
+   "displayName": "Update 8.24",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-08-28T02:48:55.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Added a direct cable car from Permafrost Mountain to the farm in the late game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed misaligned UI issues in some store interfaces.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added an additional commemorative item after achieving all endings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where the frame rate could exceed the limit under certain circumstances.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where characters would get stuck after power depletion in new save files.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted the rollback mechanism after achieving any ending—now the game will auto-save upon ending completion (does not affect the achievement of multiple endings in a single save file).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed a bug that occurred when fishing after equipping the Constructor Chip.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 4,
+    "balance": 1,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Added a direct cable car from Permafrost Mountain to the farm in the late game",
+   "keyChanges": [
+    "Added an additional commemorative item after achieving all endings",
+    "Adjusted the rollback mechanism after achieving any ending—now the game will auto-save upon ending completion (does not affect the…",
+    "Fixed an issue where the frame rate could exceed the limit under certain circumstances"
+   ],
+   "sourceIds": [
+    "steam-3003050"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3003050/view/1809235871572420"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-28T02:48:55.000Z",
+      "verification": "official",
+      "sourceId": "steam-3003050",
+      "checkedAt": "2026-12-15T03:24:43.511Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:43.511Z"
+  },
+  {
+   "id": "robert-on-earth-303044@8.18",
+   "gameId": "robert-on-earth-303044",
+   "displayName": "Update 8.18",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-08-18T08:48:01.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "For backpack items, synthesis machines, crop upgrading machines, and composting machines, adding the option to click on item equipment/use/put in now eliminates the need to drag and drop them one by one.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "By modifying the water output efficiency of the hand pressure water pump, water will definitely be obtained within two to three times, and relying on the water pump to obtain water in the early stage will be more stable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optimize the large capacity water tank and now have the capability of efficient water tanks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the issue of excessive noise in the synthesis machine.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed the issue where items in the radiation zone may get stuck outside the map and cannot be picked up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue of sound when adjusting the volume to 0.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 1,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Adjusted the issue of excessive noise in the synthesis machine",
+   "keyChanges": [
+    "Fixed the issue of sound when adjusting the volume to 0",
+    "Fixed the issue where items in the radiation zone may get stuck outside the map and cannot be picked up",
+    "Optimize the large capacity water tank and now have the capability of efficient water tanks"
+   ],
+   "sourceIds": [
+    "steam-3003050"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3003050/view/1808061939463211"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-18T08:48:01.000Z",
+      "verification": "official",
+      "sourceId": "steam-3003050",
+      "checkedAt": "2026-12-15T03:24:43.510Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:43.510Z"
+  },
+  {
+   "id": "robert-on-earth-303044@8.16",
+   "gameId": "robert-on-earth-303044",
+   "displayName": "Update 8.16",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-08-16T02:49:51.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Optimize the speed of long press fishing mode. Long press fishing mode will become easier, and players who find it difficult to fish can turn it on in the menu settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix some text and texture errors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fix some text and texture errors",
+   "keyChanges": [
+    "Optimize the speed of long press fishing mode. Long press fishing mode will become easier, and players who find it difficult to fish can…"
+   ],
+   "sourceIds": [
+    "steam-3003050"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3003050/view/1808061939391918"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-16T02:49:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-3003050",
+      "checkedAt": "2026-12-15T03:24:43.509Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:43.509Z"
+  }
+ ],
+ "issues": []
+}

@@ -1,0 +1,2579 @@
+{
+ "game": {
+  "id": "cities-skylines-ii-240902",
+  "igdbId": 240902,
+  "name": "Cities: Skylines II",
+  "cover": {
+   "imageId": "coaasz",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaasz.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2cn0",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2cn0.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "cities-skylines-ii-240902@1.7",
+   "gameId": "cities-skylines-ii-240902",
+   "displayName": "Patch 1.7",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-02T14:30:18.000Z",
+   "notes": [
+    {
+     "title": "Gameplay:",
+     "items": [
+      {
+       "text": "New feature: Activity Diverts – Props such as benches can now have activity locations that citizens can visit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Citizens can now stop at nearby activities to spend some time there while travelling to their destination.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a new tool option to show where activities connect to nearby roads when placing props.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New feature: Fences – Decorative barriers that can be placed along roads and around areas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fences are found under the Landscaping tab.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fences can snap along roadsides, with an adjustable offset from the road.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Roadside snapping can be locked to keep fences aligned with roads, and fence segments can be chained around corners.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Most fences support custom colors, which can be selected using the color picker in the tool options or from saved palettes in the Color Palettes popup.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fences can be mirrored to flip which side they face.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fences can snap to park gates introduced in Park Adventures DLC.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New feature: Placement Mirroring and Direction Options (roads, tracks, and fences).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Parallel Mode has a new option to switch the side that the parallel copy is built on.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added an option to toggle the facing direction of fences when building them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an option to reverse lane directions when building directional roads.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added flip and reverse support to Replace mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new unbound keybinds for the Switch Parallel Side and Flip / Reverse tool options.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Leisure rework – Citizens now have a more natural leisure routine. They go out regularly, choose where to go based on their free time and what's on offer, and react to how good and how busy each place is.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Citizen leisure wellbeing now depends on both the quality of their visits and how long it has been since their last one.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Citizens now seek leisure regularly instead of only when unhappy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Citizens only take leisure trips that fit in their free time, so fewer trips are abandoned partway.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Citizens may leave a venue early, more often when it's worse than what they're used to.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Leisure types are now preferences rather than strict requirements, so citizens also consider other kinds of venues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Citizens now weigh venues with some personal randomness, so visitors spread across several places instead of all going to the single best one.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Leisure buildings, including commercial venues such as restaurants and shops, now have a visitor capacity, and their info panel shows current visitors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Citizens are less likely to choose crowded venues and won't go to ones that are well over capacity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Leisure buildings now have a visitor Appeal that shows how attractive they are to citizens and scales with building efficiency.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Building and city Attractiveness is now called Tourist Appeal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New district type: Park Districts – Park Districts turn a group of leisure buildings into one park, managed together and able to charge entry. Parks are no longer just a cost to the city and can become a source of income.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Park Districts can overlap regular districts, and buildings inside get the effects of both.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Park Districts have their own ticket price, maintenance budget, and staff budget.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Visitors leave star reviews rating the park on Appeal, Amenities, Crowdedness, Convenience, Value for Money, and Maintenance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Visitors earn city-wide Exp for each park type they visit, scaled by each park's rating and profitability. Leveling up a park type unlocks bigger attractions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fully leveled parks can even unlock policies with city-wide effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A Park District can be deleted on its own or together with all buildings inside it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ticket income and upkeep are shown as Park Fees and Park District Upkeep in the Economy budget and in the Parks & Recreation service budget.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A Park Maintenance Building placed inside a Park District is automatically assigned to serve it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Park District upkeep depends on the district's area and land value.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Park Status toggle opens or closes all service buildings in the Park District at once.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New feature: Park District Management – Manage each Park District from its own panel, with tabs for Economy, Rating, Statistics, Unlocks, and Policies. Open it with Manage Park from the Park District or any park building inside it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Economy tab: Set ticket prices, adjust staff and maintenance budgets, and open or close the park. Follow its revenue, costs, and appeal, and see how visitors arrive.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rating tab: See how visitors rate the park and which factors are rising or falling, and read their reviews in Visitor Feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Statistics tab: Compare how each park building performs, including how crowded it is, and see whether the park's amenities can keep up with visitors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Unlocks tab: Follow each park type's progress toward new levels and buildings, and see where the park's Exp comes from.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Policies tab: Choose policies as the park levels up. Some policies are exclusive, so only one from the group can be active.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New feature: Amusement Rides – Build amusement parks full of rides and games, from roller coasters and drop towers to bumper cars and carnival booths, where visitors queue up and ride along.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New feature: Animal Enclosures – Create zoos full of animals that roam their own enclosures, from big cats and elephants to penguins and flamingos.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New feature: Environment Needs – Zoos, nature parks, and city parks are sensitive to noise, air, and ground pollution and lose efficiency when it goes past what they tolerate. The info panel shows each building's tolerance and how close it is to its limit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added the Park Adventures development node (2 development points), which unlocks the Park District tool. The park adventure begins once the first Park District is drawn, unlocking the first park buildings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Milestones 6 and 7 now grant one extra development point each, which existing cities receive retroactively.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Commercial Demand Improvements",
+     "items": [
+      {
+       "text": "Fixed commercial demand decreasing in large cities due to households increasingly spending on office goods instead of shop goods.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Shops now share customers more evenly, reducing \"Not enough customers\" notifications.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved online shopping performance in large cities.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Public Transport Improvements",
+     "items": [
+      {
+       "text": "The vehicle count on public transport lines can now be reduced to a single vehicle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Public transport vehicles on lines with few vehicles no longer wait at stops for long periods to even out their spacing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Park maintenance Improvements",
+     "items": [
+      {
+       "text": "Park maintenance depots can now be assigned to serve specific districts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Park maintenance vehicles now stay on roads, like other service vehicles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Park maintenance now affects building efficiency rather than directly affecting attractiveness and coverage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Parks now retain full efficiency as long as their maintenance stays above 75%, instead of losing efficiency as soon as maintenance drops below 100%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Park maintenance vehicles are now dispatched when a park's maintenance drops below 80%, instead of 90%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Renamed the Topography section in the tool options to Overlays.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an option to toggle zone visibility.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an option to toggle district visibility.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an \"Edit\" button to the district info panel, similar to the one in the Area Tool for building lots.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added support for companies in placeable buildings that aren't Signature buildings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Parks & Recreation service now unlocks at Milestone 2 instead of Milestone 4.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Parks & Recreation buildings now accumulate much less crime.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Tiny Parking Lot no longer requires the Parking Areas development node, helping with parking availability in the early stages of a city.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Citizens now post mail at a mailbox closer to their route instead of making long detours.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Citizens now take selfies less frequently, with the chance gradually increasing based on a building's tourist appeal instead of being guaranteed at buildings with high tourist appeal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Transport stops can no longer be placed where they would block a road or path from joining the street, and new buildings, roads, and paths can no longer connect where an existing stop is in the way. Both show a \"Blocks a connection\" warning instead.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Added 34 new fences",
+     "items": [
+      {
+       "text": "Tall Wood Fence, Tall Metal Fence, Low Wood Picket Fence, Low Metal Fence, Tall Industrial Chain Link Fence, Tall Industrial Steel Fence, Low Industrial Wood Fence, Industrial Metal Fence, Tall Natural Hedge, Tall Trimmed Hedge, Low Natural Hedge, Low Trimmed Hedge, EU Tall Concrete and Brick Fence, EU Tall Stone and Concrete Fence with Decorative Pillars, EU Tall Wavy Concrete Fence, EU Tall Concrete and Brick Fence with Decorative Cutouts, EU Tall Concrete Fence with Decorative Metal Railings, EU Tall Stone Fence with Tiled Roof, EU Low Concrete Fence, EU Low Stone Fence with Decorative Pillars, EU Low Wavy Concrete Fence, EU Low Concrete Fence with Decorative Cutouts, EU Low Concrete Fence with Decorative Metal Railings, EU Low Stone Fence with Tiled Roof, NA Tall Concrete Fence with Decorative Cutouts, NA Tall Brick Fence with Decorative Metal Lattice, NA Tall Slatted Wood Fence, NA Tall Solid Wood Fence, NA Tall Aluminum Fence, NA Low Concrete Fence, NA Low Brick Fence, NA Low Slatted Wood Fence, NA Low Solid Wood Fence, NA Low Aluminum Fence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Added 4 new biomes",
+     "items": [
+      {
+       "text": "Alpine, Arid, Mediterranean, and Tropic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Added 16 new trees and plants",
+     "items": [
+      {
+       "text": "Bamboo, Cabbage Tree, Cherry Blossom (×2), Cypress, Fig Tree, Gum Tree, Olive Tree, Saguaro Cactus, Stone Pine, Sycamore Maple, Yucca, Agave (×2), Barrel Cactus, Prickly Pear.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Added 9 new surfaces",
+     "items": [
+      {
+       "text": "Biking Surface, Brick Surface, Concrete Surface, Dirt Surface, Resin Surface, Rubber Surface, Stone Surface (×2), Woodchip Surface.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Added 29 new placeable props",
+     "items": [
+      {
+       "text": "Campground fireplaces (×3), campground shelters (×2), campground tablesets (×2), campground sign, outhouses (×2), firewood piles (×3), firewood shelters (×3), park signs (×3), park info signs (×3), park signposts (×3), and dog park, outdoor gym, skate park, and sports park signs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Added three new notifications for parks",
+     "items": [
+      {
+       "text": "No visitors, Too crowded, and Low maintenance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Asset Menu Reorganization",
+     "items": [
+      {
+       "text": "Large Parks merged into Parks & Recreation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Large Sports Parks merged into Sports Parks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Garden Bench 01–04, Campground Bench 01–02, and Sport Park Bench 01–02 moved from Park to Park Activity Props.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pathways, Bicycle Paths & Quays and Piers & Quays moved from Landscaping to Roads.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Decals renamed to Signs & Decals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Vending Machine 01–04 moved from Commercial Props to Park Activity Props.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Added 2 new Leisure Infoview modes",
+     "items": [
+      {
+       "text": "Leisure Appeal shows how appealing leisure is across the city, replacing the old Leisure Activities infoview.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Commercial Leisure highlights leisure businesses such as restaurants, bars, and entertainment venues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Moved district policies to a new dedicated tab in the district info panel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added labels for special building features in building info panels, such as whether a park can function as a Homeless Shelter, with additional details shown on hover.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated policy tooltips and improved how policy effects are displayed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated service building info panel titles to show the icon of the service they belong to.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated the asset panel to show which Leisure Types the companies in signature buildings and placeable commercial buildings can provide.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a shortcut to the Development Tree from locked assets, automatically opening the tree and highlighting the node that unlocks the selected asset.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated the Budget tab and Parks & Recreation service budget to include leisure income and expenses.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new right-hand menu buttons for owners of Bridges & Ports and Park Adventures that open an info panel introducing the DLC.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a ‘What's New’ popup for the Park Adventures DLC.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Limited placement and bulldoze feedback icons to only the buildings affected by each action.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated the info panel capacity bars and moved their values above the bars.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Upkeep sections in the info panel are now collapsed by default.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Asset pack filter is only shown when a tab has assets from more than one pack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated the Leisure encyclopedia entry with information about Leisure, Appeal, Appeal Modifiers, and Leisure Variety.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an asset pack filter to the map selection when starting a new game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new icons for Leisure Types.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new icons for city-wide and city district policies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new icons for the Areas menu, District tool, Lot tool, and Surface tool.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Visual:",
+     "items": [
+      {
+       "text": "New feature: Procedural Roadside Dirt – Roads, paths, and railway tracks now blend into the terrain with natural dirt and wear along their edges. It can be turned off with the Roadside dirt visuals setting in the Gameplay options.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Surface improvements",
+     "items": [
+      {
+       "text": "New feature: Surface Layers – Choose whether a surface is placed below or above the lot and building surfaces.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New feature: Replace Mode – Any surface can now be swapped for another with a single click, including the surfaces that come with buildings and lots, while keeping its original shape.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Known issue – If zoned lot levels up, all player-made edits to lot-owned surfaces reset.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Road and Surface visual improvements",
+     "items": [
+      {
+       "text": "Updated the textures and meshes of roads, sidewalks, medians, parking lanes, tram tracks, gravel roads, and bike paths.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated the train and subway track gravel textures.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated the concrete, grass, pavement, tile, and sand surfaces.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated the road wear decals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new district visuals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a glowing border and gradient fill to districts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "District names, borders, and nodes now scale with zoom, and borders follow the terrain.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added clickable district markers that select the corresponding district and center the camera on it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a Visibility tab to the district info panel for showing names, markers, or both, adjusting their size, and keeping district areas always visible. The setting applies to all districts of the same type.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Animation System improvements",
+     "items": [
+      {
+       "text": "Animated building parts now swing and stop more naturally, matching their speed and acceleration.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Citizens can now ride in moving seats on buildings, such as amusement ride carts, with their own riding animations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Characters with several idle animations now cycle through them instead of repeating the same one, currently mainly affecting animals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved save and load handling for animated building parts, so they better match where they left off.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Tree Improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a Randomize Age option in the tree tool. Turning it off shows an age slider for placing trees at one exact age.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Trees placed at a selected age now vary in size within that age instead of all being the same size, so rows and groups of trees look more natural.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a Dead age option for trees in the editor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved the visuals of distant trees.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed tree branch color bleeding into the leaves.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Randomly picked trees and bushes on buildings, roads, and lots are now selected based on the map's biome, so they fit their surroundings better.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Trees placed as part of an asset in the editor can now use Preserve Age to stay at their set age.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Rocks, boulders, standing stones, and stone heads are now tinted to match the rock color of the map's biome.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed overhead train power lines swaying in the wind when they should stay still.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed building lot surfaces sometimes extending past the connecting road or path.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed some building windows being lit or unlit at the wrong times.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjusted the grass terrain texture to look less repetitive from a distance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed terrain crumpling under sharply curved roads.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Misc:",
+     "items": [
+      {
+       "text": "Optimized the distant level of detail (LOD) models of all base game buildings for better performance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved performance when drawing and editing districts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved rendering performance by turning off decal support on vegetation, water, pipelines, and parts of characters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved night-time performance by skipping moon shadows when the moon is below the horizon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Changed the default upscaler to FSR 3 instead of XeSS 3 on GPUs that support both.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added support for the FSR 4 upscaler, which is the default on GPUs that support it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The game now pauses automatically if the input device in use, such as a controller or keyboard, is disconnected.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Changed looping sound effects to start at a random point, so identical buildings no longer play in sync.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Editor Color Palettes",
+     "items": [
+      {
+       "text": "The editor now keeps its own color palettes, separate from those in saves.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Color palettes made in the editor are no longer saved into maps, so cities started from a map no longer come with the map creator's palettes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a Color Variation option to the object tool in the editor to place objects in a specific color variation or a random one.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed the month slider in the editor not changing the sun's position or the clock's month.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed inspector changes in the asset editor sometimes not applying after moving an object.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Asset Editor sometimes previewing the wrong color variation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added a Collision Volume component for static objects, letting asset creators set a custom box or cylinder shape for placement, zoning, and collision instead of the mesh bounds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an Optional Electricity component for buildings, letting asset creators make buildings that use electricity when available but keep working without it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a restricted vehicle types setting to the Car Lane component, letting asset creators keep chosen vehicle types off a lane in pathfinding.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a Net Object Restrictions component for nets, letting asset creators block categories of attached objects, such as bus stops, from being placed on them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug fixes",
+     "items": [
+      {
+       "text": "Fixed citizens showing as Idling in the info panel while at a leisure venue instead of Free time or Sightseeing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed citizens visiting commercial leisure venues that had run out of stock.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed citizens' clothes sometimes incorrectly changing during a trip.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed roads near the map edge creating zone cells outside the map border.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed households becoming unable to attend meetings and events, such as the Valentine's Day event, after a previous event didn't end properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the game using Steam Cloud for saving and loading when Steam Cloud is turned off.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed save thumbnails sometimes appearing corrupted with DLSS or XeSS enabled.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed water towers not unlocking after the water tutorial.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed purchasable tiles disappearing from the map tiles view after opening and closing another panel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed pathway edges bending outward where they join the side of a road.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an error when opening the zoning info view in a save that uses zones from a missing DLC.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a possible crash when building very large road grids with the Grid tool (thanks, Flashbond).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed errors when an animated asset's content is missing, such as from an uninstalled mod or DLC.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed old autosaves being deleted even if the new autosave fails or multiple autosaves were queued.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed XeSS 3 upscaling sometimes rendering a black screen.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed a crash when switching between processed goods in the Production tab.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed citizens being able to move into the city beyond their expected lifespan, which was causing death waves.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Land Value infoview's Average Land Value not matching the land values shown on the map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the info panel scrollbar could cover its content.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash that could occur when the UI converted text to title case.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed controllers not being able to switch between DLC pages in the ‘What's New’ panel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the fire truck extinguishing sound and the City Hall Court upgrade sound not looping.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some memory leaks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed moon shadows not following the shadow quality setting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed tourists being unable to reach hotels that can only be reached on foot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed pets following citizens to jail, prison, hospitals, and deathcare facilities.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the game not quitting from the fatal error screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed error popup buttons sometimes staying disabled when the same error came back right after the previous popup was dismissed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the bulldozer working outside owned map tiles and on burning buildings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Game Balance",
+     "items": [
+      {
+       "text": "Rebalanced existing Parks & Recreation buildings to fit the new leisure system.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Increased Appeal",
+     "items": [
+      {
+       "text": "Dog Park, Tiny Park, Mini Park, Large Campfire Site.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Cheaper & Increased Appeal",
+     "items": [
+      {
+       "text": "Outdoor Gym, Bronze Statue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Old Lighthouse.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Increased Appeal, Costlier to Run",
+     "items": [
+      {
+       "text": "Chirplet Park, Chirper Park.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Parkside Cafe, The Parkview Eatery, The Pavillion Restaurant.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Increased Appeal, Smaller Reach & Cheaper",
+     "items": [
+      {
+       "text": "Campfire Site, Urban Parkette, Canopy-Covered Parkette, Urban Pocket Park, Square Pocket Park, Canopy-Covered Pocket Park, Modern Pocket Park, Passage Park, Terrace Plaza, Winding Park, Dog Activity Park.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Increased Appeal, Smaller Reach & Costlier",
+     "items": [
+      {
+       "text": "Large Plaza, Tiny City Park, Multipurpose Park, Hedge Park, Chirper Fun Time Complex.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Old Ferris Ride Park, Spin Vista Park, Haunted House Park.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Increased Appeal, Smaller Reach & Rebalanced Costs",
+     "items": [
+      {
+       "text": "Small Park, Small Plaza, Large City Park, Wide Pocket Park, Canopy-Covered Corridor Park, Ring Park, Business Plaza, Chirper Adventure Park.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Increased Appeal, Wider Reach & Costlier",
+     "items": [
+      {
+       "text": "Small Playground, Large Playground, Community Pool, American Football Field, Observation Tower, Activity Playground, Hilly Playground, Play Round.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Small Lighthouse, Lighthouse.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Increased Appeal, Wider Reach & Cheaper/Rebalanced Costs",
+     "items": [
+      {
+       "text": "Basketball Court, Tennis Court, Skate Park, Soccer Field, Bicycle Park.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Large Lighthouse.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Rebalanced Staffing, Costs & Popularity",
+     "items": [
+      {
+       "text": "Park Maintenance Depot (staffing & utilities only), Basketball Center.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "National Gallery of Art, Namdaemun, Bell Tower of Xi'an.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "National Diet Building.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Full Overhaul: Staffing, Reach, Costs & Popularity",
+     "items": [
+      {
+       "text": "Water Park.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ferris Wheel, Näsinneula.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Botanical Garden, Fountain Plaza, Grand Hotel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Increased Appeal, Reshaped Reach & Costs",
+     "items": [
+      {
+       "text": "Notre-Dame.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bouncy Castle Park, Merry Mare-Go-Round Carousel Park, Jetset Jubilee Carousel Park.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sausage Works Truck, Hot Tacos Truck, Humble Potato Truck, Sweet Station Truck, Daily Toast Truck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Added 5 New Maps",
+     "items": [
+      {
+       "text": "Jade Cliffs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Faint Mist Lake.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Red Rock Ridges.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Ember Valley.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Lazuli Strait.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Added 5 new Leisure Types",
+     "items": [
+      {
+       "text": "Amusement Parks, Zoo, Nature Reserve, City Park, Amenities.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Added 96 new buildings",
+     "items": [
+      {
+       "text": "Amusement Park (30): Viking Ship, Ferris Wheel, Mega Coaster, Loop Coaster, Drop Tower, Gyro Tower, Gravitron, Spinning Tea Cups, Pendulum Ride, Merry-Go-Round, Piggy Train, Flying Spaceships, Bumper Cars, House of Horrors, Magic Mirrors, Duck Pond, Whack-a-Mole, Chirper Derby, Ball Toss, Balloon Darts, Amusement Park Visitor Center, Amusement Plaza, Small Amusement Plaza, Large Amusement Park, Chirper Statue, Arcade Machines, Vending Machines, Burger Joint, Cotton Candy Stand, Ice Cream Parlor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Zoo (24): Bear Enclosure, Aviary, Giraffe Enclosure, Large Herbivore Enclosure, Medium Herbivore Enclosure, Hippo Enclosure, Lion Enclosure, Monkey Palace, Penguin Pool, Safari Enclosure, Tiger Enclosure, Aquarium, Oceanarium, Tropical House, Zoo Souvenir Shop, Zoo Visitor Center, Small Zoo Plaza, Zoo Plaza, Large Zoo Park (×3), Medium Zoo Park (×2), Zoo Restaurant.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "City Park (19): Botanical Conservatory, Exhibition Venue, Garden Maze (×2), Canopy Gazebo (×2), Historical Statue Park (×2), Huntress Statue Park, Modern Sculpture Park, Memorial Sculpture, Arch Monument, Obelisk Monument, Tiered Fountain (×2), Reflection Pond, Garden Shop, Terrace Cafe, Tea House.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Nature Reserve (13): Park Lodge, Guest Lounge Cabin, Ranger Station, Wildlife Museum, Ranch Stable, Observation Tower, Observation Platform, Fishing Pier, Viewing Pier, Camp Area, Tent Camping Site, Campfire Site, Canteen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Amenities (8): First Aid Station, Info Booth, Small Info Booth, Public Restroom, Dry Toilet, Large Dry Toilet, Portable Toilets, Large Portable Toilets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Park Maintenance (2): Park Maintenance Building, Small Park Maintenance Building.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Added 4 new props",
+     "items": [
+      {
+       "text": "Amusement Park Flag, Amusement Park Info Screen, Campground Fireplace, Campground Shelter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Added 10 new park gates",
+     "items": [
+      {
+       "text": "Amusement Park Gate, Amusement Park Side Gate, Amusement Park Arch Gate, City Park Gate, City Park Side Gate, City Park Arch Gate, Nature Reserve Gate, Nature Reserve Side Gate, Zoo Gate, Zoo Side Gate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Added 19 new park roads",
+     "items": [
+      {
+       "text": "Brick Pedestrian Street, Concrete Pedestrian Street, Dark Stone Pedestrian Street, Dirt Pedestrian Street, Light Stone Pedestrian Street, Resin Pedestrian Street, Rubber Pedestrian Street, Woodchip Pedestrian Street, Park Dirt Path, Park Service Road, and Small versions of each street and of the Park Dirt Path.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Added 8 new pathways",
+     "items": [
+      {
+       "text": "Brick Path, Concrete Path, Dark Stone Path, Dirt Path, Light Stone Path, Resin Path, Rubber Path, Woodchip Path.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new park maintenance vehicle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added 140 new sound effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added 5 new park district tutorials.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Added 12 new animals",
+     "items": [
+      {
+       "text": "Bear, Bison, Elephant, Fallow Deer, Flamingo, Giraffe, Hippopotamus, Horse, Lion, Penguin, Rhino, Tiger.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Added 26 new Park policies",
+     "items": [
+      {
+       "text": "Park tiers (Free Entry, Small Park, Standard Park, Premium Park), Aggressive Sales Tactics, Central Park, Classic Leisure Specialization, Corporate Sponsorship, Electric Boogaloo, Free Soda, Friends of the Park, Garbage Ban, High Standards, Increased Safety Regulations, Land Trust, Local Favourite, Maximum Intensity, Open After Dark, Open Grounds, Park Attractions Specialization, Preventive Maintenance, Pride of the City, Research Collaboration, Silent Retreat, Soundproofing, Tourist Destination, Tourist Specialization.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Added 14 new roundabouts",
+     "items": [
+      {
+       "text": "Large Roundabout with an Obelisk Monument, Large Roundabout with a Yucca and Agaves, Large Roundabout with Palm Trees and Boulders, Large Roundabout with a Rock Garden, Large Roundabout with a Tiered Fountain, Large Roundabout with a Huntress Fountain, Large Roundabout with a Modern Sculpture, Medium Roundabout with a Flutist Statue, Medium Roundabout with a Yucca and Agaves, Medium Roundabout with Palm Trees, Medium Roundabout with a Rock Garden, Medium Roundabout with a Fountain, Medium Roundabout with a Historical Statue, Medium Roundabout with a Chirper Statue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "UI:",
+     "items": [
+      {
+       "text": "Added a new info view mode for Park Districts, showing their areas and locations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a Recreation tab to the Economy panel for viewing and managing all Park Districts in one place.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added park Exp notifications that appear next to the milestone progress alongside the existing Exp notifications.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added two new Encyclopedia entries: Park Districts and Park Types.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "The Livestock Processing Facility (Supply Chains Creator Pack) shows a ‘No Pedestrian Access’ notification.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Released Creator Packs have default appeal and visitor values.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "mergedGroups": [
+    "Rebalanced Staffing, Costs & Popularity",
+    "Full Overhaul: Staffing, Reach, Costs & Popularity",
+    "Rebalanced Staffing, Costs & Popularity",
+    "Full Overhaul: Staffing, Reach, Costs & Popularity",
+    "Cheaper & Increased Appeal",
+    "Increased Appeal, Costlier to Run",
+    "Increased Appeal, Smaller Reach & Costlier",
+    "Increased Appeal, Wider Reach & Costlier",
+    "Increased Appeal, Wider Reach & Cheaper/Rebalanced Costs",
+    "Increased Appeal, Reshaped Reach & Costs",
+    "Increased Appeal, Reshaped Reach & Costs",
+    "Gameplay:"
+   ],
+   "digest": {
+    "new": 126,
+    "fixed": 29,
+    "balance": 1,
+    "other": 69,
+    "ps5": 0
+   },
+   "headline": "Added a new tool option to show where activities connect to nearby roads when placing props",
+   "keyChanges": [
+    "New feature: Fences – Decorative barriers that can be placed along roads and around areas",
+    "New feature: Placement Mirroring and Direction Options (roads, tracks, and fences)",
+    "Added an option to toggle the facing direction of fences when building them"
+   ],
+   "sourceIds": [
+    "steam-949230"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/949230/view/1851095567568732"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-02T14:30:18.000Z",
+      "verification": "official",
+      "sourceId": "steam-949230",
+      "checkedAt": "2026-12-02T16:24:02.949Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:02.951Z"
+  },
+  {
+   "id": "cities-skylines-ii-240902@major-2026-11-26",
+   "gameId": "cities-skylines-ii-240902",
+   "displayName": "City Corner #16 - Park Adventures Free Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-26T15:00:28.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Heya Mayors!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As you may have heard already, there is quite a bit coming to Cities: Skylines II on December 2! Alongside Park Adventures, we will also be releasing a sizeable Free Update, bringing a whole bunch of additions, improvements, and fixes to the base game. And while we have spent quite some time talking about parks lately, there is more to this update than just giving your citizens new places to sit on.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "From new building tools and environmental assets to changes in the leisure simulation and improvements to everyday city management, there is something for everyone! Whether you are looking to give your city a little makeover, fine-tune your existing infrastructure, or just make life a little easier for your citizens, we've got you covered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So, let’s take a look at what the Free Update will have to offer!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Making Leisure More Lively",
+     "items": [
+      {
+       "text": "Back in City Corner #13, we talked quite a bit about our plans to rework the leisure simulation and make citizens’ free time feel more like, well, free time! With the upcoming Free Update, those changes will make their way into the base game, along with a few additions that will give you a better overview of what is happening in your city’s leisure venues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Leisure buildings, including commercial venues such as shops and restaurants, will now have a visitor capacity displayed in their info panels. This info panel will show how many visitors the leisure buildings currently have compared to how many they can accommodate. They will also receive a Visitor Appeal value, giving you a better idea of how attractive a venue is to your citizens, with building efficiency playing a part in its appeal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The number of visitors will now be shown on the building’s info panel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You will also get a little more help when it comes to spotting places that need attention. Three new notifications will let you know when a park has no visitors, is getting too crowded, or needs some extra maintenance. Alongside these, we will introduce new Leisure Appeal and Commercial Leisure infoviews, as well as leisure-related information in the Economy view.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There is also a new feature called Activity Diverts. Props, such as benches, can now have activity locations that citizens can visit, meaning they might decide to take a little breather at a nearby bench while travelling somewhere else. After all, sometimes the journey really is just as important as the destination! It is all about giving you a better understanding of how your city’s leisure offerings are doing, while making the simulation feel a little more natural. Your citizens might be enjoying their free time, but somebody still needs to keep an eye on the stats!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Shaping Your City",
+     "items": [
+      {
+       "text": "Now, let’s get to the building side of things! The update will introduce several new tools and options to give you a little more freedom when shaping your cities, and hopefully save you a few clicks along the way.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "One of the bigger additions will be fences. We are adding several fence assets, ranging from residential and industrial fences to hedges and different European and North American styles. You will be able to place them along roads, adjust their distance from the road edge, and lock them into place so they follow the road as you build. Fence segments can also be chained around corners, mirrored to change which way they face, and most fences will support custom colours using the colour picker or your saved colour palettes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Want to line your roads with hedges? Now you can!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The placement and mirroring tools will receive some attention too. You will be able to switch the side on which parallel copies are built, change the direction fences face, and reverse directional roads while building. The Replace tool will also support flip and reverse options, making it easier to adjust existing infrastructure without having to start from scratch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We will also be adding a new selection of surfaces, including brick, concrete, dirt, stone, and woodchip surfaces, among others. But there is more to surfaces than just having a few new materials to play with. You will be able to choose whether they appear above or below lots, and replace existing surfaces without having to draw everything all over again. Much handier when you are making those final adjustments to a carefully planned area, right?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The new surfaces in action!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And for those who like to keep their city neatly organized, there will be some changes to district management too. The Topography section in the tool options will be renamed to Overlays, with new options to show or hide zones and districts while building. You will also be able to adjust district visibility, choosing whether to show their names, map markers, or areas. An Edit button will also be added directly to the district information panel, making it easier to jump into district editing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "A Change in Scenery",
+     "items": [
+      {
+       "text": "If you have been looking to give your city a different look, we have something for you as well! The Free Update will introduce four new biomes in the Asset Editor: Alpine, Arid, Mediterranean, and Tropical.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Naturally, a change of scenery calls for a little more than just a different background. We will be adding a bunch of new trees and plants suited for these environments, including bamboo, cherry blossoms, olive trees, and the rather unmistakable saguaro cactus. There will also be a collection of placeable props, like campground fireplaces, shelters, firewood piles, and various park signs. So, whether you are putting together a little campsite or adding some finishing touches to your neighborhood, there will be a bit more to work with.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A quick look at the new Mediterranean plants…",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "…as well as the placeable props!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can add a touch of colour to your city with the new Cherry Blossom trees!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Vegetation and trees from the Arid biome.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There are also some new cacti coming your way! Just mind the spikes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The existing environment will receive some attention too. Roads, sidewalks, medians, parking areas, tram tracks, gravel roads, and bike paths will all get refreshed textures and meshes. We will be updating several ground surfaces, including concrete, grass, and pavement, alongside improvements to road wear decals. One particularly nice addition will be procedural terrain texturing along roads, pathways, and railway tracks. This will add some extra detail around the edges of your infrastructure, helping it blend a little more naturally into the surrounding terrain. And if you prefer the cleaner look, you will be able to turn it off using the Roadside Dirt Visuals setting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The environment textures before…",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "…And after!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Trees will receive some extra attention as well. You will have more control over their age when placing them, with options to randomize their age or select an exact one. Trees placed at the same age will still vary in size, so you will not end up with rows of identical trees standing perfectly in line. There will also be a new Dead age option, along with improvements to distant tree visuals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And it’s not just the trees and terrain getting a makeover; districts will also receive updated visuals, with glowing borders and gradient fills that change in opacity when hovered over. Their labels, borders, and nodes will scale with your zoom level and follow the terrain, making them easier to see and work with as you move around your city.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Polish Across the Board",
+     "items": [
+      {
+       "text": "Of course, not everything in the update will be something you will immediately notice while building. We will also be bringing several gameplay, UI, performance, and technical improvements to make everyday city management a little smoother.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Let’s start with some changes to the simulation. Commercial demand in larger cities will receive a fix, addressing an issue where households increasingly spent on office goods instead of shop goods. Shops will also share customers more evenly, reducing those pesky “Not enough customers” notifications, and online shopping performance will be improved in larger cities.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When it comes to public transport, that is getting a handy improvement too. You will be able to reduce the vehicle count on public transport lines to just one, and the vehicles on lines with only a few vehicles will no longer wait at stops for unnecessarily long periods of time just to even out their spacing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sometimes, one bus is all you need!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Parks & Recreation development tab will unlock at Milestone 2 instead of Milestone 4, giving you access to it earlier in the game. Park maintenance will work a little differently too. Maintenance will affect building efficiency rather than directly affecting attractiveness and coverage, and parks will retain their full efficiency as long as maintenance stays high enough. You will also be able to assign maintenance depots to specific districts, and their vehicles will stick to the roads instead of heading off-road. On top of that, Parks & Recreation buildings will accumulate much less crime.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have also been working on making information easier to find in the UI. Building info panels will receive a refresh, with capacity bars and important values displayed more clearly, while upkeep information will be collapsed by default to keep things from getting too cluttered. Attractiveness will be renamed to Tourist Appeal, and policy tooltips will list the actual effects and values of each policy, rather than relying on fixed percentages in their descriptions. District policies will have their own separate tab in the district info panel. And, if you’ve ever found yourself scrolling through the wrong menu looking for a particular road or path, look no more! Pathways, bicycle paths, piers, and quays will move from the Landscaping menu to the Roads menu, which makes them a little easier to find in the future!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now choose District Policies directly from the District’s info panel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There are a few technical improvements coming in the Free Update that are worth mentioning as well. Perhaps familiar to you from the Open Beta, the LOD models will be improved for all base-game buildings, so they will look better when viewed from a distance. We will also be improving district drawing and rendering performance, addressing some memory leaks, and changing the default upscaler from XeSS 3 to FSR 3. In addition, FSR 4 support will return following fixes to the issues identified during the Open Beta, giving those of you on AMD hardware another upscaling option to choose from!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "For those of you who enjoy creating your own assets, the Asset Editor will get some useful additions. You will be able to set tree ages and choose specific colour variations for placed objects, or let the game randomize them. The editor will also get its own separate colour palettes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Naturally, there will be plenty of bug fixes mixed in. From citizens no longer taking unnecessarily long detours to post their mail, to fixes for save thumbnails, autosaving, and crashes in large cities, we have been working on a number of issues across the game. We will also be fixing a few smaller quirks, like citizens changing clothes halfway through a trip, and pathways bending in unexpected ways where they connect to roads.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Almost There!",
+     "items": [
+      {
+       "text": "And with that, we have reached the end of this City Corner, highlighting some of the things from the Free Update! There is plenty more included that we have not covered here, so be sure to check out the full release notes when the update arrives on December 2. Whether you are looking forward to experimenting with the new building tools, giving your city a different look, or simply watching how your citizens spend their free time, we hope you will enjoy the additions and improvements!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As always, we would love to hear what you think once you have had a chance to try everything out. Your feedback helps us figure out what needs attention next, so keep sharing your thoughts, suggestions, and bug reports with us.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Now, prepare your cities, because December is just around the corner! Until next time!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 40,
+    "ps5": 0
+   },
+   "headline": "So, let’s take a look at what the Free Update will have to offer!",
+   "keyChanges": [
+    "The number of visitors will now be shown on the building’s info panel",
+    "The new surfaces in action!",
+    "…as well as the placeable props!"
+   ],
+   "sourceIds": [
+    "steam-949230"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/949230/view/1850460852985841"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-26T15:00:28.000Z",
+      "verification": "official",
+      "sourceId": "steam-949230",
+      "checkedAt": "2026-12-02T16:24:02.945Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:02.946Z"
+  },
+  {
+   "id": "cities-skylines-ii-240902@1.6",
+   "gameId": "cities-skylines-ii-240902",
+   "displayName": "Patch 1.6",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-22T12:00:56.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello Mayors!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Patch 1.6.2f1 is now live, bringing a number of improvements to gameplay mechanics, such as garbage truck logic, citizen financial behavior, and company renting priorities, with the addition of small adjustments to the UI, Asset Editor, and Paradox Mods. This update also brings enhanced visuals with improved tree LOD quality, fixes for water flow, and more!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This patch updates the UI framework, which can cause side effects to a limited number of mods. Loading of old save games is supported.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay:",
+     "items": [
+      {
+       "text": "Improved garbage truck logic: Trucks are now smarter at reserving capacity for their intended destination and skip more buildings with very small amounts of garbage. This makes them more likely to reach their intended target before filling up on the way.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Garbage now has more effect on citizens’ happiness.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted company renting priorities: Companies producing the most-needed resources in the city are now prioritized when renting properties, preventing companies producing less-needed resources from claiming available properties before them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted residential demand calculations: Residential demand now takes the size of the city into account when calculating the impact of empty residential properties, fixing the lack of residential demand in very large cities.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted citizen financial behavior: Citizen happiness, shopping, and leisure choices now use income rather than wealth. Because citizens adjust their spending to match their financial situation, current wealth is a poor measure of how well off they are, making income a much better indicator.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed an issue where teens who became adults would often move out immediately, causing a gap in the age pyramid. Now fresh adults delay moving out of their parents’ home until they can find a home they can afford.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed cars sometimes being left behind, especially at transit stations, when a citizen returns home using other means.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed cars sometimes being left behind when the household moves.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed cars sometimes being moved to outside connections after being despawned due to unavailable parking. This caused unnecessary trips to fetch them back.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed offices not being able to import Software from outside connections.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the Post Office Sorting upgrade disabled the ability to import local mail, resulting in too little local mail available to serve buildings that expected it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where homeless people trying to coordinate trips with their family could get stuck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed not being able to bulldoze or relocate buildings when their removal would cause minor overlaps among remaining buildings or roads.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "UI:",
+     "items": [
+      {
+       "text": "Coherent Gameface updated to version 2.2.1 for better future support. This can have an effect on a limited number of mods.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted toolbar icon sizes and padding to fix uneven icon sizes and gaps between toolbar icons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reworked some icons to be isometric for better consistency between icons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Small improvements to some icons’ colors and details.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added encyclopedia sub-chapter for Texture Painting Tools.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed the Selected Info Panel upkeep section not showing the service budget effect on wages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where policy slider rounding could result in a slightly different value being applied than what was displayed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a rare issue where multiple error screens appearing at the same time could leave the game unresponsive.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated revised maps’ thumbnail and preview images.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Visual:",
+     "items": [
+      {
+       "text": "Updated Waterway Pass and Lakeland maps with new painted terrain texture details.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted surface normals to make their lighting follow the terrain.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Improved tree LOD quality and performance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed nighttime illumination of window interiors where they are configured by the creator to be always on or always off. Window interiors are now correctly lit, unlit, or simulated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed values used for water flow-related visuals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Enabled moonlight shadow casting during the night, which was accidentally disabled in a previous update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Misc:",
+     "items": [
+      {
+       "text": "Optimized numerous assets for performance (new/better LODs).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Smarter selection of LOD levels for improved performance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Minor simulation performance optimizations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Memory usage optimizations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved wind simulation performance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New tree added: the European Spruce.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Editor:",
+     "items": [
+      {
+       "text": "Added a new launch parameter –startEditor to open the Editor on startup.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added support for frosted and opaque window types.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Added per-window-type asset import settings",
+     "items": [
+      {
+       "text": "Option to turn decoration off per type,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Window color (and light intensity) for frosted and opaque windows.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Window tint color (and tint strength) for normal windows.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Import Parameters to window mesh files in the import panel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "In-editor UI support for choosing each window type’s colors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "In-editor UI support for disabling decorations for each window.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added support for new Localized mesh states.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new preset \"Localized Static Object\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new example folder.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Copy/Paste option to all Name and Description translation fields in the asset Localization section in the editor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added support for multi-line input for Description fields in the Localization section in the editor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an \"Add All Translations\" button to each Name and Description field in the Localization section in the editor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Parent Mesh, Group Index, and Probability overrides when placing items on other assets in the editor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Expand All and Collapse All sections to editor inspectors, with an optional keybind to toggle them available in the interface options.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added Save and Reset buttons to the Import Seed field.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added item names to collapsed element lists.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Changed the Object State Panel to be collapsed by default.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Improved the package panel’s \"Add Assets\" selection process",
+     "items": [
+      {
+       "text": "Added filters for asset types, default includes \"Prefab Asset\", excludes \"Render Prefab\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added multi-select and confirm to add multiple assets in one action.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where a massive number of color palettes could accumulate for creators on custom maps, and any saves using it, eventually making them unplayable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the \"Clone\" shortcut not showing the Tool Options UI in the editor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Paradox Mods",
+     "items": [
+      {
+       "text": "Introducing Collaborators to mods (more information about this here).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added support for managing mods in Paradox Launcher.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added the ability to exclude tags in the Browse tab.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added the option to toggle 'Auto-download mods' in a playset's settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added max character count indicators to all text fields.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a 'Not Downloaded' badge on mods instead of having a yellow backplate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed not being able to interact with links in the featured section.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the 'Show All' button in followed creators not working.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed not being able to delete freshly created playsets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the active playset not being shown when opening Paradox Mods while offline.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed not being able to manage your mods while offline.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some mod pages with an unexpected forum link format not having a comment section.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed rare cases of the loading logo getting stuck on startup of Paradox Mods in-game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 30,
+    "fixed": 22,
+    "balance": 6,
+    "other": 14,
+    "ps5": 0
+   },
+   "headline": "Added encyclopedia sub-chapter for Texture Painting Tools",
+   "keyChanges": [
+    "Improved tree LOD quality and performance",
+    "Improved wind simulation performance",
+    "New tree added: the European Spruce"
+   ],
+   "sourceIds": [
+    "steam-949230"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/949230/view/1835871199312784"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-22T12:00:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-949230",
+      "checkedAt": "2026-12-02T16:24:02.936Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-02T16:24:02.938Z"
+  }
+ ],
+ "issues": [
+  {
+   "id": "d4ec10d8f85b",
+   "text": "If zoned lot levels up, all player-made edits to lot-owned surfaces reset.",
+   "status": "open",
+   "firstReleaseId": "cities-skylines-ii-240902@1.7"
+  },
+  {
+   "id": "2758ab2ff664",
+   "text": "The Livestock Processing Facility (Supply Chains Creator Pack) shows a ‘No Pedestrian Access’ notification.",
+   "status": "open",
+   "firstReleaseId": "cities-skylines-ii-240902@1.7"
+  },
+  {
+   "id": "be79aaa43836",
+   "text": "Released Creator Packs have default appeal and visitor values.",
+   "status": "open",
+   "firstReleaseId": "cities-skylines-ii-240902@1.7"
+  }
+ ]
+}

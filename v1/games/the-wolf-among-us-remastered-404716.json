@@ -1,0 +1,111 @@
+{
+ "game": {
+  "id": "the-wolf-among-us-remastered-404716",
+  "igdbId": 404716,
+  "name": "The Wolf Among Us Remastered",
+  "cover": {
+   "imageId": "coc6r3",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc6r3.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar6p0q",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar6p0q.jpg"
+  },
+  "ps5Release": "2026-10-29",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "the-wolf-among-us-remastered-404716@1",
+   "gameId": "the-wolf-among-us-remastered-404716",
+   "displayName": "Patch 1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-16T18:22:27.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Added Italian language text support.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Various visual improvements to lighting and VFX.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "ULTRA/WIDE MONITOR FIX: Adjusted available screen resolutions for different aspect ratios on Windows & SteamOS to prevent aspect ratio distortion on Wide and Ultrawide monitors. Runs in 16:9 with black bars to preserve original design intent.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "balance",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Added Italian language text support",
+   "keyChanges": [
+    "Various visual improvements to lighting and VFX"
+   ],
+   "sourceIds": [
+    "steam-3884860"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3884860/view/1852363463725948"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-16T18:22:27.000Z",
+      "verification": "official",
+      "sourceId": "steam-3884860",
+      "checkedAt": "2026-12-16T18:23:58.607Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-16T18:22:27.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3884860",
+      "checkedAt": "2026-12-16T18:23:58.621Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-16T18:22:27.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-16T18:23:58.621Z"
+  }
+ ],
+ "issues": []
+}

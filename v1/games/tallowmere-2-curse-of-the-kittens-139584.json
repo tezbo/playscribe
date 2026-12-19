@@ -1,0 +1,2307 @@
+{
+ "game": {
+  "id": "tallowmere-2-curse-of-the-kittens-139584",
+  "igdbId": 139584,
+  "name": "Tallowmere 2: Curse of the Kittens",
+  "cover": {
+   "imageId": "co2if5",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2if5.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "arvw2",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/arvw2.jpg"
+  },
+  "ps5Release": "2026-06-02",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "tallowmere-2-curse-of-the-kittens-139584@0.4.1c",
+   "gameId": "tallowmere-2-curse-of-the-kittens-139584",
+   "displayName": "Update 0.4.1c",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-10-11T22:45:00.000Z",
+   "notes": [
+    {
+     "title": "Gold/Gem Glow",
+     "items": [
+      {
+       "text": "Although glowing gems are cool, too many gems in one spot can look a bit weird, especially late-game. You can now disable their glow if desired. (they will still sparkle)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enabled by default. Located under Options > Effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Physics Multithreading",
+     "items": [
+      {
+       "text": "Previously, physics multithreading was always enabled. Now, the option can be toggled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enabled by default. Located under Options > Advanced.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Windows",
+     "items": [
+      {
+       "text": "Default graphics API is now DirectX 12.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "DirectX 11 will be automatically chosen if DirectX 12 is not available, or Vulkan as a last resort.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "If desired, you can force DirectX 11 or Vulkan using the following command-line launch options:",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "-force-d3d11",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-force-vulkan",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Unity",
+     "items": [
+      {
+       "text": "Updated Unity to 6000.2.7f2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Resolved particle system crashing issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Resolved a Unity security issue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Logging",
+     "items": [
+      {
+       "text": "The debug log now says which graphics API is being used.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed a couple possible memory leaks regarding HTTPS requests for player statuses and leaderboard entries.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "Resolved particle system crashing issues",
+   "keyChanges": [
+    "Resolved a Unity security issue",
+    "Fixed a couple possible memory leaks regarding HTTPS requests for player statuses and leaderboard entries",
+    "Enabled by default. Located under Options > Effects"
+   ],
+   "sourceIds": [
+    "steam-655740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/655740/view/1813041031286301"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-11T22:45:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-655740",
+      "checkedAt": "2026-12-15T03:24:47.207Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.207Z"
+  },
+  {
+   "id": "tallowmere-2-curse-of-the-kittens-139584@0.4.1",
+   "gameId": "tallowmere-2-curse-of-the-kittens-139584",
+   "displayName": "Update 0.4.1",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-08-24T23:08:10.000Z",
+   "notes": [
+    {
+     "title": "Languages",
+     "items": [
+      {
+       "text": "Added Japanese. Translated by Digital Bards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Online Co-op",
+     "items": [
+      {
+       "text": "Added a \"Leaderboards\" checkbox when creating an online game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Online game info now says if leaderboards are enabled or disabled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "If enabled",
+     "items": [
+      {
+       "text": "Leaderboard scores will be submitted as you play.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Players with a ban on their account will not be allowed to join.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "If disabled",
+     "items": [
+      {
+       "text": "There will be no leaderboard scoring.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Banned players will be able to join.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Internal",
+     "items": [
+      {
+       "text": "Updated Unity Engine to 6000.2.1f1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Linux",
+     "items": [
+      {
+       "text": "Default graphics API is now Vulkan.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "OpenGL is now deprecated. (latest Unity version does not support OpenGL very well)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Added Japanese. Translated by Digital Bards",
+   "keyChanges": [
+    "Added a \"Leaderboards\" checkbox when creating an online game",
+    "Online game info now says if leaderboards are enabled or disabled",
+    "Leaderboard scores will be submitted as you play"
+   ],
+   "sourceIds": [
+    "steam-655740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/655740/view/1808601382556759"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-24T23:08:10.000Z",
+      "verification": "official",
+      "sourceId": "steam-655740",
+      "checkedAt": "2026-12-15T03:24:47.206Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.206Z"
+  },
+  {
+   "id": "tallowmere-2-curse-of-the-kittens-139584@0.4.0g",
+   "gameId": "tallowmere-2-curse-of-the-kittens-139584",
+   "displayName": "Update 0.4.0g",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-11-28T23:55:30.000Z",
+   "notes": [
+    {
+     "title": "FIXES",
+     "items": [
+      {
+       "text": "Mid-game anti-piracy checks have been removed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "This should resolve issues with \"kitten in a pirate hat\" showing up for certain players on all platforms, including:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Resolved issues with Steam Deck",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Resolved issues with Steam PC Café",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Mid-game anti-piracy checks have been removed",
+   "keyChanges": [
+    "Resolved issues with Steam PC Café"
+   ],
+   "sourceIds": [
+    "steam-655740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/655740/view/1784506359028277"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-28T23:55:30.000Z",
+      "verification": "official",
+      "sourceId": "steam-655740",
+      "checkedAt": "2026-12-15T03:24:47.206Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.206Z"
+  },
+  {
+   "id": "tallowmere-2-curse-of-the-kittens-139584@0.4.0f",
+   "gameId": "tallowmere-2-curse-of-the-kittens-139584",
+   "displayName": "Patch 0.4.0f",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2023-10-24T19:37:20.000Z",
+   "notes": [
+    {
+     "title": "Steam",
+     "items": [
+      {
+       "text": "Added support for Steam's on-screen virtual keyboard when using Big Picture Mode when playing Couch Co-op and editing player names.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Options",
+     "items": [
+      {
+       "text": "Fixed an error that could prevent options from being read or written.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed an error that could prevent options from being read or written",
+   "sourceIds": [
+    "steam-655740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/655740/view/5218041989062150910"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-10-24T19:37:20.000Z",
+      "verification": "official",
+      "sourceId": "steam-655740",
+      "checkedAt": "2026-12-15T03:24:47.205Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.205Z"
+  },
+  {
+   "id": "tallowmere-2-curse-of-the-kittens-139584@0.4.0e",
+   "gameId": "tallowmere-2-curse-of-the-kittens-139584",
+   "displayName": "Update 0.4.0e",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-10-15T05:49:46.000Z",
+   "notes": [
+    {
+     "title": "Leaderboards",
+     "items": [
+      {
+       "text": "Fixed an issue where leaderboard scores could be submitted with a score of zero, or not submitted at all, if the game over screen was skipped too quickly. Leaderboard scores are now submitted faster after dying.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where leaderboard menus would sometimes not be visible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Menus",
+     "items": [
+      {
+       "text": "The Feedback form has been moved to Options > Advanced > Feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed menu panels not resizing correctly with UI Scaling options.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various errors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where leaderboard scores could be submitted with a score of zero, or not submitted…",
+   "keyChanges": [
+    "Fixed an issue where leaderboard menus would sometimes not be visible",
+    "Fixed menu panels not resizing correctly with UI Scaling options"
+   ],
+   "sourceIds": [
+    "steam-655740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/655740/view/6438516944130323694"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-10-15T05:49:46.000Z",
+      "verification": "official",
+      "sourceId": "steam-655740",
+      "checkedAt": "2026-12-15T03:24:47.204Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.204Z"
+  },
+  {
+   "id": "tallowmere-2-curse-of-the-kittens-139584@0.4.0d",
+   "gameId": "tallowmere-2-curse-of-the-kittens-139584",
+   "displayName": "Update 0.4.0d",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-09-20T20:50:15.000Z",
+   "notes": [
+    {
+     "title": "FIXES",
+     "items": [
+      {
+       "text": "Fixed a camera issue when inspecting treasure chests.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash that could happen after selling potions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a padding issue when inspecting high tier shields.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an error with scrollbars.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various menu issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 5,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed a camera issue when inspecting treasure chests",
+   "keyChanges": [
+    "Fixed a crash that could happen after selling potions",
+    "Fixed a padding issue when inspecting high tier shields",
+    "Fixed an error with scrollbars"
+   ],
+   "sourceIds": [
+    "steam-655740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/655740/view/5219165352621256313"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-09-20T20:50:15.000Z",
+      "verification": "official",
+      "sourceId": "steam-655740",
+      "checkedAt": "2026-12-15T03:24:47.203Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.203Z"
+  },
+  {
+   "id": "tallowmere-2-curse-of-the-kittens-139584@0.4.0c",
+   "gameId": "tallowmere-2-curse-of-the-kittens-139584",
+   "displayName": "Update 0.4.0c",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-09-17T23:00:10.000Z",
+   "notes": [
+    {
+     "title": "FIXES",
+     "items": [
+      {
+       "text": "Fixed an error with UI calculations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed an error with UI calculations",
+   "sourceIds": [
+    "steam-655740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/655740/view/5480373588795011531"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-09-17T23:00:10.000Z",
+      "verification": "official",
+      "sourceId": "steam-655740",
+      "checkedAt": "2026-12-15T03:24:47.202Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.202Z"
+  },
+  {
+   "id": "tallowmere-2-curse-of-the-kittens-139584@0.4.0b",
+   "gameId": "tallowmere-2-curse-of-the-kittens-139584",
+   "displayName": "Update 0.4.0b",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-09-16T19:45:42.000Z",
+   "notes": [
+    {
+     "title": "Desktop UI Scaling",
+     "items": [
+      {
+       "text": "Added scaling options up to 300% if screen resolution is greater than 1080p. This should be ample for 4K resolutions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Couch Co-op",
+     "items": [
+      {
+       "text": "Improved camera zooming performance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved particle sizes with UI scaling options.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Player name labels now resize with UI scale.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed camera zooming issues when inspecting treasure chests.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed positioning issues with weapon info panels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Leaderboards",
+     "items": [
+      {
+       "text": "Added option under Account tab: \"Send Leaderboard Scores\". Enabled by default.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue after submitting a score where the system message would parse a wrong number.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Weapon Selector",
+     "items": [
+      {
+       "text": "Weapon slots now scale smaller if needed, to ensure the slots are not hidden behind other UI elements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed overlapping weapon slots for Radial layout if UI scale is greater than 100%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Miscellaneous",
+     "items": [
+      {
+       "text": "Increased Online Co-op initial connection timeout from 5 seconds to 10 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed a crash that could happen after submitting a bug report.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a hang that could happen when importing invalid options during startup.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed spacing issues with room modifier info.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed UI position issues when inspecting treasure chests.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reduced frequency of writing to Account file when incrementing achievement progress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Updated engine to Unity 2021.3.22f1.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 8,
+    "balance": 2,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Improved camera zooming performance",
+   "keyChanges": [
+    "Added scaling options up to 300% if screen resolution is greater than 1080p. This should be ample for 4K resolutions",
+    "Increased Online Co-op initial connection timeout from 5 seconds to 10 seconds",
+    "Reduced frequency of writing to Account file when incrementing achievement progress"
+   ],
+   "sourceIds": [
+    "steam-655740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/655740/view/5480373588790875976"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-09-16T19:45:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-655740",
+      "checkedAt": "2026-12-15T03:24:47.202Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.202Z"
+  },
+  {
+   "id": "tallowmere-2-curse-of-the-kittens-139584@0.4.0a",
+   "gameId": "tallowmere-2-curse-of-the-kittens-139584",
+   "displayName": "Update 0.4.0a",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-08-16T22:46:33.000Z",
+   "notes": [
+    {
+     "title": "FIXES & IMPROVEMENTS",
+     "items": [
+      {
+       "text": "Fixed an error preventing the Kitten Backer Sign from being used.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an error with achievements checking difficulty settings when not in a dungeon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an error with Weapon Challenge modes when playing online.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues with achievement progress bar positions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues with lightning bolts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues with the Attributes and Journal tabs when dying.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed rare errors when blocking damage with shield.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed rare errors with creatures flipping.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed UI menu glitches when using the Game Mode portal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Translation fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 10,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed an error preventing the Kitten Backer Sign from being used",
+   "keyChanges": [
+    "Fixed an error with achievements checking difficulty settings when not in a dungeon",
+    "Fixed an error with Weapon Challenge modes when playing online",
+    "Fixed issues with achievement progress bar positions"
+   ],
+   "sourceIds": [
+    "steam-655740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/655740/view/5127964289170717349"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-08-16T22:46:33.000Z",
+      "verification": "official",
+      "sourceId": "steam-655740",
+      "checkedAt": "2026-12-15T03:24:47.201Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.201Z"
+  },
+  {
+   "id": "tallowmere-2-curse-of-the-kittens-139584@0.4",
+   "gameId": "tallowmere-2-curse-of-the-kittens-139584",
+   "displayName": "Update 0.4",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-08-14T00:36:02.000Z",
+   "notes": [
+    {
+     "title": "NEW GAME MODES",
+     "items": [
+      {
+       "text": "A new Game Mode portal has been added to the home room.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Access the portal to play new game modes. New achievements have been added for each special game mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Kitten Collect-a-thon",
+     "items": [
+      {
+       "text": "99 kittens have been scattered across the dungeon. Can you collect them all?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This game mode has a limit of 20 rooms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Enemy Challenges",
+     "items": [
+      {
+       "text": "Select an enemy — the dungeon will be filled with only that type of enemy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Weapon Challenges",
+     "items": [
+      {
+       "text": "Select a weapon — you will only be able to use that weapon type throughout the dungeon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Standard Dungeon",
+     "items": [
+      {
+       "text": "To play the classic endless standard dungeon, please ignore the portal and insert the key into the home room door as normal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Achievements",
+     "items": [
+      {
+       "text": "New achievements have been added for the new game modes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Achievement descriptions now specify the required game mode and difficulty.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Difficulty",
+     "items": [
+      {
+       "text": "A new Difficulty Panel has been added to the home room.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Feral is the regular default permadeath difficulty (orange).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cuddly is a new \"easy\" difficulty (green), giving players extra health and the ability to respawn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Neither achievements nor leaderboards will be available if Cuddly is active.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cuddly imposes a limit of 60 rooms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Kittens",
+     "items": [
+      {
+       "text": "Increased health by 400% to help prevent accidental deaths.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Steam Input",
+     "items": [
+      {
+       "text": "Added text advising user to ensure an \"official layout\" is selected when using Steam Input.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "If your controller is not working with Steam Input, please ensure an official layout is selected in the Steam Input config window. Steam's \"generic gamepad\" config will not work.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The Steam Input config window can now be opened in-game, regardless if a controller is detected or not.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "UI",
+     "items": [
+      {
+       "text": "Added pagination buttons for filter drop-down menus.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue where button glyphs could sometimes be null in the menus.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where servers could become unstable if a client connected then disconnected quickly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Steamworks SDK",
+     "items": [
+      {
+       "text": "Updated to 1.57.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 2,
+    "balance": 6,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "A new Game Mode portal has been added to the home room",
+   "keyChanges": [
+    "Access the portal to play new game modes. New achievements have been added for each special game mode",
+    "A new Difficulty Panel has been added to the home room",
+    "Feral is the regular default permadeath difficulty (orange)"
+   ],
+   "sourceIds": [
+    "steam-655740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/655740/view/5839532486223467216"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-08-14T00:36:02.000Z",
+      "verification": "official",
+      "sourceId": "steam-655740",
+      "checkedAt": "2026-12-15T03:24:47.200Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.200Z"
+  },
+  {
+   "id": "tallowmere-2-curse-of-the-kittens-139584@0.3.7p",
+   "gameId": "tallowmere-2-curse-of-the-kittens-139584",
+   "displayName": "Update 0.3.7p",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-02-17T21:46:03.000Z",
+   "notes": [
+    {
+     "title": "Steam Input + Couch Co-op",
+     "items": [
+      {
+       "text": "Fixed an issue where player actions were not being processed consistently.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Menus",
+     "items": [
+      {
+       "text": "Performance improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-655740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/655740/view/5059268099241353442"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-02-17T21:46:03.000Z",
+      "verification": "official",
+      "sourceId": "steam-655740",
+      "checkedAt": "2026-12-15T03:24:47.199Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.199Z"
+  },
+  {
+   "id": "tallowmere-2-curse-of-the-kittens-139584@0.3.7i",
+   "gameId": "tallowmere-2-curse-of-the-kittens-139584",
+   "displayName": "Update 0.3.7i",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-01-01T06:51:38.000Z",
+   "notes": [
+    {
+     "title": "New",
+     "items": [
+      {
+       "text": "Added support for Nintendo Joy-Con Pairs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Added an alert, advising that connecting a controller mid-game is not fully supported due to a bug. It is recommended to have a controller connected before launching the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a logging startup crash that could happen if Steam Input did not initiate everything fast enough.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "Added support for Nintendo Joy-Con Pairs."
+    ]
+   },
+   "headline": "Added support for Nintendo Joy-Con Pairs",
+   "keyChanges": [
+    "Added an alert, advising that connecting a controller mid-game is not fully supported due to a bug. It is recommended to have a controller…"
+   ],
+   "sourceIds": [
+    "steam-655740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/655740/view/5000716037477863527"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-01-01T06:51:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-655740",
+      "checkedAt": "2026-12-15T03:24:47.198Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.198Z"
+  },
+  {
+   "id": "tallowmere-2-curse-of-the-kittens-139584@0.3.7h",
+   "gameId": "tallowmere-2-curse-of-the-kittens-139584",
+   "displayName": "Update 0.3.7h",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-12-31T09:25:45.000Z",
+   "notes": [
+    {
+     "title": "STEAM INPUT",
+     "items": [
+      {
+       "text": "Tallowmere 2 now supports Steam Input natively.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "This should improve controller support on Windows, macOS, and Linux for the following controllers:",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Nintendo Switch Pro Controller",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "PlayStation 3 Controller",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "PlayStation 4 Controller",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "PlayStation 5 Controller",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Steam Controller",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Steam Deck",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Xbox 360 Controller",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Xbox One Controller",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Various other controllers",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Enable Steam Input",
+     "items": [
+      {
+       "text": "Steam Input needs to be enabled both inside and outside the game.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Connect your controller to your computer, and ensure its batteries are charged if needed.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Before launching the game, open your Steam client, then right-click Tallowmere 2 > Properties > Controller > Enable Steam Input.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Launch the game, then select Options > Input > Controller Module > Steam Input. You may need to restart the game afterwards.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Select a configuration",
+     "items": [
+      {
+       "text": "Ensure a Tallowmere 2 configuration is selected for your controller. Steam's \"Generic Gamepad\" configuration will not work.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "One of the official configurations should be selected by default, but if not...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To access the configurations, you can use Steam's Big Picture mode, or launch the Steam Input overlay in-game by going Options > Input > Steam Input Config.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Once the Steam Input menus are open for your controller, click \"Browse Configurations\". I've created official configurations for the PlayStation 4, PlayStation 5, Xbox One, Nintendo Switch Pro Controller, and Steam Controller, but you can create your own configuration if needed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5",
+        "pc",
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "Essentially, each button, trigger, and stick should be mapped to its corresponding action.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "INCONTROL IS STILL AVAILABLE",
+     "items": [
+      {
+       "text": "If you'd prefer not to use Steam Input, you can still use InControl Legacy or InControl Native.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Disable Steam Input, then enable InControl",
+     "items": [
+      {
+       "text": "For InControl to work, Steam Input needs to be disabled outside the game. In-game, InControl needs to be enabled.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Before launching the game, open your Steam client, then right-click Tallowmere 2 > Properties > Controller > Disable Steam Input.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Launch the game, then select Options > Input > Controller Module > InControl Legacy or InControl Native. You may need to restart the game afterwards.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "CUSTOM GAMEPADS",
+     "items": [
+      {
+       "text": "If your controller is not automatically detected by Steam Input nor InControl, you can now create Custom Gamepad profiles, which will let you map all the buttons, triggers, and sticks yourself.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "To create and use a custom gamepad",
+     "items": [
+      {
+       "text": "Before launching the game, open your Steam client, then right-click Tallowmere 2 > Properties > Controller > Disable Steam Input.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Launch the game, then select Options > Input > Controller Module > InControl Legacy or InControl Native. You may need to restart the game afterwards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Go into Options > Input > Custom Gamepads.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Select one of the empty profile slots.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Using the checkbox list, go through each item to assign each button, trigger, and stick.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Afterwards, you can edit the gamepad's name, select the gamepad's style (Nintendo, PlayStation, Xbox, etc), and test the controls.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5",
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "Lastly, enable the \"Custom Gamepads\" option.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Alert Box",
+     "items": [
+      {
+       "text": "Now resizes to fit properly on small screen resolutions if needed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Gamepads",
+     "items": [
+      {
+       "text": "Glyphs on buttons now update better when switching input modes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issue where the game could switch to keyboard input if a gamepad's left stick was slightly moved. (generally affected PlayStation 4 controllers)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed",
+       "platforms": [
+        "ps5",
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed issue where menu content could scroll accidentally for a few frames when using a gamepad.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Steam",
+     "items": [
+      {
+       "text": "When using Steam Input, the LED light on supported controllers now shines blue, green, yellow, or purple depending on your player selection.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Updated Steamworks SDK to 1.53a.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 12,
+    "ps5": 3
+   },
+   "headline": "Fixed issue where the game could switch to keyboard input if a gamepad's left stick was slightly…",
+   "keyChanges": [
+    "One of the official configurations should be selected by default, but if not",
+    "Go into Options > Input > Custom Gamepads",
+    "Select one of the empty profile slots"
+   ],
+   "sourceIds": [
+    "steam-655740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/655740/view/5000716037474610160"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-12-31T09:25:45.000Z",
+      "verification": "official",
+      "sourceId": "steam-655740",
+      "checkedAt": "2026-12-15T03:24:47.197Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.197Z"
+  },
+  {
+   "id": "tallowmere-2-curse-of-the-kittens-139584@0.3.7g",
+   "gameId": "tallowmere-2-curse-of-the-kittens-139584",
+   "displayName": "Update 0.3.7g",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-11-25T22:20:51.000Z",
+   "notes": [
+    {
+     "title": "Enemies",
+     "items": [
+      {
+       "text": "Further fixes to address crashes after slaying an enemy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Further fixes to address crashes after slaying an enemy",
+   "sourceIds": [
+    "steam-655740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/655740/view/4836332027660441036"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-11-25T22:20:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-655740",
+      "checkedAt": "2026-12-15T03:24:47.196Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.196Z"
+  },
+  {
+   "id": "tallowmere-2-curse-of-the-kittens-139584@0.3.7f",
+   "gameId": "tallowmere-2-curse-of-the-kittens-139584",
+   "displayName": "Update 0.3.7f",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-11-25T04:04:50.000Z",
+   "notes": [
+    {
+     "title": "Zaeries",
+     "items": [
+      {
+       "text": "Fixed a crash that could happen after slaying a Zaerie.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed a crash that could happen after slaying a Zaerie",
+   "sourceIds": [
+    "steam-655740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/655740/view/4836332027657666009"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-11-25T04:04:50.000Z",
+      "verification": "official",
+      "sourceId": "steam-655740",
+      "checkedAt": "2026-12-15T03:24:47.196Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.196Z"
+  },
+  {
+   "id": "tallowmere-2-curse-of-the-kittens-139584@0.3.7d",
+   "gameId": "tallowmere-2-curse-of-the-kittens-139584",
+   "displayName": "Update 0.3.7d",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-11-20T03:51:35.000Z",
+   "notes": [
+    {
+     "title": "Gameplay",
+     "items": [
+      {
+       "text": "The \"Auto-equip Loot\" option is now disabled by default. You can still manually equip loot using Quick Swap, Weapon Selector, or Inventory menus.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug with Bloat explosions and \"From the Grave\" grenades.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Online Co-op",
+     "items": [
+      {
+       "text": "Fixed and improved various health-related number issues. Healthbar numbers and health syncing should now be more robust.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the Magic Mirror where health would become out of sync after changing characters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a memory error crash that would occur after a party died and returned to Tallowmere's Keep.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a memory error crash that could occur if the game disconnected unexpectedly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "UI",
+     "items": [
+      {
+       "text": "Added an effects option: \"Menu Animations\". Enabled by default. Disabling this option will reduce certain animations when using the menus, such as tab animations and text animations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Blessings, Core Attributes, and Journal categories now resize their content to fit horizontally if needed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved handling when using the Grid layout for the Weapon Selector.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Refactored some of the UI pooling systems to improve performance on low-end devices. Some single-frame quirks may be present.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue when viewing Achievements where the right panel would not scroll enough.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue in the Advanced Options category where the cursor would reset to the first item after toggling an option.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where menu tabs could become clipped. Tabs now resize to fit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Internal",
+     "items": [
+      {
+       "text": "Adjusted startup loading sequence to reduce amount of time spent looking at a blank screen on low-end devices.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted how audio files are loaded to resolve performance hiccups on low-end devices.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed an error when dying with the Inventory menu open.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various transaction bugs related to integer integrity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 10,
+    "balance": 2,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Improved handling when using the Grid layout for the Weapon Selector",
+   "keyChanges": [
+    "Adjusted how audio files are loaded to resolve performance hiccups on low-end devices",
+    "Adjusted startup loading sequence to reduce amount of time spent looking at a blank screen on low-end devices",
+    "Fixed a bug with Bloat explosions and \"From the Grave\" grenades"
+   ],
+   "sourceIds": [
+    "steam-655740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/655740/view/4789043687483486155"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-11-20T03:51:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-655740",
+      "checkedAt": "2026-12-15T03:24:47.195Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.195Z"
+  },
+  {
+   "id": "tallowmere-2-curse-of-the-kittens-139584@0.3.7a",
+   "gameId": "tallowmere-2-curse-of-the-kittens-139584",
+   "displayName": "Update 0.3.7a",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-10-29T00:23:54.000Z",
+   "notes": [
+    {
+     "title": "Leaderboards",
+     "items": [
+      {
+       "text": "Fixed an issue that could prevent scores from being uploaded to the leaderboard server.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Online Co-op",
+     "items": [
+      {
+       "text": "Added a flag for the new server in Ukraine.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Miscellaneous",
+     "items": [
+      {
+       "text": "Fixed a memory error regarding character levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 2,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Added a flag for the new server in Ukraine",
+   "keyChanges": [
+    "Fixed an issue that could prevent scores from being uploaded to the leaderboard server",
+    "Fixed a memory error regarding character levels"
+   ],
+   "sourceIds": [
+    "steam-655740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/655740/view/4706851091178463150"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-10-29T00:23:54.000Z",
+      "verification": "official",
+      "sourceId": "steam-655740",
+      "checkedAt": "2026-12-15T03:24:47.194Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.194Z"
+  },
+  {
+   "id": "tallowmere-2-curse-of-the-kittens-139584@0.3.7",
+   "gameId": "tallowmere-2-curse-of-the-kittens-139584",
+   "displayName": "Update 0.3.7",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-10-23T22:41:48.000Z",
+   "notes": [
+    {
+     "title": "Steam",
+     "items": [
+      {
+       "text": "Created a EULA regarding the Valve Anti-Cheat (VAC) system being utilized.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Account tab now states the status of the Valve Anti-Cheat system.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Clarified in-game text if a user has a VAC ban, even if from a different game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Miscellaneous",
+     "items": [
+      {
+       "text": "Added checks to the Inventory and Merchant menus to ensure items are refreshed properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Enabled Unity's \"incremental garbage collection\" setting to try and resolve stuttering issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved integrity of certain integers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "When using the main menu, corner info is now hidden if post-processing effects are disabled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When using the Dev Bar, updated text to say \"Dev mode enabled\" rather than \"Cheats enabled\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Improved integrity of certain integers",
+   "keyChanges": [
+    "Created a EULA regarding the Valve Anti-Cheat (VAC) system being utilized",
+    "Clarified in-game text if a user has a VAC ban, even if from a different game",
+    "Enabled Unity's \"incremental garbage collection\" setting to try and resolve stuttering issues"
+   ],
+   "sourceIds": [
+    "steam-655740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/655740/view/4714731755424573130"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-10-23T22:41:48.000Z",
+      "verification": "official",
+      "sourceId": "steam-655740",
+      "checkedAt": "2026-12-15T03:24:47.193Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.193Z"
+  },
+  {
+   "id": "tallowmere-2-curse-of-the-kittens-139584@0.3.6b",
+   "gameId": "tallowmere-2-curse-of-the-kittens-139584",
+   "displayName": "Update 0.3.6b",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-10-02T09:51:18.000Z",
+   "notes": [
+    {
+     "title": "Loadout tab",
+     "items": [
+      {
+       "text": "Fixed an issue where weapon slots would not appear.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where weapon slots would not appear",
+   "sourceIds": [
+    "steam-655740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/655740/view/4588629064121031608"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-10-02T09:51:18.000Z",
+      "verification": "official",
+      "sourceId": "steam-655740",
+      "checkedAt": "2026-12-15T03:24:47.192Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:47.192Z"
+  }
+ ],
+ "issues": []
+}

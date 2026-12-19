@@ -1,0 +1,475 @@
+{
+ "game": {
+  "id": "space-rock-breaker-382412",
+  "igdbId": 382412,
+  "name": "Space Rock Breaker",
+  "cover": {
+   "imageId": "cob3gb",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob3gb.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar6vd4",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar6vd4.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "space-rock-breaker-382412@post-2026-06-18",
+   "gameId": "space-rock-breaker-382412",
+   "displayName": "More fixes",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-06-18T07:58:24.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Howdy, small patch to fix some issues that just won't got away",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hopefully fixed an issue where save files could sometimes become corrupted. It's been hard to nail down the exact cause of this, but with any luck this patch should fix it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hopefully fixed an issue where some people weren't getting Steam achievements. Same as above, if this issue persists for you let me know and I'll keep looking",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Minor localization fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Minor performance improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Howdy, small patch to fix some issues that just won't got away",
+   "keyChanges": [
+    "Hopefully fixed an issue where save files could sometimes become corrupted. It's been hard to nail down the exact cause of this, but with…"
+   ],
+   "sourceIds": [
+    "steam-4035270"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4035270/view/1835871199303306"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-18T07:58:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-4035270",
+      "checkedAt": "2026-12-15T03:24:45.514Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:45.514Z"
+  },
+  {
+   "id": "space-rock-breaker-382412@post-2026-02-01",
+   "gameId": "space-rock-breaker-382412",
+   "displayName": "Optimizations and Fixes",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-02-01T00:16:48.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Here's a small update that optimizes the game a lil bit. It should now run faster and use less memory. Additionally I fixed an issue where the resolution and display settings weren't being set properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers and thanks for playing!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Cheers and thanks for playing!",
+   "keyChanges": [
+    "Here's a small update that optimizes the game a lil bit. It should now run faster and use less memory. Additionally I fixed an issue where…"
+   ],
+   "sourceIds": [
+    "steam-4035270"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4035270/view/1823191198608387"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-01T00:16:48.000Z",
+      "verification": "official",
+      "sourceId": "steam-4035270",
+      "checkedAt": "2026-12-15T03:24:45.513Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:45.513Z"
+  },
+  {
+   "id": "space-rock-breaker-382412@post-2026-01-25",
+   "gameId": "space-rock-breaker-382412",
+   "displayName": "Beta Controller Support + Settings",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-01-25T04:30:19.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Howdy, I finally managed to finish adding controller support to the game, aswell as the option to control the ship with your keyboard (WASD and arrow keys). I've currently listed it as \"Beta\" controller support, but will update the games Steam page to \"Full controller support\" once I can be sure it is bug free.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "In addition to that, I've added a couple new settings",
+     "items": [
+      {
+       "text": "A toggle to unlock the mouse from the game window",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "A toggle to turn off screenshake",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A slider to change the size of the in-run cursor so that it can be see more easily if necessary",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Cheers, and thanks for playing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "A toggle to turn off screenshake",
+     "A slider to change the size of the in-run cursor so that it can be see more easily if necessary",
+     "Cheers, and thanks for playing"
+    ]
+   },
+   "headline": "A toggle to turn off screenshake",
+   "keyChanges": [
+    "A slider to change the size of the in-run cursor so that it can be see more easily if necessary",
+    "Cheers, and thanks for playing"
+   ],
+   "sourceIds": [
+    "steam-4035270"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4035270/view/1822556746164830"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-01-25T04:30:19.000Z",
+      "verification": "official",
+      "sourceId": "steam-4035270",
+      "checkedAt": "2026-12-15T03:24:45.512Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:45.512Z"
+  },
+  {
+   "id": "space-rock-breaker-382412@2",
+   "gameId": "space-rock-breaker-382412",
+   "displayName": "Patch 2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-20T04:52:30.000Z",
+   "notes": [
+    {
+     "title": "Here is a list of all changes",
+     "items": [
+      {
+       "text": "Added an upgrade that allows you to open multiple lootboxes at once",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removed the \"Sector Selector\" bar above the \"Begin Expedition\" button until it is able to be used",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added an upgrade to increase collection radius size",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed some small UI bugs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some small audio bugs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Next announcement will likely be a release date announcement! Once again thanks playing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 2,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Added an upgrade that allows you to open multiple lootboxes at once",
+   "keyChanges": [
+    "Added an upgrade to increase collection radius size",
+    "Fixed some small audio bugs",
+    "Next announcement will likely be a release date announcement! Once again thanks playing"
+   ],
+   "sourceIds": [
+    "steam-4035270"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4035270/view/1816849002009576"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-20T04:52:30.000Z",
+      "verification": "official",
+      "sourceId": "steam-4035270",
+      "checkedAt": "2026-12-15T03:24:45.509Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-15T03:24:45.511Z"
+  },
+  {
+   "id": "space-rock-breaker-382412@1",
+   "gameId": "space-rock-breaker-382412",
+   "displayName": "Patch 1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-16T11:42:11.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Howdy, here is the first patch for the demo build of Space Rock Breaker",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you have given feedback or played the demo, thanks so much! It means a lot, and I've been enjoying watching the let's plays and reading your reviews and feedback. This patch is mostly bug fixes, although there are some small balance changes aswell.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where bullets would clip through asteroids. The method I used to fix this issue is slightly more CPU intense, so if there any noticeable performance drops let me know in the discussions!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The cursor is now visible over top of the transition screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue that caused the lootbox and \"open lootbox\" button to disappear until the game was restarted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "added a toggle in the options to decide weather the game will run will minimized/unfocused. The toggle defaults to \"On\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an upgrade to further increase the spawnrate of asteroids.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reduced fuel drain per shot by 50%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased missile damage given by \"Explosive Warhead\" upgrade from +5 to +10 per level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Halved spacemine base HP",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The most highly requested change has been to increase the speed that you can open lootboxes, which I highly agree with. This is a change I am currently working on, and will post an update as soon as I can!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "WAKA",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 2,
+    "balance": 2,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Added an upgrade to further increase the spawnrate of asteroids",
+   "keyChanges": [
+    "added a toggle in the options to decide weather the game will run will minimized/unfocused. The toggle defaults to \"On\"",
+    "Reduced fuel drain per shot by 50%",
+    "Increased missile damage given by \"Explosive Warhead\" upgrade from +5 to +10 per level"
+   ],
+   "sourceIds": [
+    "steam-4035270"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4035270/view/1816307528968159"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-16T11:42:11.000Z",
+      "verification": "official",
+      "sourceId": "steam-4035270",
+      "checkedAt": "2026-12-15T03:24:45.508Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-15T03:24:45.510Z"
+  }
+ ],
+ "issues": []
+}

@@ -1,0 +1,412 @@
+{
+ "game": {
+  "id": "look-mum-no-computer-335837",
+  "igdbId": 335837,
+  "name": "Look Mum No Computer",
+  "cover": {
+   "imageId": "co9jky",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9jky.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar3cxt",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar3cxt.jpg"
+  },
+  "ps5Release": "2026-01-22",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "look-mum-no-computer-335837@major-2025-10-07",
+   "gameId": "look-mum-no-computer-335837",
+   "displayName": "❗Update Required❗",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-07T09:55:04.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey friends,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We want to let you know about an important update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A recently identified security vulnerability within Unity has been spotted, and while there is currently no evidence of impact on users, we’re taking all relevant steps to ensure you’re on the latest and safest version of the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To keep you safe, we’ve released a new patch that addresses the issue. Please update your game as soon as possible to stay protected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can read more about it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As always, our priority will be on keeping our games as safe and enjoyable for everyone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "You can read more about it",
+   "keyChanges": [
+    "As always, our priority will be on keeping our games as safe and enjoyable for everyone",
+    "To keep you safe, we’ve released a new patch that addresses the issue. Please update your game as soon as possible to stay protected"
+   ],
+   "sourceIds": [
+    "steam-3400380"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3400380/view/1811772772633515"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-07T09:55:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-3400380",
+      "checkedAt": "2026-12-15T03:24:35.243Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:35.243Z"
+  },
+  {
+   "id": "look-mum-no-computer-335837@1.37",
+   "gameId": "look-mum-no-computer-335837",
+   "displayName": "Update 1.37",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-08-10T19:15:48.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Update 1.37: Final Boss Mechanic Change, QoL, Bugs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Balancing: Final boss 1 mechanic drastically changed, now has phase-dependent invincibility instead of damage reflect",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Balancing: Final boss 2 HP reduced by about 10%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Balancing: Pinball side job 2 defense slightly easier with less enemies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "QoL: Job-giving NPCs now have exactly positioned markers on the map while job is ready or done",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "QoL: Active job markers on the map now have a circular animation to clarify that they only mark the room but do not show the exact position",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "QoL: Therematron shield direction improved, with gamepad keeps facing the last firing direction for a couple of seconds, with mouse and keyboard always faces mouse cursor",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "QoL: Barriers in Pinball racing room are now open while the job is not active, though there is nothing of interest in that room",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bugfix: Removed needless and faulty barrier in Computer Space Bar in front of the teleporter leading to the last port station",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bugfix: Fixed erroneous triggering of a cutscene when entering Top Level Management in Tek Tek Inc",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Bugfix: Chiptune module no longer has an initial firing delay when switching to it during gameplay",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Text: Computer side job 3 dialog text gives a hint to the riddle number",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 10,
+    "ps5": 0
+   },
+   "headline": "Bugfix: Fixed erroneous triggering of a cutscene when entering Top Level Management in Tek Tek Inc",
+   "keyChanges": [
+    "Balancing: Final boss 2 HP reduced by about 10%",
+    "Balancing: Pinball side job 2 defense slightly easier with less enemies",
+    "QoL: Job-giving NPCs now have exactly positioned markers on the map while job is ready or done"
+   ],
+   "sourceIds": [
+    "steam-3400380"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3400380/view/1807332909676176"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-10T19:15:48.000Z",
+      "verification": "official",
+      "sourceId": "steam-3400380",
+      "checkedAt": "2026-12-15T03:24:35.242Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:35.242Z"
+  },
+  {
+   "id": "look-mum-no-computer-335837@1.36",
+   "gameId": "look-mum-no-computer-335837",
+   "displayName": "Update 1.36",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-07-30T08:29:43.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Update 1.36: Balancing, QoL, Bugs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Includes the same changes from 1.35. Correction for missing to mention the balancing change.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Balancing: Final Boss HP reduced by 30% and attack delays reduced a little",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "QoL: Job Menu now displays the NPC name in yellow for main jobs and in blue for optional side jobs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bugfix: Level fix in SynthWorld where a barrier could be bypassed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Text: Added dialogs for clarification when approaching the first barriers in Synthetia before finishing the first job",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Text: Text corrections and minor clarifications",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Text: Added dialogs for clarification when approaching the first barriers in Synthetia before…",
+   "keyChanges": [
+    "Includes the same changes from 1.35. Correction for missing to mention the balancing change",
+    "Balancing: Final Boss HP reduced by 30% and attack delays reduced a little",
+    "Bugfix: Level fix in SynthWorld where a barrier could be bypassed"
+   ],
+   "sourceIds": [
+    "steam-3400380"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3400380/view/1806698490642345"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-30T08:29:43.000Z",
+      "verification": "official",
+      "sourceId": "steam-3400380",
+      "checkedAt": "2026-12-15T03:24:35.241Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:35.241Z"
+  },
+  {
+   "id": "look-mum-no-computer-335837@1.35",
+   "gameId": "look-mum-no-computer-335837",
+   "displayName": "Update 1.35",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-07-30T06:06:48.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Update 1.35: Balancing, QoL, Bugs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "QoL: Job Menu now displays the NPC name in yellow for main jobs and in blue for optional side jobs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bugfix: Level fix in SynthWorld where a barrier could be bypassed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Text: Added dialogs for clarification when approaching the first barriers in Synthetia before finishing the first job",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Text: Text corrections and minor clarifications",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Text: Added dialogs for clarification when approaching the first barriers in Synthetia before…",
+   "keyChanges": [
+    "Bugfix: Level fix in SynthWorld where a barrier could be bypassed",
+    "Text: Text corrections and minor clarifications",
+    "QoL: Job Menu now displays the NPC name in yellow for main jobs and in blue for optional side jobs"
+   ],
+   "sourceIds": [
+    "steam-3400380"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3400380/view/1806698490639177"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-30T06:06:48.000Z",
+      "verification": "official",
+      "sourceId": "steam-3400380",
+      "checkedAt": "2026-12-15T03:24:35.240Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:35.240Z"
+  }
+ ],
+ "issues": []
+}

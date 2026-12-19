@@ -1,0 +1,478 @@
+{
+ "game": {
+  "id": "altarium-290307",
+  "igdbId": 290307,
+  "name": "Altarium",
+  "cover": {
+   "imageId": "co8coz",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8coz.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2srg",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2srg.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "altarium-290307@major-2024-11-01",
+   "gameId": "altarium-290307",
+   "displayName": "Altarium Update: Server Issue Fix and Game Improvements",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-11-01T11:50:14.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello players,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Our work on Altarium is ongoing. We had to release a quick update to resolve a server-related issue that recently arose. This update also includes improvements in the following areas:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The bug preventing lobby setup has been fixed,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Doors will now always open in the direction you are facing,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The issue where the party would disband after returning to the lobby post-match has been resolved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "JBT",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "The bug preventing lobby setup has been fixed",
+   "keyChanges": [
+    "Doors will now always open in the direction you are facing",
+    "The issue where the party would disband after returning to the lobby post-match has been resolved"
+   ],
+   "sourceIds": [
+    "steam-2524700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2524700/view/6146943657173931791"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-01T11:50:14.000Z",
+      "verification": "official",
+      "sourceId": "steam-2524700",
+      "checkedAt": "2026-12-02T16:23:48.301Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:48.301Z"
+  },
+  {
+   "id": "altarium-290307@major-2024-10-26",
+   "gameId": "altarium-290307",
+   "displayName": "New Update Released: New Improvements and Bug Fixes",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-10-26T16:53:10.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello players,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Today we're releasing a new update on Steam! With this update, we've added numerous improvements to the game and fixed known bugs to provide a smoother and more enjoyable gameplay experience. You can experience these updates right away by updating your game. Below, you’ll find detailed information about the improvements and bug fixes included in this update.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Improvements & Updates",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Survivor HUD has been updated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cooldowns for DDA abilities have been made more understandable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Moon gate mechanics have been simplified. The verification process now starts when the rune is placed. If the rune you placed is in incorrect slot, it will start to glow red.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Survivor Buff has been added to the church gate. When this gate is opened, all surviving Survivor players' Stress Levels are reduced by 25%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improvements have been made to the Ingame TAB menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added indicators that constantly show the locations of all gates so players can see where they are.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improvements have been made to Enchanment totems activated by Luxazul. An indicator has been added to make activated totems noticeable to Survivor players, and Enchancement totems can be broken with a single hit attack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The items you collect to open doors will now be displayed in your inventory in the color appropriate for that door.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the Luxazul HUD, and added details to make it easier to track the effects of Enchancement totems.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added indicators to Enchancement totems that only Luxazul can see.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Your friends who have returned to Laxar will now have their names written on them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Text chat has been enabled for the main menu, lobby, and ingame. You can open the ingame text chat by pressing \"Enter\" in-game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Items found by the Item Finder can now be seen by all your teammates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improvements have been made to Chenoo's animations when he breaks down hiding areas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added an indicator that is visible everywhere on teammates who have fallen into Upside/Down.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Friends who have turned into Laxar (Zombie) will have their HUD images greyed out.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Melee attacks will no longer consume stamina.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Informational popups have been added to explain objectives when entering the Town, Altarium, and Upside/Down sections of the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Doubled the visibility distance of indicators for usable/examineable/collectable items and interactive objects on the map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added \"Mute\" options to the Ingame ESC menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "To make the totems more understandable, new popups added that appears when they provide protection to the survivor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased the size of the \"E\" indicator shown on objects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Main Menu improvements have been made.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug that caused the ESC key not to work in the menus.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added game soundtrack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Videos have been added for character stories.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A \"How to Play\" section explaining the game has been added at the beginning of the game. You can also access this section from the menus.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "An overlay has been added that appears over your friend when you return to Laxar while holding the Resurrect Stone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mouse sensitivity and invert mouse settings have been added.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "An \"Invite Code\" system has been added so that you can create a lobby with people who are not on your friends list.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The loadout tab in the menu has been activated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Luxazul's attack animation delays.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Players marked with Snitch skills will be visible to everyone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added the ability to upgrade Survivor totems with Korions obtained at the end of the match.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bugs Fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug that caused the positions of the indicators on the doors to appear incorrect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused Simplified Chinese to appear incorrectly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused Spanish to appear incorrectly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that incorrectly displayed the locations of entry points to the Altarium.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A bug that prevented some objects from appearing at spawn points has been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug that caused the Luxazul AI to become inactive in Altarium.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused Luxazul to be invisible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused ESC not to work in the Ingame Menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused Survivor players' HUD to be visible in Upside/Down.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused the Boss's HUD to appear during the Execute sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that prevented Luxazul's hints from being displayed when we entered the game with Luxazul.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added an indicator on the friend icon for in-game friend requests.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed errors in EN, IT, FR, SP, DE and TR translations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that removed the invulnerability (invul) status from players in invul mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 7,
+    "fixed": 14,
+    "balance": 1,
+    "other": 28,
+    "ps5": 0
+   },
+   "headline": "Added indicators that constantly show the locations of all gates so players can see where they are",
+   "keyChanges": [
+    "Added indicators to Enchancement totems that only Luxazul can see",
+    "Added an indicator that is visible everywhere on teammates who have fallen into Upside/Down",
+    "Added the ability to upgrade Survivor totems with Korions obtained at the end of the match"
+   ],
+   "sourceIds": [
+    "steam-2524700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2524700/view/6212245217911892786"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-26T16:53:10.000Z",
+      "verification": "official",
+      "sourceId": "steam-2524700",
+      "checkedAt": "2026-12-02T16:23:48.299Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:48.300Z"
+  }
+ ],
+ "issues": []
+}

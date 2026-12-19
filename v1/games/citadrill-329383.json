@@ -1,0 +1,1367 @@
+{
+ "game": {
+  "id": "citadrill-329383",
+  "igdbId": 329383,
+  "name": "CitaDrill",
+  "cover": {
+   "imageId": "cod1ct",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cod1ct.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar6p7v",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar6p7v.jpg"
+  },
+  "ps5Release": "2026-12-03",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "citadrill-329383@1.0.3",
+   "gameId": "citadrill-329383",
+   "displayName": "Update 1.0.3",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-12-11T20:34:11.000Z",
+   "notes": [
+    {
+     "title": "Steam & achievements",
+     "items": [
+      {
+       "text": "Achievements now unlock on Steam! The ones you already earned in the game are sent to Steam the next time you launch.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "New achievement: Pawlyglot, finish a run with the game in Meow, from start to end. It gives 2 cores, which makes enough cores to unlock everything.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Again and again now needs 25 deaths instead of 50. If you are already past 25, you get it next time you launch, and Steam shows your progress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The ??? achievement finally has a name: The Renegade.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "The main story event now always appears in the first safe zone of each run. Some runs never had it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Build Missile now fires a missile right away, even with a full launcher or no cats in it. With no enemy around, it flies out and explodes away from your Drill.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Laser with the damage upgrade now hurts every enemy, the Citapede and Creature From Above included.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The AutomaGato Station powers its modules again after being turned off and on.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Enemies no longer move and attack while you pick a reward or blueprint right after a status overload.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Build mode stays paused after a status overload.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The final boss health bar no longer covers the quick action tooltips.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "In phase 2 of the final boss, the health bar now moves to the top of the screen in Build mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Emergency repair: defeating a boss or reaching the end of a biome during one now repairs your Drill for free. Before, the countdown followed you into the next biome.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The ending's white flash now fills the whole screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The status alarm no longer plays over the ending.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Azazel's greeting no longer repeats itself when you visit a second Depanneur in the same biome.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A building's info popup (like the Big Power Node) no longer gets stuck on screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Shift+click on a module now puts your robots in too, and Shift+right click takes them out.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Only 3 modules complication: emptying the Shield frees its slot, modules worked only by robots no longer count (you can still add robots to a locked module), and keyboard shortcuts can no longer go past the limit.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Artificial Atmosphere (Shield) now works right away, not only after the dome gets hit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Hoshi now takes smog from quick actions, enemy attacks and events. Smog quick actions like Build Missile were free with him.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Balance",
+     "items": [
+      {
+       "text": "Artificial Atmosphere (Shield) now reduces Pressure by 4 per active shield, instead of Smog by 6.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Air Bubble now adds 1 Pressure for every 8 Smog absorbed, down from 5.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Keep the reports coming on Discord. Videos help a ton!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 16,
+    "balance": 3,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Artificial Atmosphere (Shield) now reduces Pressure by 4 per active shield, instead of Smog by 6",
+   "keyChanges": [
+    "Air Bubble now adds 1 Pressure for every 8 Smog absorbed, down from 5",
+    "Keep the reports coming on Discord. Videos help a ton!",
+    "The main story event now always appears in the first safe zone of each run. Some runs never had it"
+   ],
+   "sourceIds": [
+    "steam-3465440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3465440/view/1851729137121187"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-11T20:34:11.000Z",
+      "verification": "official",
+      "sourceId": "steam-3465440",
+      "checkedAt": "2026-12-19T21:11:17.464Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-11T20:34:11.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3465440",
+      "checkedAt": "2026-12-19T21:11:17.465Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-11T20:34:11.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:21.424Z"
+  },
+  {
+   "id": "citadrill-329383@1.0.2",
+   "gameId": "citadrill-329383",
+   "displayName": "Update 1.0.2",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-12-08T20:43:33.000Z",
+   "notes": [
+    {
+     "title": "Performance & display",
+     "items": [
+      {
+       "text": "Fixed the game dropping below 1 FPS in ice biomes when a lot of Shrimps were chasing you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ultrawide, 16:10 and Steam Deck: fixed cut-off or unreachable menus, buildings not following the mouse, misplaced lights and fog not covering the whole screen. The game now keeps its 16:9 picture, with black bars around it. On those screens, exclusive fullscreen switches to borderless.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The game now starts in borderless fullscreen, at the best resolution for your monitor (4K included). If you already changed the fullscreen setting, your choice is kept.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The resolution list now only shows resolutions the game supports, and the Fullscreen setting shows the current mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Controller and Steam Deck: fixed the cursor and the sector price popup being invisible in Build mode if you had only used a controller since the main menu.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Balance",
+     "items": [
+      {
+       "text": "Air Bubble: now adds 1 Pressure for every 5 Smog it absorbs (rounded down). A building covered by several bubbles only counts for one of them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Shields: each shield now blocks up to 100 of a quick action's status cost, instead of one shield blocking all of it. For example, Nuke (300 Radiation) uses 3 shields. With only 1 shield, you take the other 200.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Enemy waves no longer stop for good after wave 10. The last wave now repeats until the end of the run. Good luck!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Ephemeral Housing: when a Catizen dies, the one closest to expiring is now lost first, instead of a random one.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Trees: a 2-space house (Highrise, Ephemeral Housing) with both spaces touching a tree now counts as 2 houses for the tree's bonus.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Final Boss",
+     "items": [
+      {
+       "text": "The arena is now a safe zone until the first phase ends. You can't take damage, and the SAFE icon shows at the top.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enemies no longer stop spawning after a few minutes in the last phase.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The screen tilt no longer carries over into the next phase and the ending cutscene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Playing as Ocelli? Amaranthus is now called the Eternal Mother on the boss health bar and the world map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "spoiler": true
+      }
+     ]
+    },
+    {
+     "title": "Stuck runs & lost resources",
+     "items": [
+      {
+       "text": "Fixed the run getting stuck when you reached a story event (like the Abandoned Dome) right after pressing the Build mode key.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the run getting stuck if you alt-tabbed while leaving a biome, and the camera getting stuck if you alt-tabbed while a boss was dying.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed resources sometimes being lost, mostly at 1440p and 4K, or when you gained the same resource twice at the exact same time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Resource icons now fly from where you found them, instead of from the wrong place, often off screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Buildings",
+     "items": [
+      {
+       "text": "Altar: the \"choose a status\" prompt no longer stays on screen after you demolish the altar. It now appears above the altar, and closes when you leave Build mode or right-click.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Altar: demolishing one and undoing it no longer removes or changes your altars' effects, and no longer picks Cold for you if you hadn't chosen a status.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Module Power Generator: you can now turn it off and on with a left click, as its description says. It also powers modules you place next to it later.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Module Power Generator: tiles next to it no longer show as green for buildings it can't power, and roads touching it no longer look powered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Wireless Antennas: fixed modules placed between 3 or more antennas sometimes getting no power, and the popup staying open.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Smart Regulator: spaces outside the city no longer count as free tiles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ephemeral Housing: demolishing one and undoing it no longer resets its timer or refunds the demolish cost twice.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed events that heal statuses (like the Lighthouse's DEI Mechanic) doing nothing while you had a shield.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Interface",
+     "items": [
+      {
+       "text": "Building panels have a cleaner layout, with an eye icon for the \"right-click to hide\" hint. Locked buildings still show their bonus effect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Altar's panel shows the status you chose and a death tally.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Module panels now show that each power opens 1 worker slot, with your worker and robot slots as icons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Blueprint and module choices now show the building's shape, so you know if it fits before you pick it. Module shapes also show in the build menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hover an Air Bubble to see the area it covers, or a Smart Regulator to see the free tiles that help it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Text & translations",
+     "items": [
+      {
+       "text": "Status tooltips no longer show \"is missing from Sources\". The missing names were added in all languages, and Cold Vents are no longer listed as a Heat Vent.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Clearer Shield and Failsafe Structure descriptions in all languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some descriptions were wrong, so we corrected them. Nothing changes in how these work: the Highrise gives 4 workers (not 6), Altars only count deaths while powered, and Temple sacrifices don't give 15 monster parts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Self-sufficient now says 8 power generators instead of 7, which is what it always needed. Sorry if you were stuck at 7!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Three achievements moved to the right category in the achievements menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A short video helps us a lot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you're enjoying CitaDrill, a Steam review is the best way to help a small studio like ours. Thank you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "– Studio Moka",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 6,
+    "balance": 5,
+    "other": 25,
+    "ps5": 0
+   },
+   "headline": "Air Bubble: now adds 1 Pressure for every 5 Smog it absorbs (rounded down). A building covered by…",
+   "keyChanges": [
+    "Shields: each shield now blocks up to 100 of a quick action's status cost, instead of one shield blocking all of it. For example, Nuke (300…",
+    "Enemy waves no longer stop for good after wave 10. The last wave now repeats until the end of the run. Good luck!",
+    "Ephemeral Housing: when a Catizen dies, the one closest to expiring is now lost first, instead of a random one"
+   ],
+   "sourceIds": [
+    "steam-3465440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3465440/view/1851095567592985"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-08T20:43:33.000Z",
+      "verification": "official",
+      "sourceId": "steam-3465440",
+      "checkedAt": "2026-12-19T21:11:17.463Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-08T20:43:33.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3465440",
+      "checkedAt": "2026-12-19T21:11:17.463Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-08T20:43:33.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:21.422Z"
+  },
+  {
+   "id": "citadrill-329383@1.0.1",
+   "gameId": "citadrill-329383",
+   "displayName": "Update 1.0.1",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-12-05T02:41:17.000Z",
+   "notes": [
+    {
+     "title": "New",
+     "items": [
+      {
+       "text": "Reset Stats in Settings: start fresh with your achievements, journal, drill cores, unlocks, complications and run stats. It asks you to confirm first, and your tutorial progress is kept.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Final Boss",
+     "items": [
+      {
+       "text": "Phase 3 now uses the top boss health bar, with its icon and damage numbers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Status effects no longer build up during the transition into phase 3, while you have no control. They resume when the CitaDrill lands.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The leader portrait no longer peeks out from under the boss health bar.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Boss damage numbers effect are more visible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay fixes",
+     "items": [
+      {
+       "text": "Fixed the CitaDrill refusing to move down (it still turned and drilled) after upgrading the Magic Mushroom speed boost.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The game now stays paused while you choose a quick action from a prayer or Temple reward.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Quick actions used in Build mode no longer unpause the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Number keys (1–8) and Shift-click no longer put Catizens into modules that aren't installed or are frozen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Graveyards built in a locked sector now work once the sector is unlocked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the engine staying entangled (icons on, weaker drilling) after the enemies holding it were gone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed entangle icons staying on a module after its building was demolished or moved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Cymathoas from a previous run affecting buildings placed at the same spot in later runs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a Cymathoas sometimes staying invisible after appearing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Undoing a free mushroom placement no longer leaves the mushroom drawn on the map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cryo Gun \"ice on kill\": ice is now only granted on the killing shot. Dying enemies could be farmed for endless ice. Sorry, ice farmers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Power Lines and Demolish tooltips no longer show the image of a random building.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed errors that could happen when leaving a run or viewing some buildings from the top.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Complications & Achievements",
+     "items": [
+      {
+       "text": "Continued runs now keep their complications. Before, a run you continued from a save was played, and counted, as having none.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Beating the game at your highest complication tier now reliably unlocks the next one.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "\"I Need More\" and \"CITADRILL\" now check the complication tier you actually played.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Descent Complete is now awarded for beating the final boss. Already beat it? You'll get it the next time you launch the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Corporate Training is now awarded automatically if you finished the tutorial before it was given out.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shopping Spree now requires actually buying every item in a shop.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A New Home now counts 20 minutes of real time, including time spent building, and also unlocks when you defeat the biome's boss. Before, it could only be earned by outrunning the boss.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Achievements you already earned in the game, including in the demo, now unlock on Steam the next time you launch the game.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Text & translations",
+     "items": [
+      {
+       "text": "Restored missing upgrade descriptions in French, and added missing ones in Portuguese (Brazil).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the Smog and Propane upgrade descriptions and the +5 storage text in all languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed many typos in English upgrade descriptions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added the missing \"Stop the Drill\" hint, and missing names for the Smart Regulator and Altar.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed the Divine: Work boon text and the French Tempered Glass description.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The language menu now shows \"Recommended\" in each language instead of always in French.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We will make sure to keep addressing other bugs that didn't this list yet as well as new ones that come up!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A short video helps us a lot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you're enjoying CitaDrill, a Steam review is the best way to help a small studio like ours. Thank you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "– Studio Moka",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 16,
+    "balance": 0,
+    "other": 17,
+    "ps5": 0
+   },
+   "headline": "Added the missing \"Stop the Drill\" hint, and missing names for the Smart Regulator and Altar",
+   "keyChanges": [
+    "Reset Stats in Settings: start fresh with your achievements, journal, drill cores, unlocks, complications and run stats. It asks you to…",
+    "The game now stays paused while you choose a quick action from a prayer or Temple reward",
+    "Quick actions used in Build mode no longer unpause the game"
+   ],
+   "sourceIds": [
+    "steam-3465440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3465440/view/1851095567580552"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-05T02:41:17.000Z",
+      "verification": "official",
+      "sourceId": "steam-3465440",
+      "checkedAt": "2026-12-19T21:11:17.460Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-05T02:41:17.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3465440",
+      "checkedAt": "2026-12-19T21:11:17.461Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-05T02:41:17.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:21.420Z"
+  },
+  {
+   "id": "citadrill-329383@major-2026-10-19",
+   "gameId": "citadrill-329383",
+   "displayName": "Next Fest and Demo Update!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-19T15:15:35.000Z",
+   "notes": [
+    {
+     "title": "Update features",
+     "items": [
+      {
+       "text": "A TON of bug fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A bunch of new/updated art and sounds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Language support for: Chinese, Portuguese and Russian (French is coming really soon)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A few new enemies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A much improved leader layout selection screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A new tutorial that gets you right into the action",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Better support for different screen resolutions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved transitions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Different music while in dialogue to match the mood",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "More songs from the main menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The excitement is mounting in anticipation of our release date announcement so stay tuned for more updates coming soon!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 11,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "A TON of bug fixes",
+     "A bunch of new/updated art and sounds",
+     "Language support for: Chinese, Portuguese and Russian (French is coming really soon)"
+    ]
+   },
+   "headline": "A TON of bug fixes",
+   "keyChanges": [
+    "A bunch of new/updated art and sounds",
+    "Language support for: Chinese, Portuguese and Russian (French is coming really soon)",
+    "A few new enemies"
+   ],
+   "sourceIds": [
+    "steam-3465440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3465440/view/1846651706690728"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-19T15:15:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-3465440",
+      "checkedAt": "2026-12-19T21:11:17.458Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:21.417Z"
+  },
+  {
+   "id": "citadrill-329383@major-2026-07-16",
+   "gameId": "citadrill-329383",
+   "displayName": "The Demo Update Is Here!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-16T11:49:51.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello fellow Catizens!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The team has been hard at work implementing feedback, refining systems, and polishing the heck out of the game, and the time has finally come to share a taste of all our hard work with a major update to the demo!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is by far the best way to get our attention and have your voice heard (and we're pretty fun to hang out with too).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "The team has been hard at work implementing feedback, refining systems, and polishing the heck out…",
+   "sourceIds": [
+    "steam-3465440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3465440/view/1838407329256436"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-16T11:49:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-3465440",
+      "checkedAt": "2026-12-19T21:11:17.456Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:21.416Z"
+  },
+  {
+   "id": "citadrill-329383@major-2026-07-09",
+   "gameId": "citadrill-329383",
+   "displayName": "The abyss calls you - DEMO UPDATE SOON",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-09T16:37:45.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Do you want to drill your way down again with your CitaDrill? Can’t wait to make the worst decisions of your life? Can you smell the scent of adventure beneath the dome? Ah… You mean that’s just the smog? Oh, don’t be such a drama cat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "- C.A.T.",
+     "items": [
+      {
+       "text": "Hello fellow Catizens!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve heard your feedback and we'll be releasing a major update for the demo VERY SOON. If the time is right, we’d love to welcome you deeper into the Abyss...if you survive that long.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-3465440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3465440/view/1836506165583968"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-09T16:37:45.000Z",
+      "verification": "official",
+      "sourceId": "steam-3465440",
+      "checkedAt": "2026-12-19T21:11:17.455Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:21.415Z"
+  },
+  {
+   "id": "citadrill-329383@major-2025-12-12",
+   "gameId": "citadrill-329383",
+   "displayName": "Demo Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-12T23:37:36.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello fellow Catizens. We just posted some updates for the game and the Demo!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This update includes a lot of bug fixes, with a few additions. We thank you for all of your reports and feedback. It's incredibly helpful, please keep it up! Here are some of the changes that you can see in Version 3.7.4",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Additions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game automatically pauses when you reach critical state",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a toggle to turn off the reminder for training simulation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added some sounds for the drill falling and landing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added some feedback when your status modifier changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a UI reminder in the tutorial to remember your current goal",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated the building card UI with more info, when you get a new one (like from a workshop)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed undo button exploit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed invincible power lines",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed invincible Blue Fingers enemy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bug with changing borderless and resolution (We have not looked into supporting wide monitors yet)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an issue where the dialogue window would stay persistent into the main menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed ice storm to show it's visuals",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some sounds related to the drill which remained persistent across scenes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where you would stay entangled after transition to a new scene",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the status UI to show the right arrows while in build mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Rail projectile shooting in a slightly off trajectory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the workshop being triggered when you collide with it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where you could no longer select a particular building card",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the problem of encountering both workshops in the tutorial. You still can, but it doesn't break the tutorial anymore.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated the tutorial city layout so avoid first timer users from getting stuck by certain building placements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Again, thanks for all your help! We are also working on lots of other content and we can't wait for your feedback on those",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 12,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Added a toggle to turn off the reminder for training simulation",
+   "keyChanges": [
+    "Added some sounds for the drill falling and landing",
+    "Added some feedback when your status modifier changes",
+    "Fixed invincible power lines"
+   ],
+   "sourceIds": [
+    "steam-3465440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3465440/view/1818752592128895"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-12T23:37:36.000Z",
+      "verification": "official",
+      "sourceId": "steam-3465440",
+      "checkedAt": "2026-12-19T21:11:17.454Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:21.413Z"
+  }
+ ],
+ "issues": []
+}

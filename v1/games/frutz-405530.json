@@ -1,0 +1,311 @@
+{
+ "game": {
+  "id": "frutz-405530",
+  "igdbId": 405530,
+  "name": "Frutz",
+  "cover": {
+   "imageId": "coc7rq",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc7rq.jpg"
+  },
+  "squareCover": null,
+  "artwork": null,
+  "ps5Release": "2026-08-27",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "frutz-405530@1.1.0",
+   "gameId": "frutz-405530",
+   "displayName": "Patch 1.1.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-14T18:26:56.000Z",
+   "notes": [
+    {
+     "title": "Check out what's new",
+     "items": [
+      {
+       "text": "• Now in Spanish, French, Italian, German and Russian",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• Redesigned World 5 boss",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• The coin counter now shows a coin icon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• Fixed on-screen text showing as \"?\" or going missing in Japanese, Korean, Russian and Chinese",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• Fixed the pause menu staying in the old language after you change it in Settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "• Now in Spanish, French, Italian, German and Russian",
+     "• Redesigned World 5 boss",
+     "• The coin counter now shows a coin icon"
+    ]
+   },
+   "headline": "Now in Spanish, French, Italian, German and Russian",
+   "keyChanges": [
+    "Fixed on-screen text showing as \"?\" or going missing in Japanese, Korean, Russian and Chinese",
+    "The coin counter now shows a coin icon",
+    "Fixed the pause menu staying in the old language after you change it in Settings"
+   ],
+   "sourceIds": [
+    "steam-4673470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4673470/view/1846651706675280"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-14T18:26:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-4673470",
+      "checkedAt": "2026-12-15T03:24:28.004Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-14T18:26:56.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-4673470",
+      "checkedAt": "2026-12-15T03:24:28.004Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-14T18:26:56.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:28.004Z"
+  },
+  {
+   "id": "frutz-405530@1.0.2",
+   "gameId": "frutz-405530",
+   "displayName": "Update 1.0.2",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-23T14:30:52.000Z",
+   "notes": [
+    {
+     "title": "Frutz Update 1.0.2 — Steam Achievement Sync, New Languages, and More",
+     "items": [
+      {
+       "text": "Frutz Update 1.0.2 is now available!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "This update fixes Steam achievement syncing, introduces two additional languages, adds a new aiming reticle, and resolves several music-related issues.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Achievements Fixes",
+     "items": [
+      {
+       "text": "Resolved issue where achievements may not sync correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "That issue has now been fixed. Achievements will properly sync with Steam as you earn them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Already earned achievements that never appeared?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "They will automatically catch up the next time you launch Frutz. You may see several Steam achievement notifications appear at once while everything syncs.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Nothing was lost, and there is nothing you need to do.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Two New Languages",
+     "items": [
+      {
+       "text": "Simplified Chinese and Korean are now supported, bringing Frutz to a total of 10 languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "You can change your language at any time under Settings → Language.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "A Real Aiming Reticle",
+     "items": [
+      {
+       "text": "The system cursor could be difficult to see against the game’s busy backgrounds. Some players were even using the bullet trail to figure out where they were aiming.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There is now a bright, gently pulsing targeting reticle that replaces the system cursor while you are flying. It automatically disappears while navigating menus or when the game is paused.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The new reticle is also available in Ship Duels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Audio Fixes",
+     "items": [
+      {
+       "text": "Music no longer continues playing when the volume slider is turned all the way down.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Music now resumes correctly after unpausing the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Music now loops properly after being muted and unmuted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thanks for playing and for sending in the reports that led to these fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Lord Zorkannan isn’t going to defeat himself.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 9,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0,
+    "topNew": [
+     "Simplified Chinese and Korean are now supported, bringing Frutz to a total of 10 languages.",
+     "You can change your language at any time under Settings → Language."
+    ]
+   },
+   "headline": "Simplified Chinese and Korean are now supported, bringing Frutz to a total of 10 languages",
+   "keyChanges": [
+    "You can change your language at any time under Settings → Language",
+    "Resolved issue where achievements may not sync correctly",
+    "That issue has now been fixed. Achievements will properly sync with Steam as you earn them"
+   ],
+   "sourceIds": [
+    "steam-4673470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4673470/view/1839041357026881"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-23T14:30:52.000Z",
+      "verification": "official",
+      "sourceId": "steam-4673470",
+      "checkedAt": "2026-12-15T03:24:28.003Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:28.003Z"
+  }
+ ],
+ "issues": []
+}

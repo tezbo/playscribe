@@ -1,0 +1,1659 @@
+{
+ "game": {
+  "id": "football-tactics-glory-35091",
+  "igdbId": 35091,
+  "name": "Football, Tactics & Glory",
+  "cover": {
+   "imageId": "co1y5s",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1y5s.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "arazr",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/arazr.jpg"
+  },
+  "ps5Release": "2025-11-19",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "football-tactics-glory-35091@major-2026-10-15",
+   "gameId": "football-tactics-glory-35091",
+   "displayName": "World Championship DLC improvements",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-15T12:12:52.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "When selecting footballers for the Team of the Season, the game previously picked the top 20 footballers with the most Team of the Week appearances. This meant equal priority was given both to footballers who made the Team of the Week 10 times and those who made it only 1-2 times just because they reached the top 20 list. Now, each Team of the Week appearance carries its own weight, giving footballers who frequently feature in the Team of the Week a significantly higher chance of making the Team of the Season.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If a player ordered a footballer of a specific class from the youth academy and then moved to another club, the order was not fulfilled. It will now be fulfilled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bot teams currently receive young footballers from the youth academy as long as they have fewer than 24 footballers in the club. However, when a player moved to another club, the former club relied on an outdated limit of 18 footballers. Fixed - the former club will now use the standard limit, just like other bot teams.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When a player opened the Head-to-Head screen (which shows match stats between the two teams) before watching a match and launched Tables from there, they could open the Head-to-Head screen yet again, even though the context of their main action was lost. This could result in getting stuck on that screen. We have removed the ability to access the Head-to-Head screen following the Head-to-Head - Tables combination.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "If a player ordered a footballer of a specific class from the youth academy and then moved to…",
+   "keyChanges": [
+    "When selecting footballers for the Team of the Season, the game previously picked the top 20 footballers with the most Team of the Week…",
+    "Bot teams currently receive young footballers from the youth academy as long as they have fewer than 24 footballers in the club"
+   ],
+   "sourceIds": [
+    "steam-375530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/375530/view/1846651706677444"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-15T12:12:52.000Z",
+      "verification": "official",
+      "sourceId": "steam-375530",
+      "checkedAt": "2026-12-15T03:24:27.843Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-15T12:12:52.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-375530",
+      "checkedAt": "2026-12-15T03:24:27.843Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-15T12:12:52.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:27.843Z"
+  },
+  {
+   "id": "football-tactics-glory-35091@major-2026-08-28",
+   "gameId": "football-tactics-glory-35091",
+   "displayName": "Bug Fixes in World Championship DLC",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-28T16:22:52.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Due to a combination of factors, when your footballers returned from international duty, they didn't return to the positions they occupied before leaving the club. We've fixed this issue, but it will only work correctly starting from the new season.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a very rare crash that could occur after a match while the game was calculating results for other clubs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed a very rare crash that could occur after a match while the game was calculating results for…",
+   "keyChanges": [
+    "Due to a combination of factors, when your footballers returned from international duty, they didn't return to the positions they occupied…"
+   ],
+   "sourceIds": [
+    "steam-375530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/375530/view/1842212951303738"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-28T16:22:52.000Z",
+      "verification": "official",
+      "sourceId": "steam-375530",
+      "checkedAt": "2026-12-15T03:24:27.842Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-28T16:22:52.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-375530",
+      "checkedAt": "2026-12-15T03:24:27.842Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-28T16:22:52.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:27.842Z"
+  },
+  {
+   "id": "football-tactics-glory-35091@major-2026-08-27",
+   "gameId": "football-tactics-glory-35091",
+   "displayName": "Little fixes in the World Championship DLC",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-27T14:09:18.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "A retired footballer's birth year was displayed incorrectly (it kept increasing). Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When a footballer retired, their profile showed their retirement age rather than their current age. However, this was not clear to players. Now, when viewing a retired footballer's profile, it explicitly states that this is their age at retirement, not their current age.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In the previous update, we fixed a bug where footballers could upgrade skills past the maximum allowed level under certain circumstances. However, some players already had these footballers in their campaigns, and if they ended up in the player's squad, the game would fail to save. The game now automatically checks for such footballers in the player's squad, fixes them, and allows the game to save normally.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Minor fixes to the French localization.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "A retired footballer's birth year was displayed incorrectly (it kept increasing). Fixed",
+   "keyChanges": [
+    "Minor fixes to the French localization",
+    "When a footballer retired, their profile showed their retirement age rather than their current age",
+    "In the previous update, we fixed a bug where footballers could upgrade skills past the maximum allowed level under certain circumstances"
+   ],
+   "sourceIds": [
+    "steam-375530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/375530/view/1842212951300160"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-27T14:09:18.000Z",
+      "verification": "official",
+      "sourceId": "steam-375530",
+      "checkedAt": "2026-12-15T03:24:27.841Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-27T14:09:18.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-375530",
+      "checkedAt": "2026-12-15T03:24:27.841Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-27T14:09:18.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:27.842Z"
+  },
+  {
+   "id": "football-tactics-glory-35091@major-2026-08-18",
+   "gameId": "football-tactics-glory-35091",
+   "displayName": "Little bug fixes in World Championship DLC",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-18T12:53:59.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "In rare situations, if a club loaned you a footballer multiple times, they could learn higher-level skill than their specialization allowed. Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If a footballer learned a new class, this new class was not saved following recent updates. This issue has been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "In rare situations, if a club loaned you a footballer multiple times, they could learn higher-level…",
+   "keyChanges": [
+    "If a footballer learned a new class, this new class was not saved following recent updates. This issue has been fixed"
+   ],
+   "sourceIds": [
+    "steam-375530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/375530/view/1840944183788724"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-18T12:53:59.000Z",
+      "verification": "official",
+      "sourceId": "steam-375530",
+      "checkedAt": "2026-12-15T03:24:27.840Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-18T12:53:59.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-375530",
+      "checkedAt": "2026-12-15T03:24:27.841Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-18T12:53:59.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:27.841Z"
+  },
+  {
+   "id": "football-tactics-glory-35091@post-2026-08-13",
+   "gameId": "football-tactics-glory-35091",
+   "displayName": "World Championship Bug Fixes",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-08-13T14:37:21.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "In some cases, if a footballer played in different countries, their statistics in the national team final stages were displayed incorrectly on certain screens. This update fixes the issue, but the statistics will only update once the next national team final stages begin.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Occasionally, you might have received a notification stating that your footballer completed skill training, even though that footballer played for your former club. Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Occasionally, you might have received a notification stating that your footballer completed skill…",
+   "keyChanges": [
+    "In some cases, if a footballer played in different countries, their statistics in the national team final stages were displayed incorrectly…"
+   ],
+   "sourceIds": [
+    "steam-375530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/375530/view/1840944183776976"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-13T14:37:21.000Z",
+      "verification": "official",
+      "sourceId": "steam-375530",
+      "checkedAt": "2026-12-15T03:24:27.840Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-13T14:37:21.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-375530",
+      "checkedAt": "2026-12-15T03:24:27.840Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-13T14:37:21.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:27.840Z"
+  },
+  {
+   "id": "football-tactics-glory-35091@major-2026-08-05",
+   "gameId": "football-tactics-glory-35091",
+   "displayName": "Bug fixes in World Championship DLC",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-05T19:17:55.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Automatic class change: Fixed an issue where footballers with multiple learned classes in the player's squad could reset to their initial class.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Bypassing formation restrictions: Fixed an exploit in the \"Restricted Formations\" mode that allowed changing the tactical setup during a match by changing a footballer's class.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Game crash when no footballers remain in the club: Fixed a crash that occurred when trying to access the club screen if no footballers remained in the squad during the final stage of a national tournament.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Post-match game crash: Fixed a crash occurring after a match under certain very rare circumstances.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Post-match game crash: Fixed a crash occurring after a match under certain very rare circumstances",
+   "keyChanges": [
+    "Automatic class change: Fixed an issue where footballers with multiple learned classes in the player's squad could reset to their initial…",
+    "Bypassing formation restrictions: Fixed an exploit in the \"Restricted Formations\" mode that allowed changing the tactical setup during a…",
+    "Game crash when no footballers remain in the club: Fixed a crash that occurred when trying to access the club screen if no footballers…"
+   ],
+   "sourceIds": [
+    "steam-375530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/375530/view/1840310314340027"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-05T19:17:55.000Z",
+      "verification": "official",
+      "sourceId": "steam-375530",
+      "checkedAt": "2026-12-15T03:24:27.839Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-05T19:17:55.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-375530",
+      "checkedAt": "2026-12-15T03:24:27.839Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-05T19:17:55.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:27.839Z"
+  },
+  {
+   "id": "football-tactics-glory-35091@major-2026-07-29",
+   "gameId": "football-tactics-glory-35091",
+   "displayName": "World Championship DLC Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-29T11:07:18.000Z",
+   "notes": [
+    {
+     "title": "[Transfers]",
+     "items": [
+      {
+       "text": "All classes a footballer possesses are now displayed on the Transfers and Search screens. If a footballer has two classes, for example, you will know about it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Previously, when buying a footballer without skills, the available skills were generated at the moment of purchase. This allowed players to exit the game via Task Manager and reload to buy the footballer again until a new set of skills generated. Now, potential skills are generated alongside the footballer's \"birth\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "[National Team Call-ups]",
+     "items": [
+      {
+       "text": "When selecting footballers for the national team, you will now see all classes they possess.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Previously, calling up new footballers automatically altered the national team’s formation. We now preserve the last formation you used and attempt to fit the new footballers into this layout.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Previously, when picking footballers for the national team, Passing was highlighted as the main Attribute for Defensive Midfielders. Now, Defence will be highlighted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game will now pause the calendar the day after your footballers are called up to the national team, allowing you to see who was called up and how much Glory you earned.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "[Hidden Formations]",
+     "items": [
+      {
+       "text": "In the hidden formations mode, the order of footballers in the list corresponded to the order in which the game fields them. Once you understood the pattern, you could roughly calculate where the footballers were positioned, which partially defeated the purpose of hiding formations. We have now ensured that within the defensive, midfield, and attacking zones, footballers are randomized in the list. You will still see who plays in the next match, but you will need to predict their exact positioning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "[Manager Career]",
+     "items": [
+      {
+       "text": "Previously, on the Jobs screen, you could specify which country you wanted to manage in. Based on this choice, at least one offer came from a club in that country. We have now added an \"Any\" option, giving you offers from random countries.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "[Calendar]",
+     "items": [
+      {
+       "text": "In the qualification stages of national team tournaments, we implemented a new algorithm for alternating home and away matches. Teams will no longer play all or almost all of their first-leg matches at home, ensuring a balanced rotation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "[Statistics]",
+     "items": [
+      {
+       "text": "National team call-ups are now displayed in footballer statistics even if the footballer did not play a single match for the national team. National team trophies will also appear in their profile if they were called up to the final tournament without playing a match.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On the statistics screen for all footballers who ever played for the club, national team appearances were added to the total club matches played.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "At the end of the season, text lines regarding bonus fans and Glory for making the national team top 11 were removed, as these mechanics do not apply to national teams.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "[New Campaign]",
+     "items": [
+      {
+       "text": "Previously, to start a game as a national team manager, a player had to 1) Launch the \"Start in Top Leagues\" mode, 2) Grant themselves sufficient Reputation, and 3) Search for job offers. If the player selected or created a club at stage 3, national team offers were not generated. We have updated this so that national team offers arrive even if you select or create a club at stage 3.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "[Head-to-Head Screen]",
+     "items": [
+      {
+       "text": "Buttons opening team profiles have been added to the team comparison screen, reducing the number of clicks needed when scouting opponents or viewing other matches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Opening the team comparison screen from the tables after a national team match compared the selected national team with the player's club. It now correctly compares the selected national team with the player's national team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "[Footballer Lists]",
+     "items": [
+      {
+       "text": "The dimmed Energy bar on the footballer card has been darkened to improve visibility for players with visual impairments.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If a footballer placed in the top 3 of both club and national tournaments, the game displayed this information inconsistently on the footballer list item. The top-1/2/3 icon and tooltip will now account for all tournaments where the footballer ranked among the best.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changing a footballer's class during a match incorrectly persisted after the match ended. Class changes on the pre-match preparation screen and the in-match substitution screen will no longer save after the match.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "While the Team, Training, and Contracts screens recognized the context of the current tournament, the Specialisation screen remained tied solely to league matches. This prevented swapping footballers before cup matches. This is now fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A check before league matches ensures at least one representative is present in each pitch zone, but this check was not functioning in other tournaments. It now works across all tournaments.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "[National Team Screen]",
+     "items": [
+      {
+       "text": "If you manage a national team and access the national team screen during an active club phase, changes to the national team formation were not saved. They will now be saved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "[Coach Abilities]",
+     "items": [
+      {
+       "text": "In the description of Youth Academy coach abilities, it was not always clear whether your academy level was high enough to receive the ability benefits. The game will now highlight the description in green if the level is sufficient, and red if it is not.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "[Tournament Renaming]",
+     "items": [
+      {
+       "text": "In some languages, the number of variations for renaming tournaments exceeded screen capacity, so we added a scrollbar.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Renaming the World Championship caused the new name to insert incorrectly into email texts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "[Footballer Specialisation]",
+     "items": [
+      {
+       "text": "In the specialisation tree, you could speed up skill learning by 30%, and then by another 40%, aiming for a combined acceleration of 70%. However, due to incorrect calculations, the actual total acceleration for footballers currently learning a skill was 58%. We fixed the formula so that the acceleration for the skill currently being learned is accurately 70% instead of 58%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "[Sponsor Tasks]",
+     "items": [
+      {
+       "text": "Sponsors previously refrained from offering Prestige Cup tasks in the first season, but brought them up constantly afterward. This was originally designed because early game versions allowed players to win the Prestige Cup in season two. This is now virtually impossible, making these sponsor options frustrating. Prestige Cup tasks will now only appear after you finish a season in the upper half of the Third League table. Similarly, tasks to win the National Cup have been removed while you play in First League.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "[Top Club AI]: This is an important fix!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The game assigns a smart manager to certain clubs who handles club management and formation selection more effectively (top clubs). This manager understands the strengths and weaknesses of the player's formation and sets up a solid counter-formation using a complex multi-factor analysis. However, several small code errors caused the manager to sometimes focus on header play instead of combining Long Pass + Cannon Shot or Long Pass + Rainbow Feint, even with suitable footballers available. We resolved this issue, so opponents in top-club matches will now use Long Pass-focused formations more frequently, making these matches slightly more challenging.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "[Artificial Intelligence]",
+     "items": [
+      {
+       "text": "When using certain formations, the AI could shield the ball to the point of receiving a penalty for time wasting. We taught the AI not to stall with the ball.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The AI occasionally stopped selecting balanced classes for substitutions, sometimes leaving out forwards entirely. This has been resolved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Defensive Midfielders]: This is an important fix!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Defensive Midfielder bonus that increased Defence when the Interception talent was leveled to level 3 was accidentally removed. We restored this bonus, making level 3 Interception Defensive Midfielders more dangerous.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Information about this bonus was previously missing from the Defensive Midfielder class tooltip and the Footballpedia article. This information is now included.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "[CD vs Wing Forwards]",
+     "items": [
+      {
+       "text": "During the Wing Break-In action in a match, CD dice displayed full Defence, even though a -50% penalty was applied to this attribute. This made it appear as though the penalty was inactive. The dice display issue is now fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "[Footballer Search]",
+     "items": [
+      {
+       "text": "Footballers playing for the player's club could appear in transfer searches if they also played for a national team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When finding footballers on the Search screen with a gamepad connected, clicking on footballers in the search results with a mouse selected only the first footballer. Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "As a reminder: if a gamepad is connected but you play FTG with a mouse, you can disable the gamepad interface in the game properties within your Steam Library.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "[World Generation]",
+     "items": [
+      {
+       "text": "During world generation, footballer levels could misalign with the assigned Attributes, granting some footballers significantly higher Attributes than their level warranted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "[Finances]",
+     "items": [
+      {
+       "text": "Sponsors failed to pay out prize money for winning the third continental cup.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "[Footballer Progression]",
+     "items": [
+      {
+       "text": "Upon learning a fourth specialisation class, a footballer was meant to receive double specialisation experience for the next 10 matches. The bonus previously applied for only 9 matches and now functions for the full 10.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "[Mini-pitch]",
+     "items": [
+      {
+       "text": "In tactical pitch view, Attributes affected by class effects or match events are displayed, but negative effects from a sending-off were omitted. They are now displayed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If a footballer knew multiple classes, standard mini-pitch mode defaulted the colour to the first learned class on their shirt, even if you switched to a different class.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "[Match Viewing]",
+     "items": [
+      {
+       "text": "If a match scheduled for viewing coincided with the final day of the transfer window, a Contracts button appeared that launched the match view when clicked. We replaced this button with a Watch button.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "[Calendar]: Fixed calendar opening in the wrong months",
+     "items": [
+      {
+       "text": "When playing in the final stage of a national team tournament, clicking the Calendar opened the first month of the season instead of the current month.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you scheduled a national team match to watch in the following year, opening the calendar displayed the month of the scheduled match rather than the current month.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[Inbox Messages]: Fixed several issues in national tournament inbox messages:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Winning a third-place match triggered a message stating the team advanced to the next round.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Winning a semi-final triggered a message stating the team advanced to the next round - the third-place match.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Certain post-match emails failed to name the next opponent, even when the opponent was already determined.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The date for the next match could display incorrectly if a round was split over several days.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "[National Team Editor]",
+     "items": [
+      {
+       "text": "Editing a national team flag in the National Team Editor displayed an incorrect tooltip.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "[Campaign Creation]",
+     "items": [
+      {
+       "text": "Fixed improper navigation transitions between campaign creation windows under rare combinations of starting settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "[Tutorial]",
+     "items": [
+      {
+       "text": "Certain manager license tests regarding heading failed to complete on the first attempt under specific game settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "[Main Menu]",
+     "items": [
+      {
+       "text": "After playing a national team match and returning to the main menu, national team footballers passing the ball displayed sponsor logos on their shirts that should not have been present.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "[Text]",
+     "items": [
+      {
+       "text": "Fixed incorrect round declension usage in German.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated Korean language texts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed overly long words in Polish.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "[UI Flickering]",
+     "items": [
+      {
+       "text": "Fixed font flickering in rare scenarios.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "As a reminder, if you experience interface flickering, refer to this guide",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "[Game Crashes]",
+     "items": [
+      {
+       "text": "The game could crash in rare instances while accelerating skill training.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The game crashed in 24-team leagues when attempting to scroll the calendar to the end of the season.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The game crashed in 20+ team leagues during national tournament final years when a club match coincided with a national team matchday. Club matches now reschedule to the nearest available dates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "mergedGroups": [
+    "[Footballer Lists]",
+    "[Statistics]",
+    "[Head-to-Head Screen]",
+    "[Tournament Renaming]"
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 16,
+    "balance": 0,
+    "other": 43,
+    "ps5": 0
+   },
+   "headline": "[Top Club AI]: This is an important fix!",
+   "keyChanges": [
+    "Winning a third-place match triggered a message stating the team advanced to the next round",
+    "The date for the next match could display incorrectly if a round was split over several days",
+    "Fixed incorrect round declension usage in German"
+   ],
+   "sourceIds": [
+    "steam-375530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/375530/view/1839676055882223"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-29T11:07:18.000Z",
+      "verification": "official",
+      "sourceId": "steam-375530",
+      "checkedAt": "2026-12-15T03:24:27.837Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-29T11:07:18.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-375530",
+      "checkedAt": "2026-12-15T03:24:27.838Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-29T11:07:18.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:27.838Z"
+  },
+  {
+   "id": "football-tactics-glory-35091@major-2026-06-25",
+   "gameId": "football-tactics-glory-35091",
+   "displayName": "World Championship DLC Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-25T22:57:47.000Z",
+   "notes": [
+    {
+     "title": "New!",
+     "items": [
+      {
+       "text": "The game now marks the flag of footballers called up to the national team for previous matches with a star. This lets you easily distinguish international players from others, both in your own club and when viewing other teams.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance",
+     "items": [
+      {
+       "text": "We have slightly increased the \"attentiveness\" of AI club scouts when viewing your team's footballers. As a result, if scouts do not find suitable footballers during a regular review of your squad, they can now take a more detailed look. This increases the likelihood of clubs finding players they like. However, we do not force clubs to buy players they do not need. You will only receive offers if clubs find suitable footballers at the right price.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Previously, rookie goalkeepers could only develop into universal classes. Now, you can also train a rookie goalkeeper into specialised classes. This freedom is also available to AI teams.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Previously, if a mod used a custom surnames file, all Premier League footballers would only share the local nationality, with no foreign players. This restriction has now been removed. Regardless of whether a custom surnames file is used, foreign players will be generated with the same settings as in the unmodified game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "We have made adjustments to the formation selection system so that it tries not to disrupt your custom formation during match simulation or viewing if an injury or red card occurs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "On the board expectations screen under certain circumstances, the penalty for an unhappy board was displayed with a plus sign instead of a minus.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "During matches, rookie goalkeepers did not receive the +10% control bonus.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "When preparing for a new season, the squad could change randomly under certain circumstances.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We previously arranged for the higher-ranked team to be the home team in the group stage of the national team final tournament. Unfortunately, this change also slipped into the qualification stage. In existing campaigns, this will be fixed starting from the next national team tournament.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If the player's team dropped from the second continental tournament into the third, the calendar still displayed matches from the second cup.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The \"All Footballers\" club statistics did not show players who were away on international duty at that moment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The \"Most Important Match of the Season\" achievement could be unlocked if the opponent motivated their team instead of you doing so.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The email celebrating a victory in the third continental cup was sent by the old manager instead of the club president.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If a manager has the nationality of a country from one continent but coaches a national team from another continent, some emails used the manager's continent in the tournament name for the continental championship.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some errors in the Polish text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Crash Fixes",
+     "items": [
+      {
+       "text": "The game crashed under certain settings in hotseat tournaments.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The game crashed under a rare combination of circumstances at the end of the season.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 12,
+    "balance": 4,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Previously, rookie goalkeepers could only develop into universal classes. Now, you can also train a…",
+   "keyChanges": [
+    "During matches, rookie goalkeepers did not receive the +10% control bonus",
+    "When preparing for a new season, the squad could change randomly under certain circumstances",
+    "Fixed some errors in the Polish text"
+   ],
+   "sourceIds": [
+    "steam-375530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/375530/view/1836506165552066"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-25T22:57:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-375530",
+      "checkedAt": "2026-12-15T03:24:27.834Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-25T22:57:47.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-375530",
+      "checkedAt": "2026-12-15T03:24:27.834Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-25T22:57:47.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:27.834Z"
+  },
+  {
+   "id": "football-tactics-glory-35091@major-2026-06-22",
+   "gameId": "football-tactics-glory-35091",
+   "displayName": "A little update on Friday June 19th for the World Championship DLC",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-22T15:48:00.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "[Balance] - Previously, when a footballer gained enough experience in an additional class, the Specialisation screen allowed you either to learn that class or to choose a different random ability. Over time, however, it became clear that this restriction on ability selection confused players and took the fun out of levelling up a footballer. So now, we let you either upgrade to a new class or pick any available ability you like. This way, even if a footballer has gained specialisation experience in a class you don't need, it will still benefit you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Quality of Life] - Previously, in Start in the Higher Leagues mode, manager licence tests did not appear in the Footballpedia. They will now be displayed there regardless of whether tutorial is turned on or off.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Bug Fixed] - When looking at fixtures of clubs from other continents, their tournaments used the names of tournaments from your own continent.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Crash Fixed] - The game crashed for some players when they opened the national team screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Crash Fixed] - The game crashed in specific instances when you tried to renew or sign a new contract with a club while also managing a national team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Crash Fixed] - The game crashed when attempting to buy your own youth player who couldn't fit into the squad and was sent to the transfer market as a free agent.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "[Crash Fixed] - The game crashed for some players when they opened the national team screen",
+   "keyChanges": [
+    "[Quality of Life] - Previously, in Start in the Higher Leagues mode, manager licence tests did not appear in the Footballpedia. They will…",
+    "[Bug Fixed] - When looking at fixtures of clubs from other continents, their tournaments used the names of tournaments from your own…",
+    "[Crash Fixed] - The game crashed in specific instances when you tried to renew or sign a new contract with a club while also managing a…"
+   ],
+   "sourceIds": [
+    "steam-375530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/375530/view/1835871199313344"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-22T15:48:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-375530",
+      "checkedAt": "2026-12-15T03:24:27.833Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-22T15:48:00.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-375530",
+      "checkedAt": "2026-12-15T03:24:27.833Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-22T15:48:00.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:27.833Z"
+  },
+  {
+   "id": "football-tactics-glory-35091@major-2026-06-18",
+   "gameId": "football-tactics-glory-35091",
+   "displayName": "World Championship DLC Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-18T23:23:16.000Z",
+   "notes": [
+    {
+     "title": "Fixtures in other team profiles",
+     "items": [
+      {
+       "text": "You can now open the screen of any club or national team and view their entire match history for both the current and all past seasons in the final tab. We also allow for column sorting, so you can easily view all victories or all matches against the same opponent:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Other Improvements",
+     "items": [
+      {
+       "text": "Manager skills are now tied to the SID, meaning reloading the game will no longer change the available skills.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Buttons on the Tournament Statistics screen are now arranged better across the screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved German localization texts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed minor errors in the Polish localization.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Changes",
+     "items": [
+      {
+       "text": "We changed the guaranteed specialization points footballers receive after a match based on game length. Previously, all lengths guaranteed 5 points. The new values are as follows:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "48 actions → 5 specialization points",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "60 actions → 6 specialization points",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "90 actions → 9 specialization points",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "34-year-old free agents will no longer join your club if you are from different countries.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "34-year-old free agents will no longer join your club if your league is 2+ tiers lower than their current club's league.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Previously, the freedom to choose 2 top footballers in the youth academy became available as soon as you acquired the corresponding manager skill. We have now added a youth academy level requirement. On Normal difficulty, the academy must have at least 1 star. On Hard - at least 2 stars. On Easy - there are no academy requirements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The cost of choosing 2 top footballers now depends on the youth academy level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Choosing from 3 top footballers now costs more than choosing from 2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "[Fixed Bug] - The \"Owner of Trophies\" achievement was not triggering.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[Fixed Bug] - When picking footballers for the final stage of a national team tournament, the minimum squad size restriction for the club was still active. This occasionally prevented players from selecting the footballers they wanted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[Fixed Crash] - If a player managed a national team from another continent, the game could crash at a certain point in the following season after they left the team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[Fixed Crash] - In rare circumstances, the game could crash when a match and a national team call-up coincided on the calendar.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[Fixed Crash] - In rare circumstances, the game crashed when reading statistics data for certain retired footballers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you enjoy this DLC and are pleased with the latest update - please leave a review on Steam so other players can find out if World Championship is worth playing.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "I also ask you to leave a review for the base game, because negative reviews from players who played for 20 minutes and didn't figure things out significantly lower the game's rating, meaning FTG will appear less in Steam searches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 6,
+    "balance": 9,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "Manager skills are now tied to the SID, meaning reloading the game will no longer change the available skills.",
+     "Buttons on the Tournament Statistics screen are now arranged better across the screen.",
+     "Improved German localization texts."
+    ]
+   },
+   "headline": "Manager skills are now tied to the SID, meaning reloading the game will no longer change the…",
+   "keyChanges": [
+    "34-year-old free agents will no longer join your club if you are from different countries",
+    "The cost of choosing 2 top footballers now depends on the youth academy level",
+    "Choosing from 3 top footballers now costs more than choosing from 2"
+   ],
+   "sourceIds": [
+    "steam-375530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/375530/view/1835871199305697"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-18T23:23:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-375530",
+      "checkedAt": "2026-12-15T03:24:27.831Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-18T23:23:16.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-375530",
+      "checkedAt": "2026-12-15T03:24:27.832Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-18T23:23:16.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:27.832Z"
+  }
+ ],
+ "issues": []
+}

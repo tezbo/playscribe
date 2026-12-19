@@ -1,0 +1,1593 @@
+{
+ "game": {
+  "id": "colorblend-fx-desaturation-95024",
+  "igdbId": 95024,
+  "name": "ColorBlend FX: Desaturation",
+  "cover": {
+   "imageId": "co7wqg",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7wqg.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "arp73",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/arp73.jpg"
+  },
+  "ps5Release": "2026-03-13",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "colorblend-fx-desaturation-95024@1.3.1b",
+   "gameId": "colorblend-fx-desaturation-95024",
+   "displayName": "Patch 1.3.1b",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-19T21:18:10.000Z",
+   "notes": [
+    {
+     "title": "Here's what is changed",
+     "items": [
+      {
+       "text": "In Corrupted Castle, some blockers were disabled to prevent potential softlock.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed 3 different types of soft-locks in Coolant System.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reworked physics in various locations in favor of speedrunners (The Atom Hat Hole Coolant Skip)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Removed the Green Big Slime from S.P.A.R.K. Reception, added more coins in the area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slightly changed the Slime Kill Same-color tollerance to make Slimes more forgiving.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added 2 console commands for sharing a save file with us and for loading save file edited by us for better player support, you still must contact us on Discord.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Special thanks to Mike The Spike and Kiro The Mattock for discovering those quirks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And for whoever reads this, SALE starts TOMORROW!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 1,
+    "balance": 1,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Added 2 console commands for sharing a save file with us and for loading save file edited by us for…",
+   "keyChanges": [
+    "Reworked physics in various locations in favor of speedrunners (The Atom Hat Hole Coolant Skip)",
+    "Fixed 3 different types of soft-locks in Coolant System",
+    "In Corrupted Castle, some blockers were disabled to prevent potential softlock"
+   ],
+   "sourceIds": [
+    "steam-670510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/670510/view/1830163047264750"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-19T21:18:10.000Z",
+      "verification": "official",
+      "sourceId": "steam-670510",
+      "checkedAt": "2026-12-15T03:24:22.416Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-19T21:18:10.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-670510",
+      "checkedAt": "2026-12-15T03:24:22.416Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-04-19T21:18:10.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:22.416Z"
+  },
+  {
+   "id": "colorblend-fx-desaturation-95024@1.3.0",
+   "gameId": "colorblend-fx-desaturation-95024",
+   "displayName": "Patch 1.3.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-14T04:29:05.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Increased graphics fidelity in general.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Here's what's changed",
+     "items": [
+      {
+       "text": "In (almost) all levels, added vegetation and props",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed most post-processing profiles for better look of textures.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the deiplacement mapping in the Corrupted Castle and quantum labs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved ray-tracing, environment maps and screen-space reflection effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Slightly alttered Slime AI to be more forgiving [again]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Replaced some generic sound effects with non-common ones.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optimized all scenes to not contain invisible geometry",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Seriously optimized the Corrupted Castle, we know that this was major disaster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed some sounds in the Realm Of The Souls.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Wait, invading different universes? WDYM?",
+     "items": [
+      {
+       "text": "We are celebrating both the Pi Day and Desaturation's release on PlaySt... wait, Gordon. don't...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are very proud with this release.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Some finishing words",
+     "items": [
+      {
+       "text": "Unfortunately, life isn't easy. Sometimes we start things and cancel them. Because of whatever happened with Unity's Runtime fee drama and among other things, in mid-2023after the low sales, I've decided that's the end of Desaturation. And I continued, moved on, and started a new game, Chessocracy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "However, things with the Unity drama went resolved in our favor, and actually, on a local event, Desaturation's way to the PlayStation, Nintendo and Xbox route was reopened, despite the horrible Steam launch! Because of some contracts about pricing, and the work I've done on Desaturation, and to match the pricing, I had to do whatever had to be done. This is temporary.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5",
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "And I've had some bad losses in my life, my personal Desaturation. And some complications.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Never underestimate game marketing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And protect your closest ones.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 1,
+    "balance": 1,
+    "other": 14,
+    "ps5": 1
+   },
+   "headline": "Improved ray-tracing, environment maps and screen-space reflection effects",
+   "keyChanges": [
+    "Increased graphics fidelity in general",
+    "Fixed the deiplacement mapping in the Corrupted Castle and quantum labs",
+    "In (almost) all levels, added vegetation and props"
+   ],
+   "sourceIds": [
+    "steam-670510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/670510/view/1826992588597303"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-14T04:29:05.000Z",
+      "verification": "official",
+      "sourceId": "steam-670510",
+      "checkedAt": "2026-12-15T03:24:22.415Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-14T04:29:05.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-670510",
+      "checkedAt": "2026-12-15T03:24:22.415Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-14T04:29:05.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:22.415Z"
+  },
+  {
+   "id": "colorblend-fx-desaturation-95024@post-2025-09-04",
+   "gameId": "colorblend-fx-desaturation-95024",
+   "displayName": "Some small music fixes and",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-09-04T12:58:32.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Patch 1.2.0a fixes some minor issues with audio normalization + made sure correct music plays during the Endings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Patch 1.2.0a fixes some minor issues with audio normalization + made sure correct music plays…",
+   "sourceIds": [
+    "steam-670510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/670510/view/1809869180033286"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-04T12:58:32.000Z",
+      "verification": "official",
+      "sourceId": "steam-670510",
+      "checkedAt": "2026-12-15T03:24:22.414Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:22.414Z"
+  },
+  {
+   "id": "colorblend-fx-desaturation-95024@1.2.0",
+   "gameId": "colorblend-fx-desaturation-95024",
+   "displayName": "Patch 1.2.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-09-03T17:33:47.000Z",
+   "notes": [
+    {
+     "title": "Here's what's changed",
+     "items": [
+      {
+       "text": "Fixed Library Tunnel softlock reported by chocolatecake5000",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed potential softlock in Quantum Power Area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Replaced S.P.A.R.K., Quantum, and Storage Area themes with original music tracks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Replaced common boss theme with a new track by DarksSilencer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated Tomb and Arcade Boss battle themes with new originals",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Call to Action",
+     "items": [
+      {
+       "text": "Our first year was rough. We need your help to bring Desaturation more visibility. Share it with streamers or creators you know – most players who tried it enjoyed it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Fixed Library Tunnel softlock reported by chocolatecake5000",
+   "keyChanges": [
+    "Fixed potential softlock in Quantum Power Area",
+    "Replaced S.P.A.R.K., Quantum, and Storage Area themes with original music tracks",
+    "Replaced common boss theme with a new track by DarksSilencer"
+   ],
+   "sourceIds": [
+    "steam-670510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/670510/view/1809869180006972"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-03T17:33:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-670510",
+      "checkedAt": "2026-12-15T03:24:22.413Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:22.413Z"
+  },
+  {
+   "id": "colorblend-fx-desaturation-95024@1.1.9e",
+   "gameId": "colorblend-fx-desaturation-95024",
+   "displayName": "Patch 1.1.9e",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-05-21T18:16:04.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello Splatians. This is a small hotfix.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Here's what is changed",
+     "items": [
+      {
+       "text": "In the Corrupted Castle, in the last room before entering the Ceremony Hall, if you are in a fight with the enemy and backtrack a little bit, and touch certain Holo-force-field wall, you can get saved in a very bad place, ending with, yes, the true reason for an emergency hotfix.... another softlock...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Again found by a streamer. Thank you, @Retr0_k",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Again found by a streamer. Thank you, @Retr0_k",
+   "sourceIds": [
+    "steam-670510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/670510/view/1800357164381669"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-05-21T18:16:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-670510",
+      "checkedAt": "2026-12-15T03:24:22.411Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:22.411Z"
+  },
+  {
+   "id": "colorblend-fx-desaturation-95024@1.1.9d",
+   "gameId": "colorblend-fx-desaturation-95024",
+   "displayName": "Patch 1.1.9d",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-05-09T22:10:42.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed a glitch where entering the final room to get the good ending does not show an ending.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed a glitch where entering the final room to get the good ending does not show an ending",
+   "sourceIds": [
+    "steam-670510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/670510/view/1799088287877970"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-05-09T22:10:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-670510",
+      "checkedAt": "2026-12-15T03:24:22.409Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:22.409Z"
+  },
+  {
+   "id": "colorblend-fx-desaturation-95024@1.1.9c",
+   "gameId": "colorblend-fx-desaturation-95024",
+   "displayName": "Patch 1.1.9c",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-05-08T14:22:32.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fix small glitch in The Mansion",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fix small glitch in The Mansion",
+   "sourceIds": [
+    "steam-670510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/670510/view/1799088287834388"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-05-08T14:22:32.000Z",
+      "verification": "official",
+      "sourceId": "steam-670510",
+      "checkedAt": "2026-12-15T03:24:22.408Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:22.408Z"
+  },
+  {
+   "id": "colorblend-fx-desaturation-95024@1.1.9",
+   "gameId": "colorblend-fx-desaturation-95024",
+   "displayName": "Patch 1.1.9",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-04-28T00:47:47.000Z",
+   "notes": [
+    {
+     "title": "Here's what's new & changed",
+     "items": [
+      {
+       "text": "Viscosity & Splattering - barrel bug fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Lord Ashen will never remove colored strips from itself during a specific battle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Rainbow Crystal of Essence can now double-hit Lord Ashen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removed some enemy souls in the second area of Soul Realm",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed some bugs of the JRPG Battle System (again)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removed a slime with Black Crystal protection in the Soul realm.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Changed how the paint looks at some surfaces.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "For those who actually read patch notes",
+     "items": [
+      {
+       "text": "We love you! If you love Desaturation, tell your friends about it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 7,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "Viscosity & Splattering - barrel bug fixed.",
+     "Lord Ashen will never remove colored strips from itself during a specific battle",
+     "The Rainbow Crystal of Essence can now double-hit Lord Ashen."
+    ]
+   },
+   "headline": "Viscosity & Splattering - barrel bug fixed",
+   "keyChanges": [
+    "Lord Ashen will never remove colored strips from itself during a specific battle",
+    "The Rainbow Crystal of Essence can now double-hit Lord Ashen",
+    "Removed some enemy souls in the second area of Soul Realm"
+   ],
+   "sourceIds": [
+    "steam-670510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/670510/view/1797820624572682"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-04-28T00:47:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-670510",
+      "checkedAt": "2026-12-15T03:24:22.407Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:22.407Z"
+  },
+  {
+   "id": "colorblend-fx-desaturation-95024@1.1.8",
+   "gameId": "colorblend-fx-desaturation-95024",
+   "displayName": "Patch 1.1.8",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-03-04T12:13:41.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "This patch fixes multiple issues found by community members. Kudos to tajskiKoks for the most important fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In the Abandoned Mineshaft a barrel can get saved right on the moment when it explodes, bypassing softlock detection mechanism for this specific barrel. Now, the game will ignore any explosions that happen during load, the barrel will still explode, but the Splatian won't be harmed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "While wearing the Atom Hat, you can end up softlocked in the Control Area. It's now possible to exit this area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some small issues related to input handling was fixed and some performance optimizations done in various places.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "While wearing the Atom Hat, you can end up softlocked in the Control Area. It's now possible to…",
+   "keyChanges": [
+    "Some small issues related to input handling was fixed and some performance optimizations done in various places",
+    "In the Abandoned Mineshaft a barrel can get saved right on the moment when it explodes, bypassing softlock detection mechanism for this…"
+   ],
+   "sourceIds": [
+    "steam-670510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/670510/view/1792751526170838"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-03-04T12:13:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-670510",
+      "checkedAt": "2026-12-15T03:24:22.406Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:22.406Z"
+  },
+  {
+   "id": "colorblend-fx-desaturation-95024@1.1.7",
+   "gameId": "colorblend-fx-desaturation-95024",
+   "displayName": "Patch 1.1.7",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-09-25T03:05:50.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Minor fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed misplaced spawn point in The Mansion => Kofin's Farm",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a glitch where you get wrongly spawned when exiting the Farm Cave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed misplaced spawn point in The Mansion => Kofin's Farm",
+   "keyChanges": [
+    "Fixed a glitch where you get wrongly spawned when exiting the Farm Cave"
+   ],
+   "sourceIds": [
+    "steam-670510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/670510/view/6339469370176818881"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-09-25T03:05:50.000Z",
+      "verification": "official",
+      "sourceId": "steam-670510",
+      "checkedAt": "2026-12-15T03:24:22.405Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:22.406Z"
+  },
+  {
+   "id": "colorblend-fx-desaturation-95024@1.1.6",
+   "gameId": "colorblend-fx-desaturation-95024",
+   "displayName": "Patch 1.1.6",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-09-23T06:02:39.000Z",
+   "notes": [
+    {
+     "title": "Here's everything that is changed in this build",
+     "items": [
+      {
+       "text": "Fixed Splatron's Workshop Arcade crash",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Changed how the paints look everywhere",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed most graphical flickering when transparent objects are painted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bugs in a secret First Person Challenge mode, accessible by naming him in a special way.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed all glass rendering issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Seriously optimized the Corrupted Castle! It will now run much smoothly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed getting the Super Secret Ending if you never flipped that switch 100 times.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Many more important and polishing fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 5,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Fixed Splatron's Workshop Arcade crash",
+   "keyChanges": [
+    "Fixed most graphical flickering when transparent objects are painted",
+    "Fixed bugs in a secret First Person Challenge mode, accessible by naming him in a special way",
+    "Fixed all glass rendering issues"
+   ],
+   "sourceIds": [
+    "steam-670510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/670510/view/6341720536516152522"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-09-23T06:02:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-670510",
+      "checkedAt": "2026-12-15T03:24:22.405Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:22.405Z"
+  },
+  {
+   "id": "colorblend-fx-desaturation-95024@1.1.5",
+   "gameId": "colorblend-fx-desaturation-95024",
+   "displayName": "Patch 1.1.5",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-07-20T22:17:02.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "This small patch fixes a red screen issue when using The Colorizator.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "(You actually pressed number keys on your keyboard to trigger this)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-670510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/670510/view/5969041959973458975"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-20T22:17:02.000Z",
+      "verification": "official",
+      "sourceId": "steam-670510",
+      "checkedAt": "2026-12-15T03:24:22.404Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:22.404Z"
+  },
+  {
+   "id": "colorblend-fx-desaturation-95024@1.1.4",
+   "gameId": "colorblend-fx-desaturation-95024",
+   "displayName": "Patch 1.1.4",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-07-10T02:42:09.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "This small patch fixes a bug in Modular Factory Area where the SecureScan Cores don't start dropping when the power is on.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-670510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/670510/view/5842939267355339375"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-10T02:42:09.000Z",
+      "verification": "official",
+      "sourceId": "steam-670510",
+      "checkedAt": "2026-12-15T03:24:22.403Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:22.403Z"
+  },
+  {
+   "id": "colorblend-fx-desaturation-95024@1.1.3",
+   "gameId": "colorblend-fx-desaturation-95024",
+   "displayName": "Patch 1.1.3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-06-09T12:41:56.000Z",
+   "notes": [
+    {
+     "title": "This small patch only fixes one thing",
+     "items": [
+      {
+       "text": "In the Soul Realm JRPG Final Boss Battle, the \"Entanglement\" action happens immediately when triggered, but still after Lord Ashen Turn 7.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you enter the battle and immediately use the cultist book, it's guaranteed that the Entanglement will happen after turn 7, making the final battle consistent!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "In the Soul Realm JRPG Final Boss Battle, the \"Entanglement\" action happens immediately when…",
+   "keyChanges": [
+    "If you enter the battle and immediately use the cultist book, it's guaranteed that the Entanglement will happen after turn 7, making the…"
+   ],
+   "sourceIds": [
+    "steam-670510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/670510/view/5746109972559724936"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-09T12:41:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-670510",
+      "checkedAt": "2026-12-15T03:24:22.403Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:22.403Z"
+  },
+  {
+   "id": "colorblend-fx-desaturation-95024@1.1.2",
+   "gameId": "colorblend-fx-desaturation-95024",
+   "displayName": "Patch 1.1.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-06-06T15:47:10.000Z",
+   "notes": [
+    {
+     "title": "Here's what's new & changed",
+     "items": [
+      {
+       "text": "The Super Secret Ending is now easier to discover!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Getting any of the 3 endings will now return you to the Temple prior the Final Battle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Carefully checked the Alex Taylor Secret Quest (Library & quantum MFA)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Made many fixes to \"Amnesia\" chain, especially in the Soul Realm",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removed the first Red Soul in the Soul Realm Entrance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Slightly nerfed the souls in Soul Realm Pool Table",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removed some enemy souls in the Soul Realm Maze",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed some bugs of the JRPG Battle System",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added some strong hints during the Final Phase of the JRPG Final Battle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed many dialogue issues in the Chinese translation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "For those who actually read patch notes",
+     "items": [
+      {
+       "text": "Library - Atom Hat - Ceremony Hall - MFA Switch - Relics - SlimRemote",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 10,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "The Super Secret Ending is now easier to discover!",
+     "Getting any of the 3 endings will now return you to the Temple prior the Final Battle",
+     "Carefully checked the Alex Taylor Secret Quest (Library & quantum MFA)"
+    ]
+   },
+   "headline": "The Super Secret Ending is now easier to discover!",
+   "keyChanges": [
+    "Getting any of the 3 endings will now return you to the Temple prior the Final Battle",
+    "Carefully checked the Alex Taylor Secret Quest (Library & quantum MFA)",
+    "Made many fixes to \"Amnesia\" chain, especially in the Soul Realm"
+   ],
+   "sourceIds": [
+    "steam-670510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/670510/view/5746109972549256903"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-06T15:47:10.000Z",
+      "verification": "official",
+      "sourceId": "steam-670510",
+      "checkedAt": "2026-12-15T03:24:22.402Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:22.402Z"
+  },
+  {
+   "id": "colorblend-fx-desaturation-95024@1.1.1",
+   "gameId": "colorblend-fx-desaturation-95024",
+   "displayName": "Patch 1.1.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-05-27T17:47:23.000Z",
+   "notes": [
+    {
+     "title": "Here's what's new & changed",
+     "items": [
+      {
+       "text": "Fixed some glitches related to DemonWare behavior",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Made the SlimRemote Equip button in the briefcase screen actually work",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed the display in Current & Information",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a cable in Current & Information to hint more about that puzzle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed minor bug in the Realm of the souls.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed a shader that was causing some issues on Steam Deck.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "ADDED Simplified Chinese community localization to the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Note for AMD Radeon users. A MAJOR issue have been identified caused by third party overlays and the AMD Adrenaline overlay on some systems.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "If you have a high-end gaming system and Desaturation lags, please attempt to disable Discord's overlay and AMD Adrenaline's overlay. This may improve your performance. We don't have access to a system where this slowdown occurs with Desaturation, but some people reported that these fixes work! Try updating your drivers and closing software that may interfere with the game.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "Fixed some glitches related to DemonWare behavior",
+     "Made the SlimRemote Equip button in the briefcase screen actually work",
+     "Fixed the display in Current & Information"
+    ]
+   },
+   "headline": "Fixed some glitches related to DemonWare behavior",
+   "keyChanges": [
+    "Fixed the display in Current & Information",
+    "Added a cable in Current & Information to hint more about that puzzle",
+    "Fixed minor bug in the Realm of the souls"
+   ],
+   "sourceIds": [
+    "steam-670510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/670510/view/5741605105622531624"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-05-27T17:47:23.000Z",
+      "verification": "official",
+      "sourceId": "steam-670510",
+      "checkedAt": "2026-12-15T03:24:22.401Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:22.401Z"
+  },
+  {
+   "id": "colorblend-fx-desaturation-95024@1.0.9",
+   "gameId": "colorblend-fx-desaturation-95024",
+   "displayName": "Patch 1.0.9",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-05-14T14:00:53.000Z",
+   "notes": [
+    {
+     "title": "Here's what's changed",
+     "items": [
+      {
+       "text": "New mechanic: S.L.I.M.E. will not kill you if some of your colors match theirs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Power Generator in S.P.A.R.K. is now cycling its colors to keep being a challenge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added overlays to the map for the pipeline, crystals and relic quests when you unlock them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Barrels now actually have rolling sound and collision sound.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Moving platforms also have sound effects when they are moving.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed environmental sounds in most levels, especially underground.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Eaden's Store Item Slots becoming non-interractable after being cancelled",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Status screen unlocks earlier",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added missing collision in Modular Factory Area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added extra cables to Copper Tunnel and Dwellings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed achievements: Splatterhouse, Water Cooler, Power On, Crystals Of Essence",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Laser traps in Dwellings will now visibly break when activated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed potential soft-locks in some places.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Call To Action",
+     "items": [
+      {
+       "text": "Feel free to share the game with streamers and content creators you know!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We need your help to make Desaturation successful.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Community Translation Initiative",
+     "items": [
+      {
+       "text": "There is a community localization initiative ongoing in our Discord server.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "That's it, thanks for being part of Splatland and helping shut-down the horrible Desaturation project.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 4,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "New mechanic: S.L.I.M.E. will not kill you if some of your colors match theirs",
+   "keyChanges": [
+    "Added overlays to the map for the pipeline, crystals and relic quests when you unlock them",
+    "Added missing collision in Modular Factory Area",
+    "Added extra cables to Copper Tunnel and Dwellings"
+   ],
+   "sourceIds": [
+    "steam-670510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/670510/view/5768625435413963727"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-05-14T14:00:53.000Z",
+      "verification": "official",
+      "sourceId": "steam-670510",
+      "checkedAt": "2026-12-15T03:24:22.399Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:22.399Z"
+  }
+ ],
+ "issues": []
+}

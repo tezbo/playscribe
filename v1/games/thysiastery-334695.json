@@ -1,0 +1,2436 @@
+{
+ "game": {
+  "id": "thysiastery-334695",
+  "igdbId": 334695,
+  "name": "Thysiastery",
+  "cover": {
+   "imageId": "co9k5i",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9k5i.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar5ju8",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar5ju8.jpg"
+  },
+  "ps5Release": "2026-12-03",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "thysiastery-334695@1.2.13",
+   "gameId": "thysiastery-334695",
+   "displayName": "Hotfix 1.2.13",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-29T15:44:27.000Z",
+   "notes": [
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed a dungeon generation error.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some difficulty modifiers not being accessible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a typo.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed a dungeon generation error",
+   "keyChanges": [
+    "Fixed some difficulty modifiers not being accessible"
+   ],
+   "sourceIds": [
+    "steam-3140180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3140180/view/1847920302235285"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-29T15:44:27.000Z",
+      "verification": "official",
+      "sourceId": "steam-3140180",
+      "checkedAt": "2026-12-15T03:24:51.503Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:51.503Z"
+  },
+  {
+   "id": "thysiastery-334695@1.2.12",
+   "gameId": "thysiastery-334695",
+   "displayName": "Hotfix 1.2.12",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-23T10:30:50.000Z",
+   "notes": [
+    {
+     "title": "Hotfix v1.2.12 is live!",
+     "items": [
+      {
+       "text": "This patch is focused on dungeon generation stability. There are some new dungeon pieces and the spawn rates of events have been adjusted. That means saves from previous versions will get a new dungeon and are teleported back to the start of that stratum. No acquired items or skills are lost.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Dungeon generation stability changes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Joker 7's last free hit scales correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Paths from events rank up correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that locks combat up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Dungeon generation stability changes",
+   "keyChanges": [
+    "Joker 7's last free hit scales correctly",
+    "Paths from events rank up correctly",
+    "Fixed a bug that locks combat up"
+   ],
+   "sourceIds": [
+    "steam-3140180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3140180/view/1844751498218031"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-23T10:30:50.000Z",
+      "verification": "official",
+      "sourceId": "steam-3140180",
+      "checkedAt": "2026-12-15T03:24:51.502Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:51.502Z"
+  },
+  {
+   "id": "thysiastery-334695@1.2.11",
+   "gameId": "thysiastery-334695",
+   "displayName": "Hotfix 1.2.11",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-18T09:50:23.000Z",
+   "notes": [
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed loading of the new paths given in an event",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed custom UI button rebinds not loading on game start",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed monsters turning invisible",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed music change after a party wipe",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that locks combat up",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 5,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed loading of the new paths given in an event",
+   "keyChanges": [
+    "Fixed monsters turning invisible",
+    "Fixed music change after a party wipe",
+    "Fixed a bug that locks combat up"
+   ],
+   "sourceIds": [
+    "steam-3140180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3140180/view/1844115010494272"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-18T09:50:23.000Z",
+      "verification": "official",
+      "sourceId": "steam-3140180",
+      "checkedAt": "2026-12-15T03:24:51.499Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:51.499Z"
+  },
+  {
+   "id": "thysiastery-334695@major-2026-09-11",
+   "gameId": "thysiastery-334695",
+   "displayName": "The final Free update for THYSIASTERY is here!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-11T17:04:58.000Z",
+   "notes": [
+    {
+     "title": "Monsters",
+     "items": [
+      {
+       "text": "A new variant boss added to the Third Stratum, that may appear instead of the usual boss.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The strength of some monsters has been adjusted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Skills",
+     "items": [
+      {
+       "text": "Added 10 new skills, including passive and active ones.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Some examples include",
+     "items": [
+      {
+       "text": "Trisagion (Active): High-level elemental skill that unleashes a conflux of three elements, dealing fire, ice and electricity damage to all targets in a tile in quick succession.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Paindrinker (Passive): Taking damage grants chance to restore TP, regain spent Focus or gain positive status condition.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Guardian (Stance): While active, reduces damage taken, reduces damage dealt, and increases the likelihood of being targeted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ailment Nullifier (Active): A way to preemptively cancel harmful status conditions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "With these new skills, we now have 320 skills in the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Events",
+     "items": [
+      {
+       "text": "Two new unique events have been added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Commune with the voices of legends long past and experience a chance encounter with an enigmatic magi.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Added 2 new consumables",
+     "items": [
+      {
+       "text": "Warped Crystal: A spatially unstable crystal that, when used, teleports the party to a random spot within a set range.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Elemental Nullifier: Generates an anti-elemental field on all allies, which nullifies the next instance of fire, ice or electricity damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Mouse Movement",
+     "items": [
+      {
+       "text": "Settings now include an option for simplified Mouse Movement, making the game fully playable with just the mouse. Left‑click to move forward and rotate. Right‑click to strafe or move backward.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Try it out and tell us how it feels once you’ve had time to get used to the system.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Looping Dungeon",
+     "items": [
+      {
+       "text": "Depending on how well your run went, you might encounter an option to continue...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Tuning, Polish and Quality of Life",
+     "items": [
+      {
+       "text": "Added unique combat music for the second Stratum.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Overall gameplay improvement based on player feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Early tier elemental magic values have been buffed and adjusted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Allies now advance skill learning during rest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Biblos should be slightly stronger.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Achievement for full skill book completion has been set to 315 for some leeway for skills that are very very rare.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Damage popups now display a symbol for the damage type dealt.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added some skills to the character creator.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "A variety of bugs have been fixed with your help! Thank you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Current Known Issues",
+     "items": [
+      {
+       "text": "Rarely some passive skills (stances) may stop working. If you encounter this, reloading the game usually resolves the issue. We are still investigating the issue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It's been quite a journey since THYSIASTERY released in March (6 months already!?). We never could have imagined how many of you would discover strange skill combinations, unexpectedly broken builds and make the game your own.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We're very grateful to everyone who has stepped into this weird world with us. Thank you for your continuous support, feedback and experimentation/breaking of things since the launch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Everyone at DIRGA",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 0,
+    "balance": 9,
+    "other": 14,
+    "ps5": 0
+   },
+   "headline": "Added 10 new skills, including passive and active ones",
+   "keyChanges": [
+    "Warped Crystal: A spatially unstable crystal that, when used, teleports the party to a random spot within a set range",
+    "Elemental Nullifier: Generates an anti-elemental field on all allies, which nullifies the next instance of fire, ice or electricity damage",
+    "Added unique combat music for the second Stratum"
+   ],
+   "sourceIds": [
+    "steam-3140180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3140180/view/1843481262695943"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-11T17:04:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-3140180",
+      "checkedAt": "2026-12-15T03:24:51.498Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:51.498Z"
+  },
+  {
+   "id": "thysiastery-334695@1.1.16",
+   "gameId": "thysiastery-334695",
+   "displayName": "Hotfix 1.1.16",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-26T13:36:36.000Z",
+   "notes": [
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue in the final boss encounter where one of the pillars was not functioning correctly. The related achievement can now be earned, and the boss will fight at full strength.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue in the final boss encounter where one of the pillars was not functioning correctly…",
+   "sourceIds": [
+    "steam-3140180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3140180/view/1836506165553991"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-26T13:36:36.000Z",
+      "verification": "official",
+      "sourceId": "steam-3140180",
+      "checkedAt": "2026-12-15T03:24:51.497Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:51.497Z"
+  },
+  {
+   "id": "thysiastery-334695@1.1.15",
+   "gameId": "thysiastery-334695",
+   "displayName": "Hotfix 1.1.15",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-25T11:42:58.000Z",
+   "notes": [
+    {
+     "title": "Hotfix v1.1.15 is live!",
+     "items": [
+      {
+       "text": "This is a minimal patch for game stability while we continue work on version 1.2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Passives and Stances should no longer stop functioning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some minor localization issues have been corrected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Passives and Stances should no longer stop functioning",
+   "keyChanges": [
+    "Some minor localization issues have been corrected"
+   ],
+   "sourceIds": [
+    "steam-3140180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3140180/view/1836506165548992"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-25T11:42:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-3140180",
+      "checkedAt": "2026-12-15T03:24:51.496Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:51.497Z"
+  },
+  {
+   "id": "thysiastery-334695@1.1.14",
+   "gameId": "thysiastery-334695",
+   "displayName": "Hotfix 1.1.14",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-15T12:03:00.000Z",
+   "notes": [
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Improved performance a little.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed new camp event trigger conditions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed third stratum Sealed Door event spawning. Saves from third stratum will regenerate the whole map on load and teleport player party to the camp.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some Sealed Door line of sight issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed wound resets on descending.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some number popup inaccuracies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug when forgetting a custom character's path skill (characters created in the previous version still have this problem).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed martial artist bonus applying to too many things.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Balance Changes",
+     "items": [
+      {
+       "text": "Grudge and Scorn were adjusted to their intended tiers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added and modified some character creation path options.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Forgetting a path skill also gives back a tiny amount of AP.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added items to Wandering Merchant's possible offers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 8,
+    "balance": 4,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Grudge and Scorn were adjusted to their intended tiers",
+   "keyChanges": [
+    "Added and modified some character creation path options",
+    "Forgetting a path skill also gives back a tiny amount of AP",
+    "Added items to Wandering Merchant's possible offers"
+   ],
+   "sourceIds": [
+    "steam-3140180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3140180/view/1835236783570016"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-15T12:03:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-3140180",
+      "checkedAt": "2026-12-15T03:24:51.496Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:51.496Z"
+  },
+  {
+   "id": "thysiastery-334695@1.1",
+   "gameId": "thysiastery-334695",
+   "displayName": "Update 1.1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-11T11:03:41.000Z",
+   "notes": [
+    {
+     "title": "Difficulty Modifiers",
+     "items": [
+      {
+       "text": "There are 3 new difficulty modifiers to help players customize their experience further",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Ever-Expanding: adds an additional floor to each stratum and slightly reduces gained experience. Unlocked after 3 total wins. Will be unlocked retroactively if conditions are met.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "No Monster Criticals: Monsters cannot deal critical strikes. Automatically unlocked, applies negative difficulty rank multiplier if enabled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "No Turn Limit: Exceeding the stratum time limit has no consequences. Automatically unlocked, applies negative difficulty rank multiplier if enabled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Skills",
+     "items": [
+      {
+       "text": "Added a number of skills, including passive and active ones. Some are upgraded versions of existing ones and can only be obtained through skill development.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Some examples include",
+     "items": [
+      {
+       "text": "Blood Ammo: Allows firing even with no ammo remaining, consuming HP instead.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Caustic Deluge: high-tier poison cleave spell with a chance to inflict poison and corrosion.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Karmic Flow: Stance. While active, damage dealt is reduced, and a small percentage of that damage heals the ally with the lowest HP.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And there are more than 20 other skills in this update for players to create more varied builds across runs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Monsters",
+     "items": [
+      {
+       "text": "A new variant boss added to the First Stratum, that may appear instead of the usual boss.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added 10 new monsters, scattered at various stratums.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Items",
+     "items": [
+      {
+       "text": "Added 10 new equipment items and 2 consumables, including a hammer that triggers an explosion with every hit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "A New Unique Ally!",
+     "items": [
+      {
+       "text": "A new unique ally can appear at the camp!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "4B 4E 4F 57 4C 45 44 47 45",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "52 45 43 4F 52 44 45 52 00",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Events",
+     "items": [
+      {
+       "text": "Two new events have been added. An alternative to Locked Chest that relies more on intelligence, as well as an event that may occur in late game if the players are having a tough run.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Music",
+     "items": [
+      {
+       "text": "Added an ending track and a track that plays after defeating the boss of a stratum.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added and polished several sound effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Achievements",
+     "items": [
+      {
+       "text": "12 new achievements have been added. Some of these are unlocked retroactively if players meet the requirements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Stat Screen",
+     "items": [
+      {
+       "text": "Logbook now includes a Statistics page where you can find information about your runs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some of these statistics were tracked before 1.1, while some, like the lowest turn count were not.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Tuning, Polish and Quality of Life",
+     "items": [
+      {
+       "text": "Some item and skill descriptions have been updated to be more informative.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Overall gameplay improvement based on player feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "In combat movement: Movement logic has been simplified and move can be used in combat through a skill button.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Player party moves after the movement speed duration has passed. If a monster moves to block the players movement, there will be no time wasted and the movement is interrupted from that point. Enter/exit combat will not take time anymore.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "There should be less need to wait for monsters to approach now and kiting away from monsters is more dangerous.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Some skills have had their tier reduced or increased and some skills have had numerical or behavioral adjustments. For example, skills that were triggered on their users killing blow now trigger on all adjacent deaths. Railgun now requires ammunition, but has been buffed to compensate, boasting lower turn delay, higher damage and critical rate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Most skills were given visual and audio tweaks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Some monsters have been adjusted, such as third stratum boss and the final boss.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Current Known Issues",
+     "items": [
+      {
+       "text": "A few of the new statuses may not have their tooltips properly yet localized in some languages. We apologize for this and are currently working on these and will patch them as soon as we can.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rarely some passive skills (stances) may stop working. If you encounter this, reloading the game usually resolves the issue. We are still investigating the issue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-DIRGA",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 8,
+    "fixed": 0,
+    "balance": 12,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "Added 10 new monsters, scattered at various stratums",
+   "keyChanges": [
+    "A new unique ally can appear at the camp!",
+    "Added an ending track and a track that plays after defeating the boss of a stratum",
+    "Added and polished several sound effects"
+   ],
+   "sourceIds": [
+    "steam-3140180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3140180/view/1835236783559995"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-11T11:03:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-3140180",
+      "checkedAt": "2026-12-15T03:24:51.495Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:51.495Z"
+  },
+  {
+   "id": "thysiastery-334695@1.0.20",
+   "gameId": "thysiastery-334695",
+   "displayName": "Patch 1.0.20",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-22T10:10:15.000Z",
+   "notes": [
+    {
+     "title": "Patch v1.0.20 is live!",
+     "items": [
+      {
+       "text": "This patch focuses on simplifying gun and consumable scaling, along with adjustments to healing. More drastic balance changes are planned for the upcoming 1.1.0 content update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Let us know how the guns feel after these changes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Balance Changes",
+     "items": [
+      {
+       "text": "Qiling spends less time buffing itself and more time hitting the player party.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cath Palug's health has been increased, but its high damage combo in long fights has been toned down.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Removed Stunning Strike from MELCHIOR.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Forest Wolves action speed needed a nerf.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Punishment now deals a small amount of damage in addition to moving the party.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted how many Advancement Points recruited allies start with.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Martial Artist, Mageblade and Commander now have Dexterity-scaling variants.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the loot tables for many monsters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the damage and scaling of damaging throwable consumables.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the damage and scaling of all guns.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Energy Drain now has a range of 1 and requires some Intelligence investment to be effective. It remains powerful, but this should introduce some risk into using it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Minor Mass Heal was nerfed slightly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "All healing stances were buffed to get them closer towards the power level of Minor Mass Heal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Lesser Regeneration and Mass Lesser Regeneration heal a little bit more.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced the tier of Awaken by one so it is cheaper to learn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed some dialog formatting issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a Berserking targeting issue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where you could get stuck in the intro.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added larger deadzones for UI navigation to avoid stick drift problems from faulty controllers. If some players still have issues with unintended navigation, check that you don't have any odd input devices enabled (virtual or not).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Now if map generation during save loading fails, new events are spawned and the loaded ones can't block the passage forward anymore. This seems to be very rare, so if you notice it happening, we would love to see your player.log file.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 5,
+    "balance": 15,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Qiling spends less time buffing itself and more time hitting the player party",
+   "keyChanges": [
+    "Removed Stunning Strike from MELCHIOR",
+    "Forest Wolves action speed needed a nerf",
+    "Punishment now deals a small amount of damage in addition to moving the party"
+   ],
+   "sourceIds": [
+    "steam-3140180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3140180/view/1830797770230244"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-22T10:10:15.000Z",
+      "verification": "official",
+      "sourceId": "steam-3140180",
+      "checkedAt": "2026-12-15T03:24:51.493Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:51.493Z"
+  },
+  {
+   "id": "thysiastery-334695@1.0.19",
+   "gameId": "thysiastery-334695",
+   "displayName": "Hotfix 1.0.19",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-08T08:57:27.000Z",
+   "notes": [
+    {
+     "title": "Hotfix v1.0.19 is live!",
+     "items": [
+      {
+       "text": "Our recent dungeon generation overhaul affected how often many events spawn. This small update adjusts those spawn rates and fixes a few issues that slipped through.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed several issues with the dungeon generator.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Balanced event spawn weights.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a trading bug.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed doors not working properly after loading.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Balance Changes",
+     "items": [
+      {
+       "text": "Counter no longer works against ranged attacks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "More consumable items now stack in the inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Custom characters start without default starting items.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 3,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Counter no longer works against ranged attacks",
+   "keyChanges": [
+    "More consumable items now stack in the inventory",
+    "Custom characters start without default starting items",
+    "Fixed several issues with the dungeon generator"
+   ],
+   "sourceIds": [
+    "steam-3140180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3140180/view/1829528821303610"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-08T08:57:27.000Z",
+      "verification": "official",
+      "sourceId": "steam-3140180",
+      "checkedAt": "2026-12-15T03:24:51.492Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:51.492Z"
+  },
+  {
+   "id": "thysiastery-334695@1.0.18",
+   "gameId": "thysiastery-334695",
+   "displayName": "Patch 1.0.18",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-02T16:15:04.000Z",
+   "notes": [
+    {
+     "title": "Patch v1.0.18 is live!",
+     "items": [
+      {
+       "text": "Some of the most enthusiastic players should have already unlocked every achievement, but a few sneaky monsters were still haunting the bestiary. These have now been removed, and opening the bestiary should unlock the achievement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Unless anything unexpected comes up, the next patch will focus on game balance, tuning some of the more degenerate strategies and improving how enemies scale with higher difficulty modifiers. Development will also shift toward creating new content for the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Saves from previous versions are teleported to the camp of the Stratum they were saved in.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Dungeon generation has gone through an optimization and stability pass. The way forward should no longer be blocked by a secret wall.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Achievements that were previously bugged have been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Allies will no longer be hit by Area-of-Effect attacks while benched.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Confusion status condition localization and behavior.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Steamdeck menu navigation.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Dead allies will no longer haunt camp rest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Text tags will no longer appear in event dialogs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed harvester loading when time has run out.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed unique allies regaining skills on load.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Custom allies can no longer be sneaked into a game already in progress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Balance Changes",
+     "items": [
+      {
+       "text": "The Doomed status condition can now be dispelled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cultist Husks now have an additional attack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reworked where and how many open chests spawn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted some loot drop tables.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "A small buff to the final boss.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Kiting harvesters should now be slightly harder.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted skill development.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 9,
+    "balance": 7,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "The Doomed status condition can now be dispelled",
+   "keyChanges": [
+    "Cultist Husks now have an additional attack",
+    "Reworked where and how many open chests spawn",
+    "Adjusted some loot drop tables"
+   ],
+   "sourceIds": [
+    "steam-3140180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3140180/view/1828894815557960"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-02T16:15:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-3140180",
+      "checkedAt": "2026-12-15T03:24:51.492Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:51.492Z"
+  },
+  {
+   "id": "thysiastery-334695@1.0.17",
+   "gameId": "thysiastery-334695",
+   "displayName": "Hotfix 1.0.17",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-18T18:20:34.000Z",
+   "notes": [
+    {
+     "title": "Patch v1.0.17 is live!",
+     "items": [
+      {
+       "text": "Dungeon generation fix is finally here!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Saves from previous versions are teleported to the camp of the Stratum they were saved in.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Some fixes to map generation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed pixel size of the Russian small header font",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Krav's path saving",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Tuned winning screen texts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Juggernaut/Ephemeral",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Analyze popup window should not close immediately after opening anymore",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ein Sof TP cost fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Godscourge Venom",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Other Changes",
+     "items": [
+      {
+       "text": "Combat remembers if you pressed Unfocus with Combat Autofocus enabled",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bestiary added to the Help menu (default hotkey H/Select(gamepad)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added additional rotation inputs to the key rebinding menu which only work Out of Combat. They are called Rotate left 2 and Rotate right 2. They allow gamepads to finally use D-pad for rotations and action selections in combat. You can unbind keys in the rebind menu with ESC/Start(gamepad).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Wait and Defend hotkeys (T and G by default)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Changes",
+     "items": [
+      {
+       "text": "Buffed Restoration",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Unarmed now deals some damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Buffed Marching Orders",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted how sleep behaves on monsters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Nerfed the starting stat values of Thug/Warrior/Hexer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Buffed the starting stat values of Healer/Scout",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "Steamdeck D-pad seems to not navigate menu items with recommended steam input settings",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Some stances and passives may not always register properly. Reloading should fix the issue. We are looking into why this can happen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Second stratum may generate two wells still, but only one may be used.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A necessary path for progression may be blocked by secret wall. We are investigating this. This is unrelated to other generation issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 8,
+    "balance": 6,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "Added Wait and Defend hotkeys (T and G by default)",
+   "keyChanges": [
+    "Unarmed now deals some damage",
+    "Adjusted how sleep behaves on monsters",
+    "Nerfed the starting stat values of Thug/Warrior/Hexer"
+   ],
+   "sourceIds": [
+    "steam-3140180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3140180/view/1827626365751114"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-18T18:20:34.000Z",
+      "verification": "official",
+      "sourceId": "steam-3140180",
+      "checkedAt": "2026-12-15T03:24:51.490Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:51.490Z"
+  },
+  {
+   "id": "thysiastery-334695@1.0.16",
+   "gameId": "thysiastery-334695",
+   "displayName": "Hotfix 1.0.16",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-14T15:18:05.000Z",
+   "notes": [
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed another mistake in player logbook saving",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some key rebinding menu polish",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Other Changes",
+     "items": [
+      {
+       "text": "Characters base stats are shown in the character sheet when below their base values",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "The entrance of 3-2 has a chance of being a dead end",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There is a small chance the path forward may be behind a secret wall",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Two healing events can spawn, but only one will be usable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Fixed another mistake in player logbook saving",
+   "keyChanges": [
+    "Characters base stats are shown in the character sheet when below their base values",
+    "The entrance of 3-2 has a chance of being a dead end",
+    "There is a small chance the path forward may be behind a secret wall"
+   ],
+   "sourceIds": [
+    "steam-3140180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3140180/view/1826992588598024"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-14T15:18:05.000Z",
+      "verification": "official",
+      "sourceId": "steam-3140180",
+      "checkedAt": "2026-12-15T03:24:51.489Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:51.489Z"
+  },
+  {
+   "id": "thysiastery-334695@1.0.15",
+   "gameId": "thysiastery-334695",
+   "displayName": "Hotfix 1.0.15",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-14T00:06:19.000Z",
+   "notes": [
+    {
+     "title": "Patch v1.0.15 is live!",
+     "items": [
+      {
+       "text": "We discovered an issue with our stat-tracking system that unfortunately reset progress for player logbook, bestiary and run statistics.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We're deeply sorry for this setback. The underlying problem should now be resolved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you to everyone who has sent us log files to our support email (support@thysiastery.com) and through the official Discord channel!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Stat tracking has been fixed and made more robust",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Stat charms incorrectly giving diagnose fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various load/save issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several condition-related bugs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Balance Changes",
+     "items": [
+      {
+       "text": "Reduced the damage output of several mid- to late-game monsters. This is the first balance pass, but it should bring most outliers down to more manageable levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the Stratum 3 boss fight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Slightly reduced the HP of the Stratum 1 boss.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased the HP of the Stratum 4 sealed door monster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The HP increase from the 'Deadlier Monsters' difficulty modifier now scales more aggressively at higher levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Vitality now grants slightly more HP at higher levels, with a stronger effect for characters who have high Vitality.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced the strength of attribute-affecting buffs and debuffs from 6 to 5.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "'Cursed Aura' damage now caps at 85% of the attacker's max HP.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Changed the damage multiplier of Strategic Hit from 80% to 70%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased experience gain of inactive party members from 75% to 90%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Other Changes",
+     "items": [
+      {
+       "text": "Game now starts with two difficulty modifiers unlocked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "The entrance of 3-2 has a chance of being a dead end",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There is a small chance the path forward may be behind a secret wall",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Two healing events can spawn, but only one will be usable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Next we will make sure our dungeon generation works flawless every time. We just need some time to test it thoroughly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 10,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Adjusted the Stratum 3 boss fight",
+   "keyChanges": [
+    "Slightly reduced the HP of the Stratum 1 boss",
+    "Increased the HP of the Stratum 4 sealed door monster",
+    "Reduced the strength of attribute-affecting buffs and debuffs from 6 to 5"
+   ],
+   "sourceIds": [
+    "steam-3140180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3140180/view/1826992588597096"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-14T00:06:19.000Z",
+      "verification": "official",
+      "sourceId": "steam-3140180",
+      "checkedAt": "2026-12-15T03:24:51.488Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:51.488Z"
+  },
+  {
+   "id": "thysiastery-334695@1.0.14",
+   "gameId": "thysiastery-334695",
+   "displayName": "Hotfix 1.0.14",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-12T13:48:59.000Z",
+   "notes": [
+    {
+     "title": "Patch v1.0.14 is live!",
+     "items": [
+      {
+       "text": "Thank you to everyone who has sent us log files to our support email (support@thysiastery.com) and through the official Discord channel!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "We are aware of the number of issues there have been with saving and progression. We have introduced automatic saving and made the system more robust.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "There is now a system that should salvage some faulty save files. A future patch will address rare dungeon generation errors that may cause these issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Various localization fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed map visuals for certain off sizes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Visor now displays HP properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Living Mural event could not be started.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Boss doors now save correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed custom character naming with \"enableCreatorCustomName\":true",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Equipping items through the \"Equip\" dropdown now correctly updates ally stats.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Shrine damage now counts as lethal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Known issues",
+     "items": [
+      {
+       "text": "In 3-2, the entry sometimes does not generate a path forward.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Skill Development may occasionally fail.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Resurgence is currently not working.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Regarding balance, it is being looked into. We are currently reviewing a few areas, particularly around monster damage vs. player HP pools in later stratums.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 10,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Fixed map visuals for certain off sizes",
+   "keyChanges": [
+    "Visor now displays HP properly",
+    "Fixed an issue where Living Mural event could not be started",
+    "Boss doors now save correctly"
+   ],
+   "sourceIds": [
+    "steam-3140180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3140180/view/1826992588592440"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-12T13:48:59.000Z",
+      "verification": "official",
+      "sourceId": "steam-3140180",
+      "checkedAt": "2026-12-15T03:24:51.487Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:51.487Z"
+  },
+  {
+   "id": "thysiastery-334695@1.0.13",
+   "gameId": "thysiastery-334695",
+   "displayName": "Hotfix 1.0.13",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-10T20:56:00.000Z",
+   "notes": [
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "There were some issues with controller rebinding. Reworked the system to fix the most glaring issues. Currently the Cancel action updates to the new button only after saving the keybinds and keybinding menu submenu navigation is disabled for now.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Ghosts of dead allies no longer help the party open chests.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Playstation controller Square/Circle icons flipped to the correct position.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed",
+       "platforms": [
+        "ps5"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Balance changes",
+     "items": [
+      {
+       "text": "Changed later ranged enemies to be slightly less oppressive.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "We are following and taking your feedback on game difficulty and will tweak things going forward.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 2,
+    "other": 0,
+    "ps5": 1
+   },
+   "headline": "Changed later ranged enemies to be slightly less oppressive",
+   "keyChanges": [
+    "Ghosts of dead allies no longer help the party open chests",
+    "Playstation controller Square/Circle icons flipped to the correct position"
+   ],
+   "sourceIds": [
+    "steam-3140180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3140180/view/1826362059933988"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-10T20:56:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-3140180",
+      "checkedAt": "2026-12-15T03:24:51.486Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:51.486Z"
+  }
+ ],
+ "issues": [
+  {
+   "id": "0fea70bd6b72",
+   "text": "In 3-2, the entry sometimes does not generate a path forward.",
+   "status": "open",
+   "firstReleaseId": "thysiastery-334695@1.0.14"
+  },
+  {
+   "id": "1a283e83ffb5",
+   "text": "Skill Development may occasionally fail.",
+   "status": "open",
+   "firstReleaseId": "thysiastery-334695@1.0.14"
+  },
+  {
+   "id": "1fc00d79a58e",
+   "text": "Resurgence is currently not working.",
+   "status": "open",
+   "firstReleaseId": "thysiastery-334695@1.0.14"
+  },
+  {
+   "id": "65cdde562f13",
+   "text": "Regarding balance, it is being looked into. We are currently reviewing a few areas, particularly around monster damage vs. player HP pools in later stratums.",
+   "status": "open",
+   "firstReleaseId": "thysiastery-334695@1.0.14"
+  },
+  {
+   "id": "76d41d9c4272",
+   "text": "The entrance of 3-2 has a chance of being a dead end",
+   "status": "open",
+   "firstReleaseId": "thysiastery-334695@1.0.15"
+  },
+  {
+   "id": "2e3acb6f0e7d",
+   "text": "There is a small chance the path forward may be behind a secret wall",
+   "status": "open",
+   "firstReleaseId": "thysiastery-334695@1.0.15"
+  },
+  {
+   "id": "6d740a5c48fd",
+   "text": "Two healing events can spawn, but only one will be usable.",
+   "status": "open",
+   "firstReleaseId": "thysiastery-334695@1.0.15"
+  },
+  {
+   "id": "2074ebf30f1d",
+   "text": "Next we will make sure our dungeon generation works flawless every time. We just need some time to test it thoroughly.",
+   "status": "open",
+   "firstReleaseId": "thysiastery-334695@1.0.15"
+  },
+  {
+   "id": "f2a384285262",
+   "text": "Some stances and passives may not always register properly. Reloading should fix the issue. We are looking into why this can happen.",
+   "status": "open",
+   "firstReleaseId": "thysiastery-334695@1.0.17"
+  },
+  {
+   "id": "42c79b6738f5",
+   "text": "Second stratum may generate two wells still, but only one may be used.",
+   "status": "open",
+   "firstReleaseId": "thysiastery-334695@1.0.17"
+  },
+  {
+   "id": "3455f5864659",
+   "text": "A necessary path for progression may be blocked by secret wall. We are investigating this. This is unrelated to other generation issues.",
+   "status": "open",
+   "firstReleaseId": "thysiastery-334695@1.0.17"
+  },
+  {
+   "id": "97e6ba913f06",
+   "text": "A few of the new statuses may not have their tooltips properly yet localized in some languages. We apologize for this and are currently working on these and will patch them as soon as we can.",
+   "status": "open",
+   "firstReleaseId": "thysiastery-334695@1.1"
+  },
+  {
+   "id": "914ebb047d85",
+   "text": "Rarely some passive skills (stances) may stop working. If you encounter this, reloading the game usually resolves the issue. We are still investigating the issue.",
+   "status": "open",
+   "firstReleaseId": "thysiastery-334695@1.1"
+  },
+  {
+   "id": "14a747c5fd19",
+   "text": "-DIRGA",
+   "status": "open",
+   "firstReleaseId": "thysiastery-334695@1.1"
+  },
+  {
+   "id": "051306582b26",
+   "text": "It's been quite a journey since THYSIASTERY released in March (6 months already!?). We never could have imagined how many of you would discover strange skill combinations, unexpectedly broken builds and make the game your own.",
+   "status": "open",
+   "firstReleaseId": "thysiastery-334695@major-2026-09-11"
+  },
+  {
+   "id": "83ea91202a78",
+   "text": "We're very grateful to everyone who has stepped into this weird world with us. Thank you for your continuous support, feedback and experimentation/breaking of things since the launch.",
+   "status": "open",
+   "firstReleaseId": "thysiastery-334695@major-2026-09-11"
+  },
+  {
+   "id": "95696a780b4d",
+   "text": "-Everyone at DIRGA",
+   "status": "open",
+   "firstReleaseId": "thysiastery-334695@major-2026-09-11"
+  }
+ ]
+}

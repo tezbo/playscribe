@@ -1,0 +1,1154 @@
+{
+ "game": {
+  "id": "halver-168662",
+  "igdbId": 168662,
+  "name": "Halver",
+  "cover": {
+   "imageId": "co4gtt",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4gtt.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar72d5",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar72d5.jpg"
+  },
+  "ps5Release": "2026-12-10",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "halver-168662@0.9.5",
+   "gameId": "halver-168662",
+   "displayName": "Update 0.9.5",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-27T22:16:20.000Z",
+   "notes": [
+    {
+     "title": "Update Notes 0.9.5",
+     "items": [
+      {
+       "text": "• Added support for 8 languages: French, Spanish, Brazilian Portuguese, Polish, Ukrainian, Turkish, Japanese, and Korean",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• Expanded the random level generator with the “Corridor” template featuring moving blocks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Updated Unity version up to 6000.5.2f1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Added support for 8 languages: French, Spanish, Brazilian Portuguese, Polish, Ukrainian, Turkish…",
+   "keyChanges": [
+    "Expanded the random level generator with the “Corridor” template featuring moving blocks",
+    "Updated Unity version up to 6000.5.2f1"
+   ],
+   "sourceIds": [
+    "steam-1358440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1358440/view/1844751498230036"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-27T22:16:20.000Z",
+      "verification": "official",
+      "sourceId": "steam-1358440",
+      "checkedAt": "2026-12-15T03:24:29.905Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:29.905Z"
+  },
+  {
+   "id": "halver-168662@0.9.4",
+   "gameId": "halver-168662",
+   "displayName": "Update 0.9.4",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-09-05T17:39:19.000Z",
+   "notes": [
+    {
+     "title": "Update Notes",
+     "items": [
+      {
+       "text": "0.9.4",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Implemented gamepad input in-game hints",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• Improved visibility of UI elements on keyboard or gamepad input",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "• Updated Unity version up to 2022.3.45f1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Implemented gamepad input in-game hints",
+   "keyChanges": [
+    "Updated Unity version up to 2022.3.45f1"
+   ],
+   "sourceIds": [
+    "steam-1358440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1358440/view/6242640076597403451"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-09-05T17:39:19.000Z",
+      "verification": "official",
+      "sourceId": "steam-1358440",
+      "checkedAt": "2026-12-15T03:24:29.904Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:29.904Z"
+  },
+  {
+   "id": "halver-168662@0.9.3",
+   "gameId": "halver-168662",
+   "displayName": "Update 0.9.3",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-07-09T12:15:30.000Z",
+   "notes": [
+    {
+     "title": "Update Notes",
+     "items": [
+      {
+       "text": "0.9.3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Game released on macOS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Supported and tested on both Intel 64 and Apple Silicon chipsets",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Implemented settings option to change current monitor if two or more are detected",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Implemented settings option to change current monitor if two or more are detected",
+   "keyChanges": [
+    "Supported and tested on both Intel 64 and Apple Silicon chipsets",
+    "Game released on macOS"
+   ],
+   "sourceIds": [
+    "steam-1358440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1358440/view/5842939267353145478"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-09T12:15:30.000Z",
+      "verification": "official",
+      "sourceId": "steam-1358440",
+      "checkedAt": "2026-12-15T03:24:29.903Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:29.903Z"
+  },
+  {
+   "id": "halver-168662@0.9.2",
+   "gameId": "halver-168662",
+   "displayName": "Update 0.9.2",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-06-13T01:53:39.000Z",
+   "notes": [
+    {
+     "title": "Update Notes",
+     "items": [
+      {
+       "text": "0.9.2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Game localized to Simplified Chinese",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Simplified further localization into other languages",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed exiting settings menu on escape in keymapping mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Fixed exiting settings menu on escape in keymapping mode",
+   "keyChanges": [
+    "Game localized to Simplified Chinese",
+    "Simplified further localization into other languages"
+   ],
+   "sourceIds": [
+    "steam-1358440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1358440/view/6890025005347195990"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-13T01:53:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-1358440",
+      "checkedAt": "2026-12-15T03:24:29.902Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:29.902Z"
+  },
+  {
+   "id": "halver-168662@0.9.1",
+   "gameId": "halver-168662",
+   "displayName": "Update 0.9.1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-05-29T15:31:00.000Z",
+   "notes": [
+    {
+     "title": "They are categorized into four difficulty levels",
+     "items": [
+      {
+       "text": "EASY ― In green color",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "MEDIUM ― In yellow color",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "HARD ― In red color",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "INSANE ― Tough, in purple",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "More detailed description of achievements",
+     "items": [
+      {
+       "text": "If you unlock all the achievements, you will be able to set new skin for the main hero:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have tried to make achievements as interesting as possible to highlight hidden aspects of the game. You can think of them as a new game mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Update Notes 0.9.1",
+     "items": [
+      {
+       "text": "• Introduced Steam Achievements",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "• Added hints to all the levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• Enhanced aiming algorithm",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• Hints kept until level passed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed issue with changing resolution on some devices",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "• Resolved disappearing music on level 48",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Minor changes",
+     "items": [
+      {
+       "text": "• Added various fairy messages",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• Started work on Speedrun game mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed several issues with levels game objects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "• Updated Unity version up to 2022.3.30f1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Updated Steamworks SDK to 1.57",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "P.S. We are working on the Level Editor, but decided to provide achievements for you earlier : )",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 3,
+    "balance": 4,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Added hints to all the levels",
+   "keyChanges": [
+    "Added various fairy messages",
+    "EASY ― In green color",
+    "MEDIUM ― In yellow color"
+   ],
+   "sourceIds": [
+    "steam-1358440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1358440/view/5742731639326775698"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-05-29T15:31:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-1358440",
+      "checkedAt": "2026-12-15T03:24:29.901Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:29.901Z"
+  },
+  {
+   "id": "halver-168662@0.9.0",
+   "gameId": "halver-168662",
+   "displayName": "Update 0.9.0",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-04-11T03:26:33.000Z",
+   "notes": [
+    {
+     "title": "Update Notes",
+     "items": [
+      {
+       "text": "0.9.0",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Added video animations to all level cards in the level menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• Added hints to 11 of the most complex campaign levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• Added fairy hints about bright lights (orbs) and game plot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• Fixed a bug with multiple neutralization of a dripping block",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "• Default audio volume is set to half of the maximum volume",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 1,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Added hints to 11 of the most complex campaign levels",
+   "keyChanges": [
+    "Added fairy hints about bright lights (orbs) and game plot",
+    "Fixed a bug with multiple neutralization of a dripping block",
+    "Default audio volume is set to half of the maximum volume"
+   ],
+   "sourceIds": [
+    "steam-1358440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1358440/view/5762993398271431033"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-04-11T03:26:33.000Z",
+      "verification": "official",
+      "sourceId": "steam-1358440",
+      "checkedAt": "2026-12-15T03:24:29.900Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:29.900Z"
+  },
+  {
+   "id": "halver-168662@0.8.9",
+   "gameId": "halver-168662",
+   "displayName": "Update 0.8.9",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-03-30T05:51:16.000Z",
+   "notes": [
+    {
+     "title": "Update Notes",
+     "items": [
+      {
+       "text": "0.8.9",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Introduced random level generator with two templates",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• Supported language selection based on Steam Client language",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "• Implemented game pause when Steam overlay appears",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "• Improved cursor visibility",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• Added hints for some complex last levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Introduced random level generator with two templates",
+   "keyChanges": [
+    "Added hints for some complex last levels"
+   ],
+   "sourceIds": [
+    "steam-1358440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1358440/view/5749481331443133055"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-03-30T05:51:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-1358440",
+      "checkedAt": "2026-12-15T03:24:29.899Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:29.899Z"
+  },
+  {
+   "id": "halver-168662@0.8.8",
+   "gameId": "halver-168662",
+   "displayName": "Update 0.8.8",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-01-21T23:05:28.000Z",
+   "notes": [
+    {
+     "title": "Update Notes",
+     "items": [
+      {
+       "text": "0.8.8",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Added controller support",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• The game has been tested on SteamDeck and Asus ROG Ally",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "• Added cursor lock setting on the game screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• Images added for all levels in the level menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Animations in the menu and tips added for the first 16 levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Added cursor lock setting on the game screen",
+   "keyChanges": [
+    "Images added for all levels in the level menu",
+    "Animations in the menu and tips added for the first 16 levels"
+   ],
+   "sourceIds": [
+    "steam-1358440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1358440/view/5510784213110339341"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-01-21T23:05:28.000Z",
+      "verification": "official",
+      "sourceId": "steam-1358440",
+      "checkedAt": "2026-12-15T03:24:29.896Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:29.896Z"
+  },
+  {
+   "id": "halver-168662@0.8.7",
+   "gameId": "halver-168662",
+   "displayName": "Update 0.8.7",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-01-08T02:54:21.000Z",
+   "notes": [
+    {
+     "title": "Update Notes",
+     "items": [
+      {
+       "text": "0.8.7",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Levels 47 and 48 have been added to the full version of the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Confined the cursor within the application window",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Additional hints have been added to the levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Levels 47 and 48 have been added to the full version of the game",
+   "keyChanges": [
+    "Confined the cursor within the application window",
+    "Additional hints have been added to the levels"
+   ],
+   "sourceIds": [
+    "steam-1358440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1358440/view/5410576585193999794"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-01-08T02:54:21.000Z",
+      "verification": "official",
+      "sourceId": "steam-1358440",
+      "checkedAt": "2026-12-15T03:24:29.895Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:29.896Z"
+  },
+  {
+   "id": "halver-168662@0.8.6",
+   "gameId": "halver-168662",
+   "displayName": "Update 0.8.6",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-12-08T01:57:47.000Z",
+   "notes": [
+    {
+     "title": "Update Notes",
+     "items": [
+      {
+       "text": "0.8.6",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Published full game version draft-build",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Enhanced various levels to simplify walkthrough",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Enhanced various levels to simplify walkthrough",
+   "keyChanges": [
+    "Published full game version draft-build"
+   ],
+   "sourceIds": [
+    "steam-1358440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1358440/view/5395938616796378302"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-12-08T01:57:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-1358440",
+      "checkedAt": "2026-12-15T03:24:29.895Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:29.895Z"
+  },
+  {
+   "id": "halver-168662@0.8.5",
+   "gameId": "halver-168662",
+   "displayName": "Update 0.8.5",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-11-12T13:48:38.000Z",
+   "notes": [
+    {
+     "title": "Update Notes",
+     "items": [
+      {
+       "text": "0.8.5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Implemented a new slowing block shader",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• Added fairy text if the hero is stuck",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• Improved graphics of the main game elements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• Various bugs have been fixed (e.g with halving of portals)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Improved work with the camera",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• Updated Unity version to 2022.3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "0.8.4",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed various bugs with sounds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "• Removed the ability to jump inside an active portal",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Improved display of small blocks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 1,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Implemented a new slowing block shader",
+   "keyChanges": [
+    "Added fairy text if the hero is stuck",
+    "Improved graphics of the main game elements",
+    "Improved work with the camera"
+   ],
+   "sourceIds": [
+    "steam-1358440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1358440/view/5302486388009109234"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-11-12T13:48:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-1358440",
+      "checkedAt": "2026-12-15T03:24:29.894Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:29.894Z"
+  },
+  {
+   "id": "halver-168662@0.8.3",
+   "gameId": "halver-168662",
+   "displayName": "Update 0.8.3",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-09-05T23:13:20.000Z",
+   "notes": [
+    {
+     "title": "Update Notes",
+     "items": [
+      {
+       "text": "0.8.3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Implemented comments from the flying fairy assistant",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• Conducted a review and refinement of in-game sounds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "0.8.2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Added the ability to customize certain textures",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• Introduced an animation for the hero's transition to the next level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• Created hints for demo levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Configured mipmaps to reduce flickering when zooming out the camera",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "0.8.1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Game localized to German",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Improved the lighting of level foundation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "• Added shader preloading for faster startup",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 0,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "Implemented comments from the flying fairy assistant",
+   "keyChanges": [
+    "Added the ability to customize certain textures",
+    "Introduced an animation for the hero's transition to the next level",
+    "Improved the lighting of level foundation"
+   ],
+   "sourceIds": [
+    "steam-1358440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1358440/view/5141476355677354059"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-09-05T23:13:20.000Z",
+      "verification": "official",
+      "sourceId": "steam-1358440",
+      "checkedAt": "2026-12-15T03:24:29.892Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:29.893Z"
+  }
+ ],
+ "issues": []
+}
