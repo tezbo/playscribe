@@ -1592,8 +1592,14 @@ struct GameTitleWithStatus: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             titleRow
-            if model.entry(gameID)?.status == .wishlist, let g = model.game(gameID), g.isUpcoming || g.releasePrecision == .tbd {
-                Text("On your watchlist").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+            // bug-198 (Iris): the status is a word under the title, nothing to tap (the rail's Status button changes it). Owned shows
+            // no word; its play status line below says more.
+            if let status = model.entry(gameID)?.status, status != .owned {
+                let upcoming = model.game(gameID).map { $0.isUpcoming || $0.releasePrecision == .tbd } ?? false
+                Text(status == .wishlist && upcoming ? "On your watchlist" : status.label)
+                    .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility3)
+                    .accessibilityIdentifier("statusLine")
             }
             // s-09-play-status: only what the player told us; an unset game shows no line, as today.
             if let e = model.entry(gameID), e.status == .owned, e.playStatus != .unset {
@@ -1614,47 +1620,18 @@ struct GameTitleWithStatus: View {
             Text(name.gluingTrailingNumeral).font(PlayscribeFont.title2).lineLimit(2)
                 .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
                 .dynamicTypeSize(...DynamicTypeSize.accessibility3)
-            statusMenu
         })
     }
 
     private var inlineTitleRow: some View {
         let words = name.gluingTrailingNumeral.split(separator: " ", omittingEmptySubsequences: true).map(String.init)
         return WordFlow(hSpacing: 8, vSpacing: 0) {
-            ForEach(Array(words.enumerated()), id: \.offset) { i, w in
-                if i == words.count - 1 {
-                    HStack(alignment: .firstTextBaseline, spacing: 0) {
-                        Text(w).font(PlayscribeFont.title2).accessibilityHidden(true)
-                        statusMenu
-                    }
-                } else {
-                    Text(w).font(PlayscribeFont.title2).accessibilityHidden(true)
-                }
+            ForEach(Array(words.enumerated()), id: \.offset) { _, w in
+                Text(w).font(PlayscribeFont.title2).accessibilityHidden(true)
             }
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility3)
         .background(Color.clear.accessibilityElement().accessibilityLabel(name).accessibilityAddTraits(.isHeader))
-    }
-
-    @ViewBuilder private var statusMenu: some View {
-        if let e = model.entry(gameID) {
-            Menu { LiveMenuContent(sections: { model.statusMenu(gameID) }) } label: {
-                Image(systemName: Self.symbol(e.status))
-                    .font(.system(size: 20))
-                    .foregroundStyle(e.status == .owned ? PlayscribeRole.action : PlayscribeRole.textSecondary)
-                    .frame(width: 44, height: 44)
-                    .contentShape(Rectangle())
-            }
-            .padding(.vertical, -12)
-            .accessibilityLabel(e.status.label)
-            .accessibilityHint("Change status")
-            .accessibilityIdentifier("statusGlyph")
-            .tappableFrame()
-        }
-    }
-
-    static func symbol(_ s: OwnershipStatus) -> String {
-        switch s { case .owned: "checkmark.circle.fill"; case .wishlist: "bookmark.fill"; case .watching: "eye.fill" }
     }
 }
 
