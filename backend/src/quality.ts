@@ -27,7 +27,7 @@ export const releaseProblems = (r: any): string[] => {
 }
 
 /** A game page is never blank: every game in the index has a release, or an official link (registry `links`, or a Steam page whose news is the patch-notes link). */
-export const coverageProblems = (index: { games: { id: string; igdbId?: number | null; releaseCount?: number }[] }, reg: Registry = defaultRegistry): string[] => {
+export const coverageProblems = (index: { games: { id: string; igdbId?: number | null; releaseCount?: number; plusLineup?: boolean }[] }, reg: Registry = defaultRegistry): string[] => {
   // bug-170: a popular-list game the feed onboarded from its Steam page (not hand-registered) is published with no release yet; its Steam news is the link.
     return index.games.flatMap((g) => {
     if ((g.releaseCount ?? 0) > 0) return []
@@ -35,6 +35,8 @@ export const coverageProblems = (index: { games: { id: string; igdbId?: number |
     if (r?.links?.official || r?.links?.patchNotes) return []
     if (r && !r.steamIsPcPort && r.sources.some(steamAppIdOf)) return []
     if (!r && isPopular(g.igdbId)) return []
+    // bug-212: a PS Plus lineup game the feed registered has its Steam page as the link until its first release.
+    if (!r && g.plusLineup) return []
     return [`${g.id}: no release and no official site or patch-notes link`]
   })
 }

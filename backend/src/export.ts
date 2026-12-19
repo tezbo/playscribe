@@ -109,7 +109,7 @@ const writeGame = (db: DB, root: string, g: ReturnType<typeof gameFromRow>, auto
   const tips = tipsToPublish(loadTipFile(g.id), releases)
   write(join(root, 'games', `${g.id}.json`), { game: g, releases, issues: issuesOf(g.id, releases), ...(tips.length ? { tips } : {}), ...(check ?? {}) })
   // `changed` is the real newest data change (it feeds the feed's own updatedAt); the entry's updatedAt carries the floor.
-  return { entry: { ...g, latestReleaseId: releases[0]?.id ?? null, releaseCount: releases.length, updatedAt: updatedAt ? (updatedAt > SHAPE_STAMP ? updatedAt : SHAPE_STAMP) : null, ...(noSource ? { patchSource: false } : {}), ...(notesUnreadable(g.id, releases) ? { notesReadable: false } : {}), ...(notesLinkOf(g.id, releases) ? { notesLink: notesLinkOf(g.id, releases) } : {}), ...(check ?? {}) }, changed: updatedAt }
+  return { entry: { ...g, latestReleaseId: releases[0]?.id ?? null, releaseCount: releases.length, updatedAt: updatedAt ? (updatedAt > SHAPE_STAMP ? updatedAt : SHAPE_STAMP) : null, ...(noSource ? { patchSource: false } : {}), ...(isPlusLineup(db, g.igdbId) ? { plusLineup: true } : {}), ...(notesUnreadable(g.id, releases) ? { notesReadable: false } : {}), ...(notesLinkOf(g.id, releases) ? { notesLink: notesLinkOf(g.id, releases) } : {}), ...(check ?? {}) }, changed: updatedAt }
 }
 
 /**
