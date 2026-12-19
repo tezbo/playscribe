@@ -507,7 +507,7 @@ struct FrontCover: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 LazyHStack(spacing: 0) {
                     ForEach(shown) { card in
-                        FrontCoverPage(card: card, bottomRoom: shown.count > 1 ? CoverLeaves.rowRoom + (typeSize.isAccessibilitySize && more > 0 ? CoverMoreChip.rowHeight : 0) : 0, railInset: railWidth,
+                        FrontCoverPage(card: card, bottomRoom: shown.count > 1 ? CoverLeaves.rowRoom + (typeSize.isAccessibilitySize && more > 0 ? CoverMoreChip.axRowHeight : 0) : 0, railInset: railWidth,
                                        safeArea: safeAreaOverride ?? g.safeAreaInsets, lead: card.id == shown.first?.id)
                             .frame(width: g.size.width, height: g.size.height)
                             .id(card.id)
@@ -538,7 +538,15 @@ struct FrontCover: View {
                         if typeSize.isAccessibilitySize, more > 0 {
                             VStack(alignment: .trailing, spacing: 0) { dots.frame(maxWidth: .infinity); CoverMoreChip(count: more) }
                         } else {
-                            ZStack(alignment: .trailing) { dots.frame(maxWidth: .infinity); if more > 0 { CoverMoreChip(count: more) } }
+                            // Dots centred, chip at the trailing edge, as Open landscape (Nadia, bug-208). A hidden twin of the chip on the leading
+                            // side keeps the dots centred; where the row is too narrow for both (Closed portrait), the dots start at the lockup's edge
+                            // instead, so the third dot never runs into "+N" (Terry, beta 7). Centred only with 24 pt clear on each side (Iris).
+                            ViewThatFits(in: .horizontal) {
+                                if more > 0 {
+                                    HStack(spacing: 24) { CoverMoreChip(count: more).hidden().accessibilityHidden(true); dots.frame(maxWidth: .infinity); CoverMoreChip(count: more) }
+                                }
+                                HStack(spacing: 8) { dots.padding(.leading, -12); Spacer(minLength: 0); if more > 0 { CoverMoreChip(count: more) } }
+                            }
                         }
                     }
                     // The rail is the caller's overlay down the trailing edge: the row stops short of it, so the chip is never under it.
@@ -616,6 +624,9 @@ struct CoverMoreChip: View {
     @Environment(AppModel.self) private var model
     var count: Int
     static let rowHeight: CGFloat = 44
+    /// At accessibility sizes the chip wraps to two lines on its own row (about 75 pt at AX5): the lockup leaves room for both, so the dots
+    /// never ride up over "Playscribe" (Closed portrait AX5, bug-208 still).
+    static let axRowHeight: CGFloat = 88
 
     var body: some View {
         Button { model.nav.tab = .updates } label: {

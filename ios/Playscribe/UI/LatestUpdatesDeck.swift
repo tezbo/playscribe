@@ -998,19 +998,13 @@ struct PageEdge: View {
     @ViewBuilder private var dots: some View {
         let lit = Self.lit(cards: cards, current: current, visible: visible)
         let win = window
-        let pill = Self.pill(lit: lit, window: win.map(\.index))
-        ZStack(alignment: .leading) {
-            HStack(spacing: Self.gap) {
-                ForEach(win, id: \.card.id) { item in
-                    Circle()
-                        .fill(lit.contains(item.index) ? Color.clear : scheme == .light ? Color(Self.unlitLight) : PlayscribeRole.textSecondary.opacity(0.35))
-                        .frame(width: Self.dot, height: Self.dot)
-                }
-            }
-            if let pill {
-                Capsule().fill(PlayscribeRole.action)
-                    .frame(width: pill.width, height: Self.dot)
-                    .offset(x: pill.minX)
+        // Dots only, in every pose (Terry, beta 7: Open landscape drew a bar over its two lit leaves): each lit leaf is its own
+        // action-coloured dot, two when two cards show.
+        HStack(spacing: Self.gap) {
+            ForEach(win, id: \.card.id) { item in
+                Circle()
+                    .fill(lit.contains(item.index) ? PlayscribeRole.action : scheme == .light ? Color(Self.unlitLight) : PlayscribeRole.textSecondary.opacity(0.35))
+                    .frame(width: Self.dot, height: Self.dot)
             }
         }
         .frame(height: Self.rowHeight)
