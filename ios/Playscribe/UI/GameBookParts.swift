@@ -1199,8 +1199,11 @@ struct ReleaseTimeline: View {
     var body: some View {
         let selected = model.selectedRelease(gameID)?.id
         let ps5All = model.ps5Releases(gameID)
-        let ps5 = ps5All.filter { $0.id != skipping }
-        let pc = model.pcOnlyReleases(gameID)
+        // bug-200 (Iris, option b): rows read "Out on PC <date>" or "Announced <date>" (assumed from a PC post, 30+ days old) are not PS5
+        // updates the player can install. The newest PS5 update leads; those rows follow, with the PC-only ones, under "PC updates".
+        let split = model.timelineSplit(gameID, skipping: skipping)
+        let ps5 = split.ps5
+        let pc = split.pc
         VStack(alignment: .leading, spacing: 0) {
             if skipping == nil || !(ps5.isEmpty && pc.isEmpty) {
             Text("All updates").font(PlayscribeFont.caption).tracking(1).foregroundStyle(PlayscribeRole.textTertiary)
@@ -1236,6 +1239,12 @@ struct ReleaseTimeline: View {
                 row(r, selected: !duo.oneColumn && r.id == selected, divided: r.id != first, noNotesSaid: run.contains(r.id))
                 // Honest-miss state 4: "Checked 12 min ago." always, under the newest row (not repeated where a state already gives a time).
                 if skipping == nil, r.id == ps5All.first?.id, duo.pose != .tabletop { checkedLine }
+            }
+            if !pc.isEmpty, !ps5.isEmpty {
+                Text("PC updates").font(PlayscribeFont.caption).tracking(1).foregroundStyle(PlayscribeRole.textTertiary)
+                    .padding(.top, 14).padding(.bottom, 4)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("pcUpdatesHeading")
             }
             ForEach(pc) { row($0, selected: !duo.oneColumn && $0.id == selected, divided: $0.id != first) }
             }

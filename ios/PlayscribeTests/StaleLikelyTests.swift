@@ -48,6 +48,10 @@ struct StaleLikelyTests {
         real.announcedAt = old
         m.gameReleases["g"] = [stale, real]
         #expect(m.latestOnPS5("g")?.id == "g@real")
+        // The update list: the confirmed PS5 update leads; the stale row follows under "PC updates".
+        let split = m.timelineSplit("g")
+        #expect(split.ps5.map(\.id) == ["g@real"])
+        #expect(split.pc.map(\.id) == ["g@stale"])
     }
 
     @Test("The update page keeps the PC date when it differs from the PS5 day")

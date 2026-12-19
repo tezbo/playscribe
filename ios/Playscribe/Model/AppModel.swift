@@ -825,6 +825,15 @@ final class AppModel {
         ps5Releases(gameID).contains { $0.links?.steamNotes != nil }
     }
 
+    /// bug-200 (Iris, option b): the update list's two groups. PS5 updates the player can install lead, newest first; rows read as
+    /// "Out on PC <date>" or "Announced <date>" (assumed from a PC post, 30+ days old) join the PC-only rows after them, by date.
+    func timelineSplit(_ gameID: String, skipping: String? = nil) -> (ps5: [Release], pc: [Release]) {
+        let all = ps5Releases(gameID).filter { $0.id != skipping }
+        let ps5 = all.filter { $0.staleLikely() == nil }
+        let pc = (pcOnlyReleases(gameID) + all.filter { $0.staleLikely() != nil }).sorted { Self.newer($0, $1, by: \.ps5Date) }
+        return (ps5, pc)
+    }
+
     func pcOnlyReleases(_ gameID: String) -> [Release] {
         releases(gameID).filter { !$0.isPS5Listed }
     }
