@@ -1263,7 +1263,6 @@ struct ReleaseTimeline: View {
 
     private var checkedLine: some View {
         Text(model.timeLine(gameID)).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
-            .padding(.horizontal, 10)
             .accessibilityLabel(model.timeLineSpoken(gameID))
             .accessibilityIdentifier("checkedLine")
     }
