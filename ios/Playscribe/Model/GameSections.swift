@@ -9,6 +9,11 @@ enum GameSections {
     /// 0.5.5 and earlier (D-13 per-game chapter, `chapter/<game>/world` routes) still decodes, and reads as Companion.
     static let order: [Chapter] = [.updates, .news, .companion, .gallery, .mybook]
 
+    /// task-turn-my-book-off (Terry, 19 Dec): My book is off everywhere behind this one switch: no section in any pose or the tour, no
+    /// Bookmark control, no "Open My book" toast. Bookmarks and notes already on the device stay in the saved data, untouched. A saved
+    /// route to My book reads as What's new (`resolve`). Flip it to bring the section and every control back.
+    static let myBookEnabled = false
+
     /// What the game has, for deciding which sections show.
     struct Content: Equatable {
         /// Companion entries of each kind (BookEntry.Chapter: world, companion).
@@ -23,7 +28,7 @@ enum GameSections {
 
     /// The sections to show, in order.
     /// - What's new always shows: it carries the no-release hero and the basics, so no game opens blank.
-    /// - My book always shows: it is where a note is written, so it is never empty as a place.
+    /// - My book always shows while `myBookEnabled`: it is where a note is written, so it is never empty as a place.
     /// - News hides only once it has loaded with nothing. While it loads, or after a failure (which offers Retry), it shows.
     /// - Companion hides with no entries of either kind; Gallery with no items.
     /// - News stays while it is `current` (on screen), so it never disappears under the reader when its headlines arrive
@@ -31,7 +36,8 @@ enum GameSections {
     static func visible(_ c: Content, current: Chapter? = nil) -> [Chapter] {
         order.filter { s in
             switch s {
-            case .updates, .mybook: return true
+            case .updates: return true
+            case .mybook: return myBookEnabled
             case .news: return current == .news || (c.newsCount.map { $0 > 0 } ?? true)
             case .companion, .world: return c.worldEntries + c.tipEntries + c.companionLinks > 0
             case .gallery: return c.galleryItems > 0

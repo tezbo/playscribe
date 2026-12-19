@@ -911,6 +911,13 @@ struct ContentsView: View {
             .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in liveOffset = y }
             .onAppear(perform: restoreList)
             .onChange(of: duo.pose) { restoreList() }
+            // bug-193 (Terry, beta 6, Book): scrolled down, then another section picked, left the old offset on a page that is now
+            // shorter, so the bar and the list were scrolled out of view and the page drew blank. As GamePageColumn does, a section change
+            // goes back to the section's top: under the pinned bar once the bar has pinned, else where the page already is.
+            .onChange(of: model.section(gameID)) {
+                // The offset is read, not the pinned flag: the flag is what read wrong when the page went blank.
+                if liveOffset > anchorY { position.scrollTo(y: max(0, anchorY)) }
+            }
             // Saved here, restored in the one-column poses, Tabletop and Book (and so Open held upright, bug-125).
             .onScrollPhaseChange { old, phase in
                 guard phase == .idle, old == .interacting || old == .decelerating || old == .animating, model.section(gameID) == .updates else { return }
@@ -1192,6 +1199,7 @@ struct InlineNoteResults: View {
 struct ReleaseTimeline: View {
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
+    @Environment(\.dynamicTypeSize) private var typeSize
     var gameID: String
     /// bug-106b: the update shown in place above the list; its row is left out, and "Checked" sits under that page.
     var skipping: String? = nil
@@ -1203,8 +1211,20 @@ struct ReleaseTimeline: View {
         let pc = model.pcOnlyReleases(gameID)
         VStack(alignment: .leading, spacing: 0) {
             if skipping == nil || !(ps5.isEmpty && pc.isEmpty) {
-            Text("All updates").font(PlayscribeFont.caption).tracking(1).foregroundStyle(PlayscribeRole.textTertiary)
-                .padding(.bottom, 4)
+            // bug-194 (Terry, beta 6): the Checked line shares the heading's row, trailing, so it never sits between two updates. It stacks
+            // under the heading at accessibility sizes, where the two do not share a line.
+            let checkedInHeading = skipping == nil && duo.pose != .tabletop && !ps5All.isEmpty
+            let heading = Text("All updates").font(PlayscribeFont.caption).tracking(1).foregroundStyle(PlayscribeRole.textTertiary)
+            Group {
+                if checkedInHeading, typeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: 2) { heading; checkedLine }
+                } else if checkedInHeading {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) { heading; Spacer(minLength: 8); checkedLine }
+                } else {
+                    heading
+                }
+            }
+            .padding(.bottom, 4)
             if ps5All.isEmpty, let g = model.game(gameID) {
                 Text(g.ps5AvailabilityLine).font(PlayscribeFont.subheadline)
                 // Tabletop's lower half: the Page is the view-only stage above, so this list is where a reader looks for why there
@@ -1234,8 +1254,7 @@ struct ReleaseTimeline: View {
             }
             ForEach(ps5) { r in
                 row(r, selected: !duo.oneColumn && r.id == selected, divided: r.id != first, noNotesSaid: run.contains(r.id))
-                // Honest-miss state 4: "Checked 12 min ago." always, under the newest row (not repeated where a state already gives a time).
-                if skipping == nil, r.id == ps5All.first?.id, duo.pose != .tabletop { checkedLine }
+                // Honest-miss state 4: "Checked 12 min ago." always, on the heading's row above (bug-194), not repeated where a state already gives a time.
             }
             ForEach(pc) { row($0, selected: !duo.oneColumn && $0.id == selected, divided: $0.id != first) }
             }
@@ -1244,7 +1263,6 @@ struct ReleaseTimeline: View {
 
     private var checkedLine: some View {
         Text(model.timeLine(gameID)).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
-            .padding(.horizontal, 10).padding(.bottom, 6)
             .accessibilityLabel(model.timeLineSpoken(gameID))
             .accessibilityIdentifier("checkedLine")
     }
