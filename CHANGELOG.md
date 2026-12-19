@@ -5,26 +5,24 @@ so write it for testers. Release steps are in docs/release.md.
 
 ## 0.7.0 candidate
 
-Playscribe 0.7 is about finding what changed the moment your PS5 updates. Beta 6 fixes ten things found on a real Duo in beta 5, and adds a link to the studio’s own notes for games whose notes Playscribe can’t read. On the 19 December feed, 224 of the 276 most popular PS5 games that are out show their newest PS5 update with notes, or have no newer patch; 13 more link to the official notes. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
+Playscribe 0.7 is about finding what changed the moment your PS5 updates. Beta 7 fixes what was found on a real Duo in beta 6: News that would not load, games with no News or Gallery, and a blank page in Book. My book is switched off for now. On the 19 December feed, 224 of the 276 most popular PS5 games that are out show their newest PS5 update with notes, or have no newer patch; 13 more link to the official notes. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
 
-Your Duo checks for 0.7.0 beta 6
-1. Hero cards: flick quickly through them. You feel one light tick per card, not only at the last one. The page dots sit in a row under the cards in every pose.
-2. Closed, on the cover: with more unread updates than cards, a "+N more updates" chip shows, clear of the side rail.
-3. Open and Book, on a game page: the sections are one bar across the top, as when Closed. Scroll down: the bar never covers the update list.
-4. Library search: it is at the top in Closed landscape and Open landscape. In Tabletop it now sits under Playing and Upcoming, above the games.
-5. Long-press a Wishlist game and choose Owned. Taking a break and Finished appear in the same open menu. Choose Wishlist or Watching and they go.
-6. The Updates button is now a down arrow in a circle. News keeps the megaphone.
-7. Open, in the in-app browser: tap beside the page. It stays open; only Done closes it.
-8. Open GTA VI and three other games. No head is cut off in the header picture.
-9. Spoilers: on an update with hidden lines, plain fixes such as crashes, text and "PC:" lines are readable. Story lines stay hidden until you tap.
-10. Open Ghost of Tsushima or Fall Guys, games whose notes Playscribe can’t read. The newest update offers a row that opens the official notes page.
-11. Outside screen: Settings, Outer cover test, switch it on. Say whether the outside screen shows the cover while you read, with the camera preview hidden and shown.
-12. Coming back: put an owned game on "Taking a break". After its next PS5 update, its page shows a "Since your break" row; the page it opens says what changed and ends with an "I’m playing again" button.
+Your Duo checks for 0.7.0 beta 7
+1. Open News on five games, on Wi-Fi and on mobile data, switching sections while it loads. News loads every time. "Check your connection" appears only when you are offline.
+2. Open GTA VI. It has News and Gallery. Gallery plays its trailers inside Playscribe. News says "No news yet" when there are no headlines.
+3. Open the Gallery of five other games. Each has trailers.
+4. Open Baldur’s Gate 3. The header is its wide art, not a small cover on a blur.
+5. On a game page, "Checked … ago" sits on the "All updates" heading row, not between two updates.
+6. Book or Open: scroll the left page down, then choose News, then each other section. The game and its section bar stay on screen; the left page is never blank.
+7. My book is gone from every game, and so are the Bookmark buttons. Bookmarks you made are kept.
+8. Set a game to Watching, then Wishlist, then Owned. The Status button keeps the same icon; the status shows in words under the game’s name.
+9. Open Gran Turismo 7 from the Library. Its tile and its page agree: both show its newest PS5 update.
+10. Open Hogwarts Legacy. Its tile is dated by its newest PS5 update; updates only seen on PC sit under "PC updates".
+11. Largest text size, in Book: captions under Library tiles wrap on whole words.
 
 Known in this beta
-- Some long studio lists inside a spoiler box are still hidden as a whole. That fix follows without a new build.
-- A game with only its cover, such as Baldur’s Gate 3, still shows a small cover on a blurred header.
-- At the largest text size in Book, the "New update" caption under a Library tile can break mid-word.
+- Some long studio lists inside a spoiler box may still be hidden as a whole.
+- Many games still have no headlines in News; more sources follow.
 
 Feedback you send through TestFlight, including its comment, may appear in our public issue tracker, so leave out personal details.
 
