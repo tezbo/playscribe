@@ -127,4 +127,39 @@ struct StaleLikelyTests {
         #expect(ComebackSummary(releases: [r], since: Self.at("2026-08-01"), now: later).stageLine == "Update 9 is out on PC")
         #expect(ComebackSummary(releases: [release(.pending, pc: false)], since: Self.at("2026-08-01"), now: later).stageLine == "Update 9 was announced")
     }
+
+    @Test("bug-206: a likely row keeps its words and adds the not-confirmed line from day 7, not before, and not once confirmed or flipped")
+    func notConfirmedFromDaySeven() {
+        let r = release(.assumed)
+        let d6 = pcDay.addingTimeInterval(6 * 86_400), d7 = pcDay.addingTimeInterval(7 * 86_400), d8 = pcDay.addingTimeInterval(8 * 86_400)
+        #expect(PS5StatusLines(r, now: d6).note == nil)
+        for d in [d7, d8] {
+            let s = PS5StatusLines(r, now: d)
+            #expect(s.primary == "Likely on PS5")
+            #expect(s.note == "Not confirmed by the publisher.")
+            #expect(s.spoken.contains("Not confirmed by the publisher."))
+        }
+        // The 30-day rule is unchanged: the flip drops the note with the phrase.
+        #expect(PS5StatusLines(r, now: pcDay.addingTimeInterval(30 * 86_400)).note == nil)
+        // An official row never carries it.
+        #expect(PS5StatusLines(release(.official), now: d8).note == nil)
+        // Pending rows too.
+        #expect(PS5StatusLines(release(.pending), now: d8).note == "Not confirmed by the publisher.")
+    }
+
+    @Test("bug-207: a stale-likely row is not unread; an assumed row under 30 days still is")
+    func staleRowsAreNotUnread() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "stale207-\(UUID().uuidString).json"))
+        func row(_ id: String, daysAgo: Double) -> Release {
+            var r = release(.assumed)
+            r.id = id
+            let day = Date.now.addingTimeInterval(-daysAgo * 86_400)
+            for i in r.platforms.indices { r.platforms[i].liveAt = Field(value: day, verification: r.platforms[i].verification, sourceID: "s", checkedAt: day) }
+            r.announcedAt = day
+            return r
+        }
+        let fresh = row("g@fresh", daysAgo: 29), stale = row("g@stale", daysAgo: 31)
+        #expect(m.isUnread(fresh))
+        #expect(!m.isUnread(stale))
+    }
 }

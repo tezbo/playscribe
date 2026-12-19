@@ -340,6 +340,12 @@ struct LibraryShelf: View {
         ((duo.pose == .flat && !duo.isLandscape) || duo.pose == .closed) && model.libraryTab != .upcoming
     }
 
+    /// Closed and Open portrait at every text size: search sits right under the Playing/Upcoming switch, as in every other pose
+    /// (bug-closed-portrait-search-last, Terry beta 7; bug-184 did Tabletop). (Nadia, 19 Dec: the AX exception is gone; Tabletop at AX keeps it after the tiles, B-12.)
+    private var searchLeads: Bool { portraitTilesFirst }
+    /// Tiles-first portrait with the field as the last block: the focus scrolling that pins it above the keyboard.
+    private var searchLast: Bool { portraitTilesFirst && !searchLeads }
+
     /// Catch-up, PS Plus and notification cards, after the tiles in every pose. In Book they are one page wide and never cross the fold (G-4).
     @ViewBuilder
     private func topCards(_ all: [AppModel.LibraryRow], tip: Bool = true) -> some View {
@@ -417,7 +423,7 @@ struct LibraryShelf: View {
                                 binding.wrappedValue = ""
                                 // Cleared with the keyboard away: the deck and News return above, so the page goes to the "Library" title row, once.
                                 // Focused, the field stays pinned and nothing scrolls to the top.
-                                if !searchFocused, portraitTilesFirst {
+                                if !searchFocused, searchLast {
                                     Task { @MainActor in
                                         try? await Task.sleep(for: .milliseconds(60))
                                         if !searchFocused { setAnchor("library-title") }
@@ -455,7 +461,7 @@ struct LibraryShelf: View {
                     // same id scrolls again.
                     .task(id: "\(searchFocused)|\(binding.wrappedValue)") {
                         // Tiles-first portrait only: the other poses were signed with the single scroll on focus below.
-                        guard searchFocused, portraitTilesFirst, duo.pose != .tabletop else { return }
+                        guard searchFocused, searchLast, duo.pose != .tabletop else { return }
                         try? await Task.sleep(for: .milliseconds(60))
                         if Task.isCancelled { return }
                         setAnchor(nil)
@@ -471,7 +477,7 @@ struct LibraryShelf: View {
                         if f { searchWasFocused = true }
                         // Blur with no text: the deck returns, so the page goes to its top, never left at the old bottom position.
                         // (With text the matches stay where they are.) Once per blur; a later focus makes it stale, so it checks.
-                        if !f, searchWasFocused, portraitTilesFirst, binding.wrappedValue.trimmingCharacters(in: .whitespaces).isEmpty {
+                        if !f, searchWasFocused, searchLast, binding.wrappedValue.trimmingCharacters(in: .whitespaces).isEmpty {
                             searchWasFocused = false
                             Task { @MainActor in
                                 try? await Task.sleep(for: .milliseconds(60))
@@ -559,6 +565,7 @@ struct LibraryShelf: View {
                         .frame(width: duo.pose == .book ? duo.division.map { max(0, $0.minX - 24 - 16) } : nil, alignment: .leading)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .id("library-top")
+                    if searchLeads && model.libraryTab == .playing && !all.isEmpty { searchField(binding: $model.libraryQuery) }
                     // bug-184 (Terry, beta 5; Nadia and Iris): Tabletop's search button and A to Z strip sit right under the switch, tiles after,
                     // as the other poses have search at the top. Still the lower half, nothing tappable above the fold. At accessibility sizes the
                     // 44 pt-and-up search and letters filled the first screen (AX5 still, run 50409603116: no game showed), so there it stays after
@@ -801,7 +808,7 @@ struct LibraryShelf: View {
                         topCards(all)
                     }
                     .stepsAside(searchFocused || !model.libraryQuery.trimmingCharacters(in: .whitespaces).isEmpty)
-                    if !all.isEmpty { searchField(binding: $model.libraryQuery) }
+                    if !all.isEmpty && !searchLeads { searchField(binding: $model.libraryQuery) }
                 }
                 // Tabletop lower half (Iris, v0.5.3): switch, tiles, filter chips, Sort and Genre (bug-135), then the alerts card, PS Plus, search and
                 // A to Z and the page edge. Order only; nothing else moves in any pose.
@@ -882,7 +889,7 @@ struct LibraryShelf: View {
         // Focused search: the field must always show above the keyboard. Where it is the last block (tiles-first portrait) it is
         // aligned to the bottom of the visible area, with as many tiles above it as fit; elsewhere it sits above the results, top.
         .scrollPosition(id: Binding(get: { model.libraryAnchor }, set: { model.libraryAnchor = $0 }),
-                        anchor: searchFocused && portraitTilesFirst ? .bottom : .top)
+                        anchor: searchFocused && searchLast ? .bottom : .top)
         // A page anchored to a tile the search just filtered out has no position to hold, and the lazy grid was left blank
         // (Mac 677e7eb run 3): drop that anchor, once, when it goes. A tile still shown keeps it.
         .onChange(of: model.libraryQuery) {
