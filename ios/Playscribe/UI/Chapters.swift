@@ -184,7 +184,7 @@ struct EntryCard: View {
                 if entry.verification == "illustrative" { Tag(text: "Illustrative", tint: .ember) }
                 Spacer()
                 // Tabletop's stage is view only: no glyph at all here; the rail's Bookmarks menu does it (design, #521).
-                if !viewOnly {
+                if !viewOnly && GameSections.myBookEnabled {
                     Button { model.toggleBookmark(kind: .entry, id: entry.id, gameID: entry.gameID) } label: {
                         Image(systemName: marked ? "bookmark.fill" : "bookmark").hitTarget()
                     }
