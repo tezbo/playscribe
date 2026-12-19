@@ -538,7 +538,15 @@ struct FrontCover: View {
                         if typeSize.isAccessibilitySize, more > 0 {
                             VStack(alignment: .trailing, spacing: 0) { dots.frame(maxWidth: .infinity); CoverMoreChip(count: more) }
                         } else {
-                            ZStack(alignment: .trailing) { dots.frame(maxWidth: .infinity); if more > 0 { CoverMoreChip(count: more) } }
+                            // Dots centred, chip at the trailing edge, as Open landscape (Nadia, bug-208). A hidden twin of the chip on the leading
+                            // side keeps the dots centred; where the row is too narrow for both (Closed portrait), the dots start at the lockup's edge
+                            // instead, so the third dot never runs into "+N" (Terry, beta 7).
+                            ViewThatFits(in: .horizontal) {
+                                if more > 0 {
+                                    HStack(spacing: 8) { CoverMoreChip(count: more).hidden().accessibilityHidden(true); dots.frame(maxWidth: .infinity); CoverMoreChip(count: more) }
+                                }
+                                HStack(spacing: 8) { dots.padding(.leading, -12); Spacer(minLength: 0); if more > 0 { CoverMoreChip(count: more) } }
+                            }
                         }
                     }
                     // The rail is the caller's overlay down the trailing edge: the row stops short of it, so the chip is never under it.
