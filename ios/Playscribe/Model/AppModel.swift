@@ -1978,7 +1978,9 @@ final class AppModel {
                 data.simulated.insert(release, at: 0)
             }
             tick()
-            openGame(gameID, chapter: .updates); nav.detailReleaseID = parts.contains("open") ? "qa-no-notes-run-\(gameID)-0" : nil
+            // `/updates` (bug-202): the Updates tab instead, where the run folds into one row.
+            if parts.contains("updates") { nav.tab = .updates }
+            else { openGame(gameID, chapter: .updates); nav.detailReleaseID = parts.contains("open") ? "qa-no-notes-run-\(gameID)-0" : nil }
         // QA (INTERNAL, honest-miss state 3): "unreachable/<game>[/never]" says the feed could not read the game's sources; its time line
         // reads "Couldn’t check for new PS5 updates since <date>." (two days ago; "/never": no date). `/page` opens the game's page.
         case "unreachable" where parts.count >= 1:

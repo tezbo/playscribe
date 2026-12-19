@@ -195,6 +195,7 @@ Decision: the native launch screen is a plain background colour matching the Lib
 
 - **U-1** Updates is a reverse-chronological feed of On PS5, Announced and Reported releases for library games. Each row has cover, game, display name, tag and date. Unread rows are bold with a dot.
 - **U-2** The footnote "<n> PC-only updates aren’t listed because they’re not confirmed on PS5" appears when n > 0.
+- **U-3a** One row per run (bug-202, Iris): when a game has two or more updates in a row in the list, with no other game's update between them, they fold into one row. The newest leads as a normal row; under it one secondary line reads "3 earlier updates since 12 Dec" ("1 earlier update" for one; the oldest's day, its spaces non-breaking). Tapping opens the newest and marks the whole run read; the unread mark and Mark as read / Mark as unread (swipe, long press, VoiceOver action) act on the run. VoiceOver reads one element, ending "and 3 earlier updates since 12 December 2026". Same in every pose, no chevron or new control; the game page's All updates still lists every update. Model `UpdateRun` (UpdateRunTests).
 - **U-3** Tapping a row opens the game book on that release (same as N-6).
 
 ## 8. Errors and offline
