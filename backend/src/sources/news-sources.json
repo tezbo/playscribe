@@ -40,6 +40,18 @@
       "terms": "Terms read 2026-11-11 (Priya): same Future plc terms as PC Gamer (see pcgamer-news). Terry's decision 2026-11-11 (\"Keep and don't ask for now\"): keep the feed, no permission email; revisit before 0.8 public testing (board card r080-news-outlet-terms). Title, date and link only; never article text. Items are marked verification 'reported'. robots.txt allows the feed path for PlayscribeBot (checked 2026-11-11).",
       "verification": "reported",
       "newsOnly": true
+    },
+    "gameinformer-news": {
+      "what": "Game Informer's public RSS feed (https://gameinformer.com/rss.xml): headlines that name a tracked game.",
+      "terms": "Terms read 2026-12-20 (summarised read relayed by Sam): gameinformer.com/terms, last updated 3 Dec 2026 (Quinn re-read 20 Dec), has no clause on bots, crawlers or RSS; its only bar is on framing or mirroring, which a headline, date and link do not do. robots.txt (gameinformer.com) does not disallow the feed. www redirects to the bare host. Title, date and link only; never article text. Items are marked verification 'reported'.",
+      "verification": "reported",
+      "newsOnly": true
+    },
+    "vgc-news": {
+      "what": "Video Games Chronicle's public RSS feed (https://www.videogameschronicle.com/feed/): headlines that name a tracked game.",
+      "terms": "Checked 2026-12-20 (Priya, relayed by Sam): VGC publishes no terms page (its /terms-and-conditions/ returns 404); the site links its own RSS feed, robots.txt does not disallow /feed/ and asks Crawl-delay 5 (honoured by our reader), and its only line is a general no reproduction without permission. A headline, date and link is the use a published feed is for. Title, date and link only; never article text. Items are marked verification 'reported'.",
+      "verification": "reported",
+      "newsOnly": true
     }
   }
 }
