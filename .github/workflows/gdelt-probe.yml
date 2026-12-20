@@ -1,0 +1,31 @@
+name: GDELT probe (throwaway)
+on:
+  push:
+    branches: [claude/gdelt-probe]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Query GDELT DOC API (log only, nothing stored)
+        shell: bash
+        run: |
+          set -o pipefail
+          for g in "God of War Ragnarok" "Ghost of Yotei" "Grand Theft Auto VI" "Astro Bot" "Dawnwalker" "Hogwarts Legacy"; do
+            echo "=== $g"
+            q=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote('\"'+sys.argv[1]+'\" sourcelang:english'))" "$g")
+            curl -sS -m 40 -A "PlayscribeBot/1.0" -w "\nHTTP %{http_code}\n" "https://api.gdeltproject.org/api/v2/doc/doc?query=$q&mode=artlist&maxrecords=25&format=json&timespan=60d&sort=datedesc" -o /tmp/g.json || true
+            python3 - <<'PY'
+          import json
+          try:
+              d=json.load(open('/tmp/g.json'))
+          except Exception as e:
+              print('unreadable',e, open('/tmp/g.json').read()[:200]); raise SystemExit
+          a=d.get('articles',[])
+          print(len(a),'articles; keys',list(a[0].keys()) if a else [])
+          for x in a[:25]: print(x.get('seendate','')[:8],x.get('domain'),'|',(x.get('title') or '')[:90])
+          PY
+            sleep 6
+          done
