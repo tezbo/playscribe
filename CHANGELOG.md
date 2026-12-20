@@ -5,24 +5,20 @@ so write it for testers. Release steps are in docs/release.md.
 
 ## 0.7.0 candidate
 
-Playscribe 0.7 is about finding what changed the moment your PS5 updates. Beta 7 fixes what was found on a real Duo in beta 6: News that would not load, games with no News or Gallery, and a blank page in Book. My book is switched off for now. On the 19 December feed, 224 of the 276 most popular PS5 games that are out show their newest PS5 update with notes, or have no newer patch; 13 more link to the official notes. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
+Playscribe 0.7 is about finding what changed the moment your PS5 updates. Beta 8 fixes what was found on a real Duo in beta 7: Library search is at the top and the hero dots are the same everywhere. News is not fixed yet; see Known. On the 21 December feed, 224 of the 276 most popular PS5 games that are out show their newest PS5 update with notes, or have no newer patch; 13 more link to the official notes. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
 
-Your Duo checks for 0.7.0 beta 7
-1. Open News on five games, on Wi-Fi and on mobile data, switching sections while it loads. News loads every time. "Check your connection" appears only when you are offline.
-2. Open GTA VI. It has News and Gallery. Gallery plays its trailers inside Playscribe. News says "No news yet" when there are no headlines.
-3. Open the Gallery of five other games. Each has trailers.
-4. Open Baldur’s Gate 3. The header is its wide art, not a small cover on a blur.
-5. On a game page, "Checked … ago" sits on the "All updates" heading row, not between two updates.
-6. Book or Open: scroll the left page down, then choose News, then each other section. The game and its section bar stay on screen; the left page is never blank.
-7. My book is gone from every game, and so are the Bookmark buttons. Bookmarks you made are kept.
-8. Set a game to Watching, then Wishlist, then Owned. The Status button keeps the same icon; the status shows in words under the game’s name.
-9. Open Gran Turismo 7 from the Library. Its tile and its page agree: both show its newest PS5 update.
-10. Open Hogwarts Legacy. Its tile is dated by its newest PS5 update; updates only seen on PC sit under "PC updates".
-11. Largest text size, in Book: captions under Library tiles wrap on whole words.
+Your Duo checks for 0.7.0 beta 8
+1. Library search: Closed portrait and Open portrait. "Search your library" is at the top, under Playing and Upcoming, not at the bottom of the page.
+2. Hero cards in Open landscape: the page marks are round dots, as in every other pose. No bar.
+3. Closed portrait, on the cover: the dots and "+N more updates" sit tidily on one row.
+4. On the PlayStation Plus card, open Amnesia: The Bunker. It opens as a game page with its art.
+5. Open a game with an update that reads "Likely on PS5" for more than a week, such as Minecraft. Under it: "Not confirmed by the publisher."
+6. Updates: when one game has several updates in a row with no other game between them, they fold into one row.
+7. The Library badge number matches the updates marked as new.
 
 Known in this beta
-- Some long studio lists inside a spoiler box may still be hidden as a whole.
-- Many games still have no headlines in News; more sources follow.
+- Tabletop at larger text sizes still shows Library search after the games.
+- News is still thin. God of War Ragnarök and Ghost of Yōtei each show one story, and Ghost of Yōtei’s is a deals story. Better news is the first work of 0.8.
 
 Feedback you send through TestFlight, including its comment, may appear in our public issue tracker, so leave out personal details.
 
