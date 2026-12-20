@@ -11,15 +11,14 @@ Your Duo checks for 0.7.0 beta 8
 1. Library search: Closed portrait and Open portrait. "Search your library" is at the top, under Playing and Upcoming, not at the bottom of the page.
 2. Hero cards in Open landscape: the page marks are round dots, as in every other pose. No bar.
 3. Closed portrait, on the cover: the dots and "+N more updates" sit tidily on one row.
-4. On the PlayStation Plus card, open Amnesia: The Bunker. It has its art and its real release date, not "Release date TBA".
+4. On the PlayStation Plus card, open Amnesia: The Bunker. It opens as a game page with its art.
 5. Open a game with an update that reads "Likely on PS5" for more than a week, such as Minecraft. Under it: "Not confirmed by the publisher."
-6. Updates: a game with several updates in a row, such as Fortnite, shows them folded into one row.
+6. Updates: when one game has several updates in a row with no other game between them, they fold into one row.
 7. The Library badge number matches the updates marked as new.
 
 Known in this beta
 - Tabletop at larger text sizes still shows Library search after the games.
 - News is still thin. God of War Ragnarök and Ghost of Yōtei each show one story, and Ghost of Yōtei’s is a deals story. Better news is the first work of 0.8.
-- GTA VI’s News is empty unless one of our news outlets has covered it.
 
 Feedback you send through TestFlight, including its comment, may appear in our public issue tracker, so leave out personal details.
 
