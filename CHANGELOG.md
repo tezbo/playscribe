@@ -5,21 +5,20 @@ so write it for testers. Release steps are in docs/release.md.
 
 ## 0.7.0 candidate
 
-Playscribe 0.7 is about finding what changed the moment your PS5 updates. Beta 8 fixes what was found on a real Duo in beta 7: Library search is at the top, the hero dots are the same everywhere, and News draws on more outlets. On the 21 December feed, 224 of the 276 most popular PS5 games that are out show their newest PS5 update with notes, or have no newer patch; 13 more link to the official notes. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
+Playscribe 0.7 is about finding what changed the moment your PS5 updates. Beta 8 fixes what was found on a real Duo in beta 7: Library search is at the top and the hero dots are the same everywhere. News is not fixed yet; see Known. On the 21 December feed, 224 of the 276 most popular PS5 games that are out show their newest PS5 update with notes, or have no newer patch; 13 more link to the official notes. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
 
 Your Duo checks for 0.7.0 beta 8
 1. Library search: Closed portrait and Open portrait. "Search your library" is at the top, under Playing and Upcoming, not at the bottom of the page.
 2. Hero cards in Open landscape: the page marks are round dots, as in every other pose. No bar.
 3. Closed portrait, on the cover: the dots and "+N more updates" sit tidily on one row.
-4. Open News for God of War Ragnarök, Ghost of Yōtei and three more of your games. Each has recent stories about the game; sales and deals sit below real news.
-5. On the PlayStation Plus card, open Amnesia: The Bunker. It has its art and its real release date, not "Release date TBA".
-6. Open a game with an update that reads "Likely on PS5" for more than a week, such as Minecraft. Under it: "Not confirmed by the publisher."
-7. Updates: a game with several updates in a row, such as Fortnite, shows them folded into one row.
-8. The Library badge number matches the updates marked as new.
+4. On the PlayStation Plus card, open Amnesia: The Bunker. It has its art and its real release date, not "Release date TBA".
+5. Open a game with an update that reads "Likely on PS5" for more than a week, such as Minecraft. Under it: "Not confirmed by the publisher."
+6. Updates: a game with several updates in a row, such as Fortnite, shows them folded into one row.
+7. The Library badge number matches the updates marked as new.
 
 Known in this beta
 - Tabletop at larger text sizes still shows Library search after the games.
-- Some games still have few or no News stories; more outlets follow.
+- News is still thin. God of War Ragnarök and Ghost of Yōtei each show one story, and Ghost of Yōtei’s is a deals story. Better news is the first work of 0.8.
 - GTA VI’s News is empty unless one of our news outlets has covered it.
 
 Feedback you send through TestFlight, including its comment, may appear in our public issue tracker, so leave out personal details.
