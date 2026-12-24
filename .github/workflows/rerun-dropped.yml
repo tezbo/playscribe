@@ -3,7 +3,7 @@ name: Re-run dropped jobs
 # GitHub drops a queued macOS job that waits about 16 to 25 minutes for a runner, cancelling it with the annotation
 # "The job was not acquired by Runner of type hosted even after multiple attempts" (24 Dec; runs 51583052059, 51587525546,
 # 51577720772, 51589028721). The job never started a step. This workflow, on a free Linux runner, re-runs only such jobs
-# (tools/ci/rerun_dropped.py): up to 3 times, only while the commit is still its branch's latest, never a job that ran and failed.
+# (tools/ci/rerun_dropped.py): up to 12 times, only while the commit is still its branch's latest, never a job that ran and failed.
 # A dropped job that stays dropped stays cancelled; nothing here counts it as a pass.
 # It never fails, so it adds no failure email. The release lanes (TestFlight, Release, Signing check) are not watched.
 # A workflow_run workflow runs from main, so this only takes effect once merged. Dispatch with a run id and dry_run to test.
