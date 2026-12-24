@@ -70,6 +70,9 @@ jobs:
       # the build. The same app, built by the same Xcode; a miss builds as before.
       - name: Compiled app for this tree, if Precheck kept it
         id: pre
+        # Off while app_ref is set: that step swaps in another branch's tree, which may lack this local action (24 Dec, run
+        # 51602528877). The dispatched ref's own tree has it. #1097 restores reuse for app_ref runs after a proof.
+        if: ${{ inputs.app_ref == '' }}
         uses: ./.github/actions/prebuilt
         with: { token: '${{ github.token }}' }
       - name: Boot the Duo and build the app
