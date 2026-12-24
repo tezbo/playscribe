@@ -15,9 +15,11 @@ on:
       lane_ax: { description: 'lane scenario: AX5 or std', default: 'AX5' }
       applog: { description: 'yes streams the app log (subsystem co.codeconnectors.playscribe) to out/app.log: use on a new scenario''s first dispatch', default: 'no' }
       app_ref: { description: 'Optional branch, tag or sha whose app source is built; the scripts stay from the dispatched ref', default: '' }
+      apps: { description: 'Several branches on one boot, no compile: items separated by ; or newlines, each <branch-or-sha>[:<route>,<route>] (default route library/playing). Each item must have Precheck PASS products for its own ios/ tree, or it is skipped and the run fails at the end. Replaces app_ref.', default: '' }
+      apps_scenarios: { description: 'apps only: the scenarios shot for each item (their routes come from the item)', default: 'lane' }
   push:
     branches: ['claude/**']
-    paths: ['.github/workflows/duo-scenarios.yml', 'ios/tools/qa/duo-ci-scenarios.sh']
+    paths: ['.github/workflows/duo-scenarios.yml', 'ios/tools/qa/duo-ci-scenarios.sh', 'tools/ci/duo_multi.py', 'tools/ci/test_duo_multi.py']
 
 # actions: read lets the prebuilt step download the compiled products Precheck kept for the tree being built.
 permissions:
@@ -36,6 +38,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash -n ios/tools/qa/duo-ci-scenarios.sh && echo "duo-ci-scenarios.sh parses"
+      - run: cd tools/ci && python3 -m unittest test_duo_multi -v
 
   scenarios:
     if: github.event_name == 'workflow_dispatch'
@@ -47,6 +50,7 @@ jobs:
       - run: echo "DUO_DEADLINE=$(( $(date +%s) + 55 * 60 ))" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - name: Build the app from another branch, keeping this ref's scripts
+        if: ${{ inputs.apps == '' }}
         env:
           APP_REF: ${{ inputs.app_ref }}
         run: |
@@ -72,10 +76,11 @@ jobs:
         id: pre
         # Off while app_ref is set: that step swaps in another branch's tree, which may lack this local action (24 Dec, run
         # 51602528877). The dispatched ref's own tree has it. #1097 restores reuse for app_ref runs after a proof.
-        if: ${{ inputs.app_ref == '' }}
+        if: ${{ inputs.app_ref == '' && inputs.apps == '' }}
         uses: ./.github/actions/prebuilt
         with: { token: '${{ github.token }}' }
       - name: Boot the Duo and build the app
+        if: ${{ inputs.apps == '' }}
         env:
           HIT: ${{ steps.pre.outputs.hit }}
         run: |
@@ -93,7 +98,60 @@ jobs:
               -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep error: build.log | head; exit 1; }
           fi
           xcrun simctl install "$UDID" "$(ls -d $dd/Build/Products/Debug-iphonesimulator/Playscribe.app)"
+      # Several branches, one boot, no compile (Sam, 24 Dec): each item's own Precheck products are installed in turn and the scenarios run
+      # from this ref's script with that item's routes; stills go to out/<sha7>/. An item with no products for its own tree is
+      # skipped and named, never built; the run fails at the end if any item was skipped, so a part-shot run never reads as a pass.
+      - name: Boot the Duo, look up each branch's products
+        if: ${{ inputs.apps != '' }}
+        id: multi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPS: ${{ inputs.apps }}
+          REPO: ${{ github.repository }}
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          print(next(x['udid'] for k in d if 'iOS-27-1' in k for x in d[k] if 'Duo' in x['name']))")
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+          mkdir -p out
+          export XC=$(xcodebuild -version | shasum | cut -c1-8) OUT=out
+          python3 tools/ci/duo_multi.py plan | tee out/plan.txt
+      - name: Shoot each branch
+        if: ${{ inputs.apps != '' }}
+        env:
+          LANE_AX: ${{ inputs.lane_ax }}
+          LANE_SCROLL: ${{ inputs.lane_scroll }}
+          APPS_SCENARIOS: ${{ inputs.apps_scenarios }}
+          GH_TOKEN: ${{ github.token }}
+          APPLOG: ${{ inputs.applog }}
+        run: |
+          B=co.codeconnectors.playscribe; rc=0
+          set -o pipefail
+          # fd 3, so nothing inside the loop can eat the list from stdin
+          while IFS=$'\t' read -r -u 3 sha7 name runid routes; do
+            [ -n "$sha7" ] || continue
+            echo "##### app $sha7 (products from run $runid)"
+            rm -rf pb dd && mkdir -p pb dd/Build
+            gh run download "$runid" -R "$GITHUB_REPOSITORY" -n "$name" -D pb </dev/null || { echo "SKIPPED $sha7: download failed" | tee -a out/skipped.txt; continue; }
+            tar -xzf pb/products.tgz -C dd/Build
+            app=dd/Build/Products/Debug-iphonesimulator/Playscribe.app
+            [ -d "$app" ] || { echo "SKIPPED $sha7: no app in the products" | tee -a out/skipped.txt; continue; }
+            # a fresh install each time (no data left from the last branch), the Duo closed and upright before the script starts
+            xcrun simctl terminate "$UDID" $B >/dev/null 2>&1 || true
+            xcrun simctl uninstall "$UDID" $B >/dev/null 2>&1 || true
+            sim-use ios rotate portrait --device "$UDID" >/dev/null 2>&1 || true; sim-use ios fold 0 --device "$UDID" >/dev/null 2>&1 || true
+            xcrun simctl install "$UDID" "$app"
+            mkdir -p "out/$sha7"
+            DUO_SHA="$sha7" LANE_ROUTES="$routes" LANE_AX="$LANE_AX" LANE_SCROLL="$LANE_SCROLL" \
+              ios/tools/qa/duo-ci-scenarios.sh "$UDID" "out/$sha7" $APPS_SCENARIOS 2>&1 | tee "out/$sha7/scenarios.log" || rc=1
+          done 3< out/run.tsv
+          grep -h '^SKIPPED' out/plan.txt >> out/skipped.txt 2>/dev/null || true
+          if [ -s out/skipped.txt ]; then echo "::error::some branches were not shot:"; cat out/skipped.txt; rc=1; fi
+          exit $rc
       - name: Run the scenarios
+        if: ${{ inputs.apps == '' }}
         env:
           TT_ROUTE: ${{ inputs.tt_route }}
           TT_STEPS: ${{ inputs.tt_steps }}
