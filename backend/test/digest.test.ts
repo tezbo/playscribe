@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { digestOf, headlinesOf } from '../src/digest.ts'
+import { digestOf, quotedLinesOf as headlinesOf } from '../src/digest.ts'
 import { extractNotes, tagNotes } from '../src/ingest/notes.ts'
 
 const digest = (body: string) => digestOf(tagNotes(extractNotes(body)))
@@ -28,7 +28,7 @@ test('digest: empty notes are all zero', () => {
 
 // data-notes-coverage-all-games: the Feed sent no headline, so the app showed "Fixes and tuning" for every update with notes.
 test('headlinesOf: quotes the most significant official item, never a greeting; the title subtitle comes first; nothing fits means none', async () => {
-  const { headlinesOf, titleSubtitle } = await import('../src/digest.ts')
+  const { quotedLinesOf: headlinesOf, titleSubtitle } = await import('../src/digest.ts')
   const item = (text: string, category: 'new' | 'fixed' | 'balance' | 'other', pcOnly = false) => ({ text, category, pcOnly, ps5ProOnly: false })
   const out = headlinesOf([
     { title: 'Changes', items: [item('Hello everyone, thanks for playing this update!', 'other'), item('Fixed a crash when opening the map', 'fixed'), item('Added Idus Knight and Heavy Knight as new starting classes', 'new'), item('Added a PC-only DLSS toggle for the menu', 'new', true)] },
@@ -161,7 +161,7 @@ test('a heading of symbols only does not make a group, when read or when stored 
 })
 
 test('bug-116: a group of trophies or achievements never leads or lists (Valhalla 1.8.0 led with "Ivaldi\'s Heir: Fully upgrade a Divine Gear")', async () => {
-  const { headlinesOf } = await import('../src/digest.ts')
+  const { quotedLinesOf: headlinesOf } = await import('../src/digest.ts')
   const item = (text: string, category: string = 'new') => ({ text, category, pcOnly: false, ps5ProOnly: false })
   const notes = [
     { title: 'New Achievements', items: [item("Ivaldi's Heir: Fully upgrade a Divine Gear"), item('Circle of Renewal: Complete a New Game+ run')] },
@@ -176,7 +176,7 @@ test('bug-116: a group of trophies or achievements never leads or lists (Valhall
 })
 
 test('bug-116 follow-up: a group of achievement fixes, a car-class trophy and a store item are not a checklist and keep their place', async () => {
-  const { headlinesOf } = await import('../src/digest.ts')
+  const { quotedLinesOf: headlinesOf } = await import('../src/digest.ts')
   const item = (text: string) => ({ text, category: 'fixed', pcOnly: false, ps5ProOnly: false })
   for (const title of ['Achievement Fixes', '964 Trophy', 'MX-5 Trophy', 'Trophy Lodge UI']) {
     const h = headlinesOf([{ title, items: [item('Fixed the finish line check so a lap counts once on every track')] }] as never, '')
@@ -222,4 +222,53 @@ test('bug-176: a named new-feature section whose lines cannot lead stands in as 
   assert.equal(headlinesOf(good, 'Update 1.8.0').headline, 'Added New Game+ for every completed save')
   // Tuning demotion is only for figures: a plain new line with no figure still beats a fix.
   assert.equal(headlinesOf([{ title: 'Changes', items: [item('Added a Hard difficulty mode for all players.', 'new'), item('Fixed a crash on the map screen at launch.', 'fixed')] }], 'Update 1.8.0').headline, 'Added a Hard difficulty mode for all players')
+})
+
+// bug-215 (Jun, beta 4 and 8): a headline is only the post's own summary (the subtitle in its title); list lines are key changes, never a headline.
+import { headlinesOf as publishedHeadlines, cutAtWord } from '../src/digest.ts'
+import { stripListMark } from '../src/ingest/notes.ts'
+const sec = (title: string, ...lines: string[]) => ({ title, items: lines.map((text) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'fixed' as const })) })
+
+test('bug-215: a post with no subtitle gets no quoted line as a headline (a count line instead), and its lines are the key changes from the first', () => {
+  const r = publishedHeadlines([sec('Patch Notes', 'Fixed health scaling on Dreadclaw when fought with the weakest needle', 'Fixed rare chance of getting stuck in the arena right-side wall')], 'Patch 1.1.33502')
+  assert.equal(r.headline, '2 fixes')
+  assert.equal(r.keyChanges?.[0], 'Fixed health scaling on Dreadclaw when fought with the weakest needle')
+  assert.equal(r.keyChanges?.length, 2)
+})
+
+test('bug-215: a title subtitle is still the headline, and the key changes do not repeat it', () => {
+  const r = publishedHeadlines([sec('Changes', 'Fixed health scaling on Dreadclaw when fought with the weakest needle')], 'Update 7.2: The Decimation')
+  assert.equal(r.headline, 'The Decimation')
+  assert.equal(r.keyChanges?.[0], 'Fixed health scaling on Dreadclaw when fought with the weakest needle')
+})
+
+test('bug-215: leading list marks go, a figure or a sign that belongs to the line stays', () => {
+  for (const [from, to] of [['· Fixed a crash on load', 'Fixed a crash on load'], ['• Added a bench', 'Added a bench'], ['- Reduced fall damage', 'Reduced fall damage'], ['*  Added a map', 'Added a map'], ['-10% damage taken', '-10% damage taken'], ['+10 health', '+10 health'], ['Fixed a crash', 'Fixed a crash']]) assert.equal(stripListMark(from!), to)
+})
+
+test('bug-215: a cut headline never ends inside a bracket', () => {
+  const t = 'Added the Daedalus Hammer (Daedalus - Hammer of the Underworld) to the arsenal for every weapon aspect in the game'
+  const c = cutAtWord(t, 40)
+  assert.ok(!/[(\[][^)\]]*…$/.test(c), c)
+  assert.ok(c.endsWith('…'))
+  assert.equal(cutAtWord('Added a bench (beside the lake) at last', 80), 'Added a bench (beside the lake) at last')
+})
+
+test('bug-215: the count line follows Ezra\'s wording (kinds in order, "and" before the last, other alone is changes, never a zero)', async () => {
+  const { countLine } = await import('../src/digest.ts')
+  assert.equal(countLine({ new: 3, balance: 2, fixed: 9, other: 0 }), '3 new things, 2 balance changes and 9 fixes')
+  assert.equal(countLine({ new: 3, balance: 0, fixed: 14, other: 0 }), '3 new things and 14 fixes')
+  assert.equal(countLine({ new: 0, balance: 0, fixed: 14, other: 0 }), '14 fixes')
+  assert.equal(countLine({ new: 1, balance: 1, fixed: 1, other: 1 }), '1 new thing, 1 balance change, 1 fix and 1 other change')
+  assert.equal(countLine({ new: 0, balance: 0, fixed: 2, other: 5 }), '2 fixes and 5 other changes')
+  assert.equal(countLine({ new: 0, balance: 0, fixed: 0, other: 6 }), '6 changes')
+  assert.equal(countLine({ new: 0, balance: 0, fixed: 0, other: 1 }), '1 change')
+  assert.equal(countLine({ new: 0, balance: 0, fixed: 0, other: 0 }), undefined)
+})
+
+test('bug-215: no subtitle gives the count line as the headline; a subtitle wins; PC-only lines are not counted', () => {
+  const item = (text: string, category: 'new' | 'fixed' | 'balance' | 'other', pcOnly = false) => ({ text, ps5ProOnly: false, pcOnly, category })
+  const notes = [{ title: 'Changes', items: [item('Fixed health scaling on the boss fight in the arena', 'fixed'), item('Fixed a crash when opening the map twice in a row', 'fixed'), item('Added a bench beside the lake before the caravan', 'new'), item('Fixed a Mac cursor problem in the menu', 'fixed', true)] }]
+  assert.equal(publishedHeadlines(notes, 'Patch 1.2').headline, '1 new thing and 2 fixes')
+  assert.equal(publishedHeadlines(notes, 'Update 7.2: The Decimation').headline, 'The Decimation')
 })

@@ -14,6 +14,7 @@ import { registry, steamAppIdOf } from '../src/registry.ts'
 import { basicsOf, type IgdbBasics } from '../src/igdbBasics.ts'
 import { artworkTypes } from '../src/artwork.ts'
 import { stillsOf, type Still } from '../src/stills.ts'
+import { videoRank } from '../src/videoOrder.ts'
 
 const { TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET } = process.env
 const outDir = process.argv[2]
@@ -69,7 +70,6 @@ const linksOf = (g: any): GameInfo['links'] => {
   return mergeInfoLinks(registryLinks.get(g.id), { official, patchNotes })
 }
 
-const videoRank = (name: string) => (/launch/i.test(name) ? 0 : /trailer/i.test(name) ? 1 : 2)
 
 const [ps5] = await igdb.query<{ id: number }>('platforms', 'fields id; where slug = "ps5"; limit 1;')
 const types = await igdb.query<{ id: number; type: string }>('game_types', 'fields id,type; limit 50;')
