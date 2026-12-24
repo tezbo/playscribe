@@ -172,6 +172,49 @@ struct RetryLine: View {
     }
 }
 
+extension NewsStore {
+    /// The game's quiet state once its news is known; `.normal` while loading or failed with nothing cached.
+    func quiet(_ gameID: String) -> NewsQuiet.State {
+        guard loaded.contains(gameID) || items[gameID] != nil, !failed.contains(gameID) || items[gameID] != nil else { return .normal }
+        return NewsQuiet.state(items: items[gameID] ?? [], newestAt: newestAt[gameID])
+    }
+}
+
+/// The quiet or never-covered line (s-news-quiet-01): one element, first in order; whole words, the date never split.
+struct NewsQuietLine: View {
+    var gameID: String
+    var padded: Bool
+    @Environment(AppModel.self) private var model
+    private var store: NewsStore { .shared }
+
+    var body: some View {
+        if store.loaded.contains(gameID) || store.items[gameID] != nil,
+           let line = NewsQuiet.line(store.quiet(gameID), game: model.gameDisplayName(gameID)) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(line).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(NewsQuiet.looksLine).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, padded ? 20 : 4)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("newsQuietLine")
+        }
+    }
+}
+
+/// Tabletop's lower panel: the News quiet or never-covered line, first in its scroll under the section bar, so it can be read
+/// whole at any text size (the stage above the fold is view only and cannot scroll; Iris on #1102). Not tappable.
+struct NewsQuietRows: View {
+    @Environment(AppModel.self) private var model
+    var gameID: String
+
+    var body: some View {
+        if model.section(gameID) == .news { NewsQuietLine(gameID: gameID, padded: false) }
+    }
+}
+
 struct NewsChapter: View {
     var gameID: String
     @Environment(AppModel.self) private var model
@@ -179,10 +222,7 @@ struct NewsChapter: View {
     @Environment(\.openURL) private var openURL
     private var store: NewsStore { .shared }
 
-    private var quiet: NewsQuiet.State {
-        guard store.loaded.contains(gameID) || store.items[gameID] != nil, !store.failed.contains(gameID) || store.items[gameID] != nil else { return .normal }
-        return NewsQuiet.state(items: store.items[gameID] ?? [], newestAt: store.newestAt[gameID])
-    }
+    private var quiet: NewsQuiet.State { store.quiet(gameID) }
 
     var body: some View {
         let list = store.items[gameID] ?? []
@@ -201,18 +241,10 @@ struct NewsChapter: View {
                     .accessibilityElement(children: .combine)
                 }
             }
-            if store.loaded.contains(gameID) || !list.isEmpty, let line = NewsQuiet.line(quiet, game: model.gameDisplayName(gameID)) {
-                // One element, first in order (s-news-quiet-01); whole words, the date never split.
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(line).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Text(NewsQuiet.looksLine).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.vertical, list.isEmpty ? 20 : 4)
-                .accessibilityElement(children: .combine)
-                .accessibilityIdentifier("newsQuietLine")
+            if store.loaded.contains(gameID) || !list.isEmpty, NewsQuiet.line(quiet, game: model.gameDisplayName(gameID)) != nil {
+                // Tabletop: the line is first in the lower panel's scroll instead (NewsQuietRows); the stage can't scroll, and
+                // at AX5 the fold cut it (Iris on #1102). The stories, and their heading, stay on the stage.
+                if duo.pose != .tabletop { NewsQuietLine(gameID: gameID, padded: list.isEmpty) }
                 if case .quiet = quiet {
                     SectionHeader(title: NewsQuiet.olderHeading).padding(.top, 12).accessibilityIdentifier("newsOlderHeading")
                 }
