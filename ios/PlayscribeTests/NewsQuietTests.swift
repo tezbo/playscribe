@@ -11,7 +11,7 @@ import Testing
 
     @Test func noStoriesIsNever() {
         #expect(NewsQuiet.state(items: [], newestAt: nil, now: now) == .never)
-        #expect(NewsQuiet.line(.never, game: "Ghost of Yōtei") == "No stories about Ghost of Yōtei yet.")
+        #expect(NewsQuiet.line(.never, game: "Ghost of Yōtei") == "No stories about Ghost of Yōtei found yet.")
     }
 
     @Test func sixtyDaysIsTheLine() {
