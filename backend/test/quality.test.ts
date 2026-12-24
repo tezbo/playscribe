@@ -7,6 +7,8 @@ import { exportStatic } from '../src/export.ts'
 import { failingSources, healthSummary } from '../src/health.ts'
 import { runIngest, seedGames } from '../src/ingest/pipeline.ts'
 import { coverageProblems, feedProblems, releaseProblems } from '../src/quality.ts'
+import { extractNotes } from '../src/ingest/notes.ts'
+import { onlyRemovesSpoilerFlags } from '../src/store.ts'
 import { registry } from '../src/registry.ts'
 import { fakeFetch } from './helpers.ts'
 
@@ -202,4 +204,34 @@ test('bug-170: a popular-list game the feed onboarded (not hand-registered) with
   const ids = JSON.parse(readFileSync(new URL('../scripts/ps5-coverage-top300.json', import.meta.url), 'utf8')).ids as number[]
   assert.deepEqual(coverageProblems({ games: [{ id: 'auto-popular', igdbId: ids[0], releaseCount: 0 }] }), [])
   assert.deepEqual(coverageProblems({ games: [{ id: 'auto-obscure', igdbId: 1, releaseCount: 0 }] }), ['auto-obscure: no release and no official site or patch-notes link'])
+})
+
+test('bug-212: a PS Plus lineup game the feed registered (plusLineup) with no release yet passes the coverage guard; the same entry without the mark does not', () => {
+  assert.deepEqual(coverageProblems({ games: [{ id: 'lineup', igdbId: 1, releaseCount: 0, plusLineup: true }] }), [])
+  assert.deepEqual(coverageProblems({ games: [{ id: 'lineup', igdbId: 1, releaseCount: 0 }] }), ['lineup: no release and no official site or patch-notes link'])
+})
+
+test('bug-188 (R-5): technical lines never blur, a long [spoiler] box stops blurring as a whole, named lines still blur', () => {
+  const flagged = (body: string) => extractNotes(body).flatMap((s) => s.items.filter((i) => i.spoiler).map((i) => i.text))
+  // B: after a definite warning, a heading-style, platform-prefixed or fault-only line is visible; a fix that names a quest or the end of the game is not.
+  const warn = '## Changes\nWarning: the following notes contain spoilers.\n- Performance & Stability\n- PC: Addressed various issues with the Benchmark tool.\n- Fixed hardlock when opening a locked door.\n- Misc. typo and text format fixes.\n- Addressed various issues that prevented quests from completing, including Home Sweet Home.\n- Fixed a soft lock in the final combat in the game.\n- Improved the hint for the puzzle in \u201CBon Voyage\u201D.\n- Fixed the controller vibrating in the Oldest House Fault.'
+  assert.deepEqual(flagged(warn), [
+    'Addressed various issues that prevented quests from completing, including Home Sweet Home.',
+    'Fixed a soft lock in the final combat in the game.',
+    'Improved the hint for the puzzle in \u201CBon Voyage\u201D.',
+    'Fixed the controller vibrating in the Oldest House Fault.',
+  ])
+  // A: a span of more than 5 lines is a collapse box; its plain lines show, its story, quoted and named lines still blur.
+  const box = '## Changes\n[spoiler]\n- Fixed a bug with the shield.\n- Increased damage required to break Weak Spot.\n- Fixed the boss dying twice.\n- Fixed the \u201CBon Voyage\u201D door.\n- Elite Grenadier now reloads faster.\n- Reduced fuel use.\n[/spoiler]'
+  assert.deepEqual(flagged(box), ['Increased damage required to break Weak Spot.', 'Fixed the boss dying twice.', 'Fixed the \u201CBon Voyage\u201D door.', 'Elite Grenadier now reloads faster.'])
+  // A short span (5 lines or fewer) is a real spoiler: nothing unblurred except a technical line.
+  assert.equal(flagged('## Changes\n[spoiler]\n- Fixed a bug with the shield.\n- Reduced fuel use.\n[/spoiler]').length, 2)
+})
+
+test('bug-188: a re-read that only removes spoiler flags replaces the stored notes; one that changes a word does not', () => {
+  const it = (text: string, spoiler?: boolean) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const, ...(spoiler ? { spoiler } : {}) })
+  const old = [{ title: 'Changes', items: [it('Fixed hardlock', true), it('Fixed the boss', true)] }]
+  assert.equal(onlyRemovesSpoilerFlags(old, [{ title: 'Changes', items: [it('Fixed hardlock'), it('Fixed the boss', true)] }]), true)
+  assert.equal(onlyRemovesSpoilerFlags(old, [{ title: 'Changes', items: [it('Fixed a hardlock'), it('Fixed the boss', true)] }]), false)
+  assert.equal(onlyRemovesSpoilerFlags(old, old), false)
 })

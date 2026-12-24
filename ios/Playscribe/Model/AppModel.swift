@@ -699,7 +699,7 @@ final class AppModel {
     func comebackContent(_ gameID: String) -> ComebackContent? {
         let since: Date, finished: Bool, lead: ComebackLead, reason: String?
         switch playStatus(gameID) {
-        case let .onBreak(r, s): since = s; finished = false; lead = r == .bug ? .fixes : .new; reason = r.map { "You took a break for \($0.sentence)." }
+        case let .onBreak(r, s): since = s; finished = false; lead = r == .bug ? .fixes : .new; reason = r?.comebackLine
         case let .finished(s): since = s; finished = true; lead = .new; reason = nil
         default: return nil
         }
@@ -825,6 +825,15 @@ final class AppModel {
         ps5Releases(gameID).contains { $0.links?.steamNotes != nil }
     }
 
+    /// bug-200 (Iris, option b): the update list's two groups. PS5 updates the player can install lead, newest first; rows read as
+    /// "Out on PC <date>" or "Announced <date>" (assumed from a PC post, 30+ days old) join the PC-only rows after them, by date.
+    func timelineSplit(_ gameID: String, skipping: String? = nil) -> (ps5: [Release], pc: [Release]) {
+        let all = ps5Releases(gameID).filter { $0.id != skipping }
+        let ps5 = all.filter { $0.staleLikely() == nil }
+        let pc = (pcOnlyReleases(gameID) + all.filter { $0.staleLikely() != nil }).sorted { Self.newer($0, $1, by: \.ps5Date) }
+        return (ps5, pc)
+    }
+
     func pcOnlyReleases(_ gameID: String) -> [Release] {
         releases(gameID).filter { !$0.isPS5Listed }
     }
@@ -837,13 +846,17 @@ final class AppModel {
         // A launch marker is history, never new (bug-061): no badge, Continue, catch-up or unread dot.
         if r.launch == true { return false }
         if qaUpdateCount > 0 { return r.ps5State == .onPS5 && qaFreshIDs().contains(r.id) && !qaReads.contains(r.id) }
-        return r.ps5State == .onPS5 && data.read[r.id] == nil
+        // bug-207: a row read as "Out on PC" or "Announced" (30+ days, never confirmed on PS5) is history, not new: no badge count, no dot.
+        return r.ps5State == .onPS5 && r.staleLikely() == nil && data.read[r.id] == nil
     }
 
     func unreadCount(_ gameID: String) -> Int { releases(gameID).filter(isUnread).count }
 
     func latestOnPS5(_ gameID: String) -> Release? {
-        ps5Releases(gameID).first { $0.ps5State == .onPS5 }
+        // bug-200 (Jun, beta 6): a row read as "Out on PC <date>" or "Announced <date>" (assumed from a PC post, 30+ days old, never
+        // confirmed on PS5) is not the game's newest PS5 update: Hogwarts Legacy's tile read "Updated Jan 2025" while its newest
+        // PS5 row was 5 Jun 2024. Such rows stay in the history, but never date the tile or the sort.
+        ps5Releases(gameID).first { $0.ps5State == .onPS5 && $0.staleLikely() == nil }
     }
 
     func notifyLevel(_ gameID: String) -> NotifyLevel { data.notify[gameID]?.level ?? notifyDefault }
@@ -1104,7 +1117,7 @@ final class AppModel {
     /// R-11: a YouTube link opened anywhere in the app (news, notes, Links) plays in our player. True when it did; anything else
     /// goes to the system as before.
     /// Every link the app opens (R-11, s-07-in-app-browser): a YouTube video plays in our player; a web page opens in the in-app
-    /// browser when the pose allows it (full screen in Closed, a form sheet in Open). True when the app handled it; false hands
+    /// browser when the pose allows it, full screen (bug-187). True when the app handled it; false hands
     /// it to the system.
     @discardableResult
     func openLink(_ url: URL) -> Bool {
@@ -1113,7 +1126,7 @@ final class AppModel {
             Self.browserLog.notice("browser: \(self.livePose.rawValue, privacy: .public) sends the page to the system")
             return false
         }
-        browserPage = BrowserPage(url: url, fullScreen: livePose == .closed)
+        browserPage = BrowserPage(url: url)
         Self.browserLog.notice("browser: opened in the app in \(self.livePose.rawValue, privacy: .public)")
         return true
     }
@@ -1137,6 +1150,13 @@ final class AppModel {
         var out: [GalleryItem] = []
         if let h = g.heroAsset { out.append(GalleryItem(id: "\(gameID)-hero", gameID: gameID, kind: .artwork, asset: h, title: "Key art", alt: "\(g.name) key art")) }
         if let c = g.coverAsset { out.append(GalleryItem(id: "\(gameID)-cover", gameID: gameID, kind: .artwork, asset: c, title: "Cover", alt: "\(g.name) cover")) }
+        // bug-195/196 (product owner, beta 6: GTA VI had no Gallery): the feed's official videos for every game the bundled gallery lacks,
+        // the launch trailer first, as the game's basics list them. They play in our player (R-11).
+        let videos = g.igdbID.flatMap { GameInfoStore.shared.basics[$0]?.videos } ?? []
+        out += videos.map { v in
+            GalleryItem(id: "\(gameID)-yt-\(v.youtubeId)", gameID: gameID, kind: .video, asset: "", title: v.name, alt: "\(g.name): \(v.name)",
+                        href: "https://www.youtube.com/watch?v=\(v.youtubeId)")
+        }
         return out
     }
 
@@ -1176,6 +1196,10 @@ final class AppModel {
         n.tab = .library
         if !sameGame {
             n.detailReleaseID = nil
+            // bug-175 (Jun, Leah): a word typed into one game's notes search followed her into every game she opened. A search belongs
+            // to the visit: a different game opens with an empty field (the scope choice is a setting and stays).
+            noteQuery = ""
+            noteLetter = nil
             // bug-106 (Iris): each opening lands at the top of the newest update. A game opened afresh keeps none of its reading
             // places from an earlier visit (the page, the update list, a pushed update); only the Library keeps its place (#696),
             // and Back within a visit never comes through here (closeGame, bug-070).
@@ -1955,7 +1979,9 @@ final class AppModel {
                 data.simulated.insert(release, at: 0)
             }
             tick()
-            openGame(gameID, chapter: .updates); nav.detailReleaseID = parts.contains("open") ? "qa-no-notes-run-\(gameID)-0" : nil
+            // `/updates` (bug-202): the Updates tab instead, where the run folds into one row.
+            if parts.contains("updates") { nav.tab = .updates }
+            else { openGame(gameID, chapter: .updates); nav.detailReleaseID = parts.contains("open") ? "qa-no-notes-run-\(gameID)-0" : nil }
         // QA (INTERNAL, honest-miss state 3): "unreachable/<game>[/never]" says the feed could not read the game's sources; its time line
         // reads "Couldn’t check for new PS5 updates since <date>." (two days ago; "/never": no date). `/page` opens the game's page.
         case "unreachable" where parts.count >= 1:
@@ -2011,10 +2037,12 @@ final class AppModel {
         // bug-154: a last part "stale" reads the PS5 status six days ago, so Details shows "Status as of <date>" under Status.
         // bug-167: a last part "old" dates the update 40 days ago, so a likely state reads "Out on PC <date>" or "Announced <date>".
         // "olddiff" is the same with the PC post two days before the PS5 day, so the update page keeps the PC date (Iris on #1039).
-        case "ps5-state" where parts.count == 2 || (parts.count == 3 && ["stale", "old", "olddiff"].contains(parts[2])):
+        case "ps5-state" where parts.count == 2 || (parts.count == 3 && ["stale", "old", "olddiff", "week"].contains(parts[2])):
             let gameID = parts[0], state = parts[1]
             let now = Date.now
-            let day = parts.count == 3 && parts[2].hasPrefix("old") ? now.addingTimeInterval(-40 * 86_400) : now
+            // bug-206: "week" dates the update 8 days ago, so a likely state adds "Not confirmed by the publisher." (still "Likely on PS5").
+            let day = parts.count == 3 && parts[2].hasPrefix("old") ? now.addingTimeInterval(-40 * 86_400)
+                : parts.count == 3 && parts[2] == "week" ? now.addingTimeInterval(-8 * 86_400) : now
             let pcDay = parts.count == 3 && parts[2] == "olddiff" ? day.addingTimeInterval(-2 * 86_400) : day
             func text(_ v: String) -> Field<String> { Field(value: v, verification: .official, sourceID: "simulated", checkedAt: now) }
             let liveAt = Field(value: day, verification: .official, sourceID: "simulated",

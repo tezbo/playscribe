@@ -19,6 +19,18 @@ struct PS5StatusLines: Equatable {
     /// A press-only update's number line (copy-reported-update-version-line, Ezra).
     static func pressVersionLine(_ number: String) -> String { "Version \(number)" + pressVersionSuffix }
 
+    /// bug-206 (Terry's Minecraft, Nadia's decision 19 Dec): a row still "Likely on PS5" a week on keeps those words and adds one line,
+    /// in the words the reported-version note already uses. The 30-day "Out on PC" rule is unchanged.
+    static let unconfirmedNote = "Not confirmed by the publisher."
+    static let unconfirmedDays = 7
+
+    /// The line under a likely status from day 7 up to the 30-day flip; nil before, after, and for any row the publisher confirms.
+    static func unconfirmedNote(_ r: Release, now: Date = .now) -> String? {
+        guard r.ps5State == .onPS5, r.isLikelyOnPS5, r.staleLikely(now: now) == nil,
+              now.timeIntervalSince(r.ps5Date) >= Double(unconfirmedDays) * 86_400 else { return nil }
+        return unconfirmedNote
+    }
+
     /// The note under "Reported as 01.006.000"; nil for every other status, an official number, or no number.
     static func note(_ r: Release) -> String? {
         r.ps5State == .onPS5 && isReportedBuild(r) && r.ps5Version?.trimmingCharacters(in: .whitespaces).isEmpty == false ? reportedVersionNote : nil
@@ -59,7 +71,7 @@ struct PS5StatusLines: Equatable {
         // Not live and not announced: the page still says so in plain words (the list rows show nothing for it).
         case .pending: primary = "Not on PS5 yet"
         }
-        note = r.staleLikely(now: now) == nil ? Self.note(r) : nil
+        note = r.staleLikely(now: now) == nil ? (Self.note(r) ?? Self.unconfirmedNote(r, now: now)) : nil
     }
 
     /// The lines as the in-place update on the game page shows them (bug-127, Iris 9 Dec): a reported number and its note are left to

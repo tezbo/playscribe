@@ -9,24 +9,26 @@ struct GameSectionsTests {
 
     @Test func fullGameShowsAllFiveInOrder() {
         let c = C(worldEntries: 3, tipEntries: 2, newsCount: 4, galleryItems: 2)
-        #expect(GameSections.visible(c) == [.updates, .news, .companion, .gallery, .mybook])
+        // task-turn-my-book-off: My book is the last section only while the one switch is on.
+        #expect(GameSections.visible(c) == [.updates, .news, .companion, .gallery] + (GameSections.myBookEnabled ? [.mybook] : []))
         #expect(!GameSections.visible(c).contains(.world))
     }
 
     @Test func emptySectionsHideButWhatsNewAndMyBookStay() {
         let c = C(worldEntries: 0, tipEntries: 0, newsCount: 0, galleryItems: 0)
-        #expect(GameSections.visible(c) == [.updates, .mybook])
+        #expect(GameSections.visible(c) == [.updates, .news] + (GameSections.myBookEnabled ? [.mybook] : []))
     }
 
-    @Test func newsShowsWhileLoadingOrFailedAndHidesOnlyWhenLoadedEmpty() {
+    /// bug-195 (product owner, beta 6): GTA VI showed no News tab; a game with no headlines keeps the tab and says "No news yet".
+    @Test func newsAlwaysShows() {
         #expect(GameSections.visible(C(newsCount: nil)).contains(.news))
-        #expect(!GameSections.visible(C(newsCount: 0)).contains(.news))
+        #expect(GameSections.visible(C(newsCount: 0)).contains(.news))
         #expect(GameSections.visible(C(newsCount: 1)).contains(.news))
     }
 
     @Test func newsOnScreenNeverVanishesUnderTheReader() {
         #expect(GameSections.visible(C(newsCount: 0), current: .news).contains(.news))
-        #expect(!GameSections.visible(C(newsCount: 0), current: .updates).contains(.news))
+        #expect(GameSections.visible(C(newsCount: 0), current: .updates).contains(.news))
     }
 
     @Test func eitherKindOfEntryShowsCompanion() {
@@ -107,6 +109,19 @@ struct GameSectionsTests {
         guard case .menu(let s2) = again.kind else { return }
         #expect(s2.flatMap(\.items).first?.checked == true)
         #expect(m.companionBookmarkAction("kcd2") == nil)
+    }
+
+    /// task-turn-my-book-off: with the switch off a saved route to My book reads as What's new, and no section or Bookmarks menu offers it.
+    @Test func myBookOffReadsAsWhatsNewAndOffersNoBookmarks() {
+        let c = C(worldEntries: 3, tipEntries: 2, newsCount: 4, galleryItems: 2)
+        if !GameSections.myBookEnabled {
+            #expect(!GameSections.visible(c).contains(.mybook))
+            #expect(GameSections.resolve(.mybook, in: GameSections.visible(c)) == .updates)
+            let m = model()
+            m.openGame("dawnwalker", chapter: .companion)
+            let more = m.moreMenu("dawnwalker", sideBySide: false, bookmarks: true)
+            #expect(!more.contains { $0.title == "Bookmark an entry" })
+        }
     }
 
     @Test func worldChapterOpensCompanion() {

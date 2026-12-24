@@ -184,7 +184,7 @@ struct EntryCard: View {
                 if entry.verification == "illustrative" { Tag(text: "Illustrative", tint: .ember) }
                 Spacer()
                 // Tabletop's stage is view only: no glyph at all here; the rail's Bookmarks menu does it (design, #521).
-                if !viewOnly {
+                if !viewOnly && GameSections.myBookEnabled {
                     Button { model.toggleBookmark(kind: .entry, id: entry.id, gameID: entry.gameID) } label: {
                         Image(systemName: marked ? "bookmark.fill" : "bookmark").hitTarget()
                     }
@@ -205,13 +205,24 @@ struct EntryCard: View {
     }
 }
 
-/// One Official videos row: the thumbnail, with a play badge when it plays in the app (Iris on #551), and the title.
+/// A Gallery item's picture: its bundled asset, or for a feed video (bug-195/196, no bundled still) YouTube's own thumbnail.
+struct GalleryThumb: View {
+    var item: GalleryItem
+    var body: some View {
+        if !item.asset.isEmpty { Image(item.asset).resizable().scaledToFill() }
+        else if let id = item.youtubeID {
+            AsyncImage(url: URL(string: "https://i.ytimg.com/vi/\(id)/mqdefault.jpg")) { $0.resizable().scaledToFill() } placeholder: { PlayscribeRole.surface }
+        } else { PlayscribeRole.surface }
+    }
+}
+
+/// One Videos row: the thumbnail, with a play badge when it plays in the app (Iris on #551), and the title.
 struct GalleryVideoRow: View {
     var item: GalleryItem
     var playable: Bool
     var body: some View {
         HStack(spacing: 12) {
-            Image(item.asset).resizable().scaledToFill().frame(width: 96, height: 54)
+            GalleryThumb(item: item).frame(width: 96, height: 54)
                 .clipShape(RoundedRectangle(cornerRadius: 8))
                 .overlay {
                     if playable {
@@ -274,7 +285,7 @@ struct GalleryChapter: View {
                 }
             }
             if !videos.isEmpty {
-                SectionHeader(title: "Official videos")
+                SectionHeader(title: "Videos")
                 ForEach(videos) { v in
                     if v.youtubeID != nil {
                         // Plays in the app's own player (R-11), never handed to YouTube (Terry, 19 Nov).

@@ -37,6 +37,34 @@ final class SectionBarTests: XCTestCase {
         }
     }
 
+    /// bug-193 (Terry, beta 6, Book): scrolling down and then picking another section left the bar out of sight and the page blank.
+    /// Scroll the update list well down, pick each section the bar offers in turn, and after each pick the bar is on screen and some
+    /// text sits below it. Runs in whatever pose the simulator is in (the Book case runs in the inner job). Sections come from
+    /// the bar's own buttons; at accessibility sizes the bar is a picker and only the tabs that exist are exercised.
+    func testPickingEachSectionAfterScrollingKeepsTheBarAndContent() throws {
+        let app = XCUIApplication()
+        ReleaseRowTests.openBluePrince(app)
+        let bar = app.descendants(matching: .any)["sectionBar"]
+        XCTAssertTrue(bar.waitForExistence(timeout: 10), "section bar shown [\(ReleaseRowTests.pose(app))]")
+        let window = app.mainWindow.frame
+        for title in ["News", "Companion", "Gallery", "What\u{2019}s new", "What's new"] {
+            let page = app.scrollViews["pageScroll"], contents = app.scrollViews["contentsScroll"]
+            let list = contents.exists && contents.isHittable ? contents : page
+            guard list.exists else { XCTFail("a scrolling list [\(ReleaseRowTests.pose(app))]"); return }
+            for _ in 0..<6 { list.swipeUp(velocity: .fast) }
+            sleep(1)
+            let tab = bar.buttons[title]
+            guard tab.exists, tab.isHittable else { continue }
+            tab.tap()
+            sleep(1)
+            XCTAssertTrue(bar.exists && window.contains(bar.frame), "after scrolling then \(title): the bar is on screen, \(bar.frame) in \(window) [\(ReleaseRowTests.pose(app))]")
+            let below = app.staticTexts.allElementsBoundByIndex.contains { $0.exists && window.intersects($0.frame) && $0.frame.minY >= bar.frame.maxY - 1 && !$0.label.isEmpty }
+            XCTAssertTrue(below, "after scrolling then \(title): the page has text under the bar, not blank [\(ReleaseRowTests.pose(app))]")
+            let shot = XCTAttachment(screenshot: app.screenshot())
+            shot.name = "scroll-then-\(title) [\(ReleaseRowTests.pose(app))]"; shot.lifetime = .keepAlways; add(shot)
+        }
+    }
+
     // No pixel check for text above the pinned bar (card test-pinned-bar-luminance, closed 14 Nov). Two versions, a 4 pt strip
     // after a fling and the whole gap at slow-drag stops, both stayed green at 43a1d69, where the bug showed on the Mac, so
     // neither caught it and both were deleted rather than kept as false comfort. The fix (7cb8b33: the pinned bar's ink reaches

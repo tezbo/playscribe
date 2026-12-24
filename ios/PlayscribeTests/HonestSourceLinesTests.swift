@@ -84,6 +84,20 @@ struct HonestSourceLinesTests {
         #expect(m.feedTracksGame("astro-bot"))
     }
 
+    @Test("bug-199: a listed no-source game with no history held is fetched on add, so its tile never says can’t get over reported rows")
+    func noSourceGameLoadsHistoryOnAdd() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "honest199-\(UUID().uuidString).json"))
+        m.feedIndexGames = [.init(id: "gran-turismo-7", igdbId: 7348, name: "Gran Turismo 7", patchSource: false)]
+        let gt7 = CatalogGame(id: "gran-turismo-7", name: "Gran Turismo 7", platforms: [.ps5], igdbID: 7348, coverage: .none)
+        #expect(m.needsHistoryLoad(gt7))
+        var r = release(1, gameID: "gran-turismo-7")
+        r.platforms[0].verification = .reported
+        r.platforms[0].liveAt?.verification = .reported
+        m.gameReleases["gran-turismo-7"] = [r]
+        #expect(!m.needsHistoryLoad(gt7))
+        #expect(!m.cantGetUpdates(gt7))
+    }
+
     @Test("bug-178: the comeback page and its alert never count a press-only PS5 update")
     func comebackSkipsPressRows() {
         var pressed = release(1, gameID: "astro-bot")

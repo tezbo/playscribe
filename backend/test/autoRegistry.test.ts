@@ -47,6 +47,7 @@ import { openDb } from '../src/db.ts'
 import { exportStatic } from '../src/export.ts'
 import { runIngest, seedGames } from '../src/ingest/pipeline.ts'
 import { seedAutoGames, type AutoGame } from '../src/ingest/autoRegistry.ts'
+import { registry } from '../src/registry.ts'
 import * as store from '../src/store.ts'
 import { fakeFetch, steamNews } from './helpers.ts'
 
@@ -180,4 +181,29 @@ test('an auto entry whose IGDB id a hand game holds under another id is skipped,
   const dup = auto('hand-game-copy-500', 501, { igdbId: 500 })
   assert.deepEqual(seedAutoGames(db, [dup]), { written: 0, retired: 0 })
   assert.equal(store.getGameRow(db, 'hand-game-copy-500'), undefined)
+})
+
+test('bug-195: a popular-list auto game keeps its Steam news, including news-only posts it had already seen; any other auto game keeps none', async () => {
+  const handIds = new Set(Object.values(registry.games).map((g) => g.igdbId))
+  const popularId = (JSON.parse(readFileSync(new URL('../scripts/ps5-coverage-top300.json', import.meta.url), 'utf8')) as { ids: number[] }).ids.find((id) => !handIds.has(id))!
+  const db = openDb(':memory:')
+  const recent = new Date(Date.now() - 3600_000 * 5).toISOString()
+  const post = { gid: 'n1', title: 'Community spotlight: our new trailer', date: recent, contents: 'Come and watch the new trailer.', tags: ['announcement'] }
+  const fetchFn = fakeFetch({
+    'https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=111': steamNews([post]),
+    'https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=222': steamNews([post]),
+  })
+  const deps = { db, fetchFn, igdb: null }
+  await seedGames(deps)
+  seedAutoGames(db, [auto('pop-1', 111, { igdbId: popularId }), auto('obscure-2', 222, { igdbId: 999999999 })])
+  // The post was already read once before the rule (marked seen, no news row): the next read still stores it for the popular game.
+  store.markSeen(db, 'auto-111-steam', 'n1', null)
+  store.markSeen(db, 'auto-222-steam', 'n1', null)
+  await runIngest(deps, { autoSlice: 5, force: true })
+  assert.equal(store.newsOf(db, 'pop-1').length, 1)
+  assert.equal(store.newsOf(db, 'obscure-2').length, 0)
+  const out = mkdtempSync(join(tmpdir(), 'auto-news-'))
+  exportStatic(db, out)
+  const news = readdirSync(join(out, 'v1', 'news'))
+  assert.ok(news.includes('pop-1.json') && !news.includes('obscure-2.json'))
 })

@@ -92,8 +92,8 @@ export const headlineOf = (line: string | undefined): string | null => {
  * that isn't a status page (Epic's status incident for a Fortnite version is the version's evidence, not its notes). Terry, 17 Dec.
  */
 /** What the tap-through shows for an unreadable game: the update's own notes page (exact), the studio's general page, or nothing. */
-/** The app doesn't show the `notesLink` row yet (Theo, 17 Dec), so "Official page linked." would promise a link the player can't find. Set true in the PR that ships the app row. */
-export const GENERAL_LINK_ALERT = false
+/** The app shows the `notesLink` row since #1038 (b0e9b77, 18 Dec), so "Official page linked." promises a link the player finds. */
+export const GENERAL_LINK_ALERT = true
 
 export type NotesLinked = false | 'exact' | 'general'
 

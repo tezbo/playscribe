@@ -34,6 +34,26 @@ struct StaleLikelyTests {
         #expect(PS5StatusLines.page(r, inPlace: true, now: day30).primary == "Out on PC")
     }
 
+    @Test("bug-200: a stale PC-only row never dates the Library tile; the newest confirmed PS5 row does")
+    func tileSkipsStaleRows() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "stale200-\(UUID().uuidString).json"))
+        var stale = release(.assumed)          // PC day 14 Aug 2026, assumed on PS5, now 30+ days old
+        stale.id = "g@stale"
+        var real = release(.official)
+        real.id = "g@real"
+        let old = Self.at("2026-05-01")
+        for i in real.platforms.indices {
+            real.platforms[i].liveAt = Field(value: old, verification: real.platforms[i].verification, sourceID: "s", checkedAt: old)
+        }
+        real.announcedAt = old
+        m.gameReleases["g"] = [stale, real]
+        #expect(m.latestOnPS5("g")?.id == "g@real")
+        // The update list: the confirmed PS5 update leads; the stale row follows under "PC updates".
+        let split = m.timelineSplit("g")
+        #expect(split.ps5.map(\.id) == ["g@real"])
+        #expect(split.pc.map(\.id) == ["g@stale"])
+    }
+
     @Test("The update page keeps the PC date when it differs from the PS5 day")
     func pageKeepsADifferentDay() {
         var r = release(.assumed)
@@ -106,5 +126,40 @@ struct StaleLikelyTests {
         #expect(ComebackSummary.caption(r, now: pcDay) == "Update 9, likely on PS5")
         #expect(ComebackSummary(releases: [r], since: Self.at("2026-08-01"), now: later).stageLine == "Update 9 is out on PC")
         #expect(ComebackSummary(releases: [release(.pending, pc: false)], since: Self.at("2026-08-01"), now: later).stageLine == "Update 9 was announced")
+    }
+
+    @Test("bug-206: a likely row keeps its words and adds the not-confirmed line from day 7, not before, and not once confirmed or flipped")
+    func notConfirmedFromDaySeven() {
+        let r = release(.assumed)
+        let d6 = pcDay.addingTimeInterval(6 * 86_400), d7 = pcDay.addingTimeInterval(7 * 86_400), d8 = pcDay.addingTimeInterval(8 * 86_400)
+        #expect(PS5StatusLines(r, now: d6).note == nil)
+        for d in [d7, d8] {
+            let s = PS5StatusLines(r, now: d)
+            #expect(s.primary == "Likely on PS5")
+            #expect(s.note == "Not confirmed by the publisher.")
+            #expect(s.spoken.contains("Not confirmed by the publisher."))
+        }
+        // The 30-day rule is unchanged: the flip drops the note with the phrase.
+        #expect(PS5StatusLines(r, now: pcDay.addingTimeInterval(30 * 86_400)).note == nil)
+        // An official row never carries it.
+        #expect(PS5StatusLines(release(.official), now: d8).note == nil)
+        // Pending rows too.
+        #expect(PS5StatusLines(release(.pending), now: d8).note == "Not confirmed by the publisher.")
+    }
+
+    @Test("bug-207: a stale-likely row is not unread; an assumed row under 30 days still is")
+    func staleRowsAreNotUnread() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "stale207-\(UUID().uuidString).json"))
+        func row(_ id: String, daysAgo: Double) -> Release {
+            var r = release(.assumed)
+            r.id = id
+            let day = Date.now.addingTimeInterval(-daysAgo * 86_400)
+            for i in r.platforms.indices { r.platforms[i].liveAt = Field(value: day, verification: r.platforms[i].verification, sourceID: "s", checkedAt: day) }
+            r.announcedAt = day
+            return r
+        }
+        let fresh = row("g@fresh", daysAgo: 29), stale = row("g@stale", daysAgo: 31)
+        #expect(m.isUnread(fresh))
+        #expect(!m.isUnread(stale))
     }
 }

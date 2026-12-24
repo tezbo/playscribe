@@ -25,7 +25,7 @@ import { openDb } from '../src/db.ts'
 import { exportStatic } from '../src/export.ts'
 import { runIngest, seedGames } from '../src/ingest/pipeline.ts'
 import { ps5Coverage } from './ps5-coverage.ts'
-import { feedProblems } from '../src/quality.ts'
+import { feedProblems, plusGameProblems } from '../src/quality.ts'
 
 type Release = { id: string; platforms: { platform: string }[]; notes?: { title: string; items: { text: string }[] }[]; headline?: string }
 
@@ -122,7 +122,10 @@ for (const r of covA.rows) {
 // Every guard the live Feed fails its Poll or coverage step on (ops-feed-guard-in-feed-state-check, 18 Dec): the Data quality rules
 // (feedProblems: release rules, feed contract, PS Plus covers, every game has a release or a link), and the popular-list feed-file
 // check of ps5-coverage --require-feed-file. #1044 passed every other check here and then reddened five Feed runs on the first.
-const dataQuality = feedProblems(after)
+// The lineup-games guard needs the Feed run's own IGDB lookup, which an offline check cannot make: print it, fail only on the rest.
+const dataQuality = feedProblems(after, { plusGames: false })
+const plusGamesNote = plusGameProblems(after)
+if (plusGamesNote.length) console.log(`Not failing here (the live Feed registers them): ${plusGamesNote.join(' ')}`)
 for (const p of dataQuality.slice(0, 10)) console.log(`  data quality: ${p}`)
 const noFile = covA.rows.filter((r) => r.state === 'no feed file')
 for (const r of noFile) console.log(`  popular game with no feed file: ${r.name} (${r.igdbId})`)

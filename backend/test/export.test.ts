@@ -139,3 +139,19 @@ test('bug-170: registered popular games with no source get a feed file with thei
     assert.ok(readFileSync(join(out, 'v1', 'games', `${id}.json`), 'utf8').length > 10, `${id} has a file`)
   }
 })
+
+test('bug-212: a PS Plus lineup game with no release yet gets a feed file; the same game off the lineup stays out', async () => {
+  const db = openDb(':memory:')
+  const { upsertAutoGame } = await import('../src/store.ts')
+  upsertAutoGame(db, { id: 'lineup-game-999001', name: 'Lineup Game', igdbId: 999001, steamAppId: 111, ps5Release: null })
+  upsertAutoGame(db, { id: 'other-game-999002', name: 'Other Game', igdbId: 999002, steamAppId: 222, ps5Release: null })
+  db.prepare('INSERT INTO plus_covers (name, cover_id, igdb_id, checked_at) VALUES (?, ?, ?, ?)').run('Lineup Game', 'co1abc', 999001, new Date().toISOString())
+  const out = mkdtempSync(join(tmpdir(), 'ps-'))
+  exportStatic(db, out)
+  const index = JSON.parse(readFileSync(join(out, 'v1', 'index.json'), 'utf8')).games as { id: string }[]
+  assert.ok(index.some((g) => g.id === 'lineup-game-999001' && (g as { plusLineup?: boolean }).plusLineup === true), 'the lineup game is in the index, marked plusLineup')
+  assert.ok(!index.some((g) => g.id === 'other-game-999002'), 'an unpopular auto game with no release stays out')
+  // The whole guard path the Feed runs on this export (the 19 Dec red run failed here): the lineup game passes it.
+  const { feedProblems } = await import('../src/quality.ts')
+  assert.deepEqual(feedProblems(out, { plusGames: false }), [])
+})

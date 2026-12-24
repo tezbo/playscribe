@@ -111,6 +111,28 @@
       "trust": "secondary",
       "fetch": "auto",
       "ps5Signal": "always"
+    },
+    {
+      "id": "gameinformer-news",
+      "kind": "rss",
+      "url": "https://gameinformer.com/rss.xml",
+      "platforms": [
+        "ps5"
+      ],
+      "trust": "secondary",
+      "fetch": "auto",
+      "ps5Signal": "always"
+    },
+    {
+      "id": "vgc-news",
+      "kind": "rss",
+      "url": "https://www.videogameschronicle.com/feed/",
+      "platforms": [
+        "ps5"
+      ],
+      "trust": "secondary",
+      "fetch": "auto",
+      "ps5Signal": "always"
     }
   ],
   "games": {
@@ -666,6 +688,7 @@
     },
     "gta-vi": {
       "name": "Grand Theft Auto VI",
+      "aliases": ["GTA 6", "GTA VI"],
       "igdbId": 52189,
       "ps5TitleIds": [],
       "sources": [],

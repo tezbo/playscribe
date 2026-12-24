@@ -45,7 +45,9 @@ final class PlusCardPoseTests: XCTestCase {
         // Swipe the lowest scroll view (Tabletop's lower half; the one page elsewhere) until both titles are tappable.
         var swipes = 0
         while !reached() && swipes < 15 {
-            let views = app.scrollViews.allElementsBoundByIndex.filter { $0.exists && $0.isHittable }
+            // Not the one-row sideways strips (Tabletop's A to Z letters, now directly under the switch at std, bug-184): an up-swipe on
+            // one of those scrolls nothing, and they were the lowest scroll view once they came before the tiles.
+            let views = app.scrollViews.allElementsBoundByIndex.filter { $0.exists && $0.isHittable && $0.frame.height >= 120 }
             guard let page = views.max(by: { $0.frame.maxY < $1.frame.maxY }) else { break }
             page.swipeUp(velocity: .slow)
             swipes += 1

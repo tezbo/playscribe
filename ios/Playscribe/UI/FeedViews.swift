@@ -9,7 +9,7 @@ struct UpdatesView: View {
     var body: some View {
         let openPortrait = duo.pose == .flat && !duo.isLandscape
         let ids = model.data.collection.map(\.gameID)
-        let items = ids.flatMap { model.ps5Releases($0) }.filter { !$0.isPressOnlyPS5 }.sorted { $0.ps5Date > $1.ps5Date }
+        let items = UpdateRun.runs(ids.flatMap { model.ps5Releases($0) }.filter { !$0.isPressOnlyPS5 }.sorted { $0.ps5Date > $1.ps5Date })
         let badgeExtra = duo.occlusions.filter { $0.minY < 190 && $0.maxY > 40 }
             .map { max(0, duo.size.width - $0.minX) }.max() ?? 0
         Group {
@@ -26,8 +26,8 @@ struct UpdatesView: View {
                                         GridItem(.fixed(fold.width + 32), spacing: 0),
                                         GridItem(.flexible(), spacing: 0, alignment: .top)],
                               alignment: .leading, spacing: 12) {
-                        ForEach(Array(items.enumerated()), id: \.element.id) { i, r in
-                            FeedRow(release: r)
+                        ForEach(Array(items.enumerated()), id: \.element.id) { i, run in
+                            FeedRow(release: run.lead, earlier: run.earlier)
                                 .padding(12)
                                 .background(PlayscribeRole.chipFill.opacity(0.5), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                             if i.isMultiple(of: 2) { Color.clear.frame(height: 1).accessibilityHidden(true) }
@@ -40,7 +40,7 @@ struct UpdatesView: View {
                 .frame(width: duo.size.width)
             } else {
                 List {
-                    ForEach(items) { r in FeedRow(release: r) }
+                    ForEach(items) { run in FeedRow(release: run.lead, earlier: run.earlier) }
                     // Open portrait: the end of the list comes clear of the bottom fade (bug-open-library-top-edge-slice).
                     if openPortrait { EdgeFadeClearance().listRowBackground(Color.clear).listRowSeparator(.hidden) }
                 }
@@ -76,10 +76,16 @@ struct FeedRow: View {
     @ScaledMetric(relativeTo: .subheadline) private var dotLift: CGFloat = 5
     @Environment(\.dynamicTypeSize) private var typeSize
     var release: Release
+    /// bug-202: this game's older updates that sit right under this one in the list, folded into the row (Iris).
+    var earlier: [Release] = []
 
     var body: some View {
-        let unread = model.isUnread(release)
-        Button { model.openFromUpdates(release) } label: {
+        let unread = model.isUnread(release) || earlier.contains { model.isUnread($0) }
+        Button {
+            model.openFromUpdates(release)
+            // The row stands for the whole run: opening it reads them all.
+            for r in earlier where model.isUnread(r) { model.markRead(r.id) }
+        } label: {
             // At accessibility sizes the thumbnail sits above the text so the column gets the row's full width: a game
             // name never breaks inside a word and a date stays whole (Iris, AX5).
             let rowLayout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 28))
@@ -121,6 +127,11 @@ struct FeedRow: View {
                         // At every size: a plain two-line Text cut "Overencumberme…" inside a word at std (bug-110).
                         WholeWordText(text: h, font: PlayscribeFont.footnote, lines: typeSize.isAccessibilitySize ? 4 : 2, color: PlayscribeRole.textPrimary)
                     }
+                    if let line = UpdateRun(lead: release, earlier: earlier).line {
+                        WholeWordText(text: line, font: PlayscribeFont.footnote, lines: typeSize.isAccessibilitySize ? 3 : 2, color: PlayscribeRole.textSecondary)
+                            .accessibilityLabel(UpdateRun(lead: release, earlier: earlier).spokenLine ?? line)
+                            .accessibilityIdentifier("earlierUpdatesLine")
+                    }
                 }
                 Spacer(minLength: 0)
             }
@@ -133,15 +144,15 @@ struct FeedRow: View {
         .buttonStyle(.plain)
         .accessibilityIdentifier("feedRow")
         .tappableFrame()
-        .readToggleActions(release, swipe: true)
+        .readToggleActions(release, swipe: true, group: earlier)
     }
 }
 
 extension View {
     /// R-6a: "Mark as unread" / "Mark as read" on a release row: a long-press menu everywhere, plus a deliberate
     /// (no full) swipe where the row is a List row. Only On PS5 releases can be unread.
-    func readToggleActions(_ release: Release, swipe: Bool = false) -> some View {
-        modifier(ReadToggleActions(release: release, swipe: swipe))
+    func readToggleActions(_ release: Release, swipe: Bool = false, group: [Release] = []) -> some View {
+        modifier(ReadToggleActions(release: release, swipe: swipe, group: group))
     }
 }
 
@@ -149,11 +160,17 @@ private struct ReadToggleActions: ViewModifier {
     @Environment(AppModel.self) private var model
     var release: Release
     var swipe: Bool
+    /// The older updates a folded Updates row stands for: the toggle acts on all of them (bug-202).
+    var group: [Release] = []
 
     func body(content: Content) -> some View {
         if release.ps5State == .onPS5 {
-            let unread = model.isUnread(release)
-            let toggle = { model.markRead(release.id, unread) }
+            let unread = model.isUnread(release) || group.contains { model.isUnread($0) }
+            let toggle = {
+                if unread { for r in [release] + group where model.isUnread(r) { model.markRead(r.id) } }
+                // Unread brings back only the newest: one tap never puts a whole run back on the badge (Iris, #1069).
+                else { model.markRead(release.id, false) }
+            }
             let menuItem = Button(action: toggle) {
                 Label(unread ? "Mark as read" : "Mark as unread", systemImage: unread ? "envelope.open" : "envelope.badge")
             }
@@ -379,5 +396,41 @@ struct SearchView: View {
         .simultaneousGesture(DragGesture(minimumDistance: 24).onEnded { v in
             if v.startLocation.x < 28 && v.translation.width > 80 && abs(v.translation.height) < 60 { model.leaveSearch() }
         })
+    }
+}
+
+
+/// bug-202 (Iris, Jun's beta 6 session): a game's updates that sit next to each other in the Updates list fold into one row. The
+/// newest leads as a normal row; a secondary line says how many came before it and since when. The game page still lists them all.
+struct UpdateRun: Identifiable {
+    var lead: Release
+    var earlier: [Release]
+    var id: String { lead.id }
+
+    /// "3 earlier updates since 12 Dec" (the date's spaces are non-breaking, so it never splits), or nil for a lone update.
+    var line: String? {
+        guard let oldest = earlier.last else { return nil }
+        let n = earlier.count
+        return "\(n) earlier update\(n == 1 ? "" : "s") since \(oldest.ps5Date.dayMonthOrYear.replacingOccurrences(of: " ", with: "\u{00A0}"))"
+    }
+    /// What VoiceOver adds after the update's own words: "and 3 earlier updates since 12 December 2026".
+    var spokenLine: String? {
+        guard let oldest = earlier.last else { return nil }
+        let n = earlier.count
+        return "and \(n) earlier update\(n == 1 ? "" : "s") since \(oldest.ps5Date.spokenDay)"
+    }
+
+    /// Runs of one game's updates with no other game between them, in the order given (newest first).
+    static func runs(_ sorted: [Release]) -> [UpdateRun] {
+        var out: [UpdateRun] = []
+        for r in sorted {
+            if var last = out.last, last.lead.gameID == r.gameID {
+                last.earlier.append(r)
+                out[out.count - 1] = last
+            } else {
+                out.append(UpdateRun(lead: r, earlier: []))
+            }
+        }
+        return out
     }
 }

@@ -113,6 +113,8 @@ export const plusSearchVariants = (name: string): string[] => {
 const COVER_RETRY_MS = 7 * 86400e3
 /** A "no cover" answer from before the lookup learnt IGDB's other spellings (8 Dec 2026) is asked again at once. */
 const COVER_LOOKUP_REVISED = '2026-12-08T21:30:00Z'
+/** A cover found before the lookup also kept the game's IGDB id (20 Dec 2026, bug-212) is asked once more, to learn the id. */
+const IGDB_ID_REVISED = '2026-12-20T00:00:00Z'
 
 /**
  * Looks up the IGDB cover of every lineup title that has none (coverId in plus.json wins), by name, PS5 games only, and
@@ -126,23 +128,26 @@ export const resolvePlusCovers = async (db: DB, igdb: Pick<Igdb, 'query'> | null
   let ps5: { id: number } | undefined
   let ps4: { id: number } | undefined
   for (const name of names) {
-    const row = db.prepare('SELECT cover_id, checked_at FROM plus_covers WHERE name = ?').get(name) as { cover_id: string | null; checked_at: string } | undefined
-    if (row && (row.cover_id || (Date.now() - Date.parse(row.checked_at) < COVER_RETRY_MS && row.checked_at >= COVER_LOOKUP_REVISED))) continue
+    const row = db.prepare('SELECT cover_id, igdb_id, checked_at FROM plus_covers WHERE name = ?').get(name) as { cover_id: string | null; igdb_id: number | null; checked_at: string } | undefined
+    if (row && ((row.cover_id && (row.igdb_id || row.checked_at >= IGDB_ID_REVISED)) || (Date.now() - Date.parse(row.checked_at) < COVER_RETRY_MS && row.checked_at >= COVER_LOOKUP_REVISED))) continue
     try {
       ps5 ??= (await igdb.query<{ id: number }>('platforms', 'fields id; where slug = "ps5"; limit 1;'))[0]
       // A PS Plus game plays on PS5 whatever IGDB lists (Amnesia: The Bunker is PS4 only there), and a bundle is the product ("Tomb Raider IV•V•VI
       // Remastered"), so look on PS5 first, then PS4, and under each spelling of the title. The title must still match exactly.
       ps4 ??= (await igdb.query<{ id: number }>('platforms', 'fields id; where slug = "ps4--1"; limit 1;'))[0]
       let hit: string | undefined
+      let hitId: number | undefined
       for (const platform of [ps5!.id, ps4?.id]) {
         for (const variant of plusSearchVariants(name)) {
           if (hit || !platform) break
           const safe = variant.replace(/["\\]/g, ' ').slice(0, 80)
-          const rows = await igdb.query<{ name: string; cover?: { image_id: string } }>('games', `fields name,cover.image_id; search "${safe}"; where platforms = (${platform}) & cover != null; limit 10;`)
-          hit = rows.find((r) => plusTitleKey(r.name) === plusTitleKey(name))?.cover?.image_id
+          const rows = await igdb.query<{ id?: number; name: string; cover?: { image_id: string } }>('games', `fields id,name,cover.image_id; search "${safe}"; where platforms = (${platform}) & cover != null; limit 10;`)
+          const m = rows.find((r) => plusTitleKey(r.name) === plusTitleKey(name))
+          hit = m?.cover?.image_id
+          hitId = m?.id
         }
       }
-      db.prepare('INSERT OR REPLACE INTO plus_covers (name, cover_id, checked_at) VALUES (?, ?, ?)').run(name, hit ?? null, new Date().toISOString())
+      db.prepare('INSERT OR REPLACE INTO plus_covers (name, cover_id, igdb_id, checked_at) VALUES (?, ?, ?, ?)').run(name, hit ?? null, hitId ?? null, new Date().toISOString())
       if (hit) found++
       else log(`plus: no IGDB cover found for "${name}"`)
     } catch (e) {
@@ -165,5 +170,27 @@ export const withPlusCovers = (db: DB, months: PlusMonth[]): PlusMonth[] => {
 export const plusMissingCovers = (db: DB, manual: PlusMonth[] = []): string[] => {
   const out: string[] = []
   for (const m of withPlusCovers(db, [...storedPlusMonths(db), ...manual])) for (const g of m.games) if (!g.coverId) out.push(`${m.month} ${g.name}`)
+  return out
+}
+
+/** Lineup games IGDB knows by id (found by the cover lookup) that have no game row yet: the PS5 index lacks a game IGDB lists only on PS4
+ *  or as separate games (Amnesia: The Bunker, Tony Hawk's Pro Skater 3 + 4), so the app had only the lineup's cover (bug-212). */
+export const plusGamesToRegister = (db: DB, manual: PlusMonth[] = []): { name: string; igdbId: number }[] => {
+  const names = new Set<string>()
+  for (const m of [...storedPlusMonths(db), ...manual]) for (const g of m.games) names.add(g.name)
+  const out: { name: string; igdbId: number }[] = []
+  for (const name of names) {
+    const r = db.prepare('SELECT igdb_id FROM plus_covers WHERE name = ? AND igdb_id IS NOT NULL').get(name) as { igdb_id: number } | undefined
+    if (r && !db.prepare('SELECT 1 FROM games WHERE igdb_id = ? AND auto <> 2').get(r.igdb_id)) out.push({ name, igdbId: r.igdb_id })
+  }
+  return out
+}
+
+/** Lineup names with no IGDB id after the lookup: nothing to register, so the lineup-games guard only warns about them. */
+export const plusNamesWithoutIgdbId = (db: DB, manual: PlusMonth[] = []): string[] => {
+  const out: string[] = []
+  for (const m of [...storedPlusMonths(db), ...manual]) for (const g of m.games) {
+    if (!db.prepare('SELECT 1 FROM plus_covers WHERE name = ? AND igdb_id IS NOT NULL').get(g.name) && !out.includes(g.name)) out.push(g.name)
+  }
   return out
 }

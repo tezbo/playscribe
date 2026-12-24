@@ -187,7 +187,8 @@ jobs:
           }
           P=PlayscribeUITests/PlusCardPoseTests   # #646: PS Plus titles are Buttons where sim-use's swipes never reached the card
           run Book landscape-left -only-testing:$T/testBookStd -only-testing:$T/testBookAX5 -only-testing:$T/testMoreListsSwapSidesInBook \
-            -only-testing:$P/testOpenLandscapeAX5
+            -only-testing:$P/testOpenLandscapeAX5 \
+            -only-testing:PlayscribeUITests/SectionBarTests/testPickingEachSectionAfterScrollingKeepsTheBarAndContent
           run Tabletop portrait -only-testing:$T/testTabletopStd -only-testing:$T/testTabletopAX5 \
             -only-testing:$T/testTabletopUntrackedAX5 -only-testing:$T/testMoreHasNoSwapSidesInTabletop \
             -only-testing:$P/testTabletopStd -only-testing:$P/testTabletopAX5

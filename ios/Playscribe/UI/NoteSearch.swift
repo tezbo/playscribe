@@ -18,7 +18,14 @@ extension AppModel {
     func noteHits(_ query: String, scope: NoteScope, gameID: String?) -> [NoteHit] {
         let q = PS5Index.fold(query)
         guard q.count >= 2 else { return [] }
-        return noteHits(scope: scope, gameID: gameID) { text, section in PS5Index.fold(text + " " + section).contains(q) }
+        return noteHits(scope: scope, gameID: gameID) { text, section in Self.noteMatches(text, section, folded: q) }
+    }
+
+    /// bug-175 (Jun, Leah): "quest" found "Requested". A search matches where a word starts, as typing it would expect: "quest" finds
+    /// "Quest log" and "Questline", never the middle of "Requested". fold() leaves single spaces between words, so a leading space
+    /// marks a word start; a phrase ("power to") still matches as a phrase. `folded` is the query already through PS5Index.fold.
+    nonisolated static func noteMatches(_ text: String, _ section: String, folded q: String) -> Bool {
+        (" " + PS5Index.fold(text + " " + section)).contains(" " + q)
     }
 
     /// Tabletop: the notes whose line starts with `letter` (the keyboard never opens there).

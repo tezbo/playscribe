@@ -266,6 +266,34 @@ struct ReviewFixTests {
         #expect(m.noteHits("s", scope: .allGames, gameID: nil).isEmpty)
     }
 
+    @Test("bug-175: note search matches where a word starts, never inside a word")
+    func noteSearchMatchesWordStarts() {
+        func hit(_ text: String, _ q: String, section: String = "") -> Bool { AppModel.noteMatches(text, section, folded: PS5Index.fold(q)) }
+        #expect(!hit("Requested items now restock daily", "quest"), "inside Requested")
+        #expect(hit("Quest log entries no longer duplicate", "quest"))
+        #expect(hit("Fixed the Questline marker", "quest"), "the start of Questline")
+        #expect(hit("Power to Thrusters trait lasts for 15s", "power to"), "a phrase")
+        #expect(hit("Fixed the Spider-Man swing", "man"), "after a hyphen a word starts")
+        #expect(hit("Update 1.5.6 is out", "1.5.6"), "version numbers")
+        #expect(hit("Crash fixes", "fixes", section: "x"))
+        #expect(hit("Something else", "crash", section: "Crash fixes"), "the section name counts")
+        #expect(!hit("Reinstated the lost save", "stated"))
+    }
+
+    @Test("bug-175: a different game opens with an empty notes search")
+    func noteSearchDoesNotFollowToAnotherGame() throws {
+        let m = model()
+        m.resetDemo()
+        let ids = m.data.collection.map(\.gameID)
+        try #require(ids.count >= 2)
+        m.openGame(ids[0])
+        m.noteQuery = "quest"; m.noteLetter = "Q"
+        m.openGame(ids[0])
+        #expect(m.noteQuery == "quest", "the same game keeps the search")
+        m.openGame(ids[1])
+        #expect(m.noteQuery.isEmpty && m.noteLetter == nil, "another game starts clean")
+    }
+
     @Test("GR-5: a future game says Out, never Released, and adds as Wishlist")
     func futureGames() {
         let m = model()
@@ -693,7 +721,23 @@ struct SpoilerWarningTests {
         let items = section().items
         #expect(items[0].spoiler == nil)
         #expect(items[2].spoiler == true)
-        #expect(items[3].spoiler == true)
+        // bug-188: a technical line (a crash) is never a story spoiler, even after the warning.
+        #expect(items[3].spoiler == nil)
+    }
+
+    @Test("bug-188: technical lines after a warning stay shown; story lines written as fixes stay hidden")
+    func technicalLinesAreNotSpoilers() {
+        for t in ["Fixed some text / voice acting inconsistencies", "PC: Addressed various issues with the Performance Analyzer VRAM meter",
+                  "Performance and Stability", "Performance & Stability", "Misc. typo and text format fixes.",
+                  "PC only: fixed a window mode crash.", "Fixed a hardlock when quitting to the menu on PS5"] {
+            #expect(NoteItem.isTechnical(t), "\(t)")
+        }
+        for t in ["Fixed the epilogue map not showing the secret room.", "Fixed the final door staying shut after the lab sequence.",
+                  "Fixed the ending letter not appearing for players who skipped the parlour scene.", "Fixed a story crash in chapter 3.",
+                  "Addressed various issues that prevented quests from completing, including Home Sweet Home",
+                  "Fixed a crash in the level “Bon Voyage”", "Fixed a text error that revealed the secrets of the house", "Fixed an issue that could cause a soft lock in the final combat in the game", "Fixed a text error at the Oldest House Fault"] {
+            #expect(!NoteItem.isTechnical(t), "\(t)")
+        }
     }
 
     @Test("A greeting and the warning are not counted as changes")

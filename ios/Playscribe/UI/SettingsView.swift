@@ -538,6 +538,9 @@ private struct OuterCoverCheckSection: View {
             ("Setting", mode.title + (mode == .animated && forcedStill ? " (still for now: Reduce Motion or Low Power Mode)" : "")),
             ("Registered", a.registered ? "Yes" : "No"),
             ("Camera kind asked for", OuterCoverScope.scannerScoped ? "Only during Scan with camera" : "Whole app"),
+            // Beta 6 on a real Duo: the lines could not say whether the reading camera was on, so a drawn but unseen cover was ambiguous.
+            ("Keep the outer cover on while reading", UserDefaults.standard.bool(forKey: ReadingCamera.key) ? "On" : "Off"),
+            ("Show the camera preview", UserDefaults.standard.bool(forKey: ReadingCamera.visibleKey) ? "On" : "Off"),
             ("Offered now, camera kind", yesNo(a.camera)),
             ("Offered now, external kind", yesNo(a.external)),
             ("Ever offered on this iPhone", OuterCoverAvailability.everOffered ? "Yes" : "No"),
