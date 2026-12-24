@@ -38,6 +38,9 @@ enum TourPickLayout {
 
     /// Tile names are drawn over the art up to AX2; from AX3 the art carries them (VoiceOver still reads them).
     static func showsNames(_ size: DynamicTypeSize) -> Bool { size < .accessibility3 }
+    /// And not on a tile under 80 pt wide (Closed landscape, 58 pt): two lines of caption there showed "Superm / arket…", "Hollow …" and
+    /// ellipsis-only second lines over the art's own title, so the art carries the name there too (24 Dec stills, 692bfab6).
+    static func showsNames(_ size: DynamicTypeSize, tileWidth: CGFloat) -> Bool { showsNames(size) && tileWidth >= 80 }
 
     /// A tile's width for `n` columns in `width`.
     static func tileWidth(columns n: Int, width: CGFloat) -> CGFloat {
@@ -216,7 +219,7 @@ struct TourPickGames: View {
                 LazyVGrid(columns: items, alignment: .leading, spacing: TourPickLayout.gap) {
                     ForEach(shown) { g in
                         let on = picked.contains { $0.id == g.id }
-                        PickTile(game: g, selected: on, width: tile, showsName: TourPickLayout.showsNames(typeSize)) { toggle(g) }
+                        PickTile(game: g, selected: on, width: tile, showsName: TourPickLayout.showsNames(typeSize, tileWidth: tile)) { toggle(g) }
                     }
                 }
                 .padding(.bottom, TourPickLayout.fade)

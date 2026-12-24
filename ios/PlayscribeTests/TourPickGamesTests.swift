@@ -34,6 +34,8 @@ struct TourPickGamesTests {
         #expect(TourPickLayout.showsNames(.accessibility2))
         #expect(!TourPickLayout.showsNames(.accessibility3))
         #expect(!TourPickLayout.showsNames(.accessibility5))
+        #expect(TourPickLayout.showsNames(.large, tileWidth: 105), "Closed portrait tiles keep their names")
+        #expect(!TourPickLayout.showsNames(.large, tileWidth: 58), "a 58 pt Closed landscape tile lets the art carry the name")
     }
 
     @Test func tilesNeverGetNarrowerThanATapTarget() {
