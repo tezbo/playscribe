@@ -881,7 +881,11 @@ struct OnboardingStage: View {
             Group {
                 // AX: at most four lines, and any ellipsis lands at a word boundary, never mid-word ("Follow a game to g...", Quinn, 6a31718).
                 if typeSize.isAccessibilitySize {
-                    WholeWordText(text: headline, font: PlayscribeFont.title, lines: 4, color: PlayscribeColor.textPrimary)
+                    // bug-218 (Jun, beta 6 and 8: "Add your games to see their PS5…" cut at AX5, no add button on the first screen): the
+                    // stage's frame is fixed, so the headline's own size is capped at AX1 (as the comeback stage is at AX3) and every
+                    // word shows, in at most five lines. The add button then sits on the first screen.
+                    WholeWordText(text: headline, font: PlayscribeFont.title, lines: 5, color: PlayscribeColor.textPrimary)
+                        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 } else {
                     Text(headline).font(PlayscribeFont.title).foregroundStyle(PlayscribeColor.textPrimary)
                 }

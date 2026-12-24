@@ -1139,7 +1139,7 @@ struct NotesSearchField: View {
         if duo.pose == .tabletop {
             // Tabletop: no keyboard; a read-only button and an A to Z strip (Iris, 0.2.0 ruling).
             VStack(alignment: .leading, spacing: 8) {
-                TabletopSearch(letter: $model.noteLetter, prompt: prompt)
+                TabletopSearch(letter: $model.noteLetter, prompt: prompt, noun: "notes")
                 if model.noteLetter != nil {
                     Picker("Search in", selection: $model.noteScope) {
                         ForEach(NoteScope.allCases, id: \.self) { Text($0.label).tag($0) }
