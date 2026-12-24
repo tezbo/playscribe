@@ -19,6 +19,7 @@ concurrency:
 
 permissions:
   contents: read
+  actions: read
 
 env:
   XCODE_APP: /Applications/Xcode_27.1.app
@@ -133,6 +134,13 @@ jobs:
           print(phones[0]['udid'] if phones else '')
           ")
           echo "udid=$udid" >> "$GITHUB_OUTPUT"
+      # The after side builds the PR's own tree, which Precheck compiled with these same flags: a hit skips the build below. The before
+      # side builds main's sources and has its own cache, so it never looks.
+      - name: Compiled products for this tree, if Precheck kept them
+        id: pre
+        if: matrix.side == 'after'
+        uses: ./.github/actions/prebuilt
+        with: { token: '${{ github.token }}' }
       - name: "Steady shots: no art or feed network, Reduce Motion on"
         run: |
           # Remote art loads on one run and not the other, and drifting key art is caught mid-move: both make false alarms
@@ -160,12 +168,16 @@ jobs:
           TEST_RUNNER_SWIFT_DETERMINISTIC_HASHING: '1'
         run: |
           udid=${{ steps.sim.outputs.udid }}
+          HIT='${{ steps.pre.outputs.hit }}'
           render() {
             rm -rf stills; mkdir -p stills
             t=$SECONDS
             # Build first, then boot: run 4 booted during the build and the build took 640 s instead of about 150 (CPU contention).
-            xcodebuild build-for-testing -project ios/Playscribe.xcodeproj -scheme Playscribe \
-              -destination 'generic/platform=iOS Simulator' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO > stills/build.log 2>&1 || true
+            if [ "$HIT" = true ]; then : > stills/build.log; echo "build skipped: Precheck's products"
+            else
+              xcodebuild build-for-testing -project ios/Playscribe.xcodeproj -scheme Playscribe \
+                -destination 'generic/platform=iOS Simulator' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO > stills/build.log 2>&1 || true
+            fi
             echo "build $(( SECONDS - t )) s"; t=$SECONDS
             xcrun simctl boot "$udid" 2>/dev/null || true
             xcrun simctl bootstatus "$udid" -b >/dev/null 2>&1 || true
@@ -180,6 +192,8 @@ jobs:
           }
           render
           n=$(ls stills/*.png 2>/dev/null | wc -l | tr -d ' ')
+          # Borrowed products that render nothing are never the answer: compile this side's own and render again.
+          if [ "$n" -eq 0 ] && [ "$HIT" = true ]; then HIT=false; rm -rf dd; render; n=$(ls stills/*.png 2>/dev/null | wc -l | tr -d ' '); fi
           note=""
           # Main's own tests are already in place apart from the harness. If the PR's harness itself uses app code main doesn't
           # have yet, fall back to main's harness too. Files the PR added are removed: a checkout alone leaves them behind (#507).
