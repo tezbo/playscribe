@@ -117,7 +117,8 @@ struct TourPickGames: View {
     /// Closed landscape: title, line and search lead (40%), the grid trails with the button bar under it, clear of the rail side.
     private var landscapeLayout: some View {
         let m = TourPickLayout.margin
-        let leadW = ((duo.size.width - safe.leading - safe.trailing) * TourPickLayout.landscapeLeadingShare - 2 * m).rounded(.down)
+        // At least 196 pt: the search placeholder "Search for a game" read "Search for a g..." in a 171 pt column (Closed landscape still).
+        let leadW = max(196, ((duo.size.width - safe.leading - safe.trailing) * TourPickLayout.landscapeLeadingShare - 2 * m).rounded(.down))
         let gridW = duo.size.width - safe.leading - safe.trailing - leadW - 3 * m
         return HStack(alignment: .top, spacing: m) {
             VStack(alignment: .leading, spacing: 12) { titleBlock; searchField; Spacer(minLength: 0) }.frame(width: leadW)
@@ -288,9 +289,10 @@ private struct PickTile: View {
                 .frame(width: width, height: (width * 4 / 3).rounded())
                 .overlay(alignment: .bottom) {
                     if showsName {
-                        Text(game.name.gluingTrailingNumeral).font(PlayscribeFont.caption.weight(.semibold))
+                        // Whole words only, two lines: a narrow tile drops trailing words, never cuts one mid-word (Closed landscape still).
+                        WholeWordText(text: game.name.gluingTrailingNumeral, font: PlayscribeFont.caption.weight(.semibold), lines: 2, color: .white)
                             .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-                            .foregroundStyle(.white).multilineTextAlignment(.center).lineLimit(2)
+                            .multilineTextAlignment(.center)
                             .padding(.horizontal, 6).padding(.top, 14).padding(.bottom, 6)
                             .frame(maxWidth: .infinity)
                             .background(LinearGradient(colors: [.clear, .black.opacity(0.78)], startPoint: .top, endPoint: .bottom))
