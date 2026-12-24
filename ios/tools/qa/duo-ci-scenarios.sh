@@ -1156,13 +1156,17 @@ likely152) # bug-152: "Likely on PS5" for assumed and pending rows, and the Deta
     details152 "$st ax5"; snap likely152 $st-4-details-ax5
   done ;;
 lead22) # bug-156 item 22 (Iris): at AX3+ the newest update leads the one-column game page, search and Mark n read after it: FC 27 and Apex, Closed std + AX5, Tabletop AX5, Open portrait AX5
+  # Runs 50057178070 and 50072362365 (main 854a1466): the folded launches passed -qaOrientation portrait, which turns the app's own scene, and the fold then
+  # came up on display 3 in landscape-left three times (FOLD FAILED, no Tabletop or Open shot). The tt scenario launches without it and folds after, so do the same.
+  # The Closed AX5 still also had the "Added ... Undo" toast over the page top: wait for it to go (it stays 8 s once the add has finished) before the shot.
   l22() { echo "lead22 $1: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#newestInPlace|Search notes|Mark [0-9]+ read|Out on PS5|Likely on PS5|#releaseTitle' | cut -c1-120 | tr '\n' ';')"; }
+  toast22() { local i; for i in $(seq 1 25); do sim-use ui --device "$UDID" 2>/dev/null | grep -q 'Undo' || { echo "lead22 $1: toast gone after $i checks"; return 0; }; sleep 1; done; echo "lead22 $1: toast STILL showing after 25 s"; }
   for g in 408819 114795; do
-    launch -qaRoute add-via-search/$g; sleep 30; l22 "$g closed std"; snap lead22 $g-1-closed-std
-    launch -qaRoute add-via-search/$g -UIPreferredContentSizeCategoryName $AX5; sleep 30; l22 "$g closed ax5"; snap lead22 $g-2-closed-ax5
-    launch -qaRoute add-via-search/$g -qaOrientation portrait -UIPreferredContentSizeCategoryName $AX5; fold 90 portrait; sleep 30; l22 "$g tabletop ax5"; snap lead22 $g-3-tabletop-ax5
+    launch -qaRoute add-via-search/$g; sleep 30; toast22 "$g closed std"; l22 "$g closed std"; snap lead22 $g-1-closed-std
+    launch -qaRoute add-via-search/$g -UIPreferredContentSizeCategoryName $AX5; sleep 30; toast22 "$g closed ax5"; l22 "$g closed ax5"; snap lead22 $g-2-closed-ax5
+    launch -qaRoute add-via-search/$g -UIPreferredContentSizeCategoryName $AX5; sleep 20; fold 90 portrait; sleep 15; toast22 "$g tabletop ax5"; l22 "$g tabletop ax5"; snap lead22 $g-3-tabletop-ax5
   done
-  launch -qaRoute add-via-search/408819 -qaOrientation portrait -UIPreferredContentSizeCategoryName $AX5; fold 180 portrait; sleep 30; l22 "408819 open portrait ax5"; snap lead22 408819-4-openportrait-ax5 ;;
+  launch -qaRoute add-via-search/408819 -UIPreferredContentSizeCategoryName $AX5; sleep 20; fold 180 portrait; sleep 15; toast22 "408819 open portrait ax5"; l22 "408819 open portrait ax5"; snap lead22 408819-4-openportrait-ax5 ;;
 pill158) # bug-158 (Iris A): the N-7 pill sits 8 pt above the pinned alerts offer, never over its buttons (Closed std + AX5, Tabletop std); in Tabletop it stays below the fold
   pf158() { echo "pill158 $1: pill $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 'newOnPS5Pill' | grep -o '([0-9, x]*)') | offer $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 'alertsOffer' | grep -o '([0-9, x]*)') | buttons $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Turn on|Not now' | grep -o '([0-9, x]*)' | tr '\n' ' ')"; }
   launch -qaRoute add-game-offer/pill; sleep 7; pf158 "closed std"; snap pill158 1-closed-std
