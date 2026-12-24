@@ -57,6 +57,7 @@ import Testing
         #expect(folded.rows.map(\.title) == ["s0", "s1", "s2", "s3", "s4"])
         #expect(folded.more == 11)
         #expect(NewsQuiet.showAll(11) == "Show all 11")
+        #expect(NewsQuiet.showAllSpoken(11) == "Show all 11 stories")
         let open = NewsQuiet.seriesRows(s, expanded: true)
         #expect(open.rows.count == 11 && open.more == nil)
         #expect(NewsQuiet.seriesRows(series(5), expanded: false).more == nil)

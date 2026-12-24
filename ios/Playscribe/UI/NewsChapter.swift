@@ -246,6 +246,7 @@ struct NewsChapter: View {
                 .font(PlayscribeFont.subheadline.weight(.semibold))
                 .hitTarget()
                 .tappableFrame()
+                .accessibilityLabel(NewsQuiet.showAllSpoken(n))
                 .accessibilityIdentifier("newsSeriesShowAll")
         }
     }

@@ -45,6 +45,8 @@ nonisolated enum NewsQuiet {
     static let seriesCap = 5
     static func seriesHeading(_ name: String) -> String { "From the \(name) series" }
     static func showAll(_ n: Int) -> String { "Show all \(n)" }
+    /// VoiceOver says what the n are (Ezra, 24 Dec).
+    static func showAllSpoken(_ n: Int) -> String { "Show all \(n) stories" }
     static func showsSeries(_ s: State, series: NewsSeries?) -> Bool {
         guard let series, !series.items.isEmpty, !series.name.isEmpty else { return false }
         return s != .normal
