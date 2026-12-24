@@ -111,6 +111,28 @@
       "trust": "secondary",
       "fetch": "auto",
       "ps5Signal": "always"
+    },
+    {
+      "id": "gameinformer-news",
+      "kind": "rss",
+      "url": "https://gameinformer.com/rss.xml",
+      "platforms": [
+        "ps5"
+      ],
+      "trust": "secondary",
+      "fetch": "auto",
+      "ps5Signal": "always"
+    },
+    {
+      "id": "vgc-news",
+      "kind": "rss",
+      "url": "https://www.videogameschronicle.com/feed/",
+      "platforms": [
+        "ps5"
+      ],
+      "trust": "secondary",
+      "fetch": "auto",
+      "ps5Signal": "always"
     }
   ],
   "games": {
@@ -662,6 +684,115 @@
         "reason": "HoYoverse's official news (genshin.hoyoverse.com/en/news) is a script-rendered page with no documented feed or API, and its terms have not been cleared for automated reading; HoYoLAB's robots.txt disallows /genshin, YouTube's disallows its feed, and the official Bluesky account is empty, so no official channel we may read was found. Push Square covers updates as Reported.",
         "next": "Terry: ask HoYoverse (support or business contact) for permission to read their update notices or a feed. Priya registers it the day it is granted.",
         "since": "2026-11-22"
+      }
+    },
+    "gta-vi": {
+      "name": "Grand Theft Auto VI",
+      "aliases": ["GTA 6", "GTA VI"],
+      "igdbId": 52189,
+      "ps5TitleIds": [],
+      "sources": [],
+      "links": { "official": "https://www.rockstargames.com/VI" },
+      "sourceGap": {
+        "reason": "No Steam store page, so auto-onboarding skipped it, and no official patch page we may read has been identified yet. Rockstar's newsroom is behind terms that bar automated reading (Terry: Rockstar stays barred); no other official patch channel was found.",
+        "next": "Priya: gap hunt for the studio's or publisher's own patch page; register it the day one is found.",
+        "since": "2026-12-18"
+      }
+    },
+    "silver-palace": {
+      "name": "Silver Palace",
+      "igdbId": 343335,
+      "ps5TitleIds": [],
+      "sources": [],
+      "links": { "official": "https://silverpalace.elementagames.com/" },
+      "sourceGap": {
+        "reason": "No Steam store page, so auto-onboarding skipped it, and no official patch page we may read has been identified yet.",
+        "next": "Priya: gap hunt for the studio's or publisher's own patch page; register it the day one is found.",
+        "since": "2026-12-18"
+      }
+    },
+    "the-last-of-us-part-ii": {
+      "name": "The Last of Us Part II",
+      "igdbId": 26192,
+      "ps5TitleIds": [],
+      "sources": [],
+      "links": { "official": "https://www.playstation.com/en-us/games/the-last-of-us-part-ii/" },
+      "sourceGap": {
+        "reason": "No Steam store page, so auto-onboarding skipped it, and no official patch page we may read has been identified yet. Sony first-party: patch notes sit on playstation.com support pages, whose terms bar automated access (s.10).",
+        "next": "Priya: gap hunt for the studio's or publisher's own patch page; register it the day one is found.",
+        "since": "2026-12-18"
+      }
+    },
+    "horizon-zero-dawn": {
+      "name": "Horizon Zero Dawn",
+      "igdbId": 11156,
+      "ps5TitleIds": [],
+      "sources": [],
+      "links": { "official": "https://www.guerrilla-games.com/play/horizon" },
+      "sourceGap": {
+        "reason": "No Steam store page, so auto-onboarding skipped it, and no official patch page we may read has been identified yet. Sony first-party: patch notes sit on playstation.com support pages, whose terms bar automated access (s.10).",
+        "next": "Priya: gap hunt for the studio's or publisher's own patch page; register it the day one is found.",
+        "since": "2026-12-18"
+      }
+    },
+    "honkai-star-rail": {
+      "name": "Honkai: Star Rail",
+      "igdbId": 178282,
+      "ps5TitleIds": [],
+      "sources": [],
+      "links": { "official": "https://hsr.hoyoverse.com/" },
+      "sourceGap": {
+        "reason": "No Steam store page, so auto-onboarding skipped it, and no official patch page we may read has been identified yet. HoYoverse's official news has no documented feed and its terms have not been cleared for automated reading (the same ask as Genshin Impact, held until 0.9).",
+        "next": "Priya: gap hunt for the studio's or publisher's own patch page; register it the day one is found.",
+        "since": "2026-12-18"
+      }
+    },
+    "pizza-fun": {
+      "name": "Pizza Fun",
+      "igdbId": 218551,
+      "ps5TitleIds": [],
+      "sources": [],
+      "links": { "official": "https://store.playstation.com/en-us/product/UP4312-PPSA09692_00-9057981035270482" },
+      "sourceGap": {
+        "reason": "A small PS5 release with no studio site and no Steam page; its only official page is the PlayStation Store listing, which we link but may not read.",
+        "next": "Priya: gap hunt for the publisher's own patch page; register it the day one is found.",
+        "since": "2026-12-18"
+      }
+    },
+    "end-of-abyss": {
+      "name": "End of Abyss",
+      "igdbId": 347637,
+      "ps5TitleIds": [],
+      "sources": [],
+      "links": { "official": "https://www.playstation.com/en-us/games/end-of-abyss/" },
+      "sourceGap": {
+        "reason": "No Steam store page, so auto-onboarding skipped it, and no official patch page we may read has been identified yet.",
+        "next": "Priya: gap hunt for the studio's or publisher's own patch page; register it the day one is found.",
+        "since": "2026-12-18"
+      }
+    },
+    "unicorn-overlord": {
+      "name": "Unicorn Overlord",
+      "igdbId": 68353,
+      "ps5TitleIds": [],
+      "sources": [],
+      "links": { "official": "https://unicorn-overlord.com/en/" },
+      "sourceGap": {
+        "reason": "No Steam store page, so auto-onboarding skipped it, and no official patch page we may read has been identified yet.",
+        "next": "Priya: gap hunt for the studio's or publisher's own patch page; register it the day one is found.",
+        "since": "2026-12-18"
+      }
+    },
+    "efootball-2024": {
+      "name": "eFootball 2024",
+      "igdbId": 266157,
+      "ps5TitleIds": [],
+      "sources": [],
+      "links": { "official": "https://www.konami.com/efootball/en/" },
+      "sourceGap": {
+        "reason": "The same service and Steam app as eFootball, so auto-onboarding counted it once. Konami's terms of use bar automated reading and Terry did not approve it (3 Dec 2026).",
+        "next": "Terry: written permission from Konami, if he ever asks for it. Until then an honest miss.",
+        "since": "2026-12-18"
       }
     },
     "space-marine-2": {

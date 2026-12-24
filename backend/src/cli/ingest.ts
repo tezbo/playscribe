@@ -13,14 +13,14 @@ import { openDb } from '../db.ts'
 import { exportOneGame, exportStatic } from '../export.ts'
 import { failingSources, healthSummary } from '../health.ts'
 import { infoContractProblems } from '../contract.ts'
-import { feedProblems, registryCoverProblems } from '../quality.ts'
+import { feedProblems, plusGameGaps, plusGameProblems, registryCoverProblems } from '../quality.ts'
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Igdb } from '../ingest/igdb.ts'
 import { runIngest, seedGames } from '../ingest/pipeline.ts'
 import { checkOneGame } from '../ingest/checkOne.ts'
 import { deriveAutoRegistry, seedAutoGames } from '../ingest/autoRegistry.ts'
-import { fetchPlus, plusMissingCovers, resolvePlusCovers } from '../plusAuto.ts'
+import { fetchPlus, plusGamesToRegister, plusMissingCovers, plusNamesWithoutIgdbId, plusTitleKey, resolvePlusCovers } from '../plusAuto.ts'
 import { loadPlus } from '../plus.ts'
 import { Apns } from '../push/apns.ts'
 import { pushNewPs5, queueNewPs5 } from '../push/notify.ts'
@@ -32,6 +32,8 @@ const db = openDb(config.databasePath)
 const igdb = config.twitch.clientId && config.twitch.clientSecret ? new Igdb(config.twitch.clientId, config.twitch.clientSecret) : null
 const deps = { db, fetchFn: fetch, igdb, log: console.log }
 await seedGames(deps)
+// Lineup games IGDB cannot identify by exact title (a bundle it lists only as separate games): a warning, not a failed Feed.
+const plusUnidentified = new Set<string>()
 // Auto-onboarding (0.5.4): AUTO_SLICE games a run from the derived registry (0 or unset = off; the dry run in feed.yml still prints
 // what it would add). Only a full poll seeds and polls them; the hot run and a backfill never do.
 const autoSlice = Number(process.env.AUTO_SLICE ?? 0) || 0
@@ -53,6 +55,19 @@ if (!args.includes('--hot') && !igdbArg) await fetchPlus(db, fetch, console.log)
 if (!igdbArg) {
   await resolvePlusCovers(db, igdb, console.log, loadPlus().months)
   for (const m of plusMissingCovers(db, loadPlus().months)) console.log(`::warning title=PS Plus entry without cover art::${m}`)
+  // bug-212: a lineup game the PS5 index lacks becomes a game of its own (release date, art, Steam news), through the same one-game check as source-on-add.
+  for (const n of plusNamesWithoutIgdbId(db, loadPlus().months)) { plusUnidentified.add(plusTitleKey(n)); console.log(`::warning title=PS Plus entry IGDB cannot identify::${n}`) }
+  if (!args.includes('--hot')) for (const g of plusGamesToRegister(db, loadPlus().months)) {
+    // One failed lookup or a game with no Steam page has nothing to read: a warning, so one lineup game never ends the run or turns the Feed red.
+    try {
+      const r = await checkOneGame(deps, g.igdbId)
+      console.log(`plus game ${g.name} (IGDB ${g.igdbId}):`, JSON.stringify(r))
+      if (!r.gameId) { plusUnidentified.add(plusTitleKey(g.name)); console.log(`::warning title=PS Plus game with no source::${g.name}`) }
+    } catch (e) {
+      plusUnidentified.add(plusTitleKey(g.name))
+      console.log(`::warning title=PS Plus game could not be registered::${g.name}: ${(e as Error).message}`)
+    }
+  }
 }
 const { keyId, teamId, key, topic } = config.apns
 const apns = process.env.PUSH_ENABLED === '1' && keyId && teamId && key ? new Apns({ keyId, teamId, key, topic }) : null
@@ -83,7 +98,8 @@ if (exportDir) console.log('exported', checked && exportOneGame(db, exportDir, c
 // Feed health: sources failing 3 polls in a row, and the exported data's quality rules.
 const sick = failingSources(db)
 for (const h of sick) console.log(`::error title=Source failing::${h.sourceId} failed ${h.failStreak} polls in a row: ${h.lastError ?? h.lastStatus}`)
-const problems = exportDir ? [...feedProblems(exportDir), ...(igdb ? registryCoverProblems(JSON.parse(readFileSync(join(exportDir, 'v1', 'index.json'), 'utf8'))) : [])] : []
+if (exportDir && !args.includes('--hot') && !igdbArg) for (const gap of plusGameGaps(exportDir, plusUnidentified)) console.log(`::warning title=PS Plus game incomplete::${gap}`)
+const problems = exportDir ? [...feedProblems(exportDir, { plusGames: false }), ...(args.includes('--hot') || igdbArg ? [] : plusGameProblems(exportDir, plusUnidentified)), ...(igdb ? registryCoverProblems(JSON.parse(readFileSync(join(exportDir, 'v1', 'index.json'), 'utf8'))) : [])] : []
 for (const p of problems) console.log(`::error title=Data quality::${p}`)
 if (exportDir) for (const p of infoContractProblems(exportDir)) console.log(`::warning title=Info shard breaks 0.2.0::${p}`)
 if (process.env.GITHUB_STEP_SUMMARY) {

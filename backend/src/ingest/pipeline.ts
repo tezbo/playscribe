@@ -3,6 +3,7 @@ import { hotGameIds, hotPollMs, launchingGameIds } from '../hot.ts'
 import { now, tx, type DB } from '../db.ts'
 import { Blocked, allowedByRobots, type FetchFn } from '../http.ts'
 import { registry, type SourceDef } from '../registry.ts'
+import { isPopular } from '../popular.ts'
 import * as store from '../store.ts'
 import type { PlatformStatus, Post } from '../types.ts'
 import newsSources from '../sources/news-sources.json' with { type: 'json' }
@@ -65,6 +66,7 @@ const norm = (s: string) => {
     .replace(/\bii\b/g, '2')
     .replace(/\biii\b/g, '3')
     .replace(/\biv\b/g, '4')
+    .replace(/\bvi\b/g, '6')
     .replace(/\bvii\b/g, '7')
     .trim()
   // "The Witcher 3" matches "Witcher 3"; "The Finals" keeps its "the", or it would match any final.
@@ -442,6 +444,11 @@ export const previewNotesBody = (post: Post, all: Post[]): string | null => {
   return best?.body ?? null
 }
 
+const popularAutoGames = (db: DB, skip: Set<string>) =>
+  (db.prepare('SELECT * FROM games WHERE auto = 1').all() as Record<string, any>[]).filter(
+    (g) => !skip.has(g.id) && isPopular(g.igdb_id) && (/\S\s+\S/.test(String(g.name).trim()) || String(g.name).trim().length >= 9),
+  )
+
 const addNewsUnlessPromo = (deps: IngestDeps, summary: IngestSummary, gameId: string, post: Post) => {
   if (isPromoTitle(post.title)) {
     summary.newsHidden = (summary.newsHidden ?? 0) + 1
@@ -493,6 +500,10 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
     for (const g of repair) (tracked.push(g), repairOnly.add(g.id))
   }
   const games = tracked
+  // Press headlines (news only) also match the top-300 games that were onboarded automatically, so a big game whose own
+  // publisher we may not read still shows what the press reports (bug-195). A one-word name under 9 letters ("Control",
+  // "Journey") would match any headline, so those stay out.
+  const pressNewsGames = [...games, ...popularAutoGames(deps.db, new Set(games.map((g) => g.id)))]
   lap('games')
 
   for (const game of games) {
@@ -556,8 +567,10 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
       if (!due(deps.db, s, false)) { summary.skipped.push(s.id); continue }
       const posts = await poll(deps, s, summary, {})
       for (const post of (posts ?? []).sort((a, b) => a.publishedAt.localeCompare(b.publishedAt))) {
+        // News headlines are kept for hand-registered games and popular-list games (bug-195); thousands of other news files would swell the feed branch.
+        // A popular game's news-only posts seen before that rule are stored too (addNews ignores a url it has), so its News fills in within one cycle.
+        if (post.news && isPopular(game.igdb_id)) tx(deps.db, () => addNewsUnlessPromo(deps, summary, game.id, post))
         if (store.isSeen(deps.db, s.id, post.postId)) continue
-        // News headlines are kept for hand-registered games only: thousands of news files would swell the feed branch.
         if (post.news) { tx(deps.db, () => store.markSeen(deps.db, s.id, post.postId, null)); continue }
         tx(deps.db, () => store.markSeen(deps.db, s.id, post.postId, handlePost(deps, game, s, post, summary)))
       }
@@ -581,7 +594,7 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
       const newsOnly = (newsSources.sources as Record<string, { newsOnly?: boolean }>)[s.id]?.newsOnly === true
       if (s.id in newsSources.sources && (!looksLikePatch(post.title) || newsOnly)) {
         tx(deps.db, () => {
-          for (const g of games.filter((g) => matchesPost(g, post))) addNewsUnlessPromo(deps, summary, g.id, post)
+          for (const g of pressNewsGames.filter((g) => matchesPost(g, post))) addNewsUnlessPromo(deps, summary, g.id, post)
           store.markSeen(deps.db, s.id, post.postId, null)
         })
         continue

@@ -59,7 +59,7 @@ export const ps5Coverage = (dir: string, top = 300, today = new Date().toISOStri
 if (process.argv[1]?.endsWith('ps5-coverage.ts')) {
   const arg = (f: string) => (process.argv.includes(f) ? Number(process.argv[process.argv.indexOf(f) + 1]) : undefined)
   const dir = process.argv[2]
-  if (!dir) throw new Error('usage: ps5-coverage.ts <feed dir> [--top N] [--list] [--floor P] [--strip N]')
+  if (!dir) throw new Error('usage: ps5-coverage.ts <feed dir> [--top N] [--list] [--floor P] [--strip N] [--require-feed-file]')
   const { rows, measured, ok, pct } = ps5Coverage(dir, arg('--top') ?? 300)
   const counts = new Map<string, number>()
   for (const r of rows) counts.set(r.state, (counts.get(r.state) ?? 0) + 1)
@@ -73,7 +73,10 @@ if (process.argv[1]?.endsWith('ps5-coverage.ts')) {
   const strip = arg('--strip')
   const bad = strip ? rows.filter((r) => r.rank <= strip && r.state !== 'covered' && r.state !== 'allowed') : []
   for (const r of bad) console.log(`::error title=Popular game without a current PS5 update::${r.name}: ${r.state}`)
+  // bug-170: a popular-list game with no feed file at all has nowhere to show even an honest line; fail the run with the names.
+  const noFile = process.argv.includes('--require-feed-file') ? rows.filter((r) => r.state === 'no feed file') : []
+  for (const r of noFile) console.log(`::error title=Popular game with no feed file::${r.name} (${r.igdbId})`)
   const floor = arg('--floor')
   if (floor !== undefined && pct < floor) console.log(`::error title=PS5 coverage below the floor::${pct.toFixed(1)}% is under ${floor}%`)
-  if ((floor !== undefined && pct < floor) || bad.length) process.exit(1)
+  if ((floor !== undefined && pct < floor) || bad.length || noFile.length) process.exit(1)
 }

@@ -185,6 +185,7 @@ export const openDb = (path: string): DB => {
   if (!has('games', 'full_release')) db.exec('ALTER TABLE games ADD COLUMN full_release TEXT')
   if (!has('games', 'full_release_precision')) db.exec('ALTER TABLE games ADD COLUMN full_release_precision TEXT')
   if (!has('games', 'igdb_rev')) db.exec('ALTER TABLE games ADD COLUMN igdb_rev INTEGER NOT NULL DEFAULT 0')
+  if (!has('plus_covers', 'igdb_id')) db.exec('ALTER TABLE plus_covers ADD COLUMN igdb_id INTEGER')
   if (!has('games', 'artwork_image_id')) db.exec('ALTER TABLE games ADD COLUMN artwork_image_id TEXT')
   if (!has('releases', 'ps4')) db.exec('ALTER TABLE releases ADD COLUMN ps4 INTEGER NOT NULL DEFAULT 0')
   if (!has('releases', 'links')) db.exec("ALTER TABLE releases ADD COLUMN links TEXT NOT NULL DEFAULT '{}'")

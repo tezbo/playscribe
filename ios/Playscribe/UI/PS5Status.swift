@@ -12,6 +12,18 @@ struct PS5StatusLines: Equatable {
 
     static let reportedVersionNote = "Version number not confirmed by the publisher."
 
+    /// bug-206 (Terry's Minecraft, Nadia's decision 19 Dec): a row still "Likely on PS5" a week on keeps those words and adds one line,
+    /// in the words the reported-version note already uses. The 30-day "Out on PC" rule is unchanged.
+    static let unconfirmedNote = "Not confirmed by the publisher."
+    static let unconfirmedDays = 7
+
+    /// The line under a likely status from day 7 up to the 30-day flip; nil before, after, and for any row the publisher confirms.
+    static func unconfirmedNote(_ r: Release, now: Date = .now) -> String? {
+        guard r.ps5State == .onPS5, r.isLikelyOnPS5, r.staleLikely(now: now) == nil,
+              now.timeIntervalSince(r.ps5Date) >= Double(unconfirmedDays) * 86_400 else { return nil }
+        return unconfirmedNote
+    }
+
     /// The note under "Reported as 01.006.000"; nil for every other status, an official number, or no number.
     static func note(_ r: Release) -> String? {
         r.ps5State == .onPS5 && isReportedBuild(r) && r.ps5Version?.trimmingCharacters(in: .whitespaces).isEmpty == false ? reportedVersionNote : nil
@@ -23,10 +35,13 @@ struct PS5StatusLines: Equatable {
 
     var spoken: String { [primary, version, note].compactMap { $0 }.joined(separator: ". ").replacingOccurrences(of: "\u{2060}", with: "") }
 
-    init(_ r: Release) {
+    init(_ r: Release, now: Date = .now) {
         switch r.ps5State {
+        case .onPS5 where r.staleLikely(now: now) != nil:
+            // bug-167: "Out on PC 14 Aug 2026" or "Announced 14 Aug 2026", and no PS5 number beside a line that makes no PS5 claim.
+            primary = Self.staleLine(r, now: now) ?? Self.liveWords(r, now: now)
         case .onPS5:
-            primary = Self.liveWords(r)
+            primary = Self.liveWords(r, now: now)
             // A build number the backend read from the PS5 build list (source ps5-builds) is reported, not official: it says so
             // (Iris on #617). VoiceOver reads the same words.
             let reported = Self.isReportedBuild(r)
@@ -38,19 +53,32 @@ struct PS5StatusLines: Equatable {
                 return n.isEmpty ? nil : reported ? "Reported as \(shown)" : "This update is \(shown) on PS5"
             }
         case .announced: primary = "Announced for PS5"
-        case .reported: primary = r.isPS4PlayingOnPS5 ? Release.ps4PlaysOnPS5 : "Reported on PS5"
+        case .reported:
+            primary = r.isPS4PlayingOnPS5 ? Release.ps4PlaysOnPS5 : "Reported on PS5"
+            // bug-178: a press-only PS5 update gives its number only when the press gave one, in the build list's words.
+            if !r.isPS4PlayingOnPS5, let n = r.ps5Version?.trimmingCharacters(in: .whitespaces), !n.isEmpty {
+                version = "Reported as \(n.replacingOccurrences(of: ".", with: ".\u{2060}"))"
+            }
         case .notPlanned: primary = "Not planned for PS5"
         // Not live and not announced: the page still says so in plain words (the list rows show nothing for it).
         case .pending: primary = "Not on PS5 yet"
         }
-        note = Self.note(r)
+        note = r.staleLikely(now: now) == nil ? (Self.note(r) ?? Self.unconfirmedNote(r, now: now)) : nil
     }
 
     /// The lines as the in-place update on the game page shows them (bug-127, Iris 9 Dec): a reported number and its note are left to
     /// the update page and the Tabletop stage, so they never sit in the middle of the notes on the game page (Jun, beta 2). An
     /// official number stays.
-    static func inPlace(_ r: Release) -> PS5StatusLines {
-        var s = PS5StatusLines(r)
+    /// The update page's status line, which sits right under the page's date line (the PS5 day). bug-167 (Iris on #1039): a stale
+    /// line on that same UTC day reads only its lead ("Out on PC"), so the day is not said twice; a different day keeps its date.
+    static func page(_ r: Release, inPlace: Bool, now: Date = .now) -> PS5StatusLines {
+        var s = inPlace ? Self.inPlace(r, now: now) : PS5StatusLines(r, now: now)
+        if r.ps5State == .onPS5, let stale = r.staleLikely(now: now), stale.day.shortDay == r.ps5Date.shortDay { s.primary = stale.lead }
+        return s
+    }
+
+    static func inPlace(_ r: Release, now: Date = .now) -> PS5StatusLines {
+        var s = PS5StatusLines(r, now: now)
         if isReportedBuild(r) { s.version = nil; s.note = nil }
         return s
     }
@@ -62,12 +90,21 @@ struct PS5StatusLines: Equatable {
     static let outWords = "Out on PS5"
     static let likelyWords = "Likely on PS5"
 
-    static func liveWords(_ r: Release) -> String { r.isLikelyOnPS5 ? likelyWords : outWords }
+    static func liveWords(_ r: Release, now: Date = .now) -> String {
+        if let s = r.staleLikely(now: now) { return s.lead }   // bug-167: the date sits beside it (row, eyebrow)
+        return r.isLikelyOnPS5 ? likelyWords : outWords
+    }
+
+    /// bug-167: "Out on PC 14 Aug 2026" or "Announced 14 Aug 2026" for a likely update 30 days old or more; never a bare date.
+    static func staleLine(_ r: Release, now: Date = .now) -> String? {
+        r.staleLikely(now: now).map { "\($0.lead) \($0.day.shortDay)" }
+    }
 
     /// The Details "Status" row (bug-152, words by Iris 15 Dec): the same words, then one plain sentence on how we know. "Hasn't",
     /// not "didn't": it can still change, and the line changes when the row turns official. No source names (V-3).
-    static func detailsStatus(_ r: Release) -> String? {
+    static func detailsStatus(_ r: Release, now: Date = .now) -> String? {
         guard r.ps5State == .onPS5 else { return nil }
+        if let line = staleLine(r, now: now) { return line }
         if r.isLikelyOnPS5 {
             return r.ps5?.verification == .pending && r.ps5?.status == .live
                 ? "Likely on PS5. The publisher’s post doesn’t name PS5 yet."

@@ -80,6 +80,9 @@ snap() { # scenario step
 # A turn left over from an open pose can keep the Closed scene in landscape-right even after "fold 0 portrait" (tour ax5 Closed
 # portrait and schemes light-1 on 3909126, as c46af75 and 39d2937 found for blocked and companion): when the last fold was not
 # Closed portrait, rotate the closed Duo away and back before the launch.
+# bug-165: no swipe here: a swipe over the keyboard types by QuickPath (run 50191868052 typed "TV" into the query).
+honestsearch_one() { launch -qaRoute add/picked/call+of+duty+modern -UIPreferredContentSizeCategoryName $1; sleep 6; snap honestsrc 3-search-row-$2
+  sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t get|call of duty" | head -4 | sed "s/^/honestsrc search-$2 words: /"; }
 launch() { xcrun simctl terminate "$UDID" $B >/dev/null 2>&1
   [ "${LASTFOLD:-0 portrait}" = "0 portrait" ] || { fold 0 landscape-left; sleep 2; }
   fold 0 portrait; case " $* " in *" -qaOrientation "*) TURNED=1;; *) TURNED=0;; esac
@@ -462,6 +465,109 @@ stopwhen) # s-09-break-since-when (Iris): the Add sheet with Taking a break + a 
     launch -qaRoute add/finished -UIPreferredContentSizeCategoryName $c; sleep 3; torow; snap stopwhen 3-finished-row-closed-$n
     sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "finished|when did you|months ago|month ago|a year or more" | head -8 | sed "s/^/stopwhen finished-$n words: /"
   done ;;
+honestsearch) # bug-165: the Add sheet's search row for a game we can't get updates for (CoD MW4), Closed std and AX5, keyboard left up; then (Iris on #1038) the Library with only MW4 and no alerts offer, and the bell popover, std and AX5
+  for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
+    honestsearch_one $c $n
+    launch -qaRoute add-via-search/403310/library -UIPreferredContentSizeCategoryName $c; sleep 14
+    sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestsrc 4-tile-scrolled-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t get|alertsOffer|know when" | head -4 | sed "s/^/honestsearch tile-$n words: /"
+    t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o '#tile-[A-Za-z0-9._-]*' | head -1)
+    [ -n "$t" ] && sim-use tap "$t" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 4
+    sim-use tap "#rail.notify" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestsrc 5-bell-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "no alerts|menuNote|rail.notify|tile-" | head -4 | sed "s/^/honestsearch bell-$n words: /"
+  done ;;
+pressrows) # bug-178 (Jun, Leah; Nadia): press-only PS5 updates show on the game page as "Reported on PS5", with the honest no-notes line and link row: Astro Bot (igdb 303811) and Gran Turismo 7 (101006), Closed std and AX5, the page and one scroll; Book std for Astro Bot
+  # The system alerts prompt can come up after the tile tap (39c4c68: both Astro std stills were SpringBoard), and at AX5 the tile sits
+  # below the deck (39c4c68: both AX5 page stills stayed on the Library). So: answer any prompt, scroll to the tile if it isn't on screen,
+  # tap it, then answer a prompt again.
+  pr_noprompt() { sim-use tap --label "Not now" --wait-timeout 3 --device "$UDID" >/dev/null 2>&1; sleep 1
+    sim-use tap --label "Don’t Allow" --wait-timeout 2 --device "$UDID" >/dev/null 2>&1; }
+  pr_open() { pr_noprompt
+    t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o '#tile-[A-Za-z0-9._-]*' | head -1)
+    for _ in 1 2 3; do [ -n "$t" ] && break
+      sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2
+      t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o '#tile-[A-Za-z0-9._-]*' | head -1); done
+    echo "pressrows tile: ${t:-none}"
+    [ -n "$t" ] && sim-use tap "$t" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 4
+    sim-use tap --label "Don’t Allow" --wait-timeout 2 --device "$UDID" >/dev/null 2>&1; sleep 1
+    # 1eb6ca5: on the run's first launch the prompt swallowed the tile tap (Astro std stayed on the Library). Tap again if the tile is still there.
+    if [ -n "$t" ] && sim-use ui --device "$UDID" 2>/dev/null | grep -q -- "$t"; then
+      echo "pressrows tile: tapping again"; sim-use tap "$t" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 4; fi; }
+  for g in 303811:astro 101006:gt7; do id=${g%%:*}; nm=${g#*:}
+    for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
+      launch -qaRoute add-via-search/$id/library -UIPreferredContentSizeCategoryName $c; sleep 12
+      pr_open; snap pressrows 1-$nm-page-$n
+      sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "reported|found yet|aren’t available|official|news page|update" | head -8 | sed "s/^/pressrows $nm-$n words: /"
+      sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap pressrows 2-$nm-scrolled-$n
+      sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "reported|all updates|no notes" | head -8 | sed "s/^/pressrows $nm-scrolled-$n words: /"
+    done
+  done
+  launch -qaRoute add-via-search/303811/library -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 12
+  pr_open; fold 90 landscape-left; sleep 5; snap pressrows 3-astro-book-std
+  sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "reported|found yet|pose:" | head -8 | sed "s/^/pressrows book words: /"
+  ;;
+headercrop) # bug-189 (Iris): the game page's art band crops key art 30% down, not the centre, so heads stay whole: GTA VI (igdb 52189), Galactic Racer (381248), Belmont's Curse (389434) and Dawnwalker; Closed portrait and landscape, Open and Book, std and AX5; before (-qaHeaderCentre YES, the old centre crop) and after
+  for g in index-game/52189:gta6 index-game/381248:racer index-game/389434:belmont gamepage/dawnwalker:dawn; do r=${g%%:*}; nm=${g#*:}
+    for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
+      for v in before after; do x=""; [ $v = before ] && x="-qaHeaderCentre YES"
+        launch -qaRoute $r -UIPreferredContentSizeCategoryName $c $x; sleep 12; snap headercrop $nm-$n-1-closed-$v
+        fold 180 landscape-left; sleep 4; snap headercrop $nm-$n-3-open-$v
+        fold 90 landscape-left; sleep 4; snap headercrop $nm-$n-4-book-$v
+        launch -qaRoute $r -UIPreferredContentSizeCategoryName $c -qaOrientation landscape $x; sleep 12; snap headercrop $nm-$n-2-closedland-$v
+      done
+    done
+  done ;;
+headercrop2) # bug-189 (Iris on #1057): short bands anchor at 15%: GTA VI and Belmont in Closed landscape std, Belmont AX5 in Closed portrait and landscape
+  for g in index-game/52189:gta6:std index-game/389434:belmont:std index-game/389434:belmont:AX5; do IFS=: read -r r nm n <<<"$g"
+    [ $n = AX5 ] && c=$AX5 || c=UICTContentSizeCategoryL
+    if [ $n = AX5 ]; then launch -qaRoute $r -UIPreferredContentSizeCategoryName $c; sleep 12; snap headercrop2 $nm-$n-1-closed; fi
+    launch -qaRoute $r -UIPreferredContentSizeCategoryName $c -qaOrientation landscape; sleep 12; snap headercrop2 $nm-$n-2-closedland
+  done ;;
+newsload) # bug-192 (product owner, beta 6: "Couldn't load news" on every game with a good connection): each game's News section on the live feed, Closed std, with the app's news log line that names what the load did
+  for g in dawnwalker bg3 astro-bot kcd2 wukong yotei gta-vi elden-ring alan-wake-2 cyberpunk-2077; do
+    launch -qaRoute gamepage/$g/news; sleep 15; snap newsload $g
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "load news|no news|loading news" | head -2 | sed "s/^/newsload $g words: /"
+  done
+  xcrun simctl spawn "$UDID" log show --last 10m --info --style compact --predicate 'subsystem == "co.codeconnectors.playscribe" AND category == "news"' 2>/dev/null | grep 'news:' | sed "s/^/newsload log: /" | tail -30
+  ;;
+beta7) # bug-195/196/197 (beta 6): GTA VI News (no headlines: honest line, tab kept) and Gallery (feed trailers); BG3 header from the feed's wide art;
+  # eFootball 2024's cover-only header (flat band, sharp cover, title beside) light and dark in Closed, and in Book and Open.
+  launch -qaRoute gamepage/gta-vi/news; sleep 12; snap beta7 1-gtavi-news
+  launch -qaRoute gamepage/gta-vi/gallery; sleep 12; snap beta7 2-gtavi-gallery
+  launch -qaRoute gamepage/bg3; sleep 12; snap beta7 3-bg3-header
+  for ap in light dark; do launch -qaRoute gamepage/efootball-2024 -qaAppearance $ap; sleep 12; snap beta7 4-efootball2024-closed-$ap; done
+  launch -qaRoute gamepage/efootball-2024; sleep 10; fold 90 landscape-left; sleep 6; snap beta7 5-efootball2024-book
+  fold 180 landscape-left; sleep 6; snap beta7 6-efootball2024-open
+  ;;
+honestfix) # bug-165 (Iris on #1038): CoD MW4's hero chip says "Can’t get PS5 updates" like its tile; the tile caption shown scrolled; the bell's line as primary text in a popover; plus the search row; Closed std and AX5
+  for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
+    honestsearch_one $c $n
+    launch -qaRoute add-via-search/403310/library -UIPreferredContentSizeCategoryName $c; sleep 12; snap honestsrc 4-hero-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t get|released" | head -4 | sed "s/^/honestfix hero-$n words: /"
+    sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestsrc 4-tile-scrolled-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t get|tile-" | head -4 | sed "s/^/honestfix tile-$n words: /"
+    launch -qaRoute add-via-search/403310/library -UIPreferredContentSizeCategoryName $c; sleep 12
+    t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o '#tile-[A-Za-z0-9._-]*' | head -1)
+    [ -n "$t" ] && sim-use tap "$t" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 4
+    sim-use tap "#rail.notify" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestsrc 5-bell-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "no alerts|menuNote|railMenu" | head -4 | sed "s/^/honestfix bell-$n words: /"
+  done ;;
+honestsrc) # bug-169 + bug-165 (Jun, Takashi): the honest lines of a game whose notes we cannot read (QA flag on Dawnwalker; Fortnite on the live feed) (game page run line, update page), and a game we can't get updates for (Call of Duty MW4, igdb 403310): the search row, the tile and the bell menu; Closed std and AX5
+  for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
+    launch -qaRoute no-notes-run/dawnwalker/6/unreadable -UIPreferredContentSizeCategoryName $c; sleep 4; snap honestsrc 1-unreadable-page-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t show|found yet|noNotesRunLine" | head -3 | sed "s/^/honestsrc page-$n words: /"
+    launch -qaRoute no-notes-run/dawnwalker/1/unreadable/open/link -UIPreferredContentSizeCategoryName $c; sleep 4; snap honestsrc 2-unreadable-update-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "aren’t available|new version is out|found yet|noPatchNotes|notesLinkRow|official news" | head -4 | sed "s/^/honestsrc update-$n words: /"
+    honestsearch_one $c $n
+    launch -qaRoute add-via-search/403310/library -UIPreferredContentSizeCategoryName $c; sleep 12; snap honestsrc 4-tile-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t get|tile-" | head -4 | sed "s/^/honestsrc tile-$n words: /"
+    if [ "$n" = std ]; then
+      t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o '#tile-[A-Za-z0-9._-]*' | head -1)
+      [ -n "$t" ] && sim-use tap "$t" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 4
+      sim-use tap "#rail.notify" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestsrc 5-bell-$n
+      sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "no alerts|notify me|menuNote|railMenu" | head -4 | sed "s/^/honestsrc bell-$n words: /"
+    fi
+  done ;;
 reasonmenu) # bug-164 (Jun, Takashi; Iris): the game page's status line names the break reason, and the rail Status menu on a break shows every row (taller popover, scroll indicator flash): Closed std + AX5, Book std, Tabletop std + AX5
   menuopen() { sim-use tap "#rail.status" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 2; }
   for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
@@ -479,6 +585,22 @@ reasonmenu) # bug-164 (Jun, Takashi; Iris): the game page's status line names th
     launch -qaRoute playstatus/dawnwalker/content -UIPreferredContentSizeCategoryName $c; fold 120 portrait; sleep 5; menuopen; snap reasonmenu 4-menu-tabletop-$n
     sim-use ui --device "$UDID" 2>/dev/null | grep -E "railMenuRow|railMenuList|pose:" | head -20 | sed "s/^/reasonmenu menu-tabletop-$n: /"
   done ;;
+stalelikely) # bug-167 (Jun, Takashi; Nadia, Ezra): a likely update 40 days old reads "Out on PC <date>" (assumed) or "Announced <date>" (pending), never "Likely on PS5" and never a bare date: update page Closed std + AX5, Book std (game page row beside it), Tabletop std
+  for st in live-assumed live-pending; do
+    launch -qaRoute ps5-state/dawnwalker/$st/old -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 4; snap stalelikely 1-$st-closed-std
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out on pc|announced|likely on ps5" | head -4 | sed "s/^/stalelikely $st closed-std words: /"
+  done
+  launch -qaRoute ps5-state/dawnwalker/live-assumed/old -UIPreferredContentSizeCategoryName $AX5; sleep 4; snap stalelikely 2-live-assumed-closed-AX5
+  # Iris on #1039: the update page's line drops the date on the PS5 day, and keeps the PC date when the days differ (olddiff); std and AX5.
+  for ax in std:UICTContentSizeCategoryL AX5:$AX5; do
+    launch -qaRoute ps5-state/dawnwalker/live-assumed/olddiff -UIPreferredContentSizeCategoryName ${ax#*:}; sleep 4; snap stalelikely 5-olddiff-closed-${ax%%:*}
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out on pc|likely on ps5" | head -4 | sed "s/^/stalelikely olddiff-${ax%%:*} words: /"
+  done
+  sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out on pc|likely on ps5" | head -4 | sed "s/^/stalelikely closed-AX5 words: /"
+  launch -qaRoute ps5-state/dawnwalker/live-assumed/old -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; fold 90 landscape-left; sleep 5; snap stalelikely 3-live-assumed-book-std
+  sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out on pc|likely on ps5|pose:" | head -6 | sed "s/^/stalelikely book-std words: /"
+  launch -qaRoute ps5-state/dawnwalker/live-assumed/old -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; fold 120 portrait; sleep 5; snap stalelikely 4-live-assumed-tabletop-std
+  sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out on pc|likely on ps5|pose:" | head -6 | sed "s/^/stalelikely tabletop-std words: /" ;;
 releaseday) # bug-149: a game out TODAY in the Upcoming tab says "Out today" on the stage (eyebrow and line) and the tile, in every place
   launch -qaRoute library/upcoming-today -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 3; snap releaseday 1-closed-std
   sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out today|not out yet" | head -6 | sed 's/^/releaseday closed-std words: /'
@@ -1305,6 +1427,24 @@ comeback) # s-09-comeback-page: Dawnwalker's comeback page (bug break: fixes fir
   done
   xcrun simctl ui "$UDID" content_size large; fold 0 portrait
   launch -qaRoute comeback/dawnwalker/finished; sleep 4; snap comeback 7-closed-finished-std ;;
+comeback173) # bug-173 (Jun, Leah; Iris): the comeback page makes the case to return: What this update brings under the stage, the Gallery
+  # from the game page's media, See what's new (opens the newest update, status unchanged), I'm playing again with Undo, Remind me.
+  # Closed std + AX5, Book std (no empty half), Tabletop std, a break back-dated 3 months, and an Update with fixes stand-in.
+  words() { sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "brings|see what|playing again|marked as playing|undo|remind me|gallery|no fixes|back to|pose:" | head -12 | sed "s/^/comeback173 $1: /"; }
+  fold 0 portrait; sleep 2
+  launch -qaRoute comeback/dawnwalker/bug/major -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 5; snap comeback173 1-closed-std; words closed-std
+  scroll_end 233,560 233,160 comeback173-std; snap comeback173 2-closed-end-std; words closed-end-std
+  sim-use tap "#comebackPlayingAgain" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap comeback173 3-closed-playing-again-std; words closed-after-tap
+  launch -qaRoute comeback/dawnwalker/bug/major -UIPreferredContentSizeCategoryName $AX5; sleep 5; snap comeback173 4-closed-AX5; words closed-AX5
+  launch -qaRoute comeback/dawnwalker/waiting/3months -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 5; snap comeback173 5-closed-3months-std; words closed-3months
+  launch -qaRoute comeback/dawnwalker/bug/mixed -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; fold 90 landscape-left; sleep 5; snap comeback173 6-book-mixed-std; words book-std
+  launch -qaRoute comeback/dawnwalker/bug/major -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; fold 90 landscape-left; sleep 3; fold 90 portrait
+  for k in $(seq 1 15); do sim-use ui --device "$UDID" 2>/dev/null | grep -q 'is smaller than the' || break; sleep 2; done
+  sleep 2; snap comeback173 7-tabletop-std; words tabletop-std
+  fold 0 portrait; sleep 2
+  launch -qaRoute comeback/dawnwalker/bug/major -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 5
+  sim-use tap "#comebackSeeWhatsNew" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 3; snap comeback173 8-closed-see-whats-new-std
+  sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "simulated|taking a break|playing now" | head -6 | sed "s/^/comeback173 after-see-whats-new: /" ;;
 video) # row 9: hinge sweep recording with frame timing
   launch -qaRoute library/playing; fold 180 landscape-left
   sim-use record-video --device "$UDID" --fps 60 --output "$OUT/$SHA-video-sweep.mp4" >/dev/null 2>&1 & rp=$!

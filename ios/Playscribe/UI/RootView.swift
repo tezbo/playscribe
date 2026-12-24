@@ -293,12 +293,10 @@ struct RootView: View {
         .background(StatusBarToneAnchor().frame(width: 0, height: 0).accessibilityHidden(true))
         .onChange(of: model.player != nil || model.trailer != nil, initial: true) { _, up in StatusBarTone.shared.setCover(up) }
         .onChange(of: model.tourActive, initial: true) { _, up in StatusBarTone.shared.setTour(up) }
-        // s-07-in-app-browser (Iris, 29 Nov): a web page in the system web view, full screen in Closed and a form sheet in Open.
+        // s-07-in-app-browser (Iris, 29 Nov): a web page in the system web view, full screen. bug-187 (product owner, beta 5): Open's
+        // form sheet closed on a tap beside it and lost the reader's place, so Open is full screen too and only Done closes it.
         // Book and Tabletop never set browserPage (InAppBrowser.opens), so the page goes to the default browser there.
-        .sheet(item: Binding(get: { model.browserPage.flatMap { $0.fullScreen ? nil : $0 } }, set: { model.browserPage = $0 })) { page in
-            InAppBrowserSheet(url: page.url).ignoresSafeArea().presentationSizing(.form)
-        }
-        .fullScreenCover(item: Binding(get: { model.browserPage.flatMap { $0.fullScreen ? $0 : nil } }, set: { model.browserPage = $0 })) { page in
+        .fullScreenCover(item: Binding(get: { model.browserPage }, set: { model.browserPage = $0 })) { page in
             InAppBrowserSheet(url: page.url).ignoresSafeArea()
         }
         // R-11: every link the app opens passes here, sheets and covers included; a YouTube video plays in our player, and a web
@@ -320,7 +318,7 @@ struct TabRoot: View {
             }
             .badge(model.totalUnread)
 
-            Tab("Updates", systemImage: "newspaper", value: AppTab.updates) {
+            Tab("Updates", systemImage: "arrow.down.circle", value: AppTab.updates) {
                 // D-1 (0.5.6, Card D): an update pushed from a row; Back pops to the list at the same scroll.
                 NavigationStack(path: Binding(get: { model.nav.updatesRelease.map { [$0] } ?? [] },
                                               set: { model.nav.updatesRelease = $0.last })) {
@@ -431,6 +429,7 @@ struct LibraryRoot: View {
                     if id == "comeback", let gameID = model.nav.gameID, let content = model.comebackPage {
                         ComebackView(gameID: gameID, content: content,
                                      onJumpBackIn: { model.comebackJumpBackIn(gameID) },
+                                     onSeeWhatsNew: { model.comebackSeeWhatsNew(gameID) },
                                      onStillOnBreak: { model.closeComeback() },
                                      onAllNotes: { model.closeComeback() })
                             .tabletopChrome(duo)
@@ -465,9 +464,12 @@ struct TabletopRail: View {
                 // Iris (0.5.6 hotfix): Back, Notifications, Status, More, the same set and order as every other pose's bar, and
                 // few enough to fit the lower half on any fold without scrolling. Share and Check for updates are behind More, and
                 // so is Companion's Bookmarks (its stage cards carry no glyph in Tabletop). Back keeps the other poses' id.
-                RailButton(action: ScreenAction(id: "back", title: model.backTitle, systemImage: "chevron.backward",
-                                                kind: .button { model.closeGame() }))
-                    .accessibilityIdentifier("gameBack")
+                // bug-173: on the comeback page Back returns to the game's page under it, and says so, as the other poses' Back does.
+                let onComeback = model.nav.comebackOpen == true && model.comebackPage != nil
+                RailButton(action: ScreenAction(id: "back", title: onComeback ? "Back to \(model.game(id)?.name ?? "game")" : model.backTitle,
+                                                systemImage: "chevron.backward",
+                                                kind: .button { if onComeback { model.closeComeback() } else { model.closeGame() } }))
+                    .accessibilityIdentifier(onComeback ? "comebackBack" : "gameBack")
                 ForEach(model.gameActions(id, bookmarks: true)) { RailButton(action: $0) }
             } else if model.nav.tab == .search {
                 // Search is a dead end without this: Back to where it was opened from (Terry, 0.2.0 build 5).
@@ -514,7 +516,7 @@ struct TabletopRail: View {
             // Iris: the same floating capsule as Closed's tab bar, no full-height strip or hairline.
             VStack(spacing: 0) {
                 tab(.library, "Library", "books.vertical", badge: model.totalUnread)
-                tab(.updates, "Updates", "newspaper")
+                tab(.updates, "Updates", "arrow.down.circle")
                 tab(.news, "News", "megaphone")
                 tab(.search, "Search", "magnifyingglass")
             }

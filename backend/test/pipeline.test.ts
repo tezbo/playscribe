@@ -587,6 +587,23 @@ test('news: Push Square headlines that name a tracked game are Reported news (ti
   assert.ok(!db.prepare("SELECT 1 FROM releases WHERE game_id = 'dawnwalker' AND source_ids LIKE '%pushsquare-news%'").get(), 'the news feed never makes a release')
 })
 
+test('bug-195: press headlines reach GTA VI by its short name; a different numbered title does not match', async () => {
+  const db = openDb(':memory:')
+  const fetchFn = fakeFetch({
+    'https://www.pushsquare.com/feeds/latest': rss([
+      { title: "GTA 6 Is Already the PS5's Best-Selling Game", link: 'https://www.pushsquare.com/news/2026/12/gta-6', date: recent(1), body: '<p>x</p>' },
+      { title: 'Grand Theft Auto V gets nothing new', link: 'https://www.pushsquare.com/news/2026/12/gta-5', date: recent(1), body: '<p>x</p>' },
+    ]),
+  })
+  const deps = { db, fetchFn, igdb: null }
+  await seedGames(deps)
+  await runIngest(deps, { force: true })
+  const gta = newsOf(db, 'gta-vi')
+  assert.equal(gta.length, 1)
+  assert.equal(gta[0]!.verification, 'reported')
+  assert.ok(!gta.some((n) => n.url.includes('gta-5')))
+})
+
 // Terry 2026-11-09: News is not just Steam and Push Square; PC Gamer, IGN, Polygon, GameSpot and GamesRadar+ feed it too,
 // headline only, marked Reported, and never a release.
 test('press outlet news feeds add Reported headlines for a tracked game and never make a release', async () => {
@@ -1109,11 +1126,11 @@ test('bug-169 alert: a notesGap game says it can\u2019t read the notes, never wa
     const bare = preparePs5Push(db, id, { maxAgeHours: 72 }).job!.payload as { aps: { alert: { body: string } } }
     assert.ok(bare.aps.alert.body.endsWith(' is out. Playscribe can\u2019t read this game\u2019s notes.'), bare.aps.alert.body)
     // A registry notesLink alone (no per-update link) is a general page: "Official page linked." (Terry, 17 Dec).
-    // Held back until the app shows the row (GENERAL_LINK_ALERT false): the alert must not promise a link the player can't find.
+    // On since the app shows the row (#1038): the alert promises a link the player finds.
     game.notesLink = 'https://example.com/news'
     db.prepare("UPDATE platform_releases SET pushed_at = NULL WHERE release_id = ? AND platform = 'ps5'").run(id)
     const general = preparePs5Push(db, id, { maxAgeHours: 72 }).job!.payload as { aps: { alert: { body: string } } }
-    assert.ok(general.aps.alert.body.endsWith(' is out. Playscribe can\u2019t read this game\u2019s notes.'), general.aps.alert.body)
+    assert.ok(general.aps.alert.body.endsWith(' is out. Official page linked.'), general.aps.alert.body)
     assert.deepEqual([p.notesPending, p.notesReadable], [undefined, false])
     assert.equal((db.prepare("SELECT notes_pending AS n FROM platform_releases WHERE release_id = ? AND platform = 'ps5'").get(id) as { n: number }).n, 0, 'no Notes added alert will be waited for')
     db.prepare('UPDATE releases SET notes = ? WHERE id = ?').run(stored.notes, id)

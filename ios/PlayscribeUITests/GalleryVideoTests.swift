@@ -31,7 +31,7 @@ final class GalleryVideoTests: XCTestCase {
         let pose = ReleaseRowTests.pose(app)
         guard pose.contains("tabletop") else { print("GalleryVideoTests one list: skipped in \(pose)"); return }
         XCTAssertTrue(app.buttons["galleryPlay-v-launch"].waitForExistence(timeout: 15), "Launch Trailer row in the lower half")
-        XCTAssertFalse(app.staticTexts["Official videos"].exists, "no list heading on the stage")
+        XCTAssertFalse(app.staticTexts["Videos"].exists, "no list heading on the stage")
         XCTAssertFalse(app.buttons["Launch Trailer, video"].exists, "no second, dead copy of the row")
         let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "gallery-one-list [\(pose)]"; shot.lifetime = .keepAlways; add(shot)
     }

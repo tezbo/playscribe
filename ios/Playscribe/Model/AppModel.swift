@@ -434,6 +434,10 @@ final class AppModel {
     var qaUntracked = false
     /// QA (route `no-notes/<game>/nosource`): the game reads as having no source Playscribe can read (bug-150, the Call of Duty games).
     var qaNoSource = false
+    /// QA (route `no-notes-run/<game>/<n>/unreadable`): the game reads as notesReadable false (bug-169, Fortnite).
+    var qaNotesUnreadable: Set<String> = []
+    /// QA (`.../link` on that route): the game's notesLink (s-notes-link-row-in-app), a fixed https page.
+    var qaNotesLink: [String: URL] = [:]
     /// Source on add (s-07-source-on-add-app): games added this session that the feed had no page for, being read now.
     var sourceSearches: [String: SourceSearch] = [:]
     @ObservationIgnored var sourceSearchTasks: [String: Task<Void, Never>] = [:]
@@ -695,7 +699,7 @@ final class AppModel {
     func comebackContent(_ gameID: String) -> ComebackContent? {
         let since: Date, finished: Bool, lead: ComebackLead, reason: String?
         switch playStatus(gameID) {
-        case let .onBreak(r, s): since = s; finished = false; lead = r == .bug ? .fixes : .new; reason = r.map { "You took a break for \($0.sentence)." }
+        case let .onBreak(r, s): since = s; finished = false; lead = r == .bug ? .fixes : .new; reason = r?.comebackLine
         case let .finished(s): since = s; finished = true; lead = .new; reason = nil
         default: return nil
         }
@@ -778,16 +782,23 @@ final class AppModel {
 
     func closeComeback() { nav.comebackOpen = nil; comebackPage = nil }
 
-    /// "Jump back in": the game is Playing again (the page then offers one reminder).
+    /// "I’m playing again" (was "Jump back in"): the game is Playing again; the page offers Undo (bug-173).
     func comebackJumpBackIn(_ gameID: String) { setPlayStatus(gameID, .playing) }
+
+    /// bug-173 "See what’s new": the newest update in range, as its own page; the play status is not touched.
+    func comebackSeeWhatsNew(_ gameID: String) {
+        guard let newest = comebackPage?.summary.updates.first?.id else { closeComeback(); return }
+        closeComeback()
+        openRelease(gameID: gameID, releaseID: newest)
+    }
 
     func releases(_ gameID: String) -> [Release] {
         let now = clock
         return (data.simulated.filter { $0.gameID == gameID } + (mergedByGame[gameID] ?? []))
-            // Steam is the source of truth (Terry, 26 Oct): a release only the press reports is not shown.
-            // A PS4 patch is the exception (Terry, 6 Nov: PS4 history counts): it has no Steam post, so it shows,
-            // tagged Reported, and never alerts or counts as unread.
-            .filter { $0.gameID == gameID && $0.ps5State != .pending && ($0.ps5State != .reported || $0.ps4 == true) && ($0.arrivesAt ?? .distantPast) <= now && (!qaLaunchOnly || $0.launch == true) }
+            // A release only the press reports shows on the game page and in its list, as "Reported on PS5" (V-4, the data model,
+            // and "Reported as X on PS5"): never on the hero, never unread, never an alert (isUnread, latestOnPS5 and the deck
+            // take On PS5 only). bug-178: hiding them left Astro Bot, GT7 and 12 more games reading "No PS5 updates found yet".
+            .filter { $0.gameID == gameID && $0.ps5State != .pending && ($0.arrivesAt ?? .distantPast) <= now && (!qaLaunchOnly || $0.launch == true) }
             .sorted { Self.newer($0, $1, by: \.latestDate) }
     }
 
@@ -814,6 +825,15 @@ final class AppModel {
         ps5Releases(gameID).contains { $0.links?.steamNotes != nil }
     }
 
+    /// bug-200 (Iris, option b): the update list's two groups. PS5 updates the player can install lead, newest first; rows read as
+    /// "Out on PC <date>" or "Announced <date>" (assumed from a PC post, 30+ days old) join the PC-only rows after them, by date.
+    func timelineSplit(_ gameID: String, skipping: String? = nil) -> (ps5: [Release], pc: [Release]) {
+        let all = ps5Releases(gameID).filter { $0.id != skipping }
+        let ps5 = all.filter { $0.staleLikely() == nil }
+        let pc = (pcOnlyReleases(gameID) + all.filter { $0.staleLikely() != nil }).sorted { Self.newer($0, $1, by: \.ps5Date) }
+        return (ps5, pc)
+    }
+
     func pcOnlyReleases(_ gameID: String) -> [Release] {
         releases(gameID).filter { !$0.isPS5Listed }
     }
@@ -826,13 +846,17 @@ final class AppModel {
         // A launch marker is history, never new (bug-061): no badge, Continue, catch-up or unread dot.
         if r.launch == true { return false }
         if qaUpdateCount > 0 { return r.ps5State == .onPS5 && qaFreshIDs().contains(r.id) && !qaReads.contains(r.id) }
-        return r.ps5State == .onPS5 && data.read[r.id] == nil
+        // bug-207: a row read as "Out on PC" or "Announced" (30+ days, never confirmed on PS5) is history, not new: no badge count, no dot.
+        return r.ps5State == .onPS5 && r.staleLikely() == nil && data.read[r.id] == nil
     }
 
     func unreadCount(_ gameID: String) -> Int { releases(gameID).filter(isUnread).count }
 
     func latestOnPS5(_ gameID: String) -> Release? {
-        ps5Releases(gameID).first { $0.ps5State == .onPS5 }
+        // bug-200 (Jun, beta 6): a row read as "Out on PC <date>" or "Announced <date>" (assumed from a PC post, 30+ days old, never
+        // confirmed on PS5) is not the game's newest PS5 update: Hogwarts Legacy's tile read "Updated Jan 2025" while its newest
+        // PS5 row was 5 Jun 2024. Such rows stay in the history, but never date the tile or the sort.
+        ps5Releases(gameID).first { $0.ps5State == .onPS5 && $0.staleLikely() == nil }
     }
 
     func notifyLevel(_ gameID: String) -> NotifyLevel { data.notify[gameID]?.level ?? notifyDefault }
@@ -1093,7 +1117,7 @@ final class AppModel {
     /// R-11: a YouTube link opened anywhere in the app (news, notes, Links) plays in our player. True when it did; anything else
     /// goes to the system as before.
     /// Every link the app opens (R-11, s-07-in-app-browser): a YouTube video plays in our player; a web page opens in the in-app
-    /// browser when the pose allows it (full screen in Closed, a form sheet in Open). True when the app handled it; false hands
+    /// browser when the pose allows it, full screen (bug-187). True when the app handled it; false hands
     /// it to the system.
     @discardableResult
     func openLink(_ url: URL) -> Bool {
@@ -1102,7 +1126,7 @@ final class AppModel {
             Self.browserLog.notice("browser: \(self.livePose.rawValue, privacy: .public) sends the page to the system")
             return false
         }
-        browserPage = BrowserPage(url: url, fullScreen: livePose == .closed)
+        browserPage = BrowserPage(url: url)
         Self.browserLog.notice("browser: opened in the app in \(self.livePose.rawValue, privacy: .public)")
         return true
     }
@@ -1126,6 +1150,13 @@ final class AppModel {
         var out: [GalleryItem] = []
         if let h = g.heroAsset { out.append(GalleryItem(id: "\(gameID)-hero", gameID: gameID, kind: .artwork, asset: h, title: "Key art", alt: "\(g.name) key art")) }
         if let c = g.coverAsset { out.append(GalleryItem(id: "\(gameID)-cover", gameID: gameID, kind: .artwork, asset: c, title: "Cover", alt: "\(g.name) cover")) }
+        // bug-195/196 (product owner, beta 6: GTA VI had no Gallery): the feed's official videos for every game the bundled gallery lacks,
+        // the launch trailer first, as the game's basics list them. They play in our player (R-11).
+        let videos = g.igdbID.flatMap { GameInfoStore.shared.basics[$0]?.videos } ?? []
+        out += videos.map { v in
+            GalleryItem(id: "\(gameID)-yt-\(v.youtubeId)", gameID: gameID, kind: .video, asset: "", title: v.name, alt: "\(g.name): \(v.name)",
+                        href: "https://www.youtube.com/watch?v=\(v.youtubeId)")
+        }
         return out
     }
 
@@ -1165,6 +1196,10 @@ final class AppModel {
         n.tab = .library
         if !sameGame {
             n.detailReleaseID = nil
+            // bug-175 (Jun, Leah): a word typed into one game's notes search followed her into every game she opened. A search belongs
+            // to the visit: a different game opens with an empty field (the scope choice is a setting and stays).
+            noteQuery = ""
+            noteLetter = nil
             // bug-106 (Iris): each opening lands at the top of the newest update. A game opened afresh keeps none of its reading
             // places from an earlier visit (the page, the update list, a pushed update); only the Library keeps its place (#696),
             // and Back within a visit never comes through here (closeGame, bug-070).
@@ -1666,12 +1701,22 @@ final class AppModel {
             if parts.count > 1, parts[1] == "page" { openGame(parts[0], chapter: .updates); nav.detailReleaseID = nil; linksSheetOpen = false }
         // QA (INTERNAL, s-09-comeback-page): "comeback/<game>[/bug|/waiting|/drifted|/finished]" opens that game's comeback page, the break
         // starting the day before its third newest live PS5 update (so three updates count). No reason given: no reason line.
+        // bug-173: add "/major", "/hotfix" or "/mixed" for a simulated update of that kind arriving now (Simulate update's stand-in),
+        // and "/3months" for a break back-dated three months (When did you stop?, #1018), in any order after the reason.
         case "comeback" where !parts.isEmpty:
             let gameID = parts[0]
+            let extra = Array(parts.dropFirst())
+            if let sim = extra.compactMap(SimKind.init(rawValue:)).first {
+                if entry(gameID) == nil, let g = fixtures.games.first(where: { $0.id == gameID }) { addGames([g], status: .owned) }
+                let r = simulatedRelease(gameID: gameID, kind: sim, arrives: .now.addingTimeInterval(-60))
+                data.simulated.removeAll { $0.gameID == gameID }
+                data.simulated.insert(r, at: 0)
+            }
             let live = releases(gameID).filter { $0.platforms.contains { $0.platform == .ps5 && $0.status == .live } && $0.ps4 != true }
                 .sorted { $0.announcedAt > $1.announcedAt }
-            let since = (live.prefix(3).last?.announcedAt ?? .now).addingTimeInterval(-86_400)
-            let kind = parts.count > 1 ? parts[1] : ""
+            let since = extra.contains("3months") ? Date.now.addingTimeInterval(-90 * 86_400)
+                : (live.prefix(3).last?.announcedAt ?? .now).addingTimeInterval(-86_400)
+            let kind = extra.first { ["bug", "waiting", "drifted", "finished"].contains($0) } ?? ""
             if entry(gameID) == nil, let g = fixtures.games.first(where: { $0.id == gameID }) { addGames([g], status: .owned) }
             setStatus(gameID, .owned)
             setPlayStatus(gameID, kind == "finished" ? .finished(since: since)
@@ -1757,7 +1802,7 @@ final class AppModel {
                 // QA: earlier runs leave their notifications in Notification Center and on the lock screen; the test taps
                 // "the Dawnwalker row", so sweep them first and there is exactly one (e411c788: taps landed on a stale pile).
                 UNUserNotificationCenter.current().removeAllDeliveredNotifications()
-                simulateUpdate(gameID: parts[0], kind: parts[1] == "hotfix" ? .hotfix : .major, delay: 3)
+                simulateUpdate(gameID: parts[0], kind: SimKind(rawValue: parts[1]) ?? .major, delay: 3)
             }
         case "links" where parts.count == 1: openGame(parts[0]); linksSheetOpen = true
         // QA (INTERNAL): "dayone/<game>" is the two-update demo plus an unread day-one patch, live and official on PS5, for that
@@ -1915,8 +1960,12 @@ final class AppModel {
         // QA (INTERNAL, bug-143): "no-notes-run/<game>[/<n>]" adds n (default 6) live PS5 updates with no notes, an hour apart, newer
         // than everything the game has, then opens its game page: one "No patch notes found yet for the last n PS5 updates." line over rows
         // that leave out their own "No notes".
-        case "no-notes-run" where parts.count == 1 || parts.count == 2:
-            let gameID = parts[0], n = max(1, min(12, Int(parts.count == 2 ? parts[1] : "6") ?? 6))
+        // `/unreadable` (bug-169): the same, for a game whose notes no allowed source carries (Fortnite): the honest lines.
+        // `/open` with it opens the newest update's page instead of the game page.
+        case "no-notes-run" where parts.count >= 1:
+            let gameID = parts[0], n = max(1, min(12, Int(parts.count >= 2 ? parts[1] : "6") ?? 6))
+            if parts.contains("unreadable") { qaNotesUnreadable.insert(gameID) }
+            if parts.contains("link") { qaNotesLink[gameID] = URL(string: "https://www.example.com/news") }
             let now = Date.now
             for i in 0..<n {
                 let at = now.addingTimeInterval(-Double(i) * 3_600)
@@ -1930,7 +1979,9 @@ final class AppModel {
                 data.simulated.insert(release, at: 0)
             }
             tick()
-            openGame(gameID, chapter: .updates); nav.detailReleaseID = nil
+            // `/updates` (bug-202): the Updates tab instead, where the run folds into one row.
+            if parts.contains("updates") { nav.tab = .updates }
+            else { openGame(gameID, chapter: .updates); nav.detailReleaseID = parts.contains("open") ? "qa-no-notes-run-\(gameID)-0" : nil }
         // QA (INTERNAL, honest-miss state 3): "unreachable/<game>[/never]" says the feed could not read the game's sources; its time line
         // reads "Couldn’t check for new PS5 updates since <date>." (two days ago; "/never": no date). `/page` opens the game's page.
         case "unreachable" where parts.count >= 1:
@@ -1984,13 +2035,20 @@ final class AppModel {
         // and a PC number is on the page's PC row (never shown as PS5's). The name is neutral so no PC number reads as PS5's.
         // "none" (no PS5 row) is `.pending`, which `releases()` hides, so no page opens: that wording is unit-tested only.
         // bug-154: a last part "stale" reads the PS5 status six days ago, so Details shows "Status as of <date>" under Status.
-        case "ps5-state" where parts.count == 2 || (parts.count == 3 && parts[2] == "stale"):
+        // bug-167: a last part "old" dates the update 40 days ago, so a likely state reads "Out on PC <date>" or "Announced <date>".
+        // "olddiff" is the same with the PC post two days before the PS5 day, so the update page keeps the PC date (Iris on #1039).
+        case "ps5-state" where parts.count == 2 || (parts.count == 3 && ["stale", "old", "olddiff", "week"].contains(parts[2])):
             let gameID = parts[0], state = parts[1]
             let now = Date.now
+            // bug-206: "week" dates the update 8 days ago, so a likely state adds "Not confirmed by the publisher." (still "Likely on PS5").
+            let day = parts.count == 3 && parts[2].hasPrefix("old") ? now.addingTimeInterval(-40 * 86_400)
+                : parts.count == 3 && parts[2] == "week" ? now.addingTimeInterval(-8 * 86_400) : now
+            let pcDay = parts.count == 3 && parts[2] == "olddiff" ? day.addingTimeInterval(-2 * 86_400) : day
             func text(_ v: String) -> Field<String> { Field(value: v, verification: .official, sourceID: "simulated", checkedAt: now) }
-            let liveAt = Field(value: now, verification: .official, sourceID: "simulated",
-                               checkedAt: parts.count == 3 ? now.addingTimeInterval(-6 * 86_400) : now)
-            var platforms = [PlatformRelease(platform: .pc, status: .live, version: text("3.2.1"), liveAt: liveAt, verification: .official)]
+            let liveAt = Field(value: day, verification: .official, sourceID: "simulated",
+                               checkedAt: parts.count == 3 && parts[2] == "stale" ? now.addingTimeInterval(-6 * 86_400) : now)
+            let pcLiveAt = Field(value: pcDay, verification: .official, sourceID: "simulated", checkedAt: liveAt.checkedAt)
+            var platforms = [PlatformRelease(platform: .pc, status: .live, version: text("3.2.1"), liveAt: pcLiveAt, verification: .official)]
             switch state {
             case "live": platforms.append(PlatformRelease(platform: .ps5, status: .live, liveAt: liveAt, verification: .official))
             case "live-version": platforms.append(PlatformRelease(platform: .ps5, status: .live, version: text("01.004.000"), liveAt: liveAt, verification: .official))
@@ -2008,7 +2066,7 @@ final class AppModel {
             let release = Release(
                 id: "qa-ps5-state-\(gameID)-\(state)", gameID: gameID, displayName: "Simulated update", kind: .patch, kindBasis: .studio,
                 // bug-152: the likely states carry one note, so the page has its Details group (a no-notes page has none).
-                announcedAt: now, notes: state.hasPrefix("live-a") || state.hasPrefix("live-p")
+                announcedAt: day, notes: state.hasPrefix("live-a") || state.hasPrefix("live-p")
                     ? [NoteSection(title: "Fixes", items: [NoteItem(text: "Fixes a crash on first load.")])] : [],
                 sourceIDs: [], platforms: platforms,
                 headline: "A simulated update for \(state)", summary: "QA fixture. Not a real release.", keyChanges: [],
@@ -2290,7 +2348,8 @@ final class AppModel {
         defer { Logger(subsystem: "co.codeconnectors.playscribe", category: "add").info("addGames \(laps.joined(separator: "; "), privacy: .public)") }
         #endif
         for g in new { insertGame(g, status: status == .owned && g.isUpcoming ? .wishlist : status, play: play) }
-        if showsNotificationCard && !tourActive { alertsOfferPending = true }
+        // bug-165 (Iris): no alerts promise for a game Playscribe can't get PS5 updates for, so adding only such games skips the offer.
+        if showsNotificationCard && !tourActive && new.contains(where: { !cantGetUpdates($0) }) { alertsOfferPending = true }
         #if INTERNAL
         lap("insert")
         #endif
@@ -2504,7 +2563,9 @@ final class AppModel {
     /// N-1: the invitation card shows once a game is in the library, until the person decides. "Not now" snoozes it
     /// for a week, three times at most. If iOS notifications are denied it offers Open Settings, on the same schedule.
     var showsNotificationCard: Bool {
-        NotificationAsk.shows(hasGames: !data.collection.isEmpty, status: NotificationService.shared.authorization,
+        // bug-165 (Iris on #1038): a Library of only games Playscribe can't get PS5 updates for has no alert to promise, so it holds back.
+        NotificationAsk.shows(hasGames: data.collection.contains { c in game(c.gameID).map { !cantGetUpdates($0) } ?? true },
+                              status: NotificationService.shared.authorization,
                               asks: data.notificationAsks ?? 0, snoozedUntil: data.notificationSnoozedUntil)
     }
 
@@ -2748,9 +2809,16 @@ final class AppModel {
     // MARK: - Simulated updates (internal builds)
 
     enum SimKind: String, CaseIterable, Identifiable {
-        case hotfix, major
+        case hotfix, major, mixed
         var id: String { rawValue }
-        var label: String { self == .hotfix ? "Hotfix" : "Major update" }
+        var label: String {
+            switch self {
+            case .hotfix: "Hotfix"
+            case .major: "Major update"
+            // bug-173: new things and fixes in one update, so the comeback page's fixes path can be judged.
+            case .mixed: "Update with fixes"
+            }
+        }
     }
 
     /// Creates a clearly labelled simulated PS5 release and schedules its notification.
@@ -2765,25 +2833,42 @@ final class AppModel {
     func simulatedRelease(gameID: String, kind: SimKind, arrives: Date) -> Release {
         let n = data.simulated.count + 1
         let latest = ps5Releases(gameID).first?.ps5Version
-        let version = Self.bumpConsoleVersion(latest, major: kind == .major)
-        let major = kind == .major
+        let major = kind != .hotfix
+        let version = Self.bumpConsoleVersion(latest, major: major)
         let display = major ? "Update \(n + 1).0 (simulated)" : "Hotfix \(n) (simulated)"
+        // Each line carries its category (new or fixed), as the feed's do, so the comeback page lists them (bug-173).
+        func items(_ lines: [String], _ category: String) -> [NoteItem] {
+            lines.map { var i = NoteItem(text: "\($0) (Simulated)", platforms: nil, ps5ProOnly: false); i.category = category; return i }
+        }
+        let newLines = ["Added a performance mode option.", "Reduced loading times between areas.", "Map markers can be filtered."]
+        let fixLines = ["Fixed a crash when loading a save.", "Fixed autosaves sometimes not appearing in the list.", "Fixed a quest that could not be completed after a reload."]
+        let notes: [NoteSection] = switch kind {
+        case .major: [NoteSection(title: "Changes (simulated)", items: items(newLines, "new"))]
+        case .hotfix: [NoteSection(title: "Fixes (simulated)", items: items(Array(fixLines.prefix(2)), "fixed"))]
+        case .mixed: [NoteSection(title: "Changes (simulated)", items: items(newLines, "new")), NoteSection(title: "Fixes (simulated)", items: items(fixLines, "fixed"))]
+        }
+        let headline: String = switch kind {
+        case .major: "Simulated update: performance mode and faster loading"
+        case .hotfix: "Simulated hotfix: stability and save fixes"
+        case .mixed: "Simulated update: performance mode and a stuck quest fixed"
+        }
+        let keyChanges: [String] = switch kind {
+        case .major: ["a new performance mode option", "faster loading between areas"]
+        case .hotfix: ["fixed a crash when loading a save", "fixed missing autosaves"]
+        case .mixed: ["a new performance mode option", "fixed a quest that could not be completed", "fixed a crash when loading a save"]
+        }
         let release = Release(
             id: "sim-\(gameID)-\(Int(arrives.timeIntervalSince1970))", gameID: gameID, displayName: display,
             kind: major ? .major : .hotfix, kindBasis: .studio, announcedAt: arrives,
-            notes: [NoteSection(title: major ? "Changes (simulated)" : "Fixes (simulated)", items: (major
-                ? ["Added a performance mode option.", "Reduced loading times between areas.", "Map markers can be filtered."]
-                : ["Fixed a crash when loading a save.", "Fixed autosaves sometimes not appearing in the list."]).map {
-                    NoteItem(text: "\($0) (Simulated)", platforms: nil, ps5ProOnly: false)
-                })],
+            notes: notes,
             sourceIDs: [],
             platforms: [PlatformRelease(platform: .ps5, status: .live,
                                         version: Field(value: version, verification: .official, sourceID: "simulated", checkedAt: arrives),
                                         liveAt: Field(value: arrives, verification: .official, sourceID: "simulated", checkedAt: arrives),
                                         bundles: [], verification: .official)],
-            headline: major ? "Simulated update: performance mode and faster loading" : "Simulated hotfix: stability and save fixes",
+            headline: headline,
             summary: "This release was created by Simulate update to test notifications. It is not a real release.",
-            keyChanges: major ? ["a new performance mode option", "faster loading between areas"] : ["fixed a crash when loading a save", "fixed missing autosaves"],
+            keyChanges: keyChanges,
             simulated: true, arrivesAt: arrives
         )
         return release

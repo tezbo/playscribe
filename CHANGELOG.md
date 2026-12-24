@@ -5,24 +5,20 @@ so write it for testers. Release steps are in docs/release.md.
 
 ## 0.7.0 candidate
 
-Playscribe 0.7 is about finding what changed the moment your PS5 updates. Beta 5 adds a reason to come back: tell Playscribe you are taking a break from a game, and its next update makes the case for returning. It also fixes what Jun found in beta 4: search, "Out on PS5" on updates only seen on Steam, the alert pill, the clock and the largest text size. On the 17 December feed, 223 of the 276 most popular PS5 games that are out show their newest PS5 update with notes, or have no newer patch. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
+Playscribe 0.7 is about finding what changed the moment your PS5 updates. Beta 8 fixes what was found on a real Duo in beta 7: Library search is at the top and the hero dots are the same everywhere. News is not fixed yet; see Known. On the 21 December feed, 224 of the 276 most popular PS5 games that are out show their newest PS5 update with notes, or have no newer patch; 13 more link to the official notes. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
 
-Your Duo checks for 0.7.0 beta 5
-1. Coming back: open a game you own that has three PS5 updates you have not opened, the oldest three weeks old or more. Its page asks "Still playing?". Tap "Taking a break". A "Since your break" row appears; tap it. The page sums up what changed, shows the gallery and ends with "Jump back in".
-2. Play status: on any owned game, tap its Status button and choose Playing now, Taking a break (with a reason if you like) or Finished. A break set here starts today, so its comeback page arrives with the game's next PS5 update.
-3. Break alert: for a game on a break because of a bug, the next alert, also when the app is shut, names the fixes, for example "Hades II Patch 3 lists 2 fixes."
-4. Add: search for Dome Keeper and Stardew Valley. Both are found.
-5. Open Blue Prince or Hades II. An update only seen on Steam reads "Likely on PS5", and Details says how we know. Confirmed updates still read "Out on PS5".
-6. With the app open, a new update shows a pill for 8 seconds, above any card at the bottom, never over its buttons. Tap it: the page names the game and Back says where it goes.
-7. Closed, on a game page with dark art: the clock and Wi-Fi are light and readable. Scroll the Library cover away: no white flash.
-8. Haptics: swipe the hero cards, one light tick per card. Tap a game in the Library, one soft tap.
-9. Largest text size: open an update. Its name, whole headline, date and PS5 status are on the first screen. In Add with the keyboard up, a whole game name shows above the Add bar.
-10. Read an update Closed, then stand the Duo half open: you keep your place.
-11. A game out today says "Out today" everywhere and sits with the newest in the Library.
-12. Outside screen: while you read with the Duo open it stays blank, because iPhone only lends it during camera use. In Add game choose Scan with camera and look at the outside screen while it scans; it may show the game cover. Then Settings, Outer display check, says what your Duo offered. Tell us what you saw.
+Your Duo checks for 0.7.0 beta 8
+1. Library search: Closed portrait and Open portrait. "Search your library" is at the top, under Playing and Upcoming, not at the bottom of the page.
+2. Hero cards in Open landscape: the page marks are round dots, as in every other pose. No bar.
+3. Closed portrait, on the cover: the dots and "+N more updates" sit tidily on one row.
+4. On the PlayStation Plus card, open Amnesia: The Bunker. It opens as a game page with its art.
+5. Open a game with an update that reads "Likely on PS5" for more than a week, such as Minecraft. Under it: "Not confirmed by the publisher."
+6. Updates: when one game has several updates in a row with no other game between them, they fold into one row.
+7. The Library badge number matches the updates marked as new.
 
-Optional, if you have a minute
-13. Add a game by hand that search cannot find. It says "Added by you" and offers the known game first.
+Known in this beta
+- Tabletop at larger text sizes still shows Library search after the games.
+- News is still thin. God of War Ragnarök and Ghost of Yōtei each show one story, and Ghost of Yōtei’s is a deals story. Better news is the first work of 0.8.
 
 Feedback you send through TestFlight, including its comment, may appear in our public issue tracker, so leave out personal details.
 

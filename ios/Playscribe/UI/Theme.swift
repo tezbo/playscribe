@@ -29,14 +29,9 @@ extension Color {
 }
 
 extension OwnershipStatus {
-    /// GR-6: the status's own symbol.
-    var symbol: String {
-        switch self {
-        case .owned: "gamecontroller"
-        case .wishlist: "star"
-        case .watching: "binoculars"
-        }
-    }
+    /// The rail's Status button keeps one symbol whatever the status (bug-198, Iris): it changed shape with the status and read as a
+    /// different control. The status itself is a word under the game's title; its spoken label says it too.
+    var symbol: String { "gamecontroller" }
 
     var tint: Color {
         switch self {

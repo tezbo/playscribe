@@ -340,6 +340,12 @@ struct LibraryShelf: View {
         ((duo.pose == .flat && !duo.isLandscape) || duo.pose == .closed) && model.libraryTab != .upcoming
     }
 
+    /// Closed and Open portrait at every text size: search sits right under the Playing/Upcoming switch, as in every other pose
+    /// (bug-closed-portrait-search-last, Terry beta 7; bug-184 did Tabletop). (Nadia, 19 Dec: the AX exception is gone; Tabletop at AX keeps it after the tiles, B-12.)
+    private var searchLeads: Bool { portraitTilesFirst }
+    /// Tiles-first portrait with the field as the last block: the focus scrolling that pins it above the keyboard.
+    private var searchLast: Bool { portraitTilesFirst && !searchLeads }
+
     /// Catch-up, PS Plus and notification cards, after the tiles in every pose. In Book they are one page wide and never cross the fold (G-4).
     @ViewBuilder
     private func topCards(_ all: [AppModel.LibraryRow], tip: Bool = true) -> some View {
@@ -417,7 +423,7 @@ struct LibraryShelf: View {
                                 binding.wrappedValue = ""
                                 // Cleared with the keyboard away: the deck and News return above, so the page goes to the "Library" title row, once.
                                 // Focused, the field stays pinned and nothing scrolls to the top.
-                                if !searchFocused, portraitTilesFirst {
+                                if !searchFocused, searchLast {
                                     Task { @MainActor in
                                         try? await Task.sleep(for: .milliseconds(60))
                                         if !searchFocused { setAnchor("library-title") }
@@ -455,7 +461,7 @@ struct LibraryShelf: View {
                     // same id scrolls again.
                     .task(id: "\(searchFocused)|\(binding.wrappedValue)") {
                         // Tiles-first portrait only: the other poses were signed with the single scroll on focus below.
-                        guard searchFocused, portraitTilesFirst, duo.pose != .tabletop else { return }
+                        guard searchFocused, searchLast, duo.pose != .tabletop else { return }
                         try? await Task.sleep(for: .milliseconds(60))
                         if Task.isCancelled { return }
                         setAnchor(nil)
@@ -471,7 +477,7 @@ struct LibraryShelf: View {
                         if f { searchWasFocused = true }
                         // Blur with no text: the deck returns, so the page goes to its top, never left at the old bottom position.
                         // (With text the matches stay where they are.) Once per blur; a later focus makes it stale, so it checks.
-                        if !f, searchWasFocused, portraitTilesFirst, binding.wrappedValue.trimmingCharacters(in: .whitespaces).isEmpty {
+                        if !f, searchWasFocused, searchLast, binding.wrappedValue.trimmingCharacters(in: .whitespaces).isEmpty {
                             searchWasFocused = false
                             Task { @MainActor in
                                 try? await Task.sleep(for: .milliseconds(60))
@@ -559,6 +565,14 @@ struct LibraryShelf: View {
                         .frame(width: duo.pose == .book ? duo.division.map { max(0, $0.minX - 24 - 16) } : nil, alignment: .leading)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .id("library-top")
+                    if searchLeads && model.libraryTab == .playing && !all.isEmpty { searchField(binding: $model.libraryQuery) }
+                    // bug-184 (Terry, beta 5; Nadia and Iris): Tabletop's search button and A to Z strip sit right under the switch, tiles after,
+                    // as the other poses have search at the top. Still the lower half, nothing tappable above the fold. At accessibility sizes the
+                    // 44 pt-and-up search and letters filled the first screen (AX5 still, run 50409603116: no game showed), so there it stays after
+                    // the tiles, B-12's first-screen rule.
+                    if duo.pose == .tabletop && !typeSize.isAccessibilitySize && model.libraryTab == .playing && !all.isEmpty {
+                        TabletopSearch(letter: $letter, prompt: "Search your library")
+                    }
                 }
                 if model.libraryTab == .upcoming {
                     UpcomingSortLabel()
@@ -794,13 +808,13 @@ struct LibraryShelf: View {
                         topCards(all)
                     }
                     .stepsAside(searchFocused || !model.libraryQuery.trimmingCharacters(in: .whitespaces).isEmpty)
-                    if !all.isEmpty { searchField(binding: $model.libraryQuery) }
+                    if !all.isEmpty && !searchLeads { searchField(binding: $model.libraryQuery) }
                 }
                 // Tabletop lower half (Iris, v0.5.3): switch, tiles, filter chips, Sort and Genre (bug-135), then the alerts card, PS Plus, search and
                 // A to Z and the page edge. Order only; nothing else moves in any pose.
                 if duo.pose == .tabletop {
                     if !heroOnRightPage { topCards(all) }
-                    if !all.isEmpty { TabletopSearch(letter: $letter, prompt: "Search your library").padding(.top, 4) }
+                    if typeSize.isAccessibilitySize && !all.isEmpty { TabletopSearch(letter: $letter, prompt: "Search your library").padding(.top, 4) }
                     let deck = model.latestDeck
                     if deck.count > 1 { PageEdge(cards: deck, current: model.deckSelection ?? deck.first?.id) { model.deckSelection = $0 } }
                 }
@@ -875,7 +889,7 @@ struct LibraryShelf: View {
         // Focused search: the field must always show above the keyboard. Where it is the last block (tiles-first portrait) it is
         // aligned to the bottom of the visible area, with as many tiles above it as fit; elsewhere it sits above the results, top.
         .scrollPosition(id: Binding(get: { model.libraryAnchor }, set: { model.libraryAnchor = $0 }),
-                        anchor: searchFocused && portraitTilesFirst ? .bottom : .top)
+                        anchor: searchFocused && searchLast ? .bottom : .top)
         // A page anchored to a tile the search just filtered out has no position to hold, and the lazy grid was left blank
         // (Mac 677e7eb run 3): drop that anchor, once, when it goes. A tile still shown keeps it.
         .onChange(of: model.libraryQuery) {
@@ -1447,7 +1461,7 @@ struct GameMenuButton: View {
     @Environment(AppModel.self) private var model
     var gameID: String
     var body: some View {
-        Menu { ActionMenuContent(sections: model.statusMenu(gameID)) } label: {
+        Menu { LiveMenuContent(sections: { model.statusMenu(gameID) }) } label: {
             Image(systemName: "ellipsis").frame(width: 44, height: 44).contentShape(Rectangle())
         }
         .accessibilityLabel("Options for \(model.game(gameID)?.name ?? "game")")
@@ -1556,7 +1570,23 @@ struct TileCaption: View {
     }
 
     private static func word(_ text: String, action: Bool) -> some View {
-        Text(text).foregroundStyle(action ? PlayscribeRole.action : PlayscribeRole.textSecondary).fixedSize(horizontal: false, vertical: true)
+        wholeWords(text).foregroundStyle(action ? PlayscribeRole.action : PlayscribeRole.textSecondary)
+    }
+
+    /// One line if it fits; else one word per line; else the words scaled down a little on one line each; only then a plain wrap.
+    /// A word is never cut inside ("updat / e" under a narrow Book tile at AX5, bug-191).
+    private static func wholeWords(_ text: String) -> some View {
+        let words = text.split(separator: " ").map(String.init)
+        return ViewThatFits(in: .horizontal) {
+            Text(text).lineLimit(1).fixedSize(horizontal: true, vertical: true)
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(words.enumerated()), id: \.offset) { Text($0.element).lineLimit(1).fixedSize(horizontal: true, vertical: true) }
+            }
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(words.enumerated()), id: \.offset) { Text($0.element).lineLimit(1).minimumScaleFactor(0.7) }
+            }
+            Text(text).fixedSize(horizontal: false, vertical: true)
+        }
     }
 
     /// "lead date" on one line; else the lead on its own line above the date; else (a lead that is only context) the date alone.
@@ -1576,8 +1606,8 @@ struct TileCaption: View {
                 if action {
                     // "New update" must show: let its two words wrap whole, then the date.
                     VStack(alignment: .leading, spacing: 0) {
-                        Text(lead).foregroundStyle(PlayscribeRole.action).fixedSize(horizontal: false, vertical: true)
-                        Text(date).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                        Self.wholeWords(lead).foregroundStyle(PlayscribeRole.action)
+                        Self.wholeWords(date).foregroundStyle(PlayscribeRole.textSecondary)
                     }
                 } else {
                     Text(date).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(3).fixedSize(horizontal: false, vertical: true)
@@ -1586,7 +1616,36 @@ struct TileCaption: View {
         } else if let lead {
             Self.word(lead, action: action)
         } else {
-            Text(date).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(typeSize.isAccessibilitySize ? 4 : 2).fixedSize(horizontal: false, vertical: true)
+            // A caption alone ("Can’t get PS5 updates", "Release date TBA") wraps by whole words. At AX5 "updates" was wider than the tile
+            // and broke as "update / s" (honestsrc-4 still at 24f241f), so the caption takes the largest size, down to AX1, whose longest
+            // word fits the tile on one line.
+            ViewThatFits(in: .horizontal) {
+                ForEach(Self.captionSizes(typeSize), id: \.self) { size in
+                    Self.wordSafe(date, lines: typeSize.isAccessibilitySize ? 4 : 2).dynamicTypeSize(size)
+                }
+            }
+        }
+    }
+
+    /// The text sizes a lone caption may take, largest first: the reader's own, then each accessibility size below it down to AX1.
+    nonisolated static func captionSizes(_ size: DynamicTypeSize) -> [DynamicTypeSize] {
+        let ax: [DynamicTypeSize] = [.accessibility5, .accessibility4, .accessibility3, .accessibility2, .accessibility1]
+        guard let i = ax.firstIndex(of: size) else { return [size] }
+        return Array(ax[i...])
+    }
+
+    /// Text that wraps by words and asks, as its ideal width, only for its longest word: ViewThatFits then takes it only where no word
+    /// would break by character.
+    private static func wordSafe(_ text: String, lines: Int) -> some View {
+        let words = text.split(separator: " ").map(String.init)
+        return ZStack(alignment: .topLeading) {
+            // Every word on its own line, hidden: as wide as the widest word, never on screen.
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(words.enumerated()), id: \.offset) { Text($0.element).lineLimit(1).fixedSize() }
+            }
+            .frame(height: 0, alignment: .top).clipped().hidden().accessibilityHidden(true)
+            Text(text).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(lines).fixedSize(horizontal: false, vertical: true)
+                .frame(minWidth: 0, idealWidth: 0, maxWidth: .infinity, alignment: .leading)
         }
     }
 }
@@ -1695,6 +1754,8 @@ extension AppModel {
         var p = TileCaptionParts(date: state.text)
         if row.status != .owned { p.status = row.status.label; p.statusSymbol = StatusCircle.symbol(row.status) }
         if sourceSearches[row.id]?.isSearching == true { p.status = nil; p.statusSymbol = nil; return p }
+        // bug-165 (Iris): a game Playscribe can't get PS5 updates for says so in place of its date, under every sort.
+        if state.kind == .none, cantGetUpdates(row.game) { p.date = Self.cantGetCaption; return p }
         if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay) {
             let words = line.split(separator: " ", maxSplits: 1).map(String.init)
             p.lead = words.first; p.date = words.count > 1 ? words[1] : ""
@@ -1753,9 +1814,14 @@ extension AppModel {
     }
 
     /// "Elden Ring, updated Jul 2025, owned".
+    /// bug-165 (Iris): the tile caption, and the Add sheet's search row line, for a game Playscribe can't get PS5 updates for.
+    static let cantGetCaption = "Can’t get PS5 updates"
+    static let cantGetSearchLine = "Can’t get PS5 updates for this game"
+
     func tileAccessibilityLabel(_ row: LibraryRow) -> String {
         let state = tileDate(row)
         if sourceSearches[row.id]?.isSearching == true { return "\(row.game.name), looking for PS5 updates, \(row.status.label.lowercased())" }
+        if state.kind == .none, cantGetUpdates(row.game) { return "\(row.game.name), can’t get PS5 updates, \(row.status.label.lowercased())" }
         // Under Date added and Release date the caption is that date, so VoiceOver says it (and the new-update cue the spark carries).
         if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay) {
             let words = line.prefix(1).lowercased() + line.dropFirst()
@@ -1763,7 +1829,10 @@ extension AppModel {
         }
         let when: String
         switch state.kind {
-        case .unread, .recent, .older: when = Self.tileUpdateWords(state.kind, state.text)
+        case .unread, .recent, .older:
+            when = Self.tileUpdateWords(state.kind, state.text)
+                // bug-169 (Iris): no new visible text on the tile; VoiceOver hears it after the New update chip.
+                + (state.kind == .unread && notesUnreadable(row.id) ? ", \(HonestMiss.spokenUnreadable)" : "")
         case .notOnPS5: return "\(row.game.name), not on PS5, \(row.status.label.lowercased())"
         case .playsOnPS5: return "\(row.game.name), plays on PS5 as the PS4 version, \(row.status.label.lowercased())"
         case .none:

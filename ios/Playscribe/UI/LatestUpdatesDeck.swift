@@ -9,14 +9,22 @@ struct DeckCard: Identifiable, Hashable {
     var date: Date?
     /// The chip on an unread card: "New update", or "Day-one patch" (r060-dayone-patch-alert-app); nil once read.
     var freshLabel: String? = nil
+    /// bug-165 (Iris on #1038): a no-release card for a game Playscribe can't get PS5 updates for says so in place of its
+    /// "Released" chip, as its Library tile does, so the hero and the tile never disagree on one screen.
+    var cantGet = false
     /// The unread chip's words: "Day-one patch" for a day-one patch, else "New update".
     var chipText: String { freshLabel ?? FreshCopy.newUpdate }
     var id: String { release.map { "u-" + $0.id } ?? "r-" + game.id }
 
     // `unread` is part of equality: SwiftUI skips re-rendering a view whose Equatable inputs compare equal, so a card that
     // went from unread to read (opened, or Mark as read) kept its "New update" chip on the Library deck (Mac, 9c62a8b).
-    static func == (a: DeckCard, b: DeckCard) -> Bool { a.id == b.id && a.unread == b.unread }
-    func hash(into h: inout Hasher) { h.combine(id); h.combine(unread) }
+    static func == (a: DeckCard, b: DeckCard) -> Bool { a.id == b.id && a.unread == b.unread && a.cantGet == b.cantGet }
+    func hash(into h: inout Hasher) { h.combine(id); h.combine(unread); h.combine(cantGet) }
+    /// The no-release chip and sub-line: "Can’t get PS5 updates", or "Released 23 Oct".
+    var noReleaseWhen: String? {
+        if cantGet { return AppModel.cantGetCaption }
+        return date.map { "Released " + AppModel.tileDay($0) }
+    }
 
     /// The line under a hero headline for a card with no release: the headline is already the game name, so the line
     /// never repeats it (r053-hero-duplicate-title-no-notes). A game the feed does not follow says so, as the Page does.
@@ -50,7 +58,7 @@ extension AppModel {
         if cards.isEmpty {
             let info = data.collection.compactMap { c -> DeckCard? in
                 guard let g = game(c.gameID), let d = g.releaseDate?.isoDay, g.releaseState() != .upcoming else { return nil }
-                return DeckCard(game: g, release: nil, unread: false, date: d)
+                return DeckCard(game: g, release: nil, unread: false, date: d, cantGet: cantGetUpdates(g))
             }
             return info.sorted { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) }
         }
@@ -85,8 +93,10 @@ struct LatestUpdatesDeck: View {
     var compact = false
     /// Compact only: the whole deck (card, caption, page edge) is at most this tall (Iris: 38% of the height).
     var maxHeight: CGFloat = 0
-    /// Compact only: updates beyond the deck's cards; a trailing "+N more updates" chip in the dots row opens the list.
+    /// Updates beyond the deck's cards: a trailing "+N more updates" chip in the dots row opens the list. In every deck pose
+    /// (bug-183, Terry's Duo check: it showed only in Open portrait); a caller may pass the count, else the model's.
     var moreCount: Int = 0
+    private var more: Int { moreCount > 0 ? moreCount : model.latestDeckOverflow }
     @State private var current: String?
     @State private var swiping = false
     /// The card under the player's finger when a swipe began; a tick plays only if the swipe ends on another card.
@@ -144,7 +154,7 @@ struct LatestUpdatesDeck: View {
     }
 
     /// Whether the dots row (page edge, and/or the "+N more updates" chip) is on screen under the deck.
-    private var hasEdgeRow: Bool { cards.count > 1 || (compact && moreCount > 0) }
+    private var hasEdgeRow: Bool { cards.count > 1 || more > 0 }
     private var edgeHeight: CGFloat { hasEdgeRow ? Self.pageEdgeHeight : 0 }
 
     /// Compact: the card's art height. The card keeps `maxHeight` less the page edge whether or not that row shows.
@@ -194,7 +204,7 @@ struct LatestUpdatesDeck: View {
             // The wrapped chip at accessibility sizes sits on its own row under the dots: the deck grows by that row.
             // The page-edge row is reserved only when it shows (several cards, or the "+N more" chip): a lone update has
             // no dots, so the deck ends at the card and nothing is left empty under it (0.5.3, Iris: dead space under the hero).
-            .frame(height: maxHeight > 0 ? compactArt + edgeHeight + (typeSize.isAccessibilitySize && moreCount > 0 ? Self.chipRowAX : 0) : nil)
+            .frame(height: maxHeight > 0 ? compactArt + edgeHeight + (typeSize.isAccessibilitySize && more > 0 ? Self.chipRowAX : 0) : nil)
         } else if typeSize.isAccessibilitySize && !(duo.pose == .closed && duo.isLandscape) {
             // Accessibility sizes: one card per screen at an explicit height. The unsized pager let the card fill the
             // screen (7fe84f4, AX3).
@@ -202,7 +212,7 @@ struct LatestUpdatesDeck: View {
                 deck(cardWidth: g.size.width, artHeight: grownArt(axArtHeight))
                     .background(alignment: .topLeading) { ruler(width: g.size.width) }
             }
-            .frame(height: grown(axArtHeight + (cards.count > 1 ? Self.pageEdgeHeight : 0)))
+            .frame(height: grown(axArtHeight + (cards.count > 1 ? Self.pageEdgeHeight : 0) + (more > 0 ? Self.chipRowAX : 0)))
         } else if duo.pose == .closed && duo.isLandscape {
             // Closed landscape: the wide card's height is set on the pager itself (40% of the container,
             // 168 to 240 pt); a horizontal ScrollView otherwise sizes to what it is offered (151 pt drawn).
@@ -253,6 +263,23 @@ struct LatestUpdatesDeck: View {
         index >= count - visible ? (count - 1, true) : (index, false)
     }
 
+    private var moreChip: some View {
+    Button { model.nav.tab = .updates } label: {
+        HStack(spacing: 4) {
+            Text("+\(more) more updates").multilineTextAlignment(.trailing)
+            Image(systemName: "chevron.right").accessibilityHidden(true)
+        }
+        // The action role, not the raw accent: the chip sits on the page, and the light accent on cream was about 2:1
+        // (#594, Iris). Light is the action brown (as Skip tour); dark keeps the accent.
+        .font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.action)
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
+    }
+    .buttonStyle(.plain)
+    .tappableFrame()
+    .accessibilityLabel("\(more) more updates, opens the Updates list")
+    }
+
     private func pageEdge(_ proxy: ScrollViewProxy) -> some View {
         // Open shows two cards across: both are lit, so the last leaf lights when the deck reaches its end (Iris on #512).
         PageEdge(cards: cards, current: shownID, visible: visibleCards) { id in
@@ -296,7 +323,12 @@ struct LatestUpdatesDeck: View {
                 swiping = phase != .idle
                 // Only the player's own swipe ticks, once, when it settles on a new card: never mid-drag, never when the
                 // selection moves from code (launch, an alert, mark read) (m-motion-haptics-1-touch).
-                if old == .idle, phase == .tracking || phase == .interacting { swipeStart = current; swipeFired = false }
+                // bug-180 (Terry, beta 5 Duo): every touch that takes hold begins a swipe, not only one from rest. A quick second flick
+                // lands while the first is still decelerating (the phase never passed through idle), so it kept the old start and the
+                // old "already fired" and ticked nothing. A touch that takes hold of a scroll in flight starts afresh.
+                if phase == .tracking || phase == .interacting, HapticThrottle.swipeBegins(oldIsIdle: old == .idle, oldIsMoving: old == .decelerating || old == .animating) {
+                    swipeStart = current; swipeFired = false
+                }
                 if phase == .idle {
                     if HapticThrottle.swipeShouldFire(from: swipeStart, on: current, alreadyFired: swipeFired) { Haptics.cardSettled() }
                     swipeStart = nil
@@ -321,24 +353,13 @@ struct LatestUpdatesDeck: View {
             // At accessibility sizes the caption fills the card, and the dots drew over its text (Closed landscape AX5,
             // bug-deck-card-closed-landscape-ax5-dots-order): there they sit in their own row under the card, as in Closed portrait.
             .overlay(alignment: .bottom) { if scrollHeight != nil && !typeSize.isAccessibilitySize && cards.count > 1 { pageEdge(proxy) } }
-            if (scrollHeight == nil || typeSize.isAccessibilitySize) && (cards.count > 1 || (compact && moreCount > 0)) {
+            // Closed landscape at standard size keeps its dots inside the hero (overlay above); the chip, which is text, sits under the
+            // card there, on the page and not over the art (bug-183).
+            if (scrollHeight == nil || typeSize.isAccessibilitySize || more > 0) && (cards.count > 1 || more > 0) {
                 // The dots row: dots centred, the "+N more updates" chip trailing (Iris), a 44 pt control that wraps at AX.
                 // At accessibility sizes the chip takes its own row under the dots, so the dots always read as dots.
-                let showChip = compact && moreCount > 0
-                let chip = Button { model.nav.tab = .updates } label: {
-                    HStack(spacing: 4) {
-                        Text("+\(moreCount) more updates").multilineTextAlignment(.trailing)
-                        Image(systemName: "chevron.right").accessibilityHidden(true)
-                    }
-                    // The action role, not the raw accent: the chip sits on the page, and the light accent on cream was about 2:1
-                    // (#594, Iris). Light is the action brown (as Skip tour); dark keeps the accent.
-                    .font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.action)
-                    .frame(minHeight: 44)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .tappableFrame()
-                .accessibilityLabel("\(moreCount) more updates, opens the Updates list")
+                let showChip = more > 0
+                let chip = moreChip
                 if typeSize.isAccessibilitySize {
                     VStack(alignment: .trailing, spacing: 0) {
                         if cards.count > 1 { pageEdge(proxy).frame(maxWidth: .infinity) }
@@ -346,7 +367,7 @@ struct LatestUpdatesDeck: View {
                     }
                 } else {
                     ZStack(alignment: .trailing) {
-                        if cards.count > 1 { pageEdge(proxy) }
+                        if cards.count > 1 && scrollHeight == nil { pageEdge(proxy) }
                         if showChip { chip }
                     }
                 }
@@ -669,7 +690,7 @@ struct DeckChips: View {
         // "New update" leads, then the version, as on the wide card: one order in every pose (Iris, #641).
         if card.unread { list.append((card.chipText, true)) }
         if let v = card.release?.deckVersionChip { list.append((v, false)) }
-        if card.release == nil, let d = card.date { list.append(("Released " + AppModel.tileDay(d), false)) }
+        if card.release == nil, let w = card.noReleaseWhen { list.append((w, false)) }
         return list
     }
 
@@ -760,7 +781,7 @@ struct WideDeckCard: View {
     static func lines(_ card: DeckCard) -> (headline: String, sub: String) {
         let headline = CompactCaption.headline(card)
         if card.release != nil { return (headline, card.game.name.gluingTrailingNumeral) }
-        return (headline, "Released " + (card.date.map(AppModel.tileDay) ?? ""))
+        return (headline, card.noReleaseWhen ?? "Released ")
     }
 
     /// The sub-line with the update's date after it, as the Closed portrait byline has it (Iris, #641): every pose shows it.
@@ -977,19 +998,13 @@ struct PageEdge: View {
     @ViewBuilder private var dots: some View {
         let lit = Self.lit(cards: cards, current: current, visible: visible)
         let win = window
-        let pill = Self.pill(lit: lit, window: win.map(\.index))
-        ZStack(alignment: .leading) {
-            HStack(spacing: Self.gap) {
-                ForEach(win, id: \.card.id) { item in
-                    Circle()
-                        .fill(lit.contains(item.index) ? Color.clear : scheme == .light ? Color(Self.unlitLight) : PlayscribeRole.textSecondary.opacity(0.35))
-                        .frame(width: Self.dot, height: Self.dot)
-                }
-            }
-            if let pill {
-                Capsule().fill(PlayscribeRole.action)
-                    .frame(width: pill.width, height: Self.dot)
-                    .offset(x: pill.minX)
+        // Dots only, in every pose (Terry, beta 7: Open landscape drew a bar over its two lit leaves): each lit leaf is its own
+        // action-coloured dot, two when two cards show.
+        HStack(spacing: Self.gap) {
+            ForEach(win, id: \.card.id) { item in
+                Circle()
+                    .fill(lit.contains(item.index) ? PlayscribeRole.action : scheme == .light ? Color(Self.unlitLight) : PlayscribeRole.textSecondary.opacity(0.35))
+                    .frame(width: Self.dot, height: Self.dot)
             }
         }
         .frame(height: Self.rowHeight)

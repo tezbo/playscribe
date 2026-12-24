@@ -294,14 +294,19 @@ struct ReleaseBody: View {
             }
             if HonestMiss.hasNoNotes(r) {
                 // Honest-miss state 1: said plainly, with the Checked time (state 4), as one element for VoiceOver.
+                // bug-169 (Ezra): a game whose notes no allowed source carries says two plain lines, never "found yet".
+                let unreadable = model.notesUnreadable(r.gameID)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(HonestMiss.pageLine(r))
+                    Text(unreadable ? HonestMiss.pageUnreadable : HonestMiss.pageLine(r))
+                    if unreadable { Text(HonestMiss.pageUnreadableDetail) }
                     Text(model.timeLine(r.gameID))
                 }
                 .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(HonestMiss.pageLine(r)) \(model.timeLineSpoken(r.gameID))")
+                .accessibilityLabel(unreadable ? "\(HonestMiss.pageUnreadable) \(HonestMiss.pageUnreadableDetail) \(model.timeLineSpoken(r.gameID))"
+                                    : "\(HonestMiss.pageLine(r)) \(model.timeLineSpoken(r.gameID))")
                 .accessibilityIdentifier("noPatchNotes")
+                NotesLinkRow(gameID: r.gameID)
             }
             // A-reader: changes grouped New, Fixed, Balance; the heading has no count, the sub-sections keep theirs (Terry, 0.5.4).
             let groups = ChangeKind.grouped(r.notes, ps5Only: ps5Page)
@@ -319,14 +324,16 @@ struct ReleaseBody: View {
             let actions = typeSize.isAccessibilitySize
                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
             actions {
-                let marked = model.isBookmarked(kind: .release, id: r.id)
-                Button { model.toggleBookmark(kind: .release, id: r.id, gameID: r.gameID) } label: {
-                    Label(marked ? "Bookmarked" : "Bookmark", systemImage: marked ? "bookmark.fill" : "bookmark")
+                if GameSections.myBookEnabled {
+                    let marked = model.isBookmarked(kind: .release, id: r.id)
+                    Button { model.toggleBookmark(kind: .release, id: r.id, gameID: r.gameID) } label: {
+                        Label(marked ? "Bookmarked" : "Bookmark", systemImage: marked ? "bookmark.fill" : "bookmark")
+                    }
+                    .buttonStyle(.bordered)
+                    .controlBorder(.outlinedButton, in: Capsule())
+                    .hitTarget()
+                    .tappableFrame()
                 }
-                .buttonStyle(.bordered)
-                .controlBorder(.outlinedButton, in: Capsule())
-                .hitTarget()
-                .tappableFrame()
                 if r.ps5State == .onPS5 {
                     let unread = model.isUnread(r)
                     Button { model.markRead(r.id, unread) } label: {
@@ -729,5 +736,33 @@ enum LinkHost {
     /// "All patch notes on Steam" on a game whose PS5 notes come from elsewhere (God of War Ragnarök, Jun beta 2).
     static func patchNotesLabel(_ url: URL, steamHasPS5Notes: Bool) -> String {
         name(url) == "Steam" && !steamHasPS5Notes ? "PC patch notes on Steam" : label("All patch notes", url)
+    }
+}
+
+/// s-notes-link-row-in-app (Terry 18 Dec: where we may not read the notes, link them): under the no-notes lines, the game's own
+/// news page from the feed. It opens in the in-app browser where that is used (the app's openURL). No row when there is no link.
+struct NotesLinkRow: View {
+    @Environment(AppModel.self) private var model
+    var gameID: String
+
+    var body: some View {
+        if let url = model.notesLink(gameID) {
+            Link(destination: url) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Label(HonestMiss.notesLinkLabel, systemImage: "arrow.up.right.square")
+                        .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.action)
+                    Text(HonestMiss.notesLinkCaption)
+                        .font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .tappableFrame()
+            .accessibilityElement(children: .combine)
+            .accessibilityHint("Opens in browser")
+            .accessibilityIdentifier("notesLinkRow")
+        }
     }
 }

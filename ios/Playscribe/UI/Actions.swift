@@ -17,6 +17,9 @@ struct ScreenAction: Identifiable {
         var title: String
         var checked = false
         var destructive = false
+        /// bug-185 (product owner, beta 5 on a real Duo): a choice that adds or removes sections of the same menu keeps it open, so
+        /// the new rows show at once (Owned brings Play status; Wishlist or Watching takes it away). Every other choice closes it.
+        var keepsOpen = false
         /// What VoiceOver reads when it differs from the visible title ("Remove from library" reads with the game's name).
         var spoken: String?
         var action: () -> Void
@@ -28,19 +31,64 @@ struct ScreenAction: Identifiable {
     var kind: Kind
     /// The action's id plus its menu's item ids, so a bar item is rebuilt when its menu changes.
     var menuIdentity: String {
-        guard case .menu(let sections) = kind else { return id }
+        // bug-185: a live menu keeps its identity, so choosing Owned does not rebuild the bar item and close the open menu.
+        guard case .menu(let sections) = kind, live == nil else { return id }
         return ([id] + sections.flatMap { $0.items.map(\.id) }).joined(separator: "/")
     }
     /// Shown as the current choice: accent colour and a tinted backing, the same in every pose.
     var selected = false
     /// Higher stays visible longer (visibilityPriority).
     var priority: ToolbarItemVisibilityPriority = .automatic
+    /// bug-185: a menu read from the model each time it draws, so an open menu shows a choice's new rows at once.
+    var live: (@MainActor () -> [MenuSection])?
+    /// The menu's sections now: the live ones when there are, else the ones built with the action.
+    @MainActor var currentSections: [MenuSection] {
+        if let live { return live() }
+        if case .menu(let sections) = kind { return sections }
+        return []
+    }
+}
+
+/// A menu's rows read when they draw (bug-185), so the model's changes reach a menu that is open.
+struct LiveMenuContent: View {
+    var sections: @MainActor () -> [ScreenAction.MenuSection]
+    var body: some View { ActionMenuContent(sections: sections()) }
 }
 
 extension Array where Element == ScreenAction.MenuSection {
     /// Which items are ticked. Keying a Menu on this rebuilds it when a choice changes, so a toolbar or rail menu never
     /// shows the old tick (Terry, 0.2.0 build 5: Major only reverted to All updates on return).
     var tickKey: String { flatMap(\.items).filter(\.checked).map(\.id).joined(separator: ",") }
+    /// Only plain lines, no rows (bug-165: the bell of a game Playscribe can't get PS5 updates for).
+    var isNoteOnly: Bool { !isEmpty && allSatisfy { $0.items.isEmpty && $0.title != nil } }
+}
+
+/// A row-less menu line: primary body text, wrapping on whole words, never tappable (bug-165, Iris on #1038).
+struct MenuNoteLine: View {
+    var text: String
+    var body: some View {
+        Text(text).font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
+            .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// A bar button whose menu is only plain lines: it opens them in a popover, as primary text with nothing to tap.
+struct NoteMenuButton: View {
+    var action: ScreenAction
+    var lines: [String]
+    @State private var showing = false
+    var body: some View {
+        Button { showing = true } label: { Label(action.title, systemImage: action.systemImage) }
+            .popover(isPresented: $showing) {
+                VStack(alignment: .leading, spacing: 8) { ForEach(lines, id: \.self) { MenuNoteLine(text: $0) } }
+                    .padding(16).frame(width: 320, alignment: .leading)
+                    // Held at AX2 like the rail menus, so the line stays whole inside a phone-width popover.
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+                    .accessibilityIdentifier("menuNote")
+                    .presentationCompactAdaptation(.popover)
+            }
+    }
 }
 
 struct ActionMenuContent: View {
@@ -56,7 +104,9 @@ struct ActionMenuContent: View {
     private var accessibilityText: Bool { typeSize.isAccessibilitySize || UIApplication.shared.preferredContentSizeCategory.isAccessibilityCategory }
     var body: some View {
         ForEach(sections) { section in
-            Section(section.title ?? "") {
+            // bug-165: a section with no items is a plain line (the bell of a game we can't get updates for); a menu shows it as text.
+            if section.items.isEmpty, let line = section.title { Text(line) }
+            else { Section(section.title ?? "") {
                 ForEach(section.items) { item in
                     Button(role: item.destructive ? .destructive : nil, action: item.action) {
                         if item.checked && (inDialog || accessibilityText) { Text("\u{2713} \(item.title)") }
@@ -65,8 +115,9 @@ struct ActionMenuContent: View {
                     // A system dialog drops the selected trait (Mac, 3bb7345c), so in the dialog the label says it; menus keep the trait.
                     .accessibilityLabel(item.checked && inDialog ? "\(item.title), selected" : (item.spoken ?? item.title))
                     .accessibilityAddTraits(item.checked ? .isSelected : [])
+                    .menuActionDismissBehavior(item.keepsOpen ? .disabled : .automatic)
                 }
-            }
+            } }
         }
     }
 }
@@ -82,7 +133,8 @@ struct GameQuickActions: ViewModifier {
         let inLibrary = model.entry(game.id) != nil
         content
             // bug-120: the menu showing means the player found press and hold, so the Library's inline tip goes.
-            .contextMenu { ActionMenuContent(sections: sections).onAppear { model.pressTipUsed() } }
+            // bug-185: the rows are read as the menu draws, so choosing Owned shows Play status in the same open menu.
+            .contextMenu { LiveMenuContent(sections: { model.quickMenu(game) }).onAppear { model.pressTipUsed() } }
             .accessibilityActions {
                 ForEach(sections.flatMap(\.items)) { item in
                     if !item.checked {
@@ -142,12 +194,15 @@ struct RailMenuList: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(sections) { section in
-                        if let t = section.title, !t.isEmpty {
+                        if section.items.isEmpty, let t = section.title {
+                            // bug-165 (Iris on #1038): a section with no rows is the whole message, so it reads as primary body text, not a label.
+                            MenuNoteLine(text: t).padding(.horizontal, 16).padding(.vertical, 8)
+                        } else if let t = section.title, !t.isEmpty {
                             Text(t).font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary).fixedSize(horizontal: false, vertical: true)
                                 .padding(.horizontal, 16).padding(.top, 4).padding(.bottom, 2)
                         }
                         ForEach(section.items) { item in
-                            Button(role: item.destructive ? .destructive : nil) { done(); item.action() } label: {
+                            Button(role: item.destructive ? .destructive : nil) { if !item.keepsOpen { done() }; item.action() } label: {
                                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                                     // The last two words stay together ("Deliverance II" does not split across lines), except the destructive row, which wraps on plain whole words ("Remove from / library", Iris s-06 option 1); the spoken label stays the plain title.
                                     Text(item.destructive ? item.title : RailMenuList.keepTail(item.title)).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
@@ -183,6 +238,14 @@ struct RailMenuList: View {
     }
 }
 
+/// The rail list read when it draws (bug-185), like LiveMenuContent.
+struct LiveRailMenuList: View {
+    var title: String
+    var sections: @MainActor () -> [ScreenAction.MenuSection]
+    var done: () -> Void
+    var body: some View { RailMenuList(title: title, sections: sections(), done: done) }
+}
+
 /// A rail button: icon with the title as its accessibility label, 44 pt hit target.
 struct RailButton: View {
     var action: ScreenAction
@@ -202,10 +265,11 @@ struct RailButton: View {
                     .buttonStyle(RailPressStyle())
                     .popover(isPresented: $choosing) {
                         // The status menu's one header is its section line ("In your library as…"), so the pinned title would repeat it.
-                        RailMenuList(title: action.id == "status" ? "" : action.title, sections: sections) { choosing = false }
+                        LiveRailMenuList(title: action.id == "status" ? "" : action.title, sections: action.live ?? { sections }) { choosing = false }
                             .presentationCompactAdaptation(.popover)
                     }
-                    .id(sections.tickKey)
+                    // A live menu (bug-185) redraws its own rows; rebuilding the button on a new tick would close it.
+                    .id(action.live == nil ? sections.tickKey : action.id)
             }
         }
         .accessibilityLabel(action.title)
@@ -229,6 +293,8 @@ struct RailButton: View {
 
 extension AppModel {
     func notifyMenu(_ gameID: String, header: String = "Notify me about") -> [ScreenAction.MenuSection] {
+        // bug-165 (Iris): no alert levels for a game Playscribe can't get PS5 updates for, only the plain fact, not tappable.
+        if hasNoPatchSource(gameID) { return [.init(title: Self.noAlertsLine, items: [])] }
         let level = notifyLevel(gameID), own = hasOwnNotify(gameID)
         let useDefault = ScreenAction.MenuItem(id: "default", title: "Use default (\(notifyDefault.label))", checked: !own) { [weak self] in
             self?.setNotify(gameID, nil)
@@ -252,13 +318,17 @@ extension AppModel {
         return sections
     }
 
+    static let noAlertsLine = "\(Brand.name) can’t get PS5 updates for this game, so there are no alerts."
+
     /// Status and Remove only. Notifications have their own bell menu (Terry, 0.2.0 build 5: the controller icon showed both).
     func statusMenu(_ gameID: String) -> [ScreenAction.MenuSection] {
         let current = entry(gameID)?.status
         let name = game(gameID)?.name ?? "game"
         var out: [ScreenAction.MenuSection] = [
             .init(title: "Status", items: OwnershipStatus.allCases.map { s in
-                .init(id: s.rawValue, title: s.label, checked: s == current) { [weak self] in self?.setStatus(gameID, s) }
+                .init(id: s.rawValue, title: s.label, checked: s == current, keepsOpen: (s == .owned) != (current == .owned)) { [weak self] in
+                    self?.setStatus(gameID, s)
+                }
             }),
         ]
         out += playStatusMenu(gameID)
@@ -274,11 +344,14 @@ extension AppModel {
         let now = playStatus(gameID)
         var out: [ScreenAction.MenuSection] = [
             .init(title: "Play status", items: PlayStatus.Choice.allCases.map { c in
-                .init(id: "play-\(c.rawValue)", title: c.label, checked: now.choice == c) { [weak self] in
+                .init(id: "play-\(c.rawValue)", title: c.label, checked: now.choice == c,
+                      keepsOpen: Self.followUps(now) != Self.followUps(now.choice == c ? now : now.toggling(c))) { [weak self] in
                     guard let self else { return }
                     self.setPlayStatus(gameID, now.choice == c ? now : now.toggling(c))
                 }
-            } + [.init(id: "play-unset", title: "Not set", checked: now == .unset) { [weak self] in self?.setPlayStatus(gameID, .unset) }]),
+            } + [.init(id: "play-unset", title: "Not set", checked: now == .unset, keepsOpen: Self.followUps(now) != Self.followUps(.unset)) { [weak self] in
+                self?.setPlayStatus(gameID, .unset)
+            }]),
         ]
         if now.choice == .onBreak {
             out.append(.init(title: "What stopped you?", items: BreakReason.allCases.map { r in
@@ -292,6 +365,11 @@ extension AppModel {
             }))
         }
         return out
+    }
+
+    /// The follow-up sections a play status brings into the menu (the break's reasons, the stop question), by title.
+    nonisolated static func followUps(_ p: PlayStatus) -> [String] {
+        (p.choice == .onBreak ? ["What stopped you?"] : []) + (p.stopQuestion.map { [$0] } ?? [])
     }
 
     /// "Still playing <Game>?" (s-09-play-status): the first unopened update's date when the card is due, else nil. Opened here = read.
@@ -350,17 +428,23 @@ extension AppModel {
                             kind: .menu([ScreenAction.MenuSection(title: "Bookmark an entry", items: items)]))
     }
 
+    /// The game page's Status menu: the status menu with its first header "In your library as…".
+    func railStatusMenu(_ gameID: String) -> [ScreenAction.MenuSection] {
+        var menu = statusMenu(gameID)
+        if !menu.isEmpty { menu[0].title = "In your library as…" }
+        return menu
+    }
+
     func gameActions(_ gameID: String, sideBySide: Bool = false, bookmarks: Bool = false) -> [ScreenAction] {
         let name = game(gameID)?.name ?? "this game"
         let level = notifyLevel(gameID)
         var out = [ScreenAction(id: "notify", title: "Notifications", systemImage: level == .off ? "bell.slash" : "bell",
                                 kind: .menu(notifyMenu(gameID, header: "Notify me about \(name)")), priority: .high)]
         if let status = entry(gameID)?.status {
-            var menu = statusMenu(gameID)
-            if !menu.isEmpty { menu[0].title = "In your library as…" }
+            let menu = railStatusMenu(gameID)
             // bug-164 (Iris): the spoken label keeps ownership and adds the play status ("Status: Owned, taking a break").
             out.append(ScreenAction(id: "status", title: "Status: \(status.label)\(playStatus(gameID).spokenClause)", systemImage: status.symbol,
-                                    kind: .menu(menu), priority: .high))
+                                    kind: .menu(menu), priority: .high, live: { [weak self] in self?.railStatusMenu(gameID) ?? [] }))
         }
         // 0.5.6 hotfix (Iris): Check for updates, Links, Share and (side by side only) Swap sides live behind More, so the rail is
         // the same four buttons in every pose and never scrolls (Terry, 14 Nov: icons changed between poses and were half hidden).
@@ -392,7 +476,7 @@ extension AppModel {
             items.append(.init(id: "swap", title: "Swap sides") { [weak self] in self?.swapSidesRequest += 1 })
         }
         // Tabletop, Companion: the stage's cards carry no bookmark glyph, so bookmarking is a section here, in the lower half.
-        if bookmarks, section(gameID) == .companion, let a = companionBookmarkAction(gameID), case .menu(let sections) = a.kind {
+        if bookmarks, GameSections.myBookEnabled, section(gameID) == .companion, let a = companionBookmarkAction(gameID), case .menu(let sections) = a.kind {
             return [.init(items: items)] + sections
         }
         return [.init(items: items)]
@@ -412,8 +496,14 @@ struct ActionToolbar: ToolbarContent {
                     Button(action: run) { Label(a.title, systemImage: a.systemImage) }
                         .accessibilityShowsLargeContentViewer()
                         .accessibilityIdentifier("rail.\(a.id)")
+                case .menu(let sections) where sections.isNoteOnly:
+                    // bug-165 (Iris on #1038): a system menu draws a row-less line greyed out, as if disabled; the note opens in a popover
+                    // as primary text instead, still with nothing to tap.
+                    NoteMenuButton(action: a, lines: sections.compactMap(\.title))
+                        .accessibilityShowsLargeContentViewer()
+                        .accessibilityIdentifier("rail.\(a.id)")
                 case .menu(let sections):
-                    Menu { ActionMenuContent(sections: sections) } label: { Label(a.title, systemImage: a.systemImage) }
+                    Menu { LiveMenuContent(sections: a.live ?? { sections }) } label: { Label(a.title, systemImage: a.systemImage) }
                         .accessibilityShowsLargeContentViewer()
                         .accessibilityIdentifier("rail.\(a.id)")
                 }

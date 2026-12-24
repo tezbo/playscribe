@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync } from 'node:fs'
+import { mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { test } from 'node:test'
 import { openDb } from '../src/db.ts'
@@ -7,6 +7,8 @@ import { exportStatic } from '../src/export.ts'
 import { failingSources, healthSummary } from '../src/health.ts'
 import { runIngest, seedGames } from '../src/ingest/pipeline.ts'
 import { coverageProblems, feedProblems, releaseProblems } from '../src/quality.ts'
+import { extractNotes } from '../src/ingest/notes.ts'
+import { onlyRemovesSpoilerFlags } from '../src/store.ts'
 import { registry } from '../src/registry.ts'
 import { fakeFetch } from './helpers.ts'
 
@@ -177,39 +179,59 @@ test('data quality: a registry game with no cover art fails with its name; index
   assert.deepEqual(registryCoverProblems({ games: index.games.filter((g) => g.cover) }), [])
 })
 
-test('bug-168: a title date one day off the post\'s UTC day is dropped; same day, other gaps and non-trailing dates stay', async () => {
-  const { dropSkewedTitleDate: drop } = await import('../src/ingest/notes.ts')
+test('bug-168: a title date one day off the post\'s UTC day is restated as that day; same day, other gaps and sentences stay', async () => {
+  const { alignSkewedTitleDate: align } = await import('../src/ingest/notes.ts')
   const at = (d: string) => `${d}T04:42:46.000Z`
-  assert.equal(drop('Apex Legends: Latest Update 15 Dec 2026', at('2026-12-16')), 'Apex Legends: Latest Update', 'the reported Apex case')
-  assert.equal(drop('DIGGERGUN Patch - 10th December, 2025', at('2025-12-11')), 'DIGGERGUN Patch', 'ordinal and long month, dash removed')
-  assert.equal(drop('Patch Notes 14 Jul 2023', at('2023-07-13')), 'Patch Notes', 'the studio date one day AFTER the post also skews')
-  assert.equal(drop('Apex Legends: Latest Update - 14 Dec 2026', at('2026-12-14')), 'Apex Legends: Latest Update - 14 Dec 2026', 'same day agrees: untouched')
-  assert.equal(drop('Patch, 20th February, 2022', at('2023-02-20')), 'Patch, 20th February, 2022', 'a year off is a typo, not skew: untouched')
-  assert.equal(drop('PC Patch Notes - 28 Nov 2023', at('2023-12-05')), 'PC Patch Notes - 28 Nov 2023', 'a week off: untouched')
-  assert.equal(drop('New Hotfix Patch Notes | 23 Apr 2024', at('2024-04-24')), 'New Hotfix Patch Notes', 'a trailing pipe goes with the date')
-  assert.equal(drop('Social Media Update - W/B 17 Mar 2025', at('2025-03-18')), 'Social Media Update - W/B 17 Mar 2025', 'a week-beginning date is meaning, not a label')
-  assert.equal(drop('A minor update from 29 Jan, 2022', at('2022-01-30')), 'A minor update from 29 Jan, 2022', 'a date a sentence needs stays')
-  assert.equal(drop('15 Dec 2026 Hotfix', at('2026-12-16')), '15 Dec 2026 Hotfix', 'a leading date is not touched')
-  assert.equal(drop('15 Dec 2026', at('2026-12-16')), '15 Dec 2026', 'nothing left to show: untouched')
-  assert.equal(drop('Update 1.2 15 Dec 2026', null), 'Update 1.2 15 Dec 2026', 'no post date')
+  assert.equal(align('Apex Legends: Latest Update 15 Dec 2026', at('2026-12-16')), 'Apex Legends: Latest Update 16 Dec 2026', 'the reported Apex case')
+  assert.equal(align('DIGGERGUN Patch - 10th December, 2025', at('2025-12-11')), 'DIGGERGUN Patch - 11 Dec 2025', 'ordinal and long month')
+  assert.equal(align('Patch Notes 14 Jul 2023', '2023-07-13T15:00:00Z'), 'Patch Notes 13 Jul 2023', 'the studio date one day AFTER the post moves when the post is late in the UTC day (Asia/Pacific)')
+  assert.equal(align('Patch Notes 14 Jul 2023', '2023-07-13T10:00:00Z'), 'Patch Notes 14 Jul 2023', 'a title the day AFTER a morning-UTC post is no skew: untouched')
+  assert.equal(align('Update 1.2, 15 Dec 2026', '2026-12-16T12:00:00Z'), 'Update 1.2, 15 Dec 2026', 'a title the day BEFORE a midday-UTC post is no skew: untouched')
+  assert.equal(align('Apex Legends: Latest Update - 14 Dec 2026', at('2026-12-14')), 'Apex Legends: Latest Update - 14 Dec 2026', 'same day agrees: untouched')
+  assert.equal(align('Patch, 20th February, 2022', at('2023-02-20')), 'Patch, 20th February, 2022', 'a year off is a typo, not skew: untouched')
+  assert.equal(align('PC Patch Notes - 28 Nov 2023', at('2023-12-05')), 'PC Patch Notes - 28 Nov 2023', 'a week off: untouched')
+  assert.equal(align('New Hotfix Patch Notes | 23 Apr 2024', at('2024-04-24')), 'New Hotfix Patch Notes | 24 Apr 2024', 'the separator stays')
+  assert.equal(align('Social Media Update - W/B 17 Mar 2025', at('2025-03-18')), 'Social Media Update - W/B 17 Mar 2025', 'a week-beginning date is meaning, not a label')
+  assert.equal(align('A minor update from 29 Jan, 2022', at('2022-01-30')), 'A minor update from 29 Jan, 2022', 'a date a sentence needs stays')
+  assert.equal(align('15 Dec 2026 Hotfix', at('2026-12-16')), '15 Dec 2026 Hotfix', 'a leading date is not touched')
+  assert.equal(align('15 Dec 2026', at('2026-12-16')), '15 Dec 2026', 'no label to keep: untouched')
+  assert.equal(align('Update 1.2 15 Dec 2026', null), 'Update 1.2 15 Dec 2026', 'no post date')
+  // Month-end and year-end skews roll over correctly.
+  assert.equal(align('Hotfix 31 Dec 2025', at('2026-01-01')), 'Hotfix 1 Jan 2026')
 })
 
-test('bug-168: a skewed title date is dropped only while the shorter name stays unique within the game', async () => {
-  const { openDb } = await import('../src/db.ts')
-  const { listReleases, upsertRelease } = await import('../src/store.ts')
-  const db = openDb(':memory:')
-  db.prepare("INSERT INTO games (id, name, igdb_id, created_at) VALUES ('g1', 'G1', 1, '2026-12-01T00:00:00Z')").run()
-  const add = (versionKey: string, displayName: string, announcedAt: string) => upsertRelease(db, { gameId: 'g1', versionKey, displayName, kind: 'silent', kindBasis: 'inferred', announcedAt, notes: [], sourceId: 's' })
-  add('a', 'Latest Update 15 Dec 2026', '2026-12-16T04:00:00Z') // skewed, unique once cut
-  add('b', 'Patch Notes 14 Jul 2023', '2023-07-13T10:00:00Z') // skewed, and so is c: both cut to the same name
-  add('c', 'Patch Notes 20 Jul 2023', '2023-07-19T10:00:00Z')
-  add('d', 'Hotfix 1.2', '2026-12-10T10:00:00Z')
-  const names = Object.fromEntries(listReleases(db, ['g1']).map((r) => [r.id.split('@')[1], r.displayName]))
-  assert.equal(names.a, 'Latest Update')
-  assert.equal(names.b, 'Patch Notes 14 Jul 2023', 'two releases would both read "Patch Notes": both keep their dates')
-  assert.equal(names.c, 'Patch Notes 20 Jul 2023')
-  assert.equal(names.d, 'Hotfix 1.2')
-  const { getRelease } = await import('../src/store.ts')
-  assert.equal(getRelease(db, 'g1@a')?.displayName, 'Latest Update', 'a single read names the release as the list does')
-  assert.equal(getRelease(db, 'g1@b')?.displayName, 'Patch Notes 14 Jul 2023')
+test('bug-170: a popular-list game the feed onboarded (not hand-registered) with no release yet passes the coverage guard', () => {
+  const ids = JSON.parse(readFileSync(new URL('../scripts/ps5-coverage-top300.json', import.meta.url), 'utf8')).ids as number[]
+  assert.deepEqual(coverageProblems({ games: [{ id: 'auto-popular', igdbId: ids[0], releaseCount: 0 }] }), [])
+  assert.deepEqual(coverageProblems({ games: [{ id: 'auto-obscure', igdbId: 1, releaseCount: 0 }] }), ['auto-obscure: no release and no official site or patch-notes link'])
+})
+
+test('bug-212: a PS Plus lineup game the feed registered (plusLineup) with no release yet passes the coverage guard; the same entry without the mark does not', () => {
+  assert.deepEqual(coverageProblems({ games: [{ id: 'lineup', igdbId: 1, releaseCount: 0, plusLineup: true }] }), [])
+  assert.deepEqual(coverageProblems({ games: [{ id: 'lineup', igdbId: 1, releaseCount: 0 }] }), ['lineup: no release and no official site or patch-notes link'])
+})
+
+test('bug-188 (R-5): technical lines never blur, a long [spoiler] box stops blurring as a whole, named lines still blur', () => {
+  const flagged = (body: string) => extractNotes(body).flatMap((s) => s.items.filter((i) => i.spoiler).map((i) => i.text))
+  // B: after a definite warning, a heading-style, platform-prefixed or fault-only line is visible; a fix that names a quest or the end of the game is not.
+  const warn = '## Changes\nWarning: the following notes contain spoilers.\n- Performance & Stability\n- PC: Addressed various issues with the Benchmark tool.\n- Fixed hardlock when opening a locked door.\n- Misc. typo and text format fixes.\n- Addressed various issues that prevented quests from completing, including Home Sweet Home.\n- Fixed a soft lock in the final combat in the game.\n- Improved the hint for the puzzle in \u201CBon Voyage\u201D.\n- Fixed the controller vibrating in the Oldest House Fault.'
+  assert.deepEqual(flagged(warn), [
+    'Addressed various issues that prevented quests from completing, including Home Sweet Home.',
+    'Fixed a soft lock in the final combat in the game.',
+    'Improved the hint for the puzzle in \u201CBon Voyage\u201D.',
+    'Fixed the controller vibrating in the Oldest House Fault.',
+  ])
+  // A: a span of more than 5 lines is a collapse box; its plain lines show, its story, quoted and named lines still blur.
+  const box = '## Changes\n[spoiler]\n- Fixed a bug with the shield.\n- Increased damage required to break Weak Spot.\n- Fixed the boss dying twice.\n- Fixed the \u201CBon Voyage\u201D door.\n- Elite Grenadier now reloads faster.\n- Reduced fuel use.\n[/spoiler]'
+  assert.deepEqual(flagged(box), ['Increased damage required to break Weak Spot.', 'Fixed the boss dying twice.', 'Fixed the \u201CBon Voyage\u201D door.', 'Elite Grenadier now reloads faster.'])
+  // A short span (5 lines or fewer) is a real spoiler: nothing unblurred except a technical line.
+  assert.equal(flagged('## Changes\n[spoiler]\n- Fixed a bug with the shield.\n- Reduced fuel use.\n[/spoiler]').length, 2)
+})
+
+test('bug-188: a re-read that only removes spoiler flags replaces the stored notes; one that changes a word does not', () => {
+  const it = (text: string, spoiler?: boolean) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const, ...(spoiler ? { spoiler } : {}) })
+  const old = [{ title: 'Changes', items: [it('Fixed hardlock', true), it('Fixed the boss', true)] }]
+  assert.equal(onlyRemovesSpoilerFlags(old, [{ title: 'Changes', items: [it('Fixed hardlock'), it('Fixed the boss', true)] }]), true)
+  assert.equal(onlyRemovesSpoilerFlags(old, [{ title: 'Changes', items: [it('Fixed a hardlock'), it('Fixed the boss', true)] }]), false)
+  assert.equal(onlyRemovesSpoilerFlags(old, old), false)
 })

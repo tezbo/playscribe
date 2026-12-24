@@ -103,9 +103,9 @@ struct FrontCoverPage: View {
     @AppStorage(CoverMotion.key) private var stored: CoverMotion = CoverMotion.defaultMode
     @AppStorage(YouTubeController.autoplayKey) private var autoplay = false
     var card: DeckCard
-    /// Leading room kept clear for the leaves, and trailing room for the rail at accessibility sizes (the plate never
-    /// sits under the rail, Iris condition 5).
-    var leadingInset: CGFloat = 0
+    /// Room kept under the lockup for the dots row (bug-182: one horizontal row in every pose, no vertical column), and trailing
+    /// room for the rail at accessibility sizes (the plate never sits under the rail, Iris condition 5).
+    var bottomRoom: CGFloat = 0
     var railInset: CGFloat = 0
     /// The cover's own safe area: the page is drawn under it, the plate is kept inside it.
     var safeArea: EdgeInsets = EdgeInsets()
@@ -138,10 +138,10 @@ struct FrontCoverPage: View {
                 }
                 if !solid { fade }
                 captionBlock
-                .padding(.leading, 20 + leadingInset + safeArea.leading)
+                .padding(.leading, 20 + safeArea.leading)
                 .padding(.trailing, (typeSize.isAccessibilitySize ? 20 + railInset : 20) + safeArea.trailing)
                 .padding(.top, solid ? 20 : 0)
-                .padding(.bottom, 28 + safeArea.bottom)
+                .padding(.bottom, 28 + bottomRoom + safeArea.bottom)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 // Increase Contrast / Reduce Transparency: a solid scrim behind the plate, not a fade (as the deck cards).
                 .background { if solid { PlayscribeColor.ink950.opacity(0.92) } }
@@ -196,7 +196,7 @@ struct FrontCoverPage: View {
     private var plateRoom: CGFloat? {
         guard pageHeight > 0 else { return nil }
         let top = safeArea.top + 8
-        let bottom = 28 + safeArea.bottom
+        let bottom = 28 + bottomRoom + safeArea.bottom
         return max(120, pageHeight - top - bottom)
     }
 
@@ -403,18 +403,19 @@ struct FrontCoverPlate: View {
 
     /// "Out on PS5" (ember text), the PS5 version chip when there is one, and the change count. The version is always the PS5 one: the deck holds
     /// only releases live on PS5, and `versionChip` comes from the PS5 release's own name.
-    static func chips(_ card: DeckCard) -> [(text: String, live: Bool)] {
+    static func chips(_ card: DeckCard, now: Date = .now) -> [(text: String, live: Bool)] {
         var list: [(text: String, live: Bool)] = []
         if let r = card.release {
             // "Out on PS5", then the PS5 version as its own chip, only when the PS5 row has one (Card B, no dot separators).
-            list.append((PS5StatusLines.liveWords(r), true))   // "Likely on PS5" when assumed (bug-152)
+            // "Likely on PS5" when assumed (bug-152); "Out on PC" or "Announced", not ember, once 30 days old (bug-167).
+            list.append((PS5StatusLines.liveWords(r, now: now), r.staleLikely(now: now) == nil))
             // A build-list number says "Reported as 01.006.000" (Iris on #619); an official one stays bare.
             if let v = PS5StatusLines.buildChip(r) { list.append((v, false)) }
             // The day is in the eyebrow (Iris, 19 Nov).
             let n = r.noteCount
             if n > 0 { list.append((n == 1 ? "1 change" : "\(n) changes", false)) }
-        } else if let d = card.date {
-            list.append(("Released " + AppModel.tileDay(d), false))
+        } else if let w = card.noReleaseWhen {
+            list.append((w, false))
         }
         return list
     }
@@ -492,6 +493,11 @@ struct FrontCover: View {
     /// no inset where the cover runs under the bars).
     var safeAreaOverride: EdgeInsets?
     @State private var current: String?
+    /// The page under the finger when a swipe began, and whether its tick has played (bug-180).
+    @State private var swipeStart: String?
+    @State private var swipeFired = false
+    @Environment(\.dynamicTypeSize) private var typeSize
+    private var more: Int { model.latestDeckOverflow }
 
     var body: some View {
         let shown = Array(cards.prefix(AppModel.deckLimit))
@@ -501,7 +507,7 @@ struct FrontCover: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 LazyHStack(spacing: 0) {
                     ForEach(shown) { card in
-                        FrontCoverPage(card: card, leadingInset: shown.count > 1 ? 28 : 0, railInset: railWidth,
+                        FrontCoverPage(card: card, bottomRoom: shown.count > 1 ? CoverLeaves.rowRoom + (typeSize.isAccessibilitySize && more > 0 ? CoverMoreChip.axRowHeight : 0) : 0, railInset: railWidth,
                                        safeArea: safeAreaOverride ?? g.safeAreaInsets, lead: card.id == shown.first?.id)
                             .frame(width: g.size.width, height: g.size.height)
                             .id(card.id)
@@ -511,15 +517,50 @@ struct FrontCover: View {
             }
             .scrollTargetBehavior(.paging)
             .scrollPosition(id: $current)
-        }
-        .onAppear { if current == nil { current = model.deckSelection.flatMap { id in shown.first { $0.id == id }?.id } ?? shown.first?.id } }
-        .onChange(of: current) { _, new in model.deckSelection = new }
-        .overlay(alignment: .leading) {
-            if shown.count > 1 {
-                CoverLeaves(cards: shown, current: current ?? shown.first?.id, backed: TrailerLoopState.shared.playing) { id in
-                    withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .snappy) { current = id }
+            // Haptics as the deck's (bug-180): the player's own swipe ticks once when it lands on another page.
+            .onScrollPhaseChange { old, phase in
+                if phase == .tracking || phase == .interacting, HapticThrottle.swipeBegins(oldIsIdle: old == .idle, oldIsMoving: old == .decelerating || old == .animating) {
+                    swipeStart = current; swipeFired = false
+                }
+                if phase == .idle {
+                    if HapticThrottle.swipeShouldFire(from: swipeStart, on: current, alreadyFired: swipeFired) { Haptics.cardSettled() }
+                    swipeStart = nil; swipeFired = false
                 }
             }
+            // The dots: one horizontal row along the foot, 8 pt under the lockup, centred (bug-182, Iris).
+            .overlay(alignment: .bottom) {
+                if shown.count > 1 {
+                    let dots = CoverLeaves(cards: shown, current: current ?? shown.first?.id, backed: TrailerLoopState.shared.playing) { id in
+                        withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .snappy) { current = id }
+                    }
+                    // The dots centred, the "+N more updates" chip trailing; at accessibility sizes the chip takes its own row under the dots (bug-183).
+                    Group {
+                        if typeSize.isAccessibilitySize, more > 0 {
+                            VStack(alignment: .trailing, spacing: 0) { dots.frame(maxWidth: .infinity); CoverMoreChip(count: more) }
+                        } else {
+                            // Dots centred, chip at the trailing edge, as Open landscape (Nadia, bug-208). A hidden twin of the chip on the leading
+                            // side keeps the dots centred; where the row is too narrow for both (Closed portrait), the dots start at the lockup's edge
+                            // instead, so the third dot never runs into "+N" (Terry, beta 7). Centred only with 24 pt clear on each side (Iris).
+                            ViewThatFits(in: .horizontal) {
+                                if more > 0 {
+                                    HStack(spacing: 24) { CoverMoreChip(count: more).hidden().accessibilityHidden(true); dots.frame(maxWidth: .infinity); CoverMoreChip(count: more) }
+                                }
+                                HStack(spacing: 8) { dots.padding(.leading, -12); Spacer(minLength: 0); if more > 0 { CoverMoreChip(count: more) } }
+                            }
+                        }
+                    }
+                    // The rail is the caller's overlay down the trailing edge: the row stops short of it, so the chip is never under it.
+                    .padding(.leading, 20)
+                    .padding(.trailing, 20 + railWidth + (safeAreaOverride ?? g.safeAreaInsets).trailing)
+                    .padding(.bottom, (safeAreaOverride ?? g.safeAreaInsets).bottom + 4)
+                }
+            }
+        }
+        .onAppear { if current == nil { current = model.deckSelection.flatMap { id in shown.first { $0.id == id }?.id } ?? shown.first?.id } }
+        .onChange(of: current) { _, new in
+            model.deckSelection = new
+            // The page changed under the player's own swipe: tick now, not only once the scroll has gone idle.
+            if HapticThrottle.swipeShouldFire(from: swipeStart, on: new, alreadyFired: swipeFired) { swipeFired = true; Haptics.cardSettled() }
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(shown.count > 1
@@ -527,23 +568,25 @@ struct FrontCover: View {
     }
 }
 
-/// The cover's page indicator, stood on its leading edge: PageEdge's dots turned upright (Iris, after #616: the cover kept
-/// the old amber bar). 6 pt dots 10 pt apart, the current one in ember, every other one the deck's dark unlit grey (unread is
-/// carried by the "New update" label and VoiceOver; mixed white and grey read as random, Iris on #616). View only, as the deck's: the
-/// pages swipe, and VoiceOver reads one adjustable element ("Update 2 of 5") that steps one page.
+/// The cover's page indicator: PageEdge's dots in one horizontal row along the cover's foot, as every deck draws them (bug-182,
+/// Iris: the vertical column of #616 is gone). 6 pt dots 10 pt apart, the current one in ember, every other one the deck's dark unlit
+/// grey (unread is carried by the "New update" label and VoiceOver; mixed white and grey read as random, Iris on #616). View only, as the
+/// deck's: the pages swipe, and VoiceOver reads one adjustable element ("Update 2 of 5") that steps one page.
 struct CoverLeaves: View {
     var cards: [DeckCard]
     var current: String?
-    /// Over a trailer loop the footage can be bright (Iris, #584: the marks fell to 2:1), so the column gets a dark capsule
+    /// Over a trailer loop the footage can be bright (Iris, #584: the marks fell to 2:1), so the row gets a dark capsule
     /// that keeps every mark at 3:1 or better (WCAG 1.4.11). Still and Key-art motion keep the bare marks over the shade.
     var backed = false
     var select: (String) -> Void
     /// The deck's unlit dot in dark (#47434C); the cover is always dark.
     static let unlit = UIColor(hex: 0x47434C)
+    /// The room the row takes under the lockup: the lockup keeps 8 pt clear of the row's 44 pt height plus its 4 pt lift.
+    static let rowRoom: CGFloat = 28
 
     var body: some View {
         let lit = PageEdge.lit(cards: cards, current: current, visible: 1)
-        VStack(spacing: PageEdge.gap) {
+        HStack(spacing: PageEdge.gap) {
             ForEach(Array(cards.enumerated()), id: \.element.id) { index, card in
                 Circle()
                     .fill(lit.contains(index) ? PlayscribeColor.onDarkAccent : Color(Self.unlit))
@@ -551,19 +594,19 @@ struct CoverLeaves: View {
                     .shadow(color: .black.opacity(0.6), radius: 2)
             }
         }
-        .padding(.vertical, 12)
-        .frame(width: 44)
-        // The VoiceOver element is the 44 pt column, not the dots' bounds (the deck indicator's #588 audit finding).
-        .contentShape(.accessibility, Rectangle())
+        .padding(.horizontal, 12)
+        .padding(.vertical, 7)
         .background {
             if backed {
                 // The ink label on art (Iris, over-art-materials): 75%, as every label over art.
                 Color.clear.artLabel(in: Capsule())
-                    .padding(.horizontal, 12)
                     .transition(.opacity)
             }
         }
         .animation(.easeInOut(duration: 0.4), value: backed)
+        .frame(minWidth: 44, minHeight: 44)
+        // The VoiceOver element is the 44 pt row, not the dots' bounds (the deck indicator's #588 audit finding).
+        .contentShape(.accessibility, Rectangle())
         .allowsHitTesting(false)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(PageEdge.label)
@@ -573,6 +616,32 @@ struct CoverLeaves: View {
             let delta = direction == .increment ? 1 : direction == .decrement ? -1 : 0
             if delta != 0, let id = PageEdge.step(cards: cards, current: current, visible: 1, by: delta) { select(id) }
         }
+    }
+}
+
+/// The cover's "+N more updates" chip (bug-183): on the dark foot, so the on-dark set; opens the Updates list as the deck's chip does.
+struct CoverMoreChip: View {
+    @Environment(AppModel.self) private var model
+    var count: Int
+    static let rowHeight: CGFloat = 44
+    /// At accessibility sizes the chip wraps to two lines on its own row (about 75 pt at AX5): the lockup leaves room for both, so the dots
+    /// never ride up over "Playscribe" (Closed portrait AX5, bug-208 still).
+    static let axRowHeight: CGFloat = 88
+
+    var body: some View {
+        Button { model.nav.tab = .updates } label: {
+            HStack(spacing: 4) {
+                Text("+\(count) more updates").multilineTextAlignment(.trailing)
+                Image(systemName: "chevron.right").accessibilityHidden(true)
+            }
+            .font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeColor.onDarkAccent)
+            .frame(minHeight: Self.rowHeight)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .tappableFrame()
+        .accessibilityLabel("\(count) more updates, opens the Updates list")
+        .accessibilityIdentifier("coverMoreChip")
     }
 }
 
