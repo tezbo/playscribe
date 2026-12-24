@@ -377,6 +377,20 @@ struct AddGameSheet: View {
                         if let first = results.first?.id { withAnimation(Motion.moving(.snappy)) { proxy.scrollTo(first, anchor: .top) } }
                     }
             }
+        } else if typeSize.isAccessibilitySize && duo.pose != .tabletop {
+            // bug-218 (Jun, beta 8, Closed AX5: after a pick the sheet returned to its top and "Add 1 game" sat over the search box, the
+            // picked game out of view). A pick brings the search row to the top of what is left above the bar, so the box and the
+            // results under it show and a second game can be typed at once. Not at standard sizes, whose layout is unchanged.
+            ScrollViewReader { proxy in
+                listCore
+                    .onChange(of: pickOrder.count) { old, new in
+                        guard new > old else { return }
+                        Task { @MainActor in
+                            try? await Task.sleep(for: .milliseconds(350))   // after the bar has laid out and the keyboard has gone
+                            withAnimation(Motion.moving(.snappy)) { proxy.scrollTo(Self.searchRowID, anchor: .top) }
+                        }
+                    }
+            }
         } else {
             listCore
         }
@@ -587,7 +601,10 @@ struct AddGameSheet: View {
                             }
                             .keepsKeyboardOnTap()   // a tap in this row's padding while typing must not dismiss the keyboard it just asked for
                             .listRowInsets(EdgeInsets())
+                            .id(Self.searchRowID)
     }
+
+    static let searchRowID = "addSearchRow"
 
     private var customForm: some View {
         Form {
