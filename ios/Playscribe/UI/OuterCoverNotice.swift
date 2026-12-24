@@ -13,6 +13,12 @@ enum OuterCoverNoticeCopy {
     ]
     static let turnOn = "Turn on the outer cover"
     static let notNow = "Not now"
+    // The camera was refused (Ezra's finals, 24 Dec): two short lines, then Open Settings and Not now. The switch stays off.
+    static let deniedLines = [
+        "The outer cover needs the camera, which is off for Playscribe.",
+        "You can allow it in Settings. Nothing is recorded or uploaded.",
+    ]
+    static let openSettings = "Open Settings"
 }
 
 /// Where the notice was opened from. The tour's ends with it; Settings' leaves the person in Settings.
@@ -29,34 +35,53 @@ extension AppModel {
     /// (the words for that state are Ezra's to write; none are invented here).
     func acceptOuterNotice() {
         data.outerNoticeAccepted = true
+        let source = outerNotice
+        if AVCaptureDevice.authorizationStatus(for: .video) == .denied { outerNoticeDenied = true; return }
         outerNotice = nil
         UserDefaults.standard.set(true, forKey: ReadingCamera.key)
         guard AVCaptureDevice.authorizationStatus(for: .video) != .authorized else { return }
         Task {
-            if !(await AVCaptureDevice.requestAccess(for: .video)) { UserDefaults.standard.set(false, forKey: ReadingCamera.key) }
+            if !(await AVCaptureDevice.requestAccess(for: .video)) {
+                UserDefaults.standard.set(false, forKey: ReadingCamera.key)
+                outerNotice = source
+                outerNoticeDenied = true
+            }
         }
     }
 
+    /// "Open Settings" on the refused-camera notice: iOS Settings, where the camera can be allowed. The switch stays off.
+    func openCameraSettings() {
+        outerNotice = nil; outerNoticeDenied = false
+        if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+    }
+
     /// "Not now", a swipe down or the VoiceOver escape gesture: the switch stays off.
-    func dismissOuterNotice() { outerNotice = nil }
+    func dismissOuterNotice() { outerNotice = nil; outerNoticeDenied = false }
 }
 
 /// The heading and the three lines, three separate paragraphs, no bullets and no icon that suggests a warning.
 struct OuterCoverNoticeText: View {
     var heading = true
     var onStage = false
+    var denied = false
     private var primary: Color { onStage ? .white : PlayscribeRole.textPrimary }
     private var secondary: Color { onStage ? .white.opacity(0.85) : PlayscribeRole.textSecondary }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            if heading {
+            if denied {
+                ForEach(OuterCoverNoticeCopy.deniedLines, id: \.self) { line in
+                    Text(line).font(PlayscribeFont.body).foregroundStyle(primary).fixedSize(horizontal: false, vertical: true)
+                }
+            } else if heading {
                 Text(OuterCoverNoticeCopy.heading).font(PlayscribeFont.title3.weight(.bold)).foregroundStyle(primary)
                     .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
             }
-            ForEach(OuterCoverNoticeCopy.lines, id: \.self) { line in
-                Text(line).font(PlayscribeFont.body).foregroundStyle(heading ? primary : secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+            if !denied {
+                ForEach(OuterCoverNoticeCopy.lines, id: \.self) { line in
+                    Text(line).font(PlayscribeFont.body).foregroundStyle(heading ? primary : secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -67,8 +92,8 @@ struct OuterCoverNoticeButtons: View {
     @Environment(AppModel.self) private var model
     var body: some View {
         VStack(spacing: 8) {
-            Button { model.acceptOuterNotice() } label: {
-                Text(OuterCoverNoticeCopy.turnOn).multilineTextAlignment(.center)
+            Button { if model.outerNoticeDenied { model.openCameraSettings() } else { model.acceptOuterNotice() } } label: {
+                Text(model.outerNoticeDenied ? OuterCoverNoticeCopy.openSettings : OuterCoverNoticeCopy.turnOn).multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, minHeight: 44)
             }
             .buttonStyle(.borderedProminent).buttonBorderShape(.roundedRectangle(radius: 14))
@@ -122,7 +147,7 @@ struct OuterCoverNoticePanel: View {
     }
 
     private var scrollText: some View {
-        ScrollView { OuterCoverNoticeText().padding(.bottom, 8) }.scrollIndicators(.hidden)
+        ScrollView { OuterCoverNoticeText(denied: model.outerNoticeDenied).padding(.bottom, 8) }.scrollIndicators(.hidden)
     }
 
     private func card<C: View>(_ content: C) -> some View {
@@ -173,7 +198,7 @@ struct OuterCoverNoticePanel: View {
             VStack(spacing: 0) {
                 ZStack(alignment: .bottomLeading) {
                     LinearGradient(colors: [.black.opacity(0.55), .black.opacity(0.85)], startPoint: .top, endPoint: .bottom)
-                    ScrollView { OuterCoverNoticeText(onStage: true).padding(20) }.scrollIndicators(.hidden)
+                    ScrollView { OuterCoverNoticeText(onStage: true, denied: model.outerNoticeDenied).padding(20) }.scrollIndicators(.hidden)
                         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                 }
                 .frame(height: fold.minY)

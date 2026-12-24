@@ -121,6 +121,7 @@ struct TourGamesTests {
             "It needs the camera to keep the cover on. Nothing is recorded or uploaded.",
             "Keeping the camera on uses battery and can warm the device.",
         ])
+        #expect(OuterCoverNoticeCopy.deniedLines == ["The outer cover needs the camera, which is off for Playscribe.", "You can allow it in Settings. Nothing is recorded or uploaded."])
         #expect(OuterCoverNoticeCopy.turnOn == "Turn on the outer cover" && OuterCoverNoticeCopy.notNow == "Not now")
         let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "tourOuter-\(UUID().uuidString).json"))
         UserDefaults.standard.set(false, forKey: ReadingCamera.key)

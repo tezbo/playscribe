@@ -360,6 +360,8 @@ final class AppModel {
     var poseTip: PoseTip?
     /// s-tour-b-05: the outer cover notice sheet, and where it was opened from (nil: closed).
     var outerNotice: OuterNoticeSource?
+    /// s-tour-b-05: the camera was refused, so the notice reads Ezra's refused-camera words instead (the switch is off).
+    var outerNoticeDenied = false
     /// QA (INTERNAL, `tour/pick/selected`): how many tiles start picked, for the "Add N games" stills.
     var qaTourPicked = 0
     /// The tab content's safe-area insets, from the Library (bug-081): says whether the tab bar runs along the bottom or the side.
@@ -1652,7 +1654,7 @@ final class AppModel {
             // s-tour-b-01: `tour/pick[/selected]` (`/empty` leaves the Library empty): the pick-games screen, with none picked or two.
             case "pick": startTour(); if parts.contains("selected") { qaTourPicked = 2 }
             // s-tour-b-05: `tour/outer` shows the outer cover notice, as the tour's last step does.
-            case "outer": outerNotice = .tour
+            case "outer": outerNotice = .tour; outerNoticeDenied = parts.contains("denied")   // `tour/outer/denied`: the refused-camera words
             // s-tour-b-04: `tour/pose/<prompt|book|tabletop>` holds that pose prompt or tip on screen (fold the device to its pose).
             case "pose":
                 switch parts.dropFirst().first {
