@@ -57,4 +57,15 @@ struct TourGamesTests {
         #expect(AppModel.firstTourRelease([release("new", daysAgo: 1, notes: false), release("old", daysAgo: 30, notes: true)]) == nil)
         #expect(AppModel.firstTourRelease([release("pc", daysAgo: 0, notes: true, ps5: false)]) == nil)
     }
+
+    /// s-tour-b-03: "Not now" ends the in-context alerts card for the whole tour, and leaving the page clears it.
+    @Test func notNowEndsTheAlertsCardAndBackClearsIt() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "tourAlerts-\(UUID().uuidString).json"))
+        m.tourAlertsRelease = "r1"
+        m.endTourAlerts()
+        #expect(m.tourAlertsRelease == nil)
+        m.tourAlertsRelease = "r1"; m.tourTipRelease = "r1"
+        m.tourBackInLibrary()
+        #expect(m.tourAlertsRelease == nil && m.tourTipRelease == nil)
+    }
 }

@@ -43,6 +43,7 @@ extension AppModel {
             openRelease(gameID: g.id, releaseID: r.id)
             tourTipRelease = r.id
             tourResumeUpdates = true
+            offerTourAlerts(r.id)
             return
         }
         if tourOpening { tourStep = .openGame }
@@ -57,9 +58,29 @@ extension AppModel {
     /// The tip ends: on Got it, on a scroll of 44 pt, after 12 s, or when the person leaves the page.
     func endTourTip() { tourTipRelease = nil }
 
+    /// s-tour-b-03: the alerts card goes with the tip, only while the system has not been asked yet; already on or denied, no card.
+    func offerTourAlerts(_ releaseID: String) {
+        tourAlertsOn = false
+        tourAlertsRelease = NotificationService.shared.authorization == .notDetermined ? releaseID : nil
+    }
+
+    /// "Not now", or the card's end: the tour never asks again.
+    func endTourAlerts() { tourAlertsRelease = nil; tourAlertsOn = false }
+
+    /// "Turn on alerts": the system prompt. Allowed shows the confirmation for 3 s; denied keeps the card with the Settings link.
+    func turnOnTourAlerts() async {
+        alertsAnsweredThisSession = true
+        if await NotificationService.shared.requestAuthorization() {
+            tourAlertsOn = true
+            try? await Task.sleep(for: .seconds(3))
+            endTourAlerts()
+        }
+    }
+
     /// Back in the Library after the first update: the tour goes on at the step that follows.
     func tourBackInLibrary() {
         tourTipRelease = nil
+        endTourAlerts()
         guard tourResumeUpdates else { return }
         tourResumeUpdates = false
         if tourStep == nil && !tourPicking && !tourWelcome { tourStep = .updates }
@@ -87,6 +108,7 @@ extension AppModel {
         tourPicking = false
         tourOpening = false
         tourTipRelease = nil
+        endTourAlerts()
         tourResumeUpdates = false
         tourStep = nil
         data.tourDone = true
@@ -108,7 +130,7 @@ extension AppModel {
     /// bug-077: while the tour runs (its welcome card or any step), the empty Library's game row offers only games whose newest
     /// PS5 update has notes, so the first game a new player opens reads well (Jun's blind playtest: GTA V opened on an update
     /// with no notes). Outside the tour the Popular strip is unfiltered: any game can still be found and added (Nadia).
-    var tourActive: Bool { tourWelcome || tourStep != nil || tourPicking || tourOpening || tourTipRelease != nil }
+    var tourActive: Bool { tourWelcome || tourStep != nil || tourPicking || tourOpening || tourTipRelease != nil || tourAlertsRelease != nil }
 
     /// The tour's row: Popular on PS5 in its own order, keeping the games whose newest PS5 update the app has, from the feed or
     /// the bundled data, has a notes body. A game with no update the app knows of is skipped, as is one only listed by IGDB.

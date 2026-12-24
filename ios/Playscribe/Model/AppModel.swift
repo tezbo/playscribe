@@ -349,6 +349,9 @@ final class AppModel {
     var tourTipRelease: String?
     /// s-tour-b-02: the tour goes on once the person is back in the Library (Back from the page).
     var tourResumeUpdates = false
+    /// s-tour-b-03: the release whose page carries the in-context alerts card (nil: none), and whether the person just turned alerts on.
+    var tourAlertsRelease: String?
+    var tourAlertsOn = false
     /// QA (INTERNAL, `tour/pick/selected`): how many tiles start picked, for the "Add N games" stills.
     var qaTourPicked = 0
     /// The tab content's safe-area insets, from the Library (bug-081): says whether the tab bar runs along the bottom or the side.
@@ -1644,7 +1647,7 @@ final class AppModel {
             // notes by default), read, with the tip under its status block.
             case "first":
                 let id = parts.count > 1 ? parts[1] : (data.collection.first { Self.newestPS5HasNotes(releases($0.gameID)) }?.gameID ?? "")
-                if let r = Self.firstTourRelease(releases(id)) { openRelease(gameID: id, releaseID: r.id); tourTipRelease = r.id; tourResumeUpdates = true }
+                if let r = Self.firstTourRelease(releases(id)) { openRelease(gameID: id, releaseID: r.id); tourTipRelease = r.id; tourResumeUpdates = true; offerTourAlerts(r.id) }
             default: startTour(picking: false)
             }
         case "demo": resetDemo()

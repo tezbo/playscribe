@@ -431,6 +431,7 @@ struct ReleasePage: View {
             .dynamicTypeSize(...(duo.pose == .tabletop ? DynamicTypeSize.accessibility3 : DynamicTypeSize.accessibility5))
             // s-tour-b-02: the intro tour's one tip, under the status block and above what changed, only on the update it opened.
             TourFirstUpdateCard(releaseID: r.id)
+            TourAlertsCard(releaseID: r.id, gameName: model.game(r.gameID)?.name ?? "this game")
             ForYouCard(release: r)
             if r.notes.contains(where: { $0.items.contains { $0.spoiler == true } }) {
                 SpoilerLine(gameID: r.gameID)

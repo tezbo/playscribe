@@ -57,3 +57,91 @@ struct TourFirstUpdateCard: View {
         }
     }
 }
+
+/// s-tour-b-03: the intro tour asks about alerts once, in context, under the tip and above "What changed" (N-1 look). Only while the
+/// system has not been asked; "Not now" ends it for the whole tour.
+enum TourAlertsCopy {
+    static let headline = "Want to know first next time?"
+    static func line(_ game: String) -> String { "Playscribe can alert you when \(game) updates on PS5, and again when its patch notes are added." }
+    static let turnOn = "Turn on alerts"
+    static let turnOnHint = "Asks for permission to send alerts"
+    static let notNow = "Not now"
+    static let on = "Alerts are on for your games."
+    static let denied = "Turn notifications on in Settings."
+    static let openSettings = "Open Settings"
+}
+
+struct TourAlertsCard: View {
+    let releaseID: String
+    let gameName: String
+    @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var denied: Bool { NotificationService.shared.authorization == .denied }
+
+    var body: some View {
+        if model.tourAlertsRelease == releaseID { card }
+    }
+
+    private var card: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if model.tourAlertsOn {
+                Text(TourAlertsCopy.on)
+                    .font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Text(TourAlertsCopy.headline).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+                Text(denied ? TourAlertsCopy.denied : TourAlertsCopy.line(gameName.gluingTrailingNumeral))
+                    .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                if typeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: 12) { buttons }.padding(.top, 6)
+                } else {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 12) { buttons }
+                        VStack(alignment: .leading, spacing: 8) { buttons }
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .background(PlayscribeRole.chipFill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("tourAlertsCard")
+        .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.96)))
+    }
+
+    @ViewBuilder private var buttons: some View {
+        Button {
+            if denied {
+                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                model.endTourAlerts()
+            } else {
+                Task { await model.turnOnTourAlerts() }
+            }
+        } label: {
+            Text(denied ? TourAlertsCopy.openSettings : TourAlertsCopy.turnOn).multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true).frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil)
+        }
+        .buttonStyle(.borderedProminent).buttonBorderShape(typeSize.isAccessibilitySize ? .roundedRectangle(radius: 14) : .capsule)
+        .foregroundStyle(PlayscribeRole.onAction)
+        .accessibilityHint(TourAlertsCopy.turnOnHint)
+        .accessibilityIdentifier("tourAlertsTurnOn")
+        .hitTarget()
+        .tappableFrame()
+        Button {
+            withAnimation(reduceMotion ? .easeOut(duration: 0.2) : .smooth) { model.endTourAlerts() }
+        } label: {
+            Text(TourAlertsCopy.notNow).multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true).frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil)
+        }
+        .buttonStyle(.bordered).buttonBorderShape(typeSize.isAccessibilitySize ? .roundedRectangle(radius: 14) : .capsule)
+        .controlBorder(.outlinedButton, in: RoundedRectangle(cornerRadius: typeSize.isAccessibilitySize ? 14 : 999, style: .continuous))
+        .accessibilityIdentifier("tourAlertsNotNow")
+        .hitTarget()
+        .tappableFrame()
+    }
+}
