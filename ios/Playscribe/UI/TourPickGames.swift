@@ -198,7 +198,7 @@ struct TourPickGames: View {
         }
         .padding(.horizontal, 12).frame(minHeight: 44)
         .background(PlayscribeRole.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(PlayscribeColor.vellum300.opacity(0.25), lineWidth: 1))
+        .controlBorder(.searchField, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
     private func grid(width: CGFloat) -> some View {
