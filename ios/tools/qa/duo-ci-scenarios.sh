@@ -539,6 +539,21 @@ beta7) # bug-195/196/197 (beta 6): GTA VI News (no headlines: honest line, tab k
   launch -qaRoute gamepage/efootball-2024; sleep 10; fold 90 landscape-left; sleep 6; snap beta7 5-efootball2024-book
   fold 180 landscape-left; sleep 6; snap beta7 6-efootball2024-open
   ;;
+reel) # s-11b (Iris, 24 Dec): the world reel on the Tabletop comeback stage: std and AX5, light and dark, one frame mid-crossfade
+  # (-qaMotionTime 6.6: still 1 at 50% over still 0), one still under Reduce Motion; Closed and Book unchanged (no reel outside Tabletop).
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
+    for ap in light dark; do
+      launch -qaRoute comeback/dawnwalker/bug -qaAppearance $ap -qaMotionTime 2; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 6
+      snap reel 1-tabletop-$tag-$ap-hold
+    done
+  done
+  xcrun simctl ui "$UDID" content_size large
+  launch -qaRoute comeback/dawnwalker/bug -qaMotionTime 6.6; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 6; snap reel 2-tabletop-std-midfade
+  launch -qaRoute comeback/dawnwalker/bug -qaReduceMotion YES; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 8; snap reel 3-tabletop-std-reducemotion
+  launch -qaRoute comeback/dawnwalker/bug; sleep 4; snap reel 4-closed-std
+  launch -qaRoute comeback/dawnwalker/bug; fold 90 landscape-left; sleep 4; snap reel 5-book-std
+  fold 0 portrait ;;
 honestfix) # bug-165 (Iris on #1038): CoD MW4's hero chip says "Can’t get PS5 updates" like its tile; the tile caption shown scrolled; the bell's line as primary text in a popover; plus the search row; Closed std and AX5
   for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
     honestsearch_one $c $n

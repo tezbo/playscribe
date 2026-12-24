@@ -65,3 +65,9 @@ Terry: Scene 2 of the mock-up is the target: the trailer loop with the game titl
   the feed has no `coverLoop` and does not override bundled games. The Steam URL can change; then the cover falls back to the still.
 - On a real Duo this shows during Scan with camera (TestFlight, #1014; Terry saw the Astro Bot cover outside on 18 Dec). Reading has no
   capture session, so it does not appear while reading. Never fake a session.
+
+## Real-Duo results for the reading camera test (beta 6 and beta 8)
+
+- 19 Dec 2026 (beta 6): on the product owner's own iPhone Duo, the cover showed on the outer display while reading with both TestFlight test switches on ("Keep the outer cover on while reading" and "Show the camera preview"). With the preview hidden, the Outer display check read Cause C: camera kind offered, cover drawn, external kind never offered.
+- 21 Dec 2026: the same Duo shows the cover while reading with the preview hidden (the 2 pt preview).
+- It works only because a capture session runs underneath (the camera accessory). It stays TestFlight-only, and the route needs rethinking before any App Store submission (s-08).

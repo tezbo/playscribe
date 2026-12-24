@@ -1,0 +1,126 @@
+import SwiftUI
+
+/// s-11b (0.8 Companion, Iris's rule 24 Dec): in Tabletop the comeback page's stage plays the game's stills back, slow and silent,
+/// above what changed. Each still holds 6 s with a 3% drift, then a 1.2 s crossfade. It shows only with 5 or more stills; under
+/// Reduce Motion or Low Power the still the player last saw stays fixed; it pauses off screen and in the background and resumes
+/// on the still last seen. A caption shows only a real gallery title. View only (G-4): nothing on the stage is tappable.
+nonisolated enum WorldReel {
+    static let hold = 6.0
+    static let fade = 1.2
+    static let drift = 0.03
+    static let minimum = 5
+    static var cycle: Double { hold + fade }
+
+    /// Titles that name the picture type, not what it shows (Iris): no caption for these.
+    static let genericTitles: Set<String> = ["key art", "cover", "screenshot", "artwork", "wallpaper"]
+
+    /// The bundled stills of a gallery, in its order, each picture once.
+    static func stills(_ items: [GalleryItem]) -> [GalleryItem] {
+        var seen = Set<String>()
+        return items.filter { $0.kind == .artwork && !$0.asset.isEmpty && seen.insert($0.asset).inserted }
+    }
+
+    static func caption(_ title: String) -> String? {
+        let t = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        return t.isEmpty || genericTitles.contains(t.lowercased()) ? nil : t
+    }
+
+    struct Frame: Equatable {
+        var current: Int
+        var next: Int
+        /// 0 while the current still holds, rising to 1 over the crossfade.
+        var mix: Double
+        /// The current still's drift scale, 1 to 1.03 over its hold.
+        var scale: Double
+    }
+
+    /// Where the reel is `t` seconds after it started on still `start`.
+    static func frame(at t: Double, count: Int, start: Int) -> Frame {
+        guard count > 0 else { return Frame(current: 0, next: 0, mix: 0, scale: 1) }
+        let t = max(0, t)
+        let k = Int(t / cycle), p = t - Double(k) * cycle
+        let current = (start + k) % count
+        return Frame(current: current, next: (current + 1) % count,
+                     mix: p < hold ? 0 : min(1, (p - hold) / fade), scale: 1 + drift * min(1, p / hold))
+    }
+
+    static func anchorKey(_ gameID: String) -> String { "reel-\(gameID)" }
+}
+
+struct WorldReelStage: View {
+    var gameID: String
+    var stills: [GalleryItem]
+    @Environment(AppModel.self) private var model
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var onScreen = false
+    @State private var lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
+    @State private var start: Int?
+    @State private var played: Double = 0
+    @State private var runStart: Date?
+
+    /// QA: `-qaMotionTime <seconds>` holds the reel at that time (6.6 is mid-crossfade).
+    private var frozen: Double? { KeyArtMotionArt.frozenTime }
+    private var still: Bool { reduceMotion || FrontCoverPage.qaReduceMotion || lowPower }
+    private var running: Bool { !still && frozen == nil && onScreen && scenePhase == .active }
+
+    var body: some View {
+        GeometryReader { geo in
+            Group {
+                if running {
+                    TimelineView(.animation(minimumInterval: 1.0 / 30)) { ctx in
+                        reel(geo.size, t: played + (runStart.map { ctx.date.timeIntervalSince($0) } ?? 0))
+                    }
+                } else {
+                    reel(geo.size, t: still ? 0 : (frozen ?? played))
+                }
+            }
+        }
+        .clipped()
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+        .onAppear {
+            if start == nil { start = model.nav.anchors[WorldReel.anchorKey(gameID)].flatMap(Int.init).map { $0 % max(stills.count, 1) } ?? 0 }
+            onScreen = true
+        }
+        .onDisappear { onScreen = false }
+        .onReceive(NotificationCenter.default.publisher(for: .NSProcessInfoPowerStateDidChange)) { _ in
+            lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
+        }
+        .onChange(of: running, initial: true) { _, now in
+            if now { runStart = .now; return }
+            if let s = runStart { played += Date.now.timeIntervalSince(s); runStart = nil }
+            guard let st = start, played > 0 else { return }
+            // The still last seen, so the next visit starts there (Iris).
+            let f = WorldReel.frame(at: played, count: stills.count, start: st)
+            model.nav.anchors[WorldReel.anchorKey(gameID)] = String(f.mix < 0.5 ? f.current : f.next)
+        }
+    }
+
+    private func reel(_ size: CGSize, t: Double) -> some View {
+        let f = WorldReel.frame(at: t, count: stills.count, start: start ?? 0)
+        return ZStack(alignment: .bottomLeading) {
+            picture(stills[f.current], size).scaleEffect(f.scale)
+            if f.mix > 0 { picture(stills[f.next], size).opacity(f.mix) }
+            caption(stills[f.current]).opacity(1 - f.mix)
+            if f.mix > 0 { caption(stills[f.next]).opacity(f.mix) }
+        }
+        .frame(width: size.width, height: size.height)
+    }
+
+    private func picture(_ item: GalleryItem, _ size: CGSize) -> some View {
+        Image(item.asset).resizable().scaledToFill().frame(width: size.width, height: size.height).clipped()
+    }
+
+    /// One line, whole words, over a 64 pt scrim of the hero ground at 55% (both modes), only for a real title.
+    @ViewBuilder private func caption(_ item: GalleryItem) -> some View {
+        if let text = WorldReel.caption(item.title) {
+            ZStack(alignment: .bottomLeading) {
+                LinearGradient(colors: [PlayscribeColor.heroGround.opacity(0.55), .clear], startPoint: .bottom, endPoint: .top)
+                    .frame(height: 64)
+                WholeWordText(text: text, font: PlayscribeFont.caption.weight(.semibold), lines: 1, color: PlayscribeColor.onDarkText)
+                    .padding(.horizontal, 20).padding(.bottom, 10)
+            }
+        }
+    }
+}
