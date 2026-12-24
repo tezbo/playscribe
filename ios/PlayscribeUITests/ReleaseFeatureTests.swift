@@ -152,16 +152,18 @@ final class ReleaseFeatureTests: XCTestCase {
     /// News strip and News chapter: never a blank page; one of the three states is always shown.
     func testNewsChapterIsNeverBlank() throws {
         launch("chapter/dawnwalker/news")
-        let states = ["No news yet", "Loading news", "Official", "Reported"]
+        let states = ["No stories about", "Nothing new about", "Loading news", "Official", "Reported"]
         let failed = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH \"Couldn’t load news\"")).firstMatch
         func shown() -> Bool {
             // Tabletop (Iris): the stage is read only, never hidden from VoiceOver. A headline row is one combined text element
             // ("<title>, <date>, Official"), so look for the tag in any element's label.
             if inTabletop {
-                let row = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS ', Official' OR label CONTAINS ', Reported' OR label BEGINSWITH 'No news yet' OR label BEGINSWITH 'Loading news' OR label BEGINSWITH \"Couldn’t load news\"")).firstMatch
+                let row = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS ', Official' OR label CONTAINS ', Reported' OR label BEGINSWITH 'No stories about' OR label BEGINSWITH 'Nothing new about' OR label BEGINSWITH 'Loading news' OR label BEGINSWITH \"Couldn’t load news\"")).firstMatch
                 return row.waitForExistence(timeout: 5)
             }
-            return states.contains { app.staticTexts[$0].waitForExistence(timeout: 3) } || failed.exists
+            // The quiet and never-covered lines are one combined element whose label starts with the line (s-news-quiet-01).
+            let quietLine = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'No stories about' OR label BEGINSWITH 'Nothing new about'")).firstMatch
+            return states.contains { app.staticTexts[$0].waitForExistence(timeout: 3) } || quietLine.exists || failed.exists
                 || app.staticTexts.matching(NSPredicate(format: "label == 'Official'")).firstMatch.exists
         }
         var seen = shown()
@@ -206,7 +208,7 @@ final class ReleaseFeatureTests: XCTestCase {
         launch("chapter/dawnwalker/news")
         guard inTabletop else { throw XCTSkip("the stage is a Tabletop surface") }
         let any = app.descendants(matching: .any)
-        let row = any.matching(NSPredicate(format: "label CONTAINS ', Official' OR label CONTAINS ', Reported' OR label BEGINSWITH 'No news yet' OR label BEGINSWITH 'Loading news'")).firstMatch
+        let row = any.matching(NSPredicate(format: "label CONTAINS ', Official' OR label CONTAINS ', Reported' OR label BEGINSWITH 'No stories about' OR label BEGINSWITH 'Nothing new about' OR label BEGINSWITH 'Loading news'")).firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 10), "News (headline row, or its empty or loading copy) is in the tree")
         XCTAssertFalse(row.label.isEmpty)
         XCTAssertNotEqual(row.elementType, .button, "a News headline is text, not a button, in Tabletop")

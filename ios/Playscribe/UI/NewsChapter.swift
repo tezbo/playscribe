@@ -20,20 +20,30 @@ final class NewsStore {
     private(set) var items: [String: [NewsItem]] = [:]
     private(set) var failed: Set<String> = []
     private(set) var loaded: Set<String> = []
+    /// Each game's newest story date from the feed (s-news-quiet-01).
+    private(set) var newestAt: [String: Date] = [:]
+    /// QA (route `news-quiet/<game>[/none]`): games whose stories were set by the route; no download replaces them.
+    @ObservationIgnored private var qaFixed: Set<String> = []
+    func qaSet(_ gameID: String, items list: [NewsItem], newestAt date: Date?) {
+        qaFixed.insert(gameID); items[gameID] = list; newestAt[gameID] = date; failed.remove(gameID); loaded.insert(gameID)
+    }
     @ObservationIgnored private var index: FeedClient.Index?
     nonisolated static let log = Logger(subsystem: "co.codeconnectors.playscribe", category: "news")
 
     private struct File: Decodable {
         var items: [NewsItem]
+        /// The newest story's date (#1079), for the quiet line; absent when there are no stories.
+        var newestAt: Date?
         init(from decoder: Decoder) throws {
             let c = try decoder.container(keyedBy: CodingKeys.self)
+            newestAt = try? c.decodeIfPresent(Date.self, forKey: .newestAt)
             // One malformed item never costs the list.
             var list = try c.nestedUnkeyedContainer(forKey: .items)
             var out: [NewsItem] = []
             while !list.isAtEnd { if let i = try? list.decode(NewsItem.self) { out.append(i) } else { _ = try? list.decode(Skip.self) } }
             items = out
         }
-        enum CodingKeys: String, CodingKey { case items }
+        enum CodingKeys: String, CodingKey { case items, newestAt }
         struct Skip: Decodable {}
     }
 
@@ -67,6 +77,7 @@ final class NewsStore {
 
     func load(gameID: String, igdbID: Int?) async {
         if qaAlwaysFail { failed.insert(gameID); failures[gameID] = .offline; loaded.insert(gameID); return }
+        if qaFixed.contains(gameID) { return }
         if let running = inFlight[gameID] { await running.value; return }
         failed.remove(gameID); failures[gameID] = nil
         let t = Task { await run(gameID: gameID, igdbID: igdbID) }
@@ -94,7 +105,7 @@ final class NewsStore {
     private func run(gameID: String, igdbID: Int?) async {
         defer { inFlight[gameID] = nil; loaded.insert(gameID) }
         if items[gameID] == nil, let raw = try? Data(contentsOf: Self.cacheURL(gameID)),
-           let f = try? JSONCoding.decoder.decode(File.self, from: raw) { items[gameID] = f.items }
+           let f = try? JSONCoding.decoder.decode(File.self, from: raw) { items[gameID] = f.items; newestAt[gameID] = f.newestAt }
         let idx: FeedClient.Index
         do { idx = try await fetchIndex() } catch { record(gameID, error); return }
         guard let entry = idx.games.first(where: { $0.id == gameID }) ?? idx.games.first(where: { igdbID != nil && $0.igdbId == igdbID }) else {
@@ -106,6 +117,7 @@ final class NewsStore {
             let (file, raw) = try await FeedClient.fetch("news/\(entry.id).json", as: File.self)
             try? raw.write(to: Self.cacheURL(gameID), options: .atomic)
             items[gameID] = file.items
+            newestAt[gameID] = file.newestAt
             clear(gameID)
             Self.log.notice("news: \(gameID, privacy: .public) as \(entry.id, privacy: .public): \(file.items.count) items")
         } catch {
@@ -167,6 +179,11 @@ struct NewsChapter: View {
     @Environment(\.openURL) private var openURL
     private var store: NewsStore { .shared }
 
+    private var quiet: NewsQuiet.State {
+        guard store.loaded.contains(gameID) || store.items[gameID] != nil, !store.failed.contains(gameID) || store.items[gameID] != nil else { return .normal }
+        return NewsQuiet.state(items: store.items[gameID] ?? [], newestAt: store.newestAt[gameID])
+    }
+
     var body: some View {
         let list = store.items[gameID] ?? []
         VStack(alignment: .leading, spacing: 12) {
@@ -182,15 +199,25 @@ struct NewsChapter: View {
                     }
                     .frame(minHeight: 44)
                     .accessibilityElement(children: .combine)
-                } else {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("No news yet").font(PlayscribeFont.headline)
-                        Text("No headlines about this game yet.").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                    }
-                    .padding(.vertical, 20)
                 }
             }
-            ForEach(list.prefix(20)) { item in
+            if store.loaded.contains(gameID) || !list.isEmpty, let line = NewsQuiet.line(quiet, game: model.gameDisplayName(gameID)) {
+                // One element, first in order (s-news-quiet-01); whole words, the date never split.
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(line).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(NewsQuiet.looksLine).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.vertical, list.isEmpty ? 20 : 4)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("newsQuietLine")
+                if case .quiet = quiet {
+                    SectionHeader(title: NewsQuiet.olderHeading).padding(.top, 12).accessibilityIdentifier("newsOlderHeading")
+                }
+            }
+            ForEach(list.prefix(NewsQuiet.cap(quiet))) { item in
                 let row = VStack(alignment: .leading, spacing: 4) {
                     Text(item.title).font(PlayscribeFont.headline).multilineTextAlignment(.leading)
                     HStack(spacing: 8) {

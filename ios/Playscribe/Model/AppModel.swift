@@ -2186,6 +2186,21 @@ final class AppModel {
             nav.detailReleaseID = nil
             linksSheetOpen = false
         // QA (INTERNAL): `news-error/<game>` opens that game's News section with every news load failing, for the error line at AX5 (R-7 whole words).
+        // QA (INTERNAL): `news-quiet/<game>[/series|/none]` (s-news-quiet-05): that game's News with no network. Default: 12 stories,
+        // the newest 75 days old (the dated line, "Older stories", 10 rows). `/none`: no stories ever. `/series` is the default for now;
+        // its series block comes with s-news-quiet-03.
+        case "news-quiet" where parts.count >= 1:
+            let none = parts.count > 1 && parts[1] == "none"
+            let day = 86_400.0
+            let list: [NewsItem] = none ? [] : (0..<12).map { i in
+                NewsItem(title: i % 2 == 0 ? "Sample story \(i + 1): the studio shares a look at what came next" : "Sample story \(i + 1): a patch round-up",
+                         date: Date.now.addingTimeInterval(-(75 + Double(i) * 9) * day),
+                         url: URL(string: "https://example.com/news/\(i + 1)")!, verification: i % 3 == 0 ? "official" : "reported")
+            }
+            NewsStore.shared.qaSet(parts[0], items: list, newestAt: list.first?.date)
+            openGame(parts[0], chapter: .news)
+            nav.detailReleaseID = nil
+            linksSheetOpen = false
         case "news-error" where parts.count == 1:
             NewsStore.shared.qaAlwaysFail = true
             openGame(parts[0], chapter: .news)
