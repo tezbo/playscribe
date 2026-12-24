@@ -15,9 +15,13 @@ struct ComebackBug214Tests {
     }
 
     private static func rel(_ id: String, _ day: String, _ items: [NoteItem], ver: Verification = .official) -> Release {
-        Release(id: id, gameID: "g", displayName: id, kind: .patch, kindBasis: .studio, announcedAt: at(day),
+        let d = at(day)
+        let live = Field(value: d, verification: .official, sourceID: "s", checkedAt: d)
+        // A PC row seen live, as for a Steam post, so an assumed update 30 days old reads "Out on PC" and not "Announced".
+        return Release(id: id, gameID: "g", displayName: id, kind: .patch, kindBasis: .studio, announcedAt: d,
                 notes: [NoteSection(title: "Changes", items: items)], sourceIDs: [],
-                platforms: [PlatformRelease(platform: .ps5, status: .live, verification: ver)])
+                platforms: [PlatformRelease(platform: .pc, status: .live, liveAt: live, verification: .official),
+                            PlatformRelease(platform: .ps5, status: .live, liveAt: ver == .official ? live : nil, verification: ver)])
     }
 
     // 1. The reasons

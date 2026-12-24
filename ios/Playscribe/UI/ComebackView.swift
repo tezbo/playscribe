@@ -379,6 +379,7 @@ struct ComebackView: View {
                 Text(Self.playingAgain).frame(maxWidth: .infinity, minHeight: 44)
             }
             .buttonStyle(.bordered).buttonBorderShape(.roundedRectangle(radius: 14))
+            .controlBorder(.outlinedButton, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             .foregroundStyle(PlayscribeRole.action)
             .hitTarget()
             .tappableFrame()
