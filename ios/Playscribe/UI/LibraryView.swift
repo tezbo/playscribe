@@ -1722,10 +1722,10 @@ extension AppModel {
             if isUnread(r) { return (.unread, Self.tileDay(d)) }
             // bug-217 (Priya's data answers: Stardew Valley read "Updated Feb 2021" over assumed 2024 rows, 82 games like it): the tile
             // never gives an old confirmed date alone while the app holds a newer PC-only or assumed update. It says what the page says.
-            if let s = newestPCStory(row.id), s.day > d { return (.pcOnly, Self.tileDay(s.day)) }
+            if let s = newestPCStory(row.id), s.day > d { return (.pcOnly, s.day.shortDay.replacingOccurrences(of: " ", with: "\u{00A0}")) }
             return (d > .now.addingTimeInterval(-7 * 86400) ? .recent : .older, Self.tileDay(d))
         }
-        if let s = newestPCStory(row.id), row.game.releaseDate?.isoDay.map({ s.day > $0 }) ?? true { return (.pcOnly, Self.tileDay(s.day)) }
+        if let s = newestPCStory(row.id), row.game.releaseDate?.isoDay.map({ s.day > $0 }) ?? true { return (.pcOnly, s.day.shortDay.replacingOccurrences(of: " ", with: "\u{00A0}")) }
         if let d = row.game.releaseDate?.isoDay { return (.none, Self.tileDay(d)) }
         if row.game.notOnPS5Line != nil { return (.notOnPS5, "Not on PS5") }
         if row.game.playsOnPS5AsPS4 { return (.playsOnPS5, "Plays on PS5") }

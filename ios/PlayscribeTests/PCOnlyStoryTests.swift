@@ -15,12 +15,12 @@ struct PCOnlyStoryTests {
                        platforms: [PlatformRelease(platform: .pc, status: .live, liveAt: live, verification: .official)], headline: nil)
     }
 
-    @Test("A PC-only row says what it does not know about PS5, in words, and a PC version is not shown as a PS5 one")
-    func rowSaysItsPS5State() {
+    @Test("A PC-only row says what we hold, in the update page's words, and never a PS5 line or number")
+    func rowSaysWhatWeHold() {
         let t = UpdateRowText(Self.pcOnly("Patch 7", "2026-11-02"))
-        #expect(t.status == "Not confirmed on PS5")
+        #expect(t.lead == "Out on PC" && t.date == "2 Nov 2026" && t.status == nil)
+        #expect(t.spokenDate == "Out on PC 2 November 2026")
         #expect(!Self.pcOnly("Patch 7", "2026-11-02").isPS5Listed)
-        #expect(t.status?.contains("7") == false)
     }
 
     @Test("No headline: no second line, and the first key change is not borrowed")
