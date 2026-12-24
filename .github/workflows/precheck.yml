@@ -36,6 +36,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: command -v xcodegen >/dev/null || brew install xcodegen; (cd ios && xcodegen generate)
       - run: sudo xcode-select -s "$XCODE_APP" && xcodebuild -version
+      - name: Name this tree's compiled products
+        id: prebuilt
+        uses: ./.github/actions/prebuilt
+        with: { token: '${{ github.token }}', lookup: 'false' }
       - name: Compile the app, the unit tests and the UI tests
         id: build
         env:
@@ -48,7 +52,7 @@ jobs:
           for scheme in Playscribe PlayscribeUI; do
             if ! xcodebuild build-for-testing \
                 -project ios/Playscribe.xcodeproj -scheme "$scheme" \
-                -destination 'generic/platform=iOS Simulator' \
+                -destination 'generic/platform=iOS Simulator' -derivedDataPath dd \
                 CODE_SIGNING_ALLOWED=NO > "build-$scheme.log" 2>&1; then
               first=$(grep -m1 -E 'error:' "build-$scheme.log" | sed -E 's|.*/ios/||' | tr -d '"\\' | cut -c1-110)
               fail="$scheme: ${first:-build failed, see the job log}"
@@ -65,6 +69,26 @@ jobs:
             "https://api.github.com/repos/$REPO/statuses/$SHA" \
             -d "$(python3 -c 'import json,sys; print(json.dumps({"state": sys.argv[1], "context": "precheck", "description": sys.argv[2][:130]}))' "$state" "$desc")" || true
           exit 0
+
+      # Keep the compiled products of a passing compile for the unit tests, the screen renders and the Duo scenarios, which then skip
+      # their own compile when they build the same ios/ tree (.github/actions/prebuilt). Only the products, not the intermediates.
+      - name: Pack the compiled products (a tar keeps the executable bits that an artifact zip drops)
+        id: pack
+        if: ${{ steps.build.outputs.verdict == 'PRECHECK PASS' }}
+        continue-on-error: true
+        run: |
+          mkdir -p pack && GZIP=-1 tar -czf pack/products.tgz -C dd/Build Products
+          ls -l pack/products.tgz | awk '{printf "products.tgz %.0f MB\n", $5/1048576}'
+          du -sm dd/Build/Products | awk '{print "products folder " $1 " MB"}'
+      - name: Keep the compiled products for this tree
+        if: ${{ steps.pack.outcome == 'success' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.prebuilt.outputs.name }}
+          path: pack/products.tgz
+          retention-days: 2
+          compression-level: 0
 
   # The job's name carries the verdict, so it shows in the check list without opening any log.
   verdict:

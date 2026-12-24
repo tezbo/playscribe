@@ -351,6 +351,8 @@ final class AppModel {
     /// A game's trailer from its basics, or a Gallery video (no release). The game gives the Tabletop stage its key art.
     var trailer: (videoID: String, name: String, gameID: String?)?
     var highlight: String?
+    /// QA (INTERNAL): keeps the Library's tile highlight (which fades after 1 s) so a still can show it.
+    var qaHoldHighlight = false
     /// GR-4: the in-book and Search tab note query, and its scope. Kept across pose changes (P-1).
     var noteQuery = ""
     /// Tabletop: first-letter filter for the notes search (the keyboard never opens there).
@@ -678,6 +680,34 @@ final class AppModel {
         browsedGames[g.id] = g
         return g.id
     }
+
+    /// bug-157: a name typed into "Add it yourself" that already means a game. The library comes first (a second tile for the same
+    /// name is never made), then the catalogue's one game of that name (added as the real game, with its updates). A name that matches
+    /// nothing, or two catalogue games, is nil and adds as typed.
+    enum TypedGameMatch: Equatable {
+        case inLibrary(CatalogGame)
+        case catalogue(CatalogGame)
+    }
+    func typedGameMatch(_ typed: String) -> TypedGameMatch? {
+        let key = CatalogGame.matchKey(typed)
+        guard !key.isEmpty else { return nil }
+        if let g = data.collection.lazy.compactMap({ self.game($0.gameID) }).first(where: { CatalogGame.matchKey($0.name) == key }) {
+            return .inLibrary(g)
+        }
+        let found = fixtures.games.filter { CatalogGame.matchKey($0.name) == key && entry($0.id) == nil }
+        return found.count == 1 ? .catalogue(found[0]) : nil
+    }
+
+    /// bug-157: the typed name is already in the library. Nothing is added; the game's tile is the one that shows, with a toast.
+    func showAlreadyInLibrary(_ g: CatalogGame, toastSeconds: Double? = nil) {
+        nav.filter = .all
+        highlight = g.id
+        highlightSet = [g.id]
+        nav.anchors["library"] = "lib-\(g.id)"
+        show(Toast(text: Self.alreadyInLibraryText(g.name.gluingTrailingNumeral), seconds: toastSeconds))
+    }
+    /// Ezra's words (24 Dec): the game is named, a full sentence.
+    static func alreadyInLibraryText(_ name: String) -> String { "\(name) is already in your library." }
 
     /// Opens a game page without adding it to the library (opening is not a watchlist action).
     func browseGame(_ game: CatalogGame) {
@@ -1637,6 +1667,11 @@ final class AppModel {
             default: startTour(picking: false)
             }
         case "demo": resetDemo()
+        // QA (INTERNAL, bug-157): `already-in-library` is what typing a name the library holds does: the demo Library with the
+        // "Already in your library" toast showing and that game's tile highlighted, nothing added.
+        case "already-in-library":
+            resetDemo()
+            if let g = data.collection.compactMap({ game($0.gameID) }).first { qaHoldHighlight = true; showAlreadyInLibrary(g, toastSeconds: 3600) }   // held for the still
         case "store-set":
             loadStoreSet(plus: parts.first == "plus")
             // "store-set/end": the Library scrolled as far as it goes, to check the last row clears the tab bar.
