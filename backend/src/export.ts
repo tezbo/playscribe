@@ -10,6 +10,7 @@ import { loadTipFile, tipsToPublish } from './tips.ts'
 import { registry } from './registry.ts'
 import { isPopular } from './popular.ts'
 import { rankNews } from './newsRank.ts'
+import { loadSeries, seriesStoriesFor } from './series.ts'
 import { gameFromRow, getRelease, listReleases, newsOf, releaseFromRow, sourceChecks } from './store.ts'
 
 // Writes the read side of the API as static files, so the app can sync from any static host
@@ -92,7 +93,7 @@ export const notesLinkOf = (gameId: string, releases: Release[]): string | undef
 const isPlusLineup = (db: DB, igdbId: number | null | undefined) =>
   !!igdbId && !!db.prepare('SELECT 1 FROM plus_covers WHERE igdb_id = ?').get(igdbId)
 
-const writeGame = (db: DB, root: string, g: ReturnType<typeof gameFromRow>, autoIds: Set<string>, retired: Set<string>) => {
+const writeGame = (db: DB, root: string, g: ReturnType<typeof gameFromRow>, autoIds: Set<string>, retired: Set<string>, seriesOf?: ReturnType<typeof seriesStoriesFor>) => {
   const releases = listReleases(db, [g.id], { limit: 1000 })
   // bug-170: an auto-onboarded game with no release yet stays unpublished, except a popular-list game, which always has a file
   // (the app then shows its honest line and any link, never nothing).
@@ -102,7 +103,13 @@ const writeGame = (db: DB, root: string, g: ReturnType<typeof gameFromRow>, auto
   // app must say it doesn't track its updates, not "No updates yet" (copy-untracked-no-updates-yet). Only that case carries the key.
   const noSource = hasNoReadablePatchSource(g.id, releases.length)
   // News headlines are kept for hand-registered games and for popular-list games (bug-195: 208 of the top 300 had no News section); thousands of other news files would swell the feed branch.
-  if (!autoIds.has(g.id) || isPopular(g.igdbId) || isPlusLineup(db, g.igdbId)) write(join(root, 'news', `${g.id}.json`), { items: rankNews(newsOf(db, g.id, 40)).slice(0, 20) })
+  if (!autoIds.has(g.id) || isPopular(g.igdbId) || isPlusLineup(db, g.igdbId)) {
+    const items = rankNews(newsOf(db, g.id, 40)).slice(0, 20)
+    // newestAt: the date of the newest story in `items` (ranking can put real news above a newer deal, so items[0] is not always it), so the app can say how long the game has been quiet. Absent when there are no stories.
+    const newestAt = items.reduce((m, n) => (n.date > m ? n.date : m), '')
+    const series = seriesOf?.(g.id)
+    write(join(root, 'news', `${g.id}.json`), { items, ...(newestAt ? { newestAt } : {}), ...(series ? { series } : {}) })
+  }
   const check = sourceCheckOf(db, g.id)
   // Companion tips (s-07-tips-app-wire): only those whose release's live PS5 row is official or reported; absent when none, so a game
   // without tips writes the same file as before.
@@ -155,8 +162,9 @@ export const exportStatic = (db: DB, outDir: string) => {
   let newest = ''
   const autoIds = new Set((db.prepare('SELECT id FROM games WHERE auto = 1').all() as { id: string }[]).map((r) => r.id))
   const retired = new Set((db.prepare('SELECT id FROM games WHERE auto = 2').all() as { id: string }[]).map((r) => r.id))
+  const seriesOf = seriesStoriesFor(db, loadSeries(root))
   for (const g of games) {
-    const w = writeGame(db, root, g, autoIds, retired)
+    const w = writeGame(db, root, g, autoIds, retired, seriesOf)
     if (!w) continue
     if (w.changed && w.changed > newest) newest = w.changed
     index.push(w.entry)

@@ -33,7 +33,7 @@ export const squareCoverUrl = (imageId: string) => `https://images.igdb.com/igdb
 
 // Rank by IGDB type name. Logos, icons, infographics and alternative or historical covers are not
 // tile art; with no type at all (IGDB without artwork_types) an artwork counts as plain art.
-const rankOfType = (name: string | undefined) => {
+export const rankOfType = (name: string | undefined) => {
   const n = (name ?? '').toLowerCase()
   if (/key ?art/.test(n)) return /(without|no) logo|textless/.test(n) ? 0 : 1
   // Concept art is often a character sheet on white with captions (Black Myth: Wukong), never a tile.

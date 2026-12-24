@@ -558,6 +558,63 @@ reel) # s-11b (Iris, 24 Dec): the world reel on the Tabletop comeback stage: std
   launch -qaRoute comeback/dawnwalker/bug; sleep 4; snap reel 4-closed-std
   launch -qaRoute comeback/dawnwalker/bug; fold 90 landscape-left; sleep 4; snap reel 5-book-std
   fold 0 portrait ;;
+newsquiet) # s-news-quiet-01/04/05 (Iris's design 24 Dec): a quiet game's News (the dated line, "Older stories", 10 rows) and a never-covered
+  # game ("No stories about <Game> found yet."), no network, in all six poses at std and AX5 (quiet), light, plus dark std.
+  # Fold poses first, the cover display last (header rule: a landscape launch on the cover leaves later folds stuck).
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
+    launch -qaRoute news-quiet/dawnwalker; fold 90 landscape-left; sleep 5; snap newsquiet 3-book-$tag
+    fold 180 landscape-left; sleep 5; snap newsquiet 4-open-$tag
+    fold 180 portrait; sleep 5; snap newsquiet 5-openportrait-$tag
+    launch -qaRoute news-quiet/dawnwalker; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 6; snap newsquiet 6-tabletop-$tag
+  done
+  fold 0 portrait
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
+    launch -qaRoute news-quiet/dawnwalker; sleep 5; snap newsquiet 1-closed-$tag
+  done
+  xcrun simctl ui "$UDID" content_size large
+  launch -qaRoute news-quiet/dawnwalker -qaAppearance dark; sleep 5; snap newsquiet 7-closed-std-dark
+  launch -qaRoute news-quiet/dawnwalker/none; sleep 5; snap newsquiet 8-closed-std-none
+  launch -qaRoute news-quiet/dawnwalker/none -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityXXXL; sleep 5; snap newsquiet 9-closed-ax5-none
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
+    launch -qaRoute news-quiet/dawnwalker -qaOrientation landscape; sleep 5; snap newsquiet 2-closedland-$tag
+  done
+  xcrun simctl ui "$UDID" content_size large
+  ;;
+newsseries) # s-news-quiet-03 (Iris's design 24 Dec): "From the <Series> series" under the quiet line, 5 rows naming their game, "Show all 7",
+  # then "Older stories"; all six poses at std and AX5, dark std, Show all pressed, and the series under "No stories about <Game> found yet.".
+  # Fold poses first, the cover display last (header rule: a landscape launch on the cover leaves later folds stuck).
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
+    launch -qaRoute news-quiet/dawnwalker/series; fold 90 landscape-left; sleep 5; snap newsseries 3-book-$tag
+    fold 180 landscape-left; sleep 5; snap newsseries 4-open-$tag
+    fold 180 portrait; sleep 5; snap newsseries 5-openportrait-$tag
+    launch -qaRoute news-quiet/dawnwalker/series; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 6; snap newsseries 6-tabletop-$tag
+  done
+  fold 0 portrait
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
+    launch -qaRoute news-quiet/dawnwalker/series; sleep 5; snap newsseries 1-closed-$tag
+  done
+  xcrun simctl ui "$UDID" content_size large
+  launch -qaRoute news-quiet/dawnwalker/series -qaAppearance dark; sleep 5; snap newsseries 7-closed-std-dark
+  launch -qaRoute news-quiet/dawnwalker/series; sleep 5
+  sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "newsSeries|From the|Show all" | head -6 | sed "s/^/newsseries words: /"
+  sim-use tap "#newsSeriesShowAll" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 2
+  sim-use swipe --from 233,600 --to 233,250 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap newsseries 8-closed-std-showall
+  launch -qaRoute news-quiet/dawnwalker/none/series; sleep 5; snap newsseries 9-closed-std-none
+  # The quiet PR's own cases in the same run (one dispatch for both PRs; a second lane after this one would fold after a landscape launch).
+  launch -qaRoute news-quiet/dawnwalker; sleep 5; snap newsseries 10-closed-std-quietonly
+  launch -qaRoute news-quiet/dawnwalker/none; sleep 5; snap newsseries 11-closed-std-neveronly
+  launch -qaRoute news-quiet/dawnwalker/none -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityXXXL; sleep 5; snap newsseries 12-closed-ax5-neveronly
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
+    launch -qaRoute news-quiet/dawnwalker/series -qaOrientation landscape; sleep 5; snap newsseries 2-closedland-$tag
+  done
+  xcrun simctl ui "$UDID" content_size large
+  ;;
 honestfix) # bug-165 (Iris on #1038): CoD MW4's hero chip says "Can’t get PS5 updates" like its tile; the tile caption shown scrolled; the bell's line as primary text in a popover; plus the search row; Closed std and AX5
   for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
     honestsearch_one $c $n
