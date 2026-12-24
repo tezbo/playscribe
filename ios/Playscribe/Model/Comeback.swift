@@ -83,8 +83,11 @@ nonisolated struct ComebackSummary: Hashable {
     /// The count under the name. A bug break leads with the fix count ("Lists 38 fixes since your break", Ezra, 18 Dec; a fix is only
     /// ever "lists N fixes"); any other break, or no fixes listed, keeps the update count.
     func countLine(lead: ComebackLead) -> String {
+        let tail = finished ? "since you finished" : "since your break"
+        // bug-214 (Nadia): a player who got stuck sees the balance changes counted first; none, and the plain page.
+        if lead == .balance, balanceCount > 0 { return "\(Self.lists(balanceCount, "balance change", "balance changes")) \(tail)" }
         guard lead == .fixes, fixedCount > 0 else { return stageLine }
-        return "\(Self.lists(fixedCount, "fix", "fixes")) \(finished ? "since you finished" : "since your break")"
+        return "\(Self.lists(fixedCount, "fix", "fixes")) \(tail)"
     }
 
     /// The page's reason line under the stage. A bug break whose updates list no fixes says so (Iris), in the singular for one update.

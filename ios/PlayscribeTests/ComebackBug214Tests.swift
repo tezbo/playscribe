@@ -50,6 +50,7 @@ struct ComebackBug214Tests {
         #expect(g[0].countLine == "Lists 1 balance change")
         #expect(g[0].lines.map(\.text) == ["Reduced the health of the second boss by ten percent"])
         #expect(g[2].lines.isEmpty, "Fixed follows as a count line only")
+        #expect(s.countLine(lead: .balance) == "Lists 1 balance change since your break", "the stage counts them, as a bug break counts fixes")
     }
 
     @Test func stuckWithNoBalanceLinesLeadsAsEveryOtherReason() {
@@ -57,6 +58,7 @@ struct ComebackBug214Tests {
                                                       Self.item("Fixed the lighting in the harbour at night time", "fixed")])]
         let s = ComebackSummary(releases: rs, since: Self.at("2026-12-01"), now: Self.now)
         #expect(s.groups(lead: .balance) == s.groups(lead: .new), "no filler heading")
+        #expect(s.countLine(lead: .balance) == s.countLine(lead: .new), "no extra count either")
     }
 
     // 2. A year or more
