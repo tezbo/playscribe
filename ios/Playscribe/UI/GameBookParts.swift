@@ -1018,6 +1018,11 @@ struct TabletopUpdateState: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityLabel(model.timeLineSpoken(gameID))
                 .accessibilityIdentifier("checkedLine")
+            // The intro tour's tip and alerts card for the open update (s-tour-b-02/03): the stage can't hold them, so they lead here.
+            if let r = model.readerRelease(gameID) {
+                TourFirstUpdateCard(releaseID: r.id)
+                TourAlertsCard(releaseID: r.id, gameName: model.game(gameID)?.name ?? "this game")
+            }
         }
     }
 }

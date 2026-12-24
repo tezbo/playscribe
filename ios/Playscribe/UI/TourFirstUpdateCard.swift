@@ -17,10 +17,12 @@ struct TourFirstUpdateCard: View {
     let releaseID: String
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
+    @Environment(\.viewOnlyStage) private var viewOnly
 
     var body: some View {
         Group {
-            if model.tourTipRelease == releaseID { card }
+            // Tabletop: the stage is view only and has the fold, so the tip is drawn in the lower half (TabletopUpdateState) instead.
+            if model.tourTipRelease == releaseID, !viewOnly { card }
         }
         // s-tour-b-04: seen for 3 s, the Closed pose prompt follows (the tour's own step, so only while it runs).
         .task(id: releaseID) {
@@ -90,11 +92,13 @@ struct TourAlertsCard: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.viewOnlyStage) private var viewOnly
 
     private var denied: Bool { NotificationService.shared.authorization == .denied }
 
     var body: some View {
-        if model.tourAlertsRelease == releaseID { card }
+        // Tabletop: buttons never sit on the view-only stage; the lower half draws the card (TabletopUpdateState).
+        if model.tourAlertsRelease == releaseID, !viewOnly { card }
     }
 
     private var card: some View {
