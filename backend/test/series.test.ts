@@ -23,6 +23,7 @@ const news = (out: string, id: string) => JSON.parse(readFileSync(join(out, 'v1'
 
 test('umbrella brands are matched by exact name, so a narrower series that starts with one stays', () => {
   assert.ok(isUmbrella('Marvel') && isUmbrella('Toy Story') && isUmbrella('Star Wars'))
+  assert.ok(isUmbrella('Tom Clancy’s') && isUmbrella('Tom Clancy'))
   assert.ok(!isUmbrella("Marvel's Spider-Man") && !isUmbrella('Star Wars Jedi'))
 })
 

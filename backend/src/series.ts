@@ -20,7 +20,7 @@ const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').
 /** Brands too wide to be a game's own series: one of them would fill a game's News with unrelated games. Exact names only, so
  *  "Marvel's Spider-Man" stays a series. */
 export const UMBRELLA = new Set(
-  ['Marvel', 'Marvel Universe', 'Marvel Cinematic Universe', 'Marvel Comics', 'DC', 'DC Comics', 'DC Universe', 'Disney', 'Disney Classics', 'Disney Pixar', 'Pixar', 'Toy Story', 'LEGO', 'Star Wars', 'Nickelodeon', 'Looney Tunes', 'Warner Bros.', 'The Simpsons', 'Transformers', 'Teenage Mutant Ninja Turtles'].map(plain),
+  ['Marvel', 'Marvel Universe', 'Marvel Cinematic Universe', 'Marvel Comics', 'DC', 'DC Comics', 'DC Universe', 'Disney', 'Disney Classics', 'Disney Pixar', 'Pixar', 'Toy Story', 'LEGO', 'Star Wars', 'Nickelodeon', 'Looney Tunes', 'Warner Bros.', 'The Simpsons', 'Transformers', 'Teenage Mutant Ninja Turtles', 'Tom Clancy’s', 'Tom Clancy'].map(plain),
 )
 export const isUmbrella = (name: string) => UMBRELLA.has(plain(name))
 
