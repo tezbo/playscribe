@@ -95,6 +95,7 @@ export const contractProblems = {
       if (g.videos != null && (!Array.isArray(g.videos) || g.videos.some((v: J) => typeof v?.youtubeId !== 'string' || typeof v?.name !== 'string'))) out.push(`info ${id}.videos: needs youtubeId and name`)
       if (g.series != null && (!Array.isArray(g.series) || g.series.some((x: J) => typeof x?.id !== 'string' || typeof x?.name !== 'string'))) out.push(`info ${id}.series: needs id and name`)
       if (g.stills != null && (!Array.isArray(g.stills) || g.stills.some((x: J) => typeof x?.imageId !== 'string' || (x.kind !== 'screenshot' && x.kind !== 'artwork')))) out.push(`info ${id}.stills: needs imageId and kind (screenshot or artwork)`)
+      if (g.world != null && (!Array.isArray(g.world) || g.world.length === 0 || g.world.some((x: J) => ['id', 'section', 'title', 'body'].some((k) => typeof x?.[k] !== 'string') || (x.verification !== 'official' && x.verification !== 'database') || typeof x.spoiler !== 'boolean' || 'sources' in x || 'source' in x))) out.push(`info ${id}.world: needs id, section, title, body, verification (official or database) and spoiler, never sources, and is absent rather than empty`)
       if (g.links != null) for (const k of ['official', 'patchNotes']) if (g.links[k] != null && !isUrl(g.links[k])) out.push(`info ${id}.links.${k}: not a URL`)
     }
     return out

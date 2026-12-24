@@ -14,6 +14,7 @@ import { registry, steamAppIdOf } from '../src/registry.ts'
 import { basicsOf, type IgdbBasics } from '../src/igdbBasics.ts'
 import { artworkTypes } from '../src/artwork.ts'
 import { stillsOf, type Still } from '../src/stills.ts'
+import { exportWorld, loadWorldFiles, type WorldEntry } from '../src/world.ts'
 import { videoRank } from '../src/videoOrder.ts'
 
 const { TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET } = process.env
@@ -46,10 +47,17 @@ export interface GameInfo {
   stills?: Still[]
   /** IGDB collections and franchises the game belongs to: ids "c<id>" / "f<id>" with their names. The feed joins games of one series by id. */
   series?: { id: string; name: string }[]
+  /** World-lite entries for Companion (setting and opening premise), from src/sources/world/. Absent where we have none; sources stay in the repo. */
+  world?: WorldEntry[]
 }
 
 // Patch notes page: the registry's official PS5 news page (a web page, not a feed), else the game's Steam news.
 const steamNews = (id: number) => `https://store.steampowered.com/news/app/${id}`
+const worldByIgdb = new Map<number, WorldEntry[]>()
+for (const f of loadWorldFiles()) {
+  const igdbId = (registry.games as Record<string, { igdbId?: number }>)[f.game]?.igdbId
+  if (igdbId) worldByIgdb.set(igdbId, exportWorld(f))
+}
 const registryNotes = new Map<number, string | null>()
 const registryLinks = new Map<number, InfoLinks>()
 for (const g of Object.values(registry.games)) {
@@ -122,6 +130,7 @@ const addPage = async (page: any[], label: string) => {
       similar: similarOf(g.similar_games, g.id),
       ...basicsOf(g, ttb.get(g.id)),
       series: seriesRefsOf(g),
+      world: worldByIgdb.get(g.id),
       stills: (() => { const st = stillsOf(g.screenshots, g.artworks, typeName); return st.length ? st : undefined })(),
     }
     shards[g.id % SHARDS]![g.id] = JSON.parse(JSON.stringify(info))
