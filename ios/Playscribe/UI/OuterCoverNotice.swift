@@ -1,0 +1,198 @@
+import AVFoundation
+import SwiftUI
+
+/// s-tour-b-05 (Iris, spec-05.md; also the sheet for s-outer-cover-honest-explainer): the notice before the outer cover's camera
+/// goes on. Built once: the tour's last step and the first switch-on in Settings show the sheet, and the footer under the Settings
+/// switch shows its three lines with no buttons. Words are Ezra's signed finals (24 Dec); "device", never "phone".
+enum OuterCoverNoticeCopy {
+    static let heading = "Before you turn on the outer cover"
+    static let lines = [
+        "People near you can see the game you’re reading about.",
+        "It needs the camera to keep the cover on. Nothing is recorded or uploaded.",
+        "Keeping the camera on uses battery and can warm the device.",
+    ]
+    static let turnOn = "Turn on the outer cover"
+    static let notNow = "Not now"
+}
+
+/// Where the notice was opened from. The tour's ends with it; Settings' leaves the person in Settings.
+enum OuterNoticeSource: Equatable { case tour, settings }
+
+extension AppModel {
+    /// The tour's last step offers the outer cover only where the system offers the outer display (the Settings row's condition)
+    /// and the build has the camera switch. Otherwise the step is skipped silently and the tour ends before it.
+    var offersOuterCoverStep: Bool { OuterCoverAvailability.shared.seen && OuterCoverScope.showsReadingSection }
+
+    var outerNoticeAccepted: Bool { data.outerNoticeAccepted == true }
+
+    /// "Turn on the outer cover": the switch goes on and iPhone's own camera prompt follows. A refusal turns the switch back off
+    /// (the words for that state are Ezra's to write; none are invented here).
+    func acceptOuterNotice() {
+        data.outerNoticeAccepted = true
+        outerNotice = nil
+        UserDefaults.standard.set(true, forKey: ReadingCamera.key)
+        guard AVCaptureDevice.authorizationStatus(for: .video) != .authorized else { return }
+        Task {
+            if !(await AVCaptureDevice.requestAccess(for: .video)) { UserDefaults.standard.set(false, forKey: ReadingCamera.key) }
+        }
+    }
+
+    /// "Not now", a swipe down or the VoiceOver escape gesture: the switch stays off.
+    func dismissOuterNotice() { outerNotice = nil }
+}
+
+/// The heading and the three lines, three separate paragraphs, no bullets and no icon that suggests a warning.
+struct OuterCoverNoticeText: View {
+    var heading = true
+    var onStage = false
+    private var primary: Color { onStage ? .white : PlayscribeRole.textPrimary }
+    private var secondary: Color { onStage ? .white.opacity(0.85) : PlayscribeRole.textSecondary }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if heading {
+                Text(OuterCoverNoticeCopy.heading).font(PlayscribeFont.title3.weight(.bold)).foregroundStyle(primary)
+                    .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+            }
+            ForEach(OuterCoverNoticeCopy.lines, id: \.self) { line in
+                Text(line).font(PlayscribeFont.body).foregroundStyle(heading ? primary : secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+struct OuterCoverNoticeButtons: View {
+    @Environment(AppModel.self) private var model
+    var body: some View {
+        VStack(spacing: 8) {
+            Button { model.acceptOuterNotice() } label: {
+                Text(OuterCoverNoticeCopy.turnOn).multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .buttonStyle(.borderedProminent).buttonBorderShape(.roundedRectangle(radius: 14))
+            .foregroundStyle(PlayscribeRole.onAction)
+            .accessibilityIdentifier("outerNoticeTurnOn")
+            Button { model.dismissOuterNotice() } label: {
+                Text(OuterCoverNoticeCopy.notNow).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.action)
+                    .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, minHeight: 44).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("outerNoticeNotNow")
+        }
+    }
+}
+
+/// The sheet, by pose (spec-05): drawn over the app from the container and its reserved regions, never from the device.
+struct OuterCoverNoticePanel: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
+    var duo: DuoContext
+
+    private var trailingInset: CGFloat { duo.safeArea.trailing + 16 }
+    /// Book: 24 pt right of the division, the right page only. Open: centred, or the trailing pane if a division is active.
+    private var pageLeading: CGFloat? { duo.division.map { $0.maxX + 24 } }
+
+    var body: some View {
+        if model.outerNotice != nil {
+            ZStack {
+                // The dimmer takes no touches in Tabletop, where the stage stays view only (G-4); elsewhere it only dims.
+                Color.black.opacity(0.4).ignoresSafeArea().allowsHitTesting(duo.pose != .tabletop)
+                layout
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilityAddTraits(.isModal)
+            .accessibilityAction(.escape) { model.dismissOuterNotice() }
+            .transition(.opacity)
+            .zIndex(7)
+        }
+    }
+
+    @ViewBuilder private var layout: some View {
+        switch duo.pose {
+        case .tabletop where duo.division != nil: tabletop(fold: duo.division!)
+        case .book where pageLeading != nil: rightPage(leading: pageLeading!)
+        case .flat:
+            if let leading = pageLeading { rightPage(leading: leading) } else { centred }
+        default:
+            if duo.isLandscape { closedLandscape } else { bottomSheet }
+        }
+    }
+
+    private var scrollText: some View {
+        ScrollView { OuterCoverNoticeText().padding(.bottom, 8) }.scrollIndicators(.hidden)
+    }
+
+    private func card<C: View>(_ content: C) -> some View {
+        content
+            .padding(20)
+            .background(PlayscribeRole.bg, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .dynamicTypeSize(...DynamicTypeSize.accessibility5)
+    }
+
+    /// Closed portrait: the medium detent, large at AX3 and up. The text scrolls, the buttons stay pinned and stacked.
+    private var bottomSheet: some View {
+        VStack(spacing: 0) {
+            Spacer(minLength: 0)
+            card(VStack(spacing: 12) { scrollText; OuterCoverNoticeButtons() })
+                .frame(maxHeight: duo.size.height * (typeSize >= .accessibility3 ? 0.9 : 0.58))
+                .padding(.horizontal, 8).padding(.bottom, 8)
+        }
+    }
+
+    /// Closed landscape: the text scrolls on the leading side, the buttons stack in a trailing column clear of the rail.
+    private var closedLandscape: some View {
+        card(HStack(alignment: .top, spacing: 20) {
+            scrollText
+            OuterCoverNoticeButtons().frame(width: 240)
+        })
+        .frame(maxHeight: duo.size.height - 24)
+        .padding(.leading, 16).padding(.trailing, trailingInset)
+    }
+
+    private func rightPage(leading: CGFloat) -> some View {
+        HStack(spacing: 0) {
+            Spacer(minLength: 0).frame(width: leading)
+            card(VStack(spacing: 12) { scrollText; OuterCoverNoticeButtons() })
+                .frame(maxHeight: duo.size.height * 0.8)
+                .padding(.trailing, trailingInset)
+        }
+    }
+
+    private var centred: some View {
+        card(VStack(spacing: 12) { scrollText; OuterCoverNoticeButtons() })
+            .frame(maxWidth: 540, maxHeight: duo.size.height * 0.8)
+            .padding(.horizontal, 16)
+    }
+
+    /// Tabletop: the heading and lines on the stage (view only, over a scrim for 4.5:1), both buttons stacked in the lower half.
+    private func tabletop(fold: CGRect) -> some View {
+        ZStack {
+            VStack(spacing: 0) {
+                ZStack(alignment: .bottomLeading) {
+                    LinearGradient(colors: [.black.opacity(0.55), .black.opacity(0.85)], startPoint: .top, endPoint: .bottom)
+                    ScrollView { OuterCoverNoticeText(onStage: true).padding(20) }.scrollIndicators(.hidden)
+                        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+                }
+                .frame(height: fold.minY)
+                .allowsHitTesting(false)
+                .accessibilityElement(children: .contain)
+                Spacer(minLength: 0)
+            }
+            .ignoresSafeArea()
+            VStack(spacing: 0) {
+                Spacer(minLength: 0)
+                HStack(spacing: 0) {
+                    OuterCoverNoticeButtons()
+                        .padding(16)
+                        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+                    Spacer(minLength: 0).frame(width: TabletopRail.width)
+                }
+                .frame(height: max(0, duo.size.height - fold.maxY), alignment: .center)
+                .background(PlayscribeRole.bg.ignoresSafeArea(edges: .bottom))
+            }
+        }
+    }
+}

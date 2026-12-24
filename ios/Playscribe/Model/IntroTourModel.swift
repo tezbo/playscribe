@@ -141,7 +141,12 @@ extension AppModel {
     /// Next, or the person did what the step points at.
     func advanceTour() {
         guard let step = tourStep else { return }
-        guard let next = step.next else { finishTour(); return }
+        guard let next = step.next else {
+            finishTour()
+            // s-tour-b-05: the last step, only where the system offers the outer display; skipped silently elsewhere.
+            if offersOuterCoverStep { outerNotice = .tour }
+            return
+        }
         tourStep = next
     }
 

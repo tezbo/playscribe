@@ -203,6 +203,8 @@ struct PersistedState: Codable {
     var tourDone: Bool?
     /// s-tour-b-04: the pose tips already shown, once per install ("bookPrompt", "book", "tabletop").
     var poseTipsSeen: [String]?
+    /// s-tour-b-05: the outer cover's notice was accepted once, so the Settings switch never shows it a second time.
+    var outerNoticeAccepted: Bool?
 }
 
 struct Toast: Equatable {
@@ -356,6 +358,8 @@ final class AppModel {
     var tourAlertsOn = false
     /// s-tour-b-04: the pose prompt or tip showing now (nil: none). Overlay in RootView; shown once per install each.
     var poseTip: PoseTip?
+    /// s-tour-b-05: the outer cover notice sheet, and where it was opened from (nil: closed).
+    var outerNotice: OuterNoticeSource?
     /// QA (INTERNAL, `tour/pick/selected`): how many tiles start picked, for the "Add N games" stills.
     var qaTourPicked = 0
     /// The tab content's safe-area insets, from the Library (bug-081): says whether the tab bar runs along the bottom or the side.
@@ -1647,6 +1651,8 @@ final class AppModel {
             case "2": startTour(picking: false); tourStep = .updates
             // s-tour-b-01: `tour/pick[/selected]` (`/empty` leaves the Library empty): the pick-games screen, with none picked or two.
             case "pick": startTour(); if parts.contains("selected") { qaTourPicked = 2 }
+            // s-tour-b-05: `tour/outer` shows the outer cover notice, as the tour's last step does.
+            case "outer": outerNotice = .tour
             // s-tour-b-04: `tour/pose/<prompt|book|tabletop>` holds that pose prompt or tip on screen (fold the device to its pose).
             case "pose":
                 switch parts.dropFirst().first {

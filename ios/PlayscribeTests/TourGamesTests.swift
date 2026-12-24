@@ -112,4 +112,20 @@ struct TourGamesTests {
         #expect(PoseTip.book.announcement == "You’re in Book. The game stays on this page and its update opens on the other page.")
         #expect(PoseTip.tabletop.announcement == "You’re in Tabletop. The game art stays on top and what you read is below.")
     }
+
+    /// s-tour-b-05: the notice's words are Ezra's finals, and "Not now" leaves the camera switch off and unaccepted.
+    @Test func theOuterCoverNoticeKeepsItsWordsAndNotNowLeavesItOff() {
+        #expect(OuterCoverNoticeCopy.heading == "Before you turn on the outer cover")
+        #expect(OuterCoverNoticeCopy.lines == [
+            "People near you can see the game you’re reading about.",
+            "It needs the camera to keep the cover on. Nothing is recorded or uploaded.",
+            "Keeping the camera on uses battery and can warm the device.",
+        ])
+        #expect(OuterCoverNoticeCopy.turnOn == "Turn on the outer cover" && OuterCoverNoticeCopy.notNow == "Not now")
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "tourOuter-\(UUID().uuidString).json"))
+        UserDefaults.standard.set(false, forKey: ReadingCamera.key)
+        m.outerNotice = .tour
+        m.dismissOuterNotice()
+        #expect(m.outerNotice == nil && !m.outerNoticeAccepted && !UserDefaults.standard.bool(forKey: ReadingCamera.key))
+    }
 }

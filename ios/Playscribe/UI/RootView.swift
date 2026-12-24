@@ -181,6 +181,7 @@ struct RootView: View {
                 LowerMessages(duo: duo)
 
                 PoseTipOverlay(duo: duo)
+                OuterCoverNoticePanel(duo: duo)
 
                 if duo.pose == .tabletop, let fold = duo.division { LowerHalfPanel(duo: duo, fold: fold) }
                 if duo.pose == .book, let fold = duo.division { BookPagePanel(duo: duo, fold: fold) }
