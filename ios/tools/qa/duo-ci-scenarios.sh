@@ -540,7 +540,7 @@ beta7) # bug-195/196/197 (beta 6): GTA VI News (no headlines: honest line, tab k
   fold 180 landscape-left; sleep 6; snap beta7 6-efootball2024-open
   ;;
 newsquiet) # s-news-quiet-01/04/05 (Iris's design 24 Dec): a quiet game's News (the dated line, "Older stories", 10 rows) and a never-covered
-  # game ("No stories about <Game> yet."), no network, in all six poses at std and AX5 (quiet), light, plus dark std.
+  # game ("No stories about <Game> found yet."), no network, in all six poses at std and AX5 (quiet), light, plus dark std.
   for size in large accessibility-extra-extra-extra-large; do
     xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
     launch -qaRoute news-quiet/dawnwalker; sleep 5; snap newsquiet 1-closed-$tag

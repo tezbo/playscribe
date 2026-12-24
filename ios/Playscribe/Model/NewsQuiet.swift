@@ -23,12 +23,12 @@ nonisolated enum NewsQuiet {
     }
 
     /// "Nothing new about God of War Ragnarök since 12 Aug 2026." (the UTC day, glued with non-breaking spaces), or
-    /// "No stories about <Game> yet."; nil when News is unchanged.
+    /// "No stories about <Game> found yet."; nil when News is unchanged.
     static func line(_ s: State, game: String) -> String? {
         switch s {
         case .normal: return nil
         case .quiet(let d): return "Nothing new about \(game) since \(day(d))."
-        case .never: return "No stories about \(game) yet."
+        case .never: return "No stories about \(game) found yet."
         }
     }
 
