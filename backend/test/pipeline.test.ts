@@ -587,6 +587,23 @@ test('news: Push Square headlines that name a tracked game are Reported news (ti
   assert.ok(!db.prepare("SELECT 1 FROM releases WHERE game_id = 'dawnwalker' AND source_ids LIKE '%pushsquare-news%'").get(), 'the news feed never makes a release')
 })
 
+test('bug-213: a headline goes to the game with the longest name it contains, and old misfiled rows leave', async () => {
+  const db = openDb(':memory:')
+  const fetchFn = fakeFetch({
+    'https://www.pushsquare.com/feeds/latest': rss([
+      { title: 'Path of Exile 2 gets a huge update', link: 'https://www.pushsquare.com/news/2026/12/poe2', date: recent(1), body: '<p>x</p>' },
+      { title: 'Path of Exile starts a new league', link: 'https://www.pushsquare.com/news/2026/12/poe1', date: recent(1), body: '<p>x</p>' },
+    ]),
+  })
+  const deps = { db, fetchFn, igdb: null }
+  await seedGames(deps)
+  // A row filed before the rule: the Path of Exile 2 headline under Path of Exile.
+  store.addNews(db, 'path-of-exile', { url: 'https://old.test/poe2', title: 'Path of Exile 2 servers are up', publishedAt: recent(2), sourceId: 'pushsquare-news' })
+  await runIngest(deps, { force: true })
+  assert.deepEqual(newsOf(db, 'poe2').map((n) => n.url), ['https://www.pushsquare.com/news/2026/12/poe2'])
+  assert.deepEqual(newsOf(db, 'path-of-exile').map((n) => n.url), ['https://www.pushsquare.com/news/2026/12/poe1'], 'the misfiled row left, the real one stayed')
+})
+
 test('bug-195: press headlines reach GTA VI by its short name; a different numbered title does not match', async () => {
   const db = openDb(':memory:')
   const fetchFn = fakeFetch({
