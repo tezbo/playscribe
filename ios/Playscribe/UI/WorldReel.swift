@@ -9,6 +9,8 @@ nonisolated enum WorldReel {
     static let fade = 1.2
     static let drift = 0.03
     static let minimum = 5
+    /// The caption scrim: the hero ground at this opacity, both modes (Iris, #1084).
+    static let scrim = 0.55
     static var cycle: Double { hold + fade }
 
     /// Titles that name the picture type, not what it shows (Iris): no caption for these.
@@ -134,14 +136,17 @@ struct WorldReelStage: View {
         .frame(width: size.width, height: size.height).clipped()
     }
 
-    /// One line, whole words, over a 64 pt scrim of the hero ground at 55% (both modes), only for a real title.
+    /// One line, whole words, only for a real title. Its scrim is the hero ground at 55% (both modes), held flat from the art's lower
+    /// edge up to the caption's top, then faded to clear over 24 pt (Iris on #1084: 4.5:1 or better at the 95th percentile in light).
     @ViewBuilder private func caption(_ item: WorldReel.Still) -> some View {
         if let text = WorldReel.caption(item.title) {
-            ZStack(alignment: .bottomLeading) {
-                LinearGradient(colors: [PlayscribeColor.heroGround.opacity(0.55), .clear], startPoint: .bottom, endPoint: .top)
-                    .frame(height: 64)
+            VStack(alignment: .leading, spacing: 0) {
+                LinearGradient(colors: [.clear, PlayscribeColor.heroGround.opacity(WorldReel.scrim)], startPoint: .top, endPoint: .bottom)
+                    .frame(height: 24)
                 WholeWordText(text: text, font: PlayscribeFont.caption.weight(.semibold), lines: 1, color: PlayscribeColor.onDarkText)
                     .padding(.horizontal, 20).padding(.bottom, 16)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(PlayscribeColor.heroGround.opacity(WorldReel.scrim))
             }
             // Capped with the stage text (Iris on #1084): never the largest text on the stage.
             .dynamicTypeSize(...DynamicTypeSize.accessibility3)
