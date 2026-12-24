@@ -19,6 +19,11 @@ on:
     branches: ['claude/**']
     paths: ['.github/workflows/duo-scenarios.yml', 'ios/tools/qa/duo-ci-scenarios.sh']
 
+# actions: read lets the prebuilt step download the compiled products Precheck kept for the tree being built.
+permissions:
+  contents: read
+  actions: read
+
 jobs:
   # A push that edits the script or this file only syntax-checks the script, on a free Linux runner with no queue.
   # It used to run the full default scenario set on a macOS runner: 25 such runs from 6 to 7 Dec held about 520
@@ -61,7 +66,15 @@ jobs:
           brew tap lycorp-jp/tap
           brew trust lycorp-jp/tap || true
           brew install lycorp-jp/tap/sim-use
+      # Precheck compiled this exact ios/ tree (the dispatched branch head, or app_ref's) and kept the app: a hit installs it and skips
+      # the build. The same app, built by the same Xcode; a miss builds as before.
+      - name: Compiled app for this tree, if Precheck kept it
+        id: pre
+        uses: ./.github/actions/prebuilt
+        with: { token: '${{ github.token }}' }
       - name: Boot the Duo and build the app
+        env:
+          HIT: ${{ steps.pre.outputs.hit }}
         run: |
           UDID=$(xcrun simctl list devices available -j | python3 -c "
           import json,sys
@@ -69,9 +82,14 @@ jobs:
           print(next(x['udid'] for k in d if 'iOS-27-1' in k for x in d[k] if 'Duo' in x['name']))")
           echo "UDID=$UDID" >> "$GITHUB_ENV"
           xcrun simctl boot "$UDID" || true
-          xcodebuild build -project ios/Playscribe.xcodeproj -scheme Playscribe -destination "id=$UDID" \
-            -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep error: build.log | head; exit 1; }
-          xcrun simctl install "$UDID" "$(ls -d build/dd/Build/Products/Debug-iphonesimulator/Playscribe.app)"
+          dd=build/dd
+          if [ "$HIT" = true ] && [ -d dd/Build/Products/Debug-iphonesimulator/Playscribe.app ]; then
+            dd=dd; echo "using Precheck's compiled app"
+          else
+            xcodebuild build -project ios/Playscribe.xcodeproj -scheme Playscribe -destination "id=$UDID" \
+              -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep error: build.log | head; exit 1; }
+          fi
+          xcrun simctl install "$UDID" "$(ls -d $dd/Build/Products/Debug-iphonesimulator/Playscribe.app)"
       - name: Run the scenarios
         env:
           TT_ROUTE: ${{ inputs.tt_route }}
