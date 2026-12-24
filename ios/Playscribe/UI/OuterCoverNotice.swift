@@ -199,6 +199,8 @@ struct OuterCoverNoticePanel: View {
                 ZStack(alignment: .bottomLeading) {
                     LinearGradient(colors: [.black.opacity(0.55), .black.opacity(0.85)], startPoint: .top, endPoint: .bottom)
                     ScrollView { OuterCoverNoticeText(onStage: true, denied: model.outerNoticeDenied).padding(20) }.scrollIndicators(.hidden)
+                        // The stage runs under the status bar (ignoresSafeArea), so the words start below it, never under the clock (AX5 still, 53d7565a run).
+                        .padding(.top, duo.safeArea.top)
                         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                 }
                 .frame(height: fold.minY)
