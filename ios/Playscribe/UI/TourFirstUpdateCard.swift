@@ -44,11 +44,16 @@ struct TourFirstUpdateCard: View {
                     .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Button(TourFirstUpdateCopy.gotIt) { model.endTourTip() }
-                .font(PlayscribeFont.subheadline.weight(.semibold))
-                .foregroundStyle(PlayscribeRole.action)
-                .frame(minWidth: 44, minHeight: 44, alignment: .leading)
-                .accessibilityIdentifier("tourTipGotIt")
+            // A bordered capsule with its 44 pt hit area inside the label, as the pose tips' Got it (a frame outside the Button left only the words tappable).
+            Button { model.endTourTip() } label: {
+                Text(TourFirstUpdateCopy.gotIt).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.action)
+                    .padding(.horizontal, 16)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .controlBorder(.outlinedButton, in: Capsule())
+                    .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("tourTipGotIt")
             TourSkipButton()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -59,6 +64,7 @@ struct TourFirstUpdateCard: View {
         .accessibilityIdentifier("tourFirstUpdateTip")
         .onAppear { AccessibilityNotification.Announcement(TourFirstUpdateCopy.announcement).post() }
         .task(id: releaseID) {
+            guard !model.qaHoldTourTip else { return }
             try? await Task.sleep(for: .seconds(TourFirstUpdateCopy.seconds))
             if model.tourTipRelease == releaseID { model.endTourTip() }
         }

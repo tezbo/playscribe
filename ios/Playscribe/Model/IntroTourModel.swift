@@ -82,6 +82,7 @@ extension AppModel {
             default: poseTip = nil
             }
         }
+        if let want = qaPoseTipWanted, want == .book && pose == .book || want == .tabletop && pose == .tabletop { poseTip = want; return }
         guard !Self.isQALaunch, !tourWelcome, !tourPicking else { return }
         switch pose {
         case .book: showPoseTip(.book, seconds: 10)
