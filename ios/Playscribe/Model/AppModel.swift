@@ -1658,6 +1658,11 @@ final class AppModel {
             default: startTour()
             }
         case "demo": resetDemo()
+        // QA (INTERNAL, bug-157): `already-in-library` is what typing a name the library holds does: the demo Library with the
+        // "Already in your library" toast showing and that game's tile highlighted, nothing added.
+        case "already-in-library":
+            resetDemo()
+            if let g = data.collection.compactMap({ game($0.gameID) }).first { showAlreadyInLibrary(g) }
         case "store-set":
             loadStoreSet(plus: parts.first == "plus")
             // "store-set/end": the Library scrolled as far as it goes, to check the last row clears the tab bar.
