@@ -93,6 +93,7 @@ export const contractProblems = {
       for (const k of ['modes', 'themes', 'franchises']) if (g[k] != null && (!Array.isArray(g[k]) || g[k].some((x: J) => typeof x !== 'string'))) out.push(`info ${id}.${k}: not [String]`)
       if (g.timeToBeat != null && (!isObj(g.timeToBeat) || Object.values<J>(g.timeToBeat).some((x: J) => typeof x !== 'number'))) out.push(`info ${id}.timeToBeat: not numbers`)
       if (g.videos != null && (!Array.isArray(g.videos) || g.videos.some((v: J) => typeof v?.youtubeId !== 'string' || typeof v?.name !== 'string'))) out.push(`info ${id}.videos: needs youtubeId and name`)
+      if (g.series != null && (!Array.isArray(g.series) || g.series.some((x: J) => typeof x?.id !== 'string' || typeof x?.name !== 'string'))) out.push(`info ${id}.series: needs id and name`)
       if (g.stills != null && (!Array.isArray(g.stills) || g.stills.some((x: J) => typeof x?.imageId !== 'string' || (x.kind !== 'screenshot' && x.kind !== 'artwork')))) out.push(`info ${id}.stills: needs imageId and kind (screenshot or artwork)`)
       if (g.links != null) for (const k of ['official', 'patchNotes']) if (g.links[k] != null && !isUrl(g.links[k])) out.push(`info ${id}.links.${k}: not a URL`)
     }

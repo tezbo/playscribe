@@ -43,6 +43,8 @@ export interface GameInfo {
   timeToBeat?: IgdbBasics['timeToBeat']
   /** IGDB screenshots then key art for the World reel: image ids with their kind, at most 12. Absent where IGDB has none. */
   stills?: Still[]
+  /** IGDB collections and franchises the game belongs to: ids "c<id>" / "f<id>" with their names. The feed joins games of one series by id. */
+  series?: { id: string; name: string }[]
 }
 
 // Patch notes page: the registry's official PS5 news page (a web page, not a feed), else the game's Steam news.
@@ -81,7 +83,15 @@ const shards: Record<string, GameInfo>[] = Array.from({ length: SHARDS }, () => 
 let n = 0
 const seen = new Set<number>()
 const FIELDS =
-  'fields summary,storyline,genres.name,first_release_date,videos.video_id,videos.name,websites.url,websites.type,similar_games.name,similar_games.cover.image_id,game_modes.name,themes.name,franchises.name,collections.name,screenshots.image_id,screenshots.width,screenshots.height,artworks.image_id,artworks.width,artworks.height' + (artTypes.size ? ',artworks.artwork_type;' : ';')
+  'fields summary,storyline,genres.name,first_release_date,videos.video_id,videos.name,websites.url,websites.type,similar_games.name,similar_games.cover.image_id,game_modes.name,themes.name,franchises.name,franchises.id,collections.name,collections.id,screenshots.image_id,screenshots.width,screenshots.height,artworks.image_id,artworks.width,artworks.height' + (artTypes.size ? ',artworks.artwork_type;' : ';')
+
+const seriesRefsOf = (g: any): { id: string; name: string }[] | undefined => {
+  const refs = [
+    ...(g.collections ?? []).map((c: any) => ({ id: `c${c.id}`, name: c.name })),
+    ...(g.franchises ?? []).map((f: any) => ({ id: `f${f.id}`, name: f.name })),
+  ].filter((r) => Number.isInteger(Number(r.id.slice(1))) && typeof r.name === 'string' && r.name.trim())
+  return refs.length ? refs : undefined
+}
 
 const addPage = async (page: any[], label: string) => {
   // Time to beat is its own IGDB endpoint, keyed by game id.
@@ -111,6 +121,7 @@ const addPage = async (page: any[], label: string) => {
       links: linksOf(g),
       similar: similarOf(g.similar_games, g.id),
       ...basicsOf(g, ttb.get(g.id)),
+      series: seriesRefsOf(g),
       stills: (() => { const st = stillsOf(g.screenshots, g.artworks, typeName); return st.length ? st : undefined })(),
     }
     shards[g.id % SHARDS]![g.id] = JSON.parse(JSON.stringify(info))
