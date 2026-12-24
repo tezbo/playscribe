@@ -79,6 +79,7 @@ jobs:
         run: |
           mkdir -p pack && GZIP=-1 tar -czf pack/products.tgz -C dd/Build Products
           ls -l pack/products.tgz | awk '{printf "products.tgz %.0f MB\n", $5/1048576}'
+          du -sm dd/Build/Products | awk '{print "products folder " $1 " MB"}'
       - name: Keep the compiled products for this tree
         if: ${{ steps.pack.outcome == 'success' }}
         continue-on-error: true
