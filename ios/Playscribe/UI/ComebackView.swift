@@ -42,13 +42,13 @@ struct ComebackView: View {
     var body: some View {
         Group {
             if duo.oneColumn {
-                scroll { stage; brings; reasonOnly; changed; gallery; world; if pins { secondaryActions } else { actions } }
+                scroll { stage; brings; changed; gallery; world; if pins { secondaryActions } else { actions } }
                     .safeAreaInset(edge: .bottom, spacing: 0) { if pins { pinnedActions } }
             } else if duo.pose == .book {
                 // bug-173 (Iris): the left page carries the case to return (stage, what it brings, what changed), so it is never half
                 // empty; the right page the gallery, the world and the actions, its primary action pinned in view at std.
                 SplitArrangement {
-                    scroll { stage; brings; reasonOnly; changed }
+                    scroll { stage; brings; changed }
                 } secondary: {
                     scroll { gallery; world; if pins { secondaryActions } else { actions } }
                         .safeAreaInset(edge: .bottom, spacing: 0) { if pins { pinnedActions } }
@@ -61,7 +61,7 @@ struct ComebackView: View {
                         .environment(\.viewOnlyStage, true)
                         .auditActive(false)
                 } secondary: {
-                    scroll { brings; reasonOnly; changed; gallery; world; if pins { secondaryActions } else { actions } }
+                    scroll { brings; changed; gallery; world; if pins { secondaryActions } else { actions } }
                         .safeAreaInset(edge: .bottom, spacing: 0) { if pins { pinnedActions } }
                         // The rail stands over the lower half's trailing edge (9ef6352 stills: lines and the bar ran under it).
                         .padding(.trailing, railWidth)
@@ -131,6 +131,9 @@ struct ComebackView: View {
                     .font(PlayscribeFont.headline)
                     .foregroundStyle(PlayscribeRole.textPrimary)
                     .accessibilityIdentifier("comebackCount")
+                // bug-214 (Iris): what we heard sits directly under the count line, above everything else, in every pose; in Tabletop the
+                // stage text is the one place that stays whole in the view-only upper half.
+                reasonOnly
             }
             .dynamicTypeSize(...DynamicTypeSize.accessibility3)
     }
