@@ -698,9 +698,10 @@ final class AppModel {
         highlight = g.id
         highlightSet = [g.id]
         nav.anchors["library"] = "lib-\(g.id)"
-        show(Toast(text: Self.alreadyInLibraryText))
+        show(Toast(text: Self.alreadyInLibraryText(g.name)))
     }
-    static let alreadyInLibraryText = "Already in your library"
+    /// Ezra's words (24 Dec): the game is named, a full sentence.
+    static func alreadyInLibraryText(_ name: String) -> String { "\(name) is already in your library." }
 
     /// Opens a game page without adding it to the library (opening is not a watchlist action).
     func browseGame(_ game: CatalogGame) {
