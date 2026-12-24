@@ -675,6 +675,33 @@ final class AppModel {
         return g.id
     }
 
+    /// bug-157: a name typed into "Add it yourself" that already means a game. The library comes first (a second tile for the same
+    /// name is never made), then the catalogue's one game of that name (added as the real game, with its updates). A name that matches
+    /// nothing, or two catalogue games, is nil and adds as typed.
+    enum TypedGameMatch: Equatable {
+        case inLibrary(CatalogGame)
+        case catalogue(CatalogGame)
+    }
+    func typedGameMatch(_ typed: String) -> TypedGameMatch? {
+        let key = CatalogGame.matchKey(typed)
+        guard !key.isEmpty else { return nil }
+        if let g = data.collection.lazy.compactMap({ self.game($0.gameID) }).first(where: { CatalogGame.matchKey($0.name) == key }) {
+            return .inLibrary(g)
+        }
+        let found = fixtures.games.filter { CatalogGame.matchKey($0.name) == key && entry($0.id) == nil }
+        return found.count == 1 ? .catalogue(found[0]) : nil
+    }
+
+    /// bug-157: the typed name is already in the library. Nothing is added; the game's tile is the one that shows, with a toast.
+    func showAlreadyInLibrary(_ g: CatalogGame) {
+        nav.filter = .all
+        highlight = g.id
+        highlightSet = [g.id]
+        nav.anchors["library"] = "lib-\(g.id)"
+        show(Toast(text: Self.alreadyInLibraryText))
+    }
+    static let alreadyInLibraryText = "Already in your library"
+
     /// Opens a game page without adding it to the library (opening is not a watchlist action).
     func browseGame(_ game: CatalogGame) {
         if entry(game.id) == nil { browsedGames[game.id] = game }
