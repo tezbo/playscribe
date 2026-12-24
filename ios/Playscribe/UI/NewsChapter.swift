@@ -182,6 +182,7 @@ struct NewsChapter: View {
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
     @Environment(\.openURL) private var openURL
+    @Environment(\.dynamicTypeSize) private var typeSize
     private var store: NewsStore { .shared }
     @State private var seriesExpanded = false
 
@@ -226,7 +227,11 @@ struct NewsChapter: View {
                     SectionHeader(title: NewsQuiet.olderHeading).padding(.top, 12).accessibilityIdentifier("newsOlderHeading")
                 }
             }
-            ForEach(list.prefix(NewsQuiet.cap(quiet))) { item in storyRow(item, game: nil) }
+            // s-news-rich-02: the same lead as the News tab while News is not quiet; the quiet design stays as it is.
+            let shown = Array(list.prefix(NewsQuiet.cap(quiet)))
+            let lead = quiet == .normal ? NewsLead.pick(shown) : nil
+            if let lead { NewsLeadCard(gameID: gameID, item: lead, touchable: duo.pose != .tabletop, book: duo.pose == .book) }
+            ForEach(shown.filter { $0.id != lead?.id }) { item in storyRow(item, game: nil, pictureGame: gameID) }
         }
         .task(id: gameID) { await store.load(gameID: gameID, igdbID: model.game(gameID)?.igdbID) }
         .onChange(of: gameID) { seriesExpanded = false }
@@ -239,7 +244,7 @@ struct NewsChapter: View {
         SectionHeader(title: NewsQuiet.seriesHeading(block.name)).padding(.top, 12).accessibilityIdentifier("newsSeriesHeading")
         ForEach(shown.rows) { row in
             let name = row.gameId.map { model.gameDisplayName($0) }.flatMap { $0.isEmpty ? nil : $0 } ?? row.gameName
-            storyRow(row.story, game: name)
+            storyRow(row.story, game: name, pictureGame: row.gameId)
         }
         if let n = shown.more, duo.pose != .tabletop {
             Button(NewsQuiet.showAll(n)) { seriesExpanded = true }
@@ -251,19 +256,25 @@ struct NewsChapter: View {
         }
     }
 
-    /// One story: its game first when it is another game's (the series block), the headline, then date and tag.
-    @ViewBuilder private func storyRow(_ item: NewsItem, game: String?) -> some View {
-        let row = VStack(alignment: .leading, spacing: 4) {
-            if let game {
-                Text(game).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
+    /// One story: its game's picture (s-news-rich-01/02), its game first when it is another game's (the series block), the
+    /// headline, then date and tag. The picture sits at the leading side, or above the words at accessibility sizes.
+    @ViewBuilder private func storyRow(_ item: NewsItem, game: String?, pictureGame: String?) -> some View {
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(alignment: .top, spacing: 12))
+        let row = layout {
+            NewsRowPicture(gameID: pictureGame, item: item)
+            VStack(alignment: .leading, spacing: 4) {
+                if let game {
+                    Text(game).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Text(item.title).font(PlayscribeFont.headline).multilineTextAlignment(.leading)
+                HStack(spacing: 8) {
+                    if let d = item.date { Text(d.shortDay) }
+                    Tag(text: item.tagText)
+                }
+                .font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
             }
-            Text(item.title).font(PlayscribeFont.headline).multilineTextAlignment(.leading)
-            HStack(spacing: 8) {
-                if let d = item.date { Text(d.shortDay) }
-                Tag(text: item.tagText)
-            }
-            .font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .contentShape(Rectangle())
@@ -315,8 +326,16 @@ struct NewsView: View {
 
     private var stillLoading: Bool { ids.contains { !store.loaded.contains($0) } }
 
+    /// s-news-rich-02: the lead post (the newest, or an Official one within 24 h of it) and the rows after it.
+    static func split(_ list: [(game: String, item: NewsItem)]) -> (lead: (game: String, item: NewsItem)?, rows: [(game: String, item: NewsItem)]) {
+        guard let pick = NewsLead.pick(list.map(\.item)), let i = list.firstIndex(where: { $0.item.id == pick.id }) else { return (nil, list) }
+        var rows = list; let lead = rows.remove(at: i)
+        return (lead, rows)
+    }
+
     var body: some View {
         let list = posts
+        let parts = Self.split(list)
         let badgeExtra = duo.occlusions.filter { $0.minY < 190 && $0.maxY > 40 }
             .map { max(0, duo.size.width - $0.minX) }.max() ?? 0
         Group {
@@ -347,26 +366,38 @@ struct NewsView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .accessibilityElement(children: .combine)
             } else if duo.pose == .book, let fold = duo.division {
-                // TT-0: in the book pose the rows are cards on either page, never across the fold.
-                ScrollView {
-                    LazyVGrid(columns: [GridItem(.fixed(max(0, fold.minX - 32)), spacing: 0, alignment: .top),
-                                        GridItem(.fixed(fold.width + 32), spacing: 0),
-                                        GridItem(.flexible(), spacing: 0, alignment: .top)],
-                              alignment: .leading, spacing: 12) {
-                        ForEach(Array(list.enumerated()), id: \.element.item.id) { i, post in
-                            NewsRow(gameID: post.game, item: post.item)
-                                .padding(12)
-                                .background(PlayscribeRole.chipFill.opacity(0.5), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                            if i.isMultiple(of: 2) { Color.clear.frame(height: 1).accessibilityHidden(true) }
+                // TT-0: nothing across the fold. s-news-rich-02 (Iris): the lead on the left page, the rows on the right; each page
+                // scrolls on its own.
+                HStack(alignment: .top, spacing: 0) {
+                    ScrollView {
+                        if let lead = parts.lead {
+                            NewsLeadCard(gameID: lead.game, item: lead.item, touchable: true, book: true).padding(16)
                         }
                     }
-                    .padding(.horizontal, 16)
+                    .frame(width: max(0, fold.minX))
+                    Color.clear.frame(width: fold.width).accessibilityHidden(true)
+                    ScrollView {
+                        LazyVStack(alignment: .leading, spacing: 12) {
+                            ForEach(parts.rows, id: \.item.id) { post in NewsRow(gameID: post.game, item: post.item) }
+                        }
+                        .padding(16)
+                    }
+                    .frame(maxWidth: .infinity)
                 }
                 .clearsMessages()
                 .frame(width: duo.size.width)
             } else {
                 List {
-                    ForEach(list, id: \.item.id) { post in NewsRow(gameID: post.game, item: post.item) }
+                    // Tabletop: the lead also shows on the stage, view only (G-4); here it is the first row, so it can be opened.
+                    if let lead = parts.lead {
+                        if duo.pose == .tabletop {
+                            NewsRow(gameID: lead.game, item: lead.item)
+                        } else {
+                            NewsLeadCard(gameID: lead.game, item: lead.item, touchable: true)
+                                .listRowSeparator(.hidden)
+                        }
+                    }
+                    ForEach(parts.rows, id: \.item.id) { post in NewsRow(gameID: post.game, item: post.item) }
                 }
                 // The list's own ground is the page's bg (Iris on #563: the system grouped grey met the cream stage at the fold).
                 .scrollContentBackground(.hidden)
@@ -382,7 +413,18 @@ struct NewsView: View {
         .background(PlayscribeRole.bg.ignoresSafeArea())
         .overlay(alignment: .topLeading) {
             if duo.pose == .tabletop {
-                Text("News").font(PlayscribeFont.largeTitle).padding(24).allowsHitTesting(false)
+                // The standing half: the title, then the lead, view only (G-4, Iris's design).
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("News").font(PlayscribeFont.largeTitle)
+                    if let lead = parts.lead, let fold = duo.division {
+                        NewsLeadCard(gameID: lead.game, item: lead.item, touchable: false)
+                            .frame(maxHeight: max(0, fold.minY - 110), alignment: .top)
+                            .clipped()
+                    }
+                }
+                .padding(24)
+                .padding(.trailing, railWidth)
+                .allowsHitTesting(false)
             }
         }
         .navigationTitle("News")
@@ -409,7 +451,8 @@ struct NewsRow: View {
         Button { openURL(item.url) } label: {
             let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(alignment: .top, spacing: 16))
             layout {
-                if let g { CoverView(game: g, cornerRadius: 4).frame(width: 40) }
+                // s-news-rich-02: the story's picture from its game's own pool, decorative (the row reads as one element).
+                NewsRowPicture(gameID: g == nil ? nil : gameID, item: item)
                 VStack(alignment: .leading, spacing: 4) {
                     // Whole words then "…", never a cut word (G-8; Iris): 4 lines at accessibility sizes.
                     WholeWordText(text: item.title, font: PlayscribeFont.subheadline.weight(.semibold), lines: typeSize.isAccessibilitySize ? 4 : 3)
