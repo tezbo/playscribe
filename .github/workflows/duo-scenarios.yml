@@ -51,6 +51,8 @@ jobs:
           APP_REF: ${{ inputs.app_ref }}
         run: |
           if [ -n "$APP_REF" ]; then
+            # The branch being built may not have the local prebuilt action (a branch not yet rebased on main): keep this ref's copy.
+            rm -rf /tmp/prebuilt-action && cp -R .github/actions/prebuilt /tmp/prebuilt-action
             cp ios/tools/qa/duo-ci-scenarios.sh /tmp/duo-ci-scenarios.sh
             cp ios/tools/qa/check-no-youtube-buttons.sh /tmp/check-no-youtube-buttons.sh
             cp ios/tools/qa/check-inline-player.sh /tmp/check-inline-player.sh
@@ -59,6 +61,7 @@ jobs:
             cp /tmp/duo-ci-scenarios.sh ios/tools/qa/duo-ci-scenarios.sh
             cp /tmp/check-no-youtube-buttons.sh ios/tools/qa/check-no-youtube-buttons.sh
             cp /tmp/check-inline-player.sh ios/tools/qa/check-inline-player.sh
+            mkdir -p .github/actions && rm -rf .github/actions/prebuilt && cp -R /tmp/prebuilt-action .github/actions/prebuilt
           fi
       - run: sudo xcode-select -s /Applications/Xcode_27.1.app && brew install xcodegen ffmpeg && (cd ios && xcodegen generate)
       - name: Install sim-use
@@ -70,6 +73,8 @@ jobs:
       # the build. The same app, built by the same Xcode; a miss builds as before.
       - name: Compiled app for this tree, if Precheck kept it
         id: pre
+        # A lookup that cannot run leaves hit empty and the build below runs as before.
+        continue-on-error: true
         uses: ./.github/actions/prebuilt
         with: { token: '${{ github.token }}' }
       - name: Boot the Duo and build the app
