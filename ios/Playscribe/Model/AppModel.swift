@@ -347,6 +347,8 @@ final class AppModel {
     /// A game's trailer from its basics, or a Gallery video (no release). The game gives the Tabletop stage its key art.
     var trailer: (videoID: String, name: String, gameID: String?)?
     var highlight: String?
+    /// QA (INTERNAL): keeps the Library's tile highlight (which fades after 1 s) so a still can show it.
+    var qaHoldHighlight = false
     /// GR-4: the in-book and Search tab note query, and its scope. Kept across pose changes (P-1).
     var noteQuery = ""
     /// Tabletop: first-letter filter for the notes search (the keyboard never opens there).
@@ -693,12 +695,12 @@ final class AppModel {
     }
 
     /// bug-157: the typed name is already in the library. Nothing is added; the game's tile is the one that shows, with a toast.
-    func showAlreadyInLibrary(_ g: CatalogGame) {
+    func showAlreadyInLibrary(_ g: CatalogGame, toastSeconds: Double? = nil) {
         nav.filter = .all
         highlight = g.id
         highlightSet = [g.id]
         nav.anchors["library"] = "lib-\(g.id)"
-        show(Toast(text: Self.alreadyInLibraryText(g.name.gluingTrailingNumeral)))
+        show(Toast(text: Self.alreadyInLibraryText(g.name.gluingTrailingNumeral), seconds: toastSeconds))
     }
     /// Ezra's words (24 Dec): the game is named, a full sentence.
     static func alreadyInLibraryText(_ name: String) -> String { "\(name) is already in your library." }
@@ -1663,7 +1665,7 @@ final class AppModel {
         // "Already in your library" toast showing and that game's tile highlighted, nothing added.
         case "already-in-library":
             resetDemo()
-            if let g = data.collection.compactMap({ game($0.gameID) }).first { showAlreadyInLibrary(g) }
+            if let g = data.collection.compactMap({ game($0.gameID) }).first { qaHoldHighlight = true; showAlreadyInLibrary(g, toastSeconds: 3600) }   // held for the still
         case "store-set":
             loadStoreSet(plus: parts.first == "plus")
             // "store-set/end": the Library scrolled as far as it goes, to check the last row clears the tab bar.
