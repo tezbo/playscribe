@@ -577,7 +577,7 @@ export const addNews = (db: DB, gameId: string, post: { url: string; title: stri
     .prepare('INSERT OR IGNORE INTO news (game_id, url, title, published_at, source_id) VALUES (?, ?, ?, ?, ?)')
     .run(gameId, post.url, post.title.trim().slice(0, 200), post.publishedAt, post.sourceId)
 
-const newsVerification = (sourceId: string): 'official' | 'reported' =>
+export const newsVerification = (sourceId: string): 'official' | 'reported' =>
   (newsSources.sources as Record<string, { verification?: string }>)[sourceId]?.verification === 'reported' ? 'reported' : 'official'
 
 /**
