@@ -50,6 +50,15 @@ class Rerun(unittest.TestCase):
         self.assertEqual(ids, [])
         self.assertIn("latest", why)
 
+    def test_dispatched_run_is_rerun_though_main_moved(self):
+        r = run(event="workflow_dispatch", head_branch="main")
+        ids, _ = decide(r, REPO, lambda b: "newer", [job(1)], ann({1: [DROPPED]}))
+        self.assertEqual(ids, [1])
+
+    def test_dispatched_run_still_obeys_the_attempt_cap(self):
+        r = run(event="workflow_dispatch", head_branch="main", run_attempt=4)
+        self.assertEqual(decide(r, REPO, lambda b: "newer", [job(1)], ann({1: [DROPPED]}))[0], [])
+
     def test_attempt_cap(self):
         self.assertEqual(decide(run(run_attempt=3), REPO, LATEST, [job(1)], ann({1: [DROPPED]}))[0], [1])
         self.assertEqual(decide(run(run_attempt=4), REPO, LATEST, [job(1)], ann({1: [DROPPED]}))[0], [])

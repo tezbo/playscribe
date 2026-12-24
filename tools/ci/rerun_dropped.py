@@ -7,7 +7,7 @@ repeats nothing. This script re-runs those jobs, one by one (never rerun-failed-
 failed), when ALL of these hold:
   - the run is finished with a cancelled or failure conclusion, on this repository (not a fork);
   - the run has been attempted at most 3 times (so a job gets the original plus at most 3 re-runs);
-  - the commit is still the latest on its branch (a newer push makes the run stale, and its own concurrency rule cancels it);
+  - the commit is still the latest on its branch, for push and pull_request runs (a newer push makes the run stale, and its own concurrency rule cancels it);
   - the job's conclusion is cancelled, it never had a runner, it started no step, and its annotation is exactly the message above.
 A dropped job that stays dropped after the last attempt stays cancelled: nothing here turns it into a pass.
 Never exits non-zero: a failed run of this workflow would email the account that pushed.
@@ -45,9 +45,12 @@ def decide(run, repo, branch_sha, jobs, annotations_of):
         return [], "not a branch of this repository"
     if int(run.get("run_attempt") or 1) > MAX_RUN_ATTEMPT:
         return [], f"already attempted {run.get('run_attempt')} times"
-    sha = branch_sha(run.get("head_branch"))
-    if not sha or sha != run.get("head_sha"):
-        return [], "commit is no longer the branch's latest"
+    if run.get("event") != "workflow_dispatch":
+        # The stale-run guard is for push and pull_request runs. A dispatched run is somebody's deliberate ask: its
+        # head_sha is the dispatch ref's sha (often main, which moves with every merge), so it is never "the branch's latest".
+        sha = branch_sha(run.get("head_branch"))
+        if not sha or sha != run.get("head_sha"):
+            return [], "commit is no longer the branch's latest"
     ids = [j["id"] for j in dropped_jobs(jobs, annotations_of)]
     return ids, ("re-running dropped jobs" if ids else "no job was dropped before a runner")
 
