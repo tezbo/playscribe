@@ -56,12 +56,12 @@ class Rerun(unittest.TestCase):
         self.assertEqual(ids, [1])
 
     def test_dispatched_run_still_obeys_the_attempt_cap(self):
-        r = run(event="workflow_dispatch", head_branch="main", run_attempt=4)
+        r = run(event="workflow_dispatch", head_branch="main", run_attempt=13)
         self.assertEqual(decide(r, REPO, lambda b: "newer", [job(1)], ann({1: [DROPPED]}))[0], [])
 
     def test_attempt_cap(self):
-        self.assertEqual(decide(run(run_attempt=3), REPO, LATEST, [job(1)], ann({1: [DROPPED]}))[0], [1])
-        self.assertEqual(decide(run(run_attempt=4), REPO, LATEST, [job(1)], ann({1: [DROPPED]}))[0], [])
+        self.assertEqual(decide(run(run_attempt=12), REPO, LATEST, [job(1)], ann({1: [DROPPED]}))[0], [1])
+        self.assertEqual(decide(run(run_attempt=13), REPO, LATEST, [job(1)], ann({1: [DROPPED]}))[0], [])
 
     def test_fork_is_left_alone(self):
         r = run(head_repository={"full_name": "someone/playscribe"})
