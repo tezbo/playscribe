@@ -50,4 +50,11 @@ struct TourGamesTests {
         let three: Set = ["gta5", "witcher-3", "marvel-rivals"]
         #expect(AppModel.tourGames(popular, limit: 4) { three.contains($0.id) }.map(\.id) == ["gta5", "witcher-3", "marvel-rivals"])
     }
+
+    /// s-tour-b-02: "Add N games" opens the newest PS5 update only when it has notes; otherwise the Library shows.
+    @Test func firstUpdateIsTheNewestPS5OneWithNotes() {
+        #expect(AppModel.firstTourRelease([release("old", daysAgo: 30, notes: true), release("new", daysAgo: 1, notes: true)])?.id == "new")
+        #expect(AppModel.firstTourRelease([release("new", daysAgo: 1, notes: false), release("old", daysAgo: 30, notes: true)]) == nil)
+        #expect(AppModel.firstTourRelease([release("pc", daysAgo: 0, notes: true, ps5: false)]) == nil)
+    }
 }

@@ -279,7 +279,7 @@ struct RootView: View {
         .onChange(of: splashVisible, initial: true) { _, visible in
             if !visible && model.offersTourAtLaunch && model.tourStep == nil { model.tourWelcome = true }
         }
-        .onChange(of: model.nav.gameID) { _, id in if id != nil { model.tourNoticed(openedGame: true) } }
+        .onChange(of: model.nav.gameID) { _, id in if id != nil { model.tourNoticed(openedGame: true) } else { model.tourBackInLibrary() } }
         // bug-136: "Patch notes added just now" lasts while its update is on screen; leaving the page drops it for good.
         .onChange(of: model.notesJustAdded.map { model.isViewing($0.gameID, $0.releaseID) }) { _, _ in model.dropNotesJustAddedIfLeft() }
         .onChange(of: model.data.nav.tab) { _, tab in model.tourNoticed(tab: tab) }

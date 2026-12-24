@@ -23,11 +23,46 @@ extension AppModel {
         if picking { tourPicking = true; tourStep = nil } else { tourStep = .openGame }
     }
 
-    /// s-tour-b-01: "Add N games" (or "Skip for now" with none): the picks join the Library, then the tour goes on.
+    /// s-tour-b-01, s-tour-b-02: "Add N games" (or "Skip for now" with none): the picks join the Library, then the first picked game
+    /// whose newest PS5 update has notes opens on that update, read, with the tip under its status block. With none to open
+    /// (nothing picked, or no notes anywhere) the Library shows and the tour goes on at its first step.
     func finishTourPicking(adding games: [CatalogGame]) {
         if !games.isEmpty { addGames(games, status: .owned) }
         tourPicking = false
-        tourStep = .openGame
+        guard !games.isEmpty else { tourStep = .openGame; return }
+        tourOpening = true
+        Task { await openFirstTourUpdate(among: games) }
+    }
+
+    private func openFirstTourUpdate(among games: [CatalogGame]) async {
+        defer { tourOpening = false }
+        for g in games {
+            // A game just added may still be loading its history; the first one with a notes-bearing newest update wins.
+            await refreshHistories([g.id])
+            guard tourOpening, let r = Self.firstTourRelease(releases(g.id)) else { continue }
+            openRelease(gameID: g.id, releaseID: r.id)
+            tourTipRelease = r.id
+            tourResumeUpdates = true
+            return
+        }
+        if tourOpening { tourStep = .openGame }
+    }
+
+    /// A game's newest PS5 update when it has a notes body; nil otherwise (a game with no notes is never the first one opened, bug-077).
+    static func firstTourRelease(_ releases: [Release]) -> Release? {
+        guard newestPS5HasNotes(releases) else { return nil }
+        return releases.filter(\.isPS5Listed).sorted { newer($0, $1, by: \.ps5Date) }.first
+    }
+
+    /// The tip ends: on Got it, on a scroll of 44 pt, after 12 s, or when the person leaves the page.
+    func endTourTip() { tourTipRelease = nil }
+
+    /// Back in the Library after the first update: the tour goes on at the step that follows.
+    func tourBackInLibrary() {
+        tourTipRelease = nil
+        guard tourResumeUpdates else { return }
+        tourResumeUpdates = false
+        if tourStep == nil && !tourPicking && !tourWelcome { tourStep = .updates }
     }
 
     /// The picker's tiles: up to `tourPickLimit` games whose newest PS5 update has notes, else plain Popular (never an empty grid).
@@ -50,6 +85,9 @@ extension AppModel {
     func endTour() {
         tourWelcome = false
         tourPicking = false
+        tourOpening = false
+        tourTipRelease = nil
+        tourResumeUpdates = false
         tourStep = nil
         data.tourDone = true
     }
@@ -70,7 +108,7 @@ extension AppModel {
     /// bug-077: while the tour runs (its welcome card or any step), the empty Library's game row offers only games whose newest
     /// PS5 update has notes, so the first game a new player opens reads well (Jun's blind playtest: GTA V opened on an update
     /// with no notes). Outside the tour the Popular strip is unfiltered: any game can still be found and added (Nadia).
-    var tourActive: Bool { tourWelcome || tourStep != nil || tourPicking }
+    var tourActive: Bool { tourWelcome || tourStep != nil || tourPicking || tourOpening || tourTipRelease != nil }
 
     /// The tour's row: Popular on PS5 in its own order, keeping the games whose newest PS5 update the app has, from the feed or
     /// the bundled data, has a notes body. A game with no update the app knows of is skipped, as is one only listed by IGDB.

@@ -429,6 +429,8 @@ struct ReleasePage: View {
             if inPlace, r.isPS5Listed, !shareBesideTitle { HStack { ShareUpdateButton(release: r); Spacer(minLength: 0) } }
             }
             .dynamicTypeSize(...(duo.pose == .tabletop ? DynamicTypeSize.accessibility3 : DynamicTypeSize.accessibility5))
+            // s-tour-b-02: the intro tour's one tip, under the status block and above what changed, only on the update it opened.
+            TourFirstUpdateCard(releaseID: r.id)
             ForYouCard(release: r)
             if r.notes.contains(where: { $0.items.contains { $0.spoiler == true } }) {
                 SpoilerLine(gameID: r.gameID)

@@ -343,6 +343,12 @@ final class AppModel {
     var tourStep: TourStep?
     /// s-tour-b-01: the pick-games screen is up (the tour's first screen, before step 1).
     var tourPicking = false
+    /// s-tour-b-02: "Add N games" found the first picked game's newest update and is opening it (history may still be loading).
+    var tourOpening = false
+    /// s-tour-b-02: the release whose page shows the one-line tip "This is the newest PS5 update." (nil: none showing).
+    var tourTipRelease: String?
+    /// s-tour-b-02: the tour goes on once the person is back in the Library (Back from the page).
+    var tourResumeUpdates = false
     /// QA (INTERNAL, `tour/pick/selected`): how many tiles start picked, for the "Add N games" stills.
     var qaTourPicked = 0
     /// The tab content's safe-area insets, from the Library (bug-081): says whether the tab bar runs along the bottom or the side.
@@ -1634,6 +1640,11 @@ final class AppModel {
             case "2": startTour(picking: false); tourStep = .updates
             // s-tour-b-01: `tour/pick[/selected]` (`/empty` leaves the Library empty): the pick-games screen, with none picked or two.
             case "pick": startTour(); if parts.contains("selected") { qaTourPicked = 2 }
+            // s-tour-b-02: `tour/first[/<game>]` is the page "Add N games" opens: that game's newest PS5 update (the first demo game with
+            // notes by default), read, with the tip under its status block.
+            case "first":
+                let id = parts.count > 1 ? parts[1] : (data.collection.first { Self.newestPS5HasNotes(releases($0.gameID)) }?.gameID ?? "")
+                if let r = Self.firstTourRelease(releases(id)) { openRelease(gameID: id, releaseID: r.id); tourTipRelease = r.id; tourResumeUpdates = true }
             default: startTour(picking: false)
             }
         case "demo": resetDemo()
