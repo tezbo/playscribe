@@ -96,6 +96,20 @@ struct TourGamesTests {
         #expect(m.data.poseTipsSeen == ["book", "tabletop"])
     }
 
+    /// s-tour-b-04 (Iris, 24 Dec): the Book and Tabletop tips are cards in the Library's page, and the alerts offer waits while one shows.
+    @Test func theAlertsOfferWaitsForAnInFlowPoseTip() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "tourPoseOffer-\(UUID().uuidString).json"))
+        #expect(!m.poseTipInFlow)
+        m.poseTip = .bookPrompt
+        #expect(!m.poseTipInFlow, "the Closed prompt floats over the page, it is not in the flow")
+        m.poseTip = .book
+        #expect(m.poseTipInFlow && !m.showsEarlyAlertsOffer)
+        m.poseTip = .tabletop
+        #expect(m.poseTipInFlow && !m.showsEarlyAlertsOffer)
+        m.endPoseTip()
+        #expect(m.poseTip == nil && !m.poseTipInFlow)
+    }
+
     @Test func theBookPromptComesOnlyInClosedDuringTheTourAndOnce() {
         let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "tourPrompt-\(UUID().uuidString).json"))
         m.offerBookPrompt(pose: .closed)

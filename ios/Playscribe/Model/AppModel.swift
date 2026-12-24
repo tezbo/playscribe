@@ -2628,7 +2628,9 @@ final class AppModel {
     }
 
     /// The offer waits for the "Added … Undo" toast to go (Iris, #816): the toast sat on its buttons. The list card stays away meanwhile.
-    var showsEarlyAlertsOffer: Bool { earlyAlertsOfferDue && toast == nil }
+    /// s-tour-b-04 (Iris, 24 Dec): while a Book or Tabletop pose tip shows in the Library's page, the alerts cards wait, so one card shows at a time.
+    var poseTipInFlow: Bool { poseTip == .book || poseTip == .tabletop }
+    var showsEarlyAlertsOffer: Bool { earlyAlertsOfferDue && toast == nil && !poseTipInFlow }
     /// The pinned offer's height while it shows (measured by the offer), so the front cover can leave room for it. Not stored.
     var earlyOfferHeight: CGFloat = 0
     /// bug-136: the update whose notes arrived while it was on screen (see notesArrivedLanded).

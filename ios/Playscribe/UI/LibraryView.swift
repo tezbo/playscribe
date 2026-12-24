@@ -353,7 +353,7 @@ struct LibraryShelf: View {
         VStack(alignment: .leading, spacing: 14) {
             // bug-120 (Iris, option A): the quick-actions tip sits right under the tiles, first of the cards, in every pose.
             if tip && !tipAboveChips(all) && model.pressTipVisible && !all.isEmpty { PressTipLine().transition(.opacity) }
-            if model.showsNotificationCard, !all.isEmpty, !model.earlyAlertsOfferDue {
+            if model.showsNotificationCard, !all.isEmpty, !model.earlyAlertsOfferDue, !model.poseTipInFlow {
                 // Named only after a game the feed tracks: an alert is never promised for one it doesn't (Astro Bot, beta 3).
                 NotificationInviteCard(gameName: all.first(where: { model.feedTracksGame($0.game.id) })?.game.name)
                     .readingMark("card-notify")   // inside the `if`: no gap when absent
@@ -561,6 +561,8 @@ struct LibraryShelf: View {
                         let deck = model.latestDeck
                         DeckStepRow(cards: deck, current: model.deckSelection ?? deck.first?.id) { model.deckSelection = $0 }
                     }
+                    // s-tour-b-04 (Iris, 24 Dec): the Tabletop tip is in the page, 12 pt under Previous and Next, above Playing/Upcoming.
+                    if duo.pose == .tabletop && model.libraryTab == .playing { InFlowPoseTip(tip: .tabletop).padding(.top, -2) }
                     LibraryTabPicker()
                         .frame(width: duo.pose == .book ? duo.division.map { max(0, $0.minX - 24 - 16) } : nil, alignment: .leading)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -631,6 +633,8 @@ struct LibraryShelf: View {
                             Text("Library").font(PlayscribeFont.largeTitle).accessibilityAddTraits(.isHeader)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                             if model.libraryTab == .playing { FeedStatusLine().padding(.top, -8) }
+                            // s-tour-b-04 (Iris, 24 Dec): the Book tip is on the left page, under the title and Checked line, above Playing/Upcoming.
+                            if model.libraryTab == .playing { InFlowPoseTip(tip: .book, width: leftWidth) }
                             LibraryTabPicker()
                             if !all.isEmpty { searchField(binding: $model.libraryQuery) }
                             if all.count >= 2 && layout == .tiles {

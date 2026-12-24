@@ -69,7 +69,7 @@ extension AppModel {
         guard let seconds else { return }
         Task { [weak self] in
             try? await Task.sleep(for: .seconds(seconds))
-            if self?.poseTip == tip { self?.poseTip = nil }
+            if self?.poseTip == tip { self?.collapsePoseTip() }
         }
     }
 
@@ -96,7 +96,10 @@ extension AppModel {
         showPoseTip(.bookPrompt, seconds: 20)
     }
 
-    func endPoseTip() { poseTip = nil }
+    func endPoseTip() { collapsePoseTip() }
+
+    /// The in-flow tips collapse and the content moves back up: the standard ease, a fade under Reduce Motion (its transition is `.opacity`).
+    private func collapsePoseTip() { withAnimation(.easeOut(duration: 0.25)) { poseTip = nil } }
 
     /// The tip ends: on Got it, on a scroll of 44 pt, after 12 s, or when the person leaves the page.
     func endTourTip() { tourTipRelease = nil }
