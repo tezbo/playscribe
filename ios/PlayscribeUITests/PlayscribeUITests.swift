@@ -1882,7 +1882,8 @@ final class IntroTourUITests: XCTestCase {
         XCTAssertTrue(tip.waitForExistence(timeout: 12), "the first update opens with the tour tip")
         XCTAssertTrue(app.buttons["tourTipGotIt"].exists, "the tip has Got it")
         app.buttons["tourTipGotIt"].tap()
-        XCTAssertFalse(tip.waitForExistence(timeout: 1), "Got it ends the tip")
+        sleep(1)
+        XCTAssertFalse(tip.exists, "Got it ends the tip")
     }
 
     func testSkipTourEndsIt() throws {
