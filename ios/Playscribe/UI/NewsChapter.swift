@@ -22,10 +22,12 @@ final class NewsStore {
     private(set) var loaded: Set<String> = []
     /// Each game's newest story date from the feed (s-news-quiet-01).
     private(set) var newestAt: [String: Date] = [:]
+    /// Each game's series stories from the feed (s-news-quiet-03).
+    private(set) var series: [String: NewsSeries] = [:]
     /// QA (route `news-quiet/<game>[/none]`): games whose stories were set by the route; no download replaces them.
     @ObservationIgnored private var qaFixed: Set<String> = []
-    func qaSet(_ gameID: String, items list: [NewsItem], newestAt date: Date?) {
-        qaFixed.insert(gameID); items[gameID] = list; newestAt[gameID] = date; failed.remove(gameID); loaded.insert(gameID)
+    func qaSet(_ gameID: String, items list: [NewsItem], newestAt date: Date?, series block: NewsSeries? = nil) {
+        qaFixed.insert(gameID); items[gameID] = list; newestAt[gameID] = date; series[gameID] = block; failed.remove(gameID); loaded.insert(gameID)
     }
     @ObservationIgnored private var index: FeedClient.Index?
     nonisolated static let log = Logger(subsystem: "co.codeconnectors.playscribe", category: "news")
@@ -34,16 +36,18 @@ final class NewsStore {
         var items: [NewsItem]
         /// The newest story's date (#1079), for the quiet line; absent when there are no stories.
         var newestAt: Date?
+        var series: NewsSeries?
         init(from decoder: Decoder) throws {
             let c = try decoder.container(keyedBy: CodingKeys.self)
             newestAt = try? c.decodeIfPresent(Date.self, forKey: .newestAt)
+            series = try? c.decodeIfPresent(NewsSeries.self, forKey: .series)
             // One malformed item never costs the list.
             var list = try c.nestedUnkeyedContainer(forKey: .items)
             var out: [NewsItem] = []
             while !list.isAtEnd { if let i = try? list.decode(NewsItem.self) { out.append(i) } else { _ = try? list.decode(Skip.self) } }
             items = out
         }
-        enum CodingKeys: String, CodingKey { case items, newestAt }
+        enum CodingKeys: String, CodingKey { case items, newestAt, series }
         struct Skip: Decodable {}
     }
 
@@ -105,7 +109,7 @@ final class NewsStore {
     private func run(gameID: String, igdbID: Int?) async {
         defer { inFlight[gameID] = nil; loaded.insert(gameID) }
         if items[gameID] == nil, let raw = try? Data(contentsOf: Self.cacheURL(gameID)),
-           let f = try? JSONCoding.decoder.decode(File.self, from: raw) { items[gameID] = f.items; newestAt[gameID] = f.newestAt }
+           let f = try? JSONCoding.decoder.decode(File.self, from: raw) { items[gameID] = f.items; newestAt[gameID] = f.newestAt; series[gameID] = f.series }
         let idx: FeedClient.Index
         do { idx = try await fetchIndex() } catch { record(gameID, error); return }
         guard let entry = idx.games.first(where: { $0.id == gameID }) ?? idx.games.first(where: { igdbID != nil && $0.igdbId == igdbID }) else {
@@ -118,6 +122,7 @@ final class NewsStore {
             try? raw.write(to: Self.cacheURL(gameID), options: .atomic)
             items[gameID] = file.items
             newestAt[gameID] = file.newestAt
+            series[gameID] = file.series
             clear(gameID)
             Self.log.notice("news: \(gameID, privacy: .public) as \(entry.id, privacy: .public): \(file.items.count) items")
         } catch {
@@ -178,6 +183,7 @@ struct NewsChapter: View {
     @Environment(\.duo) private var duo
     @Environment(\.openURL) private var openURL
     private var store: NewsStore { .shared }
+    @State private var seriesExpanded = false
 
     private var quiet: NewsQuiet.State {
         guard store.loaded.contains(gameID) || store.items[gameID] != nil, !store.failed.contains(gameID) || store.items[gameID] != nil else { return .normal }
@@ -213,35 +219,64 @@ struct NewsChapter: View {
                 .padding(.vertical, list.isEmpty ? 20 : 4)
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("newsQuietLine")
+                if let block = store.series[gameID], NewsQuiet.showsSeries(quiet, series: block) {
+                    seriesBlock(block)
+                }
                 if case .quiet = quiet {
                     SectionHeader(title: NewsQuiet.olderHeading).padding(.top, 12).accessibilityIdentifier("newsOlderHeading")
                 }
             }
-            ForEach(list.prefix(NewsQuiet.cap(quiet))) { item in
-                let row = VStack(alignment: .leading, spacing: 4) {
-                    Text(item.title).font(PlayscribeFont.headline).multilineTextAlignment(.leading)
-                    HStack(spacing: 8) {
-                        if let d = item.date { Text(d.shortDay) }
-                        Tag(text: item.tagText)
-                    }
-                    .font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
-                }
-                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                .contentShape(Rectangle())
-                if duo.pose == .tabletop {
-                    // View only means no touch, never hidden from VoiceOver (Iris, 7 Nov): the headline is read as text, in order,
-                    // and is not a link here (no Button, no link trait, no hint), so there is no action to activate.
-                    row.accessibilityElement(children: .combine)
-                } else {
-                    Button { openURL(item.url) } label: { row }
-                        .buttonStyle(.plain)
-                        .tappableFrame()
-                        .accessibilityAddTraits(.isLink)
-                        .accessibilityHint("Opens in your browser")
-                }
-            }
+            ForEach(list.prefix(NewsQuiet.cap(quiet))) { item in storyRow(item, game: nil) }
         }
         .task(id: gameID) { await store.load(gameID: gameID, igdbID: model.game(gameID)?.igdbID) }
+        .onChange(of: gameID) { seriesExpanded = false }
+    }
+
+    /// "From the <Series> series" (s-news-quiet-03): 5 rows, each leading with the game it is about, then "Show all n".
+    /// In Tabletop the stage is view only (G-4), so there is no button: the same 5 rows, read in order.
+    @ViewBuilder private func seriesBlock(_ block: NewsSeries) -> some View {
+        let shown = NewsQuiet.seriesRows(block, expanded: seriesExpanded)
+        SectionHeader(title: NewsQuiet.seriesHeading(block.name)).padding(.top, 12).accessibilityIdentifier("newsSeriesHeading")
+        ForEach(shown.rows) { row in
+            let name = row.gameId.map { model.gameDisplayName($0) }.flatMap { $0.isEmpty ? nil : $0 } ?? row.gameName
+            storyRow(row.story, game: name)
+        }
+        if let n = shown.more, duo.pose != .tabletop {
+            Button(NewsQuiet.showAll(n)) { seriesExpanded = true }
+                .font(PlayscribeFont.subheadline.weight(.semibold))
+                .hitTarget()
+                .tappableFrame()
+                .accessibilityIdentifier("newsSeriesShowAll")
+        }
+    }
+
+    /// One story: its game first when it is another game's (the series block), the headline, then date and tag.
+    @ViewBuilder private func storyRow(_ item: NewsItem, game: String?) -> some View {
+        let row = VStack(alignment: .leading, spacing: 4) {
+            if let game {
+                Text(game).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Text(item.title).font(PlayscribeFont.headline).multilineTextAlignment(.leading)
+            HStack(spacing: 8) {
+                if let d = item.date { Text(d.shortDay) }
+                Tag(text: item.tagText)
+            }
+            .font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
+        }
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        .contentShape(Rectangle())
+        if duo.pose == .tabletop {
+            // View only means no touch, never hidden from VoiceOver (Iris, 7 Nov): the headline is read as text, in order,
+            // and is not a link here (no Button, no link trait, no hint), so there is no action to activate.
+            row.accessibilityElement(children: .combine)
+        } else {
+            Button { openURL(item.url) } label: { row }
+                .buttonStyle(.plain)
+                .tappableFrame()
+                .accessibilityAddTraits(.isLink)
+                .accessibilityHint("Opens in your browser")
+        }
     }
 }
 

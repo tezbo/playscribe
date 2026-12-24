@@ -555,6 +555,25 @@ newsquiet) # s-news-quiet-01/04/05 (Iris's design 24 Dec): a quiet game's News (
   launch -qaRoute news-quiet/dawnwalker/none; sleep 5; snap newsquiet 8-closed-std-none
   launch -qaRoute news-quiet/dawnwalker/none -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityXXXL; sleep 5; snap newsquiet 9-closed-ax5-none
   ;;
+newsseries) # s-news-quiet-03 (Iris's design 24 Dec): "From the <Series> series" under the quiet line, 5 rows naming their game, "Show all 7",
+  # then "Older stories"; all six poses at std and AX5, dark std, Show all pressed, and the series under "No stories about <Game> yet.".
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
+    launch -qaRoute news-quiet/dawnwalker/series; sleep 5; snap newsseries 1-closed-$tag
+    launch -qaRoute news-quiet/dawnwalker/series -qaOrientation landscape; sleep 5; snap newsseries 2-closedland-$tag
+    launch -qaRoute news-quiet/dawnwalker/series; fold 90 landscape-left; sleep 5; snap newsseries 3-book-$tag
+    fold 180 landscape-left; sleep 5; snap newsseries 4-open-$tag
+    fold 180 portrait; sleep 5; snap newsseries 5-openportrait-$tag
+    launch -qaRoute news-quiet/dawnwalker/series; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 6; snap newsseries 6-tabletop-$tag
+  done
+  xcrun simctl ui "$UDID" content_size large; fold 0 portrait
+  launch -qaRoute news-quiet/dawnwalker/series -qaAppearance dark; sleep 5; snap newsseries 7-closed-std-dark
+  launch -qaRoute news-quiet/dawnwalker/series; sleep 5
+  sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "newsSeries|From the|Show all" | head -6 | sed "s/^/newsseries words: /"
+  sim-use tap "#newsSeriesShowAll" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 2
+  sim-use swipe --from 233,600 --to 233,250 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap newsseries 8-closed-std-showall
+  launch -qaRoute news-quiet/dawnwalker/none/series; sleep 5; snap newsseries 9-closed-std-none
+  ;;
 honestfix) # bug-165 (Iris on #1038): CoD MW4's hero chip says "Can’t get PS5 updates" like its tile; the tile caption shown scrolled; the bell's line as primary text in a popover; plus the search row; Closed std and AX5
   for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
     honestsearch_one $c $n

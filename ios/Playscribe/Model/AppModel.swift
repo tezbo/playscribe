@@ -2186,10 +2186,12 @@ final class AppModel {
             nav.detailReleaseID = nil
             linksSheetOpen = false
         // QA (INTERNAL): `news-quiet/<game>[/series|/none]` (s-news-quiet-05): that game's News with no network. Default: 12 stories,
-        // the newest 75 days old (the dated line, "Older stories", 10 rows). `/none`: no stories ever. `/series` is the default for now;
-        // its series block comes with s-news-quiet-03.
+        // the newest 75 days old (the dated line, "Older stories", 10 rows). `/none`: no stories ever. `/series` (s-news-quiet-03):
+        // the default plus 7 invented series stories ("From the Dawnwalker series", 5 rows, "Show all 7"); `/none/series`: the series
+        // under "No stories about <Game> yet.".
         case "news-quiet" where parts.count >= 1:
             let none = parts.count > 1 && parts[1] == "none"
+            let withSeries = parts.dropFirst().contains("series")
             let day = 86_400.0
             var list: [NewsItem] = []
             if !none {
@@ -2202,7 +2204,20 @@ final class AppModel {
                     list.append(NewsItem(title: title, date: Date.now.addingTimeInterval(-age), url: url, verification: tag))
                 }
             }
-            NewsStore.shared.qaSet(parts[0], items: list, newestAt: list.first?.date)
+            var block: NewsSeries?
+            if withSeries {
+                var rows: [NewsSeries.Item] = []
+                for i in 0..<7 {
+                    let n = i + 1
+                    let game: String = i % 2 == 0 ? "Dawnwalker: Night Road" : "Dawnwalker Tactics"
+                    let age: Double = (2.0 + Double(i) * 6.0) * day
+                    guard let url = URL(string: "https://example.com/series/\(n)") else { continue }
+                    rows.append(NewsSeries.Item(gameId: nil, gameName: game, title: "Sample series story \(n): a first look at what the studio showed",
+                                                date: Date.now.addingTimeInterval(-age), url: url, verification: i % 3 == 0 ? "official" : "reported"))
+                }
+                block = NewsSeries(name: "Dawnwalker", items: rows)
+            }
+            NewsStore.shared.qaSet(parts[0], items: list, newestAt: list.first?.date, series: block)
             openGame(parts[0], chapter: .news)
             nav.detailReleaseID = nil
             linksSheetOpen = false
