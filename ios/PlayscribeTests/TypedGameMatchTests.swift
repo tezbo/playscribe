@@ -18,7 +18,7 @@ struct TypedGameMatchTests {
         let before = m.data.collection.count
         m.showAlreadyInLibrary(held)
         #expect(m.data.collection.count == before, "nothing is added")
-        #expect(m.toast?.text == "\(held.name) is already in your library.")
+        #expect(m.toast?.text == "\(held.name.gluingTrailingNumeral) is already in your library.")
         #expect(m.highlight == held.id)
     }
 

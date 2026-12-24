@@ -698,7 +698,7 @@ final class AppModel {
         highlight = g.id
         highlightSet = [g.id]
         nav.anchors["library"] = "lib-\(g.id)"
-        show(Toast(text: Self.alreadyInLibraryText(g.name)))
+        show(Toast(text: Self.alreadyInLibraryText(g.name.gluingTrailingNumeral)))
     }
     /// Ezra's words (24 Dec): the game is named, a full sentence.
     static func alreadyInLibraryText(_ name: String) -> String { "\(name) is already in your library." }
