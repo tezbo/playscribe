@@ -7,6 +7,7 @@ import { isPopular } from '../popular.ts'
 import * as store from '../store.ts'
 import type { PlatformStatus, Post } from '../types.ts'
 import newsSources from '../sources/news-sources.json' with { type: 'json' }
+import { readArchives } from './sitemapNews.ts'
 import { fetchPosts, looksLikePatch, type PageOpts } from './adapters.ts'
 import { isAnnouncementTitle, isTestBuildPost, pcScopedPost, pcTitledPost, statedLiveTime } from './claims.ts'
 import { classify, consoleVersionOf, pcBuildTitle, nameRelease, ps5LiveStated, ps5CoveredLine, ps5NamedAsCovered, ps5SizeOf, ps5StatusOf, sizeBytesOf, allSizesOf } from './classify.ts'
@@ -626,6 +627,12 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
     }
   }
   lap('shared')
+  // bug-211: once a day, older press stories for the games with under 3 (the outlets' sitemaps; see sitemapNews.ts).
+  if (!opts.hot && !opts.games && !opts.noNewReleases) {
+    const archive = await readArchives(deps, pressNewsGames as { id: string; name: string }[], { force: !!opts.force })
+    for (const e of archive.errors) summary.errors.push(e)
+    lap('archive')
+  }
   const folded = store.mergeSilentDuplicates(deps.db)
   lap('mergeDuplicates')
   if (folded) deps.log?.(`ingest: folded ${folded} press-only duplicates into the release they report`)

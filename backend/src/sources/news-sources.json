@@ -9,7 +9,8 @@
       "what": "Push Square's public RSS feed (/feeds/latest, linked in its footer): headlines that name a tracked game. Terry approved it as a news source on 2026-11-05.",
       "terms": "robots.txt allows the feed, Crawl-delay 5 is honoured, and its terms (/terms, read 2026-11-04) carry no bot or feed clause apart from competitions. Title, date and link only; never article text. Items are marked verification 'reported'.",
       "verification": "reported",
-      "newsOnly": true
+      "newsOnly": true,
+      "archive": "Daily sitemap read added 2026-12-24 (news-archive-sitemaps): pushsquare.com/sitemap.articles.<year>.xml, named in its robots.txt, read at the Crawl-delay of 5. Link and date from the sitemap; the headline is made from the link's own words. No article page is read (its terms were checked 13 Nov: no bot or feed clause, but nothing allowing page reads)."
     },
     "pcgamer-news": {
       "what": "PC Gamer's public RSS feed (https://www.pcgamer.com/rss/): headlines that name a tracked game. Terry named it as a news source on 2026-11-09.",
@@ -51,7 +52,8 @@
       "what": "Video Games Chronicle's public RSS feed (https://www.videogameschronicle.com/feed/): headlines that name a tracked game.",
       "terms": "Checked 2026-12-20 (Priya, relayed by Sam): VGC publishes no terms page (its /terms-and-conditions/ returns 404); the site links its own RSS feed, robots.txt does not disallow /feed/ and asks Crawl-delay 5 (honoured by our reader), and its only line is a general no reproduction without permission. A headline, date and link is the use a published feed is for. Title, date and link only; never article text. Items are marked verification 'reported'.",
       "verification": "reported",
-      "newsOnly": true
+      "newsOnly": true,
+      "archive": "Daily sitemap read added 2026-12-24: the two newest post-sitemapNN.xml files listed in sitemap.xml (named in robots.txt, not disallowed), Crawl-delay 5. Link and date from the sitemap; the headline is made from the link's own words. No article page is read (VGC publishes no terms page)."
     }
   }
 }
