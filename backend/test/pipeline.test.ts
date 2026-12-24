@@ -587,6 +587,23 @@ test('news: Push Square headlines that name a tracked game are Reported news (ti
   assert.ok(!db.prepare("SELECT 1 FROM releases WHERE game_id = 'dawnwalker' AND source_ids LIKE '%pushsquare-news%'").get(), 'the news feed never makes a release')
 })
 
+test('bug-213: a headline goes to the game with the longest name it contains, and old misfiled rows leave', async () => {
+  const db = openDb(':memory:')
+  const fetchFn = fakeFetch({
+    'https://www.pushsquare.com/feeds/latest': rss([
+      { title: 'Path of Exile 2 gets a huge update', link: 'https://www.pushsquare.com/news/2026/12/poe2', date: recent(1), body: '<p>x</p>' },
+      { title: 'Path of Exile starts a new league', link: 'https://www.pushsquare.com/news/2026/12/poe1', date: recent(1), body: '<p>x</p>' },
+    ]),
+  })
+  const deps = { db, fetchFn, igdb: null }
+  await seedGames(deps)
+  // A row filed before the rule: the Path of Exile 2 headline under Path of Exile.
+  store.addNews(db, 'path-of-exile', { url: 'https://old.test/poe2', title: 'Path of Exile 2 servers are up', publishedAt: recent(2), sourceId: 'pushsquare-news' })
+  await runIngest(deps, { force: true })
+  assert.deepEqual(newsOf(db, 'poe2').map((n) => n.url), ['https://www.pushsquare.com/news/2026/12/poe2'])
+  assert.deepEqual(newsOf(db, 'path-of-exile').map((n) => n.url), ['https://www.pushsquare.com/news/2026/12/poe1'], 'the misfiled row left, the real one stayed')
+})
+
 test('bug-195: press headlines reach GTA VI by its short name; a different numbered title does not match', async () => {
   const db = openDb(':memory:')
   const fetchFn = fakeFetch({
@@ -1139,4 +1156,19 @@ test('bug-169 alert: a notesGap game says it can\u2019t read the notes, never wa
     delete game.notesGap
     delete game.notesLink
   }
+})
+
+// bug-216 (Jun, beta 8): a story that only mentions the game in passing is not news about it.
+test('bug-216: a comparison or a person naming the game past the opening words is a passing mention; a headline that opens with the game is not', async () => {
+  const { isPassingMention } = await import('../src/ingest/pipeline.ts')
+  const g = { id: 'hades-2', name: 'Hades II' }
+  assert.equal(isPassingMention(g, 'The animator of the prettiest roguelike I’ve seen since Hades 2 suddenly died during development'), true)
+  assert.equal(isPassingMention(g, 'Ocarina of Time remake is a reminder that "not much does it better" than Zelda, Hades 2 lead says'), true)
+  assert.equal(isPassingMention(g, 'Despite AI and layoffs, Hades 2 director is optimistic because people will always want great games'), true)
+  assert.equal(isPassingMention({ id: 'stardew-valley', name: 'Stardew Valley' }, 'Fields of Mistria is still the best farming simulator since Stardew Valley'), true)
+  assert.equal(isPassingMention({ id: 'minecraft', name: 'Minecraft' }, 'This 100-player medieval siege simulator that looks like Minecraft but plays like Chivalry 2'), true)
+  assert.equal(isPassingMention(g, 'Hades II v1.0 Is Now Available!'), false)
+  assert.equal(isPassingMention(g, 'Hades 2 director says the game will get a free update'), false)
+  assert.equal(isPassingMention(g, 'Supergiant adds a new weapon aspect to Hades II in its latest patch'), false)
+  assert.equal(isPassingMention({ id: 'hades', name: 'Hades' }, 'Hades & Hades II Gallery Exhibition!'), false)
 })

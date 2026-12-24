@@ -611,6 +611,7 @@ private struct MessageClearance: ViewModifier {
 /// The "New on PS5" pill (N-7) and toasts with Undo (B-8), above the tab bar or in the lower half.
 struct LowerMessages: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     var duo: DuoContext
 
     static func bottomPadding(_ duo: DuoContext) -> CGFloat {
@@ -651,7 +652,11 @@ struct LowerMessages: View {
             // bug-136 (Iris): while Add or Settings is up the pill shows on that sheet instead (SheetPill), never under it.
             if !model.pillOnSheet { NewOnPS5PillButton() }
             if let toast = model.toast {
-                HStack(spacing: 12) {
+                // bug-218 (Jun, third build: "Added Dome Keepe" / "r", "Minec" / "raft"): beside the action button the text gets what is
+                // left of the line, and a word wider than that breaks inside itself. At accessibility sizes the action sits under the
+                // text, which then has the whole toast width; a word still wider than the line is a screen too narrow for it.
+                let toastLayout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6)) : AnyLayout(HStackLayout(spacing: 12))
+                toastLayout {
                     // Wraps instead of shrinking or truncating (Iris, AX3; up to four lines at AX5 for the check result).
                     Text(toast.text).font(PlayscribeFont.subheadline).lineLimit(4).fixedSize(horizontal: false, vertical: true)
                     if let undo = toast.undo {
