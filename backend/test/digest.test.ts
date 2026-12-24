@@ -229,9 +229,9 @@ import { headlinesOf as publishedHeadlines, cutAtWord } from '../src/digest.ts'
 import { stripListMark } from '../src/ingest/notes.ts'
 const sec = (title: string, ...lines: string[]) => ({ title, items: lines.map((text) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'fixed' as const })) })
 
-test('bug-215: a post with no subtitle has no headline, and its lines are the key changes from the first', () => {
+test('bug-215: a post with no subtitle gets no quoted line as a headline (a count line instead), and its lines are the key changes from the first', () => {
   const r = publishedHeadlines([sec('Patch Notes', 'Fixed health scaling on Dreadclaw when fought with the weakest needle', 'Fixed rare chance of getting stuck in the arena right-side wall')], 'Patch 1.1.33502')
-  assert.equal(r.headline, undefined)
+  assert.equal(r.headline, '2 fixes')
   assert.equal(r.keyChanges?.[0], 'Fixed health scaling on Dreadclaw when fought with the weakest needle')
   assert.equal(r.keyChanges?.length, 2)
 })
@@ -252,4 +252,23 @@ test('bug-215: a cut headline never ends inside a bracket', () => {
   assert.ok(!/[(\[][^)\]]*…$/.test(c), c)
   assert.ok(c.endsWith('…'))
   assert.equal(cutAtWord('Added a bench (beside the lake) at last', 80), 'Added a bench (beside the lake) at last')
+})
+
+test('bug-215: the count line follows Ezra\'s wording (kinds in order, "and" before the last, other alone is changes, never a zero)', async () => {
+  const { countLine } = await import('../src/digest.ts')
+  assert.equal(countLine({ new: 3, balance: 2, fixed: 9, other: 0 }), '3 new things, 2 balance changes and 9 fixes')
+  assert.equal(countLine({ new: 3, balance: 0, fixed: 14, other: 0 }), '3 new things and 14 fixes')
+  assert.equal(countLine({ new: 0, balance: 0, fixed: 14, other: 0 }), '14 fixes')
+  assert.equal(countLine({ new: 1, balance: 1, fixed: 1, other: 1 }), '1 new thing, 1 balance change, 1 fix and 1 other change')
+  assert.equal(countLine({ new: 0, balance: 0, fixed: 2, other: 5 }), '2 fixes and 5 other changes')
+  assert.equal(countLine({ new: 0, balance: 0, fixed: 0, other: 6 }), '6 changes')
+  assert.equal(countLine({ new: 0, balance: 0, fixed: 0, other: 1 }), '1 change')
+  assert.equal(countLine({ new: 0, balance: 0, fixed: 0, other: 0 }), undefined)
+})
+
+test('bug-215: no subtitle gives the count line as the headline; a subtitle wins; PC-only lines are not counted', () => {
+  const item = (text: string, category: 'new' | 'fixed' | 'balance' | 'other', pcOnly = false) => ({ text, ps5ProOnly: false, pcOnly, category })
+  const notes = [{ title: 'Changes', items: [item('Fixed health scaling on the boss fight in the arena', 'fixed'), item('Fixed a crash when opening the map twice in a row', 'fixed'), item('Added a bench beside the lake before the caravan', 'new'), item('Fixed a Mac cursor problem in the menu', 'fixed', true)] }]
+  assert.equal(publishedHeadlines(notes, 'Patch 1.2').headline, '1 new thing and 2 fixes')
+  assert.equal(publishedHeadlines(notes, 'Update 7.2: The Decimation').headline, 'The Decimation')
 })

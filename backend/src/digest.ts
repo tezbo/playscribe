@@ -191,7 +191,30 @@ export const quotedLinesOf = (notes: NoteSection[], displayName = ''): { headlin
 export const headlinesOf = (notes: NoteSection[], displayName = ''): { headline?: string; keyChanges?: string[] } => {
   const { subtitle, keys } = pickLines(notes, displayName)
   const shown = keys.slice(0, KEY_MAX)
-  return { ...(subtitle ? { headline: cutAtWord(subtitle) } : {}), ...(shown.length ? { keyChanges: shown } : {}) }
+  const headline = subtitle ? cutAtWord(subtitle) : countLine(digestOf(notes))
+  return { ...(headline ? { headline } : {}), ...(shown.length ? { keyChanges: shown } : {}) }
+}
+
+// bug-215 (Nadia, 24 Dec; wording Ezra's, signed by Iris, design/0.8-copy/ezra-finals-24dec.md): with no subtitle the second line is a count of
+// the update's own changes, the same counts the break page uses. A count, not a summary: digits, no adjectives, no size words, never a zero.
+// Kinds in order: new things, balance changes, fixes, other changes; commas with "and" before the last kind; "other changes" read as
+// "changes" when it is the only kind.
+const COUNT_WORDS: { key: 'new' | 'balance' | 'fixed' | 'other'; one: string; many: string }[] = [
+  { key: 'new', one: 'new thing', many: 'new things' },
+  { key: 'balance', one: 'balance change', many: 'balance changes' },
+  { key: 'fixed', one: 'fix', many: 'fixes' },
+  { key: 'other', one: 'other change', many: 'other changes' },
+]
+export const countLine = (d: Pick<Digest, 'new' | 'balance' | 'fixed' | 'other'>): string | undefined => {
+  const kinds = COUNT_WORDS.filter((w) => d[w.key] > 0)
+  if (!kinds.length) return undefined
+  const parts = kinds.map((w) => {
+    const n = d[w.key]
+    // "other" alone is just "changes".
+    const word = kinds.length === 1 && w.key === 'other' ? (n === 1 ? 'change' : 'changes') : n === 1 ? w.one : w.many
+    return `${n} ${word}`
+  })
+  return parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`
 }
 
 // Releases the app bundles with a hand-written headline (the demo games): the feed leaves them alone, because the app lets the feed's value win.
