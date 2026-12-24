@@ -279,7 +279,7 @@ private struct PickTile: View {
                 .frame(width: width, height: (width * 4 / 3).rounded())
                 .overlay(alignment: .bottom) {
                     if showsName {
-                        Text(game.name).font(PlayscribeFont.caption.weight(.semibold))
+                        Text(game.name.gluingTrailingNumeral).font(PlayscribeFont.caption.weight(.semibold))
                             .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                             .foregroundStyle(.white).multilineTextAlignment(.center).lineLimit(2)
                             .padding(.horizontal, 6).padding(.top, 14).padding(.bottom, 6)
