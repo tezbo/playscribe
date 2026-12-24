@@ -583,8 +583,12 @@ newsseries) # s-news-quiet-03 (Iris's design 24 Dec): "From the <Series> series"
   launch -qaRoute news-quiet/dawnwalker/series -qaAppearance dark; sleep 5; snap newsseries 7-closed-std-dark
   launch -qaRoute news-quiet/dawnwalker/series; sleep 5
   sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "newsSeries|From the|Show all" | head -6 | sed "s/^/newsseries words: /"
+  # Show all sits below the fold in Closed std: scroll it on screen first, log where it is, then tap it (run 51629944352 tapped it off screen and opened a story).
+  sim-use swipe --from 233,600 --to 233,250 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2
+  echo "newsseries showall before tap: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'newsSeriesShowAll' | head -1)"
   sim-use tap "#newsSeriesShowAll" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 2
-  sim-use swipe --from 233,600 --to 233,250 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap newsseries 8-closed-std-showall
+  echo "newsseries showall after tap: $(sim-use ui --device "$UDID" 2>/dev/null | grep -cE 'Sample series story') series rows"
+  snap newsseries 8-closed-std-showall
   launch -qaRoute news-quiet/dawnwalker/none/series; sleep 5; snap newsseries 9-closed-std-none
   # The quiet PR's own cases in the same run (one dispatch for both PRs; a second lane after this one would fold after a landscape launch).
   launch -qaRoute news-quiet/dawnwalker; sleep 5; snap newsseries 10-closed-std-quietonly
