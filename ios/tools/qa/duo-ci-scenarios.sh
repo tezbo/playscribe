@@ -44,6 +44,13 @@ fold() {
     xcrun simctl launch "$UDID" $B $LAUNCHED >/dev/null 2>&1; sleep 10
     IN_RECOVERY=1; fold "$@"; local rc=$?; IN_RECOVERY=0; return $rc
   fi
+  # Diagnostic (run 51655136064: the first fold of a fresh run stayed on the cover display; was the app alive?): app process, crash
+  # reports, the fold JSON and a shot of each display, so the next failure names its cause.
+  echo "fold diag: app process: $(xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -c playscribe) entries"
+  echo "fold diag: crash reports: $(ls "$HOME/Library/Logs/DiagnosticReports" 2>/dev/null | grep -i playscribe | tr '\n' ' ')"
+  echo "fold diag: fold json: $(sim-use ios fold --json --device "$UDID" 2>&1 | tr -d '\n' | cut -c1-400)"
+  xcrun simctl io "$UDID" screenshot --display=1 "$OUT/fold-fail-display1.png" >/dev/null 2>&1
+  xcrun simctl io "$UDID" screenshot --display=3 "$OUT/fold-fail-display3.png" >/dev/null 2>&1
   echo "FOLD FAILED: $1 ${2:-portrait} could not be produced after 3 tries; no shot of this pose is valid" >&2; exit 1; }
 did() { sim-use ios fold --json --device "$UDID" 2>/dev/null | python3 -c 'import json,sys;print(json.load(sys.stdin)["data"]["posture"]["activeDisplay"]["id"])' 2>/dev/null || echo 1; }
 # Swipe until two consecutive outlines are identical (page cannot scroll further), up to 20 swipes; logs the final qa offset.
