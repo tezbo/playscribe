@@ -68,4 +68,17 @@ struct TourGamesTests {
         m.tourBackInLibrary()
         #expect(m.tourAlertsRelease == nil && m.tourTipRelease == nil)
     }
+
+    /// s-tour-b-06: Skip tour from the picker, the tip or the alerts card ends the whole tour for good.
+    @Test func skipTourEndsEveryPartOfTheTour() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "tourSkip-\(UUID().uuidString).json"))
+        m.startTour()
+        #expect(m.tourPicking)
+        m.endTour()
+        #expect(!m.tourPicking && !m.tourActive && m.data.tourDone == true)
+        m.tourTipRelease = "r1"; m.tourAlertsRelease = "r1"; m.tourOpening = true
+        m.endTour()
+        #expect(m.tourTipRelease == nil && m.tourAlertsRelease == nil && !m.tourOpening)
+        #expect(!m.offersTourAtLaunch, "a player who skipped never sees it again")
+    }
 }

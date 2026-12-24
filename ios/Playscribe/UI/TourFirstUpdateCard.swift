@@ -43,6 +43,7 @@ struct TourFirstUpdateCard: View {
                 .foregroundStyle(PlayscribeRole.action)
                 .frame(minWidth: 44, minHeight: 44, alignment: .leading)
                 .accessibilityIdentifier("tourTipGotIt")
+            TourSkipButton()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
@@ -104,6 +105,7 @@ struct TourAlertsCard: View {
                         VStack(alignment: .leading, spacing: 8) { buttons }
                     }
                 }
+                if model.tourTipRelease != releaseID { TourSkipButton() }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -143,5 +145,18 @@ struct TourAlertsCard: View {
         .accessibilityIdentifier("tourAlertsNotNow")
         .hitTarget()
         .tappableFrame()
+    }
+}
+
+/// s-tour-b-06: "Skip tour" on the update step. It ends the tour where the person is: the tip and the alerts card go, the page stays.
+struct TourSkipButton: View {
+    @Environment(AppModel.self) private var model
+    var body: some View {
+        Button { model.endTour() } label: {
+            Text(TourCopy.skipTour).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                .frame(minWidth: 44, minHeight: 44, alignment: .leading)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("tourSkipTour")
     }
 }

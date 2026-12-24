@@ -255,6 +255,15 @@ struct TourPickGames: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("tourPickSkip")
             .tappableFrame()
+            // s-tour-b-06: Skip tour is on every step. "Skip for now" leaves the picks to later and the tour goes on; this ends the tour.
+            Button { model.endTour() } label: {
+                Text(TourCopy.skipTour).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("tourPickSkipTour")
+            .tappableFrame()
         }
         .frame(maxWidth: .infinity)
     }
