@@ -30,6 +30,37 @@ struct GameBasics: Codable, Hashable {
     /// IGDB's time to beat, hours to the nearest tenth; each key only where IGDB has it ("hastily" is the rushed run).
     struct TimeToBeat: Codable, Hashable { var hastily: Double?; var normally: Double?; var completely: Double? }
     var timeToBeat: TimeToBeat?
+    /// World entries for a few games (docs/api.md `info/<n>.json` `world`, s-world-lite-03): the same shape as a hand-written World entry
+    /// without chapter and game. Absent where the game has none.
+    struct WorldEntry: Codable, Hashable {
+        var id = ""
+        var section = ""
+        var title = ""
+        var body = ""
+        /// `official` or `database`; anything else never shows (CompanionModel.sourceLabel).
+        var verification = ""
+        var spoiler = false
+
+        init() {}
+
+        init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            id = (try? c.decode(String.self, forKey: .id)) ?? ""
+            section = (try? c.decode(String.self, forKey: .section)) ?? ""
+            title = (try? c.decode(String.self, forKey: .title)) ?? ""
+            body = (try? c.decode(String.self, forKey: .body)) ?? ""
+            verification = (try? c.decode(String.self, forKey: .verification)) ?? ""
+            spoiler = (try? c.decode(Bool.self, forKey: .spoiler)) ?? false
+        }
+
+        /// A Companion World entry for this game; nil for an entry with no id, title or body, so a half-written one never shows.
+        func entry(gameID: String) -> BookEntry? {
+            guard !id.isEmpty, !title.isEmpty, !body.isEmpty else { return nil }
+            return BookEntry(id: "world-\(gameID)-\(id)", gameID: gameID, chapter: .world, section: section, title: title, body: body,
+                             spoiler: spoiler, verification: verification)
+        }
+    }
+    var world: [WorldEntry]?
 }
 
 @MainActor @Observable
@@ -63,7 +94,37 @@ final class GameInfoStore {
 
     private func merge(_ raw: Data) {
         guard let shard = try? JSONDecoder().decode(Shard.self, from: raw) else { return }
-        for (key, value) in shard.games { if let id = Int(key) { basics[id] = Self.qaLinks(value.curlyGenres()) } }
+        for (key, value) in shard.games { if let id = Int(key) { basics[id] = qaWorld(id, Self.qaLinks(value.curlyGenres())) } }
+    }
+
+    /// QA (INTERNAL, `-qaRoute world/<game>/<premise|entries>`, s-world-lite-03): invented premise and World entries for one game, so
+    /// the Setting and premise block and the World entries can be shot with no network. Kept here so a later feed load keeps them.
+    @ObservationIgnored private var qaWorldOverlay: [Int: (summary: String, world: [GameBasics.WorldEntry]?)] = [:]
+
+    func qaSetWorld(igdbID: Int, premiseOnly: Bool) {
+        #if INTERNAL
+        let long = "QA text, not real game material. A line about the setting and its people that runs long enough to wrap onto several lines at the largest text size, so every word can be checked whole and nothing is cut by the fold."
+        func entry(_ id: String, _ section: String, _ title: String, _ body: String, _ v: String) -> GameBasics.WorldEntry {
+            var e = GameBasics.WorldEntry(); e.id = id; e.section = section; e.title = title; e.body = body; e.verification = v; return e
+        }
+        qaWorldOverlay[igdbID] = (
+            "QA premise, not real game material. " + long,
+            premiseOnly ? nil : [
+                entry("qa-1", "Lore", "QA lore entry", long, "official"),
+                entry("qa-2", "Locations", "QA place entry", "QA text. A short place entry.", "database"),
+                entry("qa-3", "Characters", "QA character entry", long, "database"),
+                entry("qa-4", "Factions", "QA faction entry", "QA text. A short faction entry.", "official"),
+            ])
+        basics[igdbID] = qaWorld(igdbID, basics[igdbID] ?? GameBasics())
+        #endif
+    }
+
+    private func qaWorld(_ id: Int, _ b: GameBasics) -> GameBasics {
+        guard let o = qaWorldOverlay[id] else { return b }
+        var b = b
+        b.summary = o.summary
+        b.world = o.world
+        return b
     }
 
     /// QA (INTERNAL): `-qaCompanionLinks YES` gives every game a Trophies and a Maps link (the two sites' home pages, not a

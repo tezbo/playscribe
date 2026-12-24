@@ -61,6 +61,9 @@ enum CompanionModel {
     enum Slot: Hashable {
         /// "At a glance" (companion-igdb-base-b, Iris 7 Dec): the game's base facts, the first block, not tappable.
         case glance([Fact])
+        /// "Setting and premise" (s-world-lite-03): the game database's own summary of the game, the block after At a glance.
+        /// Only where the caller asks for it (`premise: true`): Companion does, the comeback page's world block does not.
+        case premise(String)
         case guide(GuideGroup)
         case trophies(Tier)
         case maps(Tier)
@@ -79,6 +82,8 @@ enum CompanionModel {
         switch verification {
         case "official": "Official game material"
         case "secondary": "Press coverage"
+        // World entries the feed takes from the game database (s-world-lite-03): the same label as At a glance (V-3, never the database's name).
+        case "database": glanceSource
         default: nil
         }
     }
@@ -87,10 +92,11 @@ enum CompanionModel {
     /// - entries: the game's hand-written entries (book.json); `illustrative` ones are dropped.
     /// - tips: Priya's tips for the game; empty today.
     /// - links: the game's feed links (`info/<n>.json`); only `trophies` and `maps` are read here.
-    static func build(entries: [BookEntry], tips: [BookEntry] = [], links: GameBasics.Links?, owned: Owned = Owned(), info: GameBasics? = nil) -> [Slot] {
+    static func build(entries: [BookEntry], tips: [BookEntry] = [], links: GameBasics.Links?, owned: Owned = Owned(), info: GameBasics? = nil, premise: Bool = false) -> [Slot] {
         let shippable = (entries + tips).filter { sourceLabel(verification: $0.verification) != nil }
         let glance = facts(info)
-        var slots: [Slot] = (glance.isEmpty ? [] : [.glance(glance)]) + Group.allCases.compactMap { g in
+        let premiseText = premise ? premiseLine(info) : nil
+        var slots: [Slot] = (glance.isEmpty ? [] : [.glance(glance)]) + (premiseText.map { [Slot.premise($0)] } ?? []) + Group.allCases.compactMap { g in
             let inGroup = shippable.filter { Group.of(section: $0.section) == g }
             return inGroup.isEmpty ? nil : .guide(GuideGroup(group: g, entries: inGroup))
         }
@@ -104,7 +110,7 @@ enum CompanionModel {
         func add(_ s: String?) { if let s, !sources.contains(s) { sources.append(s) } }
         for slot in slots {
             switch slot {
-            case .glance: add(glanceSource)
+            case .glance, .premise: add(glanceSource)
             case .guide(let g): g.entries.forEach { add(sourceLabel(verification: $0.verification)) }
             case .trophies(let t), .maps(let t):
                 switch t {
@@ -117,6 +123,15 @@ enum CompanionModel {
         }
         slots.append(.sources(sources))
         return slots
+    }
+
+    /// The block's heading. Working name from the card (s-world-lite-03); Ezra's copy decides the final words.
+    static let premiseHeading = "Setting and premise"
+
+    /// The game's premise: the feed's `summary` (never `storyline`, which carries plot), trimmed, curly, or nil when there is none.
+    static func premiseLine(_ info: GameBasics?) -> String? {
+        guard let text = info?.summary?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty else { return nil }
+        return DisplayText.curly(text)
     }
 
     /// One line of a game's base facts: a label and its value, as the Companion's "At a glance" block would show them.

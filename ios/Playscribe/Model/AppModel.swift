@@ -1073,7 +1073,15 @@ final class AppModel {
     /// The game's Companion entries: the hand-written ones (book.json) and the feed's tips that may show (s-07-tips-app-wire).
     /// A tip shows only while the game's history holds its release with a live official or reported PS5 row (CompanionTip.entries).
     func bookEntries(_ gameID: String) -> [BookEntry] {
-        fixtures.book.filter { $0.gameID == gameID } + feedTipEntries(gameID)
+        fixtures.book.filter { $0.gameID == gameID } + feedWorldEntries(gameID) + feedTipEntries(gameID)
+    }
+
+    /// The feed's World entries for the game (`info/<n>.json` `world`, s-world-lite-03). A game with hand-written World entries
+    /// (Dawnwalker's book.json) keeps those alone, so nothing shows twice.
+    func feedWorldEntries(_ gameID: String) -> [BookEntry] {
+        guard !fixtures.book.contains(where: { $0.gameID == gameID && $0.chapter == .world }),
+              let n = game(gameID)?.igdbID, let world = GameInfoStore.shared.basics[n]?.world else { return [] }
+        return world.compactMap { $0.entry(gameID: gameID) }
     }
 
     /// The feed's tips for the game, as Companion entries. Checked against the game's own history (reported rows included, which
@@ -1087,7 +1095,7 @@ final class AppModel {
 
     /// Every Companion entry the app can show for these games (search, bookmarks).
     func bookEntries(in gameIDs: Set<String>) -> [BookEntry] {
-        fixtures.book.filter { gameIDs.contains($0.gameID) } + gameIDs.sorted().flatMap { feedTipEntries($0) }
+        fixtures.book.filter { gameIDs.contains($0.gameID) } + gameIDs.sorted().flatMap { feedWorldEntries($0) + feedTipEntries($0) }
     }
 
     /// A Companion entry by id, hand-written or a feed tip of a library game; nil once a tip is gone.
@@ -1103,7 +1111,8 @@ final class AppModel {
         return GameSections.Content(
             worldEntries: entries.filter { $0.chapter == .world }.count,
             tipEntries: entries.filter { $0.chapter == .companion }.count,
-            companionLinks: companionLinkSlots(gameID).count + (CompanionModel.facts(game(gameID)?.igdbID.flatMap { GameInfoStore.shared.basics[$0] }).isEmpty ? 0 : 1),
+            companionLinks: companionLinkSlots(gameID).count + (CompanionModel.facts(game(gameID)?.igdbID.flatMap { GameInfoStore.shared.basics[$0] }).isEmpty ? 0 : 1)
+                + (CompanionModel.premiseLine(game(gameID)?.igdbID.flatMap { GameInfoStore.shared.basics[$0] }) == nil ? 0 : 1),
             newsCount: news.loaded.contains(gameID) && !news.failed.contains(gameID) ? (news.items[gameID] ?? []).count : nil,
             galleryItems: gallery(gameID).count)
     }
@@ -2209,6 +2218,13 @@ final class AppModel {
             ]
             openGame(gameID, chapter: .companion)
             setCompanionKind(gameID, .companion)
+            nav.detailReleaseID = nil
+            linksSheetOpen = false
+        // QA (INTERNAL, s-world-lite-03): `world/<game>/<premise|entries>` opens that game's Companion with an invented premise alone, or with
+        // the premise and four World entries (Lore, Locations, Characters, Factions; official and database), no network.
+        case "world" where parts.count == 2:
+            if let n = game(parts[0])?.igdbID { GameInfoStore.shared.qaSetWorld(igdbID: n, premiseOnly: parts[1] == "premise") }
+            openGame(parts[0], chapter: .companion)
             nav.detailReleaseID = nil
             linksSheetOpen = false
         case "gamepage" where parts.count == 1:

@@ -12,7 +12,10 @@ struct EntriesChapter: View {
         // companion-scaffold (Nadia, 29 Nov): the guide groups in a fixed order, then Trophies and Maps, then the Sources footer.
         let links = model.game(gameID)?.igdbID.flatMap { GameInfoStore.shared.basics[$0] }?.links
         let info = model.game(gameID)?.igdbID.flatMap { GameInfoStore.shared.basics[$0] }
-        let slots = CompanionModel.build(entries: model.companionEntries(gameID), links: links, info: info)
+        let slots = CompanionModel.build(entries: model.companionEntries(gameID), links: links, info: info, premise: model.companionKind(gameID) != .companion)
+        // Tabletop: the stage can't scroll and is view only, so the premise and the guide entries are read in the lower panel's scroll
+        // (CompanionWorldRows) and the stage shows the game's art, as Gallery does (s-world-lite-03).
+        let lowerPanel = duo.pose == .tabletop && slots.contains { switch $0 { case .premise, .guide: true; default: false } }
         return VStack(alignment: .leading, spacing: 14) {
             // At a glance is the first block, above the World / Tips filter, in every pose (Iris, 7 Dec). Not tappable: on Tabletop's stage too.
             // Tabletop: the stage can't scroll, so a fact the fold cuts is lost; the lower panel carries the block instead (CompanionGlanceRows).
@@ -21,9 +24,15 @@ struct EntriesChapter: View {
                     if case .glance(let facts) = slot { CompanionGlance(facts: facts) }
                 }
             }
+            if lowerPanel { GalleryStage(gameID: gameID) }
+            if duo.pose != .tabletop {
+                ForEach(slots, id: \.self) { slot in
+                    if case .premise(let text) = slot { CompanionPremise(text: text) }
+                }
+            }
             if duo.pose != .tabletop { CompanionFilter(gameID: gameID) }
             ForEach(slots, id: \.self) { slot in
-                if case .guide(let g) = slot {
+                if !lowerPanel, case .guide(let g) = slot {
                     SectionHeader(title: g.group.title).id("sec-\(g.group.rawValue)")
                     ForEach(g.entries) { EntryCard(entry: $0).id("entry-\($0.id)") }
                 }
@@ -131,6 +140,47 @@ struct CompanionGlanceRows: View {
         if model.section(gameID) == .companion {
             let facts = CompanionModel.facts(model.game(gameID)?.igdbID.flatMap { GameInfoStore.shared.basics[$0] })
             if !facts.isEmpty { CompanionGlance(facts: facts) }
+        }
+    }
+}
+
+/// s-world-lite-03: "Setting and premise", the game database's summary of the game. Plain wrapped text, not tappable; whole words at any size.
+struct CompanionPremise: View {
+    var text: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            SectionHeader(title: CompanionModel.premiseHeading)
+            Text(text).font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("companionPremise")
+    }
+}
+
+/// Tabletop's lower panel, after At a glance: the premise and every guide entry, in the panel's scroll so each can be reached at any
+/// text size (the stage above the fold is view only and cannot scroll; same fault as News, bug-220). Spoiler entries stay hidden until tapped.
+struct CompanionWorldRows: View {
+    @Environment(AppModel.self) private var model
+    var gameID: String
+
+    var body: some View {
+        if model.section(gameID) == .companion {
+            let info = model.game(gameID)?.igdbID.flatMap { GameInfoStore.shared.basics[$0] }
+            let slots = CompanionModel.build(entries: model.companionEntries(gameID), links: nil, info: info, premise: model.companionKind(gameID) != .companion)
+            VStack(alignment: .leading, spacing: 14) {
+                ForEach(slots, id: \.self) { slot in
+                    switch slot {
+                    case .premise(let text): CompanionPremise(text: text)
+                    case .guide(let g):
+                        SectionHeader(title: g.group.title).id("sec-\(g.group.rawValue)")
+                        ForEach(g.entries) { EntryCard(entry: $0).id("entry-\($0.id)") }
+                    default: EmptyView()
+                    }
+                }
+            }
         }
     }
 }
