@@ -597,6 +597,12 @@ const demoteSentenceTitles = (sections: NoteSection[]): NoteSection[] =>
     return { ...s, title: 'Changes', items: [{ text: t, ps5ProOnly: false, pcOnly: false, category: 'other' } as NoteItem, ...s.items] }
   })
 
+/**
+ * bug-215: a list mark the post wrote in front of a line ("· Fixed …" on Hades II: doubled bullets on the page and a leading dot in every
+ * headline). Dot-like marks go whatever follows; a dash, star, plus or arrow goes only before a space, so "-10% damage" and "+10 health" stay.
+ */
+export const stripListMark = (text: string) => text.replace(/^(?:[\s\u00b7\u2022\u2219\u25cf\u25e6\u25aa\u2023\u2043\u25ba\u25b6\u27a4\u27a2\u2794]|[*+\-\u2013\u2014>]+(?=\s))+/, '')
+
 export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLines = false): NoteSection[] =>
   withoutSignOff(demoteSentenceTitles(sections)).map((s0) => {
     const s = { ...s0, title: leadInTitle(cleanTitle(s0.title)), items: stripStray(s0.items, keepGapLines) }
@@ -604,7 +610,7 @@ export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLine
     return {
       ...s,
       title: SOURCE_NAMES.test(s.title) ? 'Changes' : s.title,
-      items: withoutAdjacentRepeats(s.items.map((i) => ({ ...i, text: withoutSocialCalls(i.text) })).filter((i) => i.text && !SOURCE_NAMES.test(i.text) && !isPromoLine(i.text))).map(({ platforms: _old, ...i }) => {
+      items: withoutAdjacentRepeats(s.items.map((i) => ({ ...i, text: stripListMark(withoutSocialCalls(i.text)) })).filter((i) => i.text && !SOURCE_NAMES.test(i.text) && !isPromoLine(i.text))).map(({ platforms: _old, ...i }) => {
         const platforms = platformsFor(i.text, section, steamOnly)
         const category = itemCategoryOf(i.text, categoryOf(s.title))
         return platforms ? { ...i, platforms, pcOnly: isPcOnly(platforms), category } : { ...i, pcOnly: false, category }
