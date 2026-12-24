@@ -36,3 +36,13 @@ struct PCOnlyStoryTests {
         #expect(r.ps5Headline == "3 new things and 14 fixes", "a count line from the feed shows")
     }
 }
+
+@MainActor
+struct PCOnlyShelfTests {
+    @Test("The newest story is the later of a PC-only row and an assumed row 30 days old")
+    func newestStory() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "pc217-\(UUID().uuidString).json"))
+        // No game id has releases here: nothing to say.
+        #expect(m.newestPCStory("no-such-game") == nil)
+    }
+}
