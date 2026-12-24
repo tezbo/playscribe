@@ -9,10 +9,11 @@ struct StopEstimateTests {
     private let now = Date(timeIntervalSince1970: 1_797_300_000)   // 2026-12-15 02:00 UTC
     private var utc: Calendar { var c = Calendar(identifier: .gregorian); c.timeZone = .gmt; return c }
 
-    @Test("the four chips read the spec's words and back-date by 1, 3, 6 and 12 UTC months")
+    @Test("the four chips read the spec's words; the first three back-date by 1, 3 and 6 UTC months, and 'A year or more' has no date (bug-214)")
     func wordsAndMonths() {
         #expect(PlayStatus.StopEstimate.allCases.map(\.label) == ["About a month ago", "About 3 months ago", "About 6 months ago", "A year or more"])
-        for (e, months) in zip(PlayStatus.StopEstimate.allCases, [1, 3, 6, 12]) {
+        #expect(PlayStatus.StopEstimate.yearOrMore.date(from: now) == PlayStatus.openEnded, "counts every update held")
+        for (e, months) in zip(PlayStatus.StopEstimate.allCases.dropLast(), [1, 3, 6]) {
             let d = e.date(from: now)
             #expect(utc.dateComponents([.month], from: d, to: now).month == months)
             #expect(utc.component(.day, from: d) == 15, "same day of the month")
