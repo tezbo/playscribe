@@ -153,7 +153,7 @@ struct ComebackView: View {
 
     /// s-11b: the world reel when the game has 5 or more stills, else the one backdrop as before.
     @ViewBuilder private func stageArt(_ game: CatalogGame?) -> some View {
-        let stills = WorldReel.stills(model.gallery(gameID))
+        let stills = WorldReel.stills(model.gallery(gameID), feed: game?.igdbID.flatMap { GameInfoStore.shared.basics[$0]?.stills })
         if stills.count >= WorldReel.minimum {
             WorldReelStage(gameID: gameID, stills: stills)
         } else {

@@ -14,10 +14,21 @@ nonisolated enum WorldReel {
     /// Titles that name the picture type, not what it shows (Iris): no caption for these.
     static let genericTitles: Set<String> = ["key art", "cover", "screenshot", "artwork", "wallpaper"]
 
-    /// The bundled stills of a gallery, in its order, each picture once.
-    static func stills(_ items: [GalleryItem]) -> [GalleryItem] {
+    /// One picture in the reel: a bundled asset with its gallery title, or a feed still (no title, so no caption).
+    struct Still: Hashable {
+        var asset: String?
+        var url: URL?
+        var title: String
+    }
+
+    /// The bundled stills of a gallery in its order, then the feed's (s-11a), each picture once.
+    static func stills(_ items: [GalleryItem], feed: [GameBasics.Still]? = nil) -> [Still] {
         var seen = Set<String>()
-        return items.filter { $0.kind == .artwork && !$0.asset.isEmpty && seen.insert($0.asset).inserted }
+        let bundled = items.filter { $0.kind == .artwork && !$0.asset.isEmpty && seen.insert($0.asset).inserted }
+            .map { Still(asset: $0.asset, url: nil, title: $0.title) }
+        let remote = (feed ?? []).filter { !$0.imageId.isEmpty && seen.insert($0.imageId).inserted }
+            .compactMap { s in URL(string: "https://images.igdb.com/igdb/image/upload/t_1080p/\(s.imageId).jpg").map { Still(asset: nil, url: $0, title: "") } }
+        return bundled + remote
     }
 
     static func caption(_ title: String) -> String? {
@@ -49,7 +60,7 @@ nonisolated enum WorldReel {
 
 struct WorldReelStage: View {
     var gameID: String
-    var stills: [GalleryItem]
+    var stills: [WorldReel.Still]
     @Environment(AppModel.self) private var model
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -101,19 +112,25 @@ struct WorldReelStage: View {
         let f = WorldReel.frame(at: t, count: stills.count, start: start ?? 0)
         return ZStack(alignment: .bottomLeading) {
             picture(stills[f.current], size).scaleEffect(f.scale)
-            if f.mix > 0 { picture(stills[f.next], size).opacity(f.mix) }
+            // Always built, so a feed still is downloaded during the hold and fades in loaded.
+            picture(stills[f.next], size).opacity(f.mix)
             caption(stills[f.current]).opacity(1 - f.mix)
             if f.mix > 0 { caption(stills[f.next]).opacity(f.mix) }
         }
         .frame(width: size.width, height: size.height)
     }
 
-    private func picture(_ item: GalleryItem, _ size: CGSize) -> some View {
-        Image(item.asset).resizable().scaledToFill().frame(width: size.width, height: size.height).clipped()
+    @ViewBuilder private func picture(_ item: WorldReel.Still, _ size: CGSize) -> some View {
+        Group {
+            if let asset = item.asset { Image(asset).resizable().scaledToFill() }
+            else if let url = item.url { CachedCoverImage(url: url, maxPixel: 1280) }
+            else { PlayscribeColor.heroGround }
+        }
+        .frame(width: size.width, height: size.height).clipped()
     }
 
     /// One line, whole words, over a 64 pt scrim of the hero ground at 55% (both modes), only for a real title.
-    @ViewBuilder private func caption(_ item: GalleryItem) -> some View {
+    @ViewBuilder private func caption(_ item: WorldReel.Still) -> some View {
         if let text = WorldReel.caption(item.title) {
             ZStack(alignment: .bottomLeading) {
                 LinearGradient(colors: [PlayscribeColor.heroGround.opacity(0.55), .clear], startPoint: .bottom, endPoint: .top)

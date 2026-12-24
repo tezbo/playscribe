@@ -29,6 +29,14 @@ import Testing
         #expect(s.map(\.asset) == ["a"])
     }
 
+    @Test func feedStillsFollowWithNoCaption() {
+        let s = WorldReel.stills([item("a", "Village")], feed: [.init(imageId: "sc1", kind: "screenshot"), .init(imageId: "sc1", kind: "screenshot"),
+                                                               .init(imageId: "ar2", kind: "artwork")])
+        #expect(s.count == 3)
+        #expect(s[1].url?.absoluteString == "https://images.igdb.com/igdb/image/upload/t_1080p/sc1.jpg")
+        #expect(WorldReel.caption(s[2].title) == nil)
+    }
+
     @Test func captionOnlyForARealTitle() {
         #expect(WorldReel.caption("Key art") == nil)
         #expect(WorldReel.caption("Cover") == nil)

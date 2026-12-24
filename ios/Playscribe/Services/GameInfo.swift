@@ -30,6 +30,9 @@ struct GameBasics: Codable, Hashable {
     /// IGDB's time to beat, hours to the nearest tenth; each key only where IGDB has it ("hastily" is the rushed run).
     struct TimeToBeat: Codable, Hashable { var hastily: Double?; var normally: Double?; var completely: Double? }
     var timeToBeat: TimeToBeat?
+    /// s-11a (#1081): landscape stills, screenshots first (up to 8) then key art (up to 4); absent where IGDB has none.
+    struct Still: Codable, Hashable { var imageId: String; var kind: String }
+    var stills: [Still]?
 }
 
 @MainActor @Observable
