@@ -74,17 +74,17 @@ struct StaleLikelyTests {
         #expect(PS5StatusLines(r, now: later).primary == "Announced 14 Aug 2026")
         let row = UpdateRowText(r, now: later)
         #expect(row.lead == "Announced")
-        #expect(row.status == nil)
+        #expect(row.status == "Not confirmed on PS5")
         #expect(row.spokenDate == "Announced 14 August 2026")
     }
 
-    @Test("The game page row and the cover chip never leave a bare date and never say PS5")
+    @Test("The game page row never leaves a bare date; the chip makes no PS5 claim")
     func rowAndChip() {
         let r = release(.assumed), later = Self.at("2026-12-18")
         let row = UpdateRowText(r, now: later)
         #expect(row.lead == "Out on PC")
         #expect(row.date == "14 Aug 2026")
-        #expect(row.status == nil)
+        #expect(row.status == "Not confirmed on PS5", "bug-217: the row says its PS5 state in words")
         #expect(row.spokenDate == "Out on PC 14 August 2026")
         let game = CatalogGame(id: "g", name: "G", platforms: [.ps5], coverage: .none)
         let chip = FrontCoverPlate.chips(DeckCard(game: game, release: r, unread: true, date: pcDay), now: later).first

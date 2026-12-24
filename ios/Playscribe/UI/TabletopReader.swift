@@ -80,7 +80,7 @@ extension AppModel {
         // The patch name leads in the largest type and the headline sits under it, as on the update page (Iris, 0.5.6: the
         // Dawnwalker stage led with its headline, not "Update 1.1"). A blank name gives way to the headline.
         let name = r.displayName.trimmingCharacters(in: .whitespaces)
-        let headline = (r.ps5Headline ?? r.headline)?.trimmingCharacters(in: .whitespaces)
+        let headline = (r.isPS5Listed ? r.ps5Headline : r.headline)?.trimmingCharacters(in: .whitespaces)
         let title = name.isEmpty ? (headline?.isEmpty == false ? headline! : "Update") : name
         let subtitle = headline.flatMap { $0.isEmpty || $0 == title ? nil : $0 }
         var out = [ReaderSection(id: "overview", title: title, subtitle: subtitle, body: qaLongText ? Self.qaLongBody : (r.summary ?? ""))]

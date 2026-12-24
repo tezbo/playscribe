@@ -276,7 +276,8 @@ Source: the gamer review of 2026-10-25, ranked. Apple basis, fetched 2026-10-25:
   - the headline, the summary, the key changes, push text (N-4), and Help / known issues.
   - PC-only items, such as PC hardware, upscalers and frame generation, mouse and keyboard, Steam or Steam Deck features, and GPU vendor crashes, appear only behind R-4's "Show PC-only changes (n)".
   - Items whose platform is unknown can be listed, but they are never the headline or the push line.
-  - If the source headline is PC-only, the headline becomes the top PS5 key change.
+  - If the source headline is PC-only, there is no headline: no screen shows the first key change as a second line (bug-219, Jun's Aiko: it made "Reduced likelihood of Coglings targeting off-screen enemies" Silksong's headline). A count line from the feed ("3 new things and 14 fixes") shows where the feed gives one. The change stays in the What's new list.
+  - One PS5 story for a game seen only on PC (bug-217, bug-201): the Library tile reads "Out on PC <date>" or "Announced <date>" in place of "Released <date>" while the app holds a newer PC-only or 30-day-old assumed update and no confirmed PS5 one; every update row (the game's list, PC updates band) ends in its PS5 state in words, and a PC-only row or an assumed one 30 days old reads "Not confirmed on PS5". A PC version number is never shown as a PS5 version. Tests: PCOnlyStoryTests, StaleLikelyTests.
   - Acceptance: a test fails if FrameGen, DLSS, FSR, XeSS, AMD, NVIDIA, Intel Arc, Steam, Steam Deck, mouse, keyboard or ultrawide appears on a PS5 page outside the PC-only group. Native fixtures must pass the same test. The data rules belong to the backend thread.
 - **GR-3 Reading order: story first.**
   - A release opens with the headline (display font), then the summary (at most 3 lines), then the key changes, then the full notes.

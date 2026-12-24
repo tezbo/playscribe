@@ -400,10 +400,11 @@ nonisolated extension Release {
         return keys.filter { norm($0) != head }
     }
 
-    /// The headline for a PS5 page; a PC-only headline gives way to the top PS5 key change.
+    /// The headline for a PS5 page: the feed's own, unless it is PC-only. bug-219 (Jun's Aiko, beta 8): never the first key change as a
+    /// stand-in, which put "Reduced likelihood of Coglings targeting off-screen enemies" over Silksong; no headline, no second line.
     var ps5Headline: String? {
         if let h = headline, !PCOnly.matches(h) { return h }
-        return ps5KeyChanges.first ?? (headline == nil ? nil : displayName)
+        return nil
     }
 
     var ps5Summary: String? { summary.flatMap { PCOnly.matches($0) ? nil : $0 } }

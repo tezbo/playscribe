@@ -50,7 +50,7 @@ struct UpdateRowTextTests {
         #expect(UpdateRowText(release(name: "P", headline: nil, ps5: .announced)).status == "Announced for PS5")
         #expect(UpdateRowText(release(name: "P", headline: nil, ps5: .notPlanned)).status == "Not planned for PS5")
         #expect(UpdateRowText(release(name: "P", headline: nil, verification: .reported)).status == "Reported on PS5")
-        #expect(UpdateRowText(release(name: "P", headline: nil, ps5: nil)).status == nil)
+        #expect(UpdateRowText(release(name: "P", headline: nil, ps5: nil)).status == "Not confirmed on PS5")
         let t = UpdateRowText(release(name: "Patch 1.7.3", headline: "Fixes", version: "01.004.000"))
         #expect(![t.title, t.headline ?? "", t.date, t.status ?? ""].contains { $0.contains("01.004.000") })
     }

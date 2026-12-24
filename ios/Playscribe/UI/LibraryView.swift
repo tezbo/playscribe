@@ -1706,7 +1706,9 @@ struct StatusCircle: View {
 }
 
 extension AppModel {
-    enum TileDateKind { case unread, recent, older, none, playsOnPS5, notOnPS5 }
+    enum TileDateKind { case unread, recent, older, none, playsOnPS5, notOnPS5
+        /// bug-217: no confirmed PS5 update, but the app holds a newer PC-only one: "Out on PC 5 Jun", never just "Released".
+        case pcOnly }
 
     func tileDate(_ row: LibraryRow) -> (kind: TileDateKind, text: String) {
         // Source on add: one secondary line under the title while the feed is being read (found, nothing found and failed show the date).
@@ -1720,6 +1722,7 @@ extension AppModel {
             if isUnread(r) { return (.unread, Self.tileDay(d)) }
             return (d > .now.addingTimeInterval(-7 * 86400) ? .recent : .older, Self.tileDay(d))
         }
+        if let s = newestPCStory(row.id), row.game.releaseDate?.isoDay.map({ s.day > $0 }) ?? true { return (.pcOnly, Self.tileDay(s.day)) }
         if let d = row.game.releaseDate?.isoDay { return (.none, Self.tileDay(d)) }
         if row.game.notOnPS5Line != nil { return (.notOnPS5, "Not on PS5") }
         if row.game.playsOnPS5AsPS4 { return (.playsOnPS5, "Plays on PS5") }
@@ -1769,6 +1772,7 @@ extension AppModel {
             if state.text == "TBA" { p.date = row.game.isAddedByYou ? CatalogGame.addedByYou : "Release date TBA" }
             else if row.game.releaseState().map({ $0 != .upcoming }) ?? false { p.lead = "Released" }
             else { p.lead = "Expected" }
+        case .pcOnly: p.lead = newestPCStory(row.id)?.lead
         case .playsOnPS5, .notOnPS5: break
         }
         return p
@@ -1833,6 +1837,9 @@ extension AppModel {
             when = Self.tileUpdateWords(state.kind, state.text)
                 // bug-169 (Iris): no new visible text on the tile; VoiceOver hears it after the New update chip.
                 + (state.kind == .unread && notesUnreadable(row.id) ? ", \(HonestMiss.spokenUnreadable)" : "")
+        case .pcOnly:
+            let lead = newestPCStory(row.id)?.lead.lowercased() ?? "out on pc"
+            return "\(row.game.name), \(lead) \(state.text), \(row.status.label.lowercased())"
         case .notOnPS5: return "\(row.game.name), not on PS5, \(row.status.label.lowercased())"
         case .playsOnPS5: return "\(row.game.name), plays on PS5 as the PS4 version, \(row.status.label.lowercased())"
         case .none:

@@ -1,0 +1,38 @@
+import Testing
+import Foundation
+@testable import Playscribe
+
+/// bug-217 (Jun's Aiko, beta 8; bug-201) and bug-219: a game updated only on PC tells one story on the shelf, in its list and on its
+/// page, and an update with no headline shows no second line.
+@MainActor
+struct PCOnlyStoryTests {
+    private static func at(_ s: String) -> Date { ISO8601DateFormatter().date(from: s + "T00:00:00Z")! }
+
+    private static func pcOnly(_ id: String, _ day: String) -> Release {
+        let d = at(day)
+        let live = Field(value: d, verification: .official, sourceID: "s", checkedAt: d)
+        return Release(id: id, gameID: "g", displayName: id, kind: .patch, kindBasis: .studio, announcedAt: d, notes: [], sourceIDs: [],
+                       platforms: [PlatformRelease(platform: .pc, status: .live, liveAt: live, verification: .official)], headline: nil)
+    }
+
+    @Test("A PC-only row says what it does not know about PS5, in words, and a PC version is not shown as a PS5 one")
+    func rowSaysItsPS5State() {
+        let t = UpdateRowText(Self.pcOnly("Patch 7", "2026-11-02"))
+        #expect(t.status == "Not confirmed on PS5")
+        #expect(!Self.pcOnly("Patch 7", "2026-11-02").isPS5Listed)
+        #expect(t.status?.contains("7") == false)
+    }
+
+    @Test("No headline: no second line, and the first key change is not borrowed")
+    func noHeadlineNoSecondLine() {
+        var r = Self.pcOnly("Patch 8", "2026-11-02")
+        r.platforms.append(PlatformRelease(platform: .ps5, status: .live, liveAt: Field(value: Self.at("2026-11-02"), verification: .official, sourceID: "s", checkedAt: Self.at("2026-11-02")), verification: .official))
+        r.keyChanges = ["Reduced likelihood of Coglings targeting off-screen enemies", "Fixed a crash"]
+        #expect(r.headline == nil)
+        #expect(r.ps5Headline == nil)
+        #expect(UpdateRowText(r).headline == nil)
+        #expect(r.whatsNew(ps5Page: true).first == "Reduced likelihood of Coglings targeting off-screen enemies", "it stays a change in the list")
+        r.headline = "3 new things and 14 fixes"
+        #expect(r.ps5Headline == "3 new things and 14 fixes", "a count line from the feed shows")
+    }
+}

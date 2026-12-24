@@ -37,7 +37,7 @@ struct UpdateRowText: Equatable {
             lead = stale.lead
             date = stale.day.shortDay
             spokenDate = "\(stale.lead) \(stale.day.spokenDay)"
-            status = nil
+            status = Self.notConfirmed
         }
         noNotes = HonestMiss.hasNoNotes(r)
     }
@@ -49,9 +49,13 @@ struct UpdateRowText: Equatable {
         case .announced: "Announced for PS5"
         case .reported: r.isPS4PlayingOnPS5 ? Release.ps4PlaysOnPS5 : "Reported on PS5"
         case .notPlanned: "Not planned for PS5"
-        case .pending: nil
+        case .pending: Self.notConfirmed
         }
     }
+
+    /// bug-217 (Jun's Aiko, beta 8): every row says its PS5 state in words. A PC-only update, or an assumed one 30 days old, is "Not
+    /// confirmed on PS5": it says what we don't know, never that the update is or isn't on the player's console.
+    static let notConfirmed = "Not confirmed on PS5"
 }
 
 /// One row of a game's update list (s3.png). "New" in accent text, not colour alone, at the end of the patch name's line
