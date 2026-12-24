@@ -142,8 +142,6 @@ struct ComebackView: View {
         return VStack(alignment: .leading, spacing: 0) {
             stageArt(game)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                // The game page's own fade: dark only; light keeps the art at full strength with a clean edge (Iris on #617).
-                .modifier(FadeMask())
                 .clipped()
                 .ignoresSafeArea(.container, edges: .top)
                 .accessibilityHidden(true)
@@ -158,6 +156,8 @@ struct ComebackView: View {
             WorldReelStage(gameID: gameID, stills: stills)
         } else {
             ArtView(asset: model.backdrop(gameID, chapter: model.section(gameID), tall: true), game: game)
+                // The game page's own fade: dark only; light keeps the art at full strength with a clean edge (Iris on #617).
+                .modifier(FadeMask())
         }
     }
 

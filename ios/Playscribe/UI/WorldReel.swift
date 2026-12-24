@@ -111,9 +111,14 @@ struct WorldReelStage: View {
     private func reel(_ size: CGSize, t: Double) -> some View {
         let f = WorldReel.frame(at: t, count: stills.count, start: start ?? 0)
         return ZStack(alignment: .bottomLeading) {
-            picture(stills[f.current], size).scaleEffect(f.scale)
-            // Always built, so a feed still is downloaded during the hold and fades in loaded.
-            picture(stills[f.next], size).opacity(f.mix)
+            ZStack {
+                picture(stills[f.current], size).scaleEffect(f.scale)
+                // Always built, so a feed still is downloaded during the hold and fades in loaded.
+                picture(stills[f.next], size).opacity(f.mix)
+            }
+            .frame(width: size.width, height: size.height)
+            // The stage's own fade on the pictures only: the caption draws above it (Iris on #1084: under it, AX5 dark read 1.15:1).
+            .modifier(FadeMask())
             caption(stills[f.current]).opacity(1 - f.mix)
             if f.mix > 0 { caption(stills[f.next]).opacity(f.mix) }
         }
@@ -136,8 +141,10 @@ struct WorldReelStage: View {
                 LinearGradient(colors: [PlayscribeColor.heroGround.opacity(0.55), .clear], startPoint: .bottom, endPoint: .top)
                     .frame(height: 64)
                 WholeWordText(text: text, font: PlayscribeFont.caption.weight(.semibold), lines: 1, color: PlayscribeColor.onDarkText)
-                    .padding(.horizontal, 20).padding(.bottom, 10)
+                    .padding(.horizontal, 20).padding(.bottom, 16)
             }
+            // Capped with the stage text (Iris on #1084): never the largest text on the stage.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
         }
     }
 }
