@@ -9,7 +9,8 @@ import Foundation
 // Nothing is written by Playscribe: each line is the studio's own, captioned with the update it came from.
 
 /// Which group leads the page: fixes when the player said a bug stopped them, else what's new (spec part 2, "What changed").
-nonisolated enum ComebackLead: Hashable { case fixes, new }
+/// bug-214 (Iris): a player who got stuck or found it too hard leads with Balance, then New; with no balance lines it leads as `.new`.
+nonisolated enum ComebackLead: Hashable { case fixes, new, balance }
 
 nonisolated struct ComebackLine: Hashable {
     var text: String
@@ -35,6 +36,8 @@ nonisolated struct ComebackBrings: Hashable {
     var headline: String?
     var changes: [String]
     var caption: String
+    /// bug-214: "Not confirmed by the publisher." for an assumed update a week old or more, as on the update page (bug-206).
+    var note: String? = nil
 }
 
 nonisolated struct ComebackSummary: Hashable {
@@ -52,6 +55,8 @@ nonisolated struct ComebackSummary: Hashable {
     var now: Date = .now
     var newCount = 0
     var fixedCount = 0
+    var balanceCount = 0
+    var balanceLines: [ComebackLine] = []
     var newLines: [ComebackLine] = []
     var fixLines: [ComebackLine] = []
     var withoutNotes = 0
@@ -67,7 +72,8 @@ nonisolated struct ComebackSummary: Hashable {
             if lead == .fixes { rest = Self.urgentFirst(rest.map { ComebackLine(text: $0, releaseID: r.id, caption: "") }).map(\.text) }
             let changes = Array(rest.prefix(3))
             guard head != nil || !changes.isEmpty else { return nil }
-            return ComebackBrings(releaseID: r.id, title: r.displayName, headline: head, changes: changes, caption: r.isLikelyOnPS5 ? "\(r.displayName), likely on PS5" : r.displayName)
+            return ComebackBrings(releaseID: r.id, title: r.displayName, headline: head, changes: changes, caption: Self.caption(r, now: now),
+                                  note: PS5StatusLines.unconfirmedNote(r, now: now))
         }.prefix(3))
     }
 
@@ -109,8 +115,8 @@ nonisolated struct ComebackSummary: Hashable {
                 for i in s.items where !i.isPCOnly {
                     lines += 1
                     let c = i.category ?? "other"
-                    if c == "new" { newCount += 1 } else if c == "fixed" { fixedCount += 1 }
-                    guard c == "new" || c == "fixed", i.spoiler != true, s.title != Self.creatorGroup else { continue }
+                    if c == "new" { newCount += 1 } else if c == "fixed" { fixedCount += 1 } else if c == "balance" { balanceCount += 1 }
+                    guard c == "new" || c == "fixed" || c == "balance", i.spoiler != true, s.title != Self.creatorGroup else { continue }
                     let text = LinkedText.clean(i.text).trimmingCharacters(in: .whitespacesAndNewlines)
                     guard text.count >= 12, text.count <= 220, !FeedLine.isNotAChange(text), !NoteItem.isGreeting(text),
                           !NoteItem.isSpoilerWarning(text) else { continue }
@@ -118,7 +124,7 @@ nonisolated struct ComebackSummary: Hashable {
                     guard seen.insert(k).inserted else { continue }
                     let line = ComebackLine(text: text, releaseID: r.id,
                                             caption: Self.caption(r, now: now))
-                    if c == "new" { newLines.append(line) } else { fixLines.append(line) }
+                    switch c { case "new": newLines.append(line); case "balance": balanceLines.append(line); default: fixLines.append(line) }
                 }
             }
             if lines == 0 { withoutNotes += 1 }
@@ -140,7 +146,9 @@ nonisolated struct ComebackSummary: Hashable {
             return likely == 1 ? "\(r.displayName) is likely on PS5" : "\(r.displayName) is out on PS5"
         }
         // Iris (15 Dec): an assumed update is not called a PS5 update; its caption carries the hedge instead.
-        return "\(updates.count) \(likely == 0 ? "PS5 updates" : "updates") since \(Self.dayMonthYear(since))"
+        // bug-214: "A year or more" has no day to print; it counts every update held.
+        let from = since == PlayStatus.openEnded ? (finished ? "you finished" : "you stopped") : Self.dayMonthYear(since)
+        return "\(updates.count) \(likely == 0 ? "PS5 updates" : "updates") since \(from)"
     }
 
     /// The groups in page order. Fixes lead only for a bug break; crash, freeze and save fixes come first in that case.
@@ -150,11 +158,17 @@ nonisolated struct ComebackSummary: Hashable {
                                   lines: Array((lead == .fixes ? Self.urgentFirst(fixLines) : fixLines).prefix(Self.shown)))
         let new = ComebackGroup(heading: "New \(tail)", countLine: Self.lists(newCount, "new change", "new changes"),
                                 lines: Array(newLines.prefix(Self.shown)))
+        let balance = ComebackGroup(heading: "Balance \(tail)", countLine: Self.lists(balanceCount, "balance change", "balance changes"),
+                                    lines: Array(balanceLines.prefix(Self.shown)))
         switch lead {
+        case .balance where balanceCount > 0:
+            // Balance leads with its lines, New follows with its own, Fixed as a count line only.
+            return [balance] + (newCount > 0 ? [new] : [])
+                + (fixedCount > 0 ? [ComebackGroup(heading: fixes.heading, countLine: fixes.countLine, lines: [])] : [])
         case .fixes:
             // Fixes lead with their lines, then New with its own.
             return (fixedCount > 0 ? [fixes] : []) + (newCount > 0 ? [new] : [])
-        case .new:
+        case .new, .balance:
             // New leads with its lines; Fixed follows as a count line only.
             var out: [ComebackGroup] = []
             if newCount > 0 { out.append(new) }

@@ -173,6 +173,7 @@ struct ComebackView: View {
                 ForEach(items, id: \.releaseID) { b in
                     VStack(alignment: .leading, spacing: 6) {
                         Text(b.caption).font(PlayscribeFont.caption.weight(.semibold)).foregroundStyle(PlayscribeRole.textSecondary)
+                        if let n = b.note { Text(n).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary) }
                         if let h = b.headline {
                             Text(h).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -319,7 +320,7 @@ struct ComebackView: View {
     /// Only the primary action pins at std (Iris, #993; bug-173: and on Book's right page it shows without scrolling): the rest ends
     /// the scroll, as at AX sizes.
     private var pinnedActions: some View {
-        primaryAction
+        decisionButtons
             .padding(.horizontal, 20)
             .padding(.vertical, 8)
             .frame(maxWidth: GamePageColumn.readingWidth + 40)
@@ -329,8 +330,59 @@ struct ComebackView: View {
 
     private var actions: some View {
         VStack(alignment: .leading, spacing: 8) {
-            primaryAction
+            decisionButtons
             secondaryActions
+        }
+    }
+
+    /// bug-214 (Iris): the two choices that matter side by side, "See what’s new" filled, first and on the leading side, "I’m playing
+    /// again" bordered at the same 44 pt and never filled. Both are always visible; at AX3 and above, or when they do not fit on one
+    /// line, they stack with "See what’s new" on top. VoiceOver reads them in that order.
+    @ViewBuilder private var decisionButtons: some View {
+        if typeSize.isAccessibilitySize {
+            VStack(spacing: 8) { primaryAction; playingAgainControl }
+        } else {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) { primaryAction; playingAgainControl }
+                VStack(spacing: 8) { primaryAction; playingAgainControl }
+            }
+        }
+    }
+
+    /// "I’m playing again", bordered; once tapped, the confirmation with its Undo in the same place (a tap is not a return, Jun).
+    @ViewBuilder private var playingAgainControl: some View {
+        if backIn {
+            HStack(spacing: 12) {
+                Text(Self.markedPlaying).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("comebackBackIn")
+                Button(Self.undo) {
+                    if let before { model.setPlayStatus(gameID, before) }
+                    backIn = false
+                    AccessibilityNotification.Announcement("Not marked as playing").post()
+                }
+                .font(PlayscribeFont.subheadline.weight(.semibold))
+                .foregroundStyle(PlayscribeRole.action)
+                .frame(minHeight: 44)
+                .hitTarget()
+                .tappableFrame()
+                .accessibilityIdentifier("comebackUndo")
+            }
+            .frame(maxWidth: .infinity, minHeight: 44)
+        } else {
+            Button {
+                before = model.playStatus(gameID)
+                onJumpBackIn()
+                backIn = true
+                AccessibilityNotification.Announcement(Self.markedPlaying).post()
+            } label: {
+                Text(Self.playingAgain).frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .buttonStyle(.bordered).buttonBorderShape(.roundedRectangle(radius: 14))
+            .foregroundStyle(PlayscribeRole.action)
+            .hitTarget()
+            .tappableFrame()
+            .accessibilityIdentifier("comebackPlayingAgain")
         }
     }
 
@@ -354,38 +406,6 @@ struct ComebackView: View {
 
     private var secondaryActions: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if backIn {
-                // Said, with a way back: a tap is not a return (Jun), so it can be taken back at once.
-                HStack(spacing: 12) {
-                    Text(Self.markedPlaying).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityIdentifier("comebackBackIn")
-                    Button(Self.undo) {
-                        if let before { model.setPlayStatus(gameID, before) }
-                        backIn = false
-                        AccessibilityNotification.Announcement("Not marked as playing").post()
-                    }
-                    .font(PlayscribeFont.subheadline.weight(.semibold))
-                    .foregroundStyle(PlayscribeRole.action)
-                    .frame(minHeight: 44)
-                    .hitTarget()
-                    .tappableFrame()
-                    .accessibilityIdentifier("comebackUndo")
-                }
-            } else {
-                Button(Self.playingAgain) {
-                    before = model.playStatus(gameID)
-                    onJumpBackIn()
-                    backIn = true
-                    AccessibilityNotification.Announcement(Self.markedPlaying).post()
-                }
-                .font(PlayscribeFont.headline)
-                .foregroundStyle(PlayscribeRole.action)
-                .frame(minHeight: 44)
-                .hitTarget()
-                .tappableFrame()
-                .accessibilityIdentifier("comebackPlayingAgain")
-            }
             if let reminded {
                 Text(reminded).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .accessibilityIdentifier("comebackReminded")

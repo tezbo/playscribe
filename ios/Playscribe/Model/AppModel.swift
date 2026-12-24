@@ -699,7 +699,7 @@ final class AppModel {
     func comebackContent(_ gameID: String) -> ComebackContent? {
         let since: Date, finished: Bool, lead: ComebackLead, reason: String?
         switch playStatus(gameID) {
-        case let .onBreak(r, s): since = s; finished = false; lead = r == .bug ? .fixes : .new; reason = r?.comebackLine
+        case let .onBreak(r, s): since = s; finished = false; lead = r == .bug ? .fixes : r == .stuck ? .balance : .new; reason = r?.comebackLine
         case let .finished(s): since = s; finished = true; lead = .new; reason = nil
         default: return nil
         }
@@ -1699,7 +1699,7 @@ final class AppModel {
             if let g = fixtures.games.first(where: { $0.id == parts[0] }) { addGames([g], status: .owned) }
             qaLaunchOnly = true
             if parts.count > 1, parts[1] == "page" { openGame(parts[0], chapter: .updates); nav.detailReleaseID = nil; linksSheetOpen = false }
-        // QA (INTERNAL, s-09-comeback-page): "comeback/<game>[/bug|/waiting|/drifted|/finished]" opens that game's comeback page, the break
+        // QA (INTERNAL, s-09-comeback-page): "comeback/<game>[/bug|/waiting|/stuck|/drifted|/other|/finished][/yearormore]" opens that game's comeback page, the break
         // starting the day before its third newest live PS5 update (so three updates count). No reason given: no reason line.
         // bug-173: add "/major", "/hotfix" or "/mixed" for a simulated update of that kind arriving now (Simulate update's stand-in),
         // and "/3months" for a break back-dated three months (When did you stop?, #1018), in any order after the reason.
@@ -1714,13 +1714,14 @@ final class AppModel {
             }
             let live = releases(gameID).filter { $0.platforms.contains { $0.platform == .ps5 && $0.status == .live } && $0.ps4 != true }
                 .sorted { $0.announcedAt > $1.announcedAt }
-            let since = extra.contains("3months") ? Date.now.addingTimeInterval(-90 * 86_400)
+            let since = extra.contains("yearormore") ? PlayStatus.openEnded
+                : extra.contains("3months") ? Date.now.addingTimeInterval(-90 * 86_400)
                 : (live.prefix(3).last?.announcedAt ?? .now).addingTimeInterval(-86_400)
-            let kind = extra.first { ["bug", "waiting", "drifted", "finished"].contains($0) } ?? ""
+            let kind = extra.first { ["bug", "waiting", "stuck", "drifted", "other", "finished"].contains($0) } ?? ""
             if entry(gameID) == nil, let g = fixtures.games.first(where: { $0.id == gameID }) { addGames([g], status: .owned) }
             setStatus(gameID, .owned)
             setPlayStatus(gameID, kind == "finished" ? .finished(since: since)
-                          : .onBreak(reason: ([String: BreakReason](uniqueKeysWithValues: [("bug", .bug), ("waiting", .waitingForContent), ("drifted", .drifted)]))[kind], since: since))
+                          : .onBreak(reason: ([String: BreakReason](uniqueKeysWithValues: [("bug", .bug), ("waiting", .waitingForContent), ("stuck", .stuck), ("drifted", .drifted), ("other", .other)]))[kind], since: since))
             data.comebackSeen?[gameID] = nil
             openGame(gameID, chapter: .updates)
             openComeback(gameID)

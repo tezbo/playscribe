@@ -1,0 +1,96 @@
+import Testing
+import Foundation
+@testable import Playscribe
+
+/// bug-214 (Jun's Aiko, beta 8): the break page hears "got stuck", counts every update for "A year or more", and uses the
+/// same PS5 state words as every other screen.
+struct ComebackBug214Tests {
+    private static func at(_ s: String) -> Date { ISO8601DateFormatter().date(from: s + "T00:00:00Z")! }
+    private static let now = at("2026-12-24")
+
+    private static func item(_ text: String, _ category: String) -> NoteItem {
+        var i = NoteItem(text: text, spoiler: nil)
+        i.category = category
+        return i
+    }
+
+    private static func rel(_ id: String, _ day: String, _ items: [NoteItem], ver: Verification = .official) -> Release {
+        Release(id: id, gameID: "g", displayName: id, kind: .patch, kindBasis: .studio, announcedAt: at(day),
+                notes: [NoteSection(title: "Changes", items: items)], sourceIDs: [],
+                platforms: [PlatformRelease(platform: .ps5, status: .live, verification: ver)])
+    }
+
+    // 1. The reasons
+
+    @Test func theReasonsAreOfferedInTheAgreedOrderWithTheAgreedWords() {
+        #expect(BreakReason.allCases.map(\.label) == ["A bug or crash", "Waiting for new content", "Got stuck or found it too hard", "Just drifted off", "Something else"])
+        #expect(BreakReason.stuck.comebackLine == "You got stuck or found it too hard.")
+        #expect(BreakReason.other.comebackLine == nil && BreakReason.drifted.comebackLine == nil)
+        #expect(BreakReason.stuck.sentence == "getting stuck" && BreakReason.other.sentence == nil)
+        let oct = Self.at("2026-10-05")
+        #expect(PlayStatus.onBreak(reason: .stuck, since: oct).ownedLine() == "Owned, taking a break since Oct 2026, after getting stuck")
+        #expect(PlayStatus.onBreak(reason: .other, since: oct).ownedLine() == "Owned, taking a break since Oct 2026")
+    }
+
+    @Test func storedReasonsStillDecode() throws {
+        for raw in ["bug", "waitingForContent", "drifted"] {
+            #expect(BreakReason(rawValue: raw) != nil, "\(raw) was stored by earlier builds")
+        }
+    }
+
+    @Test func stuckLeadsWithBalanceThenNew() {
+        let rs = [Self.rel("Patch 2", "2026-12-10", [
+            Self.item("Fixed the lighting in the harbour at night time", "fixed"),
+            Self.item("Added a new boss fight in the sunken temple", "new"),
+            Self.item("Reduced the health of the second boss by ten percent", "balance"),
+        ])]
+        let s = ComebackSummary(releases: rs, since: Self.at("2026-12-01"), now: Self.now)
+        let g = s.groups(lead: .balance)
+        #expect(g.map(\.heading) == ["Balance since your break", "New since your break", "Fixes since your break"])
+        #expect(g[0].countLine == "Lists 1 balance change")
+        #expect(g[0].lines.map(\.text) == ["Reduced the health of the second boss by ten percent"])
+        #expect(g[2].lines.isEmpty, "Fixed follows as a count line only")
+    }
+
+    @Test func stuckWithNoBalanceLinesLeadsAsEveryOtherReason() {
+        let rs = [Self.rel("Patch 2", "2026-12-10", [Self.item("Added a new boss fight in the sunken temple", "new"),
+                                                      Self.item("Fixed the lighting in the harbour at night time", "fixed")])]
+        let s = ComebackSummary(releases: rs, since: Self.at("2026-12-01"), now: Self.now)
+        #expect(s.groups(lead: .balance) == s.groups(lead: .new), "no filler heading")
+    }
+
+    // 2. A year or more
+
+    @Test func aYearOrMoreCountsEveryUpdateHeld() {
+        let old = Self.rel("Patch 1", "2025-10-14", [Self.item("Added a bench beside the lake in the north", "new")])
+        let newer = Self.rel("Patch 2", "2026-03-16", [Self.item("Added a new language option to the menu", "new")])
+        let status = PlayStatus.onBreak(reason: nil, since: Self.at("2026-12-24")).choosing(.yearOrMore, now: Self.now)
+        #expect(status.since == PlayStatus.openEnded)
+        let s = ComebackSummary(releases: [old, newer], since: status.since!, now: Self.now)
+        #expect(s.updates.map(\.id) == ["Patch 2", "Patch 1"], "the October 2025 update is not dropped")
+        #expect(s.stageLine == "2 PS5 updates since you stopped", "no 1970 date is printed")
+    }
+
+    @Test func theYearChipStaysChosenAndSaysItInWords() {
+        let status = PlayStatus.onBreak(reason: nil, since: Self.now).choosing(.yearOrMore, now: Self.now)
+        #expect(status.stopEstimate(now: Self.now.addingTimeInterval(40 * 86_400)) == .yearOrMore, "still chosen days later")
+        #expect(status.ownedLine() == "Owned, taking a break for over a year")
+        #expect(status.choosing(.yearOrMore, now: Self.now).since == Self.now, "tapping it again clears it")
+        #expect(PlayStatus.finished(since: Self.now).choosing(.yearOrMore, now: Self.now).ownedLine() == "Owned, finished over a year ago")
+    }
+
+    // 3. One PS5 state rule on the break page
+
+    @Test func anOldAssumedUpdateReadsAsOnEveryOtherScreen() {
+        let old = Self.rel("Patch 1.0", "2026-03-16", [Self.item("Added a bench beside the lake in the north", "new")], ver: .assumed)
+        let week = Self.rel("Patch 1.1", "2026-12-10", [Self.item("Added a new boss fight in the sunken temple", "new")], ver: .assumed)
+        let fresh = Self.rel("Patch 1.2", "2026-12-23", [Self.item("Added a new region to explore in the north", "new")], ver: .assumed)
+        let s = ComebackSummary(releases: [old, week, fresh], since: Self.at("2026-01-01"), now: Self.now)
+        #expect(s.updates.count == 3)
+        #expect(ComebackSummary.caption(old, now: Self.now) == "Patch 1.0, out on PC 16 Mar 2026", "the 30-day flip, not 'likely on PS5'")
+        #expect(ComebackSummary.caption(week, now: Self.now) == "Patch 1.1, likely on PS5")
+        #expect(PS5StatusLines.unconfirmedNote(week, now: Self.now) == "Not confirmed by the publisher.", "from day 7")
+        #expect(PS5StatusLines.unconfirmedNote(fresh, now: Self.now) == nil)
+        #expect(PS5StatusLines.unconfirmedNote(old, now: Self.now) == nil, "after day 30 the PC words stand alone")
+    }
+}
