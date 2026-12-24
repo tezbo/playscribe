@@ -1,0 +1,59 @@
+name: Prebuilt iOS products
+description: >
+  Looks for the compiled products of exactly this ios/ tree (built by Precheck, or by another job of this repository)
+  and unpacks them into dd/Build/Products (the artifact is a tar, which keeps file modes). Output hit is 'true' only when the products were unpacked; on any miss the
+  caller compiles as it always did, so a miss costs nothing and a hit skips only the compile.
+inputs:
+  token:
+    description: A token that can list and download this repository's artifacts (github.token)
+    required: true
+  lookup:
+    description: "'false' only names the artifact (a job that compiles for real and publishes the result)"
+    required: false
+    default: 'true'
+outputs:
+  hit:
+    description: "'true' when dd/Build/Products holds this tree's compiled products"
+    value: ${{ steps.done.outputs.hit }}
+  name:
+    description: The artifact name for this ios/ tree and Xcode, for a job that compiles and wants to publish
+    value: ${{ steps.key.outputs.name }}
+runs:
+  using: composite
+  steps:
+    - id: key
+      shell: bash
+      run: |
+        # The name is the content of ios/ in this checkout (a git tree hash) and the Xcode build, so a hit means the same
+        # sources compiled by the same compiler. A PR's merge ref gets the PR's tree only when main's ios/ has not moved.
+        tree=$(git rev-parse HEAD:ios)
+        xc=$(xcodebuild -version | shasum | cut -c1-8)
+        echo "name=ios-build-$tree-$xc" >> "$GITHUB_OUTPUT"
+        echo "ios tree $tree, xcode $xc"
+    - id: find
+      if: ${{ inputs.lookup != 'false' }}
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        NAME: ${{ steps.key.outputs.name }}
+      run: |
+        run=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$NAME&per_page=10" \
+          --jq '[.artifacts[] | select(.expired == false)][0].workflow_run.id // empty' 2>/dev/null || true)
+        echo "run-id=$run" >> "$GITHUB_OUTPUT"
+        echo "prebuilt: ${run:+found in run $run}${run:-none for $NAME}"
+    - if: ${{ steps.find.outputs.run-id != '' }}
+      continue-on-error: true
+      uses: actions/download-artifact@v4
+      with:
+        name: ${{ steps.key.outputs.name }}
+        run-id: ${{ steps.find.outputs.run-id }}
+        github-token: ${{ inputs.token }}
+        path: prebuilt
+    - id: done
+      if: ${{ inputs.lookup != 'false' }}
+      shell: bash
+      run: |
+        mkdir -p dd/Build
+        if [ -f prebuilt/products.tgz ] && tar -xzf prebuilt/products.tgz -C dd/Build && ls dd/Build/Products/*.xctestrun >/dev/null 2>&1; then
+          echo "hit=true" >> "$GITHUB_OUTPUT"; echo "prebuilt: hit"
+        else echo "hit=false" >> "$GITHUB_OUTPUT"; rm -rf dd prebuilt; echo "prebuilt: miss, this job compiles"; fi
