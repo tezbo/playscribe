@@ -81,4 +81,35 @@ struct TourGamesTests {
         #expect(m.tourTipRelease == nil && m.tourAlertsRelease == nil && !m.tourOpening)
         #expect(!m.offersTourAtLaunch, "a player who skipped never sees it again")
     }
+
+    /// s-tour-b-04: Book and Tabletop each get their tip once per install, in the tour or out of it; leaving the pose takes it away.
+    @Test func poseTipsShowOnceAndFollowThePose() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "tourPose-\(UUID().uuidString).json"))
+        m.poseChanged(to: .book)
+        #expect(m.poseTip == .book)
+        m.poseChanged(to: .closed)
+        #expect(m.poseTip == nil, "folding away takes the tip with it")
+        m.poseChanged(to: .book)
+        #expect(m.poseTip == nil, "once per install")
+        m.poseChanged(to: .tabletop)
+        #expect(m.poseTip == .tabletop)
+        #expect(m.data.poseTipsSeen == ["book", "tabletop"])
+    }
+
+    @Test func theBookPromptComesOnlyInClosedDuringTheTourAndOnce() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "tourPrompt-\(UUID().uuidString).json"))
+        m.offerBookPrompt(pose: .closed)
+        #expect(m.poseTip == nil, "not while the tour's first update is not on screen")
+        m.tourResumeUpdates = true
+        m.offerBookPrompt(pose: .book)
+        #expect(m.poseTip == nil, "Closed only")
+        m.offerBookPrompt(pose: .closed)
+        #expect(m.poseTip == .bookPrompt)
+        m.endPoseTip()
+        m.offerBookPrompt(pose: .closed)
+        #expect(m.poseTip == nil, "it never returns by itself")
+        m.tourResumeUpdates = true
+        #expect(PoseTip.book.announcement == "You’re in Book. The game stays on this page and its update opens on the other page.")
+        #expect(PoseTip.tabletop.announcement == "You’re in Tabletop. The game art stays on top and what you read is below.")
+    }
 }

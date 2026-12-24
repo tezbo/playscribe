@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 
 /// 6b intro tour state changes (handoff/0.6.0-intro-tour.md). The views live in UI/IntroTour.swift.
 extension AppModel {
@@ -55,6 +56,48 @@ extension AppModel {
         return releases.filter(\.isPS5Listed).sorted { newer($0, $1, by: \.ps5Date) }.first
     }
 
+    // MARK: - Pose prompts (s-tour-b-04)
+
+    private func poseTipSeen(_ tip: PoseTip) -> Bool { (data.poseTipsSeen ?? []).contains(tip.rawValue) }
+
+    /// Shows a tip once per install: it is marked seen when it appears, so it never returns by itself.
+    private func showPoseTip(_ tip: PoseTip, seconds: Double?) {
+        guard !poseTipSeen(tip) else { return }
+        data.poseTipsSeen = (data.poseTipsSeen ?? []) + [tip.rawValue]
+        poseTip = tip
+        AccessibilityNotification.Announcement(tip.announcement).post()
+        guard let seconds else { return }
+        Task { [weak self] in
+            try? await Task.sleep(for: .seconds(seconds))
+            if self?.poseTip == tip { self?.poseTip = nil }
+        }
+    }
+
+    /// The pose changed (DuoReader, never a screen check). Book and Tabletop each get one tip, the first time, in the tour or out of
+    /// it; leaving the pose takes its tip away. Not over the welcome or the picker, and not in QA launches, whose stills show the screens.
+    func poseChanged(to pose: Pose) {
+        if let tip = poseTip {
+            switch (tip, pose) {
+            case (.bookPrompt, .closed), (.book, .book), (.tabletop, .tabletop): break
+            default: poseTip = nil
+            }
+        }
+        guard !Self.isQALaunch, !tourWelcome, !tourPicking else { return }
+        switch pose {
+        case .book: showPoseTip(.book, seconds: 10)
+        case .tabletop: showPoseTip(.tabletop, seconds: nil)
+        default: break
+        }
+    }
+
+    /// 3 s into the first update, in Closed: "Open your Duo like a book". It goes after 20 s, on Not now, or on any tap or scroll elsewhere.
+    func offerBookPrompt(pose: Pose) {
+        guard pose == .closed, tourResumeUpdates, !Self.isQALaunch else { return }
+        showPoseTip(.bookPrompt, seconds: 20)
+    }
+
+    func endPoseTip() { poseTip = nil }
+
     /// The tip ends: on Got it, on a scroll of 44 pt, after 12 s, or when the person leaves the page.
     func endTourTip() { tourTipRelease = nil }
 
@@ -110,6 +153,7 @@ extension AppModel {
         tourTipRelease = nil
         endTourAlerts()
         tourResumeUpdates = false
+        if poseTip == .bookPrompt { poseTip = nil }
         tourStep = nil
         data.tourDone = true
     }
@@ -173,4 +217,26 @@ extension AppModel {
         default: break
         }
     }
+}
+
+/// s-tour-b-04: the three pose prompts. Words are Ezra's finals (24 Dec).
+enum PoseTip: String {
+    case bookPrompt, book, tabletop
+
+    var title: String {
+        switch self {
+        case .bookPrompt: "Open your Duo like a book"
+        case .book: "You’re in Book"
+        case .tabletop: "You’re in Tabletop"
+        }
+    }
+    var line: String {
+        switch self {
+        case .bookPrompt: "The game stays on one page and its update opens on the other."
+        case .book: "The game stays on this page and its update opens on the other page."
+        case .tabletop: "The game art stays on top and what you read is below."
+        }
+    }
+    var button: String { self == .bookPrompt ? "Not now" : "Got it" }
+    var announcement: String { "\(title). \(line)" }
 }

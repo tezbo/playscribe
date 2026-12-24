@@ -19,8 +19,14 @@ struct TourFirstUpdateCard: View {
     @Environment(\.duo) private var duo
 
     var body: some View {
-        if model.tourTipRelease == releaseID {
-            card
+        Group {
+            if model.tourTipRelease == releaseID { card }
+        }
+        // s-tour-b-04: seen for 3 s, the Closed pose prompt follows (the tour's own step, so only while it runs).
+        .task(id: releaseID) {
+            guard model.tourResumeUpdates, model.tourTipRelease == releaseID else { return }
+            try? await Task.sleep(for: .seconds(3))
+            if !Task.isCancelled, model.tourResumeUpdates { model.offerBookPrompt(pose: duo.pose) }
         }
     }
 

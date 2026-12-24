@@ -180,6 +180,8 @@ struct RootView: View {
 
                 LowerMessages(duo: duo)
 
+                PoseTipOverlay(duo: duo)
+
                 if duo.pose == .tabletop, let fold = duo.division { LowerHalfPanel(duo: duo, fold: fold) }
                 if duo.pose == .book, let fold = duo.division { BookPagePanel(duo: duo, fold: fold) }
                 if duo.pose == .book || (duo.pose == .flat && duo.isLandscape) { RightPagePanel(duo: duo) }
@@ -191,6 +193,12 @@ struct RootView: View {
                 }
             }
             .animation(poseAnimation, value: duo.pose)
+            // s-tour-b-04: Book and Tabletop each get one tip the first time; the Closed prompt goes on any tap or scroll elsewhere.
+            .onChange(of: duo.pose, initial: true) { _, pose in model.poseChanged(to: pose) }
+            .simultaneousGesture(DragGesture(minimumDistance: 12).onChanged { _ in if model.poseTip == .bookPrompt { model.endPoseTip() } },
+                                 including: model.poseTip == .bookPrompt ? .all : .none)
+            .simultaneousGesture(TapGesture().onEnded { if model.poseTip == .bookPrompt { model.endPoseTip() } },
+                                 including: model.poseTip == .bookPrompt ? .all : .none)
             // More > Share (0.5.6 hotfix): half height, so in Tabletop the sheet stays in the lower half.
             .sheet(isPresented: Binding(get: { model.shareReleaseID != nil }, set: { if !$0 { model.shareReleaseID = nil } })) {
                 if let gameID = model.nav.gameID, let id = model.shareReleaseID, let r = model.release(gameID, id) {
