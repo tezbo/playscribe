@@ -1,0 +1,311 @@
+import SwiftUI
+
+/// s-tour-b-01-pick-games (intro tour 0.8, direction B, Iris's spec-01-04.md): the tour's first screen after the welcome. "Which PS5
+/// games do you play?", a search field, a grid of tiles (several can be picked), "Add N games" and "Skip for now". It covers the whole
+/// app while it shows, so every pose lays it out itself: nothing tappable above the fold in Tabletop (G-4), nothing in the hinge band
+/// in Book, the same order everywhere (B-12): title and line, search, grid, buttons.
+enum TourPickCopy {
+    static let title = "Which PS5 games do you play?"
+    static let line = "Playscribe watches these for updates. You can add more any time."
+    static let searchPrompt = "Search for a game"
+    static let skip = "Skip for now"
+    static let hint = "Adds it to your Library"
+    static let offline = "Popular games show once Playscribe is online."
+    static func noMatch(_ query: String) -> String { "No PS5 game matches ‘\(query)’" }
+}
+
+/// The layout numbers, pure so a test can hold them (Iris's table).
+enum TourPickLayout {
+    static let gap: CGFloat = 10
+    static let margin: CGFloat = 16
+    static let fade: CGFloat = 26
+    /// Open (inner display held wide) keeps one centred column this wide.
+    static let readingWidth: CGFloat = 600
+    /// The leading side of Closed landscape: title, line and search.
+    static let landscapeLeadingShare: CGFloat = 0.4
+
+    /// Tiles per row. Closed portrait 3, Closed landscape 4, Book's right page 3, Open 4, Open portrait 4, Tabletop 4; at the
+    /// largest text Closed portrait, Book and Open portrait drop to 2.
+    static func columns(pose: Pose, landscape: Bool, size: DynamicTypeSize) -> Int {
+        let largest = size >= .accessibility5
+        switch pose {
+        case .closed: return landscape ? 4 : (largest ? 2 : 3)
+        case .book: return largest ? 2 : 3
+        case .tabletop: return 4
+        case .flat: return landscape ? 4 : (largest ? 2 : 4)
+        }
+    }
+
+    /// Tile names are drawn over the art up to AX2; from AX3 the art carries them (VoiceOver still reads them).
+    static func showsNames(_ size: DynamicTypeSize) -> Bool { size < .accessibility3 }
+
+    /// A tile's width for `n` columns in `width`.
+    static func tileWidth(columns n: Int, width: CGFloat) -> CGFloat {
+        max(44, ((width - gap * CGFloat(max(n - 1, 0))) / CGFloat(max(n, 1))).rounded(.down))
+    }
+}
+
+struct TourPickGames: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
+    var duo: DuoContext
+    @State private var picked: [CatalogGame] = []
+    @State private var query = ""
+    @State private var offered: [CatalogGame] = []
+    @State private var seeded = false
+    @AccessibilityFocusState private var titleFocused: Bool
+
+    private var searching: Bool { query.trimmingCharacters(in: .whitespaces).count >= 2 }
+    /// Search results replace the grid while typing; a tapped result is picked, not opened.
+    private var shown: [CatalogGame] {
+        searching ? PS5Index.shared.search(query, limit: AppModel.tourPickLimit) : offered
+    }
+    private var columns: Int { TourPickLayout.columns(pose: duo.pose, landscape: duo.isLandscape, size: typeSize) }
+    private var safe: EdgeInsets { duo.safeArea }
+
+    var body: some View {
+        ZStack {
+            PlayscribeRole.surface.ignoresSafeArea().contentShape(Rectangle())
+            content
+        }
+        .frame(width: duo.size.width, height: duo.size.height)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("tourPick")
+        .task {
+            guard !seeded else { return }
+            seeded = true
+            offered = model.tourPickGames()
+            #if INTERNAL
+            // QA (`tour/pick/selected`): two tiles start picked, for the "Add 2 games" stills.
+            if model.qaTourPicked > 0 { picked = Array(offered.prefix(model.qaTourPicked)) }
+            #endif
+            AccessibilityNotification.Announcement("\(TourPickCopy.title) \(TourPickCopy.line)").post()
+            titleFocused = true
+        }
+    }
+
+    // MARK: Poses
+
+    @ViewBuilder private var content: some View {
+        if duo.pose == .book, let d = duo.division {
+            bookLayout(division: d)
+        } else if duo.pose == .tabletop, let d = duo.division {
+            tabletopLayout(division: d)
+        } else if duo.pose == .flat && duo.isLandscape {
+            column(width: min(TourPickLayout.readingWidth, duo.size.width - 2 * TourPickLayout.margin))
+                .frame(maxWidth: .infinity)
+        } else if duo.pose == .closed && duo.isLandscape {
+            landscapeLayout
+        } else {
+            column(width: duo.size.width - 2 * TourPickLayout.margin).frame(maxWidth: .infinity)
+        }
+    }
+
+    /// Closed portrait, Open portrait and Open: one column, the button bar pinned under the grid.
+    private func column(width: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            titleBlock
+            searchField
+            grid(width: width)
+            buttonBar
+        }
+        .frame(width: width)
+        .padding(.top, safe.top + TourPickLayout.margin)
+        .padding(.bottom, max(safe.bottom, TourPickLayout.margin))
+    }
+
+    /// Closed landscape: title, line and search lead (40%), the grid trails with the button bar under it, clear of the rail side.
+    private var landscapeLayout: some View {
+        let m = TourPickLayout.margin
+        let leadW = ((duo.size.width - safe.leading - safe.trailing) * TourPickLayout.landscapeLeadingShare - 2 * m).rounded(.down)
+        let gridW = duo.size.width - safe.leading - safe.trailing - leadW - 3 * m
+        return HStack(alignment: .top, spacing: m) {
+            VStack(alignment: .leading, spacing: 12) { titleBlock; searchField; Spacer(minLength: 0) }.frame(width: leadW)
+            VStack(alignment: .leading, spacing: 12) { grid(width: gridW); buttonBar }.frame(width: gridW)
+        }
+        .padding(.leading, safe.leading + m).padding(.trailing, safe.trailing + m)
+        .padding(.top, max(safe.top, m)).padding(.bottom, max(safe.bottom, m))
+    }
+
+    /// Book: the left page holds title, line, search and the button bar; the right page holds the grid. Nothing in the hinge band.
+    private func bookLayout(division d: CGRect) -> some View {
+        let m = TourPickLayout.margin
+        let leftW = max(0, d.minX - DuoContext.hingeGap)
+        let hingeW = d.width + 2 * DuoContext.hingeGap
+        let rightW = max(0, duo.size.width - leftW - hingeW)
+        return HStack(alignment: .top, spacing: 0) {
+            VStack(alignment: .leading, spacing: 12) { titleBlock; searchField; Spacer(minLength: 0); buttonBar }
+                .padding(m).frame(width: leftW)
+            Color.clear.frame(width: hingeW)
+            grid(width: rightW - 2 * m).padding(m).frame(width: rightW)
+        }
+        .padding(.top, safe.top).padding(.bottom, max(safe.bottom, 0))
+    }
+
+    /// Tabletop: the upper half is a view-only stage (title, line and a large preview of the last pick); search, grid and
+    /// buttons are all in the lower half.
+    private func tabletopLayout(division d: CGRect) -> some View {
+        let m = TourPickLayout.margin
+        return VStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: 12) {
+                titleBlock
+                if let last = picked.last {
+                    TileCover(game: last).frame(width: 96, height: 128)
+                }
+            }
+            .padding(.horizontal, m).padding(.top, safe.top + m)
+            .frame(width: duo.size.width, height: d.minY, alignment: .topLeading)
+            .allowsHitTesting(false)
+            Color.clear.frame(height: d.height)
+            VStack(alignment: .leading, spacing: 12) {
+                searchField
+                grid(width: duo.size.width - 2 * m)
+                buttonBar
+            }
+            .padding(.horizontal, m).padding(.top, m).padding(.bottom, max(safe.bottom, m))
+        }
+    }
+
+    // MARK: Parts
+
+    private var titleBlock: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(TourPickCopy.title).font(PlayscribeFont.title2).foregroundStyle(PlayscribeRole.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityFocused($titleFocused)
+            Text(TourPickCopy.line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var searchField: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass").foregroundStyle(PlayscribeRole.textSecondary).accessibilityHidden(true)
+            TextField(TourPickCopy.searchPrompt, text: $query)
+                .font(PlayscribeFont.body)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.search)
+                .accessibilityIdentifier("tourPickSearch")
+            if !query.isEmpty {
+                Button { query = "" } label: {
+                    Image(systemName: "xmark.circle.fill").foregroundStyle(PlayscribeRole.textSecondary).frame(width: 44, height: 44)
+                }
+                .buttonStyle(.plain).accessibilityLabel("Clear search").tappableFrame()
+            }
+        }
+        .padding(.horizontal, 12).frame(minHeight: 44)
+        .background(PlayscribeRole.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(PlayscribeColor.vellum300.opacity(0.25), lineWidth: 1))
+    }
+
+    private func grid(width: CGFloat) -> some View {
+        let n = columns
+        let tile = TourPickLayout.tileWidth(columns: n, width: width)
+        let items = Array(repeating: GridItem(.fixed(tile), spacing: TourPickLayout.gap, alignment: .top), count: n)
+        return ScrollView {
+            if shown.isEmpty {
+                Text(searching ? TourPickCopy.noMatch(query) : TourPickCopy.offline)
+                    .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.vertical, 8)
+            } else {
+                LazyVGrid(columns: items, alignment: .leading, spacing: TourPickLayout.gap) {
+                    ForEach(shown) { g in
+                        let on = picked.contains { $0.id == g.id }
+                        PickTile(game: g, selected: on, width: tile, showsName: TourPickLayout.showsNames(typeSize)) { toggle(g) }
+                    }
+                }
+                .padding(.bottom, TourPickLayout.fade)
+            }
+        }
+        .scrollIndicators(.hidden)
+        .scrollDismissesKeyboard(.interactively)
+        .mask(
+            VStack(spacing: 0) {
+                Rectangle()
+                LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom).frame(height: TourPickLayout.fade)
+            }
+        )
+        .frame(width: width)
+        .frame(maxHeight: .infinity)
+    }
+
+    /// "Add N games" (hidden with none picked) and "Skip for now", stacked, the primary first.
+    private var buttonBar: some View {
+        VStack(spacing: 8) {
+            if let title = AppModel.tourPickButton(count: picked.count) {
+                Button { model.finishTourPicking(adding: picked) } label: {
+                    Text(title).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.onAction)
+                        .frame(maxWidth: .infinity, minHeight: 48)
+                        .background(PlayscribeRole.action, in: Capsule())
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("tourPickAdd")
+                .tappableFrame()
+            }
+            Button { model.finishTourPicking(adding: []) } label: {
+                Text(TourPickCopy.skip).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.action)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("tourPickSkip")
+            .tappableFrame()
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private func toggle(_ g: CatalogGame) {
+        Haptics.selection()
+        if let i = picked.firstIndex(where: { $0.id == g.id }) { picked.remove(at: i) } else { picked.append(g) }
+    }
+}
+
+/// One tile: key art, the name over a bottom scrim (hidden from AX3 up), a check badge and a 3 pt ring when picked.
+private struct PickTile: View {
+    var game: CatalogGame
+    var selected: Bool
+    var width: CGFloat
+    var showsName: Bool
+    var action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            TileCover(game: game)
+                .frame(width: width, height: (width * 4 / 3).rounded())
+                .overlay(alignment: .bottom) {
+                    if showsName {
+                        Text(game.name).font(PlayscribeFont.caption.weight(.semibold))
+                            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                            .foregroundStyle(.white).multilineTextAlignment(.center).lineLimit(2)
+                            .padding(.horizontal, 6).padding(.top, 14).padding(.bottom, 6)
+                            .frame(maxWidth: .infinity)
+                            .background(LinearGradient(colors: [.clear, .black.opacity(0.78)], startPoint: .top, endPoint: .bottom))
+                            .accessibilityHidden(true)
+                    }
+                }
+                .overlay {
+                    if selected {
+                        RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(PlayscribeRole.action, lineWidth: 3)
+                    }
+                }
+                .overlay(alignment: .topTrailing) {
+                    if selected {
+                        Image(systemName: "checkmark").font(.system(size: 12, weight: .bold)).foregroundStyle(PlayscribeRole.onAction)
+                            .frame(width: 24, height: 24).background(PlayscribeRole.action, in: Circle())
+                            .padding(6).accessibilityHidden(true)
+                    }
+                }
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(selected ? "\(game.name), selected" : game.name)
+        .accessibilityHint(TourPickCopy.hint)
+        .accessibilityIdentifier("tourPick-\(game.id)")
+        .tappableFrame()
+    }
+}

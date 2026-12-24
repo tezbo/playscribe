@@ -341,6 +341,10 @@ final class AppModel {
     /// 6b intro tour: the welcome card is up, or the step showing (nil: no tour).
     var tourWelcome = false
     var tourStep: TourStep?
+    /// s-tour-b-01: the pick-games screen is up (the tour's first screen, before step 1).
+    var tourPicking = false
+    /// QA (INTERNAL, `tour/pick/selected`): how many tiles start picked, for the "Add N games" stills.
+    var qaTourPicked = 0
     /// The tab content's safe-area insets, from the Library (bug-081): says whether the tab bar runs along the bottom or the side.
     var tabBarInsets: TabBarInsets?
     var player: (gameID: String, releaseID: String)?
@@ -1627,8 +1631,10 @@ final class AppModel {
             tourWelcome = false
             switch parts.first {
             case "welcome": tourStep = nil; tourWelcome = true
-            case "2": startTour(); tourStep = .updates
-            default: startTour()
+            case "2": startTour(picking: false); tourStep = .updates
+            // s-tour-b-01: `tour/pick[/selected]` (`/empty` leaves the Library empty): the pick-games screen, with none picked or two.
+            case "pick": startTour(); if parts.contains("selected") { qaTourPicked = 2 }
+            default: startTour(picking: false)
             }
         case "demo": resetDemo()
         case "store-set":
@@ -2627,6 +2633,7 @@ final class AppModel {
         data = PersistedState(collection: [])
         UserDefaults.standard.set(false, forKey: "didOnboard")
         tourStep = nil
+        tourPicking = false
         // A reset is a first run again: the welcome offers the tour once the Settings sheet has closed (never on QA launches).
         tourWelcome = !Self.isQALaunch
         toast = nil

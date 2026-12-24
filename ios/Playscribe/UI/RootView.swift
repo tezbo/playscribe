@@ -222,7 +222,11 @@ struct RootView: View {
             .onPreferenceChange(TourLaneKey.self) { tourLane = $0 }
             // 6b: the intro tour's ring and card, over everything but the splash; anchors report only while their step shows.
             .overlayPreferenceValue(TourAnchorKey.self) { anchors in
-                if !splashVisible { TourOverlay(duo: duo, anchors: anchors, lane: tourLane) }
+                if !splashVisible {
+                    // s-tour-b-01: the tour's first screen covers the app until a button leads on to step 1.
+                    if model.tourPicking { TourPickGames(duo: duo) }
+                    TourOverlay(duo: duo, anchors: anchors, lane: tourLane)
+                }
             }
             .overlay {
                 if model.showDebugOverlay { DebugOverlay(frames: frames, duo: duo) }

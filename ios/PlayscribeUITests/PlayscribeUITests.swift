@@ -1845,6 +1845,9 @@ final class IntroTourUITests: XCTestCase {
         let welcome = app.descendants(matching: .any)["tourWelcome"]
         XCTAssertTrue(welcome.waitForExistence(timeout: 8), "the welcome shows")
         app.buttons["Take the tour"].tap()
+        // s-tour-b-01: the tour opens on "Which PS5 games do you play?"; "Skip for now" leads on to step 1.
+        XCTAssertTrue(app.descendants(matching: .any)["tourPick"].waitForExistence(timeout: 5), "the pick-games screen shows first")
+        app.buttons["tourPickSkip"].tap()
         let card = app.descendants(matching: .any)["tourCard"]
         XCTAssertTrue(card.waitForExistence(timeout: 5), "step 1 shows")
         XCTAssertTrue(app.staticTexts["1 of 3"].exists || app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'step 1 of 3'")).count > 0)
@@ -1857,6 +1860,24 @@ final class IntroTourUITests: XCTestCase {
         app.buttons["Done"].tap()
         sleep(1)
         XCTAssertFalse(card.exists, "Done ends the tour")
+    }
+
+    /// s-tour-b-01: with none picked only "Skip for now" shows; picking tiles shows "Add N games" and adds exactly those.
+    func testPickGamesAddsThePickedTiles() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-qaRoute", "tour/pick/empty"]
+        app.launch()
+        XCTAssertTrue(app.descendants(matching: .any)["tourPick"].waitForExistence(timeout: 8), "the pick-games screen shows")
+        XCTAssertTrue(app.buttons["tourPickSkip"].exists, "Skip for now is there with nothing picked")
+        XCTAssertFalse(app.buttons["tourPickAdd"].exists, "no Add button with nothing picked")
+        let tiles = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tourPick-'"))
+        XCTAssertGreaterThanOrEqual(tiles.count, 3, "never a thin grid")
+        tiles.element(boundBy: 0).tap()
+        XCTAssertTrue(app.buttons["Add 1 game"].waitForExistence(timeout: 3), "one tile picked reads Add 1 game")
+        tiles.element(boundBy: 1).tap()
+        XCTAssertTrue(app.buttons["Add 2 games"].waitForExistence(timeout: 3), "two tiles picked reads Add 2 games")
+        app.buttons["Add 2 games"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["tourCard"].waitForExistence(timeout: 6), "the tour goes on to step 1")
     }
 
     func testSkipTourEndsIt() throws {

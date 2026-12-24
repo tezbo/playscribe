@@ -12,14 +12,31 @@ extension AppModel {
 
     /// "Take the tour", or Settings > Replay tour: back to the Library, then step 1. The empty Library then shows its
     /// Popular on PS5 row, which is step 1's anchor when there is no game yet.
-    func startTour() {
+    func startTour(picking: Bool = true) {
         tourWelcome = false
         if data.welcomeDone == nil { data.welcomeDone = true }
         nav.tab = .library
         nav.gameID = nil
         nav.detailReleaseID = nil
         nav.returnTab = nil
+        // s-tour-b-01: the tour opens on "Which PS5 games do you play?"; its two buttons lead on to the first step.
+        if picking { tourPicking = true; tourStep = nil } else { tourStep = .openGame }
+    }
+
+    /// s-tour-b-01: "Add N games" (or "Skip for now" with none): the picks join the Library, then the tour goes on.
+    func finishTourPicking(adding games: [CatalogGame]) {
+        if !games.isEmpty { addGames(games, status: .owned) }
+        tourPicking = false
         tourStep = .openGame
+    }
+
+    /// The picker's tiles: up to `tourPickLimit` games whose newest PS5 update has notes, else plain Popular (never an empty grid).
+    func tourPickGames() -> [CatalogGame] { tourPopular(limit: Self.tourPickLimit) }
+    static let tourPickLimit = 12
+
+    /// The primary button's words; nil with nothing picked, when "Skip for now" stays alone.
+    static func tourPickButton(count: Int) -> String? {
+        count <= 0 ? nil : count == 1 ? "Add 1 game" : "Add \(count) games"
     }
 
     /// Next, or the person did what the step points at.
@@ -32,6 +49,7 @@ extension AppModel {
     /// Skip (welcome) or Skip tour (any step): ends it for good, where the person is.
     func endTour() {
         tourWelcome = false
+        tourPicking = false
         tourStep = nil
         data.tourDone = true
     }
@@ -52,7 +70,7 @@ extension AppModel {
     /// bug-077: while the tour runs (its welcome card or any step), the empty Library's game row offers only games whose newest
     /// PS5 update has notes, so the first game a new player opens reads well (Jun's blind playtest: GTA V opened on an update
     /// with no notes). Outside the tour the Popular strip is unfiltered: any game can still be found and added (Nadia).
-    var tourActive: Bool { tourWelcome || tourStep != nil }
+    var tourActive: Bool { tourWelcome || tourStep != nil || tourPicking }
 
     /// The tour's row: Popular on PS5 in its own order, keeping the games whose newest PS5 update the app has, from the feed or
     /// the bundled data, has a notes body. A game with no update the app knows of is skipped, as is one only listed by IGDB.

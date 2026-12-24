@@ -999,6 +999,8 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     if sim-use ui --device "$UDID" 2>/dev/null | grep -q "tourWelcome"; then
       sleep 2; snap tourgate "$name-0-welcome"
       sim-use tap --label "Take the tour" --device "$UDID" >/dev/null 2>&1; sleep 4
+      # s-tour-b-01: the pick-games screen comes first; Skip for now leads on to step 1 (story 07 shoots the picker itself).
+      sim-use tap --label "Skip for now" --device "$UDID" >/dev/null 2>&1; sleep 3
     fi
     sleep 3; snap tourgate "$name-1"
     drag7 "$name-1drag"
