@@ -17,5 +17,7 @@ jobs:
       - run: python3 tools/ci/motion_guard.py --gha
       # Pose comes from DuoReader, never device or screen checks (CLAUDE.md).
       - run: python3 tools/ci/pose_source_guard.py --gha
+      # Syntax check of the QA shell scripts (Linux bash 5: catches typos, not macOS bash 3.2 differences).
+      - run: for f in ios/tools/qa/*.sh tools/*.sh; do bash -n "$f" || exit 1; done
       # copy-lint (Ezra, 2 Dec 2026): dates without a year and promise words too; new strings only, see tools/copy-lint/README.md.
       - run: python3 tools/copy-lint/copy_lint.py ios/Playscribe --baseline tools/copy-lint/baseline.txt
