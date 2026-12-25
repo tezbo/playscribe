@@ -389,6 +389,10 @@ export const markSeen = (db: DB, sourceId: string, postId: string, releaseId: st
 
 export const isSeen = (db: DB, sourceId: string, postId: string) => !!db.prepare('SELECT 1 FROM seen_posts WHERE source_id = ? AND post_id = ?').get(sourceId, postId)
 
+/** A seen post that made no release (null): a backfill reads a press post like that again, so a matching rule fixed since (a possessive, 25 Dec) reaches it. */
+export const seenWithoutRelease = (db: DB, sourceId: string, postId: string) =>
+  (db.prepare('SELECT release_id AS r FROM seen_posts WHERE source_id = ? AND post_id = ?').get(sourceId, postId) as { r: string | null } | undefined)?.r === null
+
 /**
  * Steam rule (Terry, 2026-10-27): a Steam patch counts as released on PS5. When its post said consoles get it
  * "next week", the PS5 row starts as announced; a week after the Steam release it is taken as live, dated
