@@ -1877,7 +1877,13 @@ final class IntroTourUITests: XCTestCase {
         tiles.element(boundBy: 1).tap()
         XCTAssertTrue(app.buttons["Add 2 games"].waitForExistence(timeout: 3), "two tiles picked reads Add 2 games")
         app.buttons["Add 2 games"].tap()
-        XCTAssertTrue(app.descendants(matching: .any)["tourCard"].waitForExistence(timeout: 6), "the tour goes on to step 1")
+        // s-tour-b-02: Add N games opens the first picked game on its newest update, with the one tip under its status block.
+        let tip = app.descendants(matching: .any)["tourFirstUpdateTip"]
+        XCTAssertTrue(tip.waitForExistence(timeout: 12), "the first update opens with the tour tip")
+        XCTAssertTrue(app.buttons["tourTipGotIt"].exists, "the tip has Got it")
+        app.buttons["tourTipGotIt"].tap()
+        sleep(1)
+        XCTAssertFalse(tip.exists, "Got it ends the tip")
     }
 
     func testSkipTourEndsIt() throws {

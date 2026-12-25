@@ -201,6 +201,10 @@ struct PersistedState: Codable {
     var welcomeDone: Bool?
     /// 6b: the intro tour was taken, finished or skipped. It never replays by itself; Settings has "Replay tour".
     var tourDone: Bool?
+    /// s-tour-b-04: the pose tips already shown, once per install ("bookPrompt", "book", "tabletop").
+    var poseTipsSeen: [String]?
+    /// s-tour-b-05: the outer cover's notice was accepted once, so the Settings switch never shows it a second time.
+    var outerNoticeAccepted: Bool?
 }
 
 struct Toast: Equatable {
@@ -343,6 +347,26 @@ final class AppModel {
     var tourStep: TourStep?
     /// s-tour-b-01: the pick-games screen is up (the tour's first screen, before step 1).
     var tourPicking = false
+    /// s-tour-b-02: "Add N games" found the first picked game's newest update and is opening it (history may still be loading).
+    var tourOpening = false
+    /// s-tour-b-02: the release whose page shows the one-line tip "This is the newest PS5 update." (nil: none showing).
+    var tourTipRelease: String?
+    /// s-tour-b-02: the tour goes on once the person is back in the Library (Back from the page).
+    var tourResumeUpdates = false
+    /// s-tour-b-03: the release whose page carries the in-context alerts card (nil: none), and whether the person just turned alerts on.
+    var tourAlertsRelease: String?
+    var tourAlertsOn = false
+    /// s-tour-b-04: the pose prompt or tip showing now (nil: none). Overlay in RootView; shown once per install each.
+    var poseTip: PoseTip?
+    /// QA (INTERNAL, `tour/pose/<book|tabletop>`): the tip a still waits for. The route starts in Closed, which takes the tip away; folding to
+    /// its pose brings it back, so a still shot after the fold shows it.
+    var qaPoseTipWanted: PoseTip?
+    /// QA (INTERNAL, `tour/first`): the tour tip stays up past its 12 s, for a still shot a minute later.
+    var qaHoldTourTip = false
+    /// s-tour-b-05: the outer cover notice sheet, and where it was opened from (nil: closed).
+    var outerNotice: OuterNoticeSource?
+    /// s-tour-b-05: the camera was refused, so the notice reads Ezra's refused-camera words instead (the switch is off).
+    var outerNoticeDenied = false
     /// QA (INTERNAL, `tour/pick/selected`): how many tiles start picked, for the "Add N games" stills.
     var qaTourPicked = 0
     /// The tab content's safe-area insets, from the Library (bug-081): says whether the tab bar runs along the bottom or the side.
@@ -1664,6 +1688,20 @@ final class AppModel {
             case "2": startTour(picking: false); tourStep = .updates
             // s-tour-b-01: `tour/pick[/selected]` (`/empty` leaves the Library empty): the pick-games screen, with none picked or two.
             case "pick": startTour(); if parts.contains("selected") { qaTourPicked = 2 }
+            // s-tour-b-05: `tour/outer` shows the outer cover notice, as the tour's last step does.
+            case "outer": outerNotice = .tour; outerNoticeDenied = parts.contains("denied")   // `tour/outer/denied`: the refused-camera words
+            // s-tour-b-04: `tour/pose/<prompt|book|tabletop>` holds that pose prompt or tip on screen (fold the device to its pose).
+            case "pose":
+                switch parts.dropFirst().first {
+                case "book": poseTip = .book; qaPoseTipWanted = .book
+                case "tabletop": poseTip = .tabletop; qaPoseTipWanted = .tabletop
+                default: poseTip = .bookPrompt
+                }
+            // s-tour-b-02: `tour/first[/<game>]` is the page "Add N games" opens: that game's newest PS5 update (the first demo game with
+            // notes by default), read, with the tip under its status block.
+            case "first":
+                let id = parts.count > 1 ? parts[1] : (data.collection.first { Self.newestPS5HasNotes(releases($0.gameID)) }?.gameID ?? "")
+                if let r = Self.firstTourRelease(releases(id)) { qaHoldTourTip = true; openRelease(gameID: id, releaseID: r.id); tourTipRelease = r.id; tourResumeUpdates = true; offerTourAlerts(r.id) }
             default: startTour(picking: false)
             }
         case "demo": resetDemo()
@@ -2641,7 +2679,9 @@ final class AppModel {
     }
 
     /// The offer waits for the "Added … Undo" toast to go (Iris, #816): the toast sat on its buttons. The list card stays away meanwhile.
-    var showsEarlyAlertsOffer: Bool { earlyAlertsOfferDue && toast == nil }
+    /// s-tour-b-04 (Iris, 24 Dec): while a Book or Tabletop pose tip shows in the Library's page, the alerts cards wait, so one card shows at a time.
+    var poseTipInFlow: Bool { poseTip == .book || poseTip == .tabletop }
+    var showsEarlyAlertsOffer: Bool { earlyAlertsOfferDue && toast == nil && !poseTipInFlow }
     /// The pinned offer's height while it shows (measured by the offer), so the front cover can leave room for it. Not stored.
     var earlyOfferHeight: CGFloat = 0
     /// bug-136: the update whose notes arrived while it was on screen (see notesArrivedLanded).

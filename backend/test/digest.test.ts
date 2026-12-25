@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { digestOf, quotedLinesOf as headlinesOf } from '../src/digest.ts'
+import { digestOf, handWrittenHeadlines, isVersionEcho, quotedLinesOf as headlinesOf } from '../src/digest.ts'
 import { extractNotes, tagNotes } from '../src/ingest/notes.ts'
 
 const digest = (body: string) => digestOf(tagNotes(extractNotes(body)))
@@ -271,4 +271,16 @@ test('bug-215: no subtitle gives the count line as the headline; a subtitle wins
   const notes = [{ title: 'Changes', items: [item('Fixed health scaling on the boss fight in the arena', 'fixed'), item('Fixed a crash when opening the map twice in a row', 'fixed'), item('Added a bench beside the lake before the caravan', 'new'), item('Fixed a Mac cursor problem in the menu', 'fixed', true)] }]
   assert.equal(publishedHeadlines(notes, 'Patch 1.2').headline, '1 new thing and 2 fixes')
   assert.equal(publishedHeadlines(notes, 'Update 7.2: The Decimation').headline, 'The Decimation')
+})
+
+// data-persona-games-sweep-08: Wukong's two bundled rows carried "Version 1.0.21.23831" as a headline, which the feed left alone, so the app
+// showed the update's own name as its second line instead of the count line.
+test('isVersionEcho: a bundled headline that only repeats the version is not hand-written', () => {
+  assert.equal(isVersionEcho('Version 1.0.21.23831'), true)
+  assert.equal(isVersionEcho('Update 7.2'), true)
+  assert.equal(isVersionEcho('Update 7.2: The Decimation'), false)
+  assert.equal(isVersionEcho('A Jester’s visit: a new quest and fixes'), false)
+  const kept = handWrittenHeadlines()
+  assert.equal(kept.has('wukong@1.0.21.23831'), false)
+  assert.equal(kept.has('kcd2@1.5.6'), true)
 })

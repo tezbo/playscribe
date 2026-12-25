@@ -7,7 +7,7 @@ import { summaryFor } from './summaries.ts'
 import { digestOf, handWrittenHeadlines, headlinesOf } from './digest.ts'
 import { PS5_LAUNCH } from './ps5-dates.ts'
 import { registry } from './registry.ts'
-import { cleanText, dayMonthDates, alignSkewedTitleDate, hasWordGap, LEAD_IN, mergeSameTitledGroups, tagNotes, unflagTechnical } from './ingest/notes.ts'
+import { cleanText, decodeAll, dayMonthDates, alignSkewedTitleDate, hasWordGap, LEAD_IN, mergeSameTitledGroups, tagNotes, unflagTechnical } from './ingest/notes.ts'
 import { foldCreatorGroups } from './ingest/creator-groups.ts'
 import type { Field, Game, KindBasis, NoteSection, Platform, PlatformRelease, PlatformStatus, Release, ReleaseKind, ReleaseLinks, Verification } from './types.ts'
 
@@ -575,7 +575,7 @@ export const settleOldAnnouncements = (db: DB, at = new Date()) => {
 export const addNews = (db: DB, gameId: string, post: { url: string; title: string; publishedAt: string; sourceId: string }) =>
   db
     .prepare('INSERT OR IGNORE INTO news (game_id, url, title, published_at, source_id) VALUES (?, ?, ?, ?, ?)')
-    .run(gameId, post.url, post.title.trim().slice(0, 200), post.publishedAt, post.sourceId)
+    .run(gameId, post.url, decodeAll(post.title).trim().slice(0, 200), post.publishedAt, post.sourceId)
 
 export const newsVerification = (sourceId: string): 'official' | 'reported' =>
   (newsSources.sources as Record<string, { verification?: string }>)[sourceId]?.verification === 'reported' ? 'reported' : 'official'
@@ -595,7 +595,8 @@ export const pruneNews = (db: DB, hide: (title: string) => boolean) => {
 export const newsOf = (db: DB, gameId: string, limit = 20) =>
   (db.prepare('SELECT title, published_at, url, source_id FROM news WHERE game_id = ? ORDER BY published_at DESC, url LIMIT ?').all(gameId, limit) as { title: string; published_at: string; url: string; source_id: string }[]).map((n) => ({
     gameId,
-    title: n.title,
+    // Rows stored before the title was decoded on the way in still carry "&#039;" and "&#8217;" (39 rows, 22 games, 25 Dec).
+    title: decodeAll(n.title),
     date: n.published_at,
     url: n.url,
     verification: newsVerification(n.source_id),

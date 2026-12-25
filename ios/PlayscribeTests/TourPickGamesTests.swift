@@ -52,14 +52,16 @@ struct TourPickGamesTests {
         #expect(m.data.collection.count == before, "skipping adds nothing")
     }
 
-    @Test func addNGamesAddsExactlyThePickedGamesAndLeadsToStepOne() throws {
+    @Test func addNGamesAddsExactlyThePickedGamesAndOpensTheFirstUpdate() throws {
         let m = model()
         m.resetToFirstRun()
         m.startTour()
         let picks = Array(try #require(m.fixtures.games.prefix(2)))
         m.finishTourPicking(adding: picks)
         #expect(Set(m.data.collection.map(\.gameID)) == Set(picks.map(\.id)))
-        #expect(!m.tourPicking && m.tourStep == .openGame)
+        // s-tour-b-02: the picks are added and the tour goes on by opening the first picked game's newest update (the fall-back to
+        // step one when no pick has notes is firstTourRelease, covered in TourGamesTests), never straight to step one.
+        #expect(!m.tourPicking && m.tourOpening && m.tourActive && m.tourStep == nil)
     }
 
     @Test func skipTourEndsThePickerToo() {
