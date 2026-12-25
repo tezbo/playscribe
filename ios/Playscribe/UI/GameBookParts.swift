@@ -907,6 +907,8 @@ struct ContentsView: View {
                     }
                     // Tabletop, Companion: the Trophies and Maps rows first in the lower panel's scroll, so a row that wraps at
                     // AX5 grows and pushes the rest down. Pinned under the bar they were held to 44 pt and overlapped (Quinn, 3c8ed67).
+                    // Tabletop, News: the quiet or never-covered line, which the fold cut on the stage at AX5 (Iris on #1102).
+                    if duo.pose == .tabletop { NewsQuietRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
                     if duo.pose == .tabletop { CompanionGlanceRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
                     if duo.pose == .tabletop { CompanionLinkRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
                     // Book: the edge that faces the hinge keeps 24 pt clear of the division band (r054-book-gamepage-hinge-inset).
