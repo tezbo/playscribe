@@ -1659,7 +1659,8 @@ final class AppModel {
             openGame(parts[0], chapter: Chapter(rawValue: parts[1]))
             // R-7: `chapter/<game>/world` opens Companion on its World filter.
             if parts[1] == Chapter.world.rawValue { setCompanionKind(parts[0], .world) }
-        case "first-run": resetToFirstRun()
+        // `first-run/skipped`: the empty Library after "Skip for now" (bug-218: heading in full, add button on the first screen).
+        case "first-run": resetToFirstRun(); if parts.first == "skipped" { data.welcomeDone = true }
         // 6b: `tour/<welcome|1|2>[/empty]`, the welcome or a step, with the demo Library or an empty one.
         case "tour":
             if parts.contains("empty") { resetToFirstRun(); data.welcomeDone = true } else { resetDemo() }
@@ -1810,6 +1811,8 @@ final class AppModel {
             resetDemo()
             nav.anchors["library"] = "lib-kcd2"
             if let id = data.collection.first(where: { $0.status == .wishlist })?.gameID ?? data.collection.first?.gameID { removeGame(id) }
+            // `quick/undo/hold`: the Removed toast stays, so a still can show its action stacking under the text (bug-218).
+            if parts.contains("hold"), var t = toast { t.seconds = 3600; show(t) }
         case "long-text": qaLongText = true
         case "plus": nav.tab = .library; nav.gameID = nil; PlusStore.shared.setQA(parts.first ?? "3")
         case "spoiler-demo": openSpoilerDemo(shown: parts.first == "shown")
@@ -1999,7 +2002,9 @@ final class AppModel {
             data.simulated.removeAll { $0.id == release.id }
             data.simulated.insert(release, at: 0)
             tick()   // releases() hides anything arriving after the model's clock
-            if parts.count == 2 && !old { openGame(gameID, chapter: .updates); nav.detailReleaseID = nil }
+            // `pc-only/<game>/library` (bug-217): the Library, whose tile for the game reads "Out on PC <date>".
+            if parts.contains("library") { showLibrary() }
+            else if parts.count == 2 && !old { openGame(gameID, chapter: .updates); nav.detailReleaseID = nil }
             else { openRelease(gameID: gameID, releaseID: release.id) }
         // QA (INTERNAL, bug-143): "no-notes-run/<game>[/<n>]" adds n (default 6) live PS5 updates with no notes, an hour apart, newer
         // than everything the game has, then opens its game page: one "No patch notes found yet for the last n PS5 updates." line over rows
