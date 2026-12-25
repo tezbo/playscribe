@@ -389,6 +389,8 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
       sizeBytes: size ? store.field(size, 'reported', s.id) : null,
       liveAt: status === 'live' ? store.field(post.publishedAt, 'reported', s.id) : null,
     })
+    // A re-read that now says announced (a preview once taken as live) also clears the time the live reading gave, or promoteStated would make it live again.
+    if (status === 'announced') db.prepare("UPDATE platform_releases SET live_at = 'null' WHERE release_id = ? AND platform = 'ps5' AND verification = 'reported'").run(releaseId)
     return releaseId
   }
 
