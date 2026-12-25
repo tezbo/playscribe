@@ -20,20 +20,30 @@ final class NewsStore {
     private(set) var items: [String: [NewsItem]] = [:]
     private(set) var failed: Set<String> = []
     private(set) var loaded: Set<String> = []
+    /// Each game's newest story date from the feed (s-news-quiet-01).
+    private(set) var newestAt: [String: Date] = [:]
+    /// QA (route `news-quiet/<game>[/none]`): games whose stories were set by the route; no download replaces them.
+    @ObservationIgnored private var qaFixed: Set<String> = []
+    func qaSet(_ gameID: String, items list: [NewsItem], newestAt date: Date?) {
+        qaFixed.insert(gameID); items[gameID] = list; newestAt[gameID] = date; failed.remove(gameID); loaded.insert(gameID)
+    }
     @ObservationIgnored private var index: FeedClient.Index?
     nonisolated static let log = Logger(subsystem: "co.codeconnectors.playscribe", category: "news")
 
     private struct File: Decodable {
         var items: [NewsItem]
+        /// The newest story's date (#1079), for the quiet line; absent when there are no stories.
+        var newestAt: Date?
         init(from decoder: Decoder) throws {
             let c = try decoder.container(keyedBy: CodingKeys.self)
+            newestAt = try? c.decodeIfPresent(Date.self, forKey: .newestAt)
             // One malformed item never costs the list.
             var list = try c.nestedUnkeyedContainer(forKey: .items)
             var out: [NewsItem] = []
             while !list.isAtEnd { if let i = try? list.decode(NewsItem.self) { out.append(i) } else { _ = try? list.decode(Skip.self) } }
             items = out
         }
-        enum CodingKeys: String, CodingKey { case items }
+        enum CodingKeys: String, CodingKey { case items, newestAt }
         struct Skip: Decodable {}
     }
 
@@ -67,6 +77,7 @@ final class NewsStore {
 
     func load(gameID: String, igdbID: Int?) async {
         if qaAlwaysFail { failed.insert(gameID); failures[gameID] = .offline; loaded.insert(gameID); return }
+        if qaFixed.contains(gameID) { return }
         if let running = inFlight[gameID] { await running.value; return }
         failed.remove(gameID); failures[gameID] = nil
         let t = Task { await run(gameID: gameID, igdbID: igdbID) }
@@ -94,7 +105,7 @@ final class NewsStore {
     private func run(gameID: String, igdbID: Int?) async {
         defer { inFlight[gameID] = nil; loaded.insert(gameID) }
         if items[gameID] == nil, let raw = try? Data(contentsOf: Self.cacheURL(gameID)),
-           let f = try? JSONCoding.decoder.decode(File.self, from: raw) { items[gameID] = f.items }
+           let f = try? JSONCoding.decoder.decode(File.self, from: raw) { items[gameID] = f.items; newestAt[gameID] = f.newestAt }
         let idx: FeedClient.Index
         do { idx = try await fetchIndex() } catch { record(gameID, error); return }
         guard let entry = idx.games.first(where: { $0.id == gameID }) ?? idx.games.first(where: { igdbID != nil && $0.igdbId == igdbID }) else {
@@ -106,6 +117,7 @@ final class NewsStore {
             let (file, raw) = try await FeedClient.fetch("news/\(entry.id).json", as: File.self)
             try? raw.write(to: Self.cacheURL(gameID), options: .atomic)
             items[gameID] = file.items
+            newestAt[gameID] = file.newestAt
             clear(gameID)
             Self.log.notice("news: \(gameID, privacy: .public) as \(entry.id, privacy: .public): \(file.items.count) items")
         } catch {
@@ -160,12 +172,57 @@ struct RetryLine: View {
     }
 }
 
+extension NewsStore {
+    /// The game's quiet state once its news is known; `.normal` while loading or failed with nothing cached.
+    func quiet(_ gameID: String) -> NewsQuiet.State {
+        guard loaded.contains(gameID) || items[gameID] != nil, !failed.contains(gameID) || items[gameID] != nil else { return .normal }
+        return NewsQuiet.state(items: items[gameID] ?? [], newestAt: newestAt[gameID])
+    }
+}
+
+/// The quiet or never-covered line (s-news-quiet-01): one element, first in order; whole words, the date never split.
+struct NewsQuietLine: View {
+    var gameID: String
+    var padded: Bool
+    @Environment(AppModel.self) private var model
+    private var store: NewsStore { .shared }
+
+    var body: some View {
+        if store.loaded.contains(gameID) || store.items[gameID] != nil,
+           let line = NewsQuiet.line(store.quiet(gameID), game: model.gameDisplayName(gameID)) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(line).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(NewsQuiet.looksLine).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, padded ? 20 : 4)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("newsQuietLine")
+        }
+    }
+}
+
+/// Tabletop's lower panel: the News quiet or never-covered line, first in its scroll under the section bar, so it can be read
+/// whole at any text size (the stage above the fold is view only and cannot scroll; Iris on #1102). Not tappable.
+struct NewsQuietRows: View {
+    @Environment(AppModel.self) private var model
+    var gameID: String
+
+    var body: some View {
+        if model.section(gameID) == .news { NewsQuietLine(gameID: gameID, padded: false) }
+    }
+}
+
 struct NewsChapter: View {
     var gameID: String
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
     @Environment(\.openURL) private var openURL
     private var store: NewsStore { .shared }
+
+    private var quiet: NewsQuiet.State { store.quiet(gameID) }
 
     var body: some View {
         let list = store.items[gameID] ?? []
@@ -182,15 +239,17 @@ struct NewsChapter: View {
                     }
                     .frame(minHeight: 44)
                     .accessibilityElement(children: .combine)
-                } else {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("No news yet").font(PlayscribeFont.headline)
-                        Text("No headlines about this game yet.").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                    }
-                    .padding(.vertical, 20)
                 }
             }
-            ForEach(list.prefix(20)) { item in
+            if store.loaded.contains(gameID) || !list.isEmpty, NewsQuiet.line(quiet, game: model.gameDisplayName(gameID)) != nil {
+                // Tabletop: the line is first in the lower panel's scroll instead (NewsQuietRows); the stage can't scroll, and
+                // at AX5 the fold cut it (Iris on #1102). The stories, and their heading, stay on the stage.
+                if duo.pose != .tabletop { NewsQuietLine(gameID: gameID, padded: list.isEmpty) }
+                if case .quiet = quiet {
+                    SectionHeader(title: NewsQuiet.olderHeading).padding(.top, 12).accessibilityIdentifier("newsOlderHeading")
+                }
+            }
+            ForEach(list.prefix(NewsQuiet.cap(quiet))) { item in
                 let row = VStack(alignment: .leading, spacing: 4) {
                     Text(item.title).font(PlayscribeFont.headline).multilineTextAlignment(.leading)
                     HStack(spacing: 8) {

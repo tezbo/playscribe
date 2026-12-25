@@ -1436,7 +1436,7 @@ struct GameRow: View {
     }
 
     private func clearHighlight() async {
-        guard model.highlight == row.id || model.highlightSet.contains(row.id) else { return }
+        guard model.highlight == row.id || model.highlightSet.contains(row.id), !model.qaHoldHighlight else { return }
         try? await Task.sleep(for: .seconds(1))
         model.highlight = nil
         model.highlightSet = []

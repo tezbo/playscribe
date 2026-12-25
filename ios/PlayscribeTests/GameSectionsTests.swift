@@ -19,7 +19,7 @@ struct GameSectionsTests {
         #expect(GameSections.visible(c) == [.updates, .news] + (GameSections.myBookEnabled ? [.mybook] : []))
     }
 
-    /// bug-195 (product owner, beta 6): GTA VI showed no News tab; a game with no headlines keeps the tab and says "No news yet".
+    /// bug-195 (product owner, beta 6): GTA VI showed no News tab; a game with no headlines keeps the tab and says so ("No stories about <Game> found yet.").
     @Test func newsAlwaysShows() {
         #expect(GameSections.visible(C(newsCount: nil)).contains(.news))
         #expect(GameSections.visible(C(newsCount: 0)).contains(.news))

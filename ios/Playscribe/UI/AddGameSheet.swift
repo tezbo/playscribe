@@ -645,6 +645,12 @@ struct AddGameSheet: View {
                 } else {
                     Section {
                         Button("Add as \(status.label)") {
+                            // bug-157: a name the library or the catalogue already holds never becomes a second, custom tile.
+                            switch model.typedGameMatch(customName) {
+                            case .inLibrary(let g): model.showAlreadyInLibrary(g); dismiss(); return
+                            case .catalogue(let g): add(g); return
+                            case nil: break
+                            }
                             if let g = CatalogGame.typedMatch(customName, in: UpcomingStore.shared.games + UpcomingStore.shared.releasedRecently), model.entry(g.id) == nil {
                                 typedMatch = g
                                 AccessibilityNotification.Announcement("Did you mean \(g.name)?").post()
