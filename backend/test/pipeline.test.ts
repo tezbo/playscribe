@@ -1188,3 +1188,10 @@ test('pressStatusOf: an article that gives the update a date still ahead is anno
   assert.equal(pressStatusOf('Update 1.72 for Game on PS5', 'The update arrives on December 10 and adds cars.'), 'announced')
   assert.equal(pressStatusOf('Dawnwalker PS5 Patch 1.1 Out Now, 13GB Update', 'The patch is 12.882GB on PS5 and brings it to version 01.004.000.'), 'live')
 })
+
+test('pressStatusOf: a recap of a past date is not an announcement; a December article promising a January date is', async () => {
+  const { pressStatusOf } = await import('../src/ingest/pipeline.ts')
+  assert.equal(pressStatusOf('Game Update 1.2 on PS5', 'The update, which arrives on 3rd December, adds cars.', '2026-12-05T10:00:00.000Z'), 'live')
+  assert.equal(pressStatusOf('Game Update 1.2 on PS5', 'The update arrives on 10th December and adds cars.', '2026-12-05T10:00:00.000Z'), 'announced')
+  assert.equal(pressStatusOf('Game Update 1.2 on PS5', 'The update arrives on 14th January and adds cars.', '2026-12-05T10:00:00.000Z'), 'announced')
+})
