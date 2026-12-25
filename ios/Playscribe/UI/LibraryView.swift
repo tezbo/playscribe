@@ -1971,7 +1971,7 @@ struct NotificationInviteCard: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityHidden(true)
                 } else if denied {
-                    Text("Turn notifications on in Settings.")
+                    Text("Turn on alerts in Settings.")
                         .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityHidden(true)
