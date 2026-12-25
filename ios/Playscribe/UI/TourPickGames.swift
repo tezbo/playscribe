@@ -106,10 +106,9 @@ struct TourPickGames: View {
     /// Closed portrait, Open portrait and Open: one column, the button bar pinned under the grid.
     private func column(width: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            // From AX1 the title and line take most of Closed portrait, so they scroll with the grid and the tiles stay reachable
-            // (Quinn, AX5: no tile on the first screen).
-            if typeSize.isAccessibilitySize {
-                gridScroll(width: width) { VStack(alignment: .leading, spacing: 12) { titleBlock; searchField } }
+            // From AX3 the title scrolls with the tiles and the line follows them (Quinn, AX5: no tile on the first screen).
+            if splitsLine {
+                gridScroll(width: width, header: { VStack(alignment: .leading, spacing: 12) { titleText; searchField } }, footer: { lineText })
             } else {
                 titleBlock
                 searchField
@@ -157,7 +156,7 @@ struct TourPickGames: View {
         let m = TourPickLayout.margin
         return VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 12) {
-                titleBlock.dynamicTypeSize(...DynamicTypeSize.accessibility2)
+                if splitsLine { titleText } else { titleBlock }
                 // No preview at accessibility sizes: the words fill the stage, and the tile spilled over the search field below (Quinn, AX5).
                 if let last = picked.last, !typeSize.isAccessibilitySize {
                     TileCover(game: last).frame(width: 96, height: 128)
@@ -169,9 +168,9 @@ struct TourPickGames: View {
             .allowsHitTesting(false)
             Color.clear.frame(height: d.height)
             VStack(alignment: .leading, spacing: 12) {
-                // Accessibility sizes: the search field scrolls with the tiles, so a row of tiles is on screen above the buttons.
-                if typeSize.isAccessibilitySize {
-                    gridScroll(width: duo.size.width - 2 * m) { searchField }
+                                if splitsLine {
+                    // From AX3 the stage holds the title alone; the line is the lower half's first row, then search and the tiles.
+                    gridScroll(width: duo.size.width - 2 * m, header: { VStack(alignment: .leading, spacing: 12) { lineText; searchField } }, footer: { EmptyView() })
                 } else {
                     searchField
                     grid(width: duo.size.width - 2 * m)
@@ -184,17 +183,28 @@ struct TourPickGames: View {
 
     // MARK: Parts
 
-    private var titleBlock: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(TourPickCopy.title).font(PlayscribeFont.title2).foregroundStyle(PlayscribeRole.textPrimary)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityFocused($titleFocused)
-            Text(TourPickCopy.line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
+    private var titleText: some View {
+        Text(TourPickCopy.title).font(PlayscribeFont.title2).foregroundStyle(PlayscribeRole.textPrimary)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityFocused($titleFocused)
     }
+
+    private var lineText: some View {
+        Text(TourPickCopy.line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var titleBlock: some View {
+        VStack(alignment: .leading, spacing: 6) { titleText; lineText }
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// From AX3 the title and line cannot share a first screen with a tile (B-12: a game is on the first screen), so the line moves
+    /// under the grid and the page reads title, search, tiles, line (Iris, 25 Dec).
+    private var splitsLine: Bool { typeSize >= .accessibility3 }
 
     private var searchField: some View {
         HStack(spacing: 8) {
@@ -217,13 +227,13 @@ struct TourPickGames: View {
         .controlBorder(.searchField, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
-    private func grid(width: CGFloat) -> some View { gridScroll(width: width) { EmptyView() } }
+    private func grid(width: CGFloat) -> some View { gridScroll(width: width, header: { EmptyView() }, footer: { EmptyView() }) }
 
-    private func gridScroll<H: View>(width: CGFloat, @ViewBuilder header: () -> H) -> some View {
+    private func gridScroll<H: View, F: View>(width: CGFloat, @ViewBuilder header: () -> H, @ViewBuilder footer: () -> F) -> some View {
         let n = columns
         let tile = TourPickLayout.tileWidth(columns: n, width: width)
         let items = Array(repeating: GridItem(.fixed(tile), spacing: TourPickLayout.gap, alignment: .top), count: n)
-        let head = header()
+        let head = header(), foot = footer()
         return ScrollView {
           VStack(alignment: .leading, spacing: 12) {
             head
@@ -239,8 +249,9 @@ struct TourPickGames: View {
                         PickTile(game: g, selected: on, width: tile, showsName: TourPickLayout.showsNames(tileWidth: tile)) { toggle(g) }
                     }
                 }
-                .padding(.bottom, TourPickLayout.fade)
             }
+            foot
+            Color.clear.frame(height: TourPickLayout.fade)
           }
         }
         .scrollIndicators(.hidden)
