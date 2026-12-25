@@ -75,10 +75,12 @@ const norm = (s: string) => {
 
 /** Does the text name the game (or one of its aliases), and not one of the games it must not be confused with? */
 export const matchesGame = (name: string, text: string, opts: { aliases?: string[]; exclude?: string[]; tags?: string[] } = {}) => {
-  const t = norm(text)
-  if ((opts.exclude ?? []).some((x) => t.includes(norm(x)))) return false
+  // norm() glues a possessive to its word ("Assassin's Creed" is "assassins creed"), so "Gran Turismo 7's Free PS5 Update" read "gran turismo 7s"
+  // and never matched Gran Turismo 7: its 10 Dec update never became a row. The text is also read with the possessive taken off.
+  const ts = [norm(text), norm(text.replace(/['\u2019]s\b/gi, ' '))]
+  if ((opts.exclude ?? []).some((x) => ts.some((t) => t.includes(norm(x))))) return false
   const names = [name, ...(opts.aliases ?? [])].map(norm).filter((n) => n.trim().length >= 3)
-  return names.some((n) => t.includes(n)) || (opts.tags ?? []).some((tag) => names.includes(norm(tag)))
+  return names.some((n) => ts.some((t) => t.includes(n))) || (opts.tags ?? []).some((tag) => names.includes(norm(tag)))
 }
 
 const matchesPost = (game: Record<string, any>, post: Post) => {
@@ -161,8 +163,13 @@ export const pressStatusOf = (title: string, body: string): PlatformStatus => {
   if (/\b(live|out|available|downloading|rolling out|released|arrives?|lands?|drops?|deployed|now)\b/i.test(title) && !/\b(next week|soon|upcoming|incoming|on the way|tomorrow|teased|planned|will)\b/i.test(title))
     return 'live'
   if (/\b(next week|soon|upcoming|incoming|on the way|tomorrow|teased|planned|will|detailed|dated|confirmed for|coming)\b/i.test(title)) return 'announced'
+  // "The next major update, due out on 10th December, will include…": a date still ahead is an announcement, never a release that is out
+  // (Push Square, 5 Dec: Gran Turismo 7's 10 Dec update would otherwise have read live five days early).
+  if (DATED_AHEAD.test(body.slice(0, 400))) return 'announced'
   return ps5StatusOf(body.slice(0, 600) || title)
 }
+const MONTHS = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?'
+const DATED_AHEAD = new RegExp(`\\b(?:due(?:\\s+out)?|set\\s+to\\s+(?:launch|release|arrive)|will\\s+(?:be\\s+released|launch|arrive|release)|arrives?|releases?|launch(?:es|ing)?)\\s+(?:on\\s+)?(?:the\\s+)?(?:\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?${MONTHS}|${MONTHS}\\s+\\d{1,2})`, 'i')
 
 /** Registry games are always tracked (hourly). Any other game joins the hourly tier while a device that opted in to "Help keep
  *  my games up to date" (devices.hourly, the relay's flag) follows it; a push-only device's follows address alerts, nothing more.

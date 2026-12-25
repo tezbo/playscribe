@@ -1172,3 +1172,19 @@ test('bug-216: a comparison or a person naming the game past the opening words i
   assert.equal(isPassingMention(g, 'Supergiant adds a new weapon aspect to Hades II in its latest patch'), false)
   assert.equal(isPassingMention({ id: 'hades', name: 'Hades' }, 'Hades & Hades II Gallery Exhibition!'), false)
 })
+
+// data-persona-games-sweep-08 (GT7, Marcus): a headline that names the game with a possessive still names it.
+test('matchesGame: a possessive after the game name still matches, and a name with its own apostrophe still does', async () => {
+  const { matchesGame } = await import('../src/ingest/pipeline.ts')
+  assert.equal(matchesGame('Gran Turismo 7', "Gran Turismo 7's Free PS5 Update Adds Family Mode for Parents", { aliases: ['GT7'] }), true)
+  assert.equal(matchesGame('Elden Ring', 'Elden Ring’s Free Update Out Now'), true)
+  assert.equal(matchesGame("Assassin's Creed Valhalla", "Assassin's Creed Valhalla Update 1.8 is out"), true)
+  assert.equal(matchesGame('Gran Turismo 7', "Gran Turismo Sport's Update", {}), false)
+})
+
+test('pressStatusOf: an article that gives the update a date still ahead is announced, not live', async () => {
+  const { pressStatusOf } = await import('../src/ingest/pipeline.ts')
+  assert.equal(pressStatusOf("Gran Turismo 7's Free PS5 Update Adds Family Mode for Parents", 'The next major update for Gran Turismo 7, due out on 10th December, will include tons of content.'), 'announced')
+  assert.equal(pressStatusOf('Update 1.72 for Game on PS5', 'The update arrives on December 10 and adds cars.'), 'announced')
+  assert.equal(pressStatusOf('Dawnwalker PS5 Patch 1.1 Out Now, 13GB Update', 'The patch is 12.882GB on PS5 and brings it to version 01.004.000.'), 'live')
+})
