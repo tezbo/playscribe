@@ -357,7 +357,7 @@ struct AddGameSheet: View {
             return out.filter { model.entry($0.id) == nil } + out.filter { model.entry($0.id) != nil }
         }
         // Popular on PS5, excluding games already in the library (A-2).
-        PS5Index.shared.popular(limit: 40).forEach(take)
+        model.popularOnPS5(limit: 40).forEach(take)
         return Array(out.filter { model.entry($0.id) == nil }.prefix(20))
     }
 
@@ -375,6 +375,20 @@ struct AddGameSheet: View {
                         try? await Task.sleep(for: .milliseconds(400))
                         if Task.isCancelled { return }
                         if let first = results.first?.id { withAnimation(Motion.moving(.snappy)) { proxy.scrollTo(first, anchor: .top) } }
+                    }
+            }
+        } else if typeSize.isAccessibilitySize && duo.pose != .tabletop {
+            // bug-218 (Jun, beta 8, Closed AX5: after a pick the sheet returned to its top and "Add 1 game" sat over the search box, the
+            // picked game out of view). A pick brings the search row to the top of what is left above the bar, so the box and the
+            // results under it show and a second game can be typed at once. Not at standard sizes, whose layout is unchanged.
+            ScrollViewReader { proxy in
+                listCore
+                    .onChange(of: pickOrder.count) { old, new in
+                        guard new > old else { return }
+                        Task { @MainActor in
+                            try? await Task.sleep(for: .milliseconds(350))   // after the bar has laid out and the keyboard has gone
+                            withAnimation(Motion.moving(.snappy)) { proxy.scrollTo(Self.searchRowID, anchor: .top) }
+                        }
                     }
             }
         } else {
@@ -587,7 +601,10 @@ struct AddGameSheet: View {
                             }
                             .keepsKeyboardOnTap()   // a tap in this row's padding while typing must not dismiss the keyboard it just asked for
                             .listRowInsets(EdgeInsets())
+                            .id(Self.searchRowID)
     }
+
+    static let searchRowID = "addSearchRow"
 
     private var customForm: some View {
         Form {
@@ -887,7 +904,11 @@ struct OnboardingStage: View {
             Group {
                 // AX: at most four lines, and any ellipsis lands at a word boundary, never mid-word ("Follow a game to g...", Quinn, 6a31718).
                 if typeSize.isAccessibilitySize {
-                    WholeWordText(text: headline, font: PlayscribeFont.title, lines: 4, color: PlayscribeColor.textPrimary)
+                    // bug-218 (Jun, beta 6 and 8: "Add your games to see their PS5…" cut at AX5, no add button on the first screen): the
+                    // stage's frame is fixed, so the headline's own size is capped at AX1 (as the comeback stage is at AX3) and every
+                    // word shows, in at most five lines. The add button then sits on the first screen.
+                    WholeWordText(text: headline, font: PlayscribeFont.title, lines: 5, color: PlayscribeColor.textPrimary)
+                        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 } else {
                     Text(headline).font(PlayscribeFont.title).foregroundStyle(PlayscribeColor.textPrimary)
                 }
@@ -974,7 +995,7 @@ struct OnboardingActions: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
                     // bug-077: during the tour, only games whose newest PS5 update has notes.
-                    ForEach(model.tourActive ? model.tourPopular(limit: fit) : PS5Index.shared.popular(limit: fit)) { g in
+                    ForEach(model.tourActive ? model.tourPopular(limit: fit) : model.popularOnPS5(limit: fit)) { g in
                         PopularCover(game: g, width: size, height: (size * 4 / 3).rounded())
                     }
                 }
@@ -999,7 +1020,7 @@ struct OnboardingRightPage: View {
             VStack(alignment: .leading, spacing: 14) {
                 Text("Popular on PS5").font(PlayscribeFont.title3)
                 LazyVGrid(columns: Array(repeating: GridItem(.fixed(tile), spacing: 10, alignment: .top), count: 3), alignment: .leading, spacing: 10) {
-                    ForEach(model.tourActive ? model.tourPopular(limit: 18) : PS5Index.shared.popular(limit: 18)) { g in
+                    ForEach(model.tourActive ? model.tourPopular(limit: 18) : model.popularOnPS5(limit: 18)) { g in
                         PopularCover(game: g, width: tile, height: (tile * 4 / 3).rounded())
                     }
                 }

@@ -464,6 +464,8 @@ final class AppModel {
     var qaUntracked = false
     /// QA (route `no-notes/<game>/nosource`): the game reads as having no source Playscribe can read (bug-150, the Call of Duty games).
     var qaNoSource = false
+    /// QA (bug-221): games treated as flagged `ps5Unreadable` by the feed.
+    var qaPS5Unreadable: Set<String> = []
     /// QA (route `no-notes-run/<game>/<n>/unreadable`): the game reads as notesReadable false (bug-169, Fortnite).
     var qaNotesUnreadable: Set<String> = []
     /// QA (`.../link` on that route): the game's notesLink (s-notes-link-row-in-app), a fixed https page.
@@ -905,6 +907,15 @@ final class AppModel {
         let ps5 = all.filter { $0.staleLikely() == nil }
         let pc = (pcOnlyReleases(gameID) + all.filter { $0.staleLikely() != nil }).sorted { Self.newer($0, $1, by: \.ps5Date) }
         return (ps5, pc)
+    }
+
+    /// bug-217: the newest update the app holds for a game with no confirmed PS5 update: a PC-only row ("Out on PC") or a likely row 30
+    /// days old (its own stale words). One story for the tile, the list and the game page. Launch markers are history, not updates.
+    func newestPCStory(_ gameID: String) -> (lead: String, day: Date)? {
+        let all = releases(gameID).filter { $0.launch != true }
+        let pc = all.filter { !$0.isPS5Listed }.map { (lead: "Out on PC", day: $0.latestDate) }
+        let stale = all.compactMap { r in r.staleLikely().map { (lead: $0.lead, day: $0.day) } }
+        return (pc + stale).max { $0.day < $1.day }
     }
 
     func pcOnlyReleases(_ gameID: String) -> [Release] {
@@ -1693,7 +1704,8 @@ final class AppModel {
             openGame(parts[0], chapter: Chapter(rawValue: parts[1]))
             // R-7: `chapter/<game>/world` opens Companion on its World filter.
             if parts[1] == Chapter.world.rawValue { setCompanionKind(parts[0], .world) }
-        case "first-run": resetToFirstRun()
+        // `first-run/skipped`: the empty Library after "Skip for now" (bug-218: heading in full, add button on the first screen).
+        case "first-run": resetToFirstRun(); if parts.first == "skipped" { data.welcomeDone = true }
         // 6b: `tour/<welcome|1|2>[/empty]`, the welcome or a step, with the demo Library or an empty one.
         case "tour":
             if parts.contains("empty") { resetToFirstRun(); data.welcomeDone = true } else { resetDemo() }
@@ -1776,6 +1788,27 @@ final class AppModel {
             nav.detailReleaseID = nil; linksSheetOpen = false
         // "/nosource": the bug-150 line for a game with no readable source ("Playscribe can’t get PS5 updates for this game…").
         // "no-notes-page/<game>[/untracked|/nosource]": the same, then the game's page itself (the pose parity guard needs the page, PP-1).
+        // QA (INTERNAL, bug-221): "ps5-unreadable/<game>[/unflagged]": only that game, with a PC-only patch served and no PS5 row, the feed
+        // flag set (the "can’t get PS5 updates" line on its hero card and page) or with /unflagged not (an indie Steam game: "No PS5
+        // updates found yet"). The PC patch still lists.
+        case "ps5-unreadable" where parts.count == 1 || parts.count == 2:
+            resetDemo()
+            data = PersistedState(collection: [])
+            let gameID = parts[0]
+            if let g = fixtures.games.first(where: { $0.id == gameID }) { addGames([g], status: .owned) }
+            qaNoReleases = true
+            if parts.count == 1 { qaPS5Unreadable = [gameID] }
+            let now = Date.now
+            let live = Field(value: now, verification: Verification.official, sourceID: "simulated", checkedAt: now)
+            let pc = Release(
+                id: "qa-ps5-unreadable-\(gameID)", gameID: gameID, displayName: "Patch 9.7", kind: .patch, kindBasis: .studio, announcedAt: now,
+                notes: [], sourceIDs: [],
+                platforms: [PlatformRelease(platform: .pc, status: .live, version: nil, liveAt: live, bundles: [], verification: .official)],
+                headline: nil, summary: nil, keyChanges: [], simulated: true, arrivesAt: now)
+            data.simulated.removeAll { $0.id == pc.id }
+            data.simulated.insert(pc, at: 0)
+            tick()
+            openGame(gameID, chapter: .updates); nav.detailReleaseID = nil
         case "no-notes", "no-notes-page":
             guard parts.count == 1 || parts.count == 2 else { break }
             resetDemo()
@@ -1894,6 +1927,9 @@ final class AppModel {
             resetDemo()
             nav.anchors["library"] = "lib-kcd2"
             if let id = data.collection.first(where: { $0.status == .wishlist })?.gameID ?? data.collection.first?.gameID { removeGame(id) }
+            // `quick/undo/hold`: the Removed toast stays, so a still can show its action stacking under the text (bug-218).
+            // A new token: the 6 s timer of the first toast would otherwise still clear this one.
+            if parts.contains("hold"), var t = toast { t.seconds = 3600; t.token = UUID(); show(t) }
         case "long-text": qaLongText = true
         case "plus": nav.tab = .library; nav.gameID = nil; PlusStore.shared.setQA(parts.first ?? "3")
         case "spoiler-demo": openSpoilerDemo(shown: parts.first == "shown")
@@ -2083,7 +2119,9 @@ final class AppModel {
             data.simulated.removeAll { $0.id == release.id }
             data.simulated.insert(release, at: 0)
             tick()   // releases() hides anything arriving after the model's clock
-            if parts.count == 2 && !old { openGame(gameID, chapter: .updates); nav.detailReleaseID = nil }
+            // `pc-only/<game>/library` (bug-217): the Library, whose tile for the game reads "Out on PC <date>".
+            if parts.contains("library") { showLibrary(); nav.anchors["library"] = "lib-\(gameID)" }   // scrolls the grid to that tile
+            else if parts.count == 2 && !old { openGame(gameID, chapter: .updates); nav.detailReleaseID = nil }
             else { openRelease(gameID: gameID, releaseID: release.id) }
         // QA (INTERNAL, bug-143): "no-notes-run/<game>[/<n>]" adds n (default 6) live PS5 updates with no notes, an hour apart, newer
         // than everything the game has, then opens its game page: one "No patch notes found yet for the last n PS5 updates." line over rows
@@ -3131,6 +3169,20 @@ final class AppModel {
 }
 
 extension AppModel {
+    /// bug-218 (Priya): "Popular on PS5" in Add never leads with games the feed has no PS5 updates to read (GTA VI, Roblox): they
+    /// keep their order but sort after the games that have updates. The pool is read deeper so the first `limit` slots fill.
+    func popularOnPS5(limit: Int) -> [CatalogGame] {
+        let pool = PS5Index.shared.popular(limit: limit + 40)
+        func noSource(_ g: CatalogGame) -> Bool {
+            if hasNoPatchSource(g.id) { return true }
+            guard let igdb = g.igdbID else { return false }
+            return feedIndexGames?.first { $0.igdbId == igdb }?.patchSource == false && (gameReleases[g.id] ?? []).isEmpty
+        }
+        let withUpdates = pool.filter { !noSource($0) }
+        let without = pool.filter { noSource($0) }
+        return Array((withUpdates + without).prefix(limit))
+    }
+
     /// QA (INTERNAL, s-news-quiet-05): the quiet-news fixture, with no network. 12 invented stories, the newest 75 days old, or none;
     /// with `series`, 7 invented stories from "the Dawnwalker series" (5 shown, "Show all 7"); with `busy`, 20 stories from the last
     /// 40 days instead (not quiet, bug-220). Shared with the news-rich routes.
