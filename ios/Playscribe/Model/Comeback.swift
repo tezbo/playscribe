@@ -150,7 +150,7 @@ nonisolated struct ComebackSummary: Hashable {
         }
         // Iris (15 Dec): an assumed update is not called a PS5 update; its caption carries the hedge instead.
         // bug-214: "A year or more" has no day to print; it counts every update held.
-        let from = since == PlayStatus.openEnded ? (finished ? "you finished" : "you stopped") : Self.dayMonthYear(since)
+        let from = since == PlayStatus.openEnded ? (finished ? "you finished" : "your break") : Self.dayMonthYear(since)
         return "\(updates.count) \(likely == 0 ? "PS5 updates" : "updates") since \(from)"
     }
 

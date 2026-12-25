@@ -74,7 +74,7 @@ struct ComebackBug214Tests {
         #expect(status.since == PlayStatus.openEnded)
         let s = ComebackSummary(releases: [old, newer], since: status.since!, now: Self.now)
         #expect(s.updates.map(\.id) == ["Patch 2", "Patch 1"], "the October 2025 update is not dropped")
-        #expect(s.stageLine == "2 PS5 updates since you stopped", "no 1970 date is printed")
+        #expect(s.stageLine == "2 PS5 updates since your break", "no 1970 date is printed")
     }
 
     @Test func theYearChipStaysChosenAndSaysItInWords() {
