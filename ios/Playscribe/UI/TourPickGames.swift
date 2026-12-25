@@ -125,13 +125,16 @@ struct TourPickGames: View {
     private var landscapeLayout: some View {
         let m = TourPickLayout.margin
         // At least 196 pt: the search placeholder "Search for a game" read "Search for a g..." in a 171 pt column (Closed landscape still).
-        let leadW = max(196, ((duo.size.width - safe.leading - safe.trailing) * TourPickLayout.landscapeLeadingShare - 2 * m).rounded(.down))
+        // From AX3 the column is wider (half the width) and its words are capped at AX3, so the longest word, "Playscribe", never splits (Quinn, AX5).
+        let share = splitsLine ? 0.5 : TourPickLayout.landscapeLeadingShare
+        let leadW = max(196, ((duo.size.width - safe.leading - safe.trailing) * share - 2 * m).rounded(.down))
         let gridW = duo.size.width - safe.leading - safe.trailing - leadW - 3 * m
         return HStack(alignment: .top, spacing: m) {
             // From AX3 the leading column scrolls, so the title, line and search are reachable on a short landscape screen.
             ScrollView { VStack(alignment: .leading, spacing: 12) { titleBlock; searchField } }
+                .dynamicTypeSize(...DynamicTypeSize.accessibility3)
                 .scrollIndicators(.hidden).scrollDisabled(!splitsLine).frame(width: leadW)
-            VStack(alignment: .leading, spacing: 12) { grid(width: gridW); buttonBar }.frame(width: gridW)
+            VStack(alignment: .leading, spacing: 12) { grid(width: gridW); buttonBar.dynamicTypeSize(...DynamicTypeSize.accessibility2) }.frame(width: gridW)
         }
         .padding(.leading, safe.leading + m).padding(.trailing, safe.trailing + m)
         .padding(.top, max(safe.top, m)).padding(.bottom, max(safe.bottom, m))
@@ -158,7 +161,7 @@ struct TourPickGames: View {
         let m = TourPickLayout.margin
         return VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 12) {
-                titleBlock
+                titleBlock.dynamicTypeSize(...DynamicTypeSize.accessibility2)
                 // No preview at accessibility sizes: the words fill the stage, and the tile spilled over the search field below (Quinn, AX5).
                 if let last = picked.last, !typeSize.isAccessibilitySize {
                     TileCover(game: last).frame(width: 96, height: 128)
