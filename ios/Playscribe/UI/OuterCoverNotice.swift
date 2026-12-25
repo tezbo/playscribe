@@ -107,6 +107,7 @@ struct OuterCoverNoticeButtons: View {
             .buttonStyle(.borderedProminent).buttonBorderShape(.roundedRectangle(radius: 14))
             .foregroundStyle(PlayscribeRole.onAction)
             .accessibilityIdentifier("outerNoticeTurnOn")
+            .accessibilityShowsLargeContentViewer()
             Button { model.dismissOuterNotice() } label: {
                 Text(OuterCoverNoticeCopy.notNow).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.action)
                     .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
@@ -114,6 +115,7 @@ struct OuterCoverNoticeButtons: View {
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("outerNoticeNotNow")
+            .accessibilityShowsLargeContentViewer()
         }
     }
 }
