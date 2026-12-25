@@ -1747,16 +1747,41 @@ final class AppModel {
                 data.simulated.removeAll { $0.gameID == gameID }
                 data.simulated.insert(r, at: 0)
             }
-            let live = releases(gameID).filter { $0.platforms.contains { $0.platform == .ps5 && $0.status == .live } && $0.ps4 != true }
-                .sorted { $0.announcedAt > $1.announcedAt }
-            let since = extra.contains("yearormore") ? PlayStatus.openEnded
-                : extra.contains("3months") ? Date.now.addingTimeInterval(-90 * 86_400)
-                : (live.prefix(3).last?.announcedAt ?? .now).addingTimeInterval(-86_400)
+            func liveCount() -> Int { releases(gameID).filter { $0.platforms.contains { $0.platform == .ps5 && $0.status == .live } && $0.ps4 != true }.count }
+            func sinceDate() -> Date {
+                let live = releases(gameID).filter { $0.platforms.contains { $0.platform == .ps5 && $0.status == .live } && $0.ps4 != true }
+                    .sorted { $0.announcedAt > $1.announcedAt }
+                return extra.contains("yearormore") ? PlayStatus.openEnded
+                    : extra.contains("3months") ? Date.now.addingTimeInterval(-90 * 86_400)
+                    : (live.prefix(3).last?.announcedAt ?? .now).addingTimeInterval(-86_400)
+            }
+            let since = sinceDate()
             let kind = extra.first { ["bug", "waiting", "stuck", "drifted", "other", "finished"].contains($0) } ?? ""
+            func applyStatus(_ since: Date) {
+                setPlayStatus(gameID, kind == "finished" ? .finished(since: since)
+                              : .onBreak(reason: ([String: BreakReason](uniqueKeysWithValues: [("bug", .bug), ("waiting", .waitingForContent), ("stuck", .stuck), ("drifted", .drifted), ("other", .other)]))[kind], since: since))
+            }
             if entry(gameID) == nil, let g = fixtures.games.first(where: { $0.id == gameID }) { addGames([g], status: .owned) }
             setStatus(gameID, .owned)
-            setPlayStatus(gameID, kind == "finished" ? .finished(since: since)
-                          : .onBreak(reason: ([String: BreakReason](uniqueKeysWithValues: [("bug", .bug), ("waiting", .waitingForContent), ("stuck", .stuck), ("drifted", .drifted), ("other", .other)]))[kind], since: since))
+            applyStatus(since)
+            // bug-214 parity (Iris): the route measures "three updates back" from the releases held when it runs. A first launch holds
+            // only the latest feed (one update); a later one holds the cached history (three), so the same route showed different
+            // counts. Re-measure as the game's history arrives, for the first 12 s, and log each count.
+            Self.qaLog("comeback route: \(gameID) live PS5 updates held at launch \(liveCount())")
+            if !extra.contains("yearormore"), !extra.contains("3months") {
+                Task { @MainActor in
+                    var last = liveCount()
+                    for _ in 0..<24 {
+                        try? await Task.sleep(for: .milliseconds(500))
+                        let n = liveCount()
+                        if n != last {
+                            last = n
+                            Self.qaLog("comeback route: \(gameID) live PS5 updates now \(n); since re-measured")
+                            applyStatus(sinceDate())
+                        }
+                    }
+                }
+            }
             data.comebackSeen?[gameID] = nil
             openGame(gameID, chapter: .updates)
             openComeback(gameID)
