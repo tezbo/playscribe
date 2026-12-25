@@ -76,6 +76,11 @@ struct NewsLeadPicture: View {
         .clipped()
         .accessibilityHidden(true)
         .onAppear { onScreen = true; if held == nil { held = offered } }
+        #if INTERNAL
+        .onChange(of: offered, initial: true) { _, now in
+            QATrace.append("lead \(gameID): offered \(now.count) first \(now.first.map { "\($0)" } ?? "none"); held \(held?.count ?? -1) first \(held?.first.map { "\($0)" } ?? "none")")
+        }
+        #endif
         .onDisappear { onScreen = false }
         .onReceive(NotificationCenter.default.publisher(for: .NSProcessInfoPowerStateDidChange)) { _ in
             lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled

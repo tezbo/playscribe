@@ -70,3 +70,17 @@ nonisolated enum NewsPictures {
         return h
     }
 }
+
+#if INTERNAL
+/// QA (INTERNAL): appends one line to Documents/<file>, which a Duo scenario reads with `simctl get_app_container`, so a state the
+/// stills can't show (which pictures the News lead was offered and held, whether a game's info shard loaded) is in the run log.
+enum QATrace {
+    static func append(_ line: String, to file: String = "qa-news-lead.txt") {
+        guard BuildChannel.showsInternalTools, let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return }
+        let url = dir.appendingPathComponent(file)
+        let text = String(format: "%.1f ", ProcessInfo.processInfo.systemUptime) + line + "\n"
+        if let h = try? FileHandle(forWritingTo: url) { h.seekToEndOfFile(); h.write(Data(text.utf8)); try? h.close() }
+        else { try? text.write(to: url, atomically: true, encoding: .utf8) }
+    }
+}
+#endif
