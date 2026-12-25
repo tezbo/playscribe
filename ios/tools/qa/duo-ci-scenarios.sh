@@ -1167,7 +1167,12 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     elif [ -n "${SCROLLREQ:-}" ]; then
       # A short scroll: the page's outline keeps what has scrolled under the stage, so a long one reads as controls above the fold (the
       # scrolled check does not apply the fold rule for that reason).
-      sim-use swipe --from "200,800" --to "200,600" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap tourgate "$name-scrolled"
+      # Up to 5 swipes of 200 pt until the first id shows (run 51824163443, AX5: the card's words are 269 pt tall, so one swipe left its buttons below the edge).
+      local sw; for sw in 1 2 3 4 5; do
+        sim-use swipe --from "200,800" --to "200,600" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
+        sim-use ui --device "$UDID" 2>/dev/null | grep -q "#${SCROLLREQ%% *} " && break
+      done
+      snap tourgate "$name-scrolled"
       u=$(ls "$OUT/$SHA-tourgate-$name-scrolled-"*-ui.txt 2>/dev/null | head -1)
       if [ -z "$u" ]; then echo "FAIL tourgate $name-scrolled: no outline was written"; FAILED="$FAILED tourgate-$name-scrolled"
       else python3 "$(dirname "$0")/check_tour_step.py" "$u" "$name-scrolled" other $SCROLLREQ || FAILED="$FAILED tourgate-$name-scrolled"; fi
