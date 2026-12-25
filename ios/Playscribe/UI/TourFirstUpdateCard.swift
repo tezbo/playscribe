@@ -1,0 +1,178 @@
+import SwiftUI
+
+/// s-tour-b-02: the intro tour's one tip on the update page "Add N games" opens. An inline card, never a popover: it sits under
+/// the status block and above "What changed", on the update the tour opened only. It ends on Got it, on a scroll of 44 pt, after
+/// 12 s, or when the person leaves the page; the update is already read (R-6a).
+enum TourFirstUpdateCopy {
+    static let title = "This is the newest PS5 update."
+    static let line = "What changed is below."
+    /// Tabletop keeps the update's text on the stage, so the tip points up to it (spec 02, Tabletop).
+    static let tabletopLine = "The newest PS5 update is above. What changed is below."
+    static let gotIt = "Got it"
+    static let announcement = "Tour. This is the newest PS5 update. What changed is below."
+    static let seconds: Double = 12
+}
+
+struct TourFirstUpdateCard: View {
+    let releaseID: String
+    @Environment(AppModel.self) private var model
+    @Environment(\.duo) private var duo
+    @Environment(\.viewOnlyStage) private var viewOnly
+
+    var body: some View {
+        Group {
+            // Tabletop: the stage is view only and has the fold, so the tip is drawn in the lower half (TabletopUpdateState) instead.
+            if model.tourTipRelease == releaseID, !viewOnly { card }
+        }
+        // s-tour-b-04: seen for 3 s, the Closed pose prompt follows (the tour's own step, so only while it runs).
+        .task(id: releaseID) {
+            guard model.tourResumeUpdates, model.tourTipRelease == releaseID else { return }
+            try? await Task.sleep(for: .seconds(3))
+            if !Task.isCancelled, model.tourResumeUpdates { model.offerBookPrompt(pose: duo.pose) }
+        }
+    }
+
+    private var card: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if duo.pose == .tabletop {
+                Text(TourFirstUpdateCopy.tabletopLine)
+                    .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Text(TourFirstUpdateCopy.title)
+                    .font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(TourFirstUpdateCopy.line)
+                    .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            // A bordered capsule with its 44 pt hit area inside the label, as the pose tips' Got it (a frame outside the Button left only the words tappable).
+            Button { model.endTourTip() } label: {
+                Text(TourFirstUpdateCopy.gotIt).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.action)
+                    .padding(.horizontal, 16)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .controlBorder(.outlinedButton, in: Capsule())
+                    .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("tourTipGotIt")
+            TourSkipButton()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .background(PlayscribeRole.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(PlayscribeColor.vellum300.opacity(0.25), lineWidth: 1))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("tourFirstUpdateTip")
+        .onAppear { AccessibilityNotification.Announcement(TourFirstUpdateCopy.announcement).post() }
+        .task(id: releaseID) {
+            guard !model.qaHoldTourTip else { return }
+            try? await Task.sleep(for: .seconds(TourFirstUpdateCopy.seconds))
+            if model.tourTipRelease == releaseID { model.endTourTip() }
+        }
+    }
+}
+
+/// s-tour-b-03: the intro tour asks about alerts once, in context, under the tip and above "What changed" (N-1 look). Only while the
+/// system has not been asked; "Not now" ends it for the whole tour.
+enum TourAlertsCopy {
+    static let headline = "Get alerts for new updates?"
+    static func line(_ game: String) -> String { "Playscribe can alert you when \(game) updates on PS5, and again when its patch notes are added." }
+    static let turnOn = "Turn on alerts"
+    static let turnOnHint = "Asks for permission to send alerts"
+    static let notNow = "Not now"
+    static let on = "Alerts are on for your games."
+    static let denied = "Alerts are off for Playscribe. You can turn them on in Settings."
+    static let openSettings = "Open Settings"
+}
+
+struct TourAlertsCard: View {
+    let releaseID: String
+    let gameName: String
+    @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.viewOnlyStage) private var viewOnly
+
+    private var denied: Bool { NotificationService.shared.authorization == .denied }
+
+    var body: some View {
+        // Tabletop: buttons never sit on the view-only stage; the lower half draws the card (TabletopUpdateState).
+        if model.tourAlertsRelease == releaseID, !viewOnly { card }
+    }
+
+    private var card: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if model.tourAlertsOn {
+                Text(TourAlertsCopy.on)
+                    .font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Text(TourAlertsCopy.headline).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+                Text(denied ? TourAlertsCopy.denied : TourAlertsCopy.line(gameName.gluingTrailingNumeral))
+                    .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                if typeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: 12) { buttons }.padding(.top, 6)
+                } else {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 12) { buttons }
+                        VStack(alignment: .leading, spacing: 8) { buttons }
+                    }
+                }
+                if model.tourTipRelease != releaseID { TourSkipButton() }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .background(PlayscribeRole.chipFill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("tourAlertsCard")
+        .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.96)))
+    }
+
+    @ViewBuilder private var buttons: some View {
+        Button {
+            if denied {
+                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                model.endTourAlerts()
+            } else {
+                Task { await model.turnOnTourAlerts() }
+            }
+        } label: {
+            Text(denied ? TourAlertsCopy.openSettings : TourAlertsCopy.turnOn).multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true).frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil)
+        }
+        .buttonStyle(.borderedProminent).buttonBorderShape(typeSize.isAccessibilitySize ? .roundedRectangle(radius: 14) : .capsule)
+        .foregroundStyle(PlayscribeRole.onAction)
+        .accessibilityHint(TourAlertsCopy.turnOnHint)
+        .accessibilityIdentifier("tourAlertsTurnOn")
+        .hitTarget()
+        .tappableFrame()
+        Button {
+            withAnimation(reduceMotion ? .easeOut(duration: 0.2) : .smooth) { model.endTourAlerts() }
+        } label: {
+            Text(TourAlertsCopy.notNow).multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true).frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil)
+        }
+        .buttonStyle(.bordered).buttonBorderShape(typeSize.isAccessibilitySize ? .roundedRectangle(radius: 14) : .capsule)
+        .controlBorder(.outlinedButton, in: RoundedRectangle(cornerRadius: typeSize.isAccessibilitySize ? 14 : 999, style: .continuous))
+        .accessibilityIdentifier("tourAlertsNotNow")
+        .hitTarget()
+        .tappableFrame()
+    }
+}
+
+/// s-tour-b-06: "Skip tour" on the update step. It ends the tour where the person is: the tip and the alerts card go, the page stays.
+struct TourSkipButton: View {
+    @Environment(AppModel.self) private var model
+    var body: some View {
+        Button { model.endTour() } label: {
+            Text(TourCopy.skipTour).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                .frame(minWidth: 44, minHeight: 44, alignment: .leading)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("tourSkipTour")
+    }
+}
