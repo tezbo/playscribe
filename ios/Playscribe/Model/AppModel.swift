@@ -2236,6 +2236,17 @@ final class AppModel {
             openGame(parts[0], chapter: Chapter(rawValue: parts[1]) ?? .updates)
             nav.detailReleaseID = nil
             linksSheetOpen = false
+        // QA (INTERNAL): `news-quiet/<game>[/series|/none]` (s-news-quiet-05): that game's News with no network. Default: 12 stories,
+        // the newest 75 days old (the dated line, "Older stories", 10 rows). `/none`: no stories ever. `/series` (s-news-quiet-03):
+        // the default plus 7 invented series stories ("From the Dawnwalker series", 5 rows, "Show all 7"); `/none/series`: the series
+        // under "No stories about <Game> yet."; `/busy` (bug-220): 20 stories from the last 40 days, News as usual.
+        case "news-quiet" where parts.count >= 1:
+            let none = parts.count > 1 && parts[1] == "none"
+            let withSeries = parts.dropFirst().contains("series")
+            qaQuietNews(parts[0], none: none, series: withSeries, busy: parts.dropFirst().contains("busy"))
+            openGame(parts[0], chapter: .news)
+            nav.detailReleaseID = nil
+            linksSheetOpen = false
         // QA (INTERNAL): `news-error/<game>` opens that game's News section with every news load failing, for the error line at AX5 (R-7 whole words).
         case "news-error" where parts.count == 1:
             NewsStore.shared.qaAlwaysFail = true
@@ -3037,4 +3048,38 @@ final class AppModel {
     }
     /// bug-146: true while a finger is down on the pill (its button style reports the press); its timer waits meanwhile.
     @ObservationIgnored var pillTouched = false
+}
+
+extension AppModel {
+    /// QA (INTERNAL, s-news-quiet-05): the quiet-news fixture, with no network. 12 invented stories, the newest 75 days old, or none;
+    /// with `series`, 7 invented stories from "the Dawnwalker series" (5 shown, "Show all 7"); with `busy`, 20 stories from the last
+    /// 40 days instead (not quiet, bug-220). Shared with the news-rich routes.
+    func qaQuietNews(_ gameID: String, none: Bool, series: Bool, busy: Bool = false) {
+        let day = 86_400.0
+        var list: [NewsItem] = []
+        if !none {
+            for i in 0..<(busy ? 20 : 12) {
+                let n = i + 1
+                let title: String = i % 2 == 0 ? "Sample story \(n): the studio shares a look at what came next" : "Sample story \(n): a patch round-up"
+                let age: Double = (busy ? 1.0 + Double(i) * 2.0 : 75.0 + Double(i) * 9.0) * day
+                let tag: String = i % 3 == 0 ? "official" : "reported"
+                guard let url = URL(string: "https://example.com/news/\(n)") else { continue }
+                list.append(NewsItem(title: title, date: Date.now.addingTimeInterval(-age), url: url, verification: tag))
+            }
+        }
+        var block: NewsSeries?
+        if series {
+            var rows: [NewsSeries.Item] = []
+            for i in 0..<7 {
+                let n = i + 1
+                let game: String = i % 2 == 0 ? "Dawnwalker: Night Road" : "Dawnwalker Tactics"
+                let age: Double = (2.0 + Double(i) * 6.0) * day
+                guard let url = URL(string: "https://example.com/series/\(n)") else { continue }
+                rows.append(NewsSeries.Item(gameId: nil, gameName: game, title: "Sample series story \(n): a first look at what the studio showed",
+                                            date: Date.now.addingTimeInterval(-age), url: url, verification: i % 3 == 0 ? "official" : "reported"))
+            }
+            block = NewsSeries(name: "Dawnwalker", items: rows)
+        }
+        NewsStore.shared.qaSet(gameID, items: list, newestAt: list.first?.date, series: block)
+    }
 }

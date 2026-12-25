@@ -904,6 +904,8 @@ struct ContentsView: View {
                     }
                     // Tabletop, Companion: the Trophies and Maps rows first in the lower panel's scroll, so a row that wraps at
                     // AX5 grows and pushes the rest down. Pinned under the bar they were held to 44 pt and overlapped (Quinn, 3c8ed67).
+                    // Tabletop, News: the whole section, which the fold cut on the stage (Iris on #1102, bug-220).
+                    if duo.pose == .tabletop { NewsPanelRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
                     if duo.pose == .tabletop { CompanionGlanceRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
                     if duo.pose == .tabletop { CompanionWorldRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
                     if duo.pose == .tabletop { CompanionLinkRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
