@@ -609,6 +609,13 @@ newslead) # s-news-rich-01/02 (Iris's design 24 Dec): a game's News as usual (ro
   launch -qaRoute news; sleep 10; snap newslead 8-tab-closed-std
   launch -qaRoute news -qaAppearance dark; sleep 10; snap newslead 9-tab-closed-std-dark
   ;;
+newsleadreel) # s-news-rich-02 lead reel (Iris 25 Dec): only the lead's picture moves (#1084's reel over up to 3 pool pictures). Closed std:
+  # mid-crossfade (-qaMotionTime 6.6), at rest (t 2), and under Reduce Motion (the lead's own picture, still); dark mid-crossfade.
+  launch -qaRoute news-quiet/dawnwalker/busy -qaMotionTime 2; sleep 6; snap newsleadreel 1-closed-std-hold
+  launch -qaRoute news-quiet/dawnwalker/busy -qaMotionTime 6.6; sleep 6; snap newsleadreel 2-closed-std-midfade
+  launch -qaRoute news-quiet/dawnwalker/busy -qaMotionTime 6.6 -qaAppearance dark; sleep 6; snap newsleadreel 3-closed-std-dark-midfade
+  launch -qaRoute news-quiet/dawnwalker/busy -qaReduceMotion YES; sleep 6; snap newsleadreel 4-closed-std-reducemotion
+  ;;
 newsquiet) # s-news-quiet-01/04/05 (Iris's design 24 Dec): a quiet game's News (the dated line, "Older stories", 10 rows) and a never-covered
   # game ("No stories about <Game> found yet."), no network, in all six poses at std and AX5 (quiet), light, plus dark std.
   # Fold poses first, the cover display last (header rule: a landscape launch on the cover leaves later folds stuck).

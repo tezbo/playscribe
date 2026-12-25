@@ -61,4 +61,16 @@ import Testing
         #expect(NewsPictures.videoFrameURL("a/b") == nil)
         #expect(NewsPictures.videoFrameURL("") == nil)
     }
+
+    @Test func leadReelStartsOnItsPictureTakesTheNextTwoAndSkipsTheCover() {
+        let a = NewsPictures.Picture.still(WorldReel.Still(asset: "a", url: nil, title: ""))
+        let b = NewsPictures.Picture.still(WorldReel.Still(asset: "b", url: nil, title: ""))
+        let c = NewsPictures.Picture.videoFrame(URL(string: "https://i.ytimg.com/vi/x/hq2.jpg")!)
+        let d = NewsPictures.Picture.still(WorldReel.Still(asset: "d", url: nil, title: ""))
+        let pool = [a, b, c, d, .coverBlur]
+        #expect(NewsPictures.reel(pool: pool, first: c) == [c, d, a])
+        #expect(NewsPictures.reel(pool: pool, first: a) == [a, b, c])
+        #expect(NewsPictures.reel(pool: [a, .coverBlur], first: a) == [a])
+        #expect(NewsPictures.reel(pool: pool, first: .coverBlur) == [.coverBlur])
+    }
 }

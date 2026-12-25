@@ -33,6 +33,67 @@ extension AppModel {
         if !stories.contains(where: { $0.id == story.id }) { stories.append(story) }
         return NewsPictures.assign(stories, pool: pool)[story.id] ?? .coverBlur
     }
+
+    /// The lead's reel: its own picture, then up to two more from its game's pool (s-news-rich-02).
+    func newsLeadPictures(_ gameID: String, story: NewsItem) -> [NewsPictures.Picture] {
+        let feed = game(gameID)?.igdbID.flatMap { GameInfoStore.shared.basics[$0]?.stills }
+        return NewsPictures.reel(pool: NewsPictures.pool(gallery(gameID), feed: feed), first: newsPicture(gameID, story: story))
+    }
+}
+
+/// The lead's picture, moving as #1084's reel does (6 s hold, 1.2 s crossfade, 3% drift) over up to three pictures from its game's
+/// pool; only the picture moves, the name and words stay. Still under Reduce Motion, Low Power or Autoplay off, and paused off screen
+/// and in the background. QA: `-qaMotionTime <seconds>` holds it at that time (6.6 is mid-crossfade).
+struct NewsLeadPicture: View {
+    var gameID: String
+    var pictures: [NewsPictures.Picture]
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @AppStorage(YouTubeController.autoplayKey) private var autoplay = false
+    @State private var onScreen = false
+    @State private var lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
+    @State private var played: Double = 0
+    @State private var runStart: Date?
+
+    private var frozen: Double? { KeyArtMotionArt.frozenTime }
+    private var still: Bool { pictures.count < 2 || reduceMotion || FrontCoverPage.qaReduceMotion || lowPower || (!autoplay && frozen == nil) }
+    private var running: Bool { !still && frozen == nil && onScreen && scenePhase == .active }
+
+    var body: some View {
+        Group {
+            if running {
+                TimelineView(.animation(minimumInterval: 1.0 / 30)) { ctx in
+                    frame(t: played + (runStart.map { ctx.date.timeIntervalSince($0) } ?? 0))
+                }
+            } else {
+                frame(t: still ? 0 : (frozen ?? played))
+            }
+        }
+        .clipped()
+        .accessibilityHidden(true)
+        .onAppear { onScreen = true }
+        .onDisappear { onScreen = false }
+        .onReceive(NotificationCenter.default.publisher(for: .NSProcessInfoPowerStateDidChange)) { _ in
+            lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
+        }
+        .onChange(of: running, initial: true) { _, now in
+            if now { runStart = .now; return }
+            if let s = runStart { played += Date.now.timeIntervalSince(s); runStart = nil }
+        }
+    }
+
+    @ViewBuilder private func frame(t: Double) -> some View {
+        if pictures.isEmpty {
+            NewsPictureView(gameID: gameID, picture: .coverBlur)
+        } else {
+            let f = WorldReel.frame(at: t, count: pictures.count, start: 0)
+            ZStack {
+                NewsPictureView(gameID: gameID, picture: pictures[f.current]).scaleEffect(still ? 1 : f.scale)
+                // Always built, so the next picture is loaded during the hold and fades in whole.
+                if pictures.count > 1 { NewsPictureView(gameID: gameID, picture: pictures[f.next]).opacity(still ? 0 : f.mix) }
+            }
+        }
+    }
 }
 
 /// One pool picture, filling the frame the caller sets. The cover on blur is the cover over a blurred, darkened copy of itself.
@@ -91,7 +152,7 @@ struct NewsLeadCard: View {
         let name = model.gameDisplayName(gameID)
         let card = VStack(alignment: .leading, spacing: 0) {
             ZStack(alignment: .bottomLeading) {
-                NewsPictureView(gameID: gameID, picture: model.newsPicture(gameID, story: item))
+                NewsLeadPicture(gameID: gameID, pictures: model.newsLeadPictures(gameID, story: item))
                 VStack(alignment: .leading, spacing: 0) {
                     LinearGradient(colors: [.clear, PlayscribeColor.heroGround.opacity(WorldReel.scrim)], startPoint: .top, endPoint: .bottom)
                         .frame(height: 24)
