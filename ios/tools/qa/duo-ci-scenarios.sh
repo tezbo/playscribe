@@ -1214,7 +1214,7 @@ worldsources) # s-world-lite-03 (Iris on #1107): the Sources footer at AX5 in Ta
   scroll_end "300,800" "300,500" worldsources-end
   snap worldsources ax5-end
   for k in 1 2 3; do
-    sim-use swipe --from "300,520" --to "300,820" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
+    sim-use swipe --from "300,600" --to "300,900" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
     sim-use ui --device "$UDID" 2>/dev/null | grep -q "#companionSources " && break
   done
   snap worldsources ax5-sources
