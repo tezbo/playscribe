@@ -34,6 +34,16 @@ nonisolated enum NewsPictures {
         return URL(string: "https://i.ytimg.com/vi/\(id)/hq2.jpg")
     }
 
+    /// The lead's reel (s-news-rich-02, Iris 24 Dec): the lead's own picture first, then the pool's next pictures in order, up to
+    /// `limit`, never the cover on blur (it is the fallback, not a scene). Fewer than two means the lead stays still.
+    static let reelLimit = 3
+    static func reel(pool: [Picture], first: Picture, limit: Int = reelLimit) -> [Picture] {
+        let scenes = pool.filter { $0 != .coverBlur }
+        guard let i = scenes.firstIndex(of: first) else { return [first] }
+        let n = min(limit, scenes.count)
+        return (0..<n).map { scenes[(i + $0) % scenes.count] }
+    }
+
     /// Each story's picture, by story id. Stories are taken oldest first; each wants the pool slot its id names (a stable hash, so
     /// a story keeps its picture when newer ones arrive) and takes the next free one in this round when that is taken. A new round
     /// starts only when every picture has been used, so nothing repeats before the pool runs out.
