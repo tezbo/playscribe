@@ -19,13 +19,22 @@ enum LetterIndex {
 struct TabletopSearch: View {
     @Binding var letter: String?
     var prompt = "Search"
+    /// What a letter filters, for the line above the strip ("notes", "games"; bug-218).
+    var noun = "games"
     @State private var hintShown = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             TabletopSearchButton(letter: letter, prompt: prompt, hintShown: $hintShown)
             TabletopSearchHint(shown: hintShown)
-            TabletopLetterStrip(letter: $letter)
+            // bug-218 (Jun, beta 6 and 8: "a row of letters, A to L, running off the edge. Letters for what?"): the strip says what it
+            // does. It is the keyboard's stand-in on the flat-screen-only Tabletop (Iris, 0.2.0), so it stays; its chips stop growing
+            // at AX1 so a screenful of them shows, and it scrolls with fading edges for the rest.
+            Text("Tap a letter to show \(noun) that start with it.")
+                .font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("tabletopLetterCaption")
+            TabletopLetterStrip(letter: $letter).dynamicTypeSize(...DynamicTypeSize.accessibility1)
         }
     }
 }

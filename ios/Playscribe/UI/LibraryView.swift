@@ -1710,7 +1710,9 @@ struct StatusCircle: View {
 }
 
 extension AppModel {
-    enum TileDateKind { case unread, recent, older, none, playsOnPS5, notOnPS5 }
+    enum TileDateKind { case unread, recent, older, none, playsOnPS5, notOnPS5
+        /// bug-217: no confirmed PS5 update, but the app holds a newer PC-only one: "Out on PC 5 Jun", never just "Released".
+        case pcOnly }
 
     func tileDate(_ row: LibraryRow) -> (kind: TileDateKind, text: String) {
         // Source on add: one secondary line under the title while the feed is being read (found, nothing found and failed show the date).
@@ -1722,8 +1724,12 @@ extension AppModel {
         if let r = row.latest {
             let d = r.ps5Date
             if isUnread(r) { return (.unread, Self.tileDay(d)) }
+            // bug-217 (Priya's data answers: Stardew Valley read "Updated Feb 2021" over assumed 2024 rows, 82 games like it): the tile
+            // never gives an old confirmed date alone while the app holds a newer PC-only or assumed update. It says what the page says.
+            if let s = newestPCStory(row.id), s.day > d { return (.pcOnly, s.day.shortDay.replacingOccurrences(of: " ", with: "\u{00A0}")) }
             return (d > .now.addingTimeInterval(-7 * 86400) ? .recent : .older, Self.tileDay(d))
         }
+        if let s = newestPCStory(row.id), row.game.releaseDate?.isoDay.map({ s.day > $0 }) ?? true { return (.pcOnly, s.day.shortDay.replacingOccurrences(of: " ", with: "\u{00A0}")) }
         if let d = row.game.releaseDate?.isoDay { return (.none, Self.tileDay(d)) }
         if row.game.notOnPS5Line != nil { return (.notOnPS5, "Not on PS5") }
         if row.game.playsOnPS5AsPS4 { return (.playsOnPS5, "Plays on PS5") }
@@ -1773,6 +1779,7 @@ extension AppModel {
             if state.text == "TBA" { p.date = row.game.isAddedByYou ? CatalogGame.addedByYou : "Release date TBA" }
             else if row.game.releaseState().map({ $0 != .upcoming }) ?? false { p.lead = "Released" }
             else { p.lead = "Expected" }
+        case .pcOnly: p.lead = newestPCStory(row.id)?.lead
         case .playsOnPS5, .notOnPS5: break
         }
         return p
@@ -1837,6 +1844,12 @@ extension AppModel {
             when = Self.tileUpdateWords(state.kind, state.text)
                 // bug-169 (Iris): no new visible text on the tile; VoiceOver hears it after the New update chip.
                 + (state.kind == .unread && notesUnreadable(row.id) ? ", \(HonestMiss.spokenUnreadable)" : "")
+        case .pcOnly:
+            // Ezra: VoiceOver gets the month in full, as the update row's spoken date does ("5 June 2026"), never "Jun".
+            let story = newestPCStory(row.id)
+            let lead = story?.lead.lowercased() ?? "out on pc"
+            let said = story?.day.spokenDay ?? state.text
+            return "\(row.game.name), \(lead) \(said), \(row.status.label.lowercased())"
         case .notOnPS5: return "\(row.game.name), not on PS5, \(row.status.label.lowercased())"
         case .playsOnPS5: return "\(row.game.name), plays on PS5 as the PS4 version, \(row.status.label.lowercased())"
         case .none:
@@ -1917,7 +1930,7 @@ struct NotificationInviteCard: View {
     /// The card's body line, shown under the heading and read by VoiceOver as part of it.
     private var bodyText: String {
         denied
-            ? "Turn notifications on in Settings and \(Brand.name) will tell you when " + (gameName.map { "\($0) and your other games" } ?? "your games") + " update on PS5."  // copy-lint: ok, conditional on the person turning notifications on, which is true
+            ? "Turn on alerts in Settings and \(Brand.name) will tell you when " + (gameName.map { "\($0) and your other games" } ?? "your games") + " update on PS5."  // copy-lint: ok, conditional on the person turning notifications on, which is true
             : AlertsOfferCopy.body
     }
 
@@ -1971,7 +1984,7 @@ struct NotificationInviteCard: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityHidden(true)
                 } else if denied {
-                    Text("Turn notifications on in Settings.")
+                    Text("Turn on alerts in Settings.")
                         .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityHidden(true)
