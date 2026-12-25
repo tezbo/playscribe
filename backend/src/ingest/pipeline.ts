@@ -159,16 +159,33 @@ export const pruneMisfiledNews = (db: DB) => {
 }
 
 /** Press status from the headline first ("Live Now", "Next Week"), then the article. */
-export const pressStatusOf = (title: string, body: string): PlatformStatus => {
+export const pressStatusOf = (title: string, body: string, publishedAt?: string): PlatformStatus => {
   if (/\b(live|out|available|downloading|rolling out|released|arrives?|lands?|drops?|deployed|now)\b/i.test(title) && !/\b(next week|soon|upcoming|incoming|on the way|tomorrow|teased|planned|will)\b/i.test(title))
     return 'live'
   if (/\b(next week|soon|upcoming|incoming|on the way|tomorrow|teased|planned|will|detailed|dated|confirmed for|coming)\b/i.test(title)) return 'announced'
   // "The next major update, due out on 10th December, will include…": a date still ahead is an announcement, never a release that is out
   // (Push Square, 5 Dec: Gran Turismo 7's 10 Dec update would otherwise have read live five days early).
-  if (DATED_AHEAD.test(body.slice(0, 400))) return 'announced'
+  if (datedAhead(body.slice(0, 400), publishedAt)) return 'announced'
   return ps5StatusOf(body.slice(0, 600) || title)
 }
 const MONTHS = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?'
+/** True when the text promises a release on a date that is on or after the day the article was published (a recap of a past date is not an announcement). */
+const datedAhead = (text: string, publishedAt?: string): boolean => {
+  const m = DATED_AHEAD.exec(text)
+  if (!m) return false
+  if (!publishedAt) return true
+  const d = /(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?([a-z]{3})[a-z]*\.?|([a-z]{3})[a-z]*\.?\s+(\d{1,2})/i.exec(m[0].replace(/^[^\d a-z]*\b(?:due(?:\s+out)?|set\s+to\s+\w+|will\s+(?:be\s+)?\w+|arrives?|releases?|launch\w*)\s+(?:on\s+)?(?:the\s+)?/i, ''))
+  if (!d) return true
+  const mon = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf((d[2] ?? d[3]!).toLowerCase())
+  const day = Number(d[1] ?? d[4])
+  if (mon < 0) return true
+  const at = new Date(publishedAt)
+  const y = at.getUTCFullYear()
+  // The article's own year, or the next one when the month has already gone by in it (a December article promising "10 January").
+  const cand = [Date.UTC(y, mon, day), Date.UTC(y + 1, mon, day)]
+  const dayStart = Date.UTC(y, at.getUTCMonth(), at.getUTCDate())
+  return cand[0]! >= dayStart || cand[1]! - dayStart < 120 * 86400e3 && at.getUTCMonth() - mon > 6
+}
 const DATED_AHEAD = new RegExp(`\\b(?:due(?:\\s+out)?|set\\s+to\\s+(?:launch|release|arrive)|will\\s+(?:be\\s+released|launch|arrive|release)|arrives?|releases?|launch(?:es|ing)?)\\s+(?:on\\s+)?(?:the\\s+)?(?:\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?${MONTHS}|${MONTHS}\\s+\\d{1,2})`, 'i')
 
 /** Registry games are always tracked (hourly). Any other game joins the hourly tier while a device that opted in to "Help keep
@@ -361,7 +378,7 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
     const size = sizeBytesOf(post.body) ?? sizeBytesOf(post.title)
     // A PS5-aware report joining a release once labelled PS4 means the game now has a native version: the label goes.
     if (!ps4) db.prepare('UPDATE releases SET ps4 = 0 WHERE id = ? AND ps4 = 1').run(releaseId)
-    const status = pressStatusOf(post.title, post.body)
+    const status = pressStatusOf(post.title, post.body, post.publishedAt)
     store.upsertPlatform(db, releaseId, 'ps5', {
       status,
       verification: 'reported',
