@@ -40,6 +40,25 @@ nonisolated struct ComebackBrings: Hashable {
     var note: String? = nil
 }
 
+/// 0.9 idea-content-launches-on-break-page: a big content launch (expansion, DLC, major free update) the feed names, even when the studio
+/// filed it as news and not as patch notes. Words for its label and alert are Ezra's; the field is agreed with Priya (games/<id>.json
+/// `contentLaunches`, absent when none).
+nonisolated struct ContentLaunch: Decodable, Hashable, Identifiable {
+    enum Kind: String, Decodable { case expansion, dlc, freeUpdate = "free-update" }
+    var id: String
+    var name: String
+    var kind: Kind
+    /// "YYYY-MM-DD", a UTC day.
+    var date: String
+    var day: Date? { Self.dayFormat.date(from: date) }
+    private static let dayFormat: ISO8601DateFormatter = {
+        let f = ISO8601DateFormatter()
+        f.formatOptions = [.withFullDate]
+        f.timeZone = .gmt
+        return f
+    }()
+}
+
 nonisolated struct ComebackSummary: Hashable {
     static let shown = 5
     /// The creator group the feed folds add-on and mod lines into (backend/src/sources/creator-groups.json `title`).
@@ -96,10 +115,15 @@ nonisolated struct ComebackSummary: Hashable {
         guard lead == .fixes, fixedCount == 0 else { return base }
         return base + (updates.count == 1 ? " This update lists no fixes." : " These updates list no fixes.")
     }
-    var isEmpty: Bool { updates.isEmpty }
+    /// Content launches since the break, newest first; they lead "New since your break".
+    var launches: [ContentLaunch] = []
+    var isEmpty: Bool { updates.isEmpty && launches.isEmpty }
 
-    init(releases: [Release], since: Date, finished: Bool = false, now: Date = .now) {
+    init(releases: [Release], since: Date, finished: Bool = false, now: Date = .now, launches: [ContentLaunch] = []) {
         self.since = since
+        self.launches = launches
+            .filter { l in l.day.map { Self.day($0) >= Self.day(since) } ?? false }
+            .sorted { ($0.day ?? .distantPast) > ($1.day ?? .distantPast) }
         self.finished = finished
         self.now = now
         let sinceDay = Self.day(since)
