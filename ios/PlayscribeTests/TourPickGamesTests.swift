@@ -30,12 +30,10 @@ struct TourPickGamesTests {
         #expect(L.columns(pose: .closed, landscape: false, size: .accessibility3) == 3, "only the largest size drops a column")
     }
 
-    @Test func tileNamesShowUpToAX2AndTheArtCarriesThemFromAX3() {
-        #expect(TourPickLayout.showsNames(.accessibility2))
-        #expect(!TourPickLayout.showsNames(.accessibility3))
-        #expect(!TourPickLayout.showsNames(.accessibility5))
-        #expect(TourPickLayout.showsNames(.large, tileWidth: 105), "Closed portrait tiles keep their names")
-        #expect(!TourPickLayout.showsNames(.large, tileWidth: 58), "a 58 pt Closed landscape tile lets the art carry the name")
+    @Test func tileNamesShowOnEveryTileAtLeast80PtWide() {
+        #expect(TourPickLayout.showsNames(tileWidth: 105), "Closed portrait tiles keep their names, at every text size (Iris, 25 Dec)")
+        #expect(TourPickLayout.showsNames(tileWidth: 80))
+        #expect(!TourPickLayout.showsNames(tileWidth: 58), "a 58 pt Closed landscape tile lets the art carry the name")
     }
 
     @Test func tilesNeverGetNarrowerThanATapTarget() {

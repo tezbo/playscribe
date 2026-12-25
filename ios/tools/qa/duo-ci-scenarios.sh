@@ -546,6 +546,25 @@ beta7) # bug-195/196/197 (beta 6): GTA VI News (no headlines: honest line, tab k
   launch -qaRoute gamepage/efootball-2024; sleep 10; fold 90 landscape-left; sleep 6; snap beta7 5-efootball2024-book
   fold 180 landscape-left; sleep 6; snap beta7 6-efootball2024-open
   ;;
+reel) # s-11b (Iris, 24 Dec): the world reel on the Tabletop comeback stage: std and AX5, light and dark, one frame mid-crossfade
+  # (-qaMotionTime 6.6: still 1 at 50% over still 0), one still under Reduce Motion; Closed and Book unchanged (no reel outside Tabletop).
+  # First a Closed launch with the app's process checked, so a fold failure says whether the app was running (two fold failures at 9dc577b).
+  launch -qaRoute comeback/dawnwalker/bug; sleep 5; snap reel 0-closed-first
+  xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -i playscribe | sed "s/^/reel app: /" | head -2 || true
+  sim-use ui --device "$UDID" 2>/dev/null | head -5 | sed "s/^/reel ui: /"
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
+    for ap in light dark; do
+      launch -qaRoute comeback/dawnwalker/bug -qaAppearance $ap -qaMotionTime 2; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 6
+      snap reel 1-tabletop-$tag-$ap-hold
+    done
+  done
+  xcrun simctl ui "$UDID" content_size large
+  launch -qaRoute comeback/dawnwalker/bug -qaMotionTime 6.6; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 6; snap reel 2-tabletop-std-midfade
+  launch -qaRoute comeback/dawnwalker/bug -qaReduceMotion YES; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 8; snap reel 3-tabletop-std-reducemotion
+  launch -qaRoute comeback/dawnwalker/bug; sleep 4; snap reel 4-closed-std
+  launch -qaRoute comeback/dawnwalker/bug; fold 90 landscape-left; sleep 4; snap reel 5-book-std
+  fold 0 portrait ;;
 newstabletop) # bug-220 (Iris 25 Dec): Tabletop News in the lower panel, the stage keeps the newest story (hidden from VoiceOver). Quiet
   # game with the series block and a busy game, std and AX5, light: at rest, scrolled to the last story, and (std) Show all expanded.
   for size in large accessibility-extra-extra-extra-large; do
@@ -567,6 +586,35 @@ newstabletop) # bug-220 (Iris 25 Dec): Tabletop News in the lower panel, the sta
   echo "newstabletop showall after tap: $(sim-use ui --device "$UDID" 2>/dev/null | grep -cE 'Sample series story') series rows"
   snap newstabletop 3-series-std-showall
   fold 0 portrait
+  ;;
+newslead) # s-news-rich-01/02 (Iris's design 24 Dec): a game's News as usual (route /busy: 20 stories, the newest a day old) leads with the
+  # lead card, every other row with its game's picture; the News tab on the live feed. Fold poses first, the cover display last.
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
+    launch -qaRoute news-quiet/dawnwalker/busy; fold 90 landscape-left; sleep 5; snap newslead 3-book-$tag
+    fold 180 landscape-left; sleep 5; snap newslead 4-open-$tag
+    fold 180 portrait; sleep 5; snap newslead 5-openportrait-$tag
+    launch -qaRoute news-quiet/dawnwalker/busy; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 6; snap newslead 6-tabletop-$tag
+    scroll_end 335,880 335,560 newslead-$tag; snap newslead 6-tabletop-$tag-end
+  done
+  xcrun simctl ui "$UDID" content_size large
+  launch -qaRoute news; fold 90 landscape-left; sleep 10; snap newslead 7-tab-book-std
+  fold 0 portrait
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
+    launch -qaRoute news-quiet/dawnwalker/busy; sleep 6; snap newslead 1-closed-$tag
+  done
+  xcrun simctl ui "$UDID" content_size large
+  launch -qaRoute news-quiet/dawnwalker/busy -qaAppearance dark; sleep 6; snap newslead 2-closed-std-dark
+  launch -qaRoute news; sleep 10; snap newslead 8-tab-closed-std
+  launch -qaRoute news -qaAppearance dark; sleep 10; snap newslead 9-tab-closed-std-dark
+  ;;
+newsleadreel) # s-news-rich-02 lead reel (Iris 25 Dec): only the lead's picture moves (#1084's reel over up to 3 pool pictures). Closed std:
+  # mid-crossfade (-qaMotionTime 6.6), at rest (t 2), and under Reduce Motion (the lead's own picture, still); dark mid-crossfade.
+  launch -qaRoute news-quiet/dawnwalker/busy -qaMotionTime 2; sleep 6; snap newsleadreel 1-closed-std-hold
+  launch -qaRoute news-quiet/dawnwalker/busy -qaMotionTime 6.6; sleep 6; snap newsleadreel 2-closed-std-midfade
+  launch -qaRoute news-quiet/dawnwalker/busy -qaMotionTime 6.6 -qaAppearance dark; sleep 6; snap newsleadreel 3-closed-std-dark-midfade
+  launch -qaRoute news-quiet/dawnwalker/busy -qaReduceMotion YES; sleep 6; snap newsleadreel 4-closed-std-reducemotion
   ;;
 newsquiet) # s-news-quiet-01/04/05 (Iris's design 24 Dec): a quiet game's News (the dated line, "Older stories", 10 rows) and a never-covered
   # game ("No stories about <Game> found yet."), no network, in all six poses at std and AX5 (quiet), light, plus dark std.
