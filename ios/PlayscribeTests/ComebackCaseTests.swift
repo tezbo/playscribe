@@ -109,4 +109,20 @@ struct ComebackCaseTests {
         let s = ComebackSummary(releases: [r], since: Date.now.addingTimeInterval(-86_400))
         #expect(s.fixedCount == 3 && s.newCount == 3)
     }
+
+    @Test("bug-214 (R-7): an update that arrives after the break page opened is counted on it")
+    func lateHistoryReachesTheOpenPage() throws {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "comeback-late-\(UUID().uuidString).json"))
+        m.resetDemo()
+        let id = "dawnwalker"
+        m.setStatus(id, .owned)
+        m.setPlayStatus(id, .onBreak(reason: .stuck, since: PlayStatus.openEnded))
+        m.openGame(id, chapter: .updates)
+        m.openComeback(id)
+        let before = try #require(m.comebackPage?.summary.updates.count)
+        let late = m.simulatedRelease(gameID: id, kind: .major, arrives: .now.addingTimeInterval(-3_600))
+        m.gameReleases[id] = (m.gameReleases[id] ?? []) + [late]
+        #expect(m.comebackPage?.summary.updates.count == before + 1, "the page re-counts when the history lands")
+        #expect(m.comebackPage?.summary.since == PlayStatus.openEnded, "the same break, not a new one")
+    }
 }

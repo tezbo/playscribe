@@ -590,7 +590,7 @@ final class AppModel {
     }
 
     /// Full per-game histories (games/<id>.json), keyed by the app's game id.
-    var gameReleases: [String: [Release]] = [:] { didSet { rebuildMerged() } }
+    var gameReleases: [String: [Release]] = [:] { didSet { rebuildMerged(); refreshComebackPage() } }
     @ObservationIgnored var historyStamps: [String: String] = [:]
     /// The games the feed's index.json lists (the tracked set); nil until an index has been seen, from the cache or the network.
     var feedIndexGames: [FeedClient.Index.Game]?
@@ -815,6 +815,17 @@ final class AppModel {
     var comebackPage: ComebackContent?
 
     func closeComeback() { nav.comebackOpen = nil; comebackPage = nil }
+
+    /// bug-214 parity: the page is a snapshot, so a game's history arriving after it opened (a slow first launch) never reached it:
+    /// one update counted where three are held. A late history re-counts the open page from the same break (its day and kind, never
+    /// the play status, which "I’m playing again" may have changed); a page whose count is unchanged is left alone.
+    func refreshComebackPage() {
+        guard var c = comebackPage, nav.comebackOpen == true, let gameID = nav.gameID else { return }
+        let s = ComebackSummary(releases: releases(gameID), since: c.summary.since, finished: c.summary.finished)
+        guard s.updates != c.summary.updates, !s.isEmpty, !s.finished || s.addsSomething else { return }
+        c.summary = s
+        comebackPage = c
+    }
 
     /// "I’m playing again" (was "Jump back in"): the game is Playing again; the page offers Undo (bug-173).
     func comebackJumpBackIn(_ gameID: String) { setPlayStatus(gameID, .playing) }
@@ -1781,7 +1792,7 @@ final class AppModel {
                     await refreshHistories([gameID], reuseRecentIndex: true)
                     qaComebackNote = "held \(liveCount()) live PS5 updates after history load, held at launch \(launchCount)"
                     Self.qaLog("comeback route: \(gameID) \(qaComebackNote)")
-                    applyStatus(sinceDate())
+                    applyStatus(sinceDate()); if nav.comebackOpen == true { openComeback(gameID) }
                     var last = liveCount()
                     for _ in 0..<24 {
                         try? await Task.sleep(for: .milliseconds(500))
@@ -1789,7 +1800,7 @@ final class AppModel {
                         if n != last {
                             last = n
                             Self.qaLog("comeback route: \(gameID) live PS5 updates now \(n); since re-measured")
-                            applyStatus(sinceDate())
+                            applyStatus(sinceDate()); if nav.comebackOpen == true { openComeback(gameID) }
                         }
                     }
                 }
