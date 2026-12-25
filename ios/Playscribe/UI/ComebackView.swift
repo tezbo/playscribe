@@ -42,13 +42,13 @@ struct ComebackView: View {
     var body: some View {
         Group {
             if duo.oneColumn {
-                scroll { stage; brings; reasonOnly; changed; gallery; world; if pins { secondaryActions } else { actions } }
+                scroll { stage; brings; changed; gallery; world; if pins { secondaryActions } else { actions } }
                     .safeAreaInset(edge: .bottom, spacing: 0) { if pins { pinnedActions } }
             } else if duo.pose == .book {
                 // bug-173 (Iris): the left page carries the case to return (stage, what it brings, what changed), so it is never half
                 // empty; the right page the gallery, the world and the actions, its primary action pinned in view at std.
                 SplitArrangement {
-                    scroll { stage; brings; reasonOnly; changed }
+                    scroll { stage; brings; changed }
                 } secondary: {
                     scroll { gallery; world; if pins { secondaryActions } else { actions } }
                         .safeAreaInset(edge: .bottom, spacing: 0) { if pins { pinnedActions } }
@@ -61,7 +61,7 @@ struct ComebackView: View {
                         .environment(\.viewOnlyStage, true)
                         .auditActive(false)
                 } secondary: {
-                    scroll { brings; reasonOnly; changed; gallery; world; if pins { secondaryActions } else { actions } }
+                    scroll { countAndReason; brings; changed; gallery; world; if pins { secondaryActions } else { actions } }
                         .safeAreaInset(edge: .bottom, spacing: 0) { if pins { pinnedActions } }
                         // The rail stands over the lower half's trailing edge (9ef6352 stills: lines and the bar ran under it).
                         .padding(.trailing, railWidth)
@@ -72,6 +72,15 @@ struct ComebackView: View {
         // A container, so the page's id does not replace its controls' own (Closed's pinned "See what’s new" read comebackPage, b4d36ad).
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("comebackPage")
+        #if INTERNAL
+        // QA: what the route measured, so a Duo run's screen text proves the count (bug-214 parity).
+        .overlay(alignment: .bottom) {
+            if !model.qaComebackNote.isEmpty {
+                Text(model.qaComebackNote).font(.system(size: 1)).opacity(0.01).frame(width: 1, height: 1)
+                    .accessibilityIdentifier("comebackQA")
+            }
+        }
+        #endif
         // The game's details (trailers for the Gallery, facts for the world) load with the page, so a section that needs them can show.
         .task(id: gameID) { if let id = model.game(gameID)?.igdbID { await GameInfoStore.shared.load(igdbID: id) } }
         // bug-173 (Jun: the Back control had no label; Iris): VoiceOver names where Back goes, as the game page's Back does.
@@ -118,7 +127,9 @@ struct ComebackView: View {
         .accessibilityElement(children: .contain)
     }
 
-    private var stageText: some View {
+    private var stageText: some View { stageText(withCount: true) }
+
+    private func stageText(withCount: Bool) -> some View {
             // Capped at AX3 (Iris): at AX5 the eyebrow, name and count filled the whole first screen.
             VStack(alignment: .leading, spacing: 6) {
                 Text(content.summary.eyebrow)
@@ -127,12 +138,24 @@ struct ComebackView: View {
                 WholeWordText(text: model.game(gameID)?.name ?? "", font: PlayscribeFont.title, lines: 3, color: PlayscribeRole.textPrimary)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("comebackName")
-                Text(content.summary.countLine(lead: content.lead))
-                    .font(PlayscribeFont.headline)
-                    .foregroundStyle(PlayscribeRole.textPrimary)
-                    .accessibilityIdentifier("comebackCount")
+                // bug-214 (Iris): what we heard sits directly under the count line, above everything else, in every pose.
+                if withCount { countAndReason }
             }
             .dynamicTypeSize(...DynamicTypeSize.accessibility3)
+    }
+
+    /// The count line and the reason line under it. Tabletop's stage cannot scroll, so there they are the first rows of the lower
+    /// half, wrapping whole (Iris, R-7, G-4).
+    private var countAndReason: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(content.summary.countLine(lead: content.lead))
+                .font(PlayscribeFont.headline)
+                .foregroundStyle(PlayscribeRole.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("comebackCount")
+            reasonOnly
+        }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
     }
 
     /// Tabletop's upper half: the art runs full bleed to the top edge, behind the status bar (Iris, as the game page's Tabletop stage),
@@ -147,7 +170,7 @@ struct ComebackView: View {
                 .clipped()
                 .ignoresSafeArea(.container, edges: .top)
                 .accessibilityHidden(true)
-            stageText.padding(.horizontal, 20).padding(.vertical, 12)
+            stageText(withCount: false).padding(.horizontal, 20).padding(.vertical, 12)
         }
     }
 
@@ -173,6 +196,7 @@ struct ComebackView: View {
                 ForEach(items, id: \.releaseID) { b in
                     VStack(alignment: .leading, spacing: 6) {
                         Text(b.caption).font(PlayscribeFont.caption.weight(.semibold)).foregroundStyle(PlayscribeRole.textSecondary)
+                        if let n = b.note { Text(n).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary) }
                         if let h = b.headline {
                             Text(h).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -319,7 +343,7 @@ struct ComebackView: View {
     /// Only the primary action pins at std (Iris, #993; bug-173: and on Book's right page it shows without scrolling): the rest ends
     /// the scroll, as at AX sizes.
     private var pinnedActions: some View {
-        primaryAction
+        decisionButtons
             .padding(.horizontal, 20)
             .padding(.vertical, 8)
             .frame(maxWidth: GamePageColumn.readingWidth + 40)
@@ -329,8 +353,60 @@ struct ComebackView: View {
 
     private var actions: some View {
         VStack(alignment: .leading, spacing: 8) {
-            primaryAction
+            decisionButtons
             secondaryActions
+        }
+    }
+
+    /// bug-214 (Iris): the two choices that matter side by side, "See what’s new" filled, first and on the leading side, "I’m playing
+    /// again" bordered at the same 44 pt and never filled. Both are always visible; at AX3 and above, or when they do not fit on one
+    /// line, they stack with "See what’s new" on top. VoiceOver reads them in that order.
+    @ViewBuilder private var decisionButtons: some View {
+        if typeSize.isAccessibilitySize {
+            VStack(spacing: 8) { primaryAction; playingAgainControl }
+        } else {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) { primaryAction; playingAgainControl }
+                VStack(spacing: 8) { primaryAction; playingAgainControl }
+            }
+        }
+    }
+
+    /// "I’m playing again", bordered; once tapped, the confirmation with its Undo in the same place (a tap is not a return, Jun).
+    @ViewBuilder private var playingAgainControl: some View {
+        if backIn {
+            HStack(spacing: 12) {
+                Text(Self.markedPlaying).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("comebackBackIn")
+                Button(Self.undo) {
+                    if let before { model.setPlayStatus(gameID, before) }
+                    backIn = false
+                    AccessibilityNotification.Announcement("Not marked as playing").post()
+                }
+                .font(PlayscribeFont.subheadline.weight(.semibold))
+                .foregroundStyle(PlayscribeRole.action)
+                .frame(minHeight: 44)
+                .hitTarget()
+                .tappableFrame()
+                .accessibilityIdentifier("comebackUndo")
+            }
+            .frame(maxWidth: .infinity, minHeight: 44)
+        } else {
+            Button {
+                before = model.playStatus(gameID)
+                onJumpBackIn()
+                backIn = true
+                AccessibilityNotification.Announcement(Self.markedPlaying).post()
+            } label: {
+                Text(Self.playingAgain).frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .buttonStyle(.bordered).buttonBorderShape(.roundedRectangle(radius: 14))
+            .controlBorder(.outlinedButton, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .foregroundStyle(PlayscribeRole.action)
+            .hitTarget()
+            .tappableFrame()
+            .accessibilityIdentifier("comebackPlayingAgain")
         }
     }
 
@@ -354,38 +430,6 @@ struct ComebackView: View {
 
     private var secondaryActions: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if backIn {
-                // Said, with a way back: a tap is not a return (Jun), so it can be taken back at once.
-                HStack(spacing: 12) {
-                    Text(Self.markedPlaying).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityIdentifier("comebackBackIn")
-                    Button(Self.undo) {
-                        if let before { model.setPlayStatus(gameID, before) }
-                        backIn = false
-                        AccessibilityNotification.Announcement("Not marked as playing").post()
-                    }
-                    .font(PlayscribeFont.subheadline.weight(.semibold))
-                    .foregroundStyle(PlayscribeRole.action)
-                    .frame(minHeight: 44)
-                    .hitTarget()
-                    .tappableFrame()
-                    .accessibilityIdentifier("comebackUndo")
-                }
-            } else {
-                Button(Self.playingAgain) {
-                    before = model.playStatus(gameID)
-                    onJumpBackIn()
-                    backIn = true
-                    AccessibilityNotification.Announcement(Self.markedPlaying).post()
-                }
-                .font(PlayscribeFont.headline)
-                .foregroundStyle(PlayscribeRole.action)
-                .frame(minHeight: 44)
-                .hitTarget()
-                .tappableFrame()
-                .accessibilityIdentifier("comebackPlayingAgain")
-            }
             if let reminded {
                 Text(reminded).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .accessibilityIdentifier("comebackReminded")

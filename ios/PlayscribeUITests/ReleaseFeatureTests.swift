@@ -202,8 +202,9 @@ final class ReleaseFeatureTests: XCTestCase {
         let tree = XCTAttachment(string: app.debugDescription); tree.name = "tabletop-stage-hierarchy.txt"; tree.lifetime = .keepAlways; add(tree)
     }
 
-    /// Iris (7 Nov, signing #393): in Tabletop the News headlines and the Gallery empty-state links are text in the stage's
-    /// accessibility tree, and none of them is an action: no button, no link trait.
+    /// Iris (7 Nov, signing #393; bug-220, 25 Dec): in Tabletop the News section is in the lower panel, where its headlines open as
+    /// in every other pose; nothing above the fold (the view-only stage) is a News button or link (G-4). The Gallery empty-state
+    /// links are text.
     func testTabletopNewsAndLinksAreReadableText() throws {
         launch("chapter/dawnwalker/news")
         guard inTabletop else { throw XCTSkip("the stage is a Tabletop surface") }
@@ -211,10 +212,11 @@ final class ReleaseFeatureTests: XCTestCase {
         let row = any.matching(NSPredicate(format: "label CONTAINS ', Official' OR label CONTAINS ', Reported' OR label BEGINSWITH 'No stories about' OR label BEGINSWITH 'Nothing new about' OR label BEGINSWITH 'Loading news'")).firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 10), "News (headline row, or its empty or loading copy) is in the tree")
         XCTAssertFalse(row.label.isEmpty)
-        XCTAssertNotEqual(row.elementType, .button, "a News headline is text, not a button, in Tabletop")
-        XCTAssertNotEqual(row.elementType, .link, "a News headline is text, not a link, in Tabletop")
-        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label CONTAINS ', Official'")).count, 0, "no News headline is exposed as a button")
-        XCTAssertEqual(app.links.matching(NSPredicate(format: "label CONTAINS ', Official'")).count, 0, "no News headline is exposed as a link")
+        let newsFold = app.frame.midY
+        let headline = NSPredicate(format: "label CONTAINS ', Official' OR label CONTAINS ', Reported'")
+        let raisedNews = (app.buttons.matching(headline).allElementsBoundByIndex + app.links.matching(headline).allElementsBoundByIndex)
+            .filter { $0.exists && $0.frame.maxY > 0 && $0.frame.minY < newsFold }
+        XCTAssertTrue(raisedNews.isEmpty, "no News headline button or link above the fold in Tabletop: \(raisedNews.map { "\($0.label) \($0.frame)" })")
         let newsTree = XCTAttachment(string: app.debugDescription); newsTree.name = "tabletop-news-hierarchy.txt"; newsTree.lifetime = .keepAlways; add(newsTree)
 
         // The Gallery empty state (Astro Bot and Ghost of Yotei have no art or videos): plain text, and no trailer search (0.6.0).
