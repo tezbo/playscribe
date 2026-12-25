@@ -485,6 +485,7 @@ private struct CrashTestSection: View {
 /// TestFlight beta only (ReadingCamera): the switch that keeps a small camera preview running so the outer cover can show while
 /// reading. Asks for camera access when first turned on.
 private struct ReadingCameraSection: View {
+    @Environment(AppModel.self) private var model
     @AppStorage(ReadingCamera.key) private var switchOn = false
     @AppStorage(ReadingCamera.visibleKey) private var visible = false
 
@@ -494,6 +495,8 @@ private struct ReadingCameraSection: View {
                 .frame(minHeight: 52)
                 .accessibilityIdentifier("readingCamera")
                 .onChange(of: switchOn) { _, on in
+                    // s-tour-b-05: the first switch-on shows the notice; the switch stays off until "Turn on the outer cover".
+                    if on && !model.outerNoticeAccepted { switchOn = false; model.outerNotice = .settings; return }
                     // The session asks for access itself and starts once it is granted; a refusal turns the switch back off.
                     guard on, AVCaptureDevice.authorizationStatus(for: .video) != .authorized else { return }
                     Task {
@@ -508,7 +511,11 @@ private struct ReadingCameraSection: View {
         } header: {
             Text("Outer cover test (TestFlight only)")
         } footer: {
-            Text("A beta test. The camera runs while Playscribe is open, because iPhone shows the outer display only while the camera is in use. Nothing is recorded. Its preview is hidden; if the outer cover stays blank, turn on Show the camera preview. The camera light stays on and it uses more battery.")
+            // s-tour-b-05: the notice's three lines, with no buttons, under the switch.
+            VStack(alignment: .leading, spacing: 12) {
+                OuterCoverNoticeText(heading: false)
+                Text("A beta test. The camera runs while Playscribe is open, because iPhone shows the outer display only while the camera is in use. Nothing is recorded. Its preview is hidden; if the outer cover stays blank, turn on Show the camera preview. The camera light stays on and it uses more battery.")
+            }
         }
     }
 }
