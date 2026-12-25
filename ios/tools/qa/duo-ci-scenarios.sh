@@ -1089,9 +1089,13 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     if sim-use ui --device "$UDID" 2>/dev/null | grep -q "tourWelcome"; then
       sleep 2; snap tourgate "$name-0-welcome"
       sim-use tap --label "Take the tour" --device "$UDID" >/dev/null 2>&1; sleep 4
-      # s-tour-b-01: the pick-games screen comes first; Skip for now leads on to step 1 (story 07 shoots the picker itself).
-      sim-use tap --label "Skip for now" --device "$UDID" >/dev/null 2>&1; sleep 3
     fi
+    # s-tour-b-01: Replay tour (and the welcome's Take the tour) opens on the pick-games screen; Skip for now leads on to step 1 (the picker
+    # itself is the -pick step below). Run 51797220258 (ax5 Tabletop): the old walk waited for a welcome that Replay never shows, so
+    # steps 1 to Done were all stills of the picker.
+    if sim-use ui --device "$UDID" 2>/dev/null | grep -q "tourPickSkip"; then
+      sim-use tap --label "Skip for now" --device "$UDID" >/dev/null 2>&1; sleep 4
+    else echo "FAIL tourgate $name: the pick-games screen was not on screen after Replay"; FAILED="$FAILED tourgate-$name-pick-first"; fi
     sleep 3; snap tourgate "$name-1"
     drag7 "$name-1drag"
     sim-use tap --label "Next" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-2"
@@ -1137,10 +1141,18 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     launch -qaRoute $route $TOURARGS; [ $# -gt 0 ] && { fold "$@"; sleep 3; }; uisettle; sleep 2; snap tourgate "$name"
     u=$(ls "$OUT/$SHA-tourgate-$name-"*-ui.txt 2>/dev/null | head -1)
     if [ -z "$u" ]; then echo "FAIL tourgate $name: no outline was written"; FAILED="$FAILED tourgate-$name"
-    else python3 "$(dirname "$0")/check_tour_step.py" "$u" "$name" $req || FAILED="$FAILED tourgate-$name"; fi; }
+    else python3 "$(dirname "$0")/check_tour_step.py" "$u" "$name" "$pz" $req || FAILED="$FAILED tourgate-$name"; fi
+    # SCROLLREQ: the controls that sit further down the page (the alerts card under the tip at the largest text, run 51797220258): one swipe
+    # up in the page, a second still, and the same check on those ids. Never two ways to pass: a step whose card is missing fails here.
+    if [ -n "${SCROLLREQ:-}" ]; then
+      sim-use swipe --from "200,800" --to "200,450" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap tourgate "$name-scrolled"
+      u=$(ls "$OUT/$SHA-tourgate-$name-scrolled-"*-ui.txt 2>/dev/null | head -1)
+      if [ -z "$u" ]; then echo "FAIL tourgate $name-scrolled: no outline was written"; FAILED="$FAILED tourgate-$name-scrolled"
+      else python3 "$(dirname "$0")/check_tour_step.py" "$u" "$name-scrolled" "$pz" $SCROLLREQ || FAILED="$FAILED tourgate-$name-scrolled"; fi
+    fi; }
   tourflow() { local name=$1; shift
     stepgate "$name-pick" tour/pick/selected "tourPick tourPickAdd tourPickSkip tourPickSkipTour" "$@"
-    stepgate "$name-first" tour/first "tourFirstUpdateTip tourTipGotIt tourAlertsCard tourAlertsTurnOn tourAlertsNotNow" "$@"
+    SCROLLREQ="tourAlertsCard tourAlertsTurnOn tourAlertsNotNow" stepgate "$name-first" tour/first "tourFirstUpdateTip tourTipGotIt" "$@"
     case "$name" in
       *-closed-*) stepgate "$name-posetip" tour/pose/prompt "poseTip-bookPrompt poseTipButton" "$@" ;;
       *-book) stepgate "$name-posetip" tour/pose/book "poseTip-book poseTipButton" "$@" ;;
