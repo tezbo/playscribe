@@ -110,6 +110,40 @@ export const isAboutLongerName = (game: Record<string, any>, title: string, name
   return names.some((n) => n.length > phrase.length && n.includes(phrase) && t.includes(n))
 }
 
+/**
+ * bug-216 (Jun, beta 8: Hades II got a Zelda story): a press headline that only mentions the game in passing is not news about it.
+ * Two patterns, both with the name past the opening words of the headline: the name sits right after a comparison ("the best farming
+ * simulator since Stardew Valley", "looks like Minecraft"), or it describes a person ("Hades 2 director is optimistic", "says former
+ * Destiny 2 dev"; a plural or a verb like explains keeps the story: "Witcher 3 dev explains the remaster" is about the game). A headline that opens with the game's name is never a passing mention.
+ */
+const PASSING_BEFORE = /\b(since|like|than|unlike|inspired by|vs|versus|compared to|similar to|clone of|rivals?)\s*(the)?\s*$/
+const ROLE_AFTER = /^(lead|director|creator|developer|designer|artist|composer|dev|studio|boss|founder|ceo|animator|writer|veteran)(\s+(says?|said|is|are|was|thinks|believes|predicts|criticizes|calls)\b|\s*$)/
+export const isPassingMention = (game: Record<string, any>, title: string) => {
+  const reg = registry.games[game.id]
+  const t = norm(title)
+  const hits = [game.name, ...(reg?.aliases ?? [])]
+    .map(norm)
+    .filter((n) => n.trim().length >= 3 && t.includes(n))
+    .map((n) => ({ n, k: t.indexOf(n) }))
+    .sort((a, b) => a.k - b.k)
+  const first = hits[0]
+  if (!first || first.k <= 3) return false
+  const before = t.slice(0, first.k)
+  const after = t.slice(first.k + first.n.length).trim()
+  return PASSING_BEFORE.test(before) || ROLE_AFTER.test(after)
+}
+
+/** Removes press news rows whose headline only mentions the game in passing (bug-216). */
+export const pruneMentionedNews = (db: DB) => {
+  const press = Object.entries(newsSources.sources as Record<string, { newsOnly?: boolean }>).filter(([, v]) => v.newsOnly).map(([id]) => id)
+  if (!press.length) return []
+  const rows = db.prepare(`SELECT n.game_id AS gameId, n.url, n.title, g.name FROM news n JOIN games g ON g.id = n.game_id WHERE n.source_id IN (${press.map(() => '?').join(',')})`).all(...press) as { gameId: string; url: string; title: string; name: string }[]
+  const del = db.prepare('DELETE FROM news WHERE game_id = ? AND url = ?')
+  const gone = rows.filter((r) => isPassingMention({ id: r.gameId, name: r.name }, r.title))
+  for (const r of gone) del.run(r.gameId, r.url)
+  return gone
+}
+
 /** Removes press news rows (not Steam, not a studio feed) whose headline names a longer known game than the one it is filed under. */
 export const pruneMisfiledNews = (db: DB) => {
   const names = namesAllGames(db)
@@ -631,7 +665,7 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
       const newsOnly = (newsSources.sources as Record<string, { newsOnly?: boolean }>)[s.id]?.newsOnly === true
       if (s.id in newsSources.sources && (!looksLikePatch(post.title) || newsOnly)) {
         tx(deps.db, () => {
-          for (const g of pressNewsGames.filter((g) => matchesPost(g, post) && !isAboutLongerName(g, post.title, allNames))) addNewsUnlessPromo(deps, summary, g.id, post)
+          for (const g of pressNewsGames.filter((g) => matchesPost(g, post) && !isAboutLongerName(g, post.title, allNames) && !isPassingMention(g, post.title))) addNewsUnlessPromo(deps, summary, g.id, post)
           store.markSeen(deps.db, s.id, post.postId, null)
         })
         continue
@@ -688,6 +722,9 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
   // bug-213: press headlines stored under the shorter-named game before the longest-name rule (Control / CONTROL Resonant) leave it.
   const misfiled = pruneMisfiledNews(deps.db)
   if (misfiled.length) deps.log?.(`ingest: removed ${misfiled.length} press headlines filed under a game with a shorter name than the one they name`)
+  // bug-216: and the ones that only mention the game in passing (a comparison, a person) leave too.
+  const mentioned = pruneMentionedNews(deps.db)
+  if (mentioned.length) deps.log?.(`ingest: removed ${mentioned.length} press headlines that only mention the game in passing`)
   lap('pruneNews')
   for (const r of pruned) deps.log?.(`news hidden (promo, pruned) ${r.gameId}: ${r.title}`)
   deps.log?.(`ingest: news hidden (promo) ${summary.newsHidden ?? 0} new, ${pruned.length} pruned`)

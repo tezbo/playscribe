@@ -177,6 +177,50 @@ struct RetryLine: View {
     }
 }
 
+extension NewsStore {
+    /// The game's quiet state once its news is known; `.normal` while loading or failed with nothing cached.
+    func quiet(_ gameID: String) -> NewsQuiet.State {
+        guard loaded.contains(gameID) || items[gameID] != nil, !failed.contains(gameID) || items[gameID] != nil else { return .normal }
+        return NewsQuiet.state(items: items[gameID] ?? [], newestAt: newestAt[gameID])
+    }
+}
+
+/// The quiet or never-covered line (s-news-quiet-01): one element, first in order; whole words, the date never split.
+struct NewsQuietLine: View {
+    var gameID: String
+    var padded: Bool
+    @Environment(AppModel.self) private var model
+    private var store: NewsStore { .shared }
+
+    var body: some View {
+        if store.loaded.contains(gameID) || store.items[gameID] != nil,
+           let line = NewsQuiet.line(store.quiet(gameID), game: model.gameDisplayName(gameID)) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(line).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(NewsQuiet.looksLine).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, padded ? 20 : 4)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("newsQuietLine")
+        }
+    }
+}
+
+/// Tabletop's lower panel: the whole News section, first in its scroll under the section bar (bug-220; the quiet line first,
+/// Iris on #1102). The stage above the fold is view only and cannot scroll, so it keeps only the newest story; here every story,
+/// the series block and Older stories can be reached, and opened, at any text size.
+struct NewsPanelRows: View {
+    @Environment(AppModel.self) private var model
+    var gameID: String
+
+    var body: some View {
+        if model.section(gameID) == .news { NewsChapter(gameID: gameID, placement: .panel) }
+    }
+}
+
 struct NewsChapter: View {
     var gameID: String
     @Environment(AppModel.self) private var model
@@ -185,18 +229,40 @@ struct NewsChapter: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     private var store: NewsStore { .shared }
     @State private var seriesExpanded = false
+    /// bug-220: where this copy of News sits. In Tabletop the stage can't scroll, so stories past the fold were lost: the stage
+    /// keeps only the newest story, view only, and the lower panel (`.panel`) carries the whole section, which can be touched.
+    var placement: Placement = .page
 
-    private var quiet: NewsQuiet.State {
-        guard store.loaded.contains(gameID) || store.items[gameID] != nil, !store.failed.contains(gameID) || store.items[gameID] != nil else { return .normal }
-        return NewsQuiet.state(items: store.items[gameID] ?? [], newestAt: store.newestAt[gameID])
-    }
+    enum Placement { case page, panel }
+
+    private var quiet: NewsQuiet.State { store.quiet(gameID) }
+    /// The Tabletop stage: view only, the newest story alone (the panel below has the rest).
+    private var onStage: Bool { duo.pose == .tabletop && placement == .page }
 
     var body: some View {
         let list = store.items[gameID] ?? []
         VStack(alignment: .leading, spacing: 12) {
+            if onStage {
+                // Plain stage text, hidden from VoiceOver: the panel below reads every story once, where it can be tapped (Iris, bug-220).
+                // s-news-rich-02: the lead card takes the stage spot while News is not quiet, else the newest story.
+                let shown = Array(list.prefix(NewsQuiet.cap(quiet)))
+                if quiet == .normal, let lead = NewsLead.pick(shown) {
+                    NewsLeadCard(gameID: gameID, item: lead, touchable: false).accessibilityHidden(true)
+                } else if let first = list.first {
+                    storyRow(first, game: nil, pictureGame: gameID).accessibilityHidden(true)
+                }
+            } else {
+                full(list)
+            }
+        }
+        .task(id: gameID) { await store.load(gameID: gameID, igdbID: model.game(gameID)?.igdbID) }
+        .onChange(of: gameID) { seriesExpanded = false }
+    }
+
+    @ViewBuilder private func full(_ list: [NewsItem]) -> some View {
             if list.isEmpty {
                 if store.failed.contains(gameID) {
-                    RetryLine(text: NewsStore.failureText(store.failure(gameID)), touchable: duo.pose != .tabletop) {
+                    RetryLine(text: NewsStore.failureText(store.failure(gameID)), touchable: true) {
                         Task { await store.load(gameID: gameID, igdbID: model.game(gameID)?.igdbID) }
                     }
                 } else if !store.loaded.contains(gameID) {
@@ -208,18 +274,8 @@ struct NewsChapter: View {
                     .accessibilityElement(children: .combine)
                 }
             }
-            if store.loaded.contains(gameID) || !list.isEmpty, let line = NewsQuiet.line(quiet, game: model.gameDisplayName(gameID)) {
-                // One element, first in order (s-news-quiet-01); whole words, the date never split.
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(line).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Text(NewsQuiet.looksLine).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.vertical, list.isEmpty ? 20 : 4)
-                .accessibilityElement(children: .combine)
-                .accessibilityIdentifier("newsQuietLine")
+            if store.loaded.contains(gameID) || !list.isEmpty, NewsQuiet.line(quiet, game: model.gameDisplayName(gameID)) != nil {
+                NewsQuietLine(gameID: gameID, padded: list.isEmpty && placement == .page)
                 if let block = store.series[gameID], NewsQuiet.showsSeries(quiet, series: block) {
                     seriesBlock(block)
                 }
@@ -230,15 +286,12 @@ struct NewsChapter: View {
             // s-news-rich-02: the same lead as the News tab while News is not quiet; the quiet design stays as it is.
             let shown = Array(list.prefix(NewsQuiet.cap(quiet)))
             let lead = quiet == .normal ? NewsLead.pick(shown) : nil
-            if let lead { NewsLeadCard(gameID: gameID, item: lead, touchable: duo.pose != .tabletop, book: duo.pose == .book) }
+            if let lead { NewsLeadCard(gameID: gameID, item: lead, touchable: true, book: duo.pose == .book) }
             ForEach(shown.filter { $0.id != lead?.id }) { item in storyRow(item, game: nil, pictureGame: gameID) }
-        }
-        .task(id: gameID) { await store.load(gameID: gameID, igdbID: model.game(gameID)?.igdbID) }
-        .onChange(of: gameID) { seriesExpanded = false }
     }
 
     /// "From the <Series> series" (s-news-quiet-03): 5 rows, each leading with the game it is about, then "Show all n".
-    /// In Tabletop the stage is view only (G-4), so there is no button: the same 5 rows, read in order.
+    /// In Tabletop the block is in the lower panel (bug-220), where Show all can be touched.
     @ViewBuilder private func seriesBlock(_ block: NewsSeries) -> some View {
         let shown = NewsQuiet.seriesRows(block, expanded: seriesExpanded)
         SectionHeader(title: NewsQuiet.seriesHeading(block.name)).padding(.top, 12).accessibilityIdentifier("newsSeriesHeading")
@@ -246,7 +299,7 @@ struct NewsChapter: View {
             let name = row.gameId.map { model.gameDisplayName($0) }.flatMap { $0.isEmpty ? nil : $0 } ?? row.gameName
             storyRow(row.story, game: name, pictureGame: row.gameId)
         }
-        if let n = shown.more, duo.pose != .tabletop {
+        if let n = shown.more {
             Button(NewsQuiet.showAll(n)) { seriesExpanded = true }
                 .font(PlayscribeFont.subheadline.weight(.semibold))
                 .hitTarget()
@@ -278,7 +331,7 @@ struct NewsChapter: View {
         }
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .contentShape(Rectangle())
-        if duo.pose == .tabletop {
+        if onStage {
             // View only means no touch, never hidden from VoiceOver (Iris, 7 Nov): the headline is read as text, in order,
             // and is not a link here (no Button, no link trait, no hint), so there is no action to activate.
             row.accessibilityElement(children: .combine)
