@@ -46,3 +46,19 @@ Typography guard, motion guard and copy-lint (CI "typography guard"), the pose s
 2. The intro tour, Companion, World, Alerts offer and Updates tab have no UI test that names an ID. These are the 0.8 surfaces.
 3. Search and Settings have no direct `-qaRoute`.
 4. Nothing checks the "no source names, URLs or credits" rule (V-3); it is reviewed by eye. Link rows name a brand from the host (`JournalView` host table), so a check must allow that table.
+
+## 0.8 surfaces: Quinn's walkthrough checklist
+
+Proof column: "unit" = Swift unit tests (no Mac UI time), "stills" = Duo scenario stills read by a person, "none" = no automated proof yet. Open PRs (#1093, #1107, #1114) change several rows; recheck after they merge.
+
+| 0.8 surface | QA route | Should prove (IDs in `docs/ux-acceptance.md`) | Proof today |
+|---|---|---|---|
+| Intro tour: pick games, first update, alerts card, pose prompt, outer cover step, flow | `tour/pick[/selected\|/empty]`, `tour/first[/<g>]`, `tour/pose/<prompt\|book\|tabletop>`, `tour/outer[/denied]` | s-tour-b-01 to s-tour-b-06 (section 2, first-run list); N-1 for the alerts card; G-4 in Tabletop; same blocks in every pose (B-12 spirit) | unit (`IntroTourTests`, `TourPickGamesTests`, `TourGamesTests`); pose behaviour none until #1114 lands |
+| News tab and game News: lead story, rows with pictures | `news-quiet/<g>/<kind>` (kinds in `duo-ci-scenarios.sh`: busy, series), `news-error/<g>` | R-7 News bullet (s-news-rich-01/02): lead full width on the scrim, whole headline, one target, picture only from its own game; V-3 no source names | unit (`NewsLeadTests`, `NewsPicturesTests`, `NewsHeadlineCutTests`, `NewsFailureTests`); stills (`newslead`, `newsleadreel`) |
+| News quiet line, series block | `news-quiet/<g>/series`, `news-quiet/<g>` | R-7 quiet-news bullet; series block and rows | unit (`NewsQuietTests`, `SeriesSearchTests`); stills (series, busy at std and AX5) |
+| Companion: At a glance, premise, tips | `companion-tips/<g>`, `-qaCompanionFacts all\|modes` | Companion bullets under R-7; tips only when live and official on PS5 | unit (`CompanionFactsTests`, `CompanionModelTests`, `CompanionTipsTests`); no pose proof |
+| World entries (small World page) | `gamepage/<g>` then World; dawnwalker has entries | No acceptance text found for World entries or the premise line. Quinn needs one before sign: Nadia to ask Iris or Ezra to add it | unit (`WorldReelTests` is the Tabletop reel only); entries none |
+| Break page: reasons, "What this update brings" | `comeback/<g>[/bug\|/waiting\|/drifted\|/other][/major\|/hotfix\|/mixed]` | bug-173 and bug-214 bullets under section 2; reason sets which changes lead; "A year or more" counts every update | unit (`ComebackCaseTests`, `ComebackBug214Tests`, `ComebackReasonLineTests` is UI) |
+| Alerts offer | `add-game-offer[/<g>][/pill]`, `alerts`, `alerts-denied`, `keep-current` | N-1 (asked in context, never at launch), N-7 pill 8 pt above the offer, N-9 | unit (`AlertsOfferWordingTests`, `EarlyAlertsOfferTests`, `TurnOnAlertsAffordanceTests`); stills |
+
+Checks that need only Linux (this PR): the pose source guard and this doc. They need no Mac or Duo time.
