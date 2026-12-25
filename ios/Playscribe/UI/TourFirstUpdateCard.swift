@@ -7,7 +7,7 @@ enum TourFirstUpdateCopy {
     static let title = "This is the newest PS5 update."
     static let line = "What changed is below."
     /// Tabletop keeps the update's text on the stage, so the tip points up to it (spec 02, Tabletop).
-    static let tabletopLine = "The newest PS5 update is above. What changed is on the stage."
+    static let tabletopLine = "The newest PS5 update is above. What changed is below."
     static let gotIt = "Got it"
     static let announcement = "Tour. This is the newest PS5 update. What changed is below."
     static let seconds: Double = 12
@@ -76,13 +76,13 @@ struct TourFirstUpdateCard: View {
 /// s-tour-b-03: the intro tour asks about alerts once, in context, under the tip and above "What changed" (N-1 look). Only while the
 /// system has not been asked; "Not now" ends it for the whole tour.
 enum TourAlertsCopy {
-    static let headline = "Want to know first next time?"
+    static let headline = "Get alerts for new updates?"
     static func line(_ game: String) -> String { "Playscribe can alert you when \(game) updates on PS5, and again when its patch notes are added." }
     static let turnOn = "Turn on alerts"
     static let turnOnHint = "Asks for permission to send alerts"
     static let notNow = "Not now"
     static let on = "Alerts are on for your games."
-    static let denied = "Turn notifications on in Settings."
+    static let denied = "Alerts are off for Playscribe. You can turn them on in Settings."
     static let openSettings = "Open Settings"
 }
 
