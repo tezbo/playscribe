@@ -1841,8 +1841,11 @@ extension AppModel {
                 // bug-169 (Iris): no new visible text on the tile; VoiceOver hears it after the New update chip.
                 + (state.kind == .unread && notesUnreadable(row.id) ? ", \(HonestMiss.spokenUnreadable)" : "")
         case .pcOnly:
-            let lead = newestPCStory(row.id)?.lead.lowercased() ?? "out on pc"
-            return "\(row.game.name), \(lead) \(state.text), \(row.status.label.lowercased())"
+            // Ezra: VoiceOver gets the month in full, as the update row's spoken date does ("5 June 2026"), never "Jun".
+            let story = newestPCStory(row.id)
+            let lead = story?.lead.lowercased() ?? "out on pc"
+            let said = story?.day.spokenDay ?? state.text
+            return "\(row.game.name), \(lead) \(said), \(row.status.label.lowercased())"
         case .notOnPS5: return "\(row.game.name), not on PS5, \(row.status.label.lowercased())"
         case .playsOnPS5: return "\(row.game.name), plays on PS5 as the PS4 version, \(row.status.label.lowercased())"
         case .none:
