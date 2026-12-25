@@ -1812,7 +1812,8 @@ final class AppModel {
             nav.anchors["library"] = "lib-kcd2"
             if let id = data.collection.first(where: { $0.status == .wishlist })?.gameID ?? data.collection.first?.gameID { removeGame(id) }
             // `quick/undo/hold`: the Removed toast stays, so a still can show its action stacking under the text (bug-218).
-            if parts.contains("hold"), var t = toast { t.seconds = 3600; show(t) }
+            // A new token: the 6 s timer of the first toast would otherwise still clear this one.
+            if parts.contains("hold"), var t = toast { t.seconds = 3600; t.token = UUID(); show(t) }
         case "long-text": qaLongText = true
         case "plus": nav.tab = .library; nav.gameID = nil; PlusStore.shared.setQA(parts.first ?? "3")
         case "spoiler-demo": openSpoilerDemo(shown: parts.first == "shown")
@@ -2003,7 +2004,7 @@ final class AppModel {
             data.simulated.insert(release, at: 0)
             tick()   // releases() hides anything arriving after the model's clock
             // `pc-only/<game>/library` (bug-217): the Library, whose tile for the game reads "Out on PC <date>".
-            if parts.contains("library") { showLibrary() }
+            if parts.contains("library") { showLibrary(); nav.anchors["library"] = "lib-\(gameID)" }   // scrolls the grid to that tile
             else if parts.count == 2 && !old { openGame(gameID, chapter: .updates); nav.detailReleaseID = nil }
             else { openRelease(gameID: gameID, releaseID: release.id) }
         // QA (INTERNAL, bug-143): "no-notes-run/<game>[/<n>]" adds n (default 6) live PS5 updates with no notes, an hour apart, newer
