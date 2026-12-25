@@ -587,6 +587,28 @@ newstabletop) # bug-220 (Iris 25 Dec): Tabletop News in the lower panel, the sta
   snap newstabletop 3-series-std-showall
   fold 0 portrait
   ;;
+newslead) # s-news-rich-01/02 (Iris's design 24 Dec): a game's News as usual (route /busy: 20 stories, the newest a day old) leads with the
+  # lead card, every other row with its game's picture; the News tab on the live feed. Fold poses first, the cover display last.
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
+    launch -qaRoute news-quiet/dawnwalker/busy; fold 90 landscape-left; sleep 5; snap newslead 3-book-$tag
+    fold 180 landscape-left; sleep 5; snap newslead 4-open-$tag
+    fold 180 portrait; sleep 5; snap newslead 5-openportrait-$tag
+    launch -qaRoute news-quiet/dawnwalker/busy; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 6; snap newslead 6-tabletop-$tag
+    scroll_end 335,880 335,560 newslead-$tag; snap newslead 6-tabletop-$tag-end
+  done
+  xcrun simctl ui "$UDID" content_size large
+  launch -qaRoute news; fold 90 landscape-left; sleep 10; snap newslead 7-tab-book-std
+  fold 0 portrait
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
+    launch -qaRoute news-quiet/dawnwalker/busy; sleep 6; snap newslead 1-closed-$tag
+  done
+  xcrun simctl ui "$UDID" content_size large
+  launch -qaRoute news-quiet/dawnwalker/busy -qaAppearance dark; sleep 6; snap newslead 2-closed-std-dark
+  launch -qaRoute news; sleep 10; snap newslead 8-tab-closed-std
+  launch -qaRoute news -qaAppearance dark; sleep 10; snap newslead 9-tab-closed-std-dark
+  ;;
 newsquiet) # s-news-quiet-01/04/05 (Iris's design 24 Dec): a quiet game's News (the dated line, "Older stories", 10 rows) and a never-covered
   # game ("No stories about <Game> found yet."), no network, in all six poses at std and AX5 (quiet), light, plus dark std.
   # Fold poses first, the cover display last (header rule: a landscape launch on the cover leaves later folds stuck).
