@@ -184,18 +184,6 @@ struct ComebackView: View {
         }
     }
 
-    /// s-11b: the world reel when the game has 5 or more stills, else the one backdrop as before.
-    @ViewBuilder private func stageArt(_ game: CatalogGame?) -> some View {
-        let stills = WorldReel.stills(model.gallery(gameID), feed: game?.igdbID.flatMap { GameInfoStore.shared.basics[$0]?.stills })
-        if stills.count >= WorldReel.minimum {
-            WorldReelStage(gameID: gameID, stills: stills)
-        } else {
-            ArtView(asset: model.backdrop(gameID, chapter: model.section(gameID), tall: true), game: game)
-                // The game page's own fade: dark only; light keeps the art at full strength with a clean edge (Iris on #617).
-                .modifier(FadeMask())
-        }
-    }
-
     @ViewBuilder private var reasonOnly: some View {
         if let line = reasonText {
             Text(line).font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary)
