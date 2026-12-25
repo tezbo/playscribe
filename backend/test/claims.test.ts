@@ -531,3 +531,11 @@ test('bug-142: a title naming a PC-only modding tool is not a PS5 update; one jo
   for (const t of ['MW5 CLANS MODDING EDITOR AND GAME UPDATE', 'Custom Campaign Difficulty and Modding Tools Update', 'Patch 1.2: new level, editor tweaks and fixes', 'Creator Kit patch notes now on PS5', 'Update 1.4 for PC, PS5 and Xbox: Level Editor', 'Hotfix 1.0.5'])
     assert.ok(!pcToolTitle(t), t)
 })
+
+test('looksLikePatch: "Release Notes" and "Changelog" titles are patches; a trailer is not', () => {
+  assert.ok(looksLikePatch('Fallout 76: World Pets Release Notes'))
+  assert.ok(looksLikePatch('Sea of Thieves Release Notes – 3.10.0'))
+  assert.ok(looksLikePatch('1.17.127 Changelog'))
+  assert.ok(!looksLikePatch('Release trailer, changelog... everything you need to wait for tomorrow!'))
+  assert.ok(!looksLikePatch('Fallout Shelter: The Experiment Trailer'))
+})

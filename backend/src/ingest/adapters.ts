@@ -11,8 +11,9 @@ import { isNewsOnlyTitle, isTestBuildPost, pcTitledPost } from './claims.ts'
 // A title that opens with a version number and a separator is that version's notes (core-stale-14: Sker Ritual "1.3.1 | Bug Fixes &
 // New Modifiers", Palworld "v0.7.3: Balance adjustments and bug fixes", Dead by Daylight "10.2.0 | Mid-Chapter").
 // A "FIX 1.55" title is a fix release (Dying Light, 19 Mar 2026).
-export const PATCH_TITLE = /\b(update|patch|hot\s*-?fix|day[\s-]*one)\b|\bfix(?:es)?\s+v?\d+(?:\.\d+)+\b|^\s*v?\d+(?:\.\d+)+\s+is\s+(?:here|out|live)\b|^\s*(?:v(?:er(?:sion)?)?\.?\s*)?\d+(?:\.\d+){1,3}[a-z]?\s*(?:[|:\-\u2013\u2014]|$)/i
-const NOT_PATCH = /community update|dev(eloper)? update|roadmap|sale\b|discount|giveaway|anti-?cheat|an update (from|on)\b|patch delay|release schedule|matchmaking test|survey/i
+// "Release Notes" and "Changelog" titles count: Fallout 76 "World Pets Release Notes" (1 Dec) made no release, so its PS5 report had no notes to sit on.
+export const PATCH_TITLE = /\b(update|patch|hot\s*-?fix|day[\s-]*one|release\s+notes|change\s?log)\b|\bfix(?:es)?\s+v?\d+(?:\.\d+)+\b|^\s*v?\d+(?:\.\d+)+\s+is\s+(?:here|out|live)\b|^\s*(?:v(?:er(?:sion)?)?\.?\s*)?\d+(?:\.\d+){1,3}[a-z]?\s*(?:[|:\-\u2013\u2014]|$)/i
+const NOT_PATCH = /trailer|community update|dev(eloper)? update|roadmap|sale\b|discount|giveaway|anti-?cheat|an update (from|on)\b|patch delay|release schedule|matchmaking test|survey/i
 export const looksLikePatch = (title: string) => PATCH_TITLE.test(title) && !NOT_PATCH.test(title)
 
 // Some studios put the patch in the post and not its title (core-stale-43, 3 Dec 2026). MADiSON's "POSSESSION Mode is here, new
