@@ -3,7 +3,7 @@ import SwiftUI
 
 /// Official news headlines per game (0.5.0 item 17, PR 1): title, date, "Official", opens in the
 /// default browser. Headlines only; no source names, no article text.
-struct NewsItem: Codable, Hashable, Identifiable {
+nonisolated struct NewsItem: Codable, Hashable, Identifiable {
     var title: String
     var date: Date?
     var url: URL
