@@ -2996,3 +2996,19 @@ final class AppModel {
     /// bug-146: true while a finger is down on the pill (its button style reports the press); its timer waits meanwhile.
     @ObservationIgnored var pillTouched = false
 }
+
+extension AppModel {
+    /// bug-218 (Priya): "Popular on PS5" in Add never leads with games the feed has no PS5 updates to read (GTA VI, Roblox): they
+    /// keep their order but sort after the games that have updates. The pool is read deeper so the first `limit` slots fill.
+    func popularOnPS5(limit: Int) -> [CatalogGame] {
+        let pool = PS5Index.shared.popular(limit: limit + 40)
+        func noSource(_ g: CatalogGame) -> Bool {
+            if hasNoPatchSource(g.id) { return true }
+            guard let igdb = g.igdbID else { return false }
+            return feedIndexGames?.first { $0.igdbId == igdb }?.patchSource == false && (gameReleases[g.id] ?? []).isEmpty
+        }
+        let withUpdates = pool.filter { !noSource($0) }
+        let without = pool.filter { noSource($0) }
+        return Array((withUpdates + without).prefix(limit))
+    }
+}
