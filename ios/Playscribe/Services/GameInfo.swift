@@ -52,26 +52,17 @@ final class GameInfoStore {
     func load(igdbID: Int) async {
         let shard = igdbID % 100
         if let raw = try? Data(contentsOf: Self.cacheURL(shard)) { merge(raw) }
-        #if INTERNAL
-        QATrace.append("info \(igdbID): load, cache \(basics[igdbID] != nil), already \(loaded.contains(shard)), base \(FeedClient.baseURL != nil)")
-        #endif
         guard !loaded.contains(shard), let base = FeedClient.baseURL else { return }
         loaded.insert(shard)
         guard let (data, response) = try? await URLSession.shared.data(from: base.appending(path: "info/\(shard).json")),
               (response as? HTTPURLResponse)?.statusCode == 200 else {
             loaded.remove(shard)
             failedShards.insert(shard)
-            #if INTERNAL
-            QATrace.append("info \(igdbID): shard \(shard) fetch failed")
-            #endif
             return
         }
         failedShards.remove(shard)
         try? data.write(to: Self.cacheURL(shard), options: .atomic)
         merge(data)
-        #if INTERNAL
-        QATrace.append("info \(igdbID): fetched shard \(shard), stills \(basics[igdbID]?.stills?.count ?? -1)")
-        #endif
     }
 
     private func merge(_ raw: Data) {
