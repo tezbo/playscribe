@@ -29,6 +29,6 @@ struct PS5UnreadableTests {
         #expect(!m.feedTracksGame("flagged"))
         #expect(!m.hasNoPatchSource("indie"))
         #expect(m.feedTracksGame("indie"), "an unflagged game reads \"No PS5 updates found yet\"")
-        #expect(m.releases("flagged").count == 1, "its PC update still lists")
+        #expect(m.allReleasesMerged.contains { $0.gameID == "flagged" }, "its PC update is still held, so the PC list shows it")
     }
 }
