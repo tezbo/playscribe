@@ -26,7 +26,7 @@ struct CameraAddView: View {
                     Image(systemName: "camera.viewfinder").font(.system(size: 44)).foregroundStyle(PlayscribeRole.action)
                         .accessibilityHidden(true)
                     Text("Let Playscribe see your games").font(PlayscribeFont.headline).multilineTextAlignment(.center)
-                    Text("Playscribe reads the titles on boxes and shelf spines on your phone, then asks you which ones to add.")
+                    Text("Playscribe reads the titles on boxes and shelf spines on your device, then asks you which ones to add.")
                         .font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary).multilineTextAlignment(.center)
                     Button {
                         Task { _ = await AVCaptureDevice.requestAccess(for: .video); access = AVCaptureDevice.authorizationStatus(for: .video) }

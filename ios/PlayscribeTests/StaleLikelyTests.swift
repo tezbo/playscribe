@@ -78,7 +78,7 @@ struct StaleLikelyTests {
         #expect(row.spokenDate == "Announced 14 August 2026")
     }
 
-    @Test("The game page row and the cover chip never leave a bare date and never say PS5")
+    @Test("The game page row never leaves a bare date; the chip makes no PS5 claim")
     func rowAndChip() {
         let r = release(.assumed), later = Self.at("2026-12-18")
         let row = UpdateRowText(r, now: later)
