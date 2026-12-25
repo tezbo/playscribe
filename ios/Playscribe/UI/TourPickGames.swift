@@ -106,9 +106,15 @@ struct TourPickGames: View {
     /// Closed portrait, Open portrait and Open: one column, the button bar pinned under the grid.
     private func column(width: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            titleBlock
-            searchField
-            grid(width: width)
+            // From AX1 the title and line take most of Closed portrait, so they scroll with the grid and the tiles stay reachable
+            // (Quinn, AX5: no tile on the first screen).
+            if typeSize.isAccessibilitySize {
+                gridScroll(width: width) { VStack(alignment: .leading, spacing: 12) { titleBlock; searchField } }
+            } else {
+                titleBlock
+                searchField
+                grid(width: width)
+            }
             buttonBar
         }
         .frame(width: width)
@@ -151,18 +157,25 @@ struct TourPickGames: View {
         let m = TourPickLayout.margin
         return VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 12) {
-                titleBlock
-                if let last = picked.last {
+                titleBlock.dynamicTypeSize(...DynamicTypeSize.accessibility2)
+                // No preview at accessibility sizes: the words fill the stage, and the tile spilled over the search field below (Quinn, AX5).
+                if let last = picked.last, !typeSize.isAccessibilitySize {
                     TileCover(game: last).frame(width: 96, height: 128)
                 }
             }
             .padding(.horizontal, m).padding(.top, safe.top + m)
             .frame(width: duo.size.width, height: d.minY, alignment: .topLeading)
+            .clipped()
             .allowsHitTesting(false)
             Color.clear.frame(height: d.height)
             VStack(alignment: .leading, spacing: 12) {
-                searchField
-                grid(width: duo.size.width - 2 * m)
+                // Accessibility sizes: the search field scrolls with the tiles, so a row of tiles is on screen above the buttons.
+                if typeSize.isAccessibilitySize {
+                    gridScroll(width: duo.size.width - 2 * m) { searchField }
+                } else {
+                    searchField
+                    grid(width: duo.size.width - 2 * m)
+                }
                 buttonBar
             }
             .padding(.horizontal, m).padding(.top, m).padding(.bottom, max(safe.bottom, m))
@@ -204,11 +217,16 @@ struct TourPickGames: View {
         .controlBorder(.searchField, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
-    private func grid(width: CGFloat) -> some View {
+    private func grid(width: CGFloat) -> some View { gridScroll(width: width) { EmptyView() } }
+
+    private func gridScroll<H: View>(width: CGFloat, @ViewBuilder header: () -> H) -> some View {
         let n = columns
         let tile = TourPickLayout.tileWidth(columns: n, width: width)
         let items = Array(repeating: GridItem(.fixed(tile), spacing: TourPickLayout.gap, alignment: .top), count: n)
+        let head = header()
         return ScrollView {
+          VStack(alignment: .leading, spacing: 12) {
+            head
             if shown.isEmpty {
                 Text(searching ? TourPickCopy.noMatch(query) : TourPickCopy.offline)
                     .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
@@ -223,6 +241,7 @@ struct TourPickGames: View {
                 }
                 .padding(.bottom, TourPickLayout.fade)
             }
+          }
         }
         .scrollIndicators(.hidden)
         .scrollDismissesKeyboard(.interactively)
