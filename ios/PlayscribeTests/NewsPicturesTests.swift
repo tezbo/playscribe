@@ -61,7 +61,6 @@ import Testing
         #expect(NewsPictures.videoFrameURL("a/b") == nil)
         #expect(NewsPictures.videoFrameURL("") == nil)
     }
-<<<<<<< HEAD
 
     @Test func leadReelStartsOnItsPictureTakesTheNextTwoAndSkipsTheCover() {
         let a = NewsPictures.Picture.still(WorldReel.Still(asset: "a", url: nil, title: ""))
@@ -74,6 +73,4 @@ import Testing
         #expect(NewsPictures.reel(pool: [a, .coverBlur], first: a) == [a])
         #expect(NewsPictures.reel(pool: pool, first: .coverBlur) == [.coverBlur])
     }
-=======
->>>>>>> origin/main
 }

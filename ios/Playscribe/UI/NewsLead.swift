@@ -33,7 +33,6 @@ extension AppModel {
         if !stories.contains(where: { $0.id == story.id }) { stories.append(story) }
         return NewsPictures.assign(stories, pool: pool)[story.id] ?? .coverBlur
     }
-<<<<<<< HEAD
 
     /// The lead's reel: its own picture, then up to two more from its game's pool (s-news-rich-02).
     func newsLeadPictures(_ gameID: String, story: NewsItem) -> [NewsPictures.Picture] {
@@ -95,8 +94,6 @@ struct NewsLeadPicture: View {
             }
         }
     }
-=======
->>>>>>> origin/main
 }
 
 /// One pool picture, filling the frame the caller sets. The cover on blur is the cover over a blurred, darkened copy of itself.
@@ -155,11 +152,7 @@ struct NewsLeadCard: View {
         let name = model.gameDisplayName(gameID)
         let card = VStack(alignment: .leading, spacing: 0) {
             ZStack(alignment: .bottomLeading) {
-<<<<<<< HEAD
                 NewsLeadPicture(gameID: gameID, pictures: model.newsLeadPictures(gameID, story: item))
-=======
-                NewsPictureView(gameID: gameID, picture: model.newsPicture(gameID, story: item))
->>>>>>> origin/main
                 VStack(alignment: .leading, spacing: 0) {
                     LinearGradient(colors: [.clear, PlayscribeColor.heroGround.opacity(WorldReel.scrim)], startPoint: .top, endPoint: .bottom)
                         .frame(height: 24)
