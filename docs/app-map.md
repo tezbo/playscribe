@@ -1,6 +1,6 @@
 # App map (qa-09-app-map, first cut 25 Dec 2026)
 
-One page for testers and engineers: each surface, how a player gets there, how to put a build there fast, and what proves it works. It points at the sources instead of copying them. Element ids and traps for Jun's tool sessions stay in project memory (jun-app-map). Acceptance IDs are from `docs/ux-acceptance.md`.
+One page for testers and engineers: each surface, how a player gets there, how to put a build there fast, and what proves it works. It points at the sources instead of copying them. Element ids and traps for Jun's tool sessions stay in project memory (jun-app-map). Acceptance IDs are from `docs/ux-acceptance.md`; a dash means no matching ID found yet, not that none exists.
 
 Check News, World and the intro tour against open PRs before trusting those rows: they are changing in 0.8.
 
@@ -13,24 +13,24 @@ Four tabs (`AppTab`: library, updates, news, search) under `RootView`. A game op
 | Surface | Reach it | Fast route (`-qaRoute`) | Proof that exists | ID |
 |---|---|---|---|---|
 | Splash, front cover | Cold launch, Closed | `cover[/one\|/<game>]` | Cover stills; `ReflectionTests` | J-2 |
-| First run, intro tour | Fresh install | `first-run`, `tour/pick`, `tour/first`, `tour/pose/<p>`, `tour/outer` | Stills only; no UI test cites a tour ID | s-tour-b |
+| First run, intro tour | Fresh install | `first-run`, `tour/pick`, `tour/first`, `tour/pose/<p>`, `tour/outer` | Stills only; no UI test cites a tour ID | - |
 | Library | Tab 1 | `library/<playing\|upcoming>`, `sort/…`, `genre/…` | `PoseParityTests`, `LibraryBackScrollTests`, `HeroMarksTests` | B-3, B-12 |
-| Hero, catch-up deck | Top of Library | `one-update` … `many-updates`, `caught-up`, `long-hero/<g>` | `HeroMarksTests` | J-5 |
-| Add a game | Rail, + | `add`, `add/picked`, `add-via-search/<id>` | `AddConfirmBarTests`, `AddResultsAboveKeyboardTests` | A-1, A-9 |
+| Hero, catch-up deck | Top of Library | `one-update` … `many-updates`, `caught-up`, `long-hero/<g>` | `HeroMarksTests` | - |
+| Add a game | Rail, + | `add`, `add/picked`, `add-via-search/<id>` | `AddConfirmBarTests`, `AddResultsAboveKeyboardTests` | A-1 |
 | Alerts offer, keep current | Pinned in Library | `alerts`, `keep-current` | Unit tests only | N-1, N-9 |
-| Updates tab | Tab 2 | `two-update/updates` | `FeedRow` stills | U-1 |
+| Updates tab | Tab 2 | `two-update/updates` | stills | U-1 |
 | News tab, game News | Tab 3, game section | `news-quiet`, `news-error/<g>` | Unit tests and stills | R-7 |
-| Search | Tab 4, Tabletop search | none direct | `SearchFieldTests`, `SearchAsideTests` | S |
-| Game page | Tile, row, notification | `gamepage/<g>` | `GameOpensOnNewestTests`, `GameToGameTests`, `SectionBarTests` | G-4, R-6 |
+| Search | Tab 4, Tabletop search | none direct | `SearchFieldTests`, `SearchAsideTests` | - |
+| Game page | Tile, row, notification | `gamepage/<g>` | `GameOpensOnNewestTests`, `GameToGameTests`, `SectionBarTests` | G-4, R-7 |
 | Update page, PS5 state | Row on game page | `release/<g>/<r>`, `ps5-state/<g>/<state>` | `ReleaseFeatureTests` | V-2, V-3, V-4 |
-| Notes search | Update page | none | `PlayscribeUITests` | R-5 |
-| Companion, World | Game section | `companion-tips/<g>` | Unit tests; no pose test | R-13 |
-| Gallery, trailers, full-screen video | Game section, Closed cover | `trailer/<id>`, `video/<g>/<r>`, `video-blocked/…` | `GalleryVideoTests`, `FullScreenVideoTests`, `VideoUnavailableTests` | VB-3, R-12 |
-| Coming back | Tile of a game on a break | `comeback/<g>[/…]` | `ComebackReasonLineTests` | CM |
-| Play status | Game page | `playstatus/<g>/<s>` | `StatusMenuLiveTests` | J-6 |
+| Notes search | Update page | none | `PlayscribeUITests` (by name, no ID) | - |
+| Companion, World | Game section | `companion-tips/<g>` | Unit tests; no pose test | - |
+| Gallery, trailers, full-screen video | Game section, Closed cover | `trailer/<id>`, `video/<g>/<r>`, `video-blocked/…` | `GalleryVideoTests`, `FullScreenVideoTests`, `VideoUnavailableTests` | R-12, R-13, VB-3 |
+| Coming back | Tile of a game on a break | `comeback/<g>[/…]` | `ComebackReasonLineTests` | - |
+| Play status | Game page | `playstatus/<g>/<s>` | `StatusMenuLiveTests` | - |
 | Notifications | Push, widget | `ask-notifications`, simctl push `*.apns` | `NotificationService` unit tests | N-3, N-4 |
-| Settings, Outer display | Gear | `settings`, `settings/outer` | Stills | D-10 |
-| Share card, share link | Update page | `share-card/<g>/<r>` | Unit tests | J-21 |
+| Settings, Outer display | Gear | `settings`, `settings/outer` | Stills | - |
+| Share card, share link | Update page | `share-card/<g>/<r>` | Unit tests | - |
 
 ## Poses and what must hold in each
 
