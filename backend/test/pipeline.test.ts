@@ -1214,3 +1214,38 @@ test('a backfill reads again a press post that made no release; a normal run doe
   const row = db.prepare("SELECT p.status FROM releases r JOIN platform_releases p ON p.release_id = r.id AND p.platform = 'ps5' WHERE r.game_id = 'gt7'").get() as { status: string } | undefined
   assert.equal(row?.status, 'announced')
 })
+
+test('a crossover headline is the lead game\'s story, and "before a major update" is announced (Zenless Zone Zero and Honkai: Star Rail, 14 Dec)', async () => {
+  const { isPassingMention, pressStatusOf } = await import('../src/ingest/pipeline.ts')
+  const title = 'Honkai: Star Rail Fills Time Before Major PS5 Update with Zenless Zone Zero Crossover'
+  assert.equal(isPassingMention({ id: 'zenless-zone-zero-200551', name: 'Zenless Zone Zero' }, title), true)
+  assert.equal(isPassingMention({ id: 'honkai-star-rail', name: 'Honkai: Star Rail' }, title), false)
+  assert.equal(isPassingMention({ id: 'zenless-zone-zero-200551', name: 'Zenless Zone Zero' }, 'Zenless Zone Zero Version 2.0 Update Is Live on PS5'), false)
+  assert.equal(pressStatusOf(title, 'Both Ellen Joe and Astra Yao will headline v4.8, coming on 23rd December.'), 'announced')
+  assert.equal(pressStatusOf('Fallout 76 Even Has Pets Now, Part of New PS5 Update', 'Live now on PS5 and PS4, the World Pets update is free'), 'live')
+})
+
+// data-persona-games-sweep-08 (14 Dec crossover): a row an old rule made for the wrong game goes in a backfill; the lead game keeps its own.
+test('a backfill drops the press row of a game the headline only mentions in passing', async () => {
+  const { runIngest, seedGames } = await import('../src/ingest/pipeline.ts')
+  const store = await import('../src/store.ts')
+  const day = (d: number) => new Date(Date.now() - d * 86400e3).toISOString()
+  const at = day(11)
+  const title = 'Dawnwalker Fills Time Before Major PS5 Update with Gran Turismo 7 Crossover'
+  const url = 'https://www.pushsquare.com/news/2026/12/crossover'
+  const db = openDb(':memory:')
+  const fetchFn = fakeFetch({
+    [url]: pressArticle(title, 'Both cars will headline v4.8, coming on 23rd December.'),
+    'https://www.pushsquare.com/tags/updates': pressIndexPage([{ title, path: 'news/2026/12/crossover', date: at, tags: ['PS5', 'Updates'] }]),
+  })
+  const deps = { db, fetchFn, igdb: null }
+  await seedGames(deps)
+  const make = (gameId: string) => store.upsertRelease(db, { gameId, versionKey: `major-${at.slice(0, 10)}`, displayName: 'PS5 update', kind: 'silent', kindBasis: 'inferred', announcedAt: at, notes: [], sourceId: 'pushsquare', ps4: false })
+  const wrong = make("gt7").id
+  make('dawnwalker')
+  db.prepare("INSERT INTO seen_posts (source_id, post_id, release_id, seen_at) VALUES ('pushsquare', ?, ?, ?)").run(url, wrong, day(10))
+  await runIngest(deps, { until: '2026-11-01T00:00:00.000Z', force: true })
+  const n = (g: string) => (db.prepare('SELECT COUNT(*) AS n FROM releases WHERE game_id = ?').get(g) as { n: number }).n
+  assert.equal(n('gt7'), 0)
+  assert.ok(n('dawnwalker') >= 1)
+})

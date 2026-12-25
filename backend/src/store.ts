@@ -390,6 +390,14 @@ export const markSeen = (db: DB, sourceId: string, postId: string, releaseId: st
 export const isSeen = (db: DB, sourceId: string, postId: string) => !!db.prepare('SELECT 1 FROM seen_posts WHERE source_id = ? AND post_id = ?').get(sourceId, postId)
 
 /** A seen post that made no release (null): a backfill reads a press post like that again, so a matching rule fixed since (a possessive, 25 Dec) reaches it. */
+/** Backfill: the press row a post made for a game its headline is not about (single source, dated the post's own time) is removed. */
+export const dropUnmatchedPressRelease = (db: DB, gameId: string, sourceId: string, publishedAt: string) => {
+  const rows = db.prepare('SELECT id FROM releases WHERE game_id = ? AND announced_at = ? AND source_ids = ?').all(gameId, publishedAt, JSON.stringify([sourceId])) as { id: string }[]
+  let n = 0
+  for (const r of rows) if (dropAnnouncementRelease(db, r.id, sourceId, publishedAt)) n++
+  return n > 0
+}
+
 export const seenWithoutRelease = (db: DB, sourceId: string, postId: string) =>
   (db.prepare('SELECT release_id AS r FROM seen_posts WHERE source_id = ? AND post_id = ?').get(sourceId, postId) as { r: string | null } | undefined)?.r === null
 
