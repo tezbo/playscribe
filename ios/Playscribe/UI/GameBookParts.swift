@@ -912,6 +912,7 @@ struct ContentsView: View {
                     if duo.pose == .tabletop { CompanionGlanceRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
                     if duo.pose == .tabletop { CompanionWorldRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
                     if duo.pose == .tabletop { CompanionLinkRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
+                    if duo.pose == .tabletop { CompanionSourcesRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
                     // Book: the edge that faces the hinge keeps 24 pt clear of the division band (r054-book-gamepage-hinge-inset).
                     ContentsHead(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing)
                         .background(alignment: .bottom) {

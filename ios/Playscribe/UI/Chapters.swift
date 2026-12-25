@@ -45,8 +45,12 @@ struct EntriesChapter: View {
                     ForEach(rows, id: \.self) { CompanionLinkRow(slot: $0) }
                 }
             }
-            ForEach(slots, id: \.self) { slot in
-                if case .sources(let names) = slot { CompanionSourcesFooter(names: names) }
+            // Tabletop: the footer is the last row of the lower panel (CompanionSourcesRows); the stage keeps the art and title only, as the fold
+            // cut "Game database" at AX5 (Iris on #1107, the same case as #1102, #1104 and #1091).
+            if duo.pose != .tabletop {
+                ForEach(slots, id: \.self) { slot in
+                    if case .sources(let names) = slot { CompanionSourcesFooter(names: names) }
+                }
             }
         }
         // Opened straight on Companion (a route, a bookmark), What's new never loaded the game's feed links.
@@ -196,6 +200,24 @@ struct CompanionLinkRows: View {
         if model.section(gameID) == .companion {
             VStack(alignment: .leading, spacing: 4) {
                 ForEach(model.companionLinkSlots(gameID), id: \.self) { CompanionLinkRow(slot: $0) }
+            }
+        }
+    }
+}
+
+/// Tabletop's lower half, last in Companion's content and before the page's basics: the Sources footer, in the panel's scroll where the fold
+/// cannot cut it (s-world-lite-03; the stage above the fold is view only and cannot scroll).
+struct CompanionSourcesRows: View {
+    @Environment(AppModel.self) private var model
+    var gameID: String
+
+    var body: some View {
+        if model.section(gameID) == .companion {
+            let info = model.game(gameID)?.igdbID.flatMap { GameInfoStore.shared.basics[$0] }
+            let links = info?.links
+            let slots = CompanionModel.build(entries: model.companionEntries(gameID), links: links, info: info, premise: model.companionKind(gameID) != .companion)
+            ForEach(slots, id: \.self) { slot in
+                if case .sources(let names) = slot { CompanionSourcesFooter(names: names) }
             }
         }
     }

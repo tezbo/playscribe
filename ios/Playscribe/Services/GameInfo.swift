@@ -61,6 +61,9 @@ struct GameBasics: Codable, Hashable {
         }
     }
     var world: [WorldEntry]?
+    /// s-11a (#1081): landscape stills, screenshots first (up to 8) then key art (up to 4); absent where IGDB has none.
+    struct Still: Codable, Hashable { var imageId: String; var kind: String }
+    var stills: [Still]?
 }
 
 @MainActor @Observable

@@ -546,6 +546,25 @@ beta7) # bug-195/196/197 (beta 6): GTA VI News (no headlines: honest line, tab k
   launch -qaRoute gamepage/efootball-2024; sleep 10; fold 90 landscape-left; sleep 6; snap beta7 5-efootball2024-book
   fold 180 landscape-left; sleep 6; snap beta7 6-efootball2024-open
   ;;
+reel) # s-11b (Iris, 24 Dec): the world reel on the Tabletop comeback stage: std and AX5, light and dark, one frame mid-crossfade
+  # (-qaMotionTime 6.6: still 1 at 50% over still 0), one still under Reduce Motion; Closed and Book unchanged (no reel outside Tabletop).
+  # First a Closed launch with the app's process checked, so a fold failure says whether the app was running (two fold failures at 9dc577b).
+  launch -qaRoute comeback/dawnwalker/bug; sleep 5; snap reel 0-closed-first
+  xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -i playscribe | sed "s/^/reel app: /" | head -2 || true
+  sim-use ui --device "$UDID" 2>/dev/null | head -5 | sed "s/^/reel ui: /"
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
+    for ap in light dark; do
+      launch -qaRoute comeback/dawnwalker/bug -qaAppearance $ap -qaMotionTime 2; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 6
+      snap reel 1-tabletop-$tag-$ap-hold
+    done
+  done
+  xcrun simctl ui "$UDID" content_size large
+  launch -qaRoute comeback/dawnwalker/bug -qaMotionTime 6.6; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 6; snap reel 2-tabletop-std-midfade
+  launch -qaRoute comeback/dawnwalker/bug -qaReduceMotion YES; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 8; snap reel 3-tabletop-std-reducemotion
+  launch -qaRoute comeback/dawnwalker/bug; sleep 4; snap reel 4-closed-std
+  launch -qaRoute comeback/dawnwalker/bug; fold 90 landscape-left; sleep 4; snap reel 5-book-std
+  fold 0 portrait ;;
 newstabletop) # bug-220 (Iris 25 Dec): Tabletop News in the lower panel, the stage keeps the newest story (hidden from VoiceOver). Quiet
   # game with the series block and a busy game, std and AX5, light: at rest, scrolled to the last story, and (std) Show all expanded.
   for size in large accessibility-extra-extra-extra-large; do
