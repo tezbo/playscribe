@@ -366,38 +366,48 @@ struct CollectionEntry: Codable, Hashable {
 
 /// Why the player stopped (s-09-play-status): optional, only ever from the player's own tap.
 nonisolated enum BreakReason: String, Codable, CaseIterable, Hashable, Identifiable {
-    case bug, waitingForContent, drifted
+    // Order is the order of the chips (bug-214: stuck and other added; raw values of the first three are already stored).
+    case bug, waitingForContent, stuck, drifted, other
     var id: String { rawValue }
     var label: String {
         switch self {
         case .bug: "A bug or crash"
         case .waitingForContent: "Waiting for new content"
+        case .stuck: "Got stuck or found it too hard"
         case .drifted: "Just drifted off"
+        case .other: "Something else"
         }
     }
     /// bug-164 (Jun, Takashi): the reason after the date on the game page's status line, so the player sees it was heard
-    /// ("Owned, taking a break since Oct 2026, waiting for new content").
-    var statusClause: String {
+    /// ("Owned, taking a break since Oct 2026, waiting for new content"). bug-214 (Iris): stuck reads "after getting stuck";
+    /// "something else" adds none, the status line ends at the date.
+    var statusClause: String? {
         switch self {
         case .bug: "after a bug or crash"
         case .waitingForContent: "waiting for new content"
+        case .stuck: "after getting stuck"
         case .drifted: "drifted off"
+        case .other: nil
         }
     }
-    /// The line under the comeback stage (Ezra, 18 Dec): what we heard, in the player's terms. A drift gets no line at all.
+    /// The line under the comeback stage (Ezra, 18 Dec; bug-214): what we heard, in the player's terms. A drift or "something else"
+    /// gets no line at all. It never says the game got easier.
     var comebackLine: String? {
         switch self {
         case .bug: "You took a break because of a bug or crash."
         case .waitingForContent: "You were waiting for new content."
-        case .drifted: nil
+        case .stuck: "You got stuck or found it too hard."
+        case .drifted, .other: nil
         }
     }
     /// The quiet line the comeback page shows back ("You took a break for a bug or crash.").
-    var sentence: String {
+    var sentence: String? {
         switch self {
         case .bug: "a bug or crash"
         case .waitingForContent: "new content"
+        case .stuck: "getting stuck"
         case .drifted: "no particular reason"
+        case .other: nil
         }
     }
 }
@@ -461,12 +471,19 @@ nonisolated enum PlayStatus: Codable, Hashable {
             case .yearOrMore: "A year or more"
             }
         }
-        /// `now` less this many months (UTC calendar, as release dates).
+        /// `now` less this many months (UTC calendar, as release dates). "A year or more" has no date (bug-214, Jun's Aiko: 14 months
+        /// became exactly a year and the older updates fell off): it is `PlayStatus.openEnded`, which counts every update held.
         func date(from now: Date) -> Date {
+            if self == .yearOrMore { return PlayStatus.openEnded }
             var cal = Calendar(identifier: .gregorian); cal.timeZone = .gmt
             return cal.date(byAdding: .month, value: -rawValue, to: now) ?? now
         }
     }
+
+    /// bug-214: the `since` of "A year or more": the Unix epoch, before every update, so the comeback page and alert count all of them.
+    /// Words that name the date never print it: see `isOpenEnded`.
+    nonisolated static let openEnded = Date(timeIntervalSince1970: 0)
+    var isOpenEnded: Bool { since == Self.openEnded }
 
     /// The row's question: "When did you stop?" on a break, "When did you finish?" when finished, nil otherwise.
     var stopQuestion: String? {
@@ -498,6 +515,7 @@ nonisolated enum PlayStatus: Codable, Hashable {
     /// shows as chosen, and the stored month-only date stands.
     func stopEstimate(now: Date = .now) -> StopEstimate? {
         guard let since else { return nil }
+        if isOpenEnded { return .yearOrMore }
         var cal = Calendar(identifier: .gregorian); cal.timeZone = .gmt
         return StopEstimate.allCases.first { cal.isDate(since, inSameDayAs: $0.date(from: now)) }
     }
@@ -517,8 +535,8 @@ nonisolated enum PlayStatus: Codable, Hashable {
         switch self {
         case .unset: "Owned"
         case .playing: "Owned, playing now"
-        case let .onBreak(reason, since): "Owned, taking a break since \(monthFormat(since))\(reason.map { ", \($0.statusClause)" } ?? "")"
-        case let .finished(since): "Owned, finished in \(monthFormat(since))"
+        case let .onBreak(reason, since): "Owned, taking a break \(since == Self.openEnded ? "for over a year" : "since \(monthFormat(since))")\(reason?.statusClause.map { ", \($0)" } ?? "")"
+        case let .finished(since): since == Self.openEnded ? "Owned, finished over a year ago" : "Owned, finished in \(monthFormat(since))"
         }
     }
 

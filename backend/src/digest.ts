@@ -217,13 +217,17 @@ export const countLine = (d: Pick<Digest, 'new' | 'balance' | 'fixed' | 'other'>
   return parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`
 }
 
+export const isVersionEcho = (headline: string): boolean => /^(version|update|patch|hotfix)\s*v?\d[\d.]*$/i.test(headline.trim())
+
 // Releases the app bundles with a hand-written headline (the demo games): the feed leaves them alone, because the app lets the feed's value win.
 let handWritten: Set<string> | undefined
 export const handWrittenHeadlines = (): Set<string> => {
   if (handWritten) return handWritten
   try {
     const rows = JSON.parse(readFileSync(new URL('../../ios/Playscribe/Resources/Data/releases.json', import.meta.url), 'utf8')) as { id: string; headline?: string }[]
-    handWritten = new Set(rows.filter((r) => r.headline).map((r) => r.id))
+    // A bundled headline that only repeats the update's own name ("Version 1.0.21.23831", Wukong) is no summary (bug-215): the feed sends the
+    // count line for that release instead, and the app lets the feed's value win.
+    handWritten = new Set(rows.filter((r) => r.headline && !isVersionEcho(r.headline)).map((r) => r.id))
   } catch {
     handWritten = new Set()
   }

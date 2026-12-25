@@ -36,7 +36,7 @@ final class VoiceOverReachTests: XCTestCase {
         let app = launch("add/break")
         // add/break: Type it with "Taking a break" chosen, so the play-status chips and the reason chips are both up.
         assertReachable(app, ["Owned", "Wishlist", "Watching", "Playing now", "Taking a break", "Finished",
-                              "A bug or crash", "Waiting for new content", "Just drifted off"])
+                              "A bug or crash", "Waiting for new content", "Got stuck or found it too hard", "Just drifted off", "Something else"])
         // They are buttons with their own identifiers, not only a group.
         XCTAssertTrue(app.buttons["playchip-Playing now"].exists, "chip is a button")
         XCTAssertTrue(app.buttons["playchip-A bug or crash"].exists, "reason chip is a button")

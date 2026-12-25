@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 
 /// 6b intro tour state changes (handoff/0.6.0-intro-tour.md). The views live in UI/IntroTour.swift.
 extension AppModel {
@@ -12,26 +13,156 @@ extension AppModel {
 
     /// "Take the tour", or Settings > Replay tour: back to the Library, then step 1. The empty Library then shows its
     /// Popular on PS5 row, which is step 1's anchor when there is no game yet.
-    func startTour() {
+    func startTour(picking: Bool = true) {
         tourWelcome = false
         if data.welcomeDone == nil { data.welcomeDone = true }
         nav.tab = .library
         nav.gameID = nil
         nav.detailReleaseID = nil
         nav.returnTab = nil
-        tourStep = .openGame
+        // s-tour-b-01: the tour opens on "Which PS5 games do you play?"; its two buttons lead on to the first step.
+        if picking { tourPicking = true; tourStep = nil } else { tourStep = .openGame }
+    }
+
+    /// s-tour-b-01, s-tour-b-02: "Add N games" (or "Skip for now" with none): the picks join the Library, then the first picked game
+    /// whose newest PS5 update has notes opens on that update, read, with the tip under its status block. With none to open
+    /// (nothing picked, or no notes anywhere) the Library shows and the tour goes on at its first step.
+    func finishTourPicking(adding games: [CatalogGame]) {
+        if !games.isEmpty { addGames(games, status: .owned) }
+        tourPicking = false
+        guard !games.isEmpty else { tourStep = .openGame; return }
+        tourOpening = true
+        Task { await openFirstTourUpdate(among: games) }
+    }
+
+    private func openFirstTourUpdate(among games: [CatalogGame]) async {
+        defer { tourOpening = false }
+        for g in games {
+            // A game just added may still be loading its history; the first one with a notes-bearing newest update wins.
+            await refreshHistories([g.id])
+            guard tourOpening, let r = Self.firstTourRelease(releases(g.id)) else { continue }
+            openRelease(gameID: g.id, releaseID: r.id)
+            tourTipRelease = r.id
+            tourResumeUpdates = true
+            offerTourAlerts(r.id)
+            return
+        }
+        if tourOpening { tourStep = .openGame }
+    }
+
+    /// A game's newest PS5 update when it has a notes body; nil otherwise (a game with no notes is never the first one opened, bug-077).
+    static func firstTourRelease(_ releases: [Release]) -> Release? {
+        guard newestPS5HasNotes(releases) else { return nil }
+        return releases.filter(\.isPS5Listed).sorted { newer($0, $1, by: \.ps5Date) }.first
+    }
+
+    // MARK: - Pose prompts (s-tour-b-04)
+
+    private func poseTipSeen(_ tip: PoseTip) -> Bool { (data.poseTipsSeen ?? []).contains(tip.rawValue) }
+
+    /// Shows a tip once per install: it is marked seen when it appears, so it never returns by itself.
+    private func showPoseTip(_ tip: PoseTip, seconds: Double?) {
+        guard !poseTipSeen(tip) else { return }
+        data.poseTipsSeen = (data.poseTipsSeen ?? []) + [tip.rawValue]
+        poseTip = tip
+        AccessibilityNotification.Announcement(tip.announcement).post()
+        guard let seconds else { return }
+        Task { [weak self] in
+            try? await Task.sleep(for: .seconds(seconds))
+            if self?.poseTip == tip { self?.collapsePoseTip() }
+        }
+    }
+
+    /// The pose changed (DuoReader, never a screen check). Book and Tabletop each get one tip, the first time, in the tour or out of
+    /// it; leaving the pose takes its tip away. Not over the welcome or the picker, and not in QA launches, whose stills show the screens.
+    func poseChanged(to pose: Pose) {
+        if let tip = poseTip {
+            switch (tip, pose) {
+            case (.bookPrompt, .closed), (.book, .book), (.tabletop, .tabletop): break
+            default: poseTip = nil
+            }
+        }
+        if let want = qaPoseTipWanted, want == .book && pose == .book || want == .tabletop && pose == .tabletop { poseTip = want; return }
+        guard !Self.isQALaunch, !tourWelcome, !tourPicking else { return }
+        switch pose {
+        case .book: showPoseTip(.book, seconds: 10)
+        case .tabletop: showPoseTip(.tabletop, seconds: nil)
+        default: break
+        }
+    }
+
+    /// 3 s into the first update, in Closed: "Open your Duo like a book". It goes after 20 s, on Not now, or on any tap or scroll elsewhere.
+    func offerBookPrompt(pose: Pose) {
+        guard pose == .closed, tourResumeUpdates, !Self.isQALaunch else { return }
+        showPoseTip(.bookPrompt, seconds: 20)
+    }
+
+    func endPoseTip() { collapsePoseTip() }
+
+    /// The in-flow tips collapse and the content moves back up: the standard ease, a fade under Reduce Motion (its transition is `.opacity`).
+    private func collapsePoseTip() { withAnimation(.easeOut(duration: 0.25)) { poseTip = nil } }
+
+    /// The tip ends: on Got it, on a scroll of 44 pt, after 12 s, or when the person leaves the page.
+    func endTourTip() { tourTipRelease = nil }
+
+    /// s-tour-b-03: the alerts card goes with the tip, only while the system has not been asked yet; already on or denied, no card.
+    func offerTourAlerts(_ releaseID: String) {
+        tourAlertsOn = false
+        tourAlertsRelease = NotificationService.shared.authorization == .notDetermined ? releaseID : nil
+    }
+
+    /// "Not now", or the card's end: the tour never asks again.
+    func endTourAlerts() { tourAlertsRelease = nil; tourAlertsOn = false }
+
+    /// "Turn on alerts": the system prompt. Allowed shows the confirmation for 3 s; denied keeps the card with the Settings link.
+    func turnOnTourAlerts() async {
+        alertsAnsweredThisSession = true
+        if await NotificationService.shared.requestAuthorization() {
+            tourAlertsOn = true
+            try? await Task.sleep(for: .seconds(3))
+            endTourAlerts()
+        }
+    }
+
+    /// Back in the Library after the first update: the tour goes on at the step that follows.
+    func tourBackInLibrary() {
+        tourTipRelease = nil
+        endTourAlerts()
+        guard tourResumeUpdates else { return }
+        tourResumeUpdates = false
+        if tourStep == nil && !tourPicking && !tourWelcome { tourStep = .updates }
+    }
+
+    /// The picker's tiles: up to `tourPickLimit` games whose newest PS5 update has notes, else plain Popular (never an empty grid).
+    func tourPickGames() -> [CatalogGame] { tourPopular(limit: Self.tourPickLimit) }
+    static let tourPickLimit = 12
+
+    /// The primary button's words; nil with nothing picked, when "Skip for now" stays alone.
+    static func tourPickButton(count: Int) -> String? {
+        count <= 0 ? nil : count == 1 ? "Add 1 game" : "Add \(count) games"
     }
 
     /// Next, or the person did what the step points at.
     func advanceTour() {
         guard let step = tourStep else { return }
-        guard let next = step.next else { finishTour(); return }
+        guard let next = step.next else {
+            finishTour()
+            // s-tour-b-05: the last step, only where the system offers the outer display; skipped silently elsewhere.
+            if offersOuterCoverStep { outerNotice = .tour }
+            return
+        }
         tourStep = next
     }
 
     /// Skip (welcome) or Skip tour (any step): ends it for good, where the person is.
     func endTour() {
         tourWelcome = false
+        tourPicking = false
+        tourOpening = false
+        tourTipRelease = nil
+        endTourAlerts()
+        tourResumeUpdates = false
+        if poseTip == .bookPrompt { poseTip = nil }
         tourStep = nil
         data.tourDone = true
     }
@@ -52,7 +183,7 @@ extension AppModel {
     /// bug-077: while the tour runs (its welcome card or any step), the empty Library's game row offers only games whose newest
     /// PS5 update has notes, so the first game a new player opens reads well (Jun's blind playtest: GTA V opened on an update
     /// with no notes). Outside the tour the Popular strip is unfiltered: any game can still be found and added (Nadia).
-    var tourActive: Bool { tourWelcome || tourStep != nil }
+    var tourActive: Bool { tourWelcome || tourStep != nil || tourPicking || tourOpening || tourTipRelease != nil || tourAlertsRelease != nil }
 
     /// The tour's row: Popular on PS5 in its own order, keeping the games whose newest PS5 update the app has, from the feed or
     /// the bundled data, has a notes body. A game with no update the app knows of is skipped, as is one only listed by IGDB.
@@ -95,4 +226,26 @@ extension AppModel {
         default: break
         }
     }
+}
+
+/// s-tour-b-04: the three pose prompts. Words are Ezra's finals (24 Dec).
+enum PoseTip: String {
+    case bookPrompt, book, tabletop
+
+    var title: String {
+        switch self {
+        case .bookPrompt: "Open your Duo like a book"
+        case .book: "You’re in Book"
+        case .tabletop: "You’re in Tabletop"
+        }
+    }
+    var line: String {
+        switch self {
+        case .bookPrompt: "The game stays on one page and its update opens on the other."
+        case .book: "The game stays on this page and its update opens on the other page."
+        case .tabletop: "The game art stays on top and what you read is below."
+        }
+    }
+    var button: String { self == .bookPrompt ? "Not now" : "Got it" }
+    var announcement: String { "\(title). \(line)" }
 }

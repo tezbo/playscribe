@@ -180,6 +180,9 @@ struct RootView: View {
 
                 LowerMessages(duo: duo)
 
+                PoseTipOverlay(duo: duo)
+                OuterCoverNoticePanel(duo: duo)
+
                 if duo.pose == .tabletop, let fold = duo.division { LowerHalfPanel(duo: duo, fold: fold) }
                 if duo.pose == .book, let fold = duo.division { BookPagePanel(duo: duo, fold: fold) }
                 if duo.pose == .book || (duo.pose == .flat && duo.isLandscape) { RightPagePanel(duo: duo) }
@@ -191,6 +194,12 @@ struct RootView: View {
                 }
             }
             .animation(poseAnimation, value: duo.pose)
+            // s-tour-b-04: Book and Tabletop each get one tip the first time; the Closed prompt goes on any tap or scroll elsewhere.
+            .onChange(of: duo.pose, initial: true) { _, pose in model.poseChanged(to: pose) }
+            .simultaneousGesture(DragGesture(minimumDistance: 12).onChanged { _ in if model.poseTip == .bookPrompt { model.endPoseTip() } },
+                                 including: model.poseTip == .bookPrompt ? .all : .none)
+            .simultaneousGesture(TapGesture().onEnded { if model.poseTip == .bookPrompt { model.endPoseTip() } },
+                                 including: model.poseTip == .bookPrompt ? .all : .none)
             // More > Share (0.5.6 hotfix): half height, so in Tabletop the sheet stays in the lower half.
             .sheet(isPresented: Binding(get: { model.shareReleaseID != nil }, set: { if !$0 { model.shareReleaseID = nil } })) {
                 if let gameID = model.nav.gameID, let id = model.shareReleaseID, let r = model.release(gameID, id) {
@@ -222,7 +231,11 @@ struct RootView: View {
             .onPreferenceChange(TourLaneKey.self) { tourLane = $0 }
             // 6b: the intro tour's ring and card, over everything but the splash; anchors report only while their step shows.
             .overlayPreferenceValue(TourAnchorKey.self) { anchors in
-                if !splashVisible { TourOverlay(duo: duo, anchors: anchors, lane: tourLane) }
+                if !splashVisible {
+                    // s-tour-b-01: the tour's first screen covers the app until a button leads on to step 1.
+                    if model.tourPicking { TourPickGames(duo: duo) }
+                    TourOverlay(duo: duo, anchors: anchors, lane: tourLane)
+                }
             }
             .overlay {
                 if model.showDebugOverlay { DebugOverlay(frames: frames, duo: duo) }
@@ -275,7 +288,7 @@ struct RootView: View {
         .onChange(of: splashVisible, initial: true) { _, visible in
             if !visible && model.offersTourAtLaunch && model.tourStep == nil { model.tourWelcome = true }
         }
-        .onChange(of: model.nav.gameID) { _, id in if id != nil { model.tourNoticed(openedGame: true) } }
+        .onChange(of: model.nav.gameID) { _, id in if id != nil { model.tourNoticed(openedGame: true) } else { model.tourBackInLibrary() } }
         // bug-136: "Patch notes added just now" lasts while its update is on screen; leaving the page drops it for good.
         .onChange(of: model.notesJustAdded.map { model.isViewing($0.gameID, $0.releaseID) }) { _, _ in model.dropNotesJustAddedIfLeft() }
         .onChange(of: model.data.nav.tab) { _, tab in model.tourNoticed(tab: tab) }

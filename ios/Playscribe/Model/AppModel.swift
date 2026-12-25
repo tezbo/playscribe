@@ -201,6 +201,10 @@ struct PersistedState: Codable {
     var welcomeDone: Bool?
     /// 6b: the intro tour was taken, finished or skipped. It never replays by itself; Settings has "Replay tour".
     var tourDone: Bool?
+    /// s-tour-b-04: the pose tips already shown, once per install ("bookPrompt", "book", "tabletop").
+    var poseTipsSeen: [String]?
+    /// s-tour-b-05: the outer cover's notice was accepted once, so the Settings switch never shows it a second time.
+    var outerNoticeAccepted: Bool?
 }
 
 struct Toast: Equatable {
@@ -341,6 +345,30 @@ final class AppModel {
     /// 6b intro tour: the welcome card is up, or the step showing (nil: no tour).
     var tourWelcome = false
     var tourStep: TourStep?
+    /// s-tour-b-01: the pick-games screen is up (the tour's first screen, before step 1).
+    var tourPicking = false
+    /// s-tour-b-02: "Add N games" found the first picked game's newest update and is opening it (history may still be loading).
+    var tourOpening = false
+    /// s-tour-b-02: the release whose page shows the one-line tip "This is the newest PS5 update." (nil: none showing).
+    var tourTipRelease: String?
+    /// s-tour-b-02: the tour goes on once the person is back in the Library (Back from the page).
+    var tourResumeUpdates = false
+    /// s-tour-b-03: the release whose page carries the in-context alerts card (nil: none), and whether the person just turned alerts on.
+    var tourAlertsRelease: String?
+    var tourAlertsOn = false
+    /// s-tour-b-04: the pose prompt or tip showing now (nil: none). Overlay in RootView; shown once per install each.
+    var poseTip: PoseTip?
+    /// QA (INTERNAL, `tour/pose/<book|tabletop>`): the tip a still waits for. The route starts in Closed, which takes the tip away; folding to
+    /// its pose brings it back, so a still shot after the fold shows it.
+    var qaPoseTipWanted: PoseTip?
+    /// QA (INTERNAL, `tour/first`): the tour tip stays up past its 12 s, for a still shot a minute later.
+    var qaHoldTourTip = false
+    /// s-tour-b-05: the outer cover notice sheet, and where it was opened from (nil: closed).
+    var outerNotice: OuterNoticeSource?
+    /// s-tour-b-05: the camera was refused, so the notice reads Ezra's refused-camera words instead (the switch is off).
+    var outerNoticeDenied = false
+    /// QA (INTERNAL, `tour/pick/selected`): how many tiles start picked, for the "Add N games" stills.
+    var qaTourPicked = 0
     /// The tab content's safe-area insets, from the Library (bug-081): says whether the tab bar runs along the bottom or the side.
     var tabBarInsets: TabBarInsets?
     var player: (gameID: String, releaseID: String)?
@@ -590,10 +618,14 @@ final class AppModel {
     }
 
     /// Full per-game histories (games/<id>.json), keyed by the app's game id.
-    var gameReleases: [String: [Release]] = [:] { didSet { rebuildMerged() } }
+    var gameReleases: [String: [Release]] = [:] { didSet { rebuildMerged(); refreshComebackPage() } }
     @ObservationIgnored var historyStamps: [String: String] = [:]
     /// The games the feed's index.json lists (the tracked set); nil until an index has been seen, from the cache or the network.
     var feedIndexGames: [FeedClient.Index.Game]?
+    #if INTERNAL
+    /// QA: what the comeback route measured, shown to the screen dump (bug-214 parity).
+    var qaComebackNote = ""
+    #endif
     /// Known issues per game from games/<id>.json.
     var gameIssues: [String: [KnownIssue]] = [:]
     /// Companion tips per game from games/<id>.json, as the feed sent them; CompanionTip.entries filters them for showing.
@@ -729,7 +761,7 @@ final class AppModel {
     func comebackContent(_ gameID: String) -> ComebackContent? {
         let since: Date, finished: Bool, lead: ComebackLead, reason: String?
         switch playStatus(gameID) {
-        case let .onBreak(r, s): since = s; finished = false; lead = r == .bug ? .fixes : .new; reason = r?.comebackLine
+        case let .onBreak(r, s): since = s; finished = false; lead = r == .bug ? .fixes : r == .stuck ? .balance : .new; reason = r?.comebackLine
         case let .finished(s): since = s; finished = true; lead = .new; reason = nil
         default: return nil
         }
@@ -811,6 +843,17 @@ final class AppModel {
     var comebackPage: ComebackContent?
 
     func closeComeback() { nav.comebackOpen = nil; comebackPage = nil }
+
+    /// bug-214 parity: the page is a snapshot, so a game's history arriving after it opened (a slow first launch) never reached it:
+    /// one update counted where three are held. A late history re-counts the open page from the same break (its day and kind, never
+    /// the play status, which "I’m playing again" may have changed); a page whose count is unchanged is left alone.
+    func refreshComebackPage() {
+        guard var c = comebackPage, nav.comebackOpen == true, let gameID = nav.gameID else { return }
+        let s = ComebackSummary(releases: releases(gameID), since: c.summary.since, finished: c.summary.finished)
+        guard s.updates != c.summary.updates, !s.isEmpty, !s.finished || s.addsSomething else { return }
+        c.summary = s
+        comebackPage = c
+    }
 
     /// "I’m playing again" (was "Jump back in"): the game is Playing again; the page offers Undo (bug-173).
     func comebackJumpBackIn(_ gameID: String) { setPlayStatus(gameID, .playing) }
@@ -1666,8 +1709,24 @@ final class AppModel {
             tourWelcome = false
             switch parts.first {
             case "welcome": tourStep = nil; tourWelcome = true
-            case "2": startTour(); tourStep = .updates
-            default: startTour()
+            case "2": startTour(picking: false); tourStep = .updates
+            // s-tour-b-01: `tour/pick[/selected]` (`/empty` leaves the Library empty): the pick-games screen, with none picked or two.
+            case "pick": startTour(); if parts.contains("selected") { qaTourPicked = 2 }
+            // s-tour-b-05: `tour/outer` shows the outer cover notice, as the tour's last step does.
+            case "outer": outerNotice = .tour; outerNoticeDenied = parts.contains("denied")   // `tour/outer/denied`: the refused-camera words
+            // s-tour-b-04: `tour/pose/<prompt|book|tabletop>` holds that pose prompt or tip on screen (fold the device to its pose).
+            case "pose":
+                switch parts.dropFirst().first {
+                case "book": poseTip = .book; qaPoseTipWanted = .book
+                case "tabletop": poseTip = .tabletop; qaPoseTipWanted = .tabletop
+                default: poseTip = .bookPrompt
+                }
+            // s-tour-b-02: `tour/first[/<game>]` is the page "Add N games" opens: that game's newest PS5 update (the first demo game with
+            // notes by default), read, with the tip under its status block.
+            case "first":
+                let id = parts.count > 1 ? parts[1] : (data.collection.first { Self.newestPS5HasNotes(releases($0.gameID)) }?.gameID ?? "")
+                if let r = Self.firstTourRelease(releases(id)) { qaHoldTourTip = true; openRelease(gameID: id, releaseID: r.id); tourTipRelease = r.id; tourResumeUpdates = true; offerTourAlerts(r.id) }
+            default: startTour(picking: false)
             }
         case "demo": resetDemo()
         // QA (INTERNAL, bug-157): `already-in-library` is what typing a name the library holds does: the demo Library with the
@@ -1743,7 +1802,7 @@ final class AppModel {
             if let g = fixtures.games.first(where: { $0.id == parts[0] }) { addGames([g], status: .owned) }
             qaLaunchOnly = true
             if parts.count > 1, parts[1] == "page" { openGame(parts[0], chapter: .updates); nav.detailReleaseID = nil; linksSheetOpen = false }
-        // QA (INTERNAL, s-09-comeback-page): "comeback/<game>[/bug|/waiting|/drifted|/finished]" opens that game's comeback page, the break
+        // QA (INTERNAL, s-09-comeback-page): "comeback/<game>[/bug|/waiting|/stuck|/drifted|/other|/finished][/yearormore]" opens that game's comeback page, the break
         // starting the day before its third newest live PS5 update (so three updates count). No reason given: no reason line.
         // bug-173: add "/major", "/hotfix" or "/mixed" for a simulated update of that kind arriving now (Simulate update's stand-in),
         // and "/3months" for a break back-dated three months (When did you stop?, #1018), in any order after the reason.
@@ -1756,15 +1815,49 @@ final class AppModel {
                 data.simulated.removeAll { $0.gameID == gameID }
                 data.simulated.insert(r, at: 0)
             }
-            let live = releases(gameID).filter { $0.platforms.contains { $0.platform == .ps5 && $0.status == .live } && $0.ps4 != true }
-                .sorted { $0.announcedAt > $1.announcedAt }
-            let since = extra.contains("3months") ? Date.now.addingTimeInterval(-90 * 86_400)
-                : (live.prefix(3).last?.announcedAt ?? .now).addingTimeInterval(-86_400)
-            let kind = extra.first { ["bug", "waiting", "drifted", "finished"].contains($0) } ?? ""
+            func liveCount() -> Int { releases(gameID).filter { $0.platforms.contains { $0.platform == .ps5 && $0.status == .live } && $0.ps4 != true }.count }
+            func sinceDate() -> Date {
+                let live = releases(gameID).filter { $0.platforms.contains { $0.platform == .ps5 && $0.status == .live } && $0.ps4 != true }
+                    .sorted { $0.announcedAt > $1.announcedAt }
+                return extra.contains("yearormore") ? PlayStatus.openEnded
+                    : extra.contains("3months") ? Date.now.addingTimeInterval(-90 * 86_400)
+                    : (live.prefix(3).last?.announcedAt ?? .now).addingTimeInterval(-86_400)
+            }
+            let since = sinceDate()
+            let kind = extra.first { ["bug", "waiting", "stuck", "drifted", "other", "finished"].contains($0) } ?? ""
+            func applyStatus(_ since: Date) {
+                setPlayStatus(gameID, kind == "finished" ? .finished(since: since)
+                              : .onBreak(reason: ([String: BreakReason](uniqueKeysWithValues: [("bug", .bug), ("waiting", .waitingForContent), ("stuck", .stuck), ("drifted", .drifted), ("other", .other)]))[kind], since: since))
+            }
             if entry(gameID) == nil, let g = fixtures.games.first(where: { $0.id == gameID }) { addGames([g], status: .owned) }
             setStatus(gameID, .owned)
-            setPlayStatus(gameID, kind == "finished" ? .finished(since: since)
-                          : .onBreak(reason: ([String: BreakReason](uniqueKeysWithValues: [("bug", .bug), ("waiting", .waitingForContent), ("drifted", .drifted)]))[kind], since: since))
+            applyStatus(since)
+            // bug-214 parity (Iris): the route measures "three updates back" from the releases held when it runs. A first launch holds
+            // only the latest feed (one update); a later one holds the cached history (three), so the same route showed different
+            // counts. Re-measure as the game's history arrives, for the first 12 s, and log each count.
+            let launchCount = liveCount()
+            qaComebackNote = "held \(launchCount) live PS5 updates at launch"
+            Self.qaLog("comeback route: \(gameID) live PS5 updates held at launch \(launchCount)")
+            if !extra.contains("yearormore"), !extra.contains("3months") {
+                Task { @MainActor in
+                    // Cause (bug-214 parity): histories load only for games already in the Library when the feed refreshes, and this
+                    // route adds the game after that refresh, so a first launch never gets its history. Load it, then measure.
+                    await refreshHistories([gameID], reuseRecentIndex: true)
+                    qaComebackNote = "held \(liveCount()) live PS5 updates after history load, held at launch \(launchCount)"
+                    Self.qaLog("comeback route: \(gameID) \(qaComebackNote)")
+                    applyStatus(sinceDate()); if nav.comebackOpen == true { openComeback(gameID) }
+                    var last = liveCount()
+                    for _ in 0..<24 {
+                        try? await Task.sleep(for: .milliseconds(500))
+                        let n = liveCount()
+                        if n != last {
+                            last = n
+                            Self.qaLog("comeback route: \(gameID) live PS5 updates now \(n); since re-measured")
+                            applyStatus(sinceDate()); if nav.comebackOpen == true { openComeback(gameID) }
+                        }
+                    }
+                }
+            }
             data.comebackSeen?[gameID] = nil
             openGame(gameID, chapter: .updates)
             openComeback(gameID)
@@ -2651,7 +2744,9 @@ final class AppModel {
     }
 
     /// The offer waits for the "Added … Undo" toast to go (Iris, #816): the toast sat on its buttons. The list card stays away meanwhile.
-    var showsEarlyAlertsOffer: Bool { earlyAlertsOfferDue && toast == nil }
+    /// s-tour-b-04 (Iris, 24 Dec): while a Book or Tabletop pose tip shows in the Library's page, the alerts cards wait, so one card shows at a time.
+    var poseTipInFlow: Bool { poseTip == .book || poseTip == .tabletop }
+    var showsEarlyAlertsOffer: Bool { earlyAlertsOfferDue && toast == nil && !poseTipInFlow }
     /// The pinned offer's height while it shows (measured by the offer), so the front cover can leave room for it. Not stored.
     var earlyOfferHeight: CGFloat = 0
     /// bug-136: the update whose notes arrived while it was on screen (see notesArrivedLanded).
@@ -2689,6 +2784,7 @@ final class AppModel {
         data = PersistedState(collection: [])
         UserDefaults.standard.set(false, forKey: "didOnboard")
         tourStep = nil
+        tourPicking = false
         // A reset is a first run again: the welcome offers the tour once the Settings sheet has closed (never on QA launches).
         tourWelcome = !Self.isQALaunch
         toast = nil

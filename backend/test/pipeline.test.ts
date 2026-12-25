@@ -1172,3 +1172,98 @@ test('bug-216: a comparison or a person naming the game past the opening words i
   assert.equal(isPassingMention(g, 'Supergiant adds a new weapon aspect to Hades II in its latest patch'), false)
   assert.equal(isPassingMention({ id: 'hades', name: 'Hades' }, 'Hades & Hades II Gallery Exhibition!'), false)
 })
+
+// data-persona-games-sweep-08 (GT7, Marcus): a headline that names the game with a possessive still names it.
+test('matchesGame: a possessive after the game name still matches, and a name with its own apostrophe still does', async () => {
+  const { matchesGame } = await import('../src/ingest/pipeline.ts')
+  assert.equal(matchesGame('Gran Turismo 7', "Gran Turismo 7's Free PS5 Update Adds Family Mode for Parents", { aliases: ['GT7'] }), true)
+  assert.equal(matchesGame('Elden Ring', 'Elden Ring’s Free Update Out Now'), true)
+  assert.equal(matchesGame("Assassin's Creed Valhalla", "Assassin's Creed Valhalla Update 1.8 is out"), true)
+  assert.equal(matchesGame('Gran Turismo 7', "Gran Turismo Sport's Update", {}), false)
+})
+
+test('pressStatusOf: an article that gives the update a date still ahead is announced, not live', async () => {
+  const { pressStatusOf } = await import('../src/ingest/pipeline.ts')
+  assert.equal(pressStatusOf("Gran Turismo 7's Free PS5 Update Adds Family Mode for Parents", 'The next major update for Gran Turismo 7, due out on 10th December, will include tons of content.'), 'announced')
+  assert.equal(pressStatusOf('Update 1.72 for Game on PS5', 'The update arrives on December 10 and adds cars.'), 'announced')
+  assert.equal(pressStatusOf('Dawnwalker PS5 Patch 1.1 Out Now, 13GB Update', 'The patch is 12.882GB on PS5 and brings it to version 01.004.000.'), 'live')
+})
+
+test('pressStatusOf: a recap of a past date is not an announcement; a December article promising a January date is', async () => {
+  const { pressStatusOf } = await import('../src/ingest/pipeline.ts')
+  assert.equal(pressStatusOf('Game Update 1.2 on PS5', 'The update, which arrives on 3rd December, adds cars.', '2026-12-05T10:00:00.000Z'), 'live')
+  assert.equal(pressStatusOf('Game Update 1.2 on PS5', 'The update arrives on 10th December and adds cars.', '2026-12-05T10:00:00.000Z'), 'announced')
+  assert.equal(pressStatusOf('Game Update 1.2 on PS5', 'The update arrives on 14th January and adds cars.', '2026-12-05T10:00:00.000Z'), 'announced')
+})
+
+// data-persona-games-sweep-08 (GT7): the 5 Dec article was seen and dropped before the matching fix; a backfill reads it again.
+test('a backfill reads again a press post that made no release; a normal run does not', async () => {
+  const { runIngest, seedGames } = await import('../src/ingest/pipeline.ts')
+  const day = (d: number) => new Date(Date.now() - d * 86400e3).toISOString()
+  const db = openDb(':memory:')
+  const fetchFn = fakeFetch({
+    'https://www.pushsquare.com/news/2026/12/gt7-family': pressArticle("Gran Turismo 7's Free PS5 Update Adds Family Mode", 'The next major update, due out on 10th December, adds cars.'),
+    'https://www.pushsquare.com/tags/updates': pressIndexPage([{ title: "Gran Turismo 7's Free PS5 Update Adds Family Mode", path: 'news/2026/12/gt7-family', date: '2026-12-05T10:00:00.000Z', tags: ['PS5', 'Gran Turismo', 'Updates'] }]),
+  })
+  const deps = { db, fetchFn, igdb: null }
+  await seedGames(deps)
+  db.prepare("INSERT INTO seen_posts (source_id, post_id, release_id, seen_at) VALUES ('pushsquare', 'https://www.pushsquare.com/news/2026/12/gt7-family', NULL, ?)").run(day(1))
+  await runIngest(deps)
+  assert.equal((db.prepare("SELECT COUNT(*) AS n FROM releases WHERE game_id = 'gt7'").get() as { n: number }).n, 0, 'a normal run leaves a seen post alone')
+  await runIngest(deps, { until: '2026-11-01T00:00:00.000Z', force: true })
+  const row = db.prepare("SELECT p.status FROM releases r JOIN platform_releases p ON p.release_id = r.id AND p.platform = 'ps5' WHERE r.game_id = 'gt7'").get() as { status: string } | undefined
+  assert.equal(row?.status, 'announced')
+})
+
+test('a crossover headline is the lead game\'s story, and "before a major update" is announced (Zenless Zone Zero and Honkai: Star Rail, 14 Dec)', async () => {
+  const { isPassingMention, pressStatusOf } = await import('../src/ingest/pipeline.ts')
+  const title = 'Honkai: Star Rail Fills Time Before Major PS5 Update with Zenless Zone Zero Crossover'
+  assert.equal(isPassingMention({ id: 'zenless-zone-zero-200551', name: 'Zenless Zone Zero' }, title), true)
+  assert.equal(isPassingMention({ id: 'honkai-star-rail', name: 'Honkai: Star Rail' }, title), false)
+  assert.equal(isPassingMention({ id: 'zenless-zone-zero-200551', name: 'Zenless Zone Zero' }, 'Zenless Zone Zero Version 2.0 Update Is Live on PS5'), false)
+  assert.equal(pressStatusOf(title, 'Both Ellen Joe and Astra Yao will headline v4.8, coming on 23rd December.'), 'announced')
+  assert.equal(pressStatusOf('Fallout 76 Even Has Pets Now, Part of New PS5 Update', 'Live now on PS5 and PS4, the World Pets update is free'), 'live')
+})
+
+// data-persona-games-sweep-08 (14 Dec crossover): a row an old rule made for the wrong game goes in a backfill; the lead game keeps its own.
+test('a backfill drops the press row of a game the headline only mentions in passing', async () => {
+  const { runIngest, seedGames } = await import('../src/ingest/pipeline.ts')
+  const store = await import('../src/store.ts')
+  const day = (d: number) => new Date(Date.now() - d * 86400e3).toISOString()
+  const at = day(11)
+  const title = 'Dawnwalker Fills Time Before Major PS5 Update with Gran Turismo 7 Crossover'
+  const url = 'https://www.pushsquare.com/news/2026/12/crossover'
+  const db = openDb(':memory:')
+  const fetchFn = fakeFetch({
+    [url]: pressArticle(title, 'Both cars will headline v4.8, coming on 23rd December.'),
+    'https://www.pushsquare.com/tags/updates': pressIndexPage([{ title, path: 'news/2026/12/crossover', date: at, tags: ['PS5', 'Updates'] }]),
+  })
+  const deps = { db, fetchFn, igdb: null }
+  await seedGames(deps)
+  const make = (gameId: string) => store.upsertRelease(db, { gameId, versionKey: `major-${at.slice(0, 10)}`, displayName: 'PS5 update', kind: 'silent', kindBasis: 'inferred', announcedAt: at, notes: [], sourceId: 'pushsquare', ps4: false })
+  const wrong = make("gt7").id
+  const lead = make('dawnwalker').id
+  store.upsertPlatform(db, lead, 'ps5', { status: 'live', verification: 'reported', liveAt: store.field(at, 'reported', 'pushsquare') })
+  db.prepare("INSERT INTO seen_posts (source_id, post_id, release_id, seen_at) VALUES ('pushsquare', ?, ?, ?)").run(url, wrong, day(10))
+  await runIngest(deps, { until: '2026-11-01T00:00:00.000Z', force: true })
+  const n = (g: string) => (db.prepare('SELECT COUNT(*) AS n FROM releases WHERE game_id = ?').get(g) as { n: number }).n
+  assert.equal(n('gt7'), 0)
+  assert.ok(n('dawnwalker') >= 1)
+  assert.equal((db.prepare("SELECT status FROM platform_releases WHERE release_id = ? AND platform = 'ps5'").get(lead) as { status: string }).status, 'announced', 'the lead game row is re-read: a preview is announced, not live')
+})
+
+test('a date-named press row with a noted release up to 3 days before it folds into that release (Fallout 76 World Pets, 1 and 2 Dec)', async () => {
+  const db = openDb(':memory:')
+  await seedGames({ db, fetchFn: fakeFetch({}), igdb: null })
+  const day = (d: number) => new Date(Date.now() - d * 86400e3).toISOString()
+  const studio = store.upsertRelease(db, { gameId: 'dawnwalker', versionKey: `post-${day(5).slice(0, 10)}`, displayName: 'World Pets', kind: 'major', kindBasis: 'inferred', announcedAt: day(5), notes: [{ title: 'Changes', items: ['Pets follow you.'] }] as any, sourceId: 'dawnwalker-steam', ps4: false }).id
+  const press = store.upsertRelease(db, { gameId: 'dawnwalker', versionKey: `major-${day(4).slice(0, 10)}`, displayName: 'PS5 update', kind: 'silent', kindBasis: 'inferred', announcedAt: day(4), notes: [], sourceId: 'pushsquare', ps4: false }).id
+  store.upsertPlatform(db, press, 'ps5', { status: 'live', verification: 'reported', liveAt: store.field(day(4), 'reported', 'pushsquare') })
+  assert.equal(store.mergeSilentDuplicates(db), 1)
+  const ids = (db.prepare("SELECT id FROM releases WHERE game_id = 'dawnwalker'").all() as { id: string }[]).map((r) => r.id)
+  assert.deepEqual(ids, [studio])
+  // an announced press row is not folded: it may be a different, later update
+  const later = store.upsertRelease(db, { gameId: 'dawnwalker', versionKey: `major-${day(3).slice(0, 10)}`, displayName: 'PS5 update', kind: 'silent', kindBasis: 'inferred', announcedAt: day(3), notes: [], sourceId: 'pushsquare', ps4: false }).id
+  store.upsertPlatform(db, later, 'ps5', { status: 'announced', verification: 'reported' })
+  assert.equal(store.mergeSilentDuplicates(db), 0)
+})
