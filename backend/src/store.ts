@@ -736,11 +736,25 @@ const sameConsoleBuild = (db: DB, s: Row): { id: string } | undefined => {
  * Repair for duplicates stored before equivalentRelease existed: a press-only (silent) release that is the same patch as a
  * real one is folded into it (its reported PS5 version and size, its source) and removed. Safe to run every ingest.
  */
+/**
+ * A press row named only by its date ("major-2026-12-02") is the studio's post when a release with notes sits up to 3 days before it
+ * (Fallout 76, 1 Dec Steam "World Pets Release Notes" and Push Square 2 Dec: the press row led with no notes). The same reading
+ * handlePost applies when the press post arrives second; this covers the press post arriving first.
+ */
+const notedNeighbour = (db: DB, s: Row): { id: string } | undefined =>
+  /^[a-z]+-\d{4}-\d{2}-\d{2}$/.test(s.version_key) && getPlatformRow(db, s.id, 'ps5')?.status === 'live'
+    ? (
+        db
+          .prepare(`SELECT id, notes FROM releases WHERE game_id = ? AND id != ? AND kind != 'silent' AND announced_at <= ? AND julianday(?) - julianday(announced_at) <= 3 ORDER BY announced_at DESC`)
+          .all(s.game_id, s.id, s.announced_at, s.announced_at) as { id: string; notes: string }[]
+      ).find((r) => json<unknown[]>(r.notes, []).length > 0)
+    : undefined
+
 export const mergeSilentDuplicates = (db: DB) => {
   let merged = 0
   const silent = db.prepare(`SELECT * FROM releases WHERE kind = 'silent'`).all() as Row[]
   for (const s of silent) {
-    const target = equivalentRelease(db, s.game_id, s.version_key, s.announced_at) ?? sameConsoleBuild(db, s)
+    const target = equivalentRelease(db, s.game_id, s.version_key, s.announced_at) ?? sameConsoleBuild(db, s) ?? notedNeighbour(db, s)
     const t = target && (db.prepare('SELECT * FROM releases WHERE id = ?').get(target.id) as Row)
     if (!t || t.kind === 'silent') continue
     const ps5 = getPlatformRow(db, s.id, 'ps5')

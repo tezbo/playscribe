@@ -1242,10 +1242,28 @@ test('a backfill drops the press row of a game the headline only mentions in pas
   await seedGames(deps)
   const make = (gameId: string) => store.upsertRelease(db, { gameId, versionKey: `major-${at.slice(0, 10)}`, displayName: 'PS5 update', kind: 'silent', kindBasis: 'inferred', announcedAt: at, notes: [], sourceId: 'pushsquare', ps4: false })
   const wrong = make("gt7").id
-  make('dawnwalker')
+  const lead = make('dawnwalker').id
+  store.upsertPlatform(db, lead, 'ps5', { status: 'live', verification: 'reported', liveAt: store.field(at, 'reported', 'pushsquare') })
   db.prepare("INSERT INTO seen_posts (source_id, post_id, release_id, seen_at) VALUES ('pushsquare', ?, ?, ?)").run(url, wrong, day(10))
   await runIngest(deps, { until: '2026-11-01T00:00:00.000Z', force: true })
   const n = (g: string) => (db.prepare('SELECT COUNT(*) AS n FROM releases WHERE game_id = ?').get(g) as { n: number }).n
   assert.equal(n('gt7'), 0)
   assert.ok(n('dawnwalker') >= 1)
+  assert.equal((db.prepare("SELECT status FROM platform_releases WHERE release_id = ? AND platform = 'ps5'").get(lead) as { status: string }).status, 'announced', 'the lead game row is re-read: a preview is announced, not live')
+})
+
+test('a date-named press row with a noted release up to 3 days before it folds into that release (Fallout 76 World Pets, 1 and 2 Dec)', async () => {
+  const db = openDb(':memory:')
+  await seedGames({ db, fetchFn: fakeFetch({}), igdb: null })
+  const day = (d: number) => new Date(Date.now() - d * 86400e3).toISOString()
+  const studio = store.upsertRelease(db, { gameId: 'dawnwalker', versionKey: `post-${day(5).slice(0, 10)}`, displayName: 'World Pets', kind: 'major', kindBasis: 'inferred', announcedAt: day(5), notes: [{ title: 'Changes', items: ['Pets follow you.'] }] as any, sourceId: 'dawnwalker-steam', ps4: false }).id
+  const press = store.upsertRelease(db, { gameId: 'dawnwalker', versionKey: `major-${day(4).slice(0, 10)}`, displayName: 'PS5 update', kind: 'silent', kindBasis: 'inferred', announcedAt: day(4), notes: [], sourceId: 'pushsquare', ps4: false }).id
+  store.upsertPlatform(db, press, 'ps5', { status: 'live', verification: 'reported', liveAt: store.field(day(4), 'reported', 'pushsquare') })
+  assert.equal(store.mergeSilentDuplicates(db), 1)
+  const ids = (db.prepare("SELECT id FROM releases WHERE game_id = 'dawnwalker'").all() as { id: string }[]).map((r) => r.id)
+  assert.deepEqual(ids, [studio])
+  // an announced press row is not folded: it may be a different, later update
+  const later = store.upsertRelease(db, { gameId: 'dawnwalker', versionKey: `major-${day(3).slice(0, 10)}`, displayName: 'PS5 update', kind: 'silent', kindBasis: 'inferred', announcedAt: day(3), notes: [], sourceId: 'pushsquare', ps4: false }).id
+  store.upsertPlatform(db, later, 'ps5', { status: 'announced', verification: 'reported' })
+  assert.equal(store.mergeSilentDuplicates(db), 0)
 })
