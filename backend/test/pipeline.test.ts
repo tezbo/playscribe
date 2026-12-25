@@ -1157,3 +1157,18 @@ test('bug-169 alert: a notesGap game says it can\u2019t read the notes, never wa
     delete game.notesLink
   }
 })
+
+// bug-216 (Jun, beta 8): a story that only mentions the game in passing is not news about it.
+test('bug-216: a comparison or a person naming the game past the opening words is a passing mention; a headline that opens with the game is not', async () => {
+  const { isPassingMention } = await import('../src/ingest/pipeline.ts')
+  const g = { id: 'hades-2', name: 'Hades II' }
+  assert.equal(isPassingMention(g, 'The animator of the prettiest roguelike I’ve seen since Hades 2 suddenly died during development'), true)
+  assert.equal(isPassingMention(g, 'Ocarina of Time remake is a reminder that "not much does it better" than Zelda, Hades 2 lead says'), true)
+  assert.equal(isPassingMention(g, 'Despite AI and layoffs, Hades 2 director is optimistic because people will always want great games'), true)
+  assert.equal(isPassingMention({ id: 'stardew-valley', name: 'Stardew Valley' }, 'Fields of Mistria is still the best farming simulator since Stardew Valley'), true)
+  assert.equal(isPassingMention({ id: 'minecraft', name: 'Minecraft' }, 'This 100-player medieval siege simulator that looks like Minecraft but plays like Chivalry 2'), true)
+  assert.equal(isPassingMention(g, 'Hades II v1.0 Is Now Available!'), false)
+  assert.equal(isPassingMention(g, 'Hades 2 director says the game will get a free update'), false)
+  assert.equal(isPassingMention(g, 'Supergiant adds a new weapon aspect to Hades II in its latest patch'), false)
+  assert.equal(isPassingMention({ id: 'hades', name: 'Hades' }, 'Hades & Hades II Gallery Exhibition!'), false)
+})

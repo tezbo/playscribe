@@ -1,0 +1,63 @@
+name: Re-run dropped jobs
+
+# GitHub drops a queued macOS job that waits about 16 to 25 minutes for a runner, cancelling it with the annotation
+# "The job was not acquired by Runner of type hosted even after multiple attempts" (24 Dec; runs 51583052059, 51587525546,
+# 51577720772, 51589028721). The job never started a step. This workflow, on a free Linux runner, re-runs only such jobs
+# (tools/ci/rerun_dropped.py): up to 12 times, only while the commit is still its branch's latest, never a job that ran and failed.
+# A dropped job that stays dropped stays cancelled; nothing here counts it as a pass.
+# It never fails, so it adds no failure email. The release lanes (TestFlight, Release, Signing check) are not watched.
+# A workflow_run workflow runs from main, so this only takes effect once merged. Dispatch with a run id and dry_run to test.
+on:
+  workflow_run:
+    workflows:
+      - Precheck
+      - iOS
+      - Screen diffs
+      - Duo scenarios (real hinge)
+      - iOS UI
+      - iOS UI one test
+      - Duo poses (real hinge)
+      - Duo outer cover proof
+      - Duo fold probe
+      - Pose stills (CI simulator)
+      - Harness stills
+      - iPhone audit
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id: { description: 'The run to look at', required: true }
+      dry_run: { description: 'true only says what it would re-run', default: 'true' }
+  pull_request:
+    paths: ['tools/ci/rerun_dropped.py', 'tools/ci/test_rerun_dropped.py', '.github/workflows/rerun-dropped.yml']
+
+permissions:
+  contents: read
+  actions: write
+  checks: read
+
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd tools/ci && python3 -m unittest test_rerun_dropped -v
+
+  rerun:
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && (github.event.workflow_run.conclusion == 'cancelled' || github.event.workflow_run.conclusion == 'failure')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    concurrency:
+      group: rerun-dropped-${{ github.event.workflow_run.id || inputs.run_id }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Re-run the jobs that never got a runner
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+        run: python3 tools/ci/rerun_dropped.py

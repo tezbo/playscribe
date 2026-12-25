@@ -27,7 +27,8 @@ import { gameFromRow, getRelease, listReleases, newsOf, releaseFromRow, sourceCh
 // A later real update is newer than the floor and wins. Raise it again for the next change of shape, to a time already past when the change publishes: a floor in the future would hide a real update that lands before it.
 // 7 Dec 2026 (s-07-tips-app-wire): games/<id>.json gained `tips`, published from the first Feed run after #877; raised so every device
 // re-reads its library games once and caches the tips the app now shows.
-export const SHAPE_STAMP = '2026-12-07T15:30:00.000Z'
+// 24 Dec 2026 (bug-215): every release's headline and note lines change (count line for a post with no subtitle, list marks stripped), so every device re-reads each game once.
+export const SHAPE_STAMP = '2026-12-24T11:00:00.000Z'
 const write = (path: string, data: unknown) => writeFileSync(path, JSON.stringify(data, null, 1) + '\n')
 
 /**

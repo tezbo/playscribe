@@ -402,7 +402,16 @@ struct ReleasePage: View {
             } else {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(status.primary).font(PlayscribeFont.subheadline.weight(.semibold))
-                    if let v = status.version { Text(v.keepingVersionsTogether).font(PlayscribeFont.subheadline).monospacedDigit().lineLimit(1).minimumScaleFactor(typeSize.isAccessibilitySize ? 0.6 : 1).foregroundStyle(PlayscribeRole.textSecondary) }
+                    if let v = status.version {
+                        if status.versionIsSentence {
+                            // A press-only number carries its hedge in the same line ("Version 01.019.000, not confirmed by the
+                            // publisher."): it wraps by words and is never cut (copy-reported-update-version-line).
+                            Text(v.keepingVersionsTogether).font(PlayscribeFont.subheadline).monospacedDigit().foregroundStyle(PlayscribeRole.textSecondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        } else {
+                            Text(v.keepingVersionsTogether).font(PlayscribeFont.subheadline).monospacedDigit().lineLimit(1).minimumScaleFactor(typeSize.isAccessibilitySize ? 0.6 : 1).foregroundStyle(PlayscribeRole.textSecondary)
+                        }
+                    }
                     if let n = status.note { Text(n).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary).fixedSize(horizontal: false, vertical: true).padding(.top, noteGap) }
                 }
                 .accessibilityElement(children: .ignore).accessibilityLabel(status.spoken)

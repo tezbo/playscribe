@@ -21,6 +21,11 @@ on:
         required: false
         default: '1'
 
+# actions: read lets the prebuilt step download the compiled products Precheck kept for this tree.
+permissions:
+  contents: read
+  actions: read
+
 concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: true
@@ -59,16 +64,24 @@ jobs:
           if [ -z "$udid" ]; then echo "::error::No iOS 27.1 iPhone simulator on this runner"; xcrun simctl list runtimes; exit 1; fi
           echo "Using ${udid#* }"
           echo "udid=${udid%% *}" >> "$GITHUB_OUTPUT"
+      # Precheck compiled exactly this ios/ tree on the branch push and kept the products. A hit skips this job's own compile (the
+      # unit tests' and the UI tests'); the tests run the same way, from the same code. A miss compiles as before.
+      - name: Compiled products for this tree, if Precheck kept them
+        id: pre
+        uses: ./.github/actions/prebuilt
+        with: { token: '${{ github.token }}' }
       - name: Build and test
         run: |
           status=0
           extra=()
+          verb=test
+          if [ "$HIT" = true ]; then verb=test-without-building; extra+=(-derivedDataPath dd); echo "using Precheck's compiled products"; fi
           [ -n "$ONLY" ] && extra+=("-only-testing:$ONLY")
           [ "${ITER:-1}" -gt 1 ] 2>/dev/null && extra+=(-test-iterations "$ITER")
           # A dispatched UI test (bug-063 red-first probe) needs the scheme that holds PlayscribeUITests.
           scheme="${SCHEME:-Playscribe}"
           case "$ONLY" in PlayscribeUITests/*) scheme=PlayscribeUI ;; esac
-          xcodebuild test \
+          xcodebuild "$verb" \
             -project ios/Playscribe.xcodeproj -scheme "$scheme" \
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -resultBundlePath build/TestResults.xcresult \
@@ -84,6 +97,7 @@ jobs:
           echo "xcodebuild exited with $status"
           exit "$status"
         env:
+          HIT: ${{ steps.pre.outputs.hit }}
           SCHEME: ${{ vars.IOS_SCHEME }}
           ONLY: ${{ inputs.only_testing }}
           ITER: ${{ inputs.iterations }}
@@ -92,7 +106,8 @@ jobs:
       # failure meaning: a UI test compile error surfaces on the PR and not first at the Mac gate. It runs even when the unit
       # tests failed, so one push shows both.
       - name: Compile the UI tests (formerly the ui-build job)
-        if: ${{ !cancelled() }}
+        # Precheck's products hold the UI tests' compile as well (it builds both schemes), so a hit has nothing left to compile.
+        if: ${{ !cancelled() && steps.pre.outputs.hit != 'true' }}
         run: |
           status=0
           # Generic simulator destination: compiling needs no booted device.

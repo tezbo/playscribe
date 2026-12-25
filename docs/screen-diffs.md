@@ -21,6 +21,7 @@ Workflow: `.github/workflows/screen-diffs.yml`. Compare step: `ios/tools/qa/scre
    games keep one order.
    - Matrix: library, game, updates, settings and upcoming screens.
    - Poses and sizes: every pose at std and AX5, plus AX3 in Closed and Tabletop only. That is 70 stills a side.
+3a. `before-cache` (ubuntu, free) looks up main's stills for this PR: key is the UTC day, main's SHA and a hash of the harness folder. On a hit it publishes them as the `screens-before` artifact and `render` runs the after side only, saving about 15 macOS minutes of about 55 per push. On a miss both sides render, and the before side saves its stills for the PR's next push. Nothing about the compare changes.
 4. `compare` diffs the two sets. It pushes the changed images to the `screen-diffs` branch, then writes the PR comment.
    - Only this workflow writes the branch. Each run adds a commit, and the comment links its images by that commit's SHA, so
      links in older comments and run pages keep working. Keep the branch: it is never merged, so the merged-only branch

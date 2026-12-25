@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { extractNotes } from '../src/ingest/notes.ts'
-import { headlinesOf } from '../src/digest.ts'
+import { quotedLinesOf as headlinesOf } from '../src/digest.ts'
 import { alertCopy } from '../src/push/notify.ts'
 
 // Terry 7 Dec 2026, STAR WARS: Galactic Racer "Speed Legends Update": bold-only lines were bullets inside the group above.

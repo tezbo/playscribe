@@ -5,7 +5,7 @@
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
 UDID=$1; OUT=$2; shift 2; FAILED=""; SCEN=${*:-continuity trailer closedax5 schemes video}
-SHA=$(git rev-parse --short HEAD 2>/dev/null || echo nosha); B=co.codeconnectors.playscribe; mkdir -p "$OUT"
+SHA=${DUO_SHA:-$(git rev-parse --short HEAD 2>/dev/null || echo nosha)}; B=co.codeconnectors.playscribe; mkdir -p "$OUT"  # DUO_SHA: the commit whose app is installed (a run that shoots several branches)
 AX5=UICTContentSizeCategoryAccessibilityXXXL
 # Timing (Sprint 3 retro, card qa-gate-runs-fit-the-clock). Every still logs "+Ns" since the last launch or fold, with the wall
 # clock, so a first dispatch shows how long each state took to appear. DUO_DEADLINE (epoch seconds, set by the workflow a few
