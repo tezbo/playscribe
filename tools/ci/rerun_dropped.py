@@ -6,7 +6,7 @@ attempts" (24 Dec: runs 51583052059, 51587525546, 51577720772, 51589028721). Suc
 repeats nothing. This script re-runs those jobs, one by one (never rerun-failed-jobs, which would also repeat a job that ran and
 failed), when ALL of these hold:
   - the run is finished with a cancelled or failure conclusion, on this repository (not a fork);
-  - the run has been attempted at most 3 times (so a job gets the original plus at most 3 re-runs);
+  - the run has been attempted at most 12 times (so a job gets the original plus at most 12 re-runs; only a job that never got a runner can be re-run, so the cap bounds waiting, not cost);
   - the commit is still the latest on its branch, for push and pull_request runs (a newer push makes the run stale, and its own concurrency rule cancels it);
   - the job's conclusion is cancelled, it never had a runner, it started no step, and its annotation is exactly the message above.
 A dropped job that stays dropped after the last attempt stays cancelled: nothing here turns it into a pass.
@@ -18,7 +18,7 @@ import subprocess
 import sys
 
 DROPPED = "The job was not acquired by Runner of type hosted even after multiple attempts"
-MAX_RUN_ATTEMPT = 3  # re-run while the run is on attempt 1, 2 or 3: at most 3 re-runs per job
+MAX_RUN_ATTEMPT = 12  # re-run while the run is on attempt 1 to 12: at most 12 re-runs per job
 
 
 def dropped_jobs(jobs, annotations_of):
