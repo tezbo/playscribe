@@ -1195,3 +1195,22 @@ test('pressStatusOf: a recap of a past date is not an announcement; a December a
   assert.equal(pressStatusOf('Game Update 1.2 on PS5', 'The update arrives on 10th December and adds cars.', '2026-12-05T10:00:00.000Z'), 'announced')
   assert.equal(pressStatusOf('Game Update 1.2 on PS5', 'The update arrives on 14th January and adds cars.', '2026-12-05T10:00:00.000Z'), 'announced')
 })
+
+// data-persona-games-sweep-08 (GT7): the 5 Dec article was seen and dropped before the matching fix; a backfill reads it again.
+test('a backfill reads again a press post that made no release; a normal run does not', async () => {
+  const { runIngest, seedGames } = await import('../src/ingest/pipeline.ts')
+  const day = (d: number) => new Date(Date.now() - d * 86400e3).toISOString()
+  const db = openDb(':memory:')
+  const fetchFn = fakeFetch({
+    'https://www.pushsquare.com/news/2026/12/gt7-family': pressArticle("Gran Turismo 7's Free PS5 Update Adds Family Mode", 'The next major update, due out on 10th December, adds cars.'),
+    'https://www.pushsquare.com/tags/updates': pressIndexPage([{ title: "Gran Turismo 7's Free PS5 Update Adds Family Mode", path: 'news/2026/12/gt7-family', date: '2026-12-05T10:00:00.000Z', tags: ['PS5', 'Gran Turismo', 'Updates'] }]),
+  })
+  const deps = { db, fetchFn, igdb: null }
+  await seedGames(deps)
+  db.prepare("INSERT INTO seen_posts (source_id, post_id, release_id, seen_at) VALUES ('pushsquare', 'https://www.pushsquare.com/news/2026/12/gt7-family', NULL, ?)").run(day(1))
+  await runIngest(deps)
+  assert.equal((db.prepare("SELECT COUNT(*) AS n FROM releases WHERE game_id = 'gt7'").get() as { n: number }).n, 0, 'a normal run leaves a seen post alone')
+  await runIngest(deps, { until: '2026-11-01T00:00:00.000Z', force: true })
+  const row = db.prepare("SELECT p.status FROM releases r JOIN platform_releases p ON p.release_id = r.id AND p.platform = 'ps5' WHERE r.game_id = 'gt7'").get() as { status: string } | undefined
+  assert.equal(row?.status, 'announced')
+})

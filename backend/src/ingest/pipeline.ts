@@ -680,7 +680,9 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
     }
     const posts = await poll(deps, s, summary, { until: opts.until })
     for (const post of (posts ?? []).sort((a, b) => a.publishedAt.localeCompare(b.publishedAt))) {
-      if (store.isSeen(deps.db, s.id, post.postId)) continue
+      // A backfill also reads again a press post that made no release, so a matching rule fixed since reaches it (the 5 Dec
+      // Gran Turismo 7 article, seen on 5 Dec and dropped because "7's" never matched the game).
+      if (store.isSeen(deps.db, s.id, post.postId) && !(opts.until && s.kind === 'pressIndex' && store.seenWithoutRelease(deps.db, s.id, post.postId))) continue
       if (opts.until && post.publishedAt < opts.until) continue
       // Shared feeds cover every game: a post counts only if it names the game and reads like a patch;
       // a press list counts only posts about PS5.
