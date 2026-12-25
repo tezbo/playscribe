@@ -242,7 +242,8 @@ struct NewsChapter: View {
         let list = store.items[gameID] ?? []
         VStack(alignment: .leading, spacing: 12) {
             if onStage {
-                if let first = list.first { storyRow(first, game: nil) }
+                // Plain stage text, hidden from VoiceOver: the panel below reads every story once, where it can be tapped (Iris, bug-220).
+                if let first = list.first { storyRow(first, game: nil).accessibilityHidden(true) }
             } else {
                 full(list)
             }

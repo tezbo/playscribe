@@ -546,6 +546,28 @@ beta7) # bug-195/196/197 (beta 6): GTA VI News (no headlines: honest line, tab k
   launch -qaRoute gamepage/efootball-2024; sleep 10; fold 90 landscape-left; sleep 6; snap beta7 5-efootball2024-book
   fold 180 landscape-left; sleep 6; snap beta7 6-efootball2024-open
   ;;
+newstabletop) # bug-220 (Iris 25 Dec): Tabletop News in the lower panel, the stage keeps the newest story (hidden from VoiceOver). Quiet
+  # game with the series block and a busy game, std and AX5, light: at rest, scrolled to the last story, and (std) Show all expanded.
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
+    for kind in series busy; do
+      launch -qaRoute news-quiet/dawnwalker/$kind; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 6; snap newstabletop 1-$kind-$tag
+      scroll_end 335,880 335,560 newstabletop-$kind-$tag; snap newstabletop 2-$kind-$tag-end
+    done
+  done
+  xcrun simctl ui "$UDID" content_size large
+  launch -qaRoute news-quiet/dawnwalker/series; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 6
+  # Scroll until Show all's frame is on screen in the lower half (its y between 520 and 900), not just in the tree.
+  for i in 1 2 3 4 5 6; do
+    y=$(sim-use ui --device "$UDID" 2>/dev/null | grep 'newsSeriesShowAll' | head -1 | grep -o '([0-9.-]*,[0-9.-]*' | cut -d, -f2); y=${y%.*}
+    [ -n "$y" ] && [ "$y" -gt 520 ] && [ "$y" -lt 900 ] && break
+    sim-use swipe --from 335,880 --to 335,640 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done
+  echo "newstabletop showall before tap: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'newsSeriesShowAll' | head -1)"
+  sim-use tap "#newsSeriesShowAll" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 2
+  echo "newstabletop showall after tap: $(sim-use ui --device "$UDID" 2>/dev/null | grep -cE 'Sample series story') series rows"
+  snap newstabletop 3-series-std-showall
+  fold 0 portrait
+  ;;
 newsquiet) # s-news-quiet-01/04/05 (Iris's design 24 Dec): a quiet game's News (the dated line, "Older stories", 10 rows) and a never-covered
   # game ("No stories about <Game> found yet."), no network, in all six poses at std and AX5 (quiet), light, plus dark std.
   # Fold poses first, the cover display last (header rule: a landscape launch on the cover leaves later folds stuck).
