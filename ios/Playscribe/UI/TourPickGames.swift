@@ -280,6 +280,7 @@ struct TourPickGames: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("tourPickAdd")
+                .accessibilityShowsLargeContentViewer()
                 .tappableFrame()
             }
             Button { model.finishTourPicking(adding: []) } label: {
@@ -289,6 +290,7 @@ struct TourPickGames: View {
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("tourPickSkip")
+            .accessibilityShowsLargeContentViewer()
             .tappableFrame()
         }
         .frame(maxWidth: .infinity)
