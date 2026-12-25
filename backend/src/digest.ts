@@ -79,10 +79,22 @@ export const usable = (t: string) => !headingLike(t) && t.length >= 12 && noteWo
 const CODE = /\b[a-z]+[A-Z][A-Za-z]*\b|\b[a-z]+:[a-z_]+\b|\b[a-z]+_[a-z_]+\b/
 const INTERFACE = /\b(tabs?|columns?|menus?|pop-?ups?|buttons?|icons?|tooltips?|UI|user interface|typos?|text strings?|labels?|fonts?|localis\w*|localiz\w*|translations?|scrollbars?)\b/i
 
+/** The text before its last bracket when that bracket was never closed ("Added a boss (Daedalus -" gives "Added a boss"). */
+const withoutOpenBracket = (t: string) => {
+  const stack: number[] = []
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i]!
+    if (c === '(' || c === '[' || c === '{') stack.push(i)
+    else if (c === ')' || c === ']' || c === '}') stack.pop()
+  }
+  return stack.length ? t.slice(0, stack[0]).replace(/[\s.:;,\-\u2013\u2014]+$/, '') : t
+}
+
+// bug-215: a cut never ends inside a bracket ("(Daedalus -…" on Hades II's page).
 export const cutAtWord = (text: string, max = HEADLINE_MAX) => {
   const t = text.replace(/\s+/g, ' ').trim().replace(/[.:;,\s]+$/, '')
   if (t.length <= max) return t
-  const cut = t.slice(0, max).replace(/\s+\S*$/, '').replace(/[.:;,\s]+$/, '')
+  const cut = withoutOpenBracket(t.slice(0, max).replace(/\s+\S*$/, '')).replace(/[.:;,\s]+$/, '')
   return `${cut}…`
 }
 
@@ -101,7 +113,7 @@ const FEATURE_NAME = /^(?=.*[a-z])[A-Z0-9][\w'’+&-]*(?:\s+[\w'’+&-]+){0,3}$/
 
 const GENERIC_SECTION = /^(?:changes|patch notes|new|improvements?(?:\/additions)?|additions?(?:\/improvements)?|performance|bug ?fixes|what['’]?s new|new (?:features?|content|additions?)|features?|content|additions?|improvements?|updates?|general|highlights?|enhancements?|overview|summary|release notes)$/i
 
-export const headlinesOf = (notes: NoteSection[], displayName = ''): { headline?: string; keyChanges?: string[] } => {
+const pickLines = (notes: NoteSection[], displayName = ''): { subtitle: string | null; keys: string[] } => {
   const rank: Record<string, number> = { new: 0, balance: 1, fixed: 2, other: 3 }
   const picks: { text: string; r: number; order: number }[] = []
   let order = 0
@@ -153,12 +165,56 @@ export const headlinesOf = (notes: NoteSection[], displayName = ''): { headline?
     keys.push(cutAtWord(p.text, 140))
     if (keys.length === KEY_MAX + 1) break
   }
-  const subtitle = titleSubtitle(displayName)
+  return { subtitle: titleSubtitle(displayName), keys }
+}
+
+/**
+ * The lead line of a post the way headlines were quoted before bug-215: the post's subtitle, else the most significant official line, with
+ * the next lines as key changes. It is no longer what the feed publishes as a headline (see headlinesOf); the line choice still decides which
+ * lines come first, so its tests stay on it.
+ */
+export const quotedLinesOf = (notes: NoteSection[], displayName = ''): { headline?: string; keyChanges?: string[] } => {
+  const { subtitle, keys } = pickLines(notes, displayName)
   const headline = subtitle ? cutAtWord(subtitle) : keys[0] ? cutAtWord(keys[0]) : undefined
   // bug-097: a headline quoted from the first key change is not repeated as What's new bullet 1 (Minecraft 26.60 showed "Added
   // custom sounds for Ice block" as the subtitle and again as the first bullet); the key changes start at the next line.
   const shown = subtitle ? keys.slice(0, KEY_MAX) : keys.slice(1, KEY_MAX + 1)
   return { ...(headline ? { headline } : {}), ...(shown.length ? { keyChanges: shown } : {}) }
+}
+
+/**
+ * bug-215 (Jun, beta 4 and beta 8): a headline is only ever the post's own summary, the subtitle in its title ("Update 7.2: The
+ * Decimation"). A line from the middle of a list is not a summary ("Reduced likelihood of Coglings targeting off-screen enemies" led
+ * Silksong's page, Blue Prince Hotfix 1.7.1 led with a Mac cursor fix), so a post with no subtitle has no headline and the app shows no
+ * second line. Its best lines are still the key changes, from the first.
+ */
+export const headlinesOf = (notes: NoteSection[], displayName = ''): { headline?: string; keyChanges?: string[] } => {
+  const { subtitle, keys } = pickLines(notes, displayName)
+  const shown = keys.slice(0, KEY_MAX)
+  const headline = subtitle ? cutAtWord(subtitle) : countLine(digestOf(notes))
+  return { ...(headline ? { headline } : {}), ...(shown.length ? { keyChanges: shown } : {}) }
+}
+
+// bug-215 (Nadia, 24 Dec; wording Ezra's, signed by Iris, design/0.8-copy/ezra-finals-24dec.md): with no subtitle the second line is a count of
+// the update's own changes, the same counts the break page uses. A count, not a summary: digits, no adjectives, no size words, never a zero.
+// Kinds in order: new things, balance changes, fixes, other changes; commas with "and" before the last kind; "other changes" read as
+// "changes" when it is the only kind.
+const COUNT_WORDS: { key: 'new' | 'balance' | 'fixed' | 'other'; one: string; many: string }[] = [
+  { key: 'new', one: 'new thing', many: 'new things' },
+  { key: 'balance', one: 'balance change', many: 'balance changes' },
+  { key: 'fixed', one: 'fix', many: 'fixes' },
+  { key: 'other', one: 'other change', many: 'other changes' },
+]
+export const countLine = (d: Pick<Digest, 'new' | 'balance' | 'fixed' | 'other'>): string | undefined => {
+  const kinds = COUNT_WORDS.filter((w) => d[w.key] > 0)
+  if (!kinds.length) return undefined
+  const parts = kinds.map((w) => {
+    const n = d[w.key]
+    // "other" alone is just "changes".
+    const word = kinds.length === 1 && w.key === 'other' ? (n === 1 ? 'change' : 'changes') : n === 1 ? w.one : w.many
+    return `${n} ${word}`
+  })
+  return parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`
 }
 
 // Releases the app bundles with a hand-written headline (the demo games): the feed leaves them alone, because the app lets the feed's value win.

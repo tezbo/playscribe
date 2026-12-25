@@ -12,6 +12,10 @@ import { isUrl } from '../src/contract.ts'
 import { mergeInfoLinks, type InfoLinks } from '../src/infoLinks.ts'
 import { registry, steamAppIdOf } from '../src/registry.ts'
 import { basicsOf, type IgdbBasics } from '../src/igdbBasics.ts'
+import { artworkTypes } from '../src/artwork.ts'
+import { stillsOf, type Still } from '../src/stills.ts'
+import { exportWorld, loadWorldFiles, type WorldEntry } from '../src/world.ts'
+import { videoRank } from '../src/videoOrder.ts'
 
 const { TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET } = process.env
 const outDir = process.argv[2]
@@ -39,10 +43,21 @@ export interface GameInfo {
   themes?: IgdbBasics['themes']
   franchises?: IgdbBasics['franchises']
   timeToBeat?: IgdbBasics['timeToBeat']
+  /** IGDB screenshots then key art for the World reel: image ids with their kind, at most 12. Absent where IGDB has none. */
+  stills?: Still[]
+  /** IGDB collections and franchises the game belongs to: ids "c<id>" / "f<id>" with their names. The feed joins games of one series by id. */
+  series?: { id: string; name: string }[]
+  /** World-lite entries for Companion (setting and opening premise), from src/sources/world/. Absent where we have none; sources stay in the repo. */
+  world?: WorldEntry[]
 }
 
 // Patch notes page: the registry's official PS5 news page (a web page, not a feed), else the game's Steam news.
 const steamNews = (id: number) => `https://store.steampowered.com/news/app/${id}`
+const worldByIgdb = new Map<number, WorldEntry[]>()
+for (const f of loadWorldFiles()) {
+  const igdbId = (registry.games as Record<string, { igdbId?: number }>)[f.game]?.igdbId
+  if (igdbId) worldByIgdb.set(igdbId, exportWorld(f))
+}
 const registryNotes = new Map<number, string | null>()
 const registryLinks = new Map<number, InfoLinks>()
 for (const g of Object.values(registry.games)) {
@@ -63,18 +78,28 @@ const linksOf = (g: any): GameInfo['links'] => {
   return mergeInfoLinks(registryLinks.get(g.id), { official, patchNotes })
 }
 
-const videoRank = (name: string) => (/launch/i.test(name) ? 0 : /trailer/i.test(name) ? 1 : 2)
 
 const [ps5] = await igdb.query<{ id: number }>('platforms', 'fields id; where slug = "ps5"; limit 1;')
 const types = await igdb.query<{ id: number; type: string }>('game_types', 'fields id,type; limit 50;')
 const typeIds = types.filter((t) => ['Main Game', 'Remake', 'Remaster', 'Expanded Game', 'Port'].includes(t.type)).map((t) => t.id)
 if (!ps5 || !typeIds.length) throw new Error('PS5 platform or game types not found')
 
+const artTypes = await artworkTypes((e, b) => igdb.query(e, b))
+const typeName = (id: number | undefined) => (id == null ? undefined : artTypes.get(id))
+
 const shards: Record<string, GameInfo>[] = Array.from({ length: SHARDS }, () => ({}))
 let n = 0
 const seen = new Set<number>()
 const FIELDS =
-  'fields summary,storyline,genres.name,first_release_date,videos.video_id,videos.name,websites.url,websites.type,similar_games.name,similar_games.cover.image_id,game_modes.name,themes.name,franchises.name,collections.name;'
+  'fields summary,storyline,genres.name,first_release_date,videos.video_id,videos.name,websites.url,websites.type,similar_games.name,similar_games.cover.image_id,game_modes.name,themes.name,franchises.name,franchises.id,collections.name,collections.id,screenshots.image_id,screenshots.width,screenshots.height,artworks.image_id,artworks.width,artworks.height' + (artTypes.size ? ',artworks.artwork_type;' : ';')
+
+const seriesRefsOf = (g: any): { id: string; name: string }[] | undefined => {
+  const refs = [
+    ...(g.collections ?? []).map((c: any) => ({ id: `c${c.id}`, name: c.name })),
+    ...(g.franchises ?? []).map((f: any) => ({ id: `f${f.id}`, name: f.name })),
+  ].filter((r) => Number.isInteger(Number(r.id.slice(1))) && typeof r.name === 'string' && r.name.trim())
+  return refs.length ? refs : undefined
+}
 
 const addPage = async (page: any[], label: string) => {
   // Time to beat is its own IGDB endpoint, keyed by game id.
@@ -104,6 +129,9 @@ const addPage = async (page: any[], label: string) => {
       links: linksOf(g),
       similar: similarOf(g.similar_games, g.id),
       ...basicsOf(g, ttb.get(g.id)),
+      series: seriesRefsOf(g),
+      world: worldByIgdb.get(g.id),
+      stills: (() => { const st = stillsOf(g.screenshots, g.artworks, typeName); return st.length ? st : undefined })(),
     }
     shards[g.id % SHARDS]![g.id] = JSON.parse(JSON.stringify(info))
     seen.add(g.id)
@@ -144,3 +172,12 @@ const dir = join(outDir, 'v1', 'info')
 mkdirSync(dir, { recursive: true })
 shards.forEach((games, i) => writeFileSync(join(dir, `${i}.json`), JSON.stringify({ games }) + '\n'))
 console.log(`wrote ${SHARDS} info shards for ${n} games`)
+// s-11a: how many games have enough stills for the reel (5 or more); the top-300 is the measure everywhere else.
+try {
+  const top = new Set<number>(JSON.parse(readFileSync(new URL('./ps5-coverage-top300.json', import.meta.url), 'utf8')).ids)
+  const inIndex = JSON.parse(readFileSync(join(outDir, 'v1', 'index.json'), 'utf8')).games.filter((g: any) => top.has(g.igdbId)).map((g: any) => g.igdbId as number)
+  const stillsOfId = (id: number) => shards[id % SHARDS]?.[id]?.stills?.length ?? 0
+  console.log(`game-info: top-300 games with 5 or more stills: ${inIndex.filter((id: number) => stillsOfId(id) >= 5).length} of ${inIndex.length}; all games: ${shards.flatMap((s) => Object.values(s)).filter((g) => (g.stills?.length ?? 0) >= 5).length} of ${n}`)
+} catch (e) {
+  console.error(`game-info: stills count skipped: ${(e as Error).message}`)
+}

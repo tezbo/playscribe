@@ -347,6 +347,8 @@ final class AppModel {
     /// A game's trailer from its basics, or a Gallery video (no release). The game gives the Tabletop stage its key art.
     var trailer: (videoID: String, name: String, gameID: String?)?
     var highlight: String?
+    /// QA (INTERNAL): keeps the Library's tile highlight (which fades after 1 s) so a still can show it.
+    var qaHoldHighlight = false
     /// GR-4: the in-book and Search tab note query, and its scope. Kept across pose changes (P-1).
     var noteQuery = ""
     /// Tabletop: first-letter filter for the notes search (the keyboard never opens there).
@@ -674,6 +676,34 @@ final class AppModel {
         browsedGames[g.id] = g
         return g.id
     }
+
+    /// bug-157: a name typed into "Add it yourself" that already means a game. The library comes first (a second tile for the same
+    /// name is never made), then the catalogue's one game of that name (added as the real game, with its updates). A name that matches
+    /// nothing, or two catalogue games, is nil and adds as typed.
+    enum TypedGameMatch: Equatable {
+        case inLibrary(CatalogGame)
+        case catalogue(CatalogGame)
+    }
+    func typedGameMatch(_ typed: String) -> TypedGameMatch? {
+        let key = CatalogGame.matchKey(typed)
+        guard !key.isEmpty else { return nil }
+        if let g = data.collection.lazy.compactMap({ self.game($0.gameID) }).first(where: { CatalogGame.matchKey($0.name) == key }) {
+            return .inLibrary(g)
+        }
+        let found = fixtures.games.filter { CatalogGame.matchKey($0.name) == key && entry($0.id) == nil }
+        return found.count == 1 ? .catalogue(found[0]) : nil
+    }
+
+    /// bug-157: the typed name is already in the library. Nothing is added; the game's tile is the one that shows, with a toast.
+    func showAlreadyInLibrary(_ g: CatalogGame, toastSeconds: Double? = nil) {
+        nav.filter = .all
+        highlight = g.id
+        highlightSet = [g.id]
+        nav.anchors["library"] = "lib-\(g.id)"
+        show(Toast(text: Self.alreadyInLibraryText(g.name.gluingTrailingNumeral), seconds: toastSeconds))
+    }
+    /// Ezra's words (24 Dec): the game is named, a full sentence.
+    static func alreadyInLibraryText(_ name: String) -> String { "\(name) is already in your library." }
 
     /// Opens a game page without adding it to the library (opening is not a watchlist action).
     func browseGame(_ game: CatalogGame) {
@@ -1631,6 +1661,11 @@ final class AppModel {
             default: startTour()
             }
         case "demo": resetDemo()
+        // QA (INTERNAL, bug-157): `already-in-library` is what typing a name the library holds does: the demo Library with the
+        // "Already in your library" toast showing and that game's tile highlighted, nothing added.
+        case "already-in-library":
+            resetDemo()
+            if let g = data.collection.compactMap({ game($0.gameID) }).first { qaHoldHighlight = true; showAlreadyInLibrary(g, toastSeconds: 3600) }   // held for the still
         case "store-set":
             loadStoreSet(plus: parts.first == "plus")
             // "store-set/end": the Library scrolled as far as it goes, to check the last row clears the tab bar.
@@ -2183,6 +2218,17 @@ final class AppModel {
         // QA (INTERNAL): the game page on one section, e.g. gamepage/dawnwalker/gallery (R-11 stills at AX5, where the tabs are a picker).
         case "gamepage" where parts.count == 2:
             openGame(parts[0], chapter: Chapter(rawValue: parts[1]) ?? .updates)
+            nav.detailReleaseID = nil
+            linksSheetOpen = false
+        // QA (INTERNAL): `news-quiet/<game>[/series|/none]` (s-news-quiet-05): that game's News with no network. Default: 12 stories,
+        // the newest 75 days old (the dated line, "Older stories", 10 rows). `/none`: no stories ever. `/series` (s-news-quiet-03):
+        // the default plus 7 invented series stories ("From the Dawnwalker series", 5 rows, "Show all 7"); `/none/series`: the series
+        // under "No stories about <Game> yet."; `/busy` (bug-220): 20 stories from the last 40 days, News as usual.
+        case "news-quiet" where parts.count >= 1:
+            let none = parts.count > 1 && parts[1] == "none"
+            let withSeries = parts.dropFirst().contains("series")
+            qaQuietNews(parts[0], none: none, series: withSeries, busy: parts.dropFirst().contains("busy"))
+            openGame(parts[0], chapter: .news)
             nav.detailReleaseID = nil
             linksSheetOpen = false
         // QA (INTERNAL): `news-error/<game>` opens that game's News section with every news load failing, for the error line at AX5 (R-7 whole words).
@@ -2986,4 +3032,38 @@ final class AppModel {
     }
     /// bug-146: true while a finger is down on the pill (its button style reports the press); its timer waits meanwhile.
     @ObservationIgnored var pillTouched = false
+}
+
+extension AppModel {
+    /// QA (INTERNAL, s-news-quiet-05): the quiet-news fixture, with no network. 12 invented stories, the newest 75 days old, or none;
+    /// with `series`, 7 invented stories from "the Dawnwalker series" (5 shown, "Show all 7"); with `busy`, 20 stories from the last
+    /// 40 days instead (not quiet, bug-220). Shared with the news-rich routes.
+    func qaQuietNews(_ gameID: String, none: Bool, series: Bool, busy: Bool = false) {
+        let day = 86_400.0
+        var list: [NewsItem] = []
+        if !none {
+            for i in 0..<(busy ? 20 : 12) {
+                let n = i + 1
+                let title: String = i % 2 == 0 ? "Sample story \(n): the studio shares a look at what came next" : "Sample story \(n): a patch round-up"
+                let age: Double = (busy ? 1.0 + Double(i) * 2.0 : 75.0 + Double(i) * 9.0) * day
+                let tag: String = i % 3 == 0 ? "official" : "reported"
+                guard let url = URL(string: "https://example.com/news/\(n)") else { continue }
+                list.append(NewsItem(title: title, date: Date.now.addingTimeInterval(-age), url: url, verification: tag))
+            }
+        }
+        var block: NewsSeries?
+        if series {
+            var rows: [NewsSeries.Item] = []
+            for i in 0..<7 {
+                let n = i + 1
+                let game: String = i % 2 == 0 ? "Dawnwalker: Night Road" : "Dawnwalker Tactics"
+                let age: Double = (2.0 + Double(i) * 6.0) * day
+                guard let url = URL(string: "https://example.com/series/\(n)") else { continue }
+                rows.append(NewsSeries.Item(gameId: nil, gameName: game, title: "Sample series story \(n): a first look at what the studio showed",
+                                            date: Date.now.addingTimeInterval(-age), url: url, verification: i % 3 == 0 ? "official" : "reported"))
+            }
+            block = NewsSeries(name: "Dawnwalker", items: rows)
+        }
+        NewsStore.shared.qaSet(gameID, items: list, newestAt: list.first?.date, series: block)
+    }
 }
