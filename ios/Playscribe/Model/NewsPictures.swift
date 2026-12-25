@@ -1,26 +1,37 @@
 import Foundation
 
 /// s-news-rich-01 (Iris, 24 Dec): every News story sits beside a picture from its own game's pool, never an outlet's (their terms
-/// do not allow it). The pool is the game's bundled art, then its bundled video posters, then the feed's stills (s-11a), then its
+/// do not allow it). The pool is the game's bundled art, then a mid-video frame of each of its videos, then the feed's stills (s-11a), then its
 /// cover on a blurred fill (Iris's page: "key art first, then its Gallery stills, then its cover"). Each story takes the pool's pictures in turn, so a picture repeats only once the pool is used up,
 /// and the choice is the same on every launch. Decorative: hidden from VoiceOver, no caption.
 nonisolated enum NewsPictures {
     enum Picture: Hashable {
         /// A bundled asset or a feed still.
         case still(WorldReel.Still)
+        /// A frame from the middle of one of the game's YouTube videos (`hq2.jpg`, Iris 25 Dec): the default thumbnail is often a
+        /// title card with words baked in ("LAUNCH TRAILER"), which reads as if the story were a trailer. 4:3 with the 16:9 frame
+        /// letterboxed inside it; the view crops the bars.
+        case videoFrame(URL)
         /// The game's cover on a blurred fill: always the pool's last picture.
         case coverBlur
     }
 
-    /// The game's own pictures, each once, in order: bundled art, bundled video posters, feed stills, then the cover on blur.
+    /// The game's own pictures, each once, in order: bundled art, a mid-video frame of each YouTube video, feed stills, then the
+    /// cover on blur. A video with no YouTube ID adds nothing: its bundled poster may be a title card.
     static func pool(_ items: [GalleryItem], feed: [GameBasics.Still]? = nil) -> [Picture] {
         var seen = Set<String>()
         let art = WorldReel.stills(items, feed: nil)
         art.forEach { if let a = $0.asset { seen.insert(a) } }
-        let posters = items.filter { $0.kind == .video && !$0.asset.isEmpty && seen.insert($0.asset).inserted }
-            .map { WorldReel.Still(asset: $0.asset, url: nil, title: "") }
+        let frames = items.filter { $0.kind == .video }.compactMap { $0.href.flatMap(YouTubeLink.id(from:)) }.filter { seen.insert("yt:" + $0).inserted }
+            .compactMap(videoFrameURL).map(Picture.videoFrame)
         let remote = WorldReel.stills([], feed: feed)
-        return (art + posters + remote).map(Picture.still) + [.coverBlur]
+        return art.map(Picture.still) + frames + remote.map(Picture.still) + [.coverBlur]
+    }
+
+    /// YouTube's frame from the middle of the video, 480 x 360.
+    static func videoFrameURL(_ id: String) -> URL? {
+        guard !id.isEmpty, id.allSatisfy({ $0.isLetter || $0.isNumber || $0 == "-" || $0 == "_" }) else { return nil }
+        return URL(string: "https://i.ytimg.com/vi/\(id)/hq2.jpg")
     }
 
     /// Each story's picture, by story id. Stories are taken oldest first; each wants the pool slot its id names (a stable hash, so

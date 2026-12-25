@@ -38,18 +38,27 @@ import Testing
         #expect(NewsPictures.stableHash("a") == 0xaf63_dc4c_8601_ec8c)
     }
 
-    @Test func poolIsArtThenPostersThenFeedStillsThenCover() {
+    @Test func poolIsArtThenVideoFramesThenFeedStillsThenCover() {
         let items = [
             GalleryItem(id: "1", gameID: "g", kind: .artwork, asset: "key", title: "Key art", alt: ""),
             GalleryItem(id: "2", gameID: "g", kind: .video, asset: "poster", title: "Trailer", alt: "", href: "https://youtu.be/x"),
-            GalleryItem(id: "3", gameID: "g", kind: .video, asset: "key", title: "Again", alt: "", href: "https://youtu.be/y"),
+            GalleryItem(id: "3", gameID: "g", kind: .video, asset: "poster2", title: "Again", alt: "", href: "https://youtu.be/x"),
+            GalleryItem(id: "4", gameID: "g", kind: .video, asset: "card", title: "No link", alt: ""),
         ]
         let p = NewsPictures.pool(items, feed: [GameBasics.Still(imageId: "abc", kind: "screenshot")])
         #expect(p.count == 4)
         #expect(p.last == .coverBlur)
         #expect(NewsPictures.pool([]) == [.coverBlur])
         if case .still(let s) = p[0] { #expect(s.asset == "key") } else { Issue.record("art first") }
-        if case .still(let s) = p[1] { #expect(s.asset == "poster") } else { Issue.record("poster second") }
+        // Iris 25 Dec: a video gives its mid-video frame, never its bundled poster (often a title card); one per video.
+        #expect(p[1] == .videoFrame(URL(string: "https://i.ytimg.com/vi/x/hq2.jpg")!))
         if case .still(let s) = p[2] { #expect(s.url?.absoluteString.hasSuffix("/abc.jpg") == true) } else { Issue.record("feed last") }
+        #expect(!p.contains { if case .still(let s) = $0 { return s.asset == "poster" || s.asset == "card" }; return false })
+    }
+
+    @Test func videoFrameURLRejectsOddIDs() {
+        #expect(NewsPictures.videoFrameURL("dQw4w9WgXcQ")?.absoluteString == "https://i.ytimg.com/vi/dQw4w9WgXcQ/hq2.jpg")
+        #expect(NewsPictures.videoFrameURL("a/b") == nil)
+        #expect(NewsPictures.videoFrameURL("") == nil)
     }
 }

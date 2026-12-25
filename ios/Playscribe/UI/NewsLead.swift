@@ -50,6 +50,13 @@ struct NewsPictureView: View {
                 case .still(let s):
                     if let a = s.asset { Image(a).resizable().scaledToFill() }
                     else if let u = s.url { CachedCoverImage(url: u, maxPixel: 640) }
+                case .videoFrame(let u):
+                    // The 4:3 image letterboxes a 16:9 frame: size it so the 16:9 part covers the frame, then clip the bars off.
+                    let w = max(geo.size.width, geo.size.height * 16 / 9)
+                    CachedCoverImage(url: u, maxPixel: 640)
+                        .frame(width: w, height: w * 3 / 4)
+                        .frame(width: w, height: w * 9 / 16)
+                        .clipped()
                 case .coverBlur:
                     if let game {
                         CoverView(game: game, cornerRadius: 0, maxPixel: 480).scaledToFill()
@@ -73,6 +80,9 @@ struct NewsLeadCard: View {
     var item: NewsItem
     var touchable: Bool
     var book = false
+    /// The Tabletop stage (Iris 25 Dec): the picture and the game's name only, so the card ends above the fold; the panel below
+    /// carries the whole card.
+    var compact = false
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -93,15 +103,20 @@ struct NewsLeadCard: View {
             }
             .frame(height: NewsLead.artHeight(book: book, accessibility: typeSize.isAccessibilitySize))
             .clipped()
-            VStack(alignment: .leading, spacing: 6) {
-                WholeWordText(text: item.title, font: PlayscribeFont.title3.weight(.semibold), lines: typeSize.isAccessibilitySize ? 5 : 3)
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 8) { meta }
-                    VStack(alignment: .leading, spacing: 4) { meta }
+            if !compact {
+                VStack(alignment: .leading, spacing: 6) {
+                    // The lead is the one story we promise in full (Iris 25 Dec): no line limit, it wraps whole with date and tag below.
+                    Text(item.title).font(PlayscribeFont.title3.weight(.semibold))
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 8) { meta }
+                        VStack(alignment: .leading, spacing: 4) { meta }
+                    }
+                    .font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
                 }
-                .font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
+                .padding(14)
             }
-            .padding(14)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(PlayscribeRole.chipFill.opacity(0.5))

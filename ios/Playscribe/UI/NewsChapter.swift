@@ -244,10 +244,10 @@ struct NewsChapter: View {
         VStack(alignment: .leading, spacing: 12) {
             if onStage {
                 // Plain stage text, hidden from VoiceOver: the panel below reads every story once, where it can be tapped (Iris, bug-220).
-                // s-news-rich-02: the lead card takes the stage spot while News is not quiet, else the newest story.
+                // s-news-rich-02: the compact lead card (picture and name, Iris 25 Dec) takes the stage spot while News is not quiet, else the newest story.
                 let shown = Array(list.prefix(NewsQuiet.cap(quiet)))
                 if quiet == .normal, let lead = NewsLead.pick(shown) {
-                    NewsLeadCard(gameID: gameID, item: lead, touchable: false).accessibilityHidden(true)
+                    NewsLeadCard(gameID: gameID, item: lead, touchable: false, compact: true).accessibilityHidden(true)
                 } else if let first = list.first {
                     storyRow(first, game: nil, pictureGame: gameID).accessibilityHidden(true)
                 }
