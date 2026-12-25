@@ -1126,10 +1126,29 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     ls "$OUT/$SHA-tourgate-$1-3-done-"*-shot.png >/dev/null 2>&1 || { echo "FAIL tourgate $1: no Done still"; FAILED="$FAILED tourgate-$1-done"; }; }
   skipcheck() { local u; u=$(ls "$OUT/$SHA-tourgate-$1-skip-"*-ui.txt 2>/dev/null | head -1)
     { [ -n "$u" ] && ! grep -q "Tour, step" "$u"; } || { echo "FAIL tourgate $1: the tour still showed after Skip (or no Skip still)"; FAILED="$FAILED tourgate-$1-skip"; }; }
-  # Each pose and each Skip checks the time left first (TOUR_POSE_S, default 12 min; TOUR_SKIP_S 7 min), so a sweep is cut between poses, never inside one.
+  # Each pose and each Skip checks the time left first (TOUR_POSE_S, default 17 min; TOUR_SKIP_S 7 min), so a sweep is cut between poses, never inside one.
   # Once a pose is cut, the rest of the sweep is cut with it (named), so a sweep never skips a pose and shoots a later one.
-  tpose() { local name=$1; shift; [ -n "$CUT" ] && { CUT="$CUT $s:$name"; return 0; }; timeleft "${TOUR_POSE_S:-720}" "$s:$name" || return 0
-    gate2 "$name" "$@"; tourcheck "$name"; echo "tourgate $name: done at $(( $(date +%s) - T0 )) s"; }
+  # s-tour-b-07: each tour step of 0.8 as its own named still, checked by check_tour_step.py: the step's controls are on screen (a missing step
+  # fails by name), in Tabletop nothing tappable starts above the fold, in Book nothing tappable crosses the hinge. Steps: pick games
+  # (tour/pick/selected), first update with its tip and alerts card (tour/first), the pose prompt or tip of that pose (tour/pose, Closed,
+  # Book and Tabletop only: the other poses show none), the outer cover notice (tour/outer). Replay and Skip tour are gate2 and skipgate above.
+  stepgate() { local name=$1 route=$2 req=$3 u pz=other; shift 3
+    case "$name" in *-tabletop-*) pz=tabletop;; *-book-*) pz=book;; esac
+    launch -qaRoute $route $TOURARGS; [ $# -gt 0 ] && { fold "$@"; sleep 3; }; uisettle; sleep 2; snap tourgate "$name"
+    u=$(ls "$OUT/$SHA-tourgate-$name-"*-ui.txt 2>/dev/null | head -1)
+    if [ -z "$u" ]; then echo "FAIL tourgate $name: no outline was written"; FAILED="$FAILED tourgate-$name"
+    else python3 "$(dirname "$0")/check_tour_step.py" "$u" "$name" $req || FAILED="$FAILED tourgate-$name"; fi; }
+  tourflow() { local name=$1; shift
+    stepgate "$name-pick" tour/pick/selected "tourPick tourPickAdd tourPickSkip tourPickSkipTour" "$@"
+    stepgate "$name-first" tour/first "tourFirstUpdateTip tourTipGotIt tourAlertsCard tourAlertsTurnOn tourAlertsNotNow" "$@"
+    case "$name" in
+      *-closed-*) stepgate "$name-posetip" tour/pose/prompt "poseTip-bookPrompt poseTipButton" "$@" ;;
+      *-book) stepgate "$name-posetip" tour/pose/book "poseTip-book poseTipButton" "$@" ;;
+      *-tabletop) stepgate "$name-posetip" tour/pose/tabletop "poseTip-tabletop poseTipButton" "$@" ;;
+    esac
+    stepgate "$name-outer" tour/outer "outerNoticeTurnOn outerNoticeNotNow" "$@"; }
+  tpose() { local name=$1; shift; [ -n "$CUT" ] && { CUT="$CUT $s:$name"; return 0; }; timeleft "${TOUR_POSE_S:-1020}" "$s:$name" || return 0
+    gate2 "$name" "$@"; tourcheck "$name"; tourflow "$name" "$@"; echo "tourgate $name: done at $(( $(date +%s) - T0 )) s"; }
   tskip() { local name=$1; shift; [ -n "$CUT" ] && { CUT="$CUT $s:$name-skip"; return 0; }; timeleft "${TOUR_SKIP_S:-420}" "$s:$name-skip" || return 0
     skipgate "$name" "$@"; skipcheck "$name"; }
   # Fold poses first, the cover display's two last: nothing a cover launch left behind can then reach a fold.
