@@ -269,7 +269,7 @@ struct TourPickGames: View {
     }
 }
 
-/// One tile: key art, the name over a bottom scrim (hidden from AX3 up), a check badge and a 3 pt ring when picked.
+/// One tile: key art with a check badge and a 3 pt ring when picked, the name under it (hidden from AX3 up and under 80 pt wide).
 private struct PickTile: View {
     var game: CatalogGame
     var selected: Bool
@@ -279,36 +279,38 @@ private struct PickTile: View {
 
     var body: some View {
         Button(action: action) {
-            TileCover(game: game)
-                .frame(width: width, height: (width * 4 / 3).rounded())
-                .overlay(alignment: .bottom) {
-                    if showsName {
-                        // Whole words only, two lines: a narrow tile drops trailing words, never cuts one mid-word (Closed landscape still).
-                        WholeWordText(text: game.name.gluingTrailingNumeral, font: PlayscribeFont.caption.weight(.semibold), lines: 2, color: .white)
-                            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal, 6).padding(.top, 14).padding(.bottom, 6)
-                            .frame(maxWidth: .infinity)
-                            .background(LinearGradient(colors: [.clear, .black.opacity(0.78)], startPoint: .top, endPoint: .bottom))
-                            .accessibilityHidden(true)
+            // The name sits under the cover on the page ground, in the Library tile's caption style (Iris hold on fce9fac2: white over
+            // the cover clashed with the logo already on the art, 1.9 to 3.2:1). Whole words, two lines; none under 80 pt or from AX3
+            // (the art carries it, VoiceOver keeps the name).
+            VStack(alignment: .leading, spacing: 4) {
+                TileCover(game: game)
+                    .frame(width: width, height: (width * 4 / 3).rounded())
+                    .overlay {
+                        if selected {
+                            RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(PlayscribeRole.action, lineWidth: 3)
+                        }
                     }
-                }
-                .overlay {
-                    if selected {
-                        RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(PlayscribeRole.action, lineWidth: 3)
+                    .overlay(alignment: .topTrailing) {
+                        if selected {
+                            Image(systemName: "checkmark").font(.system(size: 12, weight: .bold)).foregroundStyle(PlayscribeRole.onAction)
+                                .frame(width: 24, height: 24).background(PlayscribeRole.action, in: Circle())
+                                .padding(6).accessibilityHidden(true)
+                        }
                     }
+                if showsName {
+                    WholeWordText(text: game.name.gluingTrailingNumeral, font: PlayscribeFont.caption, lines: 2, color: nil)
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                        .foregroundStyle(PlayscribeRole.textPrimary)
+                        .frame(width: width, alignment: .leading)
+                        .accessibilityHidden(true)
                 }
-                .overlay(alignment: .topTrailing) {
-                    if selected {
-                        Image(systemName: "checkmark").font(.system(size: 12, weight: .bold)).foregroundStyle(PlayscribeRole.onAction)
-                            .frame(width: 24, height: 24).background(PlayscribeRole.action, in: Circle())
-                            .padding(6).accessibilityHidden(true)
-                    }
-                }
-                .contentShape(Rectangle())
+            }
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(selected ? "\(game.name), selected" : game.name)
+        // "<name>, button", and "selected" from the trait once picked.
+        .accessibilityLabel(game.name)
+        .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityHint(TourPickCopy.hint)
         .accessibilityIdentifier("tourPick-\(game.id)")
         .tappableFrame()
