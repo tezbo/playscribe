@@ -21,11 +21,11 @@ struct PS5StatusLines: Equatable {
 
     /// bug-206 (Terry's Minecraft, Nadia's decision 19 Dec): a row still "Likely on PS5" a week on keeps those words and adds one line,
     /// in the words the reported-version note already uses. The 30-day "Out on PC" rule is unchanged.
-    static let unconfirmedNote = "Not confirmed by the publisher."
-    static let unconfirmedDays = 7
+    nonisolated static let unconfirmedNote = "Not confirmed by the publisher."
+    nonisolated static let unconfirmedDays = 7
 
     /// The line under a likely status from day 7 up to the 30-day flip; nil before, after, and for any row the publisher confirms.
-    static func unconfirmedNote(_ r: Release, now: Date = .now) -> String? {
+    nonisolated static func unconfirmedNote(_ r: Release, now: Date = .now) -> String? {
         guard r.ps5State == .onPS5, r.isLikelyOnPS5, r.staleLikely(now: now) == nil,
               now.timeIntervalSince(r.ps5Date) >= Double(unconfirmedDays) * 86_400 else { return nil }
         return unconfirmedNote

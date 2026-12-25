@@ -429,6 +429,9 @@ struct ReleasePage: View {
             if inPlace, r.isPS5Listed, !shareBesideTitle { HStack { ShareUpdateButton(release: r); Spacer(minLength: 0) } }
             }
             .dynamicTypeSize(...(duo.pose == .tabletop ? DynamicTypeSize.accessibility3 : DynamicTypeSize.accessibility5))
+            // s-tour-b-02: the intro tour's one tip, under the status block and above what changed, only on the update it opened.
+            TourFirstUpdateCard(releaseID: r.id)
+            TourAlertsCard(releaseID: r.id, gameName: model.game(r.gameID)?.name ?? "this game")
             ForYouCard(release: r)
             if r.notes.contains(where: { $0.items.contains { $0.spoiler == true } }) {
                 SpoilerLine(gameID: r.gameID)
@@ -1017,6 +1020,11 @@ struct TabletopUpdateState: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityLabel(model.timeLineSpoken(gameID))
                 .accessibilityIdentifier("checkedLine")
+            // The intro tour's tip and alerts card for the open update (s-tour-b-02/03): the stage can't hold them, so they lead here.
+            if let r = model.readerRelease(gameID) {
+                TourFirstUpdateCard(releaseID: r.id)
+                TourAlertsCard(releaseID: r.id, gameName: model.game(gameID)?.name ?? "this game")
+            }
         }
     }
 }

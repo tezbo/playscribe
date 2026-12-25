@@ -75,10 +75,12 @@ const norm = (s: string) => {
 
 /** Does the text name the game (or one of its aliases), and not one of the games it must not be confused with? */
 export const matchesGame = (name: string, text: string, opts: { aliases?: string[]; exclude?: string[]; tags?: string[] } = {}) => {
-  const t = norm(text)
-  if ((opts.exclude ?? []).some((x) => t.includes(norm(x)))) return false
+  // norm() glues a possessive to its word ("Assassin's Creed" is "assassins creed"), so "Gran Turismo 7's Free PS5 Update" read "gran turismo 7s"
+  // and never matched Gran Turismo 7: its 10 Dec update never became a row. The text is also read with the possessive taken off.
+  const ts = [norm(text), norm(text.replace(/['\u2019]s\b/gi, ' '))]
+  if ((opts.exclude ?? []).some((x) => ts.some((t) => t.includes(norm(x))))) return false
   const names = [name, ...(opts.aliases ?? [])].map(norm).filter((n) => n.trim().length >= 3)
-  return names.some((n) => t.includes(n)) || (opts.tags ?? []).some((tag) => names.includes(norm(tag)))
+  return names.some((n) => ts.some((t) => t.includes(n))) || (opts.tags ?? []).some((tag) => names.includes(norm(tag)))
 }
 
 const matchesPost = (game: Record<string, any>, post: Post) => {
@@ -116,8 +118,9 @@ export const isAboutLongerName = (game: Record<string, any>, title: string, name
  * simulator since Stardew Valley", "looks like Minecraft"), or it describes a person ("Hades 2 director is optimistic", "says former
  * Destiny 2 dev"; a plural or a verb like explains keeps the story: "Witcher 3 dev explains the remaster" is about the game). A headline that opens with the game's name is never a passing mention.
  */
-const PASSING_BEFORE = /\b(since|like|than|unlike|inspired by|vs|versus|compared to|similar to|clone of|rivals?)\s*(the)?\s*$/
-const ROLE_AFTER = /^(lead|director|creator|developer|designer|artist|composer|dev|studio|boss|founder|ceo|animator|writer|veteran)(\s+(says?|said|is|are|was|thinks|believes|predicts|criticizes|calls)\b|\s*$)/
+// "with" and "and" count too: "Honkai: Star Rail Fills Time Before Major PS5 Update with Zenless Zone Zero Crossover" is Honkai's story, not Zenless's.
+const PASSING_BEFORE = /\b(since|like|than|unlike|inspired by|vs|versus|compared to|similar to|clone of|rivals?|with)\s*(the)?\s*$/
+const ROLE_AFTER = /^(crossover|collab|collaboration|lead|director|creator|developer|designer|artist|composer|dev|studio|boss|founder|ceo|animator|writer|veteran)(\s+(says?|said|is|are|was|thinks|believes|predicts|criticizes|calls)\b|\s*$)/
 export const isPassingMention = (game: Record<string, any>, title: string) => {
   const reg = registry.games[game.id]
   const t = norm(title)
@@ -157,12 +160,36 @@ export const pruneMisfiledNews = (db: DB) => {
 }
 
 /** Press status from the headline first ("Live Now", "Next Week"), then the article. */
-export const pressStatusOf = (title: string, body: string): PlatformStatus => {
+export const pressStatusOf = (title: string, body: string, publishedAt?: string): PlatformStatus => {
   if (/\b(live|out|available|downloading|rolling out|released|arrives?|lands?|drops?|deployed|now)\b/i.test(title) && !/\b(next week|soon|upcoming|incoming|on the way|tomorrow|teased|planned|will)\b/i.test(title))
     return 'live'
   if (/\b(next week|soon|upcoming|incoming|on the way|tomorrow|teased|planned|will|detailed|dated|confirmed for|coming)\b/i.test(title)) return 'announced'
+  // "Fills Time Before Major PS5 Update": the update is the thing still to come, not this article.
+  if (/\bbefore\s+(?:the\s+|a\s+|its\s+)?(?:next\s+|big\s+|major\s+)*(?:ps5\s+)?(?:update|patch)\b/i.test(title)) return 'announced'
+  // "The next major update, due out on 10th December, will include…": a date still ahead is an announcement, never a release that is out
+  // (Push Square, 5 Dec: Gran Turismo 7's 10 Dec update would otherwise have read live five days early).
+  if (datedAhead(body.slice(0, 400), publishedAt)) return 'announced'
   return ps5StatusOf(body.slice(0, 600) || title)
 }
+const MONTHS = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?'
+/** True when the text promises a release on a date that is on or after the day the article was published (a recap of a past date is not an announcement). */
+const datedAhead = (text: string, publishedAt?: string): boolean => {
+  const m = DATED_AHEAD.exec(text)
+  if (!m) return false
+  if (!publishedAt) return true
+  const d = /(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?([a-z]{3})[a-z]*\.?|([a-z]{3})[a-z]*\.?\s+(\d{1,2})/i.exec(m[0].replace(/^[^\d a-z]*\b(?:due(?:\s+out)?|set\s+to\s+\w+|will\s+(?:be\s+)?\w+|arrives?|releases?|launch\w*)\s+(?:on\s+)?(?:the\s+)?/i, ''))
+  if (!d) return true
+  const mon = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf((d[2] ?? d[3]!).toLowerCase())
+  const day = Number(d[1] ?? d[4])
+  if (mon < 0) return true
+  const at = new Date(publishedAt)
+  const y = at.getUTCFullYear()
+  // The article's own year, or the next one when the month has already gone by in it (a December article promising "10 January").
+  const cand = [Date.UTC(y, mon, day), Date.UTC(y + 1, mon, day)]
+  const dayStart = Date.UTC(y, at.getUTCMonth(), at.getUTCDate())
+  return cand[0]! >= dayStart || cand[1]! - dayStart < 120 * 86400e3 && at.getUTCMonth() - mon > 6
+}
+const DATED_AHEAD = new RegExp(`\\b(?:due(?:\\s+out)?|set\\s+to\\s+(?:launch|release|arrive)|will\\s+(?:be\\s+released|launch|arrive|release)|arrives?|releases?|launch(?:es|ing)?)\\s+(?:on\\s+)?(?:the\\s+)?(?:\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?${MONTHS}|${MONTHS}\\s+\\d{1,2})`, 'i')
 
 /** Registry games are always tracked (hourly). Any other game joins the hourly tier while a device that opted in to "Help keep
  *  my games up to date" (devices.hourly, the relay's flag) follows it; a push-only device's follows address alerts, nothing more.
@@ -354,7 +381,7 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
     const size = sizeBytesOf(post.body) ?? sizeBytesOf(post.title)
     // A PS5-aware report joining a release once labelled PS4 means the game now has a native version: the label goes.
     if (!ps4) db.prepare('UPDATE releases SET ps4 = 0 WHERE id = ? AND ps4 = 1').run(releaseId)
-    const status = pressStatusOf(post.title, post.body)
+    const status = pressStatusOf(post.title, post.body, post.publishedAt)
     store.upsertPlatform(db, releaseId, 'ps5', {
       status,
       verification: 'reported',
@@ -362,6 +389,8 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
       sizeBytes: size ? store.field(size, 'reported', s.id) : null,
       liveAt: status === 'live' ? store.field(post.publishedAt, 'reported', s.id) : null,
     })
+    // A re-read that now says announced (a preview once taken as live) also clears the time the live reading gave, or promoteStated would make it live again.
+    if (status === 'announced') db.prepare("UPDATE platform_releases SET live_at = 'null' WHERE release_id = ? AND platform = 'ps5' AND verification = 'reported'").run(releaseId)
     return releaseId
   }
 
@@ -656,7 +685,14 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
     }
     const posts = await poll(deps, s, summary, { until: opts.until })
     for (const post of (posts ?? []).sort((a, b) => a.publishedAt.localeCompare(b.publishedAt))) {
-      if (store.isSeen(deps.db, s.id, post.postId)) continue
+      // A backfill also reads again a press post that made no release, so a matching rule fixed since reaches it (the 5 Dec
+      // Gran Turismo 7 article, seen on 5 Dec and dropped because "7's" never matched the game).
+      // A backfill re-reads every press post, so a rule that has changed also corrects what an old rule made (a crossover filed under the
+      // wrong game, 14 Dec). Only the last 30 days are read again in full (each costs a page at the site's Crawl-delay); older ones just lose a row the rules no longer match.
+      const seenBefore = store.isSeen(deps.db, s.id, post.postId)
+      const pressRecheck = !!opts.until && s.kind === 'pressIndex'
+      const recent = Date.now() - Date.parse(post.publishedAt) < 30 * 86400e3
+      if (seenBefore && !pressRecheck) continue
       if (opts.until && post.publishedAt < opts.until) continue
       // Shared feeds cover every game: a post counts only if it names the game and reads like a patch;
       // a press list counts only posts about PS5.
@@ -679,7 +715,11 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
       const playsOnPs5 = (g: Record<string, any>) => !g.ps5_release || post.publishedAt.slice(0, 10) < g.ps5_release
       // Only the press path labels ps4; an official shared post (PlayStation Blog) is about PS5 or it is left alone.
       const ps4Ok = aboutPs4 && s.trust === 'secondary'
-      const matched = looksLikePatch(post.title) && (aboutPs5 || ps4Ok) ? games.filter((g) => matchesPost(g, post) && (aboutPs5 || playsOnPs5(g))) : []
+      const matched = looksLikePatch(post.title) && (aboutPs5 || ps4Ok) ? games.filter((g) => matchesPost(g, post) && !isPassingMention(g, post.title) && (aboutPs5 || playsOnPs5(g))) : []
+      if (pressRecheck && seenBefore) {
+        for (const g of games) if (!matched.includes(g) && store.dropUnmatchedPressRelease(deps.db, g.id, s.id, post.publishedAt)) deps.log?.(`backfill: dropped press row of ${g.id} dated ${post.publishedAt.slice(0, 10)}, the headline is not about it`)
+        if (!recent && !store.seenWithoutRelease(deps.db, s.id, post.postId)) continue
+      }
       let full = post
       if (matched.length && post.expand) {
         try {

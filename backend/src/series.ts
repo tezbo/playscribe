@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import type { DB } from './db.ts'
 import { isDealStory } from './newsRank.ts'
 import { newsVerification } from './store.ts'
+import { decodeAll } from './ingest/notes.ts'
 
 export interface SeriesRef {
   id: string
@@ -59,6 +60,7 @@ export const seriesStoriesFor = (db: DB, series: Map<number, SeriesRef[]>, now =
   const rows = db
     .prepare('SELECT game_id AS gameId, title, published_at AS date, url, source_id AS sourceId FROM news WHERE published_at >= ? ORDER BY published_at DESC, url')
     .all(since) as { gameId: string; title: string; date: string; url: string; sourceId: string }[]
+  for (const r of rows) r.title = decodeAll(r.title)
   const storiesOf = new Map<string, typeof rows>()
   for (const r of rows) if (!isDealStory(r.title)) (storiesOf.get(r.gameId) ?? storiesOf.set(r.gameId, []).get(r.gameId)!).push(r)
   const members = new Map<string, number[]>()
