@@ -40,6 +40,7 @@ final class GameInfoStore {
     static let shared = GameInfoStore()
     private(set) var basics: [Int: GameBasics] = [:]
     @ObservationIgnored private var loaded: Set<Int> = []
+    @ObservationIgnored private let created = Date.now
     /// Shards whose last fetch failed: the page shows "Details need a connection" with Retry.
     private(set) var failedShards: Set<Int> = []
 
@@ -66,7 +67,20 @@ final class GameInfoStore {
 
     private func merge(_ raw: Data) {
         guard let shard = try? JSONDecoder().decode(Shard.self, from: raw) else { return }
-        for (key, value) in shard.games { if let id = Int(key) { basics[id] = Self.qaLinks(value.curlyGenres()) } }
+        #if INTERNAL
+        // QA (INTERNAL): `-qaStillsAfter <seconds>` keeps every game's feed stills back until that long after launch, then merges
+        // them, so the News lead can be shot before and after its stills arrive in one launch.
+        let wait = UserDefaults.standard.double(forKey: "qaStillsAfter") - Date.now.timeIntervalSince(created)
+        if wait > 0 { Task { try? await Task.sleep(for: .seconds(wait)); merge(raw) } }
+        #endif
+        for (key, value) in shard.games {
+            guard let id = Int(key) else { continue }
+            var b = Self.qaLinks(value.curlyGenres())
+            #if INTERNAL
+            if wait > 0 { b.stills = nil }
+            #endif
+            basics[id] = b
+        }
     }
 
     /// QA (INTERNAL): `-qaCompanionLinks YES` gives every game a Trophies and a Maps link (the two sites' home pages, not a
