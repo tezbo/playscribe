@@ -352,7 +352,7 @@ const MOJIBAKE: [RegExp, string][] = [
 ]
 const MORE_ENTITIES: Record<string, string> = { lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', middot: '·', hellip: '…', ndash: '–', mdash: '—', trade: '™', reg: '®', copy: '©' }
 /** Entities, decoded until none is left, so a double-encoded "&amp;amp;" ends as "&". */
-const decodeAll = (s: string) => {
+export const decodeAll = (s: string) => {
   for (let n = 0; n < 3 && /&(?:[a-z]{2,8}|#\d{1,6}|#x[0-9a-f]{1,6});/i.test(s); n++) {
     const next = decode(s).replace(/&([a-z]{2,8});/gi, (m, e) => MORE_ENTITIES[e.toLowerCase()] ?? m)
     if (next === s) break
