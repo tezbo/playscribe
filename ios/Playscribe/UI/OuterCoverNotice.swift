@@ -61,26 +61,34 @@ extension AppModel {
 
 /// The heading and the three lines, three separate paragraphs, no bullets and no icon that suggests a warning.
 struct OuterCoverNoticeText: View {
+    /// Which words to draw: all of them, only the first (heading, or the first refused-camera line), or the rest. Tabletop at accessibility
+    /// sizes splits them: the view-only stage cannot scroll, so only the first fits there and the rest reads in the lower half.
+    enum Part { case all, head, rest }
     var heading = true
     var onStage = false
     var denied = false
+    var part: Part = .all
     private var primary: Color { onStage ? .white : PlayscribeRole.textPrimary }
     private var secondary: Color { onStage ? .white.opacity(0.85) : PlayscribeRole.textSecondary }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             if denied {
-                ForEach(OuterCoverNoticeCopy.deniedLines, id: \.self) { line in
+                let lines = OuterCoverNoticeCopy.deniedLines
+                let shown: [String] = part == .head ? Array(lines.prefix(1)) : part == .rest ? Array(lines.dropFirst()) : lines
+                ForEach(shown, id: \.self) { line in
                     Text(line).font(PlayscribeFont.body).foregroundStyle(primary).fixedSize(horizontal: false, vertical: true)
                 }
-            } else if heading {
-                Text(OuterCoverNoticeCopy.heading).font(PlayscribeFont.title3.weight(.bold)).foregroundStyle(primary)
-                    .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
-            }
-            if !denied {
-                ForEach(OuterCoverNoticeCopy.lines, id: \.self) { line in
-                    Text(line).font(PlayscribeFont.body).foregroundStyle(heading ? primary : secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+            } else {
+                if heading, part != .rest {
+                    Text(OuterCoverNoticeCopy.heading).font(PlayscribeFont.title3.weight(.bold)).foregroundStyle(primary)
+                        .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+                }
+                if part != .head {
+                    ForEach(OuterCoverNoticeCopy.lines, id: \.self) { line in
+                        Text(line).font(PlayscribeFont.body).foregroundStyle(heading ? primary : secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
             }
         }
@@ -192,13 +200,15 @@ struct OuterCoverNoticePanel: View {
             .padding(.horizontal, 16)
     }
 
+    private var splitsWords: Bool { typeSize.isAccessibilitySize }
+
     /// Tabletop: the heading and lines on the stage (view only, over a scrim for 4.5:1), both buttons stacked in the lower half.
     private func tabletop(fold: CGRect) -> some View {
         ZStack {
             VStack(spacing: 0) {
                 ZStack(alignment: .bottomLeading) {
-                    LinearGradient(colors: [.black.opacity(0.94), .black.opacity(0.94)], startPoint: .top, endPoint: .bottom)
-                    ScrollView { OuterCoverNoticeText(onStage: true, denied: model.outerNoticeDenied).padding(20) }.scrollIndicators(.hidden)
+                    LinearGradient(colors: [.black.opacity(0.98), .black.opacity(0.98)], startPoint: .top, endPoint: .bottom)
+                    ScrollView { OuterCoverNoticeText(onStage: true, denied: model.outerNoticeDenied, part: splitsWords ? .head : .all).padding(20) }.scrollIndicators(.hidden)
                         // The stage runs under the status bar (ignoresSafeArea), so the words start below it, never under the clock (AX5 still, 53d7565a run).
                         .padding(.top, duo.safeArea.top)
                         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
@@ -212,9 +222,16 @@ struct OuterCoverNoticePanel: View {
             VStack(spacing: 0) {
                 Spacer(minLength: 0)
                 HStack(spacing: 0) {
-                    OuterCoverNoticeButtons()
-                        .padding(16)
-                        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+                    VStack(spacing: 8) {
+                        // Accessibility sizes: the stage cut the explainer, so everything after its first words reads here, scrolling,
+                        // with the buttons pinned under it (Quinn, AX5 Tabletop).
+                        if splitsWords {
+                            ScrollView { OuterCoverNoticeText(heading: false, denied: model.outerNoticeDenied, part: .rest) }.scrollIndicators(.hidden)
+                        }
+                        OuterCoverNoticeButtons()
+                    }
+                    .padding(16)
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                     Spacer(minLength: 0).frame(width: TabletopRail.width)
                 }
                 .frame(height: max(0, duo.size.height - fold.maxY), alignment: .center)
