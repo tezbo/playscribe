@@ -151,6 +151,8 @@ struct CompanionPremise: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             SectionHeader(title: CompanionModel.premiseHeading)
+            Text(CompanionModel.premiseIntro).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
             Text(text).font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)

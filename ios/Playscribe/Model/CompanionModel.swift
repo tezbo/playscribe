@@ -125,8 +125,9 @@ enum CompanionModel {
         return slots
     }
 
-    /// The block's heading. Working name from the card (s-world-lite-03); Ezra's copy decides the final words.
+    /// The block's heading and the one line under it, Ezra's finals (design/0.8-copy/world-entries-25dec.md, 25 Dec).
     static let premiseHeading = "Setting and premise"
+    static let premiseIntro = "The setting and how the game begins."
 
     /// The game's premise: the feed's `summary` (never `storyline`, which carries plot), trimmed, curly, or nil when there is none.
     static func premiseLine(_ info: GameBasics?) -> String? {
