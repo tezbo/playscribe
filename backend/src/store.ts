@@ -7,7 +7,7 @@ import { summaryFor } from './summaries.ts'
 import { digestOf, handWrittenHeadlines, headlinesOf } from './digest.ts'
 import { PS5_LAUNCH } from './ps5-dates.ts'
 import { registry } from './registry.ts'
-import { cleanText, dayMonthDates, alignSkewedTitleDate, hasWordGap, LEAD_IN, mergeSameTitledGroups, tagNotes, unflagTechnical } from './ingest/notes.ts'
+import { cleanText, decodeAll, dayMonthDates, alignSkewedTitleDate, hasWordGap, LEAD_IN, mergeSameTitledGroups, tagNotes, unflagTechnical } from './ingest/notes.ts'
 import { foldCreatorGroups } from './ingest/creator-groups.ts'
 import type { Field, Game, KindBasis, NoteSection, Platform, PlatformRelease, PlatformStatus, Release, ReleaseKind, ReleaseLinks, Verification } from './types.ts'
 
@@ -389,6 +389,18 @@ export const markSeen = (db: DB, sourceId: string, postId: string, releaseId: st
 
 export const isSeen = (db: DB, sourceId: string, postId: string) => !!db.prepare('SELECT 1 FROM seen_posts WHERE source_id = ? AND post_id = ?').get(sourceId, postId)
 
+/** A seen post that made no release (null): a backfill reads a press post like that again, so a matching rule fixed since (a possessive, 25 Dec) reaches it. */
+/** Backfill: the press row a post made for a game its headline is not about (single source, dated the post's own time) is removed. */
+export const dropUnmatchedPressRelease = (db: DB, gameId: string, sourceId: string, publishedAt: string) => {
+  const rows = db.prepare('SELECT id FROM releases WHERE game_id = ? AND announced_at = ? AND source_ids = ?').all(gameId, publishedAt, JSON.stringify([sourceId])) as { id: string }[]
+  let n = 0
+  for (const r of rows) if (dropAnnouncementRelease(db, r.id, sourceId, publishedAt)) n++
+  return n > 0
+}
+
+export const seenWithoutRelease = (db: DB, sourceId: string, postId: string) =>
+  (db.prepare('SELECT release_id AS r FROM seen_posts WHERE source_id = ? AND post_id = ?').get(sourceId, postId) as { r: string | null } | undefined)?.r === null
+
 /**
  * Steam rule (Terry, 2026-10-27): a Steam patch counts as released on PS5. When its post said consoles get it
  * "next week", the PS5 row starts as announced; a week after the Steam release it is taken as live, dated
@@ -575,7 +587,7 @@ export const settleOldAnnouncements = (db: DB, at = new Date()) => {
 export const addNews = (db: DB, gameId: string, post: { url: string; title: string; publishedAt: string; sourceId: string }) =>
   db
     .prepare('INSERT OR IGNORE INTO news (game_id, url, title, published_at, source_id) VALUES (?, ?, ?, ?, ?)')
-    .run(gameId, post.url, post.title.trim().slice(0, 200), post.publishedAt, post.sourceId)
+    .run(gameId, post.url, decodeAll(post.title).trim().slice(0, 200), post.publishedAt, post.sourceId)
 
 export const newsVerification = (sourceId: string): 'official' | 'reported' =>
   (newsSources.sources as Record<string, { verification?: string }>)[sourceId]?.verification === 'reported' ? 'reported' : 'official'
@@ -595,7 +607,8 @@ export const pruneNews = (db: DB, hide: (title: string) => boolean) => {
 export const newsOf = (db: DB, gameId: string, limit = 20) =>
   (db.prepare('SELECT title, published_at, url, source_id FROM news WHERE game_id = ? ORDER BY published_at DESC, url LIMIT ?').all(gameId, limit) as { title: string; published_at: string; url: string; source_id: string }[]).map((n) => ({
     gameId,
-    title: n.title,
+    // Rows stored before the title was decoded on the way in still carry "&#039;" and "&#8217;" (39 rows, 22 games, 25 Dec).
+    title: decodeAll(n.title),
     date: n.published_at,
     url: n.url,
     verification: newsVerification(n.source_id),
@@ -723,11 +736,25 @@ const sameConsoleBuild = (db: DB, s: Row): { id: string } | undefined => {
  * Repair for duplicates stored before equivalentRelease existed: a press-only (silent) release that is the same patch as a
  * real one is folded into it (its reported PS5 version and size, its source) and removed. Safe to run every ingest.
  */
+/**
+ * A press row named only by its date ("major-2026-12-02") is the studio's post when a release with notes sits up to 3 days before it
+ * (Fallout 76, 1 Dec Steam "World Pets Release Notes" and Push Square 2 Dec: the press row led with no notes). The same reading
+ * handlePost applies when the press post arrives second; this covers the press post arriving first.
+ */
+const notedNeighbour = (db: DB, s: Row): { id: string } | undefined =>
+  /^[a-z]+-\d{4}-\d{2}-\d{2}$/.test(s.version_key) && getPlatformRow(db, s.id, 'ps5')?.status === 'live'
+    ? (
+        db
+          .prepare(`SELECT id, notes FROM releases WHERE game_id = ? AND id != ? AND kind != 'silent' AND announced_at <= ? AND julianday(?) - julianday(announced_at) <= 3 ORDER BY announced_at DESC`)
+          .all(s.game_id, s.id, s.announced_at, s.announced_at) as { id: string; notes: string }[]
+      ).find((r) => json<unknown[]>(r.notes, []).length > 0)
+    : undefined
+
 export const mergeSilentDuplicates = (db: DB) => {
   let merged = 0
   const silent = db.prepare(`SELECT * FROM releases WHERE kind = 'silent'`).all() as Row[]
   for (const s of silent) {
-    const target = equivalentRelease(db, s.game_id, s.version_key, s.announced_at) ?? sameConsoleBuild(db, s)
+    const target = equivalentRelease(db, s.game_id, s.version_key, s.announced_at) ?? sameConsoleBuild(db, s) ?? notedNeighbour(db, s)
     const t = target && (db.prepare('SELECT * FROM releases WHERE id = ?').get(target.id) as Row)
     if (!t || t.kind === 'silent') continue
     const ps5 = getPlatformRow(db, s.id, 'ps5')

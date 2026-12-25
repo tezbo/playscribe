@@ -1,0 +1,110 @@
+import SwiftUI
+
+/// s-tour-b-04 (Iris, spec-01-04.md and her 24 Dec correction): the Book prompt is a card drawn over the app, in Closed only, clear of the
+/// trailing rail. The Book tip and the Tabletop tip are NOT overlays: they are in-flow cards (`InFlowPoseTip`) the Library places in its
+/// own page, so they push content down and never cover a control or another card.
+struct PoseTipOverlay: View {
+    @Environment(AppModel.self) private var model
+    var duo: DuoContext
+
+    var body: some View {
+        if model.poseTip == .bookPrompt, duo.pose == .closed {
+            GeometryReader { _ in
+                PoseTipCard(tip: .bookPrompt, floating: true)
+                    .frame(width: max(0, duo.size.width - duo.safeArea.trailing - 32 - 68))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+                    .padding(EdgeInsets(top: 0, leading: 16, bottom: 16, trailing: 0))
+            }
+            .slideTransition(.bottom, fading: true)
+            .zIndex(4)
+        }
+    }
+}
+
+/// The Book tip (left page, under the Library title and Checked line, above Playing/Upcoming) and the Tabletop tip (lower half, 12 pt
+/// under Previous/Next, above Playing/Upcoming), placed in the Library's own flow. It collapses on Got it or the time-out
+/// (a fade under Reduce Motion). A stale tip (the device changed pose) draws nothing while the model catches up.
+struct InFlowPoseTip: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.duo) private var duo
+    var tip: PoseTip
+    /// The column the card keeps to: the left page in Book, nil (the content column) in Tabletop.
+    var width: CGFloat? = nil
+
+    private var showing: Bool {
+        guard model.poseTip == tip else { return false }
+        switch tip {
+        case .book: return duo.pose == .book && duo.division != nil
+        case .tabletop: return duo.pose == .tabletop
+        case .bookPrompt: return false
+        }
+    }
+
+    var body: some View {
+        if showing {
+            PoseTipCard(tip: tip, floating: false)
+                .frame(width: width, alignment: .leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .slideTransition(.top, fading: true)
+        }
+    }
+}
+
+struct PoseTipCard: View {
+    @Environment(AppModel.self) private var model
+    var tip: PoseTip
+    /// True for the Closed prompt, which floats over the page and so carries a shadow.
+    var floating: Bool
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            if tip == .bookPrompt { FoldPicture().accessibilityHidden(true) }
+            VStack(alignment: .leading, spacing: 6) {
+                Text(tip.title).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+                Text(tip.line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                // A real button: a capsule with a border, and a 44 pt hit area inside the label (a frame outside the Button
+                // left only the words tappable, Iris on 53d7565a).
+                Button { model.endPoseTip() } label: {
+                    Text(tip.button).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.action)
+                        .padding(.horizontal, 16)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .controlBorder(.outlinedButton, in: Capsule())
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("poseTipButton")
+                .tappableFrame()
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        // Cards keep to AX3 text, so a card never fills a page.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
+        .background(PlayscribeRole.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(PlayscribeColor.vellum300.opacity(0.25), lineWidth: 1))
+        .shadow(color: .black.opacity(floating ? 0.25 : 0), radius: floating ? 12 : 0, y: floating ? 4 : 0)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("poseTip-\(tip.rawValue)")
+    }
+}
+
+/// The fold picture: two pages meeting at a hinge, 64 pt. The right page swings open and shut only with Reduce Motion off.
+struct FoldPicture: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var open = false
+
+    var body: some View {
+        HStack(spacing: 2) {
+            RoundedRectangle(cornerRadius: 6, style: .continuous).fill(PlayscribeRole.action.opacity(0.25))
+            RoundedRectangle(cornerRadius: 6, style: .continuous).fill(PlayscribeRole.action.opacity(0.5))
+                .rotation3DEffect(.degrees(reduceMotion ? 0 : (open ? 0 : 50)), axis: (x: 0, y: 1, z: 0), anchor: .leading)
+        }
+        .frame(width: 64, height: 64)
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.easeInOut(duration: 1.2).repeatForever(autoreverses: true)) { open = true }
+        }
+    }
+}
