@@ -158,7 +158,7 @@ struct TourPickGames: View {
         let m = TourPickLayout.margin
         return VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 12) {
-                if splitsLine { titleText } else { titleBlock }
+                titleBlock
                 // No preview at accessibility sizes: the words fill the stage, and the tile spilled over the search field below (Quinn, AX5).
                 if let last = picked.last, !typeSize.isAccessibilitySize {
                     TileCover(game: last).frame(width: 96, height: 128)
@@ -170,14 +170,14 @@ struct TourPickGames: View {
             .allowsHitTesting(false)
             Color.clear.frame(height: d.height)
             VStack(alignment: .leading, spacing: 12) {
-                                if splitsLine {
-                    // From AX3 the stage holds the title alone; the line is the lower half's first row, then search and the tiles.
-                    gridScroll(width: duo.size.width - 2 * m, header: { VStack(alignment: .leading, spacing: 12) { lineText; searchField } }, footer: { EmptyView() })
+                if splitsLine {
+                    // From AX3 the search field scrolls with the tiles, so a row of tiles is in view above the buttons (Quinn, AX5).
+                    gridScroll(width: duo.size.width - 2 * m, header: { searchField }, footer: { EmptyView() })
                 } else {
                     searchField
                     grid(width: duo.size.width - 2 * m)
                 }
-                buttonBar
+                buttonBar.dynamicTypeSize(...DynamicTypeSize.accessibility2)
             }
             .padding(.horizontal, m).padding(.top, m).padding(.bottom, max(safe.bottom, m))
         }
