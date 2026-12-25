@@ -36,6 +36,11 @@ class Check(unittest.TestCase):
         bad = '  @3  Button  "Skip"  #tourPickSkip  (440,300 80x44)\n'
         self.assertEqual(len(run(ADD + SKIP + bad, "book")), 1)
 
+    def test_nested_node_numbers_are_read(self):
+        # run 51810501416: rows such as "@7 #1@2  Button" (a control inside a numbered group) were skipped, so a present id read as missing
+        row = '  @7 #1@2  Button  "Turn on the outer cover"  #outerNoticeTurnOn  (16,651 581x58)\n'
+        self.assertEqual(run(row, "tabletop", ["outerNoticeTurnOn"]), [])
+
     def test_text_above_the_fold_is_fine(self):
         text = '  @3  StaticText  "Pick your games"  (40,100 300x30)\n'
         self.assertEqual(run(ADD + SKIP + text, "tabletop"), [])

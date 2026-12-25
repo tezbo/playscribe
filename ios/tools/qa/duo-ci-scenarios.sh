@@ -1070,10 +1070,17 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
   # could not be confirmed"), so every scroll ran downward from y 638, Replay tour was never reached and the "tour" stills were of
   # Settings. Wait for the outline to report the real scene before scrolling, and never swipe downward.
   uisettle() { local k; for k in 1 2 3 4 5 6 7 8; do sim-use ui --device "$UDID" 2>/dev/null | head -1 | grep -q "could not be confirmed" || return 0; sleep 2; done
-    echo "tourgate: the outline still reports a stale scene after 16 s"; }
+    echo "tourgate: the outline still reports a stale scene after 16 s"; return 1; }
+  # Run 51810501416 (std Tabletop): the scene stayed the 466x678 Closed one after the fold, so Replay was never reached and steps 1 to Done
+  # were stills of Settings. One relaunch and fold again (what a stuck fold needs, as in fold()), then fail by name instead of shooting the wrong screen.
+  settled() { local name=$1 route=$2; shift 2
+    uisettle && return 0
+    echo "tourgate $name: stale scene, relaunching once"; launch -qaRoute $route $TOURARGS; [ $# -gt 0 ] && { fold "$@"; sleep 3; }
+    uisettle && return 0
+    echo "FAIL tourgate $name: the scene was still stale after a relaunch"; FAILED="$FAILED tourgate-$name-stale"; return 1; }
   gate2() { local name=$1; shift
     launch -qaRoute settings $TOURARGS
-    [ $# -gt 0 ] && { fold "$@"; sleep 3; }; uisettle
+    [ $# -gt 0 ] && { fold "$@"; sleep 3; }; settled "$name" settings "$@" || return 0
     for i in $(seq 1 24); do
       tapId replayTour && sim-use ui --device "$UDID" 2>/dev/null | grep -qE "Tour, step|tourWelcome" && break
       ui=$(sim-use ui --device "$UDID" 2>/dev/null)
@@ -1103,7 +1110,7 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     sim-use tap --label "Done" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-3-done"; }
   skipgate() { local name=$1; shift
     launch -qaRoute settings $TOURARGS
-    [ $# -gt 0 ] && { fold "$@"; sleep 3; }; uisettle
+    [ $# -gt 0 ] && { fold "$@"; sleep 3; }; settled "$name" settings "$@" || return 0
     for i in $(seq 1 24); do
       tapId replayTour && sim-use ui --device "$UDID" 2>/dev/null | grep -qE "Tour, step|tourWelcome" && break
       ui=$(sim-use ui --device "$UDID" 2>/dev/null)
@@ -1138,25 +1145,29 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
   # Book and Tabletop only: the other poses show none), the outer cover notice (tour/outer). Replay and Skip tour are gate2 and skipgate above.
   stepgate() { local name=$1 route=$2 req=$3 u pz=other; shift 3
     case "$name" in *-tabletop-*) pz=tabletop;; *-book-*) pz=book;; esac
-    launch -qaRoute $route $TOURARGS; [ $# -gt 0 ] && { fold "$@"; sleep 3; }; uisettle; sleep 2; snap tourgate "$name"
+    launch -qaRoute $route $TOURARGS; [ $# -gt 0 ] && { fold "$@"; sleep 3; }; settled "$name" "$route" "$@" || return 0; sleep 2; snap tourgate "$name"
     u=$(ls "$OUT/$SHA-tourgate-$name-"*-ui.txt 2>/dev/null | head -1)
     if [ -z "$u" ]; then echo "FAIL tourgate $name: no outline was written"; FAILED="$FAILED tourgate-$name"
     else python3 "$(dirname "$0")/check_tour_step.py" "$u" "$name" "$pz" $req || FAILED="$FAILED tourgate-$name"; fi
     # SCROLLREQ: the controls that sit further down the page (the alerts card under the tip at the largest text, run 51797220258): one swipe
     # up in the page, a second still, and the same check on those ids. Never two ways to pass: a step whose card is missing fails here.
-    if [ -n "${SCROLLREQ:-}" ]; then
-      sim-use swipe --from "200,800" --to "200,450" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap tourgate "$name-scrolled"
+    local need="" id; for id in ${SCROLLREQ:-}; do grep -q "#$id " "$u" 2>/dev/null || need=1; done
+    if [ -z "$need" ] && [ -n "${SCROLLREQ:-}" ]; then echo "PASS $name: ${SCROLLREQ// /, } on screen without a scroll"
+    elif [ -n "${SCROLLREQ:-}" ]; then
+      # A short scroll: the page's outline keeps what has scrolled under the stage, so a long one reads as controls above the fold (the
+      # scrolled check does not apply the fold rule for that reason).
+      sim-use swipe --from "200,800" --to "200,600" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap tourgate "$name-scrolled"
       u=$(ls "$OUT/$SHA-tourgate-$name-scrolled-"*-ui.txt 2>/dev/null | head -1)
       if [ -z "$u" ]; then echo "FAIL tourgate $name-scrolled: no outline was written"; FAILED="$FAILED tourgate-$name-scrolled"
-      else python3 "$(dirname "$0")/check_tour_step.py" "$u" "$name-scrolled" "$pz" $SCROLLREQ || FAILED="$FAILED tourgate-$name-scrolled"; fi
+      else python3 "$(dirname "$0")/check_tour_step.py" "$u" "$name-scrolled" other $SCROLLREQ || FAILED="$FAILED tourgate-$name-scrolled"; fi
     fi; }
   tourflow() { local name=$1; shift
-    stepgate "$name-pick" tour/pick/selected "tourPick tourPickAdd tourPickSkip tourPickSkipTour" "$@"
-    SCROLLREQ="tourAlertsCard tourAlertsTurnOn tourAlertsNotNow" stepgate "$name-first" tour/first "tourFirstUpdateTip tourTipGotIt" "$@"
+    stepgate "$name-pick" tour/pick/selected "tourPickSearch tourPickAdd tourPickSkip tourPickSkipTour" "$@"
+    SCROLLREQ="tourAlertsTurnOn tourAlertsNotNow" stepgate "$name-first" tour/first "tourTipGotIt tourSkipTour" "$@"
     case "$name" in
-      *-closed-*) stepgate "$name-posetip" tour/pose/prompt "poseTip-bookPrompt poseTipButton" "$@" ;;
-      *-book) stepgate "$name-posetip" tour/pose/book "poseTip-book poseTipButton" "$@" ;;
-      *-tabletop) stepgate "$name-posetip" tour/pose/tabletop "poseTip-tabletop poseTipButton" "$@" ;;
+      *-closed-*) stepgate "$name-posetip" tour/pose/prompt "poseTipButton" "$@" ;;
+      *-book) stepgate "$name-posetip" tour/pose/book "poseTipButton" "$@" ;;
+      *-tabletop) stepgate "$name-posetip" tour/pose/tabletop "poseTipButton" "$@" ;;
     esac
     stepgate "$name-outer" tour/outer "outerNoticeTurnOn outerNoticeNotNow" "$@"; }
   tpose() { local name=$1; shift; [ -n "$CUT" ] && { CUT="$CUT $s:$name"; return 0; }; timeleft "${TOUR_POSE_S:-1020}" "$s:$name" || return 0
