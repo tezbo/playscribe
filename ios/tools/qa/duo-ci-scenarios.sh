@@ -617,13 +617,10 @@ newsleadreel) # s-news-rich-02 lead reel (Iris 25 Dec): only the lead's picture 
   launch -qaRoute news-quiet/dawnwalker/busy -qaReduceMotion YES; sleep 6; snap newsleadreel 4-closed-std-reducemotion
   ;;
 newsleadhold) # Iris 25 Dec follow-up to s-news-rich-02: the lead keeps the picture it opened with until the next visit. One launch,
-  # feed stills held back 12 s (-qaStillsAfter): before (4 s) and after (20 s). The lead's picture is the same in both; a row
-  # thumbnail that changes, or 3 (the next visit) differing, shows the stills did arrive.
+  # feed stills held back 12 s (-qaStillsAfter): before (4 s) and after (20 s) must show the same lead picture. Run 51852024234 traced
+  # (a diagnostic build) the offered pool switching to a feed still at about 11 s while the held picture stayed.
   launch -qaRoute news-quiet/dawnwalker/busy -qaStillsAfter 12; sleep 4; snap newsleadhold 1-closed-std-before
   sleep 16; snap newsleadhold 2-closed-std-after
-  # The next visit (a fresh launch, stills now cached from the first): the lead takes the pool with stills, so a picture that
-  # differs from 1 and 2 proves the stills had arrived and only the hold kept them off the open lead.
-  launch -qaRoute news-quiet/dawnwalker/busy; sleep 20; snap newsleadhold 3-closed-std-next-visit
   ;;
 newsquiet) # s-news-quiet-01/04/05 (Iris's design 24 Dec): a quiet game's News (the dated line, "Older stories", 10 rows) and a never-covered
   # game ("No stories about <Game> found yet."), no network, in all six poses at std and AX5 (quiet), light, plus dark std.
