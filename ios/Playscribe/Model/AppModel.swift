@@ -436,6 +436,8 @@ final class AppModel {
     var qaUntracked = false
     /// QA (route `no-notes/<game>/nosource`): the game reads as having no source Playscribe can read (bug-150, the Call of Duty games).
     var qaNoSource = false
+    /// QA (bug-221): games treated as flagged `ps5Unreadable` by the feed.
+    var qaPS5Unreadable: Set<String> = []
     /// QA (route `no-notes-run/<game>/<n>/unreadable`): the game reads as notesReadable false (bug-169, Fortnite).
     var qaNotesUnreadable: Set<String> = []
     /// QA (`.../link` on that route): the game's notesLink (s-notes-link-row-in-app), a fixed https page.
@@ -1727,6 +1729,27 @@ final class AppModel {
             nav.detailReleaseID = nil; linksSheetOpen = false
         // "/nosource": the bug-150 line for a game with no readable source ("Playscribe can’t get PS5 updates for this game…").
         // "no-notes-page/<game>[/untracked|/nosource]": the same, then the game's page itself (the pose parity guard needs the page, PP-1).
+        // QA (INTERNAL, bug-221): "ps5-unreadable/<game>[/unflagged]": only that game, with a PC-only patch served and no PS5 row, the feed
+        // flag set (the "can’t get PS5 updates" line on its hero card and page) or with /unflagged not (an indie Steam game: "No PS5
+        // updates found yet"). The PC patch still lists.
+        case "ps5-unreadable" where parts.count == 1 || parts.count == 2:
+            resetDemo()
+            data = PersistedState(collection: [])
+            let gameID = parts[0]
+            if let g = fixtures.games.first(where: { $0.id == gameID }) { addGames([g], status: .owned) }
+            qaNoReleases = true
+            if parts.count == 1 { qaPS5Unreadable = [gameID] }
+            let now = Date.now
+            let live = Field(value: now, verification: Verification.official, sourceID: "simulated", checkedAt: now)
+            let pc = Release(
+                id: "qa-ps5-unreadable-\(gameID)", gameID: gameID, displayName: "Patch 9.7", kind: .patch, kindBasis: .studio, announcedAt: now,
+                notes: [], sourceIDs: [],
+                platforms: [PlatformRelease(platform: .pc, status: .live, version: nil, liveAt: live, bundles: [], verification: .official)],
+                headline: nil, summary: nil, keyChanges: [], simulated: true, arrivesAt: now)
+            data.simulated.removeAll { $0.id == pc.id }
+            data.simulated.insert(pc, at: 0)
+            tick()
+            openGame(gameID, chapter: .updates); nav.detailReleaseID = nil
         case "no-notes", "no-notes-page":
             guard parts.count == 1 || parts.count == 2 else { break }
             resetDemo()

@@ -21,8 +21,11 @@ extension FeedClient {
             /// s-notes-link-row-in-app (Priya, #1033): the game's own news page, present only while its newest live PS5 update has no
             /// notes. Always a general page, never this update's own.
             var notesLink: URL?
+            /// bug-221 (Priya, #1109): true when PS5 updates cannot be read for this game though its PC rows are served (God of War,
+            /// The Last of Us Part I: only the PC port's posts). Only ever true; the feed drops it the day the game has a live PS5 row.
+            var ps5Unreadable: Bool?
 
-            enum CodingKeys: String, CodingKey { case id, igdbId, name, updatedAt, patchSource, lastSuccessfulCheck, notesReadable, notesLink }
+            enum CodingKeys: String, CodingKey { case id, igdbId, name, updatedAt, patchSource, lastSuccessfulCheck, notesReadable, notesLink, ps5Unreadable }
             init(from decoder: Decoder) throws {
                 let c = try decoder.container(keyedBy: CodingKeys.self)
                 id = try c.decode(String.self, forKey: .id)
@@ -31,6 +34,7 @@ extension FeedClient {
                 updatedAt = try c.decodeIfPresent(Date.self, forKey: .updatedAt)
                 patchSource = try c.decodeIfPresent(Bool.self, forKey: .patchSource)
                 notesReadable = try c.decodeIfPresent(Bool.self, forKey: .notesReadable)
+                ps5Unreadable = try c.decodeIfPresent(Bool.self, forKey: .ps5Unreadable)
                 // https only; anything else is dropped rather than shown.
                 let link: URL? = (try? c.decodeIfPresent(URL.self, forKey: .notesLink)) ?? nil
                 notesLink = link?.scheme == "https" ? link : nil
@@ -39,7 +43,8 @@ extension FeedClient {
                     ? Unreachable(since: try? c.decodeIfPresent(Date.self, forKey: .lastSuccessfulCheck)) : nil
             }
             init(id: String, igdbId: Int? = nil, name: String? = nil, updatedAt: Date? = nil, patchSource: Bool? = nil, unreachable: Unreachable? = nil,
-                 notesReadable: Bool? = nil) {
+                 notesReadable: Bool? = nil, ps5Unreadable: Bool? = nil) {
+                self.ps5Unreadable = ps5Unreadable
                 self.id = id; self.igdbId = igdbId; self.name = name; self.updatedAt = updatedAt
                 self.patchSource = patchSource; self.unreachable = unreachable; self.notesReadable = notesReadable
             }
@@ -172,6 +177,8 @@ extension AppModel {
         if qaUntracked { return false }
         let igdb = game(gameID)?.igdbID
         let entry = feedIndexGames?.first { $0.id == gameID || (igdb != nil && $0.igdbId == igdb) }
+        // bug-221: PC rows are served but PS5 updates cannot be read, so "No PS5 updates found yet" would claim a look that found nothing.
+        if ps5UpdatesUnreadable(gameID, entry: entry) { return false }
         // A game the feed has no patch source for (Astro Bot) is listed with an empty history: that history is not a check, so
         // it reads as untracked, never "No updates yet. Checked…" (copy-untracked-no-updates-yet). A served release still wins.
         if entry?.patchSource == false { return !(gameReleases[gameID] ?? []).isEmpty }
@@ -188,9 +195,17 @@ extension AppModel {
     func hasNoPatchSource(_ gameID: String) -> Bool {
         if game(gameID)?.isAddedByYou == true { return true }
         if qaNoSource { return true }
-        guard (gameReleases[gameID] ?? []).isEmpty else { return false }
         let igdb = game(gameID)?.igdbID
-        return feedIndexGames?.first { $0.id == gameID || (igdb != nil && $0.igdbId == igdb) }?.patchSource == false
+        let entry = feedIndexGames?.first { $0.id == gameID || (igdb != nil && $0.igdbId == igdb) }
+        if ps5UpdatesUnreadable(gameID, entry: entry) { return true }
+        guard (gameReleases[gameID] ?? []).isEmpty else { return false }
+        return entry?.patchSource == false
+    }
+
+    /// bug-221: the feed flags the game (`ps5Unreadable`) and serves no PS5 row for it. The flag goes by itself the day a PS5 row is live.
+    func ps5UpdatesUnreadable(_ gameID: String, entry: FeedClient.Index.Game?) -> Bool {
+        let flagged = entry?.ps5Unreadable == true || qaPS5Unreadable.contains(gameID)
+        return flagged && ps5Releases(gameID).isEmpty
     }
 
     /// bug-169: the feed knows this game's PS5 versions but can never read their notes, so its pages say so plainly, never "yet".
