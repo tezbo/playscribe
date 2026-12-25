@@ -61,7 +61,7 @@ struct ComebackView: View {
                         .environment(\.viewOnlyStage, true)
                         .auditActive(false)
                 } secondary: {
-                    scroll { brings; changed; gallery; world; if pins { secondaryActions } else { actions } }
+                    scroll { countAndReason; brings; changed; gallery; world; if pins { secondaryActions } else { actions } }
                         .safeAreaInset(edge: .bottom, spacing: 0) { if pins { pinnedActions } }
                         // The rail stands over the lower half's trailing edge (9ef6352 stills: lines and the bar ran under it).
                         .padding(.trailing, railWidth)
@@ -118,7 +118,9 @@ struct ComebackView: View {
         .accessibilityElement(children: .contain)
     }
 
-    private var stageText: some View {
+    private var stageText: some View { stageText(withCount: true) }
+
+    private func stageText(withCount: Bool) -> some View {
             // Capped at AX3 (Iris): at AX5 the eyebrow, name and count filled the whole first screen.
             VStack(alignment: .leading, spacing: 6) {
                 Text(content.summary.eyebrow)
@@ -127,17 +129,24 @@ struct ComebackView: View {
                 WholeWordText(text: model.game(gameID)?.name ?? "", font: PlayscribeFont.title, lines: 3, color: PlayscribeRole.textPrimary)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("comebackName")
-                Text(content.summary.countLine(lead: content.lead))
-                    .font(PlayscribeFont.headline)
-                    .foregroundStyle(PlayscribeRole.textPrimary)
-                    .lineLimit(nil)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("comebackCount")
-                // bug-214 (Iris): what we heard sits directly under the count line, above everything else, in every pose; in Tabletop the
-                // stage text is the one place that stays whole in the view-only upper half.
-                reasonOnly
+                // bug-214 (Iris): what we heard sits directly under the count line, above everything else, in every pose.
+                if withCount { countAndReason }
             }
             .dynamicTypeSize(...DynamicTypeSize.accessibility3)
+    }
+
+    /// The count line and the reason line under it. Tabletop's stage cannot scroll, so there they are the first rows of the lower
+    /// half, wrapping whole (Iris, R-7, G-4).
+    private var countAndReason: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(content.summary.countLine(lead: content.lead))
+                .font(PlayscribeFont.headline)
+                .foregroundStyle(PlayscribeRole.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("comebackCount")
+            reasonOnly
+        }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
     }
 
     /// Tabletop's upper half: the art runs full bleed to the top edge, behind the status bar (Iris, as the game page's Tabletop stage),
@@ -152,7 +161,7 @@ struct ComebackView: View {
                 .clipped()
                 .ignoresSafeArea(.container, edges: .top)
                 .accessibilityHidden(true)
-            stageText.padding(.horizontal, 20).padding(.vertical, 12)
+            stageText(withCount: false).padding(.horizontal, 20).padding(.vertical, 12)
         }
     }
 
