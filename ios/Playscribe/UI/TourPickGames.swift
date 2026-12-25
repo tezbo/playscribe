@@ -128,7 +128,9 @@ struct TourPickGames: View {
         let leadW = max(196, ((duo.size.width - safe.leading - safe.trailing) * TourPickLayout.landscapeLeadingShare - 2 * m).rounded(.down))
         let gridW = duo.size.width - safe.leading - safe.trailing - leadW - 3 * m
         return HStack(alignment: .top, spacing: m) {
-            VStack(alignment: .leading, spacing: 12) { titleBlock; searchField; Spacer(minLength: 0) }.frame(width: leadW)
+            // From AX3 the leading column scrolls, so the title, line and search are reachable on a short landscape screen.
+            ScrollView { VStack(alignment: .leading, spacing: 12) { titleBlock; searchField } }
+                .scrollIndicators(.hidden).scrollDisabled(!splitsLine).frame(width: leadW)
             VStack(alignment: .leading, spacing: 12) { grid(width: gridW); buttonBar }.frame(width: gridW)
         }
         .padding(.leading, safe.leading + m).padding(.trailing, safe.trailing + m)
