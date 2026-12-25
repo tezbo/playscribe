@@ -187,3 +187,13 @@ test('static feed: an auto-onboarded game with no Steam page and no release is m
   assert.equal(index.find((g) => g.id === 'no-steam-999011')?.patchSource, false)
   assert.equal('patchSource' in index.find((g) => g.id === 'with-steam-999012')!, false)
 })
+
+// bug-221: Sony first-party PC ports serve PC rows only; the index says their PS5 updates cannot be read, until a PS5 row exists.
+test('isPs5Unreadable: a listed game with PC rows only is flagged; a live PS5 row clears it; an unlisted game is never flagged', async () => {
+  const { isPs5Unreadable } = await import('../src/export.ts')
+  const row = (platform: 'pc' | 'ps5', status: string) => ({ platforms: [{ platform, status }] }) as never
+  assert.equal(isPs5Unreadable('god-of-war-19560', [row('pc', 'live')]), true)
+  assert.equal(isPs5Unreadable('god-of-war-19560', []), true)
+  assert.equal(isPs5Unreadable('god-of-war-19560', [row('pc', 'live'), row('ps5', 'live')]), false)
+  assert.equal(isPs5Unreadable('inscryption-139090', [row('pc', 'live')]), false)
+})
