@@ -1206,6 +1206,10 @@ welcomegate-std|welcomegate-ax5) # 0.6.0 gate: the first-run welcome card (tour/
 worldsources) # s-world-lite-03 (Iris on #1107): the Sources footer at AX5 in Tabletop. world/wukong/entries, fold to Tabletop, scroll to the end, one swipe back
   # down so the Sources row (one block above the page basics) rests inside the lower panel, then the still and a line naming the footer's frame.
   launch -qaRoute world/wukong/entries -UIPreferredContentSizeCategoryName $AX5; fold 120 portrait; sleep 4
+  # tourgate-*-tabletop folds 120 portrait and reads "pose: tabletop" (runs 51824161308, 51824163443); Quinn's tt runs read 90 portrait as Tabletop. Check the pose
+  # line and try the other angle once, so a wrong pose never reaches a still.
+  sim-use ui --device "$UDID" 2>/dev/null | grep -q "pose: tabletop" || { echo "worldsources: not Tabletop at 120 portrait, trying 90 portrait"; fold 90 portrait; sleep 4; }
+  sim-use ui --device "$UDID" 2>/dev/null | grep -q "pose: tabletop" || { echo "FAIL worldsources: the pose is not Tabletop"; FAILED="$FAILED worldsources-pose"; }
   for k in 1 2 3 4 5 6 7 8; do sim-use ui --device "$UDID" 2>/dev/null | head -1 | grep -q "could not be confirmed" || break; sleep 2; done
   scroll_end "300,800" "300,500" worldsources-end
   snap worldsources ax5-end
@@ -1214,7 +1218,7 @@ worldsources) # s-world-lite-03 (Iris on #1107): the Sources footer at AX5 in Ta
     sim-use ui --device "$UDID" 2>/dev/null | grep -q "#companionSources " && break
   done
   snap worldsources ax5-sources
-  echo "worldsources: $(sim-use ui --device "$UDID" 2>/dev/null | grep '#companionSources' | head -1 | cut -c1-160)" ;;
+  echo "worldsources: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#companionSources|pose:' | head -2 | cut -c1-160 | tr '\n' '|')" ;;
 foldfails) # oia-0130-04 self-test: a pose the harness cannot produce must fail the run, never carry on in the wrong pose.
   # "not-a-real-orientation" can never be the orientation the inner display reports, so fold must give up after 3 tries and exit 1.
   # The check passes only if it did; if fold ever returns 0 here the scenario fails.
