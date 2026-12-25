@@ -172,3 +172,18 @@ test('news-archive: a news file carries newestAt, the date of the newest story i
   assert.equal(read('lineup-game-999001').newestAt, '2026-12-10T00:00:00.000Z', 'newest listed story; the deal is dropped once 3 real stories exist')
   assert.deepEqual(read('quiet-game-999003'), { items: [] }, 'no stories: no newestAt')
 })
+
+// data-persona-games-sweep-08: an auto game with no Steam page reads nothing, so its page must say "can't get", never "No PS5 updates found yet".
+test('static feed: an auto-onboarded game with no Steam page and no release is marked patchSource false; one with a Steam page is not', async () => {
+  const db = openDb(':memory:')
+  const { upsertAutoGame } = await import('../src/store.ts')
+  upsertAutoGame(db, { id: 'no-steam-999011', name: 'No Steam', igdbId: 999011, steamAppId: null, ps5Release: null })
+  upsertAutoGame(db, { id: 'with-steam-999012', name: 'With Steam', igdbId: 999012, steamAppId: 222, ps5Release: null })
+  const t = new Date().toISOString()
+  for (const [n, c, i] of [['No Steam', 'co1x1', 999011], ['With Steam', 'co1x2', 999012]] as const) db.prepare('INSERT INTO plus_covers (name, cover_id, igdb_id, checked_at) VALUES (?, ?, ?, ?)').run(n, c, i, t)
+  const out = mkdtempSync(join(tmpdir(), 'ps-'))
+  exportStatic(db, out)
+  const index = JSON.parse(readFileSync(join(out, 'v1', 'index.json'), 'utf8')).games as { id: string; patchSource?: boolean }[]
+  assert.equal(index.find((g) => g.id === 'no-steam-999011')?.patchSource, false)
+  assert.equal('patchSource' in index.find((g) => g.id === 'with-steam-999012')!, false)
+})
