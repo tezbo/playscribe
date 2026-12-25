@@ -594,6 +594,10 @@ final class AppModel {
     @ObservationIgnored var historyStamps: [String: String] = [:]
     /// The games the feed's index.json lists (the tracked set); nil until an index has been seen, from the cache or the network.
     var feedIndexGames: [FeedClient.Index.Game]?
+    #if INTERNAL
+    /// QA: what the comeback route measured, shown to the screen dump (bug-214 parity).
+    var qaComebackNote = ""
+    #endif
     /// Known issues per game from games/<id>.json.
     var gameIssues: [String: [KnownIssue]] = [:]
     /// Companion tips per game from games/<id>.json, as the feed sent them; CompanionTip.entries filters them for showing.
@@ -1767,9 +1771,17 @@ final class AppModel {
             // bug-214 parity (Iris): the route measures "three updates back" from the releases held when it runs. A first launch holds
             // only the latest feed (one update); a later one holds the cached history (three), so the same route showed different
             // counts. Re-measure as the game's history arrives, for the first 12 s, and log each count.
-            Self.qaLog("comeback route: \(gameID) live PS5 updates held at launch \(liveCount())")
+            let launchCount = liveCount()
+            qaComebackNote = "held \(launchCount) live PS5 updates at launch"
+            Self.qaLog("comeback route: \(gameID) live PS5 updates held at launch \(launchCount)")
             if !extra.contains("yearormore"), !extra.contains("3months") {
                 Task { @MainActor in
+                    // Cause (bug-214 parity): histories load only for games already in the Library when the feed refreshes, and this
+                    // route adds the game after that refresh, so a first launch never gets its history. Load it, then measure.
+                    await refreshHistories([gameID], reuseRecentIndex: true)
+                    qaComebackNote = "held \(liveCount()) live PS5 updates after history load, held at launch \(launchCount)"
+                    Self.qaLog("comeback route: \(gameID) \(qaComebackNote)")
+                    applyStatus(sinceDate())
                     var last = liveCount()
                     for _ in 0..<24 {
                         try? await Task.sleep(for: .milliseconds(500))

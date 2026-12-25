@@ -72,6 +72,15 @@ struct ComebackView: View {
         // A container, so the page's id does not replace its controls' own (Closed's pinned "See what’s new" read comebackPage, b4d36ad).
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("comebackPage")
+        #if INTERNAL
+        // QA: what the route measured, so a Duo run's screen text proves the count (bug-214 parity).
+        .overlay(alignment: .bottom) {
+            if !model.qaComebackNote.isEmpty {
+                Text(model.qaComebackNote).font(.system(size: 1)).opacity(0.01).frame(width: 1, height: 1)
+                    .accessibilityIdentifier("comebackQA")
+            }
+        }
+        #endif
         // The game's details (trailers for the Gallery, facts for the world) load with the page, so a section that needs them can show.
         .task(id: gameID) { if let id = model.game(gameID)?.igdbID { await GameInfoStore.shared.load(igdbID: id) } }
         // bug-173 (Jun: the Back control had no label; Iris): VoiceOver names where Back goes, as the game page's Back does.
