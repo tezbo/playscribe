@@ -209,14 +209,15 @@ struct NewsQuietLine: View {
     }
 }
 
-/// Tabletop's lower panel: the News quiet or never-covered line, first in its scroll under the section bar, so it can be read
-/// whole at any text size (the stage above the fold is view only and cannot scroll; Iris on #1102). Not tappable.
-struct NewsQuietRows: View {
+/// Tabletop's lower panel: the whole News section, first in its scroll under the section bar (bug-220; the quiet line first,
+/// Iris on #1102). The stage above the fold is view only and cannot scroll, so it keeps only the newest story; here every story,
+/// the series block and Older stories can be reached, and opened, at any text size.
+struct NewsPanelRows: View {
     @Environment(AppModel.self) private var model
     var gameID: String
 
     var body: some View {
-        if model.section(gameID) == .news { NewsQuietLine(gameID: gameID, padded: false) }
+        if model.section(gameID) == .news { NewsChapter(gameID: gameID, placement: .panel) }
     }
 }
 
@@ -227,15 +228,33 @@ struct NewsChapter: View {
     @Environment(\.openURL) private var openURL
     private var store: NewsStore { .shared }
     @State private var seriesExpanded = false
+    /// bug-220: where this copy of News sits. In Tabletop the stage can't scroll, so stories past the fold were lost: the stage
+    /// keeps only the newest story, view only, and the lower panel (`.panel`) carries the whole section, which can be touched.
+    var placement: Placement = .page
+
+    enum Placement { case page, panel }
 
     private var quiet: NewsQuiet.State { store.quiet(gameID) }
+    /// The Tabletop stage: view only, the newest story alone (the panel below has the rest).
+    private var onStage: Bool { duo.pose == .tabletop && placement == .page }
 
     var body: some View {
         let list = store.items[gameID] ?? []
         VStack(alignment: .leading, spacing: 12) {
+            if onStage {
+                if let first = list.first { storyRow(first, game: nil) }
+            } else {
+                full(list)
+            }
+        }
+        .task(id: gameID) { await store.load(gameID: gameID, igdbID: model.game(gameID)?.igdbID) }
+        .onChange(of: gameID) { seriesExpanded = false }
+    }
+
+    @ViewBuilder private func full(_ list: [NewsItem]) -> some View {
             if list.isEmpty {
                 if store.failed.contains(gameID) {
-                    RetryLine(text: NewsStore.failureText(store.failure(gameID)), touchable: duo.pose != .tabletop) {
+                    RetryLine(text: NewsStore.failureText(store.failure(gameID)), touchable: true) {
                         Task { await store.load(gameID: gameID, igdbID: model.game(gameID)?.igdbID) }
                     }
                 } else if !store.loaded.contains(gameID) {
@@ -248,9 +267,7 @@ struct NewsChapter: View {
                 }
             }
             if store.loaded.contains(gameID) || !list.isEmpty, NewsQuiet.line(quiet, game: model.gameDisplayName(gameID)) != nil {
-                // Tabletop: the line is first in the lower panel's scroll instead (NewsQuietRows); the stage can't scroll, and
-                // at AX5 the fold cut it (Iris on #1102). The stories, and their heading, stay on the stage.
-                if duo.pose != .tabletop { NewsQuietLine(gameID: gameID, padded: list.isEmpty) }
+                NewsQuietLine(gameID: gameID, padded: list.isEmpty && placement == .page)
                 if let block = store.series[gameID], NewsQuiet.showsSeries(quiet, series: block) {
                     seriesBlock(block)
                 }
@@ -259,13 +276,10 @@ struct NewsChapter: View {
                 }
             }
             ForEach(list.prefix(NewsQuiet.cap(quiet))) { item in storyRow(item, game: nil) }
-        }
-        .task(id: gameID) { await store.load(gameID: gameID, igdbID: model.game(gameID)?.igdbID) }
-        .onChange(of: gameID) { seriesExpanded = false }
     }
 
     /// "From the <Series> series" (s-news-quiet-03): 5 rows, each leading with the game it is about, then "Show all n".
-    /// In Tabletop the stage is view only (G-4), so there is no button: the same 5 rows, read in order.
+    /// In Tabletop the block is in the lower panel (bug-220), where Show all can be touched.
     @ViewBuilder private func seriesBlock(_ block: NewsSeries) -> some View {
         let shown = NewsQuiet.seriesRows(block, expanded: seriesExpanded)
         SectionHeader(title: NewsQuiet.seriesHeading(block.name)).padding(.top, 12).accessibilityIdentifier("newsSeriesHeading")
@@ -273,7 +287,7 @@ struct NewsChapter: View {
             let name = row.gameId.map { model.gameDisplayName($0) }.flatMap { $0.isEmpty ? nil : $0 } ?? row.gameName
             storyRow(row.story, game: name)
         }
-        if let n = shown.more, duo.pose != .tabletop {
+        if let n = shown.more {
             Button(NewsQuiet.showAll(n)) { seriesExpanded = true }
                 .font(PlayscribeFont.subheadline.weight(.semibold))
                 .hitTarget()
@@ -299,7 +313,7 @@ struct NewsChapter: View {
         }
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .contentShape(Rectangle())
-        if duo.pose == .tabletop {
+        if onStage {
             // View only means no touch, never hidden from VoiceOver (Iris, 7 Nov): the headline is read as text, in order,
             // and is not a link here (no Button, no link trait, no hint), so there is no action to activate.
             row.accessibilityElement(children: .combine)
