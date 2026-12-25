@@ -1073,11 +1073,22 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     echo "tourgate: the outline still reports a stale scene after 16 s"; return 1; }
   # Run 51810501416 (std Tabletop): the scene stayed the 466x678 Closed one after the fold, so Replay was never reached and steps 1 to Done
   # were stills of Settings. One relaunch and fold again (what a stuck fold needs, as in fold()), then fail by name instead of shooting the wrong screen.
-  settled() { local name=$1 route=$2; shift 2
+  # Run 51824161308 (std Tabletop, 8099f2d): pick, posetip and outer got a valid pose line, Replay and first stayed stale even after a relaunch.
+  # So the next recovery folds shut and open again without a relaunch (twice), then relaunches once; every failure prints the fold state, the
+  # outline's first lines and the app's process, so the cause is named in the log (blind-fix-limit).
+  stalediag() { echo "tourgate stale diag ($1): fold: $(sim-use ios fold --json --device "$UDID" 2>&1 | tr -d '\n' | cut -c1-300)"
+    echo "tourgate stale diag ($1): outline: $(sim-use ui --device "$UDID" 2>&1 | head -3 | tr '\n' '|' | cut -c1-300)"
+    echo "tourgate stale diag ($1): app: $(xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -c playscribe) entries; display shot sizes: $(xcrun simctl io "$UDID" screenshot --display=3 /tmp/stale-d3.png >/dev/null 2>&1 && sips -g pixelWidth -g pixelHeight /tmp/stale-d3.png 2>/dev/null | tr '\n' ' ')"; }
+  settled() { local name=$1 route=$2 k; shift 2
     uisettle && return 0
+    stalediag "$name first"
+    if [ $# -gt 0 ]; then for k in 1 2; do
+      echo "tourgate $name: stale scene, folding shut and open again ($k)"; fold 0 portrait; sleep 3; fold "$@"; sleep 4
+      uisettle && return 0; done; fi
     echo "tourgate $name: stale scene, relaunching once"; launch -qaRoute $route $TOURARGS; [ $# -gt 0 ] && { fold "$@"; sleep 3; }
     uisettle && return 0
-    echo "FAIL tourgate $name: the scene was still stale after a relaunch"; FAILED="$FAILED tourgate-$name-stale"; return 1; }
+    stalediag "$name after relaunch"
+    echo "FAIL tourgate $name: the scene was still stale after a refold and a relaunch"; FAILED="$FAILED tourgate-$name-stale"; return 1; }
   gate2() { local name=$1; shift
     launch -qaRoute settings $TOURARGS
     [ $# -gt 0 ] && { fold "$@"; sleep 3; }; settled "$name" settings "$@" || return 0
