@@ -36,11 +36,10 @@ enum TourPickLayout {
         }
     }
 
-    /// Tile names are drawn over the art up to AX2; from AX3 the art carries them (VoiceOver still reads them).
-    static func showsNames(_ size: DynamicTypeSize) -> Bool { size < .accessibility3 }
-    /// And not on a tile under 80 pt wide (Closed landscape, 58 pt): two lines of caption there showed "Superm / arket…", "Hollow …" and
-    /// ellipsis-only second lines over the art's own title, so the art carries the name there too (24 Dec stills, 692bfab6).
-    static func showsNames(_ size: DynamicTypeSize, tileWidth: CGFloat) -> Bool { showsNames(size) && tileWidth >= 80 }
+    /// A tile's name is drawn under it at the player's size, whole words, two lines, whenever the tile is 80 pt wide or more. Never hidden
+    /// for text size: the largest text needs written names most, so AX5 drops a column instead (Iris, 25 Dec). Under 80 pt (Closed
+    /// landscape, 58 pt) two lines showed "Superm / arket…", so the art carries the name there and VoiceOver keeps it.
+    static func showsNames(tileWidth: CGFloat) -> Bool { tileWidth >= 80 }
 
     /// A tile's width for `n` columns in `width`.
     static func tileWidth(columns n: Int, width: CGFloat) -> CGFloat {
@@ -219,7 +218,7 @@ struct TourPickGames: View {
                 LazyVGrid(columns: items, alignment: .leading, spacing: TourPickLayout.gap) {
                     ForEach(shown) { g in
                         let on = picked.contains { $0.id == g.id }
-                        PickTile(game: g, selected: on, width: tile, showsName: TourPickLayout.showsNames(typeSize, tileWidth: tile)) { toggle(g) }
+                        PickTile(game: g, selected: on, width: tile, showsName: TourPickLayout.showsNames(tileWidth: tile)) { toggle(g) }
                     }
                 }
                 .padding(.bottom, TourPickLayout.fade)
@@ -269,7 +268,7 @@ struct TourPickGames: View {
     }
 }
 
-/// One tile: key art with a check badge and a 3 pt ring when picked, the name under it (hidden from AX3 up and under 80 pt wide).
+/// One tile: key art with a check badge and a 3 pt ring when picked, the name under it (hidden only under 80 pt wide).
 private struct PickTile: View {
     var game: CatalogGame
     var selected: Bool
@@ -280,7 +279,7 @@ private struct PickTile: View {
     var body: some View {
         Button(action: action) {
             // The name sits under the cover on the page ground, in the Library tile's caption style (Iris hold on fce9fac2: white over
-            // the cover clashed with the logo already on the art, 1.9 to 3.2:1). Whole words, two lines; none under 80 pt or from AX3
+            // the cover clashed with the logo already on the art, 1.9 to 3.2:1). Whole words, two lines; none only under 80 pt
             // (the art carries it, VoiceOver keeps the name).
             VStack(alignment: .leading, spacing: 4) {
                 TileCover(game: game)
