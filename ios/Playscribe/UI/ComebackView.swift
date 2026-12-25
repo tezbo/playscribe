@@ -130,6 +130,8 @@ struct ComebackView: View {
                 Text(content.summary.countLine(lead: content.lead))
                     .font(PlayscribeFont.headline)
                     .foregroundStyle(PlayscribeRole.textPrimary)
+                    .lineLimit(nil)
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("comebackCount")
                 // bug-214 (Iris): what we heard sits directly under the count line, above everything else, in every pose; in Tabletop the
                 // stage text is the one place that stays whole in the view-only upper half.
