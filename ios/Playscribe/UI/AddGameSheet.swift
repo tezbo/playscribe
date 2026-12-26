@@ -109,6 +109,9 @@ struct AddGameSheet: View {
                                           matches: matches, custom: custom, customName: customName, customPlatform: customPlatform, letter: letter, play: play)
             }
             .onAppear {
+                #if INTERNAL
+                AppModel.qaFocusFlips += "A\(Int(Date.now.timeIntervalSince(AppModel.qaLaunch)))w\(model.addKeyboardWanted ? 1 : 0) "
+                #endif
                 if let d = model.addDraft {
                     status = d.status; query = d.query; debounced = d.query; picked = d.picked; pickOrder = d.pickOrder
                     method = d.method; matches = d.matches; custom = d.custom; customName = d.customName
@@ -124,8 +127,11 @@ struct AddGameSheet: View {
                     // The field appears only after the method switch above, and in Open portrait the sheet is still settling at 600 ms
                     // (7161347 gate: the one request was lost, the field never took focus). Ask again until it holds, up to 5 s.
                     Task {
-                        for _ in 0..<10 {
+                        for i in 0..<10 {
                             try? await Task.sleep(for: .milliseconds(500))
+                            #if INTERNAL
+                            if i == 9 && !(searchFocused && KeyboardState.fieldIsFirstResponder) { AppModel.qaFocusFlips += "G\(Int(Date.now.timeIntervalSince(AppModel.qaLaunch))) " }
+                            #endif
                             // SwiftUI can say "focused" while the field never became first responder (sheet still settling, hand check
                             // 1de7e9e: cold launch, no caret until a tap). Trust UIKit: if the keyboard isn't really up, toggle and ask again.
                             if duo.pose == .tabletop { break }   // Tabletop never types (typing needs the flat screen)
@@ -161,6 +167,9 @@ struct AddGameSheet: View {
             // screen"), so a keyboard left up from another pose goes down when the pose becomes Tabletop. The typed text stays as the
             // query, the picks stay, the panel shows its rows and the Add bar as on main, and unfolding does not refocus the field.
             .onChange(of: duo.pose) { _, pose in
+                #if INTERNAL
+                AppModel.qaFocusFlips += "P\(Int(Date.now.timeIntervalSince(AppModel.qaLaunch)))\(pose.rawValue.prefix(2)) "
+                #endif
                 guard pose == .tabletop else { return }
                 searchFocused = false
                 KeyboardState.firstResponderInput?.resignFirstResponder()
@@ -175,7 +184,12 @@ struct AddGameSheet: View {
                         .accessibilityLabel("addstate pose=\(String(describing: duo.pose)) kb=\(Int(keyboardHeight)) picked=\(picked.count) q=\(query.count) feed=\(model.feedIndexGames != nil) first=\(results.prefix(3).map(\.id).joined(separator: ",")) fx=\(AppModel.qaFocusFlips) want=\(model.addKeyboardWanted)")
                 }
             }
-            .onDisappear { model.addKeyboardUp = false }
+            .onDisappear {
+                model.addKeyboardUp = false
+                #if INTERNAL
+                AppModel.qaFocusFlips += "X\(Int(Date.now.timeIntervalSince(AppModel.qaLaunch)))o\(model.addSheetOpen ? 1 : 0) "
+                #endif
+            }
             .onChange(of: searchFocused) { _, f in
                 // Wanted is set when the field takes focus. It is NOT cleared when focus is lost: a sheet that is rebuilt or
                 // re-presented loses focus on the way out, sometimes well before onDisappear (the launch re-presentation at
