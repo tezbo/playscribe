@@ -1668,11 +1668,13 @@ foldtypesa|foldtypesb) # PROPOSAL (Theo for Quinn, Sam's conditions, 26 Dec): fo
     t0=$(date +%s)
     local ui n
     while [ $(( $(date +%s) - t0 )) -lt 45 ]; do
-      ui=$(sim-use ui --device "$UDID" 2>/dev/null); head=$(echo "$ui" | head -1); n=$(echo "$ui" | grep -c ' @[0-9]')
+      ui=$(sim-use ui --device "$UDID" 2>/dev/null); head=$(echo "$ui" | grep -v '^\[i\]' | head -1); n=$(echo "$ui" | grep -c ' @[0-9]')
+      # sim-use can put an "[i] ... empty accessibility tree" notice above the App line (run 52014261305: r2/r3-open settled at
+      # 669x951 with the keyboard up, yet were UNCLEAR because line 1 was the notice). The head is the first line after notices.
       # Quinn: settled also needs elements in the outline and the app named "Playscribe"; a one-line outline or the bundle id
       # (mid-rotation composite) is not settled. After a fold to the cover display sim-use can stick on "Subtree: <bundle id>":
       # reset its app tracking (28 Nov lesson) and look again.
-      if echo "$head" | grep -q '^Subtree:'; then sim-use app-state --reset --device "$UDID" >/dev/null 2>&1; fi
+      if echo "$ui" | grep -q '^Subtree:\|empty accessibility tree'; then sim-use app-state --reset --device "$UDID" >/dev/null 2>&1; fi
       # Quinn 26 Dec: a Closed read also needs addstate pose=closed (the app agrees it is closed).
       { [ "$1" != closed ] || echo "$ui" | grep -q 'addstate pose=closed'; } && \
       echo "$head" | grep -Eq "^App: Playscribe .*$want" && [ "$n" -ge 3 ] && { echo "settled $(( $(date +%s) - t0 ))s, $(echo "$head" | grep -o '[0-9]*x[0-9]*' | head -1)"; return 0; }
