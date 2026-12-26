@@ -45,4 +45,10 @@ struct PCOnlyShelfTests {
         // No game id has releases here: nothing to say.
         #expect(m.newestPCStory("no-such-game") == nil)
     }
+
+    /// bug-234 (Iris): the tile's visible words stay short enough to wrap whole in the narrowest tile at AX5.
+    @Test func theTileWordsAreShort() {
+        #expect(AppModel.pcOnlyTileLine == "PC only so far" && AppModel.announcedTileLine == "Announced so far")
+        #expect(AppModel.pcOnlyTileLine.count <= 16 && AppModel.announcedTileLine.count <= 16)
+    }
 }
