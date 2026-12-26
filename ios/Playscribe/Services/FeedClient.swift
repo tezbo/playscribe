@@ -68,6 +68,7 @@ extension AppModel {
         let hold = UserDefaults.standard.double(forKey: "qaFeedAfter")
         if hold > 0, !AppModel.qaFeedHeld {
             AppModel.qaFeedHeld = true
+            _ = AppModel.qaLaunch
             try? await Task.sleep(for: .seconds(hold))
         }
         #endif
@@ -222,5 +223,7 @@ extension AppModel {
 #if INTERNAL
 extension AppModel {
     nonisolated(unsafe) static var qaFeedHeld = false
+    nonisolated(unsafe) static var qaFocusFlips = ""
+    nonisolated static let qaLaunch = Date.now
 }
 #endif

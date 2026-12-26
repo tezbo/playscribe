@@ -502,7 +502,7 @@ final class ReleaseFeatureTests: XCTestCase {
     /// DIAGNOSTIC (not for merge, Sam 26 Dec): does the feed arriving while the Add search is focused drop the focus? The feed is
     /// held back 15 s (-qaFeedAfter), so it lands well after the launch route has focused the field. Samples every 500 ms for 30 s.
     func testAddSearchHoldsFocusWhenFeedArrivesLate() throws {
-        app.launchArguments = ["-qaRoute", "add/keyboard", "-qaFeedAfter", "15"]
+        app.launchArguments = ["-qaRoute", "add/keyboard", "-qaFeedAfter", "45"]
         app.launch()
         let search = app.textFields.matching(NSPredicate(format: "placeholderValue CONTAINS 'PS5 games'")).firstMatch
         XCTAssertTrue(search.waitForExistence(timeout: 20))
@@ -512,7 +512,7 @@ final class ReleaseFeatureTests: XCTestCase {
         var gainedAt: Double?
         var lostAt: Double?
         var feedAt: Double?
-        while Date().timeIntervalSince(start) < 30 {
+        while Date().timeIntervalSince(start) < 60 {
             let t = Date().timeIntervalSince(start)
             let f = (search.value(forKey: "hasKeyboardFocus") as? Bool) == true
             let s = state.exists ? state.label : "no state"
@@ -526,7 +526,7 @@ final class ReleaseFeatureTests: XCTestCase {
         print("LATEFEED TIMELINE\n" + timeline.joined(separator: "\n"))
         print("LATEFEED gained=\(gainedAt ?? -1) feed=\(feedAt ?? -1) lost=\(lostAt ?? -1)")
         XCTAssertNotNil(gainedAt, "the search took focus at launch")
-        XCTAssertNotNil(feedAt, "the feed never arrived in 30 s")
+        XCTAssertNotNil(feedAt, "the feed never arrived in 60 s")
         XCTAssertNil(lostAt, "focus was lost at \(lostAt ?? 0) s; the feed arrived at \(feedAt ?? -1) s")
     }
 

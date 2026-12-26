@@ -172,7 +172,7 @@ struct AddGameSheet: View {
                 if ProcessInfo.processInfo.arguments.contains("-qaRoute") {
                     Color.clear.frame(width: 1, height: 1)
                         .accessibilityElement()
-                        .accessibilityLabel("addstate pose=\(String(describing: duo.pose)) kb=\(Int(keyboardHeight)) picked=\(picked.count) q=\(query.count) feed=\(model.feedIndexGames != nil) first=\(results.prefix(3).map(\.id).joined(separator: ","))")
+                        .accessibilityLabel("addstate pose=\(String(describing: duo.pose)) kb=\(Int(keyboardHeight)) picked=\(picked.count) q=\(query.count) feed=\(model.feedIndexGames != nil) first=\(results.prefix(3).map(\.id).joined(separator: ",")) fx=\(AppModel.qaFocusFlips)")
                 }
             }
             .onDisappear { model.addKeyboardUp = false }
@@ -181,6 +181,9 @@ struct AddGameSheet: View {
                 // re-presented loses focus on the way out, sometimes well before onDisappear (the launch re-presentation at
                 // about 6 s, ccf69f3 timeline: focus false while the sheet is still sliding away), and that must not count as the person putting the keyboard away. Only what the person does clears it.
                 if f && model.addSheetOpen { model.addKeyboardWanted = true }
+                #if INTERNAL
+                AppModel.qaFocusFlips += "\(f ? "+" : "-")\(Int(Date.now.timeIntervalSince(AppModel.qaLaunch)))"
+                #endif
             }
             .onReceive(NotificationCenter.default.publisher(for: .keyboardPutAwayByTap)) { _ in model.addKeyboardWanted = false }
             .onScrollPhaseChange { _, phase in if phase == .interacting { model.addKeyboardWanted = false } }
