@@ -54,7 +54,7 @@ struct ComebackBug214Tests {
         #expect(g[0].countLine == "Lists 1 balance change")
         #expect(g[0].lines.map(\.text) == ["Reduced the health of the second boss by ten percent"])
         #expect(g[2].lines.isEmpty, "Fixed follows as a count line only")
-        #expect(s.countLine(lead: .balance) == "Lists 1 balance change since your break", "the stage counts them, as a bug break counts fixes")
+        #expect(s.countLine(lead: .balance) == "Patch 2 lists 1 balance change.", "the stage counts them, with the update as its subject (bug-229)")
     }
 
     @Test func stuckWithNoBalanceLinesLeadsAsEveryOtherReason() {

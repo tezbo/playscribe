@@ -86,17 +86,38 @@ nonisolated struct ComebackSummary: Hashable {
     /// A finished game gets the page only when an update adds something (Nadia, 15 Dec).
     var addsSomething: Bool { newCount > 0 }
 
-    /// The count under the name. A bug break leads with the fix count ("Lists 38 fixes since your break", Ezra, 18 Dec; a fix is only
-    /// ever "lists N fixes"); any other break, or no fixes listed, keeps the update count.
+    /// The count under the name, with a subject (bug-229, Ezra): "The 10 PS5 updates since your break list 38 fixes." for several updates
+    /// ("The 10 updates" when any is assumed, "since you finished" for a finished game), "Patch 2 lists 14 fixes." for one. The kind follows
+    /// the reason: fixes for a bug break, balance changes for stuck (bug-214), and, for notes the feed never sorted, changes, never "no
+    /// fixes" (bug-224). Any other break, or nothing of that kind listed, keeps the update count.
     func countLine(lead: ComebackLead) -> String {
-        let tail = finished ? "since you finished" : "since your break"
-        // bug-214 (Nadia): a player who got stuck sees the balance changes counted first; none, and the plain page.
-        if lead == .balance, balanceCount > 0 { return "\(Self.lists(balanceCount, "balance change", "balance changes")) \(tail)" }
-        guard lead == .fixes else { return stageLine }
-        if fixedCount > 0 { return "\(Self.lists(fixedCount, "fix", "fixes")) \(tail)" }
-        // bug-224 (Ezra): notes the feed never sorted are counted as changes, never as "no fixes".
-        if unsortedCount > 0 { return "\(Self.lists(changeCount, "change", "changes")) \(tail)" }
-        return stageLine
+        let counted: (Int, String, String)?
+        if lead == .balance, balanceCount > 0 { counted = (balanceCount, "balance change", "balance changes") }
+        else if lead == .fixes, fixedCount > 0 { counted = (fixedCount, "fix", "fixes") }
+        else if lead == .fixes, unsortedCount > 0 { counted = (changeCount, "change", "changes") }
+        else { counted = nil }
+        guard let (n, one, many) = counted else { return stageLine }
+        let what = "\(n) \(n == 1 ? one : many)"
+        if updates.count == 1, let r = updates.first { return "\(r.displayName) lists \(what)." }
+        let from = finished ? "you finished" : "your break"
+        return "The \(updates.count) \(likely == 0 ? "PS5 updates" : "updates") since \(from) list \(what)."
+    }
+
+    /// bug-229 (Ezra): for a stuck break, one line when the notes plainly name a difficulty or a mode: "Update 1.1 lists a Story mode." or
+    /// "Update 1.1 lists a new difficulty setting." The verb is "lists", never "added", and nothing says "easier". When the notes name
+    /// none there is no line. Spoiler lines and PC-only lines are never quoted.
+    func modeLine(lead: ComebackLead) -> String? {
+        guard lead == .balance else { return nil }
+        for r in updates {
+            for s in r.notes where s.title != Self.creatorGroup {
+                for i in s.items where !i.isPCOnly && i.spoiler != true {
+                    let text = i.text.lowercased()
+                    if text.contains("story mode") { return "\(r.displayName) lists a Story mode." }
+                    if text.contains("difficulty") { return "\(r.displayName) lists a new difficulty setting." }
+                }
+            }
+        }
+        return nil
     }
 
     /// The page's reason line under the stage. A bug break whose updates list no fixes says so (Iris), in the singular for one update.

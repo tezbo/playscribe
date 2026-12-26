@@ -153,6 +153,11 @@ struct ComebackView: View {
                 .foregroundStyle(PlayscribeRole.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("comebackCount")
+            if let mode = content.summary.modeLine(lead: content.lead) {
+                Text(mode).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("comebackMode")
+            }
             reasonOnly
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility3)
