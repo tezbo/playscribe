@@ -1679,6 +1679,22 @@ foldtype|foldtype-a|foldtype-b) # Sam 26 Dec (search focus hold): fold and unfol
   snap foldtype A-0-closed-after-tap; fk A-0-closed-after-tap; ftloop A ;; esac
   case "$s" in foldtype|foldtype-b)
   launch -qaRoute add/picked/elden+ring; sleep 8; snap foldtype B-0-closed-start; fk B-0-closed-start; ftloop B ;; esac ;;
+tabadd) # bug-230 (#1125, Theo): Add with one game picked, keyboard up in Closed or Open portrait, then FOLD INTO Tabletop (90 portrait): "Add 1 game" must be on screen in the lower half (minY >= 400 of 951), tappable. std and AX5. Not a route-only Tabletop launch.
+  for sz in L:UICTContentSizeCategoryL AX5:$AX5; do
+    zn=${sz%%:*}; za=${sz#*:}
+    for from in 0 180; do
+      launch -qaRoute add/picked/elden+ring -UIPreferredContentSizeCategoryName $za; sleep 8
+      [ "$from" = 180 ] && { fold 180 portrait; sleep 10; }
+      snap tabadd "$zn-from$from-before"; echo "tabadd $zn from$from before: $(sim-use ui --device "$UDID" 2>/dev/null | grep -o 'addstate [^"]*' | head -1)"
+      fold 90 portrait; sleep 12; snap tabadd "$zn-from$from-tabletop"
+      ui=$(sim-use ui --device "$UDID" 2>/dev/null)
+      st=$(echo "$ui" | grep -o 'addstate [^"]*' | head -1); ln=$(echo "$ui" | grep -E 'Add 1 game' | head -1)
+      echo "tabadd $zn from$from tabletop: $st | $(echo "$ui" | grep -o 'pose: [a-z]*[^"]*' | head -1) | ADDLINE: ${ln:-NONE}"
+      if [ -z "$ln" ]; then FAILED="$FAILED tabadd-nobutton:$zn-from$from"; else
+        y=$(echo "$ln" | grep -o '([0-9.]*,[0-9.]* ' | tail -1 | tr -d '(' | cut -d, -f2 | cut -d. -f1)
+        [ -n "$y" ] && [ "$y" -ge 400 ] || FAILED="$FAILED tabadd-notlower:$zn-from$from-y${y:-none}"; fi
+    done
+  done ;;
 video) # row 9: hinge sweep recording with frame timing
   launch -qaRoute library/playing; fold 180 landscape-left
   sim-use record-video --device "$UDID" --fps 60 --output "$OUT/$SHA-video-sweep.mp4" >/dev/null 2>&1 & rp=$!
