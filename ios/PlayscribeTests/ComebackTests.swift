@@ -136,6 +136,19 @@ struct ComebackTests {
                                         finished: false, reason: "bug") == "Dawnwalker Hotfix 1.2.1 lists 7 changes.")
     }
 
+    /// bug-224: the pushed alert is the fourth place the count speaks (page count line, page reason line and the stage line are the
+    /// same two strings; VoiceOver reads them). Unsorted notes: "lists 7 changes"; sorted fixes: "lists N fixes"; neither: no claim.
+    @Test func thePushedAlertCountsUnsortedChangesAndNeverClaimsNoFixes() {
+        let snap = ComebackAlertSnapshot(games: ["g": .init(since: "2026-12-01", finished: false, reason: "bug", updates: [], addsSomething: true)])
+        func body(_ digest: [String: Any]) -> String? {
+            snap.body(userInfo: ["gameId": "g", "releaseId": "r", "label": "Dawnwalker Hotfix 1.2.1", "day": "2026-12-10", "digest": digest])
+        }
+        #expect(body(["new": 0, "fixed": 0, "unsorted": true, "other": 7]) == "Dawnwalker Hotfix 1.2.1 lists 7 changes.")
+        #expect(body(["new": 0, "fixed": 0, "unsorted": true, "other": 1]) == "Dawnwalker Hotfix 1.2.1 lists 1 change.")
+        #expect(body(["new": 0, "fixed": 3]) == "Dawnwalker Hotfix 1.2.1 lists 3 fixes.")
+        #expect(body(["new": 0, "fixed": 0])?.contains("no fixes") == false)
+    }
+
     @Test func aBugBreakWithNoFixesSaysSoInTheRightNumber() {
         let reason = "You took a break because of a bug or crash."
         let one = ComebackSummary(releases: [Self.releases[1]], since: Self.at("2026-12-01"), now: Self.now)
