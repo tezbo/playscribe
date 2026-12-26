@@ -13,13 +13,16 @@ nonisolated enum ComebackAlertWords {
     static let maxBody = 110
 
     /// `label` is "<Game> <update>" as the standard alert names it; `reason` is a BreakReason raw value.
-    static func body(label: String, ownFixed: Int, ownNew: Int, hasNotes: Bool, count: Int, finished: Bool, reason: String?) -> String? {
+    /// `ownChanges` (bug-224, Ezra): the update's changes when its notes are not sorted into fixes and new things; 0 otherwise.
+    static func body(label: String, ownFixed: Int, ownNew: Int, ownChanges: Int = 0, hasNotes: Bool, count: Int, finished: Bool, reason: String?) -> String? {
         let when = finished ? "since you finished" : "since your break"
         // One update: "…, the first update since your break." (Iris, #995); several: ". 3 updates since your break."
         let since = count <= 1 ? ", the first update \(when)." : ". \(count) updates \(when)."
         let line: String
         if !finished, reason == "bug", ownFixed > 0 {
             line = "\(label) lists \(ownFixed) fix\(ownFixed == 1 ? "" : "es")."
+        } else if !finished, reason == "bug", ownFixed == 0, ownChanges > 0 {
+            line = "\(label) lists \(ownChanges) change\(ownChanges == 1 ? "" : "s")."
         } else if !finished, reason == "waitingForContent", ownNew > 0 {
             line = "\(label) lists \(ownNew) new change\(ownNew == 1 ? "" : "s")."
         } else if !hasNotes {
@@ -53,11 +56,11 @@ nonisolated struct ComebackAlertSnapshot: Codable, Equatable, Sendable {
     static let empty = ComebackAlertSnapshot(games: [:])
 
     /// The pushed alert's new body, or nil to keep the words the push carried.
-    func body(gameID: String, releaseID: String, day: String, label: String, fixed: Int, new: Int, hasNotes: Bool) -> String? {
+    func body(gameID: String, releaseID: String, day: String, label: String, fixed: Int, new: Int, unsorted: Int = 0, hasNotes: Bool) -> String? {
         guard let g = games[gameID], !day.isEmpty, day >= g.since else { return nil }
         guard !g.finished || g.addsSomething || new > 0 else { return nil }
         let count = Set(g.updates + [releaseID]).count
-        return ComebackAlertWords.body(label: label, ownFixed: fixed, ownNew: new, hasNotes: hasNotes, count: count,
+        return ComebackAlertWords.body(label: label, ownFixed: fixed, ownNew: new, ownChanges: unsorted, hasNotes: hasNotes, count: count,
                                        finished: g.finished, reason: g.reason)
     }
 
@@ -69,8 +72,12 @@ nonisolated struct ComebackAlertSnapshot: Codable, Equatable, Sendable {
         let digest = userInfo["digest"] as? [String: Any]
         let fixed = (digest?["fixed"] as? NSNumber)?.intValue ?? 0
         let new = (digest?["new"] as? NSNumber)?.intValue ?? 0
+        // bug-224 (Priya): `digest.unsorted` is true only when the update's notes are one group with no line typed; `digest.other` is the
+        // count of untyped lines. Both absent for older relays and sorted notes, which read as 0.
+        let isUnsorted = (digest?["unsorted"] as? NSNumber)?.boolValue ?? false
+        let unsorted = isUnsorted ? ((digest?["other"] as? NSNumber)?.intValue ?? 0) : 0
         let pending = (userInfo["notesPending"] as? NSNumber)?.boolValue ?? false
-        return body(gameID: gameID, releaseID: releaseID, day: day, label: label, fixed: fixed, new: new, hasNotes: !pending)
+        return body(gameID: gameID, releaseID: releaseID, day: day, label: label, fixed: fixed, new: new, unsorted: unsorted, hasNotes: !pending)
     }
 
     // Shared through the keychain group in Info.plist `PlayscribeKeychainGroup` (both entitlements list it), readable after the first
