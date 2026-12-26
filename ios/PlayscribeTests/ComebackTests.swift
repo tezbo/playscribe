@@ -176,4 +176,16 @@ struct ComebackTests {
         let late = cal.date(from: DateComponents(year: 2026, month: 12, day: 15, hour: 18, minute: 30))!
         #expect(ComebackReminder.fireDate(now: late, calendar: cal) == late.addingTimeInterval(3600), "after 6 pm: in 1 hour")
     }
+
+    /// bug-224 (Quinn, 0454de88): the feed marks unsorted notes `other`, not a missing category; both count as unsorted.
+    @Test func otherCategoryItemsCountAsUnsortedNextToSortedFixes() {
+        let other = (1...5).map { Self.item("Multiple optimization changes to reduce crashes number \($0)", "other") }
+        let rs = [Self.rel("Hotfix 1.2.1", "2026-12-10", [NoteSection(title: "Changes", items: other)]),
+                  Self.rel("Patch 2", "2026-12-09", [NoteSection(title: "Fixes", items: [Self.item("Fixed the lighting in the harbour at night time", "fixed")])])]
+        let s = ComebackSummary(releases: rs, since: Self.at("2026-12-01"), now: Self.now)
+        #expect(s.unsortedCount == 5 && s.unsortedUpdates == 1 && s.fixedCount == 1)
+        #expect(s.reasonLine("You took a break because of a bug or crash.", lead: .fixes)?.contains("aren’t sorted, so more fixes may be among its 5 changes") == true)
+        let only = ComebackSummary(releases: [rs[0]], since: Self.at("2026-12-01"), now: Self.now)
+        #expect(only.reasonLine("x", lead: .fixes)?.contains("a fix may be among them") == true)
+    }
 }

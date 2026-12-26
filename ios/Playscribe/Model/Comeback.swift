@@ -145,7 +145,9 @@ nonisolated struct ComebackSummary: Hashable {
                     lines += 1
                     changeCount += 1
                     let c = i.category ?? "other"
-                    if i.category == nil { unsortedCount += 1; unsortedHere += 1 }
+                    // api.md: `other` is "the section title says nothing" and a missing category reads as `other`; both are unsorted notes.
+                    // (Quinn on 0454de88: Dawnwalker's real notes carry `other`, so counting only a missing category missed them.)
+                    if c == "other" { unsortedCount += 1; unsortedHere += 1 }
                     if c == "new" { newCount += 1 } else if c == "fixed" { fixedCount += 1 } else if c == "balance" { balanceCount += 1 }
                     guard c == "new" || c == "fixed" || c == "balance", i.spoiler != true, s.title != Self.creatorGroup else { continue }
                     let text = LinkedText.clean(i.text).trimmingCharacters(in: .whitespacesAndNewlines)
