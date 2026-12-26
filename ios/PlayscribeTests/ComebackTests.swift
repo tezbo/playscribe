@@ -112,6 +112,30 @@ struct ComebackTests {
         #expect(BreakReason.drifted.comebackLine == nil, "drifted off: no line at all")
     }
 
+    /// bug-224 (Jun, v0.8 candidate): Hotfix 1.2.1's notes are one unsorted "7 changes" group, so the fix count was 0 and the page said "no
+    /// fixes" above a crash fix. Unsorted notes say how many changes they list and never claim "no fixes".
+    @Test func unsortedNotesNeverSayNoFixes() {
+        let reason = "You took a break because of a bug or crash."
+        var items: [NoteItem] = []
+        for n in 1...7 { items.append(NoteItem(text: "Multiple optimization changes to reduce Out of Memory crashes \(n)", spoiler: nil)) }
+        let unsorted = Self.rel("Hotfix", "2026-12-04", [NoteSection(title: "Changes", items: items)])
+        let one = ComebackSummary(releases: [unsorted], since: Self.at("2026-12-01"), now: Self.now)
+        #expect(one.fixedCount == 0 && one.unsortedCount == 7)
+        #expect(one.reasonLine(reason, lead: .fixes) == reason + " This update lists 7 changes. The notes aren’t sorted, so a fix may be among them.")
+        #expect(one.countLine(lead: .fixes) == "Lists 7 changes since your break")
+        let two = ComebackSummary(releases: [unsorted, Self.releases[1]], since: Self.at("2026-12-01"), now: Self.now)
+        #expect(two.reasonLine(reason, lead: .fixes)?.contains("no fixes") == false, "a pair with unsorted notes claims nothing about fixes")
+        #expect(two.reasonLine(reason, lead: .fixes)?.contains("These updates list 8 changes. The notes aren’t sorted") == true)
+        // Mixed: sorted fixes count, and the unsorted update says more may be among its changes.
+        let sortedFix = Self.rel("Fix", "2026-12-05", [NoteSection(title: "Fixes", items: [Self.item("Fixed a crash when opening the map on a new save file", "fixed")])])
+        let mixed = ComebackSummary(releases: [unsorted, sortedFix], since: Self.at("2026-12-01"), now: Self.now)
+        #expect(mixed.countLine(lead: .fixes) == "Lists 1 fix since your break")
+        #expect(mixed.reasonLine(reason, lead: .fixes) == reason + " The notes for one update aren’t sorted, so more fixes may be among its 7 changes.")
+        // The alert says the same, and "lists N fixes" only for sorted notes.
+        #expect(ComebackAlertWords.body(label: "Dawnwalker Hotfix 1.2.1", ownFixed: 0, ownNew: 0, ownChanges: 7, hasNotes: true, count: 1,
+                                        finished: false, reason: "bug") == "Dawnwalker Hotfix 1.2.1 lists 7 changes.")
+    }
+
     @Test func aBugBreakWithNoFixesSaysSoInTheRightNumber() {
         let reason = "You took a break because of a bug or crash."
         let one = ComebackSummary(releases: [Self.releases[1]], since: Self.at("2026-12-01"), now: Self.now)

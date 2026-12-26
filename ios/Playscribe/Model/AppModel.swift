@@ -1842,9 +1842,15 @@ final class AppModel {
         case "comeback" where !parts.isEmpty:
             let gameID = parts[0]
             let extra = Array(parts.dropFirst())
-            if let sim = extra.compactMap(SimKind.init(rawValue:)).first {
+            // `/unsorted` (bug-224): a hotfix whose notes are one unsorted group of 7 changes, as Dawnwalker's Hotfix 1.2.1 in the feed.
+            let unsorted = extra.contains("unsorted")
+            if let sim = extra.compactMap(SimKind.init(rawValue:)).first ?? (unsorted ? .hotfix : nil) {
                 if entry(gameID) == nil, let g = fixtures.games.first(where: { $0.id == gameID }) { addGames([g], status: .owned) }
-                let r = simulatedRelease(gameID: gameID, kind: sim, arrives: .now.addingTimeInterval(-60))
+                var r = simulatedRelease(gameID: gameID, kind: sim, arrives: .now.addingTimeInterval(-60))
+                if unsorted {
+                    r.notes = [NoteSection(title: "Changes", items: (1...7).map {
+                        NoteItem(text: "Multiple optimization changes to reduce Out of Memory crashes across all platforms (\($0))", spoiler: nil) })]
+                }
                 data.simulated.removeAll { $0.gameID == gameID }
                 data.simulated.insert(r, at: 0)
             }
