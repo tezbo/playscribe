@@ -330,17 +330,12 @@ struct ReleasePage: View {
 
     private var tourCardsLead: Bool { typeSize.isAccessibilitySize && duo.pose != .tabletop }
 
-    @ViewBuilder private func tourCards(_ r: Release) -> some View {
-        TourFirstUpdateCard(releaseID: r.id)
-        TourAlertsCard(releaseID: r.id, gameName: model.game(r.gameID)?.name ?? "this game")
-    }
-
     var body: some View {
         let r = release
         let ps5Page = r.isPS5Listed
         let status = PS5StatusLines.page(r, inPlace: inPlace)
         VStack(alignment: .leading, spacing: 12) {
-            if tourCardsLead { tourCards(r) }
+            if tourCardsLead { TourFirstUpdateCard(releaseID: r.id) }
             // Tabletop only: the header is capped at AX3 when the setting is AX4 or AX5, so the lower half is not all header; the notes
             // below keep the reader's full size (Iris, #529: AX5 still gates).
             VStack(alignment: .leading, spacing: 12) {
@@ -438,8 +433,9 @@ struct ReleasePage: View {
             }
             .dynamicTypeSize(...(duo.pose == .tabletop ? DynamicTypeSize.accessibility3 : DynamicTypeSize.accessibility5))
             // s-tour-b-02: the intro tour's one tip, under the status block and above what changed, only on the update it opened.
-            // bug-228a: from AX1 the status block is so tall the first screen ends before it, so the tip and the alerts card lead the page.
-            if !tourCardsLead { tourCards(r) }
+            // bug-228a: from AX1 the status block is so tall the first screen ends before it, so the tip leads the page (the update's name and headline next, then the alerts card).
+            if !tourCardsLead { TourFirstUpdateCard(releaseID: r.id) }
+            TourAlertsCard(releaseID: r.id, gameName: model.game(r.gameID)?.name ?? "this game")
             ForYouCard(release: r)
             if r.notes.contains(where: { $0.items.contains { $0.spoiler == true } }) {
                 SpoilerLine(gameID: r.gameID)

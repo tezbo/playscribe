@@ -10,7 +10,7 @@ struct PoseTipOverlay: View {
     var body: some View {
         if model.poseTip == .bookPrompt, duo.pose == .closed {
             GeometryReader { _ in
-                PoseTipCard(tip: .bookPrompt, floating: true, maxHeight: duo.size.height * 0.7)
+                PoseTipCard(tip: .bookPrompt, floating: true, maxHeight: duo.size.height * 0.7, cardWidth: max(0, duo.size.width - duo.safeArea.trailing - 32 - 68))
                     .frame(width: max(0, duo.size.width - duo.safeArea.trailing - 32 - 68))
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                     .padding(EdgeInsets(top: 0, leading: 16, bottom: 16, trailing: 0))
@@ -58,9 +58,12 @@ struct PoseTipCard: View {
     var floating: Bool
     /// The floating prompt's height cap (bug-227): where the words need more, they scroll and the button stays under them, on screen.
     var maxHeight: CGFloat? = nil
+    /// The card's width where the caller fixes it: the picture goes when it would leave the words under 150 pt (a 90 pt column broke "Open", bug-227).
+    var cardWidth: CGFloat? = nil
 
-    /// bug-227: at accessibility sizes the fold picture goes (it is decorative) so the words get the whole card width and wrap on whole words.
-    private var showsPicture: Bool { tip == .bookPrompt && !typeSize.isAccessibilitySize }
+    /// bug-227 (Iris): the fold picture is the quickest way to say "fold like this", so it stays through AX2 (64 pt) and goes from AX3, where the
+    /// words need the card's whole width to wrap on whole words.
+    private var showsPicture: Bool { tip == .bookPrompt && typeSize < .accessibility3 && (cardWidth ?? .infinity) - 32 - 64 - 12 >= 150 }
 
     private var words: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -94,7 +97,12 @@ struct PoseTipCard: View {
                 // The words first in full; when they and the button do not fit the cap, the words scroll above a button that stays put.
                 ViewThatFits(in: .vertical) {
                     VStack(alignment: .leading, spacing: 6) { words; button }
-                    VStack(alignment: .leading, spacing: 6) { ScrollView { words }.scrollIndicators(.hidden); button }
+                    VStack(alignment: .leading, spacing: 6) {
+                        // The words run on past the card's cap: their bottom edge fades so it is clear there is more (Iris).
+                        ScrollView { words }.scrollIndicators(.hidden)
+                            .mask(LinearGradient(stops: [.init(color: .black, location: 0), .init(color: .black, location: 0.85), .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom))
+                        button
+                    }
                 }
                 .frame(maxHeight: maxHeight)
             } else {
