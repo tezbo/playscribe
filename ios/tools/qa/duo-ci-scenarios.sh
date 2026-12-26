@@ -1665,9 +1665,14 @@ foldtypesa|foldtypesb) # PROPOSAL (Theo for Quinn, Sam's conditions, 26 Dec): fo
     local want t0 head; case "$1" in closed) want='466x678 .*cover display';; book) want='951x669 .*landscape-left, inner display';;
       open) want='669x951 .*\(inner display\)';; esac
     t0=$(date +%s)
+    local ui n
     while [ $(( $(date +%s) - t0 )) -lt 45 ]; do
-      head=$(sim-use ui --device "$UDID" 2>/dev/null | head -1)
-      echo "$head" | grep -Eq "App: .*$want" && { echo "settled $(( $(date +%s) - t0 ))s"; return 0; }
+      ui=$(sim-use ui --device "$UDID" 2>/dev/null); head=$(echo "$ui" | head -1); n=$(echo "$ui" | grep -c ' @[0-9]')
+      # Quinn: settled also needs elements in the outline and the app named "Playscribe"; a one-line outline or the bundle id
+      # (mid-rotation composite) is not settled. After a fold to the cover display sim-use can stick on "Subtree: <bundle id>":
+      # reset its app tracking (28 Nov lesson) and look again.
+      if echo "$head" | grep -q '^Subtree:'; then sim-use app-state --reset --device "$UDID" >/dev/null 2>&1; fi
+      echo "$head" | grep -Eq "^App: Playscribe .*$want" && [ "$n" -ge 3 ] && { echo "settled $(( $(date +%s) - t0 ))s"; return 0; }
       sleep 3
     done; echo "UNCLEAR"; return 1; }
   fks() { # step pose
