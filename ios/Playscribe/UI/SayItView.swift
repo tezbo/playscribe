@@ -317,7 +317,7 @@ struct SayItView: View {
                     .accessibilityHidden(true)
                 Text("Let Playscribe hear your list").font(PlayscribeFont.headline).multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
-                Text("Playscribe turns your voice into game names on your phone. It listens after you tap the microphone and stops when you stop talking.")
+                Text("Playscribe turns your voice into game names on your device. It listens after you tap the microphone and stops when you stop talking.")
                     .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary).multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                 Button { explained = true } label: {

@@ -44,9 +44,13 @@ extension AppModel {
 /// The lead's picture, moving as #1084's reel does (6 s hold, 1.2 s crossfade, 3% drift) over up to three pictures from its game's
 /// pool; only the picture moves, the name and words stay. Still under Reduce Motion, Low Power or Autoplay off, and paused off screen
 /// and in the background. QA: `-qaMotionTime <seconds>` holds it at that time (6.6 is mid-crossfade).
+/// It keeps the pictures it opened with until the next visit (Iris 25 Dec): feed stills that arrive while it is on screen
+/// would otherwise swap the picture under the reader, which reads as a glitch.
 struct NewsLeadPicture: View {
     var gameID: String
-    var pictures: [NewsPictures.Picture]
+    var offered: [NewsPictures.Picture]
+    @State private var held: [NewsPictures.Picture]?
+    private var pictures: [NewsPictures.Picture] { held ?? offered }
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage(YouTubeController.autoplayKey) private var autoplay = false
@@ -71,7 +75,7 @@ struct NewsLeadPicture: View {
         }
         .clipped()
         .accessibilityHidden(true)
-        .onAppear { onScreen = true }
+        .onAppear { onScreen = true; if held == nil { held = offered } }
         .onDisappear { onScreen = false }
         .onReceive(NotificationCenter.default.publisher(for: .NSProcessInfoPowerStateDidChange)) { _ in
             lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
@@ -152,7 +156,8 @@ struct NewsLeadCard: View {
         let name = model.gameDisplayName(gameID)
         let card = VStack(alignment: .leading, spacing: 0) {
             ZStack(alignment: .bottomLeading) {
-                NewsLeadPicture(gameID: gameID, pictures: model.newsLeadPictures(gameID, story: item))
+                NewsLeadPicture(gameID: gameID, offered: model.newsLeadPictures(gameID, story: item))
+                    .id(item.id) // a new lead story starts with its own pictures
                 VStack(alignment: .leading, spacing: 0) {
                     LinearGradient(colors: [.clear, PlayscribeColor.heroGround.opacity(WorldReel.scrim)], startPoint: .top, endPoint: .bottom)
                         .frame(height: 24)

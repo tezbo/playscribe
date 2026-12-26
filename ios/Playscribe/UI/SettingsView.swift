@@ -217,7 +217,7 @@ struct SettingsView: View {
                         .frame(minHeight: 52)
                         .accessibilityIdentifier("appearance")
                     } footer: {
-                        Text("System follows your phone’s Light and Dark setting. The video player and the cover stay dark.")
+                        Text("System follows your device’s Light and Dark setting. The video player and the cover stay dark.")
                     }
                     Section {
                         Toggle("Sounds", isOn: Binding(get: { model.data.soundsOff != true }, set: { model.data.soundsOff = $0 ? nil : true }))
@@ -514,7 +514,7 @@ private struct ReadingCameraSection: View {
             // s-tour-b-05: the notice's three lines, with no buttons, under the switch.
             VStack(alignment: .leading, spacing: 12) {
                 OuterCoverNoticeText(heading: false)
-                Text("A beta test. The camera runs while Playscribe is open, because iPhone shows the outer display only while the camera is in use. Nothing is recorded. Its preview is hidden; if the outer cover stays blank, turn on Show the camera preview. The camera light stays on and it uses more battery.")
+                Text("A beta test. iPhone shows the outer display only while the camera is in use, so the camera runs while Playscribe is open and its light stays on. The preview is hidden. If the outer cover stays blank, turn on Show the camera preview.")
             }
         }
     }

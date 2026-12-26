@@ -616,6 +616,12 @@ newsleadreel) # s-news-rich-02 lead reel (Iris 25 Dec): only the lead's picture 
   launch -qaRoute news-quiet/dawnwalker/busy -qaMotionTime 6.6 -qaAppearance dark; sleep 6; snap newsleadreel 3-closed-std-dark-midfade
   launch -qaRoute news-quiet/dawnwalker/busy -qaReduceMotion YES; sleep 6; snap newsleadreel 4-closed-std-reducemotion
   ;;
+newsleadhold) # Iris 25 Dec follow-up to s-news-rich-02: the lead keeps the picture it opened with until the next visit. One launch,
+  # feed stills held back 12 s (-qaStillsAfter): before (4 s) and after (20 s) must show the same lead picture. Run 51852024234 traced
+  # (a diagnostic build) the offered pool switching to a feed still at about 11 s while the held picture stayed.
+  launch -qaRoute news-quiet/dawnwalker/busy -qaStillsAfter 12; sleep 4; snap newsleadhold 1-closed-std-before
+  sleep 16; snap newsleadhold 2-closed-std-after
+  ;;
 newsquiet) # s-news-quiet-01/04/05 (Iris's design 24 Dec): a quiet game's News (the dated line, "Older stories", 10 rows) and a never-covered
   # game ("No stories about <Game> found yet."), no network, in all six poses at std and AX5 (quiet), light, plus dark std.
   # Fold poses first, the cover display last (header rule: a landscape launch on the cover leaves later folds stuck).
@@ -1118,10 +1124,28 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
   # could not be confirmed"), so every scroll ran downward from y 638, Replay tour was never reached and the "tour" stills were of
   # Settings. Wait for the outline to report the real scene before scrolling, and never swipe downward.
   uisettle() { local k; for k in 1 2 3 4 5 6 7 8; do sim-use ui --device "$UDID" 2>/dev/null | head -1 | grep -q "could not be confirmed" || return 0; sleep 2; done
-    echo "tourgate: the outline still reports a stale scene after 16 s"; }
+    echo "tourgate: the outline still reports a stale scene after 16 s"; return 1; }
+  # Run 51810501416 (std Tabletop): the scene stayed the 466x678 Closed one after the fold, so Replay was never reached and steps 1 to Done
+  # were stills of Settings. One relaunch and fold again (what a stuck fold needs, as in fold()), then fail by name instead of shooting the wrong screen.
+  # Run 51824161308 (std Tabletop, 8099f2d): pick, posetip and outer got a valid pose line, Replay and first stayed stale even after a relaunch.
+  # So the next recovery folds shut and open again without a relaunch (twice), then relaunches once; every failure prints the fold state, the
+  # outline's first lines and the app's process, so the cause is named in the log (blind-fix-limit).
+  stalediag() { echo "tourgate stale diag ($1): fold: $(sim-use ios fold --json --device "$UDID" 2>&1 | tr -d '\n' | cut -c1-300)"
+    echo "tourgate stale diag ($1): outline: $(sim-use ui --device "$UDID" 2>&1 | head -3 | tr '\n' '|' | cut -c1-300)"
+    echo "tourgate stale diag ($1): app: $(xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -c playscribe) entries; display shot sizes: $(xcrun simctl io "$UDID" screenshot --display=3 /tmp/stale-d3.png >/dev/null 2>&1 && sips -g pixelWidth -g pixelHeight /tmp/stale-d3.png 2>/dev/null | tr '\n' ' ')"; }
+  settled() { local name=$1 route=$2 k; shift 2
+    uisettle && return 0
+    stalediag "$name first"
+    if [ $# -gt 0 ]; then for k in 1 2; do
+      echo "tourgate $name: stale scene, folding shut and open again ($k)"; fold 0 portrait; sleep 3; fold "$@"; sleep 4
+      uisettle && return 0; done; fi
+    echo "tourgate $name: stale scene, relaunching once"; launch -qaRoute $route $TOURARGS; [ $# -gt 0 ] && { fold "$@"; sleep 3; }
+    uisettle && return 0
+    stalediag "$name after relaunch"
+    echo "FAIL tourgate $name: the scene was still stale after a refold and a relaunch"; FAILED="$FAILED tourgate-$name-stale"; return 1; }
   gate2() { local name=$1; shift
     launch -qaRoute settings $TOURARGS
-    [ $# -gt 0 ] && { fold "$@"; sleep 3; }; uisettle
+    [ $# -gt 0 ] && { fold "$@"; sleep 3; }; settled "$name" settings "$@" || return 0
     for i in $(seq 1 24); do
       tapId replayTour && sim-use ui --device "$UDID" 2>/dev/null | grep -qE "Tour, step|tourWelcome" && break
       ui=$(sim-use ui --device "$UDID" 2>/dev/null)
@@ -1137,9 +1161,13 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     if sim-use ui --device "$UDID" 2>/dev/null | grep -q "tourWelcome"; then
       sleep 2; snap tourgate "$name-0-welcome"
       sim-use tap --label "Take the tour" --device "$UDID" >/dev/null 2>&1; sleep 4
-      # s-tour-b-01: the pick-games screen comes first; Skip for now leads on to step 1 (story 07 shoots the picker itself).
-      sim-use tap --label "Skip for now" --device "$UDID" >/dev/null 2>&1; sleep 3
     fi
+    # s-tour-b-01: Replay tour (and the welcome's Take the tour) opens on the pick-games screen; Skip for now leads on to step 1 (the picker
+    # itself is the -pick step below). Run 51797220258 (ax5 Tabletop): the old walk waited for a welcome that Replay never shows, so
+    # steps 1 to Done were all stills of the picker.
+    if sim-use ui --device "$UDID" 2>/dev/null | grep -q "tourPickSkip"; then
+      sim-use tap --label "Skip for now" --device "$UDID" >/dev/null 2>&1; sleep 4
+    else echo "FAIL tourgate $name: the pick-games screen was not on screen after Replay"; FAILED="$FAILED tourgate-$name-pick-first"; fi
     sleep 3; snap tourgate "$name-1"
     drag7 "$name-1drag"
     sim-use tap --label "Next" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-2"
@@ -1147,7 +1175,7 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     sim-use tap --label "Done" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-3-done"; }
   skipgate() { local name=$1; shift
     launch -qaRoute settings $TOURARGS
-    [ $# -gt 0 ] && { fold "$@"; sleep 3; }; uisettle
+    [ $# -gt 0 ] && { fold "$@"; sleep 3; }; settled "$name" settings "$@" || return 0
     for i in $(seq 1 24); do
       tapId replayTour && sim-use ui --device "$UDID" 2>/dev/null | grep -qE "Tour, step|tourWelcome" && break
       ui=$(sim-use ui --device "$UDID" 2>/dev/null)
@@ -1174,10 +1202,46 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     ls "$OUT/$SHA-tourgate-$1-3-done-"*-shot.png >/dev/null 2>&1 || { echo "FAIL tourgate $1: no Done still"; FAILED="$FAILED tourgate-$1-done"; }; }
   skipcheck() { local u; u=$(ls "$OUT/$SHA-tourgate-$1-skip-"*-ui.txt 2>/dev/null | head -1)
     { [ -n "$u" ] && ! grep -q "Tour, step" "$u"; } || { echo "FAIL tourgate $1: the tour still showed after Skip (or no Skip still)"; FAILED="$FAILED tourgate-$1-skip"; }; }
-  # Each pose and each Skip checks the time left first (TOUR_POSE_S, default 12 min; TOUR_SKIP_S 7 min), so a sweep is cut between poses, never inside one.
+  # Each pose and each Skip checks the time left first (TOUR_POSE_S, default 17 min; TOUR_SKIP_S 7 min), so a sweep is cut between poses, never inside one.
   # Once a pose is cut, the rest of the sweep is cut with it (named), so a sweep never skips a pose and shoots a later one.
-  tpose() { local name=$1; shift; [ -n "$CUT" ] && { CUT="$CUT $s:$name"; return 0; }; timeleft "${TOUR_POSE_S:-720}" "$s:$name" || return 0
-    gate2 "$name" "$@"; tourcheck "$name"; echo "tourgate $name: done at $(( $(date +%s) - T0 )) s"; }
+  # s-tour-b-07: each tour step of 0.8 as its own named still, checked by check_tour_step.py: the step's controls are on screen (a missing step
+  # fails by name), in Tabletop nothing tappable starts above the fold, in Book nothing tappable crosses the hinge. Steps: pick games
+  # (tour/pick/selected), first update with its tip and alerts card (tour/first), the pose prompt or tip of that pose (tour/pose, Closed,
+  # Book and Tabletop only: the other poses show none), the outer cover notice (tour/outer). Replay and Skip tour are gate2 and skipgate above.
+  stepgate() { local name=$1 route=$2 req=$3 u pz=other; shift 3
+    case "$name" in *-tabletop-*) pz=tabletop;; *-book-*) pz=book;; esac
+    launch -qaRoute $route $TOURARGS; [ $# -gt 0 ] && { fold "$@"; sleep 3; }; settled "$name" "$route" "$@" || return 0; sleep 2; snap tourgate "$name"
+    u=$(ls "$OUT/$SHA-tourgate-$name-"*-ui.txt 2>/dev/null | head -1)
+    if [ -z "$u" ]; then echo "FAIL tourgate $name: no outline was written"; FAILED="$FAILED tourgate-$name"
+    else python3 "$(dirname "$0")/check_tour_step.py" "$u" "$name" "$pz" $req || FAILED="$FAILED tourgate-$name"; fi
+    # SCROLLREQ: the controls that sit further down the page (the alerts card under the tip at the largest text, run 51797220258): one swipe
+    # up in the page, a second still, and the same check on those ids. Never two ways to pass: a step whose card is missing fails here.
+    local need="" id; for id in ${SCROLLREQ:-}; do grep -q "#$id " "$u" 2>/dev/null || need=1; done
+    if [ -z "$need" ] && [ -n "${SCROLLREQ:-}" ]; then echo "PASS $name: ${SCROLLREQ// /, } on screen without a scroll"
+    elif [ -n "${SCROLLREQ:-}" ]; then
+      # A short scroll: the page's outline keeps what has scrolled under the stage, so a long one reads as controls above the fold (the
+      # scrolled check does not apply the fold rule for that reason).
+      # Up to 5 swipes of 200 pt until the first id shows (run 51824163443, AX5: the card's words are 269 pt tall, so one swipe left its buttons below the edge).
+      local sw; for sw in 1 2 3 4 5; do
+        sim-use swipe --from "200,800" --to "200,600" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
+        sim-use ui --device "$UDID" 2>/dev/null | grep -q "#${SCROLLREQ%% *} " && break
+      done
+      snap tourgate "$name-scrolled"
+      u=$(ls "$OUT/$SHA-tourgate-$name-scrolled-"*-ui.txt 2>/dev/null | head -1)
+      if [ -z "$u" ]; then echo "FAIL tourgate $name-scrolled: no outline was written"; FAILED="$FAILED tourgate-$name-scrolled"
+      else python3 "$(dirname "$0")/check_tour_step.py" "$u" "$name-scrolled" other $SCROLLREQ || FAILED="$FAILED tourgate-$name-scrolled"; fi
+    fi; }
+  tourflow() { local name=$1; shift
+    stepgate "$name-pick" tour/pick/selected "tourPickSearch tourPickAdd tourPickSkip tourPickSkipTour" "$@"
+    SCROLLREQ="tourAlertsTurnOn tourAlertsNotNow" stepgate "$name-first" tour/first "tourTipGotIt tourSkipTour" "$@"
+    case "$name" in
+      *-closed-*) stepgate "$name-posetip" tour/pose/prompt "poseTipButton" "$@" ;;
+      *-book) stepgate "$name-posetip" tour/pose/book "poseTipButton" "$@" ;;
+      *-tabletop) stepgate "$name-posetip" tour/pose/tabletop "poseTipButton" "$@" ;;
+    esac
+    stepgate "$name-outer" tour/outer "outerNoticeTurnOn outerNoticeNotNow" "$@"; }
+  tpose() { local name=$1; shift; [ -n "$CUT" ] && { CUT="$CUT $s:$name"; return 0; }; timeleft "${TOUR_POSE_S:-1020}" "$s:$name" || return 0
+    gate2 "$name" "$@"; tourcheck "$name"; tourflow "$name" "$@"; echo "tourgate $name: done at $(( $(date +%s) - T0 )) s"; }
   tskip() { local name=$1; shift; [ -n "$CUT" ] && { CUT="$CUT $s:$name-skip"; return 0; }; timeleft "${TOUR_SKIP_S:-420}" "$s:$name-skip" || return 0
     skipgate "$name" "$@"; skipcheck "$name"; }
   # Fold poses first, the cover display's two last: nothing a cover launch left behind can then reach a fold.
