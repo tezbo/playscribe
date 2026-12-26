@@ -182,6 +182,17 @@ struct AddGameSheet: View {
                 }
             }
             .onReceive(NotificationCenter.default.publisher(for: .keyboardPutAwayByTap)) { _ in model.addKeyboardWanted = false }
+            // bug-223: the keyboard can go down with the focus state left saying true (no change, so the onChange above never asks).
+            // A hide while the keyboard is still wanted asks again after the same short wait; a tap outside, a scroll, Return, a pick
+            // or another method clear "wanted" first, and Tabletop never asks.
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
+                guard model.addKeyboardWanted, model.addSheetOpen, method == .typeIt, duo.pose != .tabletop else { return }
+                Task {
+                    try? await Task.sleep(for: .milliseconds(400))
+                    if model.addKeyboardWanted, model.addSheetOpen, method == .typeIt, duo.pose != .tabletop,
+                       !KeyboardState.fieldIsFirstResponder { askForFocus() }
+                }
+            }
             .onScrollPhaseChange { _, phase in if phase == .interacting { model.addKeyboardWanted = false } }
             .onSubmit(of: .text) { model.addKeyboardWanted = false }
             // Leaving Type it for Say it, a photo or the camera is the person moving on; the keyboard is not wanted back.
@@ -607,10 +618,13 @@ struct AddGameSheet: View {
 
     /// A-1: asks for the search field's focus until UIKit really has it. The field appears only after the method switch, and the sheet
     /// can still be settling well after it shows (Open portrait at 600 ms, 7161347 gate; a busy CI runner after 5 s, ui run 51885124730),
-    /// so it asks every 500 ms for up to 15 s, and stops as soon as the person puts the keyboard away or leaves Type it.
+    /// so it asks every 500 ms for up to 20 s, and stops as soon as the person puts the keyboard away or leaves Type it.
     private func askForFocus() {
         Task {
-            for _ in 0..<30 {
+            // bug-223: a fold can hold two sheets for about a second (onAppear twice, 2be7e23), and the field that answers "first
+            // responder" can be the old sheet's, on its way out. One good look is not enough: focus must hold 3 s in a row first.
+            var held = 0
+            for _ in 0..<40 {
                 try? await Task.sleep(for: .milliseconds(500))
                 // Once the field has had focus, "wanted" is set; the person putting the keyboard away clears it, and that ends the asking.
                 if model.addKeyboardWanted == false && KeyboardState.fieldIsFirstResponder == false && searchFocusedOnce { break }
@@ -618,7 +632,12 @@ struct AddGameSheet: View {
                 // 1de7e9e: cold launch, no caret until a tap). Trust UIKit: if the keyboard isn't really up, toggle and ask again.
                 if duo.pose == .tabletop { break }   // Tabletop never types (typing needs the flat screen)
                 if !model.addSheetOpen || method != .typeIt { break }
-                if searchFocused && KeyboardState.fieldIsFirstResponder { break }
+                if searchFocused && KeyboardState.fieldIsFirstResponder {
+                    held += 1
+                    if held >= 6 { break }
+                    continue
+                }
+                held = 0
                 searchFocused = false
                 try? await Task.sleep(for: .milliseconds(60))
                 searchFocused = true
