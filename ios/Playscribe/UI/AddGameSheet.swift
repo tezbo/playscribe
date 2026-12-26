@@ -66,6 +66,8 @@ struct AddGameSheet: View {
     /// The right page's section header steps aside while typing, as in Closed (#934, #947).
     private var headerStepsAside: Bool { typingCompact || (twoPage && keyboardHeight > 0) }
     @FocusState private var searchFocused: Bool
+    /// A-1: the field has had focus at least once in this sheet, so a later "not wanted" is the person's own choice.
+    @State private var searchFocusedOnce = false
     private var draftKey: String {
         "\(status)|\(query)|\(pickOrder)|\(String(describing: method))|\(matches?.count ?? -1)|\(custom)|\(customName)|\(customPlatform)|\(letter ?? "")|\(play)"
     }
@@ -121,20 +123,7 @@ struct AddGameSheet: View {
                 if model.addKeyboardWanted && method == .typeIt { model.addSearchFocus = true }
                 if model.addSearchFocus {
                     model.addSearchFocus = false
-                    // The field appears only after the method switch above, and in Open portrait the sheet is still settling at 600 ms
-                    // (7161347 gate: the one request was lost, the field never took focus). Ask again until it holds, up to 5 s.
-                    Task {
-                        for _ in 0..<10 {
-                            try? await Task.sleep(for: .milliseconds(500))
-                            // SwiftUI can say "focused" while the field never became first responder (sheet still settling, hand check
-                            // 1de7e9e: cold launch, no caret until a tap). Trust UIKit: if the keyboard isn't really up, toggle and ask again.
-                            if duo.pose == .tabletop { break }   // Tabletop never types (typing needs the flat screen)
-                            if searchFocused && KeyboardState.fieldIsFirstResponder { break }
-                            searchFocused = false
-                            try? await Task.sleep(for: .milliseconds(60))
-                            searchFocused = true
-                        }
-                    }
+                    askForFocus()
                 }
             }
             .navigationTitle(titleHidden || typingCompact || twoPage || duo.pose == .tabletop ? "" : sheetTitle)
@@ -172,7 +161,7 @@ struct AddGameSheet: View {
                 if ProcessInfo.processInfo.arguments.contains("-qaRoute") {
                     Color.clear.frame(width: 1, height: 1)
                         .accessibilityElement()
-                        .accessibilityLabel("addstate pose=\(String(describing: duo.pose)) kb=\(Int(keyboardHeight)) picked=\(picked.count) q=\(query.count) feed=\(model.feedIndexGames != nil) first=\(results.prefix(3).map(\.id).joined(separator: ",")) fx=\(AppModel.qaFocusFlips)")
+                        .accessibilityLabel("addstate pose=\(String(describing: duo.pose)) kb=\(Int(keyboardHeight)) picked=\(picked.count) q=\(query.count) feed=\(model.feedIndexGames != nil) first=\(results.prefix(3).map(\.id).joined(separator: ",")) fx=\(AppModel.qaFocusFlips) want=\(model.addKeyboardWanted)")
                 }
             }
             .onDisappear { model.addKeyboardUp = false }
@@ -182,8 +171,18 @@ struct AddGameSheet: View {
                 // about 6 s, ccf69f3 timeline: focus false while the sheet is still sliding away), and that must not count as the person putting the keyboard away. Only what the person does clears it.
                 if f && model.addSheetOpen { model.addKeyboardWanted = true }
                 #if INTERNAL
-                AppModel.qaFocusFlips += "\(f ? "+" : "-")\(Int(Date.now.timeIntervalSince(AppModel.qaLaunch)))"
+                AppModel.qaFocusFlips += "\(f ? "+" : "-")\(Int(Date.now.timeIntervalSince(AppModel.qaLaunch)))w\(model.addKeyboardWanted ? 1 : 0) "
                 #endif
+                if f { searchFocusedOnce = true }
+                // A-1: focus lost while the keyboard is still wanted (nothing the person did cleared it: a tap outside, a scroll, Return or
+                // another method all do) is the sheet settling after a fold, a rotation or the launch. Ask for it back. The short wait
+                // lets a tap-outside or scroll that caused the loss clear "wanted" first, so this never fights the person.
+                if !f, model.addKeyboardWanted, model.addSheetOpen, method == .typeIt {
+                    Task {
+                        try? await Task.sleep(for: .milliseconds(400))
+                        if !searchFocused, model.addKeyboardWanted, model.addSheetOpen, method == .typeIt { askForFocus() }
+                    }
+                }
             }
             .onReceive(NotificationCenter.default.publisher(for: .keyboardPutAwayByTap)) { _ in model.addKeyboardWanted = false }
             .onScrollPhaseChange { _, phase in if phase == .interacting { model.addKeyboardWanted = false } }
@@ -608,6 +607,27 @@ struct AddGameSheet: View {
     }
 
     static let searchRowID = "addSearchRow"
+
+    /// A-1: asks for the search field's focus until UIKit really has it. The field appears only after the method switch, and the sheet
+    /// can still be settling well after it shows (Open portrait at 600 ms, 7161347 gate; a busy CI runner after 5 s, ui run 51885124730),
+    /// so it asks every 500 ms for up to 15 s, and stops as soon as the person puts the keyboard away or leaves Type it.
+    private func askForFocus() {
+        Task {
+            for _ in 0..<30 {
+                try? await Task.sleep(for: .milliseconds(500))
+                // Once the field has had focus, "wanted" is set; the person putting the keyboard away clears it, and that ends the asking.
+                if model.addKeyboardWanted == false && KeyboardState.fieldIsFirstResponder == false && searchFocusedOnce { break }
+                // SwiftUI can say "focused" while the field never became first responder (sheet still settling, hand check
+                // 1de7e9e: cold launch, no caret until a tap). Trust UIKit: if the keyboard isn't really up, toggle and ask again.
+                if duo.pose == .tabletop { break }   // Tabletop never types (typing needs the flat screen)
+                if !model.addSheetOpen || method != .typeIt { break }
+                if searchFocused && KeyboardState.fieldIsFirstResponder { break }
+                searchFocused = false
+                try? await Task.sleep(for: .milliseconds(60))
+                searchFocused = true
+            }
+        }
+    }
 
     private var customForm: some View {
         Form {
