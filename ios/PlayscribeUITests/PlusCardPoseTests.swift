@@ -53,6 +53,23 @@ final class PlusCardPoseTests: XCTestCase {
             swipes += 1
         }
         print("plusSwipes \(tag): \(swipes)")
+        // Tabletop: the up-swipes stop as soon as both covers are tappable, and the last one can carry the covers' tops under the
+        // lower panel's top edge, where the scroll view clips them (ui run 51885124730: frame top 392.7, drawn and touchable from
+        // 499.5; the passing runs before it stopped at 437.7, also clipped). Bring them back down until each cover sits whole
+        // below the fold, so the fold check below measures a cover a player can see, not how far the last swipe happened to run.
+        let foldBottom: CGFloat? = pose == "tabletop" ? Self.foldBottom(app) : nil
+        if let foldBottom {
+            var settles = 0
+            while let top = Self.titles.map({ button($0).frame.minY }).min(), top < foldBottom, settles < 4 {
+                let page = app.mainWindow.coordinate(withNormalizedOffset: .zero)
+                let x = button(Self.titles[0]).frame.midX
+                let start = page.withOffset(CGVector(dx: x, dy: foldBottom + 120))
+                start.press(forDuration: 0.1, thenDragTo: page.withOffset(CGVector(dx: x, dy: foldBottom + 120 + (foldBottom - top) + 24)),
+                            withVelocity: .slow, thenHoldForDuration: 0.3)
+                settles += 1
+            }
+            print("plusSettle \(tag): \(settles)")
+        }
         for t in Self.titles {
             let all = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", t)).allElementsBoundByIndex.filter { $0.frame.width > 0 }
             print("plusTitle \(tag): \(t) " + all.map { "\($0.elementType.rawValue) \($0.frame)" }.joined(separator: "; "))
@@ -76,9 +93,6 @@ final class PlusCardPoseTests: XCTestCase {
         if pose == "tabletop" {
             let probe = app.descendants(matching: .any)["poseProbe"]
             print("plusPose \(tag): \(probe.exists ? probe.label : "no probe")")
-            var foldBottom: CGFloat?
-            if let data = probe.label.data(using: .utf8), let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-               let d = obj["division"] as? [Double], d.count == 4, d[2] > d[3] { foldBottom = CGFloat(d[1] + d[3]) }
             XCTAssertNotNil(foldBottom, "\(tag): no horizontal fold in the pose probe")
             if let foldBottom {
                 for t in Self.titles {
@@ -97,6 +111,15 @@ final class PlusCardPoseTests: XCTestCase {
             XCTAssertTrue(app.descendants(matching: .any)["gameBack"].waitForExistence(timeout: 10), "\(tag): the no-art title did not open its page")
         }
         app.terminate()
+    }
+
+    /// The bottom of the horizontal fold (the active `.division`), from the pose probe; nil when there is none.
+    private static func foldBottom(_ app: XCUIApplication) -> CGFloat? {
+        let probe = app.descendants(matching: .any)["poseProbe"]
+        guard probe.exists, let data = probe.label.data(using: .utf8),
+              let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let d = obj["division"] as? [Double], d.count == 4, d[2] > d[3] else { return nil }
+        return CGFloat(d[1] + d[3])
     }
 
     func testTabletopStd() { check(pose: "tabletop", ax5: false, landscape: false) }
