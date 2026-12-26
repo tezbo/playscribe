@@ -172,7 +172,7 @@ struct AddGameSheet: View {
                 if ProcessInfo.processInfo.arguments.contains("-qaRoute") {
                     Color.clear.frame(width: 1, height: 1)
                         .accessibilityElement()
-                        .accessibilityLabel("addstate pose=\(String(describing: duo.pose)) kb=\(Int(keyboardHeight)) picked=\(picked.count) q=\(query.count)")
+                        .accessibilityLabel("addstate pose=\(String(describing: duo.pose)) kb=\(Int(keyboardHeight)) picked=\(picked.count) q=\(query.count) feed=\(model.feedIndexGames != nil) first=\(results.prefix(3).map(\.id).joined(separator: ","))")
                 }
             }
             .onDisappear { model.addKeyboardUp = false }

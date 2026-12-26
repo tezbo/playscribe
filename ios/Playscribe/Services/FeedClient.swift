@@ -63,6 +63,14 @@ extension AppModel {
 
     func refreshFeed() async {
         guard FeedClient.baseURL != nil else { return }
+        #if INTERNAL
+        // DIAGNOSTIC (not for merge): -qaFeedAfter <s> holds the first feed read back that long, so a test can watch the feed arrive.
+        let hold = UserDefaults.standard.double(forKey: "qaFeedAfter")
+        if hold > 0, !AppModel.qaFeedHeld {
+            AppModel.qaFeedHeld = true
+            try? await Task.sleep(for: .seconds(hold))
+        }
+        #endif
         let previous = lastFeedDate
         feedStatus = .refreshing
         do {
@@ -210,3 +218,9 @@ extension AppModel {
         }
     }
 }
+
+#if INTERNAL
+extension AppModel {
+    nonisolated(unsafe) static var qaFeedHeld = false
+}
+#endif
