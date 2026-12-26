@@ -212,7 +212,8 @@ struct AddGameSheet: View {
             // or another method clear "wanted" first, and Tabletop never asks.
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
                 QAFocusTrace.add("H\(model.addKeyboardWanted ? 1 : 0)w\(Int(KeyboardState.firstResponderInput?.window?.bounds.width ?? 0))k\(KeyboardState.firstResponderInput?.window?.isKeyWindow == true ? 1 : 0)")
-                guard model.addKeyboardWanted, model.addSheetOpen, method == .typeIt, duo.pose != .tabletop else { return }
+                guard model.addKeyboardWanted, model.addSheetOpen, method == .typeIt, duo.pose != .tabletop,
+                      !ProcessInfo.processInfo.arguments.contains("-qaFocusAskOnce") else { return }
                 Task {
                     try? await Task.sleep(for: .milliseconds(400))
                     if model.addKeyboardWanted, model.addSheetOpen, method == .typeIt, duo.pose != .tabletop,
@@ -661,7 +662,10 @@ struct AddGameSheet: View {
             // bug-223: a fold can hold two sheets for about a second (onAppear twice, 2be7e23), and the field that answers "first
             // responder" can be the old sheet's, on its way out. One good look is not enough: focus must hold 3 s in a row first.
             var held = 0, letGos = 0
-            for _ in 0..<40 {
+            // DIAGNOSTIC: -qaFocusAskOnce asks once after a fold and never again (Sam's third explanation).
+            let askOnce = ProcessInfo.processInfo.arguments.contains("-qaFocusAskOnce")
+            for i in 0..<40 {
+                if askOnce && i > 0 { QAFocusTrace.add("O"); return }
                 try? await Task.sleep(for: .milliseconds(500))
                 // Once the field has had focus, "wanted" is set; the person putting the keyboard away clears it, and that ends the asking.
                 if model.addKeyboardWanted == false && KeyboardState.fieldIsFirstResponder == false && searchFocusedOnce { break }
