@@ -180,7 +180,7 @@ addpicked) # bug-121: Type it with a game picked and a second search typed, keyb
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 180 portrait; sleep 9; snap addpicked "3-open-portrait-$n"
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 90 portrait; sleep 9; snap addpicked "4-tabletop-$n"
   done ;;
-addbreak) # bug-235 (Jun's Aiko item 4; Iris): Add with "Taking a break" chosen. Closed std and AX5, Book std. After each step the
+addbreak) # bug-235 (Jun's Aiko item 4; Iris): Add with "Taking a break" chosen. All six poses at AX5, Closed and Book at std. After each step the
   # outline gives the search field, the folded summary and the Add bar frames. Pass bar: the field is on the first screen with the
   # questions open and after they fold; the folded row "Taking a break, after getting stuck, a year or more" shows whole; the Add bar's
   # top is 8 pt or more below the summary's bottom. Iris's sign: Closed std and AX5 before and after the fold, one Book std.
@@ -202,9 +202,9 @@ if S and B and B[1] < S[1]+S[3]+8: bad.append(f"Add bar top {B[1]} within 8 pt o
 print(f"addbreak {step}: {'PASS' if not bad else 'FAIL '+'; '.join(bad)}"); sys.exit(1 if bad else 0)
 PY
   }
-  ab_run() { # name size pose
+  ab_run() { # name size fold-angle orientation (fold after launch)
     launch -qaRoute add/type -UIPreferredContentSizeCategoryName $2; sleep 5
-    [ "$3" = book ] && { fold 120 landscape-left; sleep 6; }
+    if [ "$3" != 0 ] || [ "$4" != portrait ]; then fold "$3" "$4"; sleep 6; fi
     sim-use tap "#playchip-Taking a break" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 2
     sim-use tap "#playchip-Got stuck or found it too hard" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 2
     snap addbreak "$1-1-open"; ab_check "$1-1-open"
@@ -212,11 +212,17 @@ PY
     snap addbreak "$1-2-folded"; ab_check "$1-2-folded"
     sim-use tap "#addRow" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 3
     snap addbreak "$1-3-folded-picked"; ab_check "$1-3-folded-picked"
-    if [ "$3" = book ]; then fold 0 portrait; fi
+    if [ "$3" != 0 ] || [ "$4" != portrait ]; then fold 0 portrait; fi
   }
-  ab_run closed-std UICTContentSizeCategoryL closed
-  ab_run closed-ax5 $AX5 closed
-  ab_run book-std UICTContentSizeCategoryL book ;;
+  # Six poses at AX5 (Terry: a finding is fixed in all six or not fixed), std where the layout differs (Closed, Book).
+  ab_run closed-std UICTContentSizeCategoryL 0 portrait
+  ab_run book-std UICTContentSizeCategoryL 120 landscape-left
+  ab_run closed-ax5 $AX5 0 portrait
+  ab_run closedland-ax5 $AX5 0 landscape-right
+  ab_run book-ax5 $AX5 120 landscape-left
+  ab_run openland-ax5 $AX5 180 landscape-left
+  ab_run openport-ax5 $AX5 180 portrait
+  ab_run tabletop-ax5 $AX5 90 portrait ;;
 tabax) # bug-tabletop-ax5-add-panel-no-results (Iris spec): Tabletop Add panel, L and AX5, one game picked (route add/picked/co: keyboard up). Pass bar (written first): (1) keyboard up at AX5: pinned Back and Close, then the first result's top shows (an addRow frame whose top is inside the sheet, above the sheet bottom) and its title is readable; (2) a swipe up dismisses the keyboard, then at least one addRow frame lies WHOLE between the pinned row and the Add bar; (3) after tapping letter C the results header leads; (4) swiping down shows the menu, Search and the strip whole. Frames of addRow, addPicked, back, close, letters printed per step.
   for sz in L:UICTContentSizeCategoryL AX5:$AX5; do
     n=${sz%%:*}; c=${sz#*:}
