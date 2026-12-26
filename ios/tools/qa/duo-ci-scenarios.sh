@@ -196,22 +196,40 @@ step,h,fld,sum_,bar=sys.argv[1:]
 def f(s):
     m=re.match(r'\(([\d.]+),([\d.]+) ([\d.]+)x([\d.]+)\)',s); return tuple(map(float,m.groups())) if m else None
 F,S,B=f(fld),f(sum_),f(bar); bad=[]
-if F is None or (h and F[1]+F[3]>float(h)): bad.append("search field not on screen")
+if ("start" in step or "typing" in step) and (F is None or (h and F[1]+F[3]>float(h))): bad.append("search field not on screen")
 if "folded" in step and S is None: bad.append("no folded summary")
 if S and B and B[1] < S[1]+S[3]+8: bad.append(f"Add bar top {B[1]} within 8 pt of summary bottom {S[1]+S[3]}")
 print(f"addbreak {step}: {'PASS' if not bad else 'FAIL '+'; '.join(bad)}"); sys.exit(1 if bad else 0)
 PY
   }
+  ab_tap() { # id: swipe the sheet up until the element is whole on screen (60 pt clear of the bottom), then tap its centre
+    local i ui l h x y w hh sx; for i in 1 2 3 4 5 6 7 8; do
+      ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2)
+      l=$(echo "$ui" | grep -F "#$1  (" | head -1)
+      read -r x y w hh <<<"$(echo "$l" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+      if [ -n "${y:-}" ] && python3 -c "import sys; sys.exit(0 if $y+$hh <= $h-60 and $y >= 100 else 1)"; then
+        sim-use tap -x "$(python3 -c "print(int($x+$w/2))")" -y "$(python3 -c "print(int($y+$hh/2))")" --device "$UDID" >/dev/null 2>&1
+        echo "addbreak tap $1 at ($x,$y) after $((i-1)) swipes"; return 0
+      fi
+      sx=$(echo "$ui" | grep -F '#addSearchField' | head -1 | grep -o '([0-9.]*,' | tr -d '(,'); sx=${sx:-200}
+      sim-use swipe --from "$((sx+40)),$((h*7/10))" --to "$((sx+40)),$((h*4/10))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1
+    done; echo "addbreak tap $1: NOT FOUND"; FAILED="$FAILED addbreak-tap:$1"; }
   ab_run() { # name size fold-angle orientation (fold after launch)
     launch -qaRoute add/type -UIPreferredContentSizeCategoryName $2; sleep 5
     if [ "$3" != 0 ] || [ "$4" != portrait ]; then fold "$3" "$4"; sleep 6; fi
-    sim-use tap "#playchip-Taking a break" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 2
-    sim-use tap "#playchip-Got stuck or found it too hard" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 2
+    snap addbreak "$1-0-start"; ab_check "$1-0-start"
+    ab_tap "playchip-Taking a break"; sleep 2
+    ab_tap "playchip-Got stuck or found it too hard"; sleep 2
     snap addbreak "$1-1-open"; ab_check "$1-1-open"
-    sim-use tap "#playchip-A year or more" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 2
+    ab_tap "playchip-A year or more"; sleep 2
     snap addbreak "$1-2-folded"; ab_check "$1-2-folded"
-    sim-use tap "#addRow" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 3
+    ab_tap addRow; sleep 3
     snap addbreak "$1-3-folded-picked"; ab_check "$1-3-folded-picked"
+    # Typing: the field leads with the keyboard up (bug-163 puts the questions aside while typing). Tabletop has no field.
+    if [ "$3" != 90 ]; then
+      ab_tap addSearchField; sleep 3; sim-use type "zelda" --device "$UDID" >/dev/null 2>&1; sleep 3
+      snap addbreak "$1-4-typing"; ab_check "$1-4-typing"
+    fi
     if [ "$3" != 0 ] || [ "$4" != portrait ]; then fold 0 portrait; fi
   }
   # Six poses at AX5 (Terry: a finding is fixed in all six or not fixed), std where the layout differs (Closed, Book).
