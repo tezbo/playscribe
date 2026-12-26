@@ -1657,6 +1657,25 @@ offertab) # Iris pass bar (N-1, bug-135) for the alerts offer at Tabletop AX5: a
     sim-use swipe --from 300,900 --to 300,750 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap offertab "$k-swipe"
     echo "offertab $k words: $(sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'alerts|Not now|tabletopSearch|tile-' | cut -c1-120 | head -8 | tr '\n' '|')"
   done ;;
+foldtypea) # Theo 26 Dec (bug-223 diagnostic): foldtype variant A only, plus the app's focus trace (qt0.. elements) after each read.
+  fk() { local ui; ui=$(sim-use ui --device "$UDID" 2>/dev/null)
+    local st kb; st=$(echo "$ui" | grep -o 'addstate [^"]*' | head -1); kb=$(echo "$st" | grep -o 'kb=[0-9]*' | head -1 | cut -d= -f2)
+    local up=DOWN
+    if [ -n "$kb" ]; then [ "$kb" -gt 0 ] && up=UP; else echo "$ui" | grep -qi 'keyboard' && up=UP; fi
+    echo "foldtype $1: KEYBOARD $up | $st"
+    echo "foldtype $1 trace: $(echo "$ui" | grep -o '"qt[0-9]* [^"]*"' | sed -E 's/^"qt[0-9]+ //; s/"$//' | tr -d '\n')"
+    [ "$up" = UP ] || FAILED="$FAILED foldtype-down:$1"; }
+  launch -qaRoute add/type; sleep 4
+  l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'addSearchField' | head -1); echo "foldtype A field: $l"
+  read -r x y w h <<<"$(echo "$l" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+  [ -n "${x:-}" ] && sim-use tap -x "$(python3 -c "print(int($x+$w/2))")" -y "$(python3 -c "print(int($y+$h/2))")" --device "$UDID" >/dev/null 2>&1; sleep 5
+  snap foldtype A-0-closed-after-tap; fk A-0-closed-after-tap
+  for r in 1 2 3; do
+    fold 120 landscape-left; sleep 12; snap foldtype "A-r$r-book"; fk "A-r$r-book"
+    fold 0 portrait; sleep 12; snap foldtype "A-r$r-closed-after-book"; fk "A-r$r-closed-after-book"
+    fold 180 portrait; sleep 12; snap foldtype "A-r$r-open"; fk "A-r$r-open"
+    fold 0 portrait; sleep 12; snap foldtype "A-r$r-closed-after-open"; fk "A-r$r-closed-after-open"
+  done ;;
 foldtype) # Sam 26 Dec (search focus hold): fold and unfold WHILE TYPING in the Add sheet, std size. Variant A (tester path): route add/type (Type it, no autofocus), TAP the field, so the keyboard comes up by a real tap and the app sets addKeyboardWanted. Variant B: route add/picked/elden+ring (typed text "elden ring", one pick, keyboard wanted). Each variant: 3 rounds of fold 120 landscape-left (Book), unfold to Closed (fold 0), then Open portrait (fold 180) and back to Closed. After EACH pose wait 12 s then read the outline: the "addstate pose= kb= picked= q=" label (kb>0 = keyboard height, q = typed characters) and keyboard rows. Pass bar: every Book/Open/Closed read says KEYBOARD UP with kb>0; variant B keeps q=10. Tabletop is NOT folded to: by design (#973) the keyboard goes down there and does not return.
   fk() { local ui; ui=$(sim-use ui --device "$UDID" 2>/dev/null)
     local st kb; st=$(echo "$ui" | grep -o 'addstate [^"]*' | head -1); kb=$(echo "$st" | grep -o 'kb=[0-9]*' | head -1 | cut -d= -f2)
