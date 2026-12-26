@@ -27,6 +27,16 @@ export interface PushOutcome {
 }
 
 /** Counts only, no generated text; null when there is nothing to count. */
+/**
+ * bug-225: notes in one single group with no line typed new, fixed or balance say nothing about what kind of changes they are, so the app
+ * must not claim "no fixes". `unsorted: true` and `other` (the count of lines, PC-only not counted) go in the digest only then.
+ */
+export const unsortedDigest = (release: { notes: { items: { pcOnly?: boolean }[] }[]; digest: Digest }): { unsorted?: true; other?: number } => {
+  const groups = release.notes.filter((sec) => sec.items.some((i) => !i.pcOnly))
+  const d = release.digest
+  return groups.length === 1 && d.new + d.fixed + d.balance === 0 && d.other > 0 ? { unsorted: true, other: d.other } : {}
+}
+
 export const digestCounts = (d: Digest): string | null => {
   if (d.new + d.fixed + d.balance + d.ps5 === 0) return null
   return [d.new && `${d.new} new`, d.fixed && `${d.fixed} fixed`, d.balance && `${d.balance} balance`, d.ps5 && `${d.ps5} PS5-only`].filter(Boolean).join(', ')
@@ -188,7 +198,7 @@ export const preparePs5Push = (db: DB, releaseId: string, opts: { maxAgeHours: n
     // For that rewording: the update named as the standard alert names it, and its UTC day (compared with the break's day).
     label: updateLabel(game.name, release.displayName),
     day: release.announcedAt.slice(0, 10),
-    digest: { new: release.digest.new, fixed: release.digest.fixed, balance: release.digest.balance, ps5: release.digest.ps5 },
+    digest: { new: release.digest.new, fixed: release.digest.fixed, balance: release.digest.balance, ps5: release.digest.ps5, ...unsortedDigest(release) },
     verification: row.verification,
     // The app shows "No patch notes found yet" on the update page and waits for the notes-arrived push (s-notes-build-seen-alert).
     ...(hasNotes ? {} : unreadable ? { notesReadable: false } : { notesPending: true }),
