@@ -15,7 +15,7 @@ extension AppModel {
         case .offline: .failed(offline: true)
         case .failed: .failed(offline: false)
         case .idle, .refreshing:
-            FeedClient.loadCache().map { .checked($0.updatedAt) } ?? .notChecked
+            FeedClient.loadCachedChecked().map { .checked($0) } ?? .notChecked
         }
     }
 
