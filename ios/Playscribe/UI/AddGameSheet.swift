@@ -299,7 +299,7 @@ struct AddGameSheet: View {
 
     /// "Playing it now?" under the status choice: Owned only, and out of the way while the keyboard is up (typingResults).
     @ViewBuilder private var playRow: some View {
-        if status == .owned && !typingCompact && !typingResults { PlayStatusRows(play: $play) }
+        if status == .owned && !typingCompact && !typingResults { PlayStatusRows(play: $play, foldsWhenAnswered: true) }
     }
 
     private var statusPicker: some View {
@@ -455,9 +455,10 @@ struct AddGameSheet: View {
                         .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
                         playRow
                     } else if !twoPage {
+                        // bug-235 (Iris): search is the job of Add, so it leads under the status; the play questions follow it.
                         if !typingCompact { statusPicker }
-                        playRow
                         searchField
+                        playRow
                     }
                     // Offline state 7: rows keep their placeholder covers; say why.
                     if case .failed(offline: true) = model.checkState {
@@ -540,8 +541,8 @@ struct AddGameSheet: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(sheetTitle).font(PlayscribeFont.title3).accessibilityAddTraits(.isHeader)
                     statusPicker
-                    playRow
                     searchField
+                    playRow
                     if debounced.count < 2 && keyboardHeight == 0 {
                         ForEach(AddMethod.available.filter { $0 != .typeIt }) { m in
                             Button { method = m } label: {

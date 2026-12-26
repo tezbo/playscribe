@@ -7,9 +7,50 @@ struct PlayStatusRows: View {
     @Binding var play: PlayStatus
     /// Only a break reveals the reason row on the Add sheet; the game page shows it in its own sheet.
     var showsReason = true
+    /// bug-235 (Iris): on the Add sheet the answered questions fold into one summary row with Change, so the list keeps its room.
+    var foldsWhenAnswered = false
+    @State private var unfolded = false
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
+        Group {
+            if foldsWhenAnswered && !unfolded, let summary = play.answeredSummary() {
+                summaryRow(summary).transition(.opacity)
+            } else {
+                questions.transition(.opacity)
+            }
+        }
+        .animation(reduceMotion ? .linear(duration: 0.15) : .easeInOut(duration: 0.25), value: play.answeredSummary() != nil && !unfolded)
+        // Choosing (or choosing again) when they stopped folds the row; Change opens it until then.
+        .onChange(of: play.stopEstimate()) { _, e in if e != nil { unfolded = false } }
+    }
+
+    private func summaryRow(_ summary: String) -> some View {
+        let words = Text(summary).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textPrimary)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityLabel(summary)
+            .accessibilityIdentifier("playSummary")
+        let change = Button("Change") { unfolded = true }
+            .font(PlayscribeFont.subheadline)
+            .foregroundStyle(PlayscribeRole.action)
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(Rectangle())
+            .accessibilityLabel("Change break details")
+            .accessibilityIdentifier("playSummaryChange")
+            .tappableFrame()
+        return Group {
+            if typeSize >= .accessibility3 {
+                VStack(alignment: .leading, spacing: 4) { words; change }
+            } else {
+                HStack(alignment: .center, spacing: 12) { words; change }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var questions: some View {
         VStack(alignment: .leading, spacing: 10) {
             group("Playing it now?", id: "playStatusRow") {
                 ForEach(PlayStatus.Choice.allCases) { c in
