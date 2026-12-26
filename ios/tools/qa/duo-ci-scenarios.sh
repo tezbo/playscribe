@@ -198,10 +198,13 @@ def f(s):
 F,S,B=f(fld),f(sum_),f(bar); bad=[]
 if ("start" in step or "typing" in step) and (F is None or (h and F[1]+F[3]>float(h))): bad.append("search field not on screen")
 if "folded" in step and S is None: bad.append("no folded summary")
-if S and B and B[1] < S[1]+S[3]+8: bad.append(f"Add bar top {B[1]} within 8 pt of summary bottom {S[1]+S[3]}")
+# Only where they share columns: in Book the bar is on the right page and the summary on the left.
+if S and B and B[0] < S[0]+S[2] and S[0] < B[0]+B[2] and B[1] < S[1]+S[3]+8 and B[1]+B[3] > S[1]: bad.append(f"Add bar top {B[1]} within 8 pt of summary bottom {S[1]+S[3]}")
 print(f"addbreak {step}: {'PASS' if not bad else 'FAIL '+'; '.join(bad)}"); sys.exit(1 if bad else 0)
 PY
   }
+  ab_sx() { # x of the sheet's column, from the field, a chip or the Type it heading (the sheet is a side panel in Open landscape)
+    local v; v=$(echo "$1" | grep -E '#addSearchField|#playchip-|#playSummary|"Type it"' | head -1 | grep -o '([0-9.]*,' | tr -d '(,'); echo "${v%.*}" | grep -E '^[0-9]+$' || echo 200; }
   ab_tap() { # id: swipe the sheet up until the element is whole on screen (60 pt clear of the bottom), then tap its centre
     local i ui l h x y w hh sx; for i in 1 2 3 4 5 6 7 8; do
       ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2)
@@ -214,23 +217,29 @@ PY
         # At AX sizes the chips stack one per line: then it sits under "Playing now".
         if [ -n "${x:-}" ]; then
           if [ "${w%.*}" -lt 200 ]; then x=$(python3 -c "print($x+$w+8)"); else y=$(python3 -c "print($y+$hh+8)"); fi
+        else # both dropped: stacked, it sits right above "Finished" (tap a 40 pt strip ending 8 pt above Finished's top)
+          l=$(echo "$ui" | grep -F "#playchip-Finished  (" | head -1)
+          read -r x y w hh <<<"$(echo "$l" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+          if [ -n "${x:-}" ] && [ "${w%.*}" -ge 200 ]; then y=$(python3 -c "print($y-48)"); hh=40; else l=""; x=""; y=""; fi
         fi
       fi
       if { [ -z "$l" ] && [ "$1" = addSearchField ]; } || { [ -n "${y:-}" ] && python3 -c "import sys; sys.exit(0 if $y < 100 else 1)"; }; then
-        sx=$(echo "$ui" | grep -F '#addSearchField' | head -1 | grep -o '([0-9.]*,' | tr -d '(,'); sx=${sx:-200}
+        sx=$(ab_sx "$ui")
         sim-use swipe --from "$((sx+40)),$((h*4/10))" --to "$((sx+40)),$((h*7/10))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; y=""; continue
       fi
       if [ -n "${y:-}" ] && python3 -c "import sys; sys.exit(0 if $y+$hh <= $h-60 and $y >= 100 else 1)"; then
         sim-use tap -x "$(python3 -c "print(int($x+$w/2))")" -y "$(python3 -c "print(int($y+$hh/2))")" --device "$UDID" >/dev/null 2>&1
         echo "addbreak tap $1 at ($x,$y) after $((i-1)) swipes"; return 0
       fi
-      sx=$(echo "$ui" | grep -F '#addSearchField' | head -1 | grep -o '([0-9.]*,' | tr -d '(,'); sx=${sx:-200}
+      sx=$(ab_sx "$ui")
       sim-use swipe --from "$((sx+40)),$((h*7/10))" --to "$((sx+40)),$((h*4/10))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1
     done; echo "addbreak tap $1: NOT FOUND"; FAILED="$FAILED addbreak-tap:$1"; }
-  ab_top() { # swipe the sheet back to its top (4 swipes down on the field's column, or x 200)
+  ab_top() { # scroll the sheet back until the summary or the field shows; never swipe once either does (a swipe down at the top
+    # dismissed the Closed landscape sheet, run 51999662512). Short swipes from the middle.
     local i ui h sx; for i in 1 2 3 4; do ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2)
-      sx=$(echo "$ui" | grep -F '#addSearchField' | head -1 | grep -o '([0-9.]*,' | tr -d '(,'); sx=${sx:-200}
-      sim-use swipe --from "$((sx+40)),$((h*3/10))" --to "$((sx+40)),$((h*8/10))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done; }
+      echo "$ui" | grep -Eq '#playSummary |#addSearchField' && return 0
+      sx=$(ab_sx "$ui")
+      sim-use swipe --from "$((sx+40)),$((h*4/10))" --to "$((sx+40)),$((h*6/10))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done; }
   ab_run() { # name size fold-angle orientation (fold after launch)
     launch -qaRoute add/type -UIPreferredContentSizeCategoryName $2; sleep 5
     if [ "$3" != 0 ] || [ "$4" != portrait ]; then fold "$3" "$4"; sleep 6; fi
