@@ -111,6 +111,7 @@ struct AddGameSheet: View {
                                           matches: matches, custom: custom, customName: customName, customPlatform: customPlatform, letter: letter, play: play)
             }
             .onAppear {
+                QAFocusTrace.add("A\(model.addKeyboardWanted ? 1 : 0)")
                 if let d = model.addDraft {
                     status = d.status; query = d.query; debounced = d.query; picked = d.picked; pickOrder = d.pickOrder
                     method = d.method; matches = d.matches; custom = d.custom; customName = d.customName
@@ -150,6 +151,7 @@ struct AddGameSheet: View {
             // screen"), so a keyboard left up from another pose goes down when the pose becomes Tabletop. The typed text stays as the
             // query, the picks stay, the panel shows its rows and the Add bar as on main, and unfolding does not refocus the field.
             .onChange(of: duo.pose) { _, pose in
+                QAFocusTrace.add("P\(pose.rawValue.prefix(2))")
                 guard pose == .tabletop else { return }
                 searchFocused = false
                 KeyboardState.firstResponderInput?.resignFirstResponder()
@@ -157,6 +159,17 @@ struct AddGameSheet: View {
                 keyboardHeight = 0
             }
             // Internal runs only (-qaRoute): the state behind the Tabletop frame, for the Duo scenario's UI tree.
+            .overlay(alignment: .bottomLeading) {
+                if ProcessInfo.processInfo.arguments.contains("-qaRoute") {
+                    // DIAGNOSTIC (not for merge): the focus trace, 40 characters per element so sim-use's outline shows it whole.
+                    let chunks = QAFocusTrace.chunks(QAFocusTrace.line, 40)
+                    VStack(spacing: 0) {
+                        ForEach(Array(chunks.enumerated()), id: \.offset) { i, c in
+                            Color.clear.frame(width: 1, height: 1).accessibilityElement().accessibilityLabel("qt\(i) \(c)")
+                        }
+                    }
+                }
+            }
             .overlay(alignment: .topLeading) {
                 if ProcessInfo.processInfo.arguments.contains("-qaRoute") {
                     Color.clear.frame(width: 1, height: 1)
@@ -164,13 +177,14 @@ struct AddGameSheet: View {
                         .accessibilityLabel("addstate pose=\(String(describing: duo.pose)) kb=\(Int(keyboardHeight)) picked=\(picked.count) q=\(query.count)")
                 }
             }
-            .onDisappear { model.addKeyboardUp = false }
+            .onDisappear { model.addKeyboardUp = false; QAFocusTrace.add("X\(model.addSheetOpen ? 1 : 0)") }
             .onChange(of: searchFocused) { _, f in
                 // Wanted is set when the field takes focus. It is NOT cleared when focus is lost: a sheet that is rebuilt or
                 // re-presented loses focus on the way out, sometimes well before onDisappear (the launch re-presentation at
                 // about 6 s, ccf69f3 timeline: focus false while the sheet is still sliding away), and that must not count as the person putting the keyboard away. Only what the person does clears it.
                 if f && model.addSheetOpen { model.addKeyboardWanted = true }
                 if f { searchFocusedOnce = true }
+                QAFocusTrace.add("\(f ? "+" : "-")\(model.addKeyboardWanted ? 1 : 0)")
                 // A-1: focus lost while the keyboard is still wanted (nothing the person did cleared it: a tap outside, a scroll, Return or
                 // another method all do) is the sheet settling after a fold, a rotation or the launch. Ask for it back. The short wait
                 // lets a tap-outside or scroll that caused the loss clear "wanted" first, so this never fights the person.
@@ -181,8 +195,9 @@ struct AddGameSheet: View {
                     }
                 }
             }
-            .onReceive(NotificationCenter.default.publisher(for: .keyboardPutAwayByTap)) { _ in model.addKeyboardWanted = false }
-            .onScrollPhaseChange { _, phase in if phase == .interacting { model.addKeyboardWanted = false } }
+            .onReceive(NotificationCenter.default.publisher(for: .keyboardPutAwayByTap)) { _ in model.addKeyboardWanted = false; QAFocusTrace.add("T") }
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in QAFocusTrace.add("H") }
+            .onScrollPhaseChange { _, phase in if phase == .interacting { model.addKeyboardWanted = false; QAFocusTrace.add("S") } }
             .onSubmit(of: .text) { model.addKeyboardWanted = false }
             // Leaving Type it for Say it, a photo or the camera is the person moving on; the keyboard is not wanted back.
             .onChange(of: method) { _, m in if m != .typeIt { model.addKeyboardWanted = false } }
@@ -1193,5 +1208,17 @@ private struct TabletopTopMargin: ViewModifier {
     let on: Bool
     func body(content: Content) -> some View {
         if on { content.contentMargins(.top, 4, for: .scrollContent) } else { content }
+    }
+}
+
+/// DIAGNOSTIC (not for merge): seconds since launch plus a short code per focus event.
+enum QAFocusTrace {
+    nonisolated(unsafe) static var line = ""
+    nonisolated(unsafe) static let start = Date.now
+    static func add(_ code: String) { line += "\(code)@\(Int(Date.now.timeIntervalSince(start))) " }
+    static func chunks(_ s: String, _ n: Int) -> [String] {
+        var out: [String] = []; var rest = Substring(s)
+        while !rest.isEmpty { out.append(String(rest.prefix(n))); rest = rest.dropFirst(n) }
+        return out
     }
 }
