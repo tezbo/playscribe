@@ -53,6 +53,34 @@ final class PlusCardPoseTests: XCTestCase {
             swipes += 1
         }
         print("plusSwipes \(tag): \(swipes)")
+        // Tabletop: the up-swipes stop as soon as both covers are tappable, and the last one can carry the covers' tops under the
+        // lower panel's top edge, where the scroll view clips them (ui run 51885124730: frame top 392.7, drawn and touchable from
+        // 499.5; the passing runs before it stopped at 437.7, also clipped). Bring them back down until each cover sits whole
+        // below the fold, so the fold check below measures a cover a player can see, not how far the last swipe happened to run.
+        let foldBottom: CGFloat? = pose == "tabletop" ? Self.foldBottom(app) : nil
+        if let foldBottom {
+            // Before the settle, a cover the app really rests on the fold must fail: the pose probe's touchable frames (clipped to
+            // the scroll view, so a part scrolled out of sight doesn't count) for each cover's column must all start below the fold.
+            let probeFrames = Self.probeFrames(app)
+            for t in Self.titles {
+                let f = button(t).frame
+                let column = probeFrames.filter { abs($0.minX - f.minX) < 1 && abs($0.width - f.width) < 1 }
+                XCTAssertFalse(column.isEmpty, "\(tag): \(t) has no touchable frame in the pose probe")
+                for c in column {
+                    XCTAssertGreaterThanOrEqual(c.minY, foldBottom, "\(tag): \(t) is touchable above the fold as the app lays it out, \(c)")
+                }
+            }
+            var settles = 0
+            while let top = Self.titles.map({ button($0).frame.minY }).min(), top < foldBottom, settles < 4 {
+                let page = app.mainWindow.coordinate(withNormalizedOffset: .zero)
+                let x = button(Self.titles[0]).frame.midX
+                let start = page.withOffset(CGVector(dx: x, dy: foldBottom + 120))
+                start.press(forDuration: 0.1, thenDragTo: page.withOffset(CGVector(dx: x, dy: foldBottom + 120 + (foldBottom - top) + 24)),
+                            withVelocity: .slow, thenHoldForDuration: 0.3)
+                settles += 1
+            }
+            print("plusSettle \(tag): \(settles)")
+        }
         for t in Self.titles {
             let all = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", t)).allElementsBoundByIndex.filter { $0.frame.width > 0 }
             print("plusTitle \(tag): \(t) " + all.map { "\($0.elementType.rawValue) \($0.frame)" }.joined(separator: "; "))
@@ -76,9 +104,6 @@ final class PlusCardPoseTests: XCTestCase {
         if pose == "tabletop" {
             let probe = app.descendants(matching: .any)["poseProbe"]
             print("plusPose \(tag): \(probe.exists ? probe.label : "no probe")")
-            var foldBottom: CGFloat?
-            if let data = probe.label.data(using: .utf8), let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-               let d = obj["division"] as? [Double], d.count == 4, d[2] > d[3] { foldBottom = CGFloat(d[1] + d[3]) }
             XCTAssertNotNil(foldBottom, "\(tag): no horizontal fold in the pose probe")
             if let foldBottom {
                 for t in Self.titles {
@@ -97,6 +122,24 @@ final class PlusCardPoseTests: XCTestCase {
             XCTAssertTrue(app.descendants(matching: .any)["gameBack"].waitForExistence(timeout: 10), "\(tag): the no-art title did not open its page")
         }
         app.terminate()
+    }
+
+    /// The bottom of the horizontal fold (the active `.division`), from the pose probe; nil when there is none.
+    private static func foldBottom(_ app: XCUIApplication) -> CGFloat? {
+        let probe = app.descendants(matching: .any)["poseProbe"]
+        guard probe.exists, let data = probe.label.data(using: .utf8),
+              let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let d = obj["division"] as? [Double], d.count == 4, d[2] > d[3] else { return nil }
+        return CGFloat(d[1] + d[3])
+    }
+
+    /// The pose probe's touchable frames, in window points.
+    private static func probeFrames(_ app: XCUIApplication) -> [CGRect] {
+        let probe = app.descendants(matching: .any)["poseProbe"]
+        guard probe.exists, let data = probe.label.data(using: .utf8),
+              let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let frames = obj["frames"] as? [[Double]] else { return [] }
+        return frames.filter { $0.count == 4 }.map { CGRect(x: $0[0], y: $0[1], width: $0[2], height: $0[3]) }
     }
 
     func testTabletopStd() { check(pose: "tabletop", ax5: false, landscape: false) }
