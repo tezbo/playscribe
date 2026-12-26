@@ -201,12 +201,17 @@ struct AddGameSheet: View {
                     }
                 }
             }
+            // DIAGNOSTIC: which window becomes key (width), and the field's window when the keyboard hides.
+            .onReceive(NotificationCenter.default.publisher(for: UIWindow.didBecomeKeyNotification)) { n in
+                QAFocusTrace.add("K\(Int((n.object as? UIWindow)?.bounds.width ?? 0))")
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIScene.willDeactivateNotification)) { _ in QAFocusTrace.add("D") }
             .onReceive(NotificationCenter.default.publisher(for: .keyboardPutAwayByTap)) { _ in model.addKeyboardWanted = false; QAFocusTrace.add("T") }
             // bug-223: the keyboard can go down with the focus state left saying true (no change, so the onChange above never asks).
             // A hide while the keyboard is still wanted asks again after the same short wait; a tap outside, a scroll, Return, a pick
             // or another method clear "wanted" first, and Tabletop never asks.
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
-                QAFocusTrace.add("H\(model.addKeyboardWanted ? 1 : 0)")
+                QAFocusTrace.add("H\(model.addKeyboardWanted ? 1 : 0)w\(Int(KeyboardState.firstResponderInput?.window?.bounds.width ?? 0))k\(KeyboardState.firstResponderInput?.window?.isKeyWindow == true ? 1 : 0)")
                 guard model.addKeyboardWanted, model.addSheetOpen, method == .typeIt, duo.pose != .tabletop else { return }
                 Task {
                     try? await Task.sleep(for: .milliseconds(400))
