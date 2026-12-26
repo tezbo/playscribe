@@ -232,7 +232,8 @@ PY
         echo "addbreak tap $1 at ($x,$y) after $((i-1)) swipes"; return 0
       fi
       sx=$(ab_sx "$ui")
-      sim-use swipe --from "$((sx+40)),$((h*7/10))" --to "$((sx+40)),$((h*4/10))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1
+      # Short swipes (20% of the screen): 30% ones skipped past a chip row and down into Popular (run 52006921359).
+      sim-use swipe --from "$((sx+40)),$((h*65/100))" --to "$((sx+40)),$((h*45/100))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1
     done; echo "addbreak tap $1: NOT FOUND"; FAILED="$FAILED addbreak-tap:$1"; }
   ab_top() { # scroll the sheet back until the summary or the field shows; never swipe once either does (a swipe down at the top
     # dismissed the Closed landscape sheet, run 51999662512). Short swipes from the middle.
@@ -273,9 +274,10 @@ PY
   # Six poses at AX5 (Terry: a finding is fixed in all six or not fixed), std where the layout differs (Closed, Book). Two dispatches
   # to stay inside the 60 min job limit: addbreak (Iris's sign set and the one-tap check) or addbreak2 (the other AX5 poses).
   if [ "$s" = addbreak ]; then
-    ab_run closed-std UICTContentSizeCategoryL 0 portrait
+    # closed-std last: its one-tap check folds to Tabletop, and a failed Tabletop fold ends the run (twice: 51986240110, 52006921359).
     ab_run book-std UICTContentSizeCategoryL 120 landscape-left
     ab_run closed-ax5 $AX5 0 portrait
+    ab_run closed-std UICTContentSizeCategoryL 0 portrait
   else
     ab_run closedland-ax5 $AX5 0 landscape-right
     ab_run book-ax5 $AX5 120 landscape-left
