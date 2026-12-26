@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quinn's five cloud runs on a booted, app-installed iPhone Duo (hosted runner or Mac). Needs sim-use.
-#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: tabslots worldsources kc155 norun143 likely152 tourgate-std tourgate-ax5 tourgate-<std|ax5>-<book|open-landscape|tabletop|open-portrait|closed-landscape|closed-portrait|closed> bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen inline blocked tour notify personapush companion fsxctest foldfails
+#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: companionscroll tabslots worldsources kc155 norun143 likely152 tourgate-std tourgate-ax5 tourgate-<std|ax5>-<book|open-landscape|tabletop|open-portrait|closed-landscape|closed-portrait|closed> bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen inline blocked tour notify personapush companion fsxctest foldfails
 # Pose sweeps shoot the fold poses first and the cover display last (tourgate, welcomegate): a landscape launch on the cover left later folds stuck.
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
@@ -1267,6 +1267,47 @@ welcomegate-std|welcomegate-ax5) # 0.6.0 gate: the first-run welcome card (tour/
   sim-use tap --label "Skip" --device "$UDID" >/dev/null 2>&1; sleep 4; snap welcomegate $z-open-portrait-after-skip
   launch -qaRoute tour/welcome $ex -qaOrientation landscape; sleep 4; snap welcomegate $z-closed-landscape
   launch -qaRoute tour/welcome $ex; sleep 4; snap welcomegate $z-closed-portrait ;;
+companionscroll) # bug-232 (Sam, 26 Dec): scroll a game page well down, pick Companion, read what sits under the section bar. Open (flat), then Book and Tabletop.
+  # Games: Blue Prince (live feed, IGDB 149657, the SectionBarTests game) and wukong with -qaCompanionLinks YES (link rows, no World text).
+  cs_one() { local g=$1 pz=$2 ang=$3; shift 3
+    sim-use ios rotate portrait --device "$UDID" >/dev/null 2>&1; sim-use ios fold 0 --device "$UDID" >/dev/null 2>&1; sleep 3
+    launch "$@"; sleep 8; fold "$pz" "$ang"; sleep 4
+    for k in 1 2 3 4 5 6; do sim-use swipe --from 600,820 --to 600,240 --duration 0.2 --device "$UDID" >/dev/null 2>&1; done; sleep 2
+    local f="$OUT/$SHA-companionscroll-$g-$pz$ang"
+    sim-use ui --device "$UDID" > "$f-before-ui.txt" 2>/dev/null
+    local pt; pt=$(python3 - "$f-before-ui.txt" <<'P'
+import re,sys
+for l in open(sys.argv[1]):
+    r=re.match(r'^\s*@\d+(?:\s+#\d+(?:@\d+)?)?\s+Button\s+"Companion.*\((-?[\d.]+),(-?[\d.]+) ([\d.]+)x([\d.]+)\)\s*$',l)
+    if r: x,y,w,h=map(float,r.groups()); print(f"{x+w/2:.0f} {y+h/2:.0f}"); break
+P
+)
+    if [ -z "$pt" ]; then echo "companionscroll $g $pz$ang: no Companion tab on screen after the scroll (tab missing or bar scrolled away)"; snap companionscroll "$g-$pz$ang-notab"; return 0; fi
+    sim-use tap -x ${pt% *} -y ${pt#* } --device "$UDID" >/dev/null 2>&1; sleep 3
+    snap companionscroll "$g-$pz$ang-after"
+    sim-use ui --device "$UDID" > "$f-after-ui.txt" 2>/dev/null
+    python3 - "$f-after-ui.txt" "$g $pz$ang" <<'P'
+import re,sys
+rows=[]; bar=None
+for l in open(sys.argv[1]):
+    r=re.match(r'^\s*@\d+(?:\s+#\d+(?:@\d+)?)?\s+(\w+)\s+(.*)\((-?[\d.]+),(-?[\d.]+) ([\d.]+)x([\d.]+)\)\s*$',l)
+    if not r: continue
+    k,lab=r.group(1),r.group(2); x,y,w,h=(float(r.group(i)) for i in (3,4,5,6))
+    if '#sectionBar' in lab: bar=(x,y,w,h)
+    rows.append((k,lab.strip(),x,y,w,h))
+if not bar: print("companionscroll",sys.argv[2],": no sectionBar in the list after picking Companion"); sys.exit(0)
+bb=bar[1]+bar[3]
+below=[r for r in rows if r[3]>=bb-1 and r[1]]
+txt=[r for r in below if r[0]=="StaticText"]; ctl=[r for r in below if r[0] in ("Button","Link")]
+print(f"companionscroll {sys.argv[2]}: bar y={bar[1]:g}..{bb:g}; under it {len(txt)} text rows, {len(ctl)} buttons/links; first text: {txt[0][1][:60] if txt else '-'}; first button: {ctl[0][1][:60] if ctl else '-'}")
+P
+  }
+  launch -qaRoute add-game/149657; sleep 8; xcrun simctl terminate "$UDID" $B >/dev/null 2>&1   # adds Blue Prince from the live feed, as the test does
+  for pz in "180 landscape-left" "120 landscape-left" "90 portrait"; do
+    set -- $pz
+    cs_one blueprince "$1" "$2" -qaRoute chapter/igdb-149657/updates
+    cs_one wukong "$1" "$2" -qaRoute gamepage/wukong -qaCompanionLinks YES
+  done ;;
 tabslots) # s-tour-b-01b (#1119, Iris): the Tabletop pick-games stage, std and AX5, light and dark, empty and with one pick
   for sz in std ax5; do for ap in light dark; do
     xa=""; [ "$sz" = ax5 ] && xa="-UIPreferredContentSizeCategoryName $AX5"
