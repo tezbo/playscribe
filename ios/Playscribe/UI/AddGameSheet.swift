@@ -112,6 +112,9 @@ struct AddGameSheet: View {
             }
             .onAppear {
                 QAFocusTrace.add("A\(model.addKeyboardWanted ? 1 : 0)")
+                KeyboardState.startTracking()
+                // bug-223: a sheet built while the keyboard is up gets no willShow of its own; start from the keyboard's real height.
+                if duo.pose != .tabletop, KeyboardState.keyboardShown { keyboardHeight = KeyboardState.keyboardHeight }
                 if let d = model.addDraft {
                     status = d.status; query = d.query; debounced = d.query; picked = d.picked; pickOrder = d.pickOrder
                     method = d.method; matches = d.matches; custom = d.custom; customName = d.customName
@@ -205,7 +208,7 @@ struct AddGameSheet: View {
                 Task {
                     try? await Task.sleep(for: .milliseconds(400))
                     if model.addKeyboardWanted, model.addSheetOpen, method == .typeIt, duo.pose != .tabletop,
-                       !KeyboardState.fieldIsFirstResponder { QAFocusTrace.add("R"); askForFocus() }
+                       !KeyboardState.keyboardShown { QAFocusTrace.add("R"); askForFocus() }
                 }
             }
             .onScrollPhaseChange { _, phase in if phase == .interacting { model.addKeyboardWanted = false; QAFocusTrace.add("S") } }
@@ -647,12 +650,18 @@ struct AddGameSheet: View {
                 // 1de7e9e: cold launch, no caret until a tap). Trust UIKit: if the keyboard isn't really up, toggle and ask again.
                 if duo.pose == .tabletop { break }   // Tabletop never types (typing needs the flat screen)
                 if !model.addSheetOpen || method != .typeIt { break }
-                if searchFocused && KeyboardState.fieldIsFirstResponder {
+                // bug-223: held means the keyboard is really drawn, not only that some field is first responder.
+                if searchFocused && KeyboardState.fieldIsFirstResponder && KeyboardState.keyboardShown {
                     held += 1
                     if held >= 6 { QAFocusTrace.add("F"); break }
                     continue
                 }
                 held = 0
+                // A field left first responder with no keyboard (the old sheet's, or this one's after a hide) is let go first, so the
+                // focus asked for next really becomes first responder and the keyboard comes up.
+                if KeyboardState.fieldIsFirstResponder && !KeyboardState.keyboardShown {
+                    KeyboardState.firstResponderInput?.resignFirstResponder(); QAFocusTrace.add("L")
+                }
                 searchFocused = false
                 try? await Task.sleep(for: .milliseconds(60))
                 searchFocused = true
