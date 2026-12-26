@@ -1649,6 +1649,26 @@ comeback173) # bug-173 (Jun, Leah; Iris): the comeback page makes the case to re
   launch -qaRoute comeback/dawnwalker/bug/major -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 5
   sim-use tap "#comebackSeeWhatsNew" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 3; snap comeback173 8-closed-see-whats-new-std
   sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "simulated|taking a break|playing now" | head -6 | sed "s/^/comeback173 after-see-whats-new: /" ;;
+foldtype) # Sam 26 Dec (search focus hold): fold and unfold WHILE TYPING in the Add sheet, std size. Variant A (tester path): route add/type (Type it, no autofocus), TAP the field, so the keyboard comes up by a real tap and the app sets addKeyboardWanted. Variant B: route add/picked/elden+ring (typed text "elden ring", one pick, keyboard wanted). Each variant: 3 rounds of fold 120 landscape-left (Book), unfold to Closed (fold 0), then Open portrait (fold 180) and back to Closed. After EACH pose wait 12 s then read the outline: the "addstate pose= kb= picked= q=" label (kb>0 = keyboard height, q = typed characters) and keyboard rows. Pass bar: every Book/Open/Closed read says KEYBOARD UP with kb>0; variant B keeps q=10. Tabletop is NOT folded to: by design (#973) the keyboard goes down there and does not return.
+  fk() { local ui; ui=$(sim-use ui --device "$UDID" 2>/dev/null)
+    local st kb; st=$(echo "$ui" | grep -o 'addstate [^"]*' | head -1); kb=$(echo "$st" | grep -o 'kb=[0-9]*' | head -1 | cut -d= -f2)
+    local up=DOWN
+    if [ -n "$kb" ]; then [ "$kb" -gt 0 ] && up=UP; else echo "$ui" | grep -qi 'keyboard' && up=UP; fi
+    echo "foldtype $1: KEYBOARD $up | $st | $(echo "$ui" | grep -o 'pose: [a-z]*[^"]*' | head -1) | keyboard rows: $(echo "$ui" | grep -ci keyboard)"
+    [ "$up" = UP ] || FAILED="$FAILED foldtype-down:$1"; }
+  ftloop() { local v=$1
+    for r in 1 2 3; do
+      fold 120 landscape-left; sleep 12; snap foldtype "$v-r$r-book"; fk "$v-r$r-book"
+      fold 0 portrait; sleep 12; snap foldtype "$v-r$r-closed-after-book"; fk "$v-r$r-closed-after-book"
+      fold 180 portrait; sleep 12; snap foldtype "$v-r$r-open"; fk "$v-r$r-open"
+      fold 0 portrait; sleep 12; snap foldtype "$v-r$r-closed-after-open"; fk "$v-r$r-closed-after-open"
+    done; }
+  launch -qaRoute add/type; sleep 4
+  l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'addSearchField' | head -1); echo "foldtype A field: $l"
+  read -r x y w h <<<"$(echo "$l" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+  [ -n "${x:-}" ] && sim-use tap -x "$(python3 -c "print(int($x+$w/2))")" -y "$(python3 -c "print(int($y+$h/2))")" --device "$UDID" >/dev/null 2>&1; sleep 5
+  snap foldtype A-0-closed-after-tap; fk A-0-closed-after-tap; ftloop A
+  launch -qaRoute add/picked/elden+ring; sleep 8; snap foldtype B-0-closed-start; fk B-0-closed-start; ftloop B ;;
 video) # row 9: hinge sweep recording with frame timing
   launch -qaRoute library/playing; fold 180 landscape-left
   sim-use record-video --device "$UDID" --fps 60 --output "$OUT/$SHA-video-sweep.mp4" >/dev/null 2>&1 & rp=$!
