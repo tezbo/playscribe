@@ -1760,8 +1760,8 @@ extension AppModel {
     }
 
     /// bug-234: the visible tile words, 16 characters or fewer so they wrap whole in the narrowest tile at AX5.
-    static let pcOnlyTileLine = "PC only so far"
-    static let announcedTileLine = "Announced so far"
+    static let pcOnlyTileLine = "Seen on PC only"
+    static let announcedTileLine = "Announced only"
 
     func tileCaption(_ row: LibraryRow) -> TileCaptionParts {
         let state = tileDate(row)
@@ -1784,8 +1784,8 @@ extension AppModel {
             else if row.game.releaseState().map({ $0 != .upcoming }) ?? false { p.lead = "Released" }
             else { p.lead = "Expected" }
         case .pcOnly:
-            // bug-234 (Iris, 26 Dec, on the Book AX5 still): the tile line is short, whole words, no date: "PC only so far"
-            // ("Announced so far" when no platform is named). The full "PC update, 28 July 2026, not confirmed on PS5" is its VoiceOver label.
+            // bug-234 (Iris, 26 Dec, on the Book AX5 still): the tile line is short, whole words, no date: "Seen on PC only"
+            // ("Announced only" when no platform is named). The full "PC update, 28 July 2026, not confirmed on PS5" is its VoiceOver label.
             if let l = newestPCStory(row.id)?.lead { p.lead = l == "PC update" ? Self.pcOnlyTileLine : Self.announcedTileLine; p.date = "" }
         case .playsOnPS5, .notOnPS5: break
         }
