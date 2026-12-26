@@ -1674,9 +1674,10 @@ foldtypesa|foldtypesb) # PROPOSAL (Theo for Quinn, Sam's conditions, 26 Dec): fo
       if echo "$head" | grep -q '^Subtree:'; then sim-use app-state --reset --device "$UDID" >/dev/null 2>&1; fi
       echo "$head" | grep -Eq "^App: Playscribe .*$want" && [ "$n" -ge 3 ] && { echo "settled $(( $(date +%s) - t0 ))s"; return 0; }
       sleep 3
-    done; echo "UNCLEAR"; return 1; }
+    done; echo "UNCLEAR last=[$head] elements=$n"; return 1; }
   fks() { # step pose
-    local s; s=$(settled "$2"); if [ "$s" = UNCLEAR ]; then echo "foldtypes $1: UNCLEAR (not settled in 45 s, re-run)"; FAILED="$FAILED foldtypes-unclear:$1"; return; fi
+    local s; s=$(settled "$2"); case "$s" in UNCLEAR*) snap foldtype "$1-unclear"
+      echo "foldtypes $1: UNCLEAR (not settled in 45 s, re-run) | ${s#UNCLEAR }"; FAILED="$FAILED foldtypes-unclear:$1"; return;; esac
     local ui st kb; ui=$(sim-use ui --device "$UDID" 2>/dev/null); st=$(echo "$ui" | grep -o 'addstate [^"]*' | head -1); kb=$(echo "$st" | grep -o 'kb=[0-9]*' | cut -d= -f2)
     snap foldtype "$1"
     if [ -n "$kb" ] && [ "$kb" -gt 0 ]; then echo "foldtypes $1: KEYBOARD UP ($s) | $st"; else echo "foldtypes $1: KEYBOARD DOWN ($s) | $st"; FAILED="$FAILED foldtypes-down:$1"; fi; }
