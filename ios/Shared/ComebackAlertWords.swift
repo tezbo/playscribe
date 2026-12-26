@@ -72,8 +72,10 @@ nonisolated struct ComebackAlertSnapshot: Codable, Equatable, Sendable {
         let digest = userInfo["digest"] as? [String: Any]
         let fixed = (digest?["fixed"] as? NSNumber)?.intValue ?? 0
         let new = (digest?["new"] as? NSNumber)?.intValue ?? 0
-        // bug-224: optional, sent only when the update's notes are not sorted (docs/api.md); absent reads as 0.
-        let unsorted = (digest?["unsorted"] as? NSNumber)?.intValue ?? 0
+        // bug-224 (Priya): `digest.unsorted` is true only when the update's notes are one group with no line typed; `digest.other` is the
+        // count of untyped lines. Both absent for older relays and sorted notes, which read as 0.
+        let isUnsorted = (digest?["unsorted"] as? NSNumber)?.boolValue ?? false
+        let unsorted = isUnsorted ? ((digest?["other"] as? NSNumber)?.intValue ?? 0) : 0
         let pending = (userInfo["notesPending"] as? NSNumber)?.boolValue ?? false
         return body(gameID: gameID, releaseID: releaseID, day: day, label: label, fixed: fixed, new: new, unsorted: unsorted, hasNotes: !pending)
     }
