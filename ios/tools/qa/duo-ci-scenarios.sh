@@ -230,6 +230,18 @@ PY
       ab_tap addSearchField; sleep 3; sim-use type "zelda" --device "$UDID" >/dev/null 2>&1; sleep 3
       snap addbreak "$1-4-typing"; ab_check "$1-4-typing"
     fi
+    # Sam (bug-223 fallback facts): with the keyboard down and text typed, one tap on the field brings it back and keeps the text.
+    # Tabletop puts the keyboard down by design (#973) and unfolding leaves it down; then one tap.
+    if [ "$1" = closed-std ]; then
+      fold 90 portrait; sleep 6; fold 0 portrait; sleep 8
+      echo "addbreak $1-5-down: $(sim-use ui --device "$UDID" 2>/dev/null | grep -o 'addstate [^"]*' | head -1)"
+      ab_tap addSearchField; sleep 4
+      local st; st=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o 'addstate [^"]*' | head -1)
+      snap addbreak "$1-6-one-tap"; echo "addbreak $1-6-one-tap: $st"
+      case "$st" in *"kb=0"*|"") echo "addbreak $1-6-one-tap: FAIL keyboard not back after one tap"; FAILED="$FAILED addbreak:one-tap";;
+        *"q=5"*) echo "addbreak $1-6-one-tap: PASS keyboard back, text kept";;
+        *) echo "addbreak $1-6-one-tap: FAIL text not kept"; FAILED="$FAILED addbreak:one-tap-text";; esac
+    fi
     if [ "$3" != 0 ] || [ "$4" != portrait ]; then fold 0 portrait; fi
   }
   # Six poses at AX5 (Terry: a finding is fixed in all six or not fixed), std where the layout differs (Closed, Book).
