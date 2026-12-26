@@ -180,7 +180,7 @@ addpicked) # bug-121: Type it with a game picked and a second search typed, keyb
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 180 portrait; sleep 9; snap addpicked "3-open-portrait-$n"
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 90 portrait; sleep 9; snap addpicked "4-tabletop-$n"
   done ;;
-addbreak) # bug-235 (Jun's Aiko item 4; Iris): Add with "Taking a break" chosen. All six poses at AX5, Closed and Book at std. After each step the
+addbreak|addbreak2) # bug-235 (Jun's Aiko item 4; Iris): Add with "Taking a break" chosen. All six poses at AX5, Closed and Book at std. After each step the
   # outline gives the search field, the folded summary and the Add bar frames. Pass bar: the field is on the first screen with the
   # questions open and after they fold; the folded row "Taking a break, after getting stuck, a year or more" shows whole; the Add bar's
   # top is 8 pt or more below the summary's bottom. Iris's sign: Closed std and AX5 before and after the fold, one Book std.
@@ -206,7 +206,17 @@ PY
     local i ui l h x y w hh sx; for i in 1 2 3 4 5 6 7 8; do
       ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2)
       l=$(echo "$ui" | grep -F "#$1  (" | head -1)
-      read -r x y w hh <<<"$(echo "$l" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+      x=""; y=""; read -r x y w hh <<<"$(echo "$l" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+      # sim-use's outline can drop a real chip (bug-129 lesson): "Taking a break" sits right of "Playing now" on its row.
+      if [ -z "$l" ] && [ "$1" = "playchip-Taking a break" ]; then
+        l=$(echo "$ui" | grep -F "#playchip-Playing now  (" | head -1)
+        read -r x y w hh <<<"$(echo "$l" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+        [ -n "${x:-}" ] && [ "${w%.*}" -lt 200 ] && x=$(python3 -c "print($x+$w+8)") || l=""
+      fi
+      if { [ -z "$l" ] && [ "$1" = addSearchField ]; } || { [ -n "${y:-}" ] && python3 -c "import sys; sys.exit(0 if $y < 100 else 1)"; }; then
+        sx=$(echo "$ui" | grep -F '#addSearchField' | head -1 | grep -o '([0-9.]*,' | tr -d '(,'); sx=${sx:-200}
+        sim-use swipe --from "$((sx+40)),$((h*4/10))" --to "$((sx+40)),$((h*7/10))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; y=""; continue
+      fi
       if [ -n "${y:-}" ] && python3 -c "import sys; sys.exit(0 if $y+$hh <= $h-60 and $y >= 100 else 1)"; then
         sim-use tap -x "$(python3 -c "print(int($x+$w/2))")" -y "$(python3 -c "print(int($y+$hh/2))")" --device "$UDID" >/dev/null 2>&1
         echo "addbreak tap $1 at ($x,$y) after $((i-1)) swipes"; return 0
@@ -244,15 +254,20 @@ PY
     fi
     if [ "$3" != 0 ] || [ "$4" != portrait ]; then fold 0 portrait; fi
   }
-  # Six poses at AX5 (Terry: a finding is fixed in all six or not fixed), std where the layout differs (Closed, Book).
-  ab_run closed-std UICTContentSizeCategoryL 0 portrait
-  ab_run book-std UICTContentSizeCategoryL 120 landscape-left
-  ab_run closed-ax5 $AX5 0 portrait
-  ab_run closedland-ax5 $AX5 0 landscape-right
-  ab_run book-ax5 $AX5 120 landscape-left
-  ab_run openland-ax5 $AX5 180 landscape-left
-  ab_run openport-ax5 $AX5 180 portrait
-  ab_run tabletop-ax5 $AX5 90 portrait ;;
+  # Six poses at AX5 (Terry: a finding is fixed in all six or not fixed), std where the layout differs (Closed, Book). Two dispatches
+  # to stay inside the 60 min job limit: addbreak (Iris's sign set and the one-tap check) or addbreak2 (the other AX5 poses).
+  if [ "$s" = addbreak ]; then
+    ab_run closed-std UICTContentSizeCategoryL 0 portrait
+    ab_run book-std UICTContentSizeCategoryL 120 landscape-left
+    ab_run closed-ax5 $AX5 0 portrait
+  else
+    ab_run closedland-ax5 $AX5 0 landscape-right
+    ab_run book-ax5 $AX5 120 landscape-left
+    ab_run openland-ax5 $AX5 180 landscape-left
+    ab_run openport-ax5 $AX5 180 portrait
+    ab_run tabletop-ax5 $AX5 90 portrait
+  fi ;;
+
 tabax) # bug-tabletop-ax5-add-panel-no-results (Iris spec): Tabletop Add panel, L and AX5, one game picked (route add/picked/co: keyboard up). Pass bar (written first): (1) keyboard up at AX5: pinned Back and Close, then the first result's top shows (an addRow frame whose top is inside the sheet, above the sheet bottom) and its title is readable; (2) a swipe up dismisses the keyboard, then at least one addRow frame lies WHOLE between the pinned row and the Add bar; (3) after tapping letter C the results header leads; (4) swiping down shows the menu, Search and the strip whole. Frames of addRow, addPicked, back, close, letters printed per step.
   for sz in L:UICTContentSizeCategoryL AX5:$AX5; do
     n=${sz%%:*}; c=${sz#*:}
