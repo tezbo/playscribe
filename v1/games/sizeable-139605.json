@@ -1,0 +1,2905 @@
+{
+ "game": {
+  "id": "sizeable-139605",
+  "igdbId": 139605,
+  "name": "Sizeable",
+  "cover": {
+   "imageId": "co2j07",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2j07.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ary03",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ary03.jpg"
+  },
+  "ps5Release": "2026-07-29",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "sizeable-139605@1.7.1",
+   "gameId": "sizeable-139605",
+   "displayName": "Update 1.7.1",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-12-18T15:54:52.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We got a lot of reports of Sizeable crashing after unlocking level 21. We figured out it was because of some weird stuff with the SteamAPI in the x64 build, so that should be fixed now!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Again, sorry for the inconveniences, but thanks a lot to everyone who reported the issue!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sander, Jonathan & Beau of Business Goose Studios",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "5 changes",
+   "keyChanges": [
+    "Again, sorry for the inconveniences, but thanks a lot to everyone who reported the issue!"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/1852363463737778"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-18T15:54:52.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.177Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-18T15:54:52.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.178Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-18T15:54:52.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-18T22:25:58.947Z"
+  },
+  {
+   "id": "sizeable-139605@1.7",
+   "gameId": "sizeable-139605",
+   "displayName": "Update 1.7",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-12-17T15:15:08.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Just a quick update with a few fixes and a new language option:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added Korean localization to the language options.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue with the Level Select not showing up properly and some parts being not selectable on widescreen monitors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the boat in the Cabin seasonal level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "These issues have been reported a while ago, but we only got around to fixing them now because of the work we had to do on Swan Song & some other projects! Thank you for being patient! 😊",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sander, Jonathan & Beau of Business Goose Studios",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 2,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 2 fixes and 5 other changes",
+   "keyChanges": [
+    "Fixed an issue with the boat in the Cabin seasonal level",
+    "Fixed an issue with the Level Select not showing up properly and some parts being not selectable on widescreen monitors",
+    "Added Korean localization to the language options"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/1852363463730061"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-17T15:15:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.177Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-17T15:15:08.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.177Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-17T15:15:08.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-17T19:23:45.195Z"
+  },
+  {
+   "id": "sizeable-139605@1.6.9",
+   "gameId": "sizeable-139605",
+   "displayName": "Update 1.6.9",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-03-20T10:33:11.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Just a quick update, since I finally got around to adding sound settings to Sizeable! Sorry it has been so long before these settings were added, but Sizeable started out as a project for my masters degree, so it wasn't coded as cleanly as it should have been! Adding these settings took a lot longer than expected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If I find the time in between other projects of ours, I will try to add a windowed mode to the game too.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "I also fixed some stuff in the Diorama mode (deleting not working for example). Hopefully this will make your diorama building expierence a lot better!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sander Ambroos & the Business Goose Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "5 changes",
+   "keyChanges": [
+    "I also fixed some stuff in the Diorama mode (deleting not working for example). Hopefully this will make your diorama building expierence a…",
+    "Just a quick update, since I finally got around to adding sound settings to Sizeable!"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/1794102528298132"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-03-20T10:33:11.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.176Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T10:24:13.247Z"
+  },
+  {
+   "id": "sizeable-139605@1.6.8",
+   "gameId": "sizeable-139605",
+   "displayName": "Update 1.6.8",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-02-24T14:57:42.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "A few things have now been fixed",
+     "items": [
+      {
+       "text": "Steam cloud should now be fully working.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "You can now unlock the seasonal levels again",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The secret levels and world 6 where overlapping in the level select, this has been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the save file didn't remember if you had previously unlocked the diorama mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Let us know if you run into any new problems, and we will try to fix them right away!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Sander Ambroos & the Business Goose Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 6,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "6 fixes and 1 other change",
+   "keyChanges": [
+    "You can now unlock the seasonal levels again",
+    "The secret levels and world 6 where overlapping in the level select, this has been fixed",
+    "Fixed an issue where the save file didn't remember if you had previously unlocked the diorama mode"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/1792116353325466"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-02-24T14:57:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.176Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T10:24:13.247Z"
+  },
+  {
+   "id": "sizeable-139605@1.6.7",
+   "gameId": "sizeable-139605",
+   "displayName": "Update 1.6.7",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-02-21T14:48:50.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After a long time, steam cloud saving has finaly been added to Sizeable! You should be able to just start from your old save file without losing any data, since a lot of the save game state had to be rewritten, we hope this won't cause any issues for any of you!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "We also changed 3 things that weren't very clear in certain levels! We will hide these as spoilers so that people who haven't played these levels don't get spoiled! :D",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sky Island: The Gang plank was changed to something that grabs the attention of the player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "spoiler": true
+      },
+      {
+       "text": "Sizeable: Same thing as Sky Island.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "spoiler": true
+      },
+      {
+       "text": "Lantern City: The pipe most people missed is now hopefully easier to spot.: Thank you all for the continued support and for playing Sizeable!: Cheers,: Sander Ambroos & the Business Goose Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "spoiler": true
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "5 changes",
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/1792116353229464"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-02-21T14:48:50.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.175Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-25T11:10:43.898Z"
+  },
+  {
+   "id": "sizeable-139605@1.6.6",
+   "gameId": "sizeable-139605",
+   "displayName": "Update 1.6.6",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-02-14T14:58:27.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But all these new players have also lead to the discovery of a few minor issues that have been since fixed:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue with the catapult stone in the medieval level. It sometimes didn't get deleted which caused multiple stones to exist and break the market stalls.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed 2 Chinese translation errors in the \"Oz\" and \"Arcade\" levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The alternative controls for growing and shrinking have been changed to the up and down arrow keys, instead of S & G. These letters initially stood for Shrink and Grow, but since rotating already was the left and right arrow keys, the up and down ones made more sense!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Sometimes achievements don't get unlocked properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "There currently is no cloud save, and I should have added this a long time ago, but the game is giving me a hard time with it. I hope to get this fixed next week!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Finally, we would like to tell all new players about our community discord as well! Feel free to join by clicking on this link",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We are currently running a small contest where you can win a free Sizeable steam key to gift to a friend, as well as acces to the alpha of Swan Song (our next game), when that is done in a few weeks! You can already try the prototype version tho on the steam page:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thanks again for all the continued support! ♥♥",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Sander Ambroos & the Business Goose Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 9,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "9 fixes and 3 other changes",
+   "keyChanges": [
+    "Sometimes achievements don't get unlocked properly",
+    "Fixed an issue with the catapult stone in the medieval level. It sometimes didn't get deleted which caused multiple stones to exist and…",
+    "There currently is no cloud save, and I should have added this a long time ago, but the game is giving me a hard time with it. I hope to…"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/1791580425999391"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-02-14T14:58:27.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.175Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T10:24:13.245Z"
+  },
+  {
+   "id": "sizeable-139605@post-2024-03-14",
+   "gameId": "sizeable-139605",
+   "displayName": "Faster then Ero?! - Achievement removed",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-03-14T10:41:16.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It's been a while since I last posted something! We have been hard at work getting 30 Birds ready for beta (and eventually release), while also starting a prototype for our next game after 30 Birds (more about that later this year. After a lot of consideration, I have decided to remove the \"Faster then Ero?!\" achievement from the game. After all this time, reading some of the reviews and seeing some of the feedback/issues people reported on the community forum, the achievement just wasn't worth keeping. It has been a bit of a weird achievement, since it was such an opposite of what Sizeable was meant to be: A relaxing exploration/puzzle experience. I want to say congrats to everyone who has managed to get the achievement in the past, and to the new players, no need to try to rush through the game anymore!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope you all understand and that this decission makes sense!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Untill the next announcement and thank you for all the continued support,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sander Ambroos & The Business Goose Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "5 changes",
+   "keyChanges": [
+    "Untill the next announcement and thank you for all the continued support",
+    "It's been a while since I last posted something!"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/7309977427434469238"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-03-14T10:41:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.174Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T10:24:13.244Z"
+  },
+  {
+   "id": "sizeable-139605@1.6.4",
+   "gameId": "sizeable-139605",
+   "displayName": "Update 1.6.4",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-11-18T18:21:22.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We just pushed a new small update that fixes some reported bugs and adds some small quality of life changes! This will probably be the final bug fix for Sizeable, but let us know if you find any more so we can plan another one in the future!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixed",
+     "items": [
+      {
+       "text": "Fixed a 4th pillar being available in the sky island level!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where when you pressed the left or right arrow key, the level would slowly spin!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Added",
+     "items": [
+      {
+       "text": "Added a discription to the scroll speed buttons in the options menu to make it clearer what these settings actually do!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added the ability to rotate the level using the arrow keys! This should make it easier to play the game on a laptop with a track pad!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Sander Ambroos & The Business Goose Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 2,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0,
+    "topNew": [
+     "Added a discription to the scroll speed buttons in the options menu to make it clearer what these settings actually do!",
+     "Cheers,",
+     "Sander Ambroos & The Business Goose Team"
+    ]
+   },
+   "headline": "4 new things, 2 fixes and 2 other changes",
+   "keyChanges": [
+    "Added the ability to rotate the level using the arrow keys! This should make it easier to play the game on a laptop with a track pad!",
+    "Fixed a 4th pillar being available in the sky island level!",
+    "Fixed an issue where when you pressed the left or right arrow key, the level would slowly spin!"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/4789043687478440822"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-11-18T18:21:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.173Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T10:24:13.243Z"
+  },
+  {
+   "id": "sizeable-139605@1.6.3",
+   "gameId": "sizeable-139605",
+   "displayName": "Update 1.6.3",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-10-06T14:49:06.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Just another quick update to notify you all that the following bugs have been fixed:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the clouds resizing to a size that is way to big for the community matters updated home screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the required number of tortoises to unlock diorama mode to correctly display 38 instead of 34.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "That's all!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sander Ambroos & The Business Goose Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "2 fixes and 5 other changes",
+   "keyChanges": [
+    "Fixed the required number of tortoises to unlock diorama mode to correctly display 38 instead of 34",
+    "Fixed the clouds resizing to a size that is way to big for the community matters updated home screen"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/4613399405940425264"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-10-06T14:49:06.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.173Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T10:24:13.243Z"
+  },
+  {
+   "id": "sizeable-139605@1.6.2",
+   "gameId": "sizeable-139605",
+   "displayName": "Update 1.6.2",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-10-04T13:51:05.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Just a quick post to notify everyone that the following bugs have been fixed:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issue in the giant level with not being able to scale objects after scaling the rope.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the 3th pillar in the new main menu not being able to be found.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the new title screen not showing up when first launching since the community matters update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the new \"Giant\" level nog automaticly unlocked when starting the game after the community matters update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sander Ambroos & The Business Goose Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "4 fixes and 4 other changes",
+   "keyChanges": [
+    "Fixed issue in the giant level with not being able to scale objects after scaling the rope",
+    "Fixed the new title screen not showing up when first launching since the community matters update",
+    "Fixed the new \"Giant\" level nog automaticly unlocked when starting the game after the community matters update"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/4613399405932988992"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-10-04T13:51:05.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.172Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-25T11:10:43.893Z"
+  },
+  {
+   "id": "sizeable-139605@1.6",
+   "gameId": "sizeable-139605",
+   "displayName": "Update 1.6",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-09-30T19:07:03.000Z",
+   "notes": [
+    {
+     "title": "Added",
+     "items": [
+      {
+       "text": "Added 4 new levels to play!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added 4 more turtles to search for in these 4 new levels!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new homescreen!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixed",
+     "items": [
+      {
+       "text": "Fixed an issue where the pumpkins from the medieval level would scale with the wrong stall.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "Sometimes the Giant level won't automaticly unlock at first.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sometimes the new homescreen won't appear on first start-up after the new update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Community contest winner rewards",
+     "items": [
+      {
+       "text": "In the last post we also told all of you that we would showcase some sneakpeaks of the rewards the winners from our community contest would get! So here you go! This is the first design version of the T-shirt they will get! Would anyone be interested in buying one for themselves?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Winners should expect to be contacted somewhere next month in order to get their rewards!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 1,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0,
+    "topNew": [
+     "Added 4 new levels to play!",
+     "Added 4 more turtles to search for in these 4 new levels!",
+     "Added new homescreen!"
+    ]
+   },
+   "headline": "3 new things, 1 fix and 4 other changes",
+   "keyChanges": [
+    "Added 4 new levels to play!",
+    "Added 4 more turtles to search for in these 4 new levels!",
+    "Fixed an issue where the pumpkins from the medieval level would scale with the wrong stall"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/4588629064115152151"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-30T19:07:03.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.172Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:43.892Z"
+  },
+  {
+   "id": "sizeable-139605@1.5.8",
+   "gameId": "sizeable-139605",
+   "displayName": "Update 1.5.8",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-07-11T14:02:41.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "hey everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I had time this week to fix some stuff so the following 3 issues are now gone:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the marketstalls in the medieval level sometimes warping out of proportion.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the boulders sometimes dissapearing on the marketstalls in the medieval level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed the play button on Page 5 of the level select that took players straight to the Christmas Level. This was left there by mistake when testing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sander Ambroos & The Business Goose Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "2 fixes and 5 other changes",
+   "keyChanges": [
+    "Fixed the marketstalls in the medieval level sometimes warping out of proportion",
+    "Fixed the boulders sometimes dissapearing on the marketstalls in the medieval level",
+    "Removed the play button on Page 5 of the level select that took players straight to the Christmas Level. This was left there by mistake…"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/4539082035573810833"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-07-11T14:02:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.171Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T10:24:13.241Z"
+  },
+  {
+   "id": "sizeable-139605@major-2022-06-22",
+   "gameId": "sizeable-139605",
+   "displayName": "A Quick update about Sizeable's future!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2022-06-22T10:05:29.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone! Sander here!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Just wanted to make this quick post to give a bit of an update about the future of Sizeable, the final level pack, the promised prizes and our other projects!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Sizeable's Future & the final level pack",
+     "items": [
+      {
+       "text": "Things have been a bit silent around Sizeable and the final level pack these past couple weeks/months! Were very busy with 2 other games we are co-creating (more about these down below)! We should have communicated this earlier, so sorry about that! But now, we can announce the winners of the diorama mode contest that will inspire the final level pack down below! One of these levels has already some development, but just to be clear: Don't expect the update to launch in July! Ce are currently aiming towards a august/september 2022 release because of the other projects!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We also have received our Switch Dev kit! So after the final level pack is done & released; we will be working on a switch port (with MAYBE 1 or 2 extra levels that could be ported to PC, we are not sure yet)!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Here is a small spoiler of one the levels from the (currently unnamed) community inspired update! It's simply called Sizeable and will focus on all of my favorite levels from the game and how the interactions/puzzles from those levels can be used in new fun ways! Note that the level is far from finished!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "The winners!",
+     "items": [
+      {
+       "text": "Next we would like to announce the winners of the community Diorama mode contest! Their prizes will be send out once the (unnamed) community update goes live! The atual products they will be receiving will be shown here in a future update aswel once we actually received them! The winners are not in a specific order, we loved them all equally! These are the levels that will be used as inspirations for the final level pack and they will ofcourse be mentioned in the end credits (and in some way in the level itself aswel)! Thank you to everyone who participated, we saw some great creations!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "TITAN STRIKES - CHARMSIL",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "MIXED SCENE - LOKE.NORDESJO",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "UNNAMED - 大橘子",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "PACMAN - YETIFROOD (posted in the community discord, not on steam)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Our other projects",
+     "items": [
+      {
+       "text": "Next to Sizeable we are currently working on a few other games aswel! Because we are only a team of 3, this means we really have to manage our time during our work hours! So that's the reason why sizeable got pushed back a little bit currently!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Our first project that we are co-creating together with Ram Ram Games is \"30 Birds\"! You can check out the steam page here:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The second game we are co-creating together with CVS-Gaming is \"Musical Chairs\"! Check out the Indigo trailer here:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And last but not least, Beau and I have been working on a small boardgame called \"Dino Dino\" that will be published by Bannan Games!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Conclusions",
+     "items": [
+      {
+       "text": "We hope everything is clearer now on what you should expect from us the coming weeks/months! We promise to be more transparent and give you more updates on progress in the future! Thanks again for all the support <3!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sander Ambroos & The Business Goose Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 16,
+    "ps5": 0
+   },
+   "headline": "16 changes",
+   "keyChanges": [
+    "Just wanted to make this quick post to give a bit of an update about the future of Sizeable, the final level pack, the promised prizes and…",
+    "And last but not least, Beau and I have been working on a small boardgame called \"Dino Dino\" that will be published by Bannan Games!",
+    "Next we would like to announce the winners of the community Diorama mode contest!"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/4474904295725682785"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-06-22T10:05:29.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.171Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T10:24:13.240Z"
+  },
+  {
+   "id": "sizeable-139605@1.5.6",
+   "gameId": "sizeable-139605",
+   "displayName": "Update 1.5.6",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-04-06T12:31:32.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey Eveyrone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We saw your feedback and bug reports and have been working hard to fix them all! Down below is a full list of all the issues that have been fixed:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The \"Eggcelent!\" achievement should now be unlockable!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The discription of the \"Eggcelent!\" achievement has been changed to 17 eggs instead of 16.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The water in the sewers secret level has been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The ladder in the wonderland level now properly works again!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The \"1\" Pillar in the Easter Main Menu no longer drops through the floor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The sprinkler in the Farm level has been fixed!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are sorry for these inconveniences! If you find any new issues, don't hesitate to let us know!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sander Ambroos & The Business Goose Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "11 changes",
+   "keyChanges": [
+    "The \"Eggcelent!\" achievement should now be unlockable!",
+    "The discription of the \"Eggcelent!\" achievement has been changed to 17 eggs instead of 16",
+    "The water in the sewers secret level has been fixed"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/4353300134221332811"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-04-06T12:31:32.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.170Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-25T11:10:43.888Z"
+  },
+  {
+   "id": "sizeable-139605@1.5.5",
+   "gameId": "sizeable-139605",
+   "displayName": "Update 1.5.5",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2022-04-05T15:16:32.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey Everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Easter Seasonal level has now been added! This means that every Seasonal level has now been added ti the game! But don't worry, we still have one more level pack to go!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "From all of us here at Business Goose, happy Easter!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sander Ambroos & The Business goose Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "5 changes",
+   "keyChanges": [
+    "From all of us here at Business Goose, happy Easter!",
+    "Sander Ambroos & The Business goose Team",
+    "The Easter Seasonal level has now been added! This means that every Seasonal level has now been added ti the game! But don't worry, we…"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/4347669995478789011"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-04-05T15:16:32.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.169Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:43.887Z"
+  },
+  {
+   "id": "sizeable-139605@post-2022-03-11",
+   "gameId": "sizeable-139605",
+   "displayName": "Steam screenshots in diorama mode & Bug fixes!",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-03-11T12:18:14.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Just a quick headsup that 2 things have changed with version 1.5.5! The screenshot button in Diorama mode will now take screenshots through steam (not in the ITCH.IO version ofcourse). This one was requested by a few people and should make uploading your diorama's to the steam community a lot easier!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A small bug within the medieval level that caused the blue market stall not to bounce has also been fixed!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sander Ambroos & The Business Goose Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "5 changes",
+   "keyChanges": [
+    "A small bug within the medieval level that caused the blue market stall not to bounce has also been fixed!",
+    "Just a quick headsup that 2 things have changed with version 1.5.5!"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/5631194088561673414"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-03-11T12:18:14.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.169Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:43.886Z"
+  },
+  {
+   "id": "sizeable-139605@1.5.2",
+   "gameId": "sizeable-139605",
+   "displayName": "Update 1.5.2",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-02-14T14:17:37.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Just a quick heads up that the following bugs should now be fixed!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Valentines level should now properly display the correct level name in every language!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Hints in the new secret level now properly display 1, 2 & 3!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The pillars in the valentines main menu are now all the same size!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The turtle icon in the Golf - Northpole level is now gone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Ice Cubes should now not \"Eat\" the golfball anymore in the Golf - Northpole level!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some items that could not be scaled in the Valentines Main Menu are fixed!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The delete tool in Diorama mode should now properly turn off when selecting something else. Resulting in not accidently deleting objects by placing something else on top of it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the rotation toggle buttons not re-apearing when you clicked the screenshot button in diorama mode!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "That's all! Hopefully these bug fixes will make your experience a lot better! If there is anything else or some of these bugs do still happen, let us know down below!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sander Ambroos & The Business Goose Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "1 fix and 12 other changes",
+   "keyChanges": [
+    "Just a quick heads up that the following bugs should now be fixed!",
+    "The Valentines level should now properly display the correct level name in every language!",
+    "The Hints in the new secret level now properly display 1, 2 & 3!"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/6154735015628798101"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-02-14T14:17:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.168Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:43.885Z"
+  },
+  {
+   "id": "sizeable-139605@1.4.4",
+   "gameId": "sizeable-139605",
+   "displayName": "Update 1.4.4",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-02-03T10:07:41.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Just wanted to make a quick announcement that we have fixed the following bugs:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The pick-up and drop bug that sometimes causes your mouse cursor to freeze should now truly be fixed!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "There was a bug that caused the secret levels to be unlocked even before all turtles were found! This should now not be the case anymore! For anyone confused why they already unlocked the secret levels, this was why!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We also have some great news about the next update! If everything goes as planned, a new update should launch next week on friday 11/02! This update will include the new Valentine level, a new secret level and the long awaited Diorama mode! For anyone who can't wait till next week, here is a little spoiler of the home screen during valentine!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sander Ambroos & The Business Goose Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "6 changes",
+   "keyChanges": [
+    "There was a bug that caused the secret levels to be unlocked even before all turtles were found! This should now not be the case anymore!…"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/4235074931846615169"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-02-03T10:07:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.168Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:43.882Z"
+  },
+  {
+   "id": "sizeable-139605@1.4.3",
+   "gameId": "sizeable-139605",
+   "displayName": "Update 1.4.3",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-01-03T12:16:38.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Just a quick update that fixes a couple bugs!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The switching between different menu screens should now always work! Even when an event is active!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The bug that caused the mouse cursor to dissapear when dropping an object should now be fixed! If it still is present, please let us know! This proves to be a hard one to crack!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sander Ambroos & The Business Goose Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "5 changes",
+   "keyChanges": [
+    "Just a quick update that fixes a couple bugs!",
+    "The switching between different menu screens should now always work! Even when an event is active!"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/4224938027339307695"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-01-03T12:16:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.167Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:43.881Z"
+  },
+  {
+   "id": "sizeable-139605@1.4.2",
+   "gameId": "sizeable-139605",
+   "displayName": "Update 1.4.2",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2021-12-21T12:08:58.000Z",
+   "notes": [
+    {
+     "title": "ADDED",
+     "items": [
+      {
+       "text": "Added the Christmas level & Achievement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a way to unlock the previous holiday levels of season.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added the new soundtrack \"Noël\" for christmas by Jamal Green!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added the placeholder button for Diorama mode in the main menu, this update will come soon after the holidays!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "FIXED",
+     "items": [
+      {
+       "text": "Some achievements having some incorrect grammar.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We have yet to fix the known issue of the cursor sometimes disappearing when picking up objects! We are working hard to find the source of this issue, but it isn't an easy one to find or fix! Please be patient with us as we are doing our best to fix this! Thanks for understanding! <3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Lots of Christmas cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Sander Ambroos & The Business Goose Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 4,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "Added the Christmas level & Achievement.",
+     "Added a way to unlock the previous holiday levels of season.",
+     "Added the new soundtrack \"Noël\" for christmas by Jamal Green!"
+    ]
+   },
+   "headline": "4 new things and 4 fixes",
+   "keyChanges": [
+    "Added the Christmas level & Achievement",
+    "Added a way to unlock the previous holiday levels of season",
+    "Added the new soundtrack \"Noël\" for christmas by Jamal Green!"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/5320438099053938018"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-12-21T12:08:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.167Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:43.880Z"
+  },
+  {
+   "id": "sizeable-139605@major-2021-11-24",
+   "gameId": "sizeable-139605",
+   "displayName": "Steam Awards Nominations: Help us out! + Exciting news for the last update!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2021-11-24T18:01:01.000Z",
+   "notes": [
+    {
+     "title": "What is Diorama Mode?",
+     "items": [
+      {
+       "text": "So what is Diorama mode & how does it tie in to the last level pack? Well, in Diorama mode you gain access to every object, ground type, animal, ... in Sizeable and the tools to create your very own diorama! Note that this is not a level editor and that Diorama mode is purely meant for sitting back and having a relaxing time with the music in Sizeable while coming up with your own diorama ideas! it isn't a level editor or puzzle maker.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And that is where the last level pack comes in! We want to ask YOU, the Community, for ideas for the last level pack! If we spot a great looking Diorama, we will try to use it as an inspiration for the next level pack! The chosen diorama's will also win something cool (not just a free key for Sizeable)! We are very excited to see what everyone comes up with! More details on the Diorama contest very soon!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So how many updates/levels/... will Sizeable still get?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sizeable will get a few more levels in addition to Diorama Mode, but to sum everything up very quickly:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "1 more level pack of 4 levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "1 more secret level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Diorama Mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3 more holiday themed levels (Christmas, Easter & Summer or Valentine): Thanks again for all the support, and please help us out by voting in the Steam Awards! <3 <3: Cheers,: Sander Ambroos & The Business Goose Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "8 changes",
+   "keyChanges": [
+    "1 more level pack of 4 levels",
+    "3 more holiday themed levels (Christmas, Easter & Summer or Valentine): Thanks again for all the support, and please help us out by voting…",
+    "And that is where the last level pack comes in!"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/4224935490632805639"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-11-24T18:01:01.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.166Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:43.878Z"
+  },
+  {
+   "id": "sizeable-139605@post-2021-10-13",
+   "gameId": "sizeable-139605",
+   "displayName": "Small Bug Fixes!",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2021-10-13T14:13:00.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Just a quick announcement to say that a few bugs SHOULD have been fixed:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug in the main menu that caused a problem that a secret level couldn't be unlocked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug with the \"Faster than Ero\" achievement not being aquired when conditions are met.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Maybe added something a little extra!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sander Ambroos & The Business Goose Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "2 fixes and 5 other changes",
+   "keyChanges": [
+    "Fixed a bug with the \"Faster than Ero\" achievement not being aquired when conditions are met",
+    "Maybe added something a little extra!",
+    "Fixed a bug in the main menu that caused a problem that a secret level couldn't be unlocked"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/4101082696718126724"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-10-13T14:13:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.165Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:43.876Z"
+  },
+  {
+   "id": "sizeable-139605@1.3",
+   "gameId": "sizeable-139605",
+   "displayName": "Update 1.3",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2021-10-04T17:29:38.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The new update for Sizeable is now live! You can now play the \"Once Upon a Time\" update and explore 4 new levels themed around Fairytales!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope you enjoy the new levels, more updates will be announced in the near future!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers and thanks for playing Sizeable,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sander Ambroos & The Business Goose Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "5 changes",
+   "keyChanges": [
+    "Cheers and thanks for playing Sizeable",
+    "The new update for Sizeable is now live! You can now play the \"Once Upon a Time\" update and explore 4 new levels themed around Fairytales!"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/3938951840895367620"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-10-04T17:29:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.165Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:43.875Z"
+  },
+  {
+   "id": "sizeable-139605@1.2",
+   "gameId": "sizeable-139605",
+   "displayName": "Update 1.2",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2021-07-15T20:53:08.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Just a quick announcement that the new update \"Among the Stars\" is now live! The theme of this update was voted for by our community on our official discord",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This update contains a few new additions to Sizeable's level roster, aswel as some bug fixes for older levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Here is a sneak peak of the 4 newly added levels (minus the new secret level ofcourse!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Let us know which one was your favorite! Hope you all will enjoy these new additions to Sizeable! We still have a few more to come in the next couple updates ofcourse!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sander Ambroos & The Business Goose Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "7 changes",
+   "keyChanges": [
+    "Just a quick announcement that the new update \"Among the Stars\" is now live! The theme of this update was voted for by our community on our…"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/4204657340166600383"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-07-15T20:53:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.164Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:43.871Z"
+  },
+  {
+   "id": "sizeable-139605@post-2021-06-08",
+   "gameId": "sizeable-139605",
+   "displayName": "Spoilers & Secrets!",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2021-06-08T12:50:16.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Just a quick update to let you all know we added a new small secret level to the game while you wait for the next bigger update and fixed some tiny bugs aswel!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We also have a few screenshots of some of the new content that will be added to the cummunity voted \"Among the Stars\" update! Check them out down below!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope you are enjoying the small extra updates we keep providing and thanks for the support!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sander Ambroos & the Business Goose Studios team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "6 changes",
+   "keyChanges": [
+    "Sander Ambroos & the Business Goose Studios team",
+    "Just a quick update to let you all know we added a new small secret level to the game while you wait for the next bigger update and fixed…"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/4093189347061074714"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-06-08T12:50:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.164Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:43.871Z"
+  },
+  {
+   "id": "sizeable-139605@1.1",
+   "gameId": "sizeable-139605",
+   "displayName": "Update 1.1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2021-04-19T14:31:11.000Z",
+   "notes": [
+    {
+     "title": "ADDED FEATURES",
+     "items": [
+      {
+       "text": "Added 5 new levels in theme of the Wonders of the World level pack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Each of these levels comes with it's own tortoise to find.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added 2 new achievements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Polish as a Language.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "BUG FIXES & CHANGES",
+     "items": [
+      {
+       "text": "Changed the sprout model in the Ant's View level to a closed flower.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Changed the Golf Tubes so that they don't wiggle when they are at their largest size. This sometimes caused the golf ball to clip through the tube and fall out.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Changed the Main Menu to better fit the update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some bugs that occured while testing the Wonders of the World Update",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the hammer in the Northpole level would not snap upright.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the key would sometimes not collide witht he keyhole in the Halloween level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "This means we have hit our first major goal on the roadmap! The next 2 dots are both question mark dots, so who knows what will be added in these? More Wonders of the World levels? More secret levels? Or something else? You will find out very VERY soon!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We are currently hard at work to get a MAC and Linux version in your hands aswel! Expect these to go live in a couple days/in a week or 2!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 7,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "Added 5 new levels in theme of the Wonders of the World level pack.",
+     "Each of these levels comes with it's own tortoise to find.",
+     "Added 2 new achievements"
+    ]
+   },
+   "headline": "4 new things and 7 fixes",
+   "keyChanges": [
+    "Added 5 new levels in theme of the Wonders of the World level pack",
+    "Each of these levels comes with it's own tortoise to find",
+    "Added Polish as a Language"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/4570566565006548909"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-04-19T14:31:11.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.163Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:43.869Z"
+  },
+  {
+   "id": "sizeable-139605@post-2021-03-29",
+   "gameId": "sizeable-139605",
+   "displayName": "Bugs squashed, Another spoiler and fixed updates!",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2021-03-29T18:41:29.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Just a short announcement about some small bugs that were fixed, another level spoiler for Wonders of the World (The Taj Mahal) and the fact that updates are now coming through automaticly!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We also got a few reports of the cursor suddenly freezing so that players had to force a reset and replay the level to get it fixed. We are currently looking at this issue and why it keeps happening! This should hopefully be fixed before or with the release of Wonders of the World!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "BUG FIXES",
+     "items": [
+      {
+       "text": "Fixed an issue where the fist secret level wouldn't start.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Northpole level wouldn't start.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "2 fixes and 3 other changes",
+   "keyChanges": [
+    "Fixed an issue where the fist secret level wouldn't start",
+    "Fixed an issue where the Northpole level wouldn't start",
+    "Just a short announcement about some small bugs that were fixed, another level spoiler for Wonders of the World (The Taj Mahal) and the…"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/4026755437313413727"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-03-29T18:41:29.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.163Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:43.868Z"
+  },
+  {
+   "id": "sizeable-139605@post-2021-03-26",
+   "gameId": "sizeable-139605",
+   "displayName": "Steam not automaticly updating!",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2021-03-26T20:00:18.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The new update for Sizeable doesn't seem to be updating automaticly! If you want to play it right now before the issueon steams part is fixed, you should be able to reinstall the game without losing your progress! This will update the game to the latest version. Sorry for any inconveniences!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sander Ambroos & The Business Goose Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "4 changes",
+   "keyChanges": [
+    "The new update for Sizeable doesn't seem to be updating automaticly!"
+   ],
+   "sourceIds": [
+    "steam-1333910"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1333910/view/4026754911349714388"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-03-26T20:00:18.000Z",
+      "verification": "official",
+      "sourceId": "steam-1333910",
+      "checkedAt": "2026-12-25T12:59:22.162Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:43.867Z"
+  }
+ ],
+ "issues": [
+  {
+   "id": "66fb1b52775f",
+   "text": "Sometimes the Giant level won't automaticly unlock at first.",
+   "status": "open",
+   "firstReleaseId": "sizeable-139605@1.6"
+  },
+  {
+   "id": "d483ffd46de8",
+   "text": "Sometimes the new homescreen won't appear on first start-up after the new update.",
+   "status": "open",
+   "firstReleaseId": "sizeable-139605@1.6"
+  }
+ ]
+}

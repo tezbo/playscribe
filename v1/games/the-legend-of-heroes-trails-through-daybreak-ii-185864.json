@@ -1,0 +1,1368 @@
+{
+ "game": {
+  "id": "the-legend-of-heroes-trails-through-daybreak-ii-185864",
+  "igdbId": 185864,
+  "name": "The Legend of Heroes: Trails Through Daybreak II",
+  "cover": {
+   "imageId": "co8l3f",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8l3f.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar22pq",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar22pq.jpg"
+  },
+  "ps5Release": "2022-09-29",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "the-legend-of-heroes-trails-through-daybreak-ii-185864@1.2.19",
+   "gameId": "the-legend-of-heroes-trails-through-daybreak-ii-185864",
+   "displayName": "Patch 1.2.19",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-10T22:19:00.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "we are releasing an update which includes the following changes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix motion blur that got broken with the introduction of motion-vector-based AA (e.g. DLAA).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix application of camera jitter for motion-vector-based AA (e.g. DLAA).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix a bug that could cause the whole screen to go black when using TAA (especially during battle animations).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix temporal AA/upsampling issues on map geometry in a few specific maps which loop around.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix possible problems in animation bone handling for motion vector computation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix scaling/aspect ratio of the expanded minimap for narrow/wide resolutions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix potential crash after saving the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix possible overwrite of Daybreak 1's system save.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Along with some minor improvements/fixes",
+     "items": [
+      {
+       "text": "Fix swapped L/R 4/5 button assignment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improve behavior upon loading of corrupted saves (that were corrupted by e.g. filesystem issues, we do not have any known save corruption bugs).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Healing Arts button binding description.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix alignment of Close button prompt on item-get screen in quest report UI for narrow resolutions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix placement of legend and key help of expanded map for narrow/wide resolutions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Make Craft List prompt on member change screen in battle clickable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Optimize p3a archive loading and path lookup.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improve Japanese strings in button binding menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Decrease field fade-in time to what is used in Daybreak 1.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "In the unlikely event that this update causes any new issues for you, you can revert to the previous \"version_1.2.15\" branch on Steam",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Peter \"Durante\" Thoman",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 18,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "18 fixes and 2 other changes",
+   "keyChanges": [
+    "Fix motion blur that got broken with the introduction of motion-vector-based AA (e.g. DLAA)",
+    "Fix application of camera jitter for motion-vector-based AA (e.g. DLAA)",
+    "Fix temporal AA/upsampling issues on map geometry in a few specific maps which loop around"
+   ],
+   "sourceIds": [
+    "steam-2668430"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2668430/view/1848664643361354"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-10T22:19:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-2668430",
+      "checkedAt": "2026-12-25T13:01:30.468Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-10T22:19:00.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2668430",
+      "checkedAt": "2026-12-25T13:01:30.468Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-10T22:19:00.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T15:40:53.771Z"
+  },
+  {
+   "id": "the-legend-of-heroes-trails-through-daybreak-ii-185864@1.2.15",
+   "gameId": "the-legend-of-heroes-trails-through-daybreak-ii-185864",
+   "displayName": "Update 1.2.15",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-07-29T20:57:21.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "today we are releasing a minor update for Trails through Daybreak II.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Integrate a variety of localization improvements and fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slightly improve GPU-bound performance on Intel GPUs when using XeSS",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fix wrong button prompts being displayed in the fishing bait item description",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix minimap icons disappearing in some circumstances",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Apply the light distance setting to spot lights as well (it erroneously applied only to all other, more common, light types before)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Make the \"Ultra\" SSR setting behave as intended in all circumstances (previously, it would not actually apply the intended quality after a game restart)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As always, if you want to revert to the previous version for any reason, you can do so using the Steam \"Beta\" feature.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Peter \"Durante\" Thoman, CTO, PH3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "mergedGroups": [
+    "Changes"
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "2 fixes and 8 other changes",
+   "keyChanges": [
+    "Apply the light distance setting to spot lights as well (it erroneously applied only to all other, more common, light types before)",
+    "Make the \"Ultra\" SSR setting behave as intended in all circumstances…",
+    "As always, if you want to revert to the previous version for any reason, you can do so using the Steam \"Beta\" feature"
+   ],
+   "sourceIds": [
+    "steam-2668430"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2668430/view/1806064758782480"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-29T20:57:21.000Z",
+      "verification": "official",
+      "sourceId": "steam-2668430",
+      "checkedAt": "2026-12-25T13:01:30.467Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-29T20:57:21.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2668430",
+      "checkedAt": "2026-12-25T13:01:30.468Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-07-29T20:57:21.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T15:40:53.770Z"
+  },
+  {
+   "id": "the-legend-of-heroes-trails-through-daybreak-ii-185864@1.2.10",
+   "gameId": "the-legend-of-heroes-trails-through-daybreak-ii-185864",
+   "displayName": "Update 1.2.10",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-04-06T13:17:36.000Z",
+   "notes": [
+    {
+     "title": "Here's the full list of changes and improvements",
+     "items": [
+      {
+       "text": "Introduce Intel XeSS SR support.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fix an issue where the delay for active voice dialogue lines might be inappropriate for some audio/text language combinations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improve out-of-the-box performance on dedicated Intel GPUs and integrated AMD GPUs by providing a more fine-grained automatic configuration of host write buffering behaviour.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "I hope you enjoy this update. As always, in the unexpected case that you run into any regressions, you can revert to a previous versions of the game by using the Steam \"Beta\" feature.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Peter \"Durante\" Thoman, CTO, PH3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "4 new things",
+   "keyChanges": [
+    "Fix an issue where the delay for active voice dialogue lines might be inappropriate for some audio/text language combinations",
+    "I hope you enjoy this update. As always, in the unexpected case that you run into any regressions, you can revert to a previous versions of…"
+   ],
+   "sourceIds": [
+    "steam-2668430"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2668430/view/1795917897421744"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-04-06T13:17:36.000Z",
+      "verification": "official",
+      "sourceId": "steam-2668430",
+      "checkedAt": "2026-12-25T13:01:30.467Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-04-06T13:17:36.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2668430",
+      "checkedAt": "2026-12-25T13:01:30.467Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-04-06T13:17:36.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:13:14.807Z"
+  },
+  {
+   "id": "the-legend-of-heroes-trails-through-daybreak-ii-185864@1.2.8",
+   "gameId": "the-legend-of-heroes-trails-through-daybreak-ii-185864",
+   "displayName": "Update 1.2.8",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-03-17T17:21:47.000Z",
+   "notes": [
+    {
+     "title": "Here's the full list of changes and improvements",
+     "items": [
+      {
+       "text": "Introduce a TAA anti-aliasing option.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Introduce DLSS3 and DLSS4 graphics options for compatible hardware.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Always render 3D UI at 100% scale, even if the render scale is below 100%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Always render expanded minimap UI at 100% scale, even if the render scale is below 100%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Always render the time chart illustration UI at least at 100% scale, even if the render scale is below 100%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Load the default graphics preset on game start if no settings file is present, and adjust the preset logic to use DLSS on compatible systems.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fix the behaviour of the \"Camera Auto Center\" and \"Slope Adjust\" options.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fix the potential temporary loss of background blur in the settings menu upon changing some graphics settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Prevent mouse scrolling on the Cube Analysis result screen from wrapping around the list in a surprising way.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Prevent specific soft-locks which could occur when having a direct shortcut action binding which conflicts with another action.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fix an issue with loading the latest save on startup when all 225 save slots are used.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Rendering the various types of UI at least at 100% scale also applies to simple (non-DLSS) scaling, but is particularly useful in conjunction with DLSS as this makes lower render scales more viable.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "TAA/DLSS Integration FAQ",
+     "items": [
+      {
+       "text": "Why is the performance impact of enabling TAA/DLSS slightly higher than in some other games?",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Most current rendering engines always generate motion vectors, e.g. to use them for effects like object motion blur. This is not the case for Trails through Daybreak II, which means that motion vectors are only rendered when TAA or DLSS are enabled, with a slight performance cost. Of course, DLSS still allows for much more significant rendering performance savings by using a sub-100 render scale at very good output quality, and TAA provides much better performance than the more expensive AA options like MSAA or SGSSAA.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "What is the difference between the \"DLSS 3\" and \"DLSS 4\" settings?",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The former setting uses the traditional CNN AI model, while the latter uses the new transformer-based model for spatial upscaling. This provides improved image quality in most situations, at slightly higher performance cost.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Where are the DLSS quality settings?",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "To adjust the DLSS quality, just adjust the existing render scale setting. For example, \"50\" render scale is \"Performance DLSS\", and 100 render scale is \"DLAA\". You can actually go above 100 in our implementation, which is a bit silly and which I don't think NVIDIA has a name for.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "For example, the settings in the screenshot above would be using the DLSS transformer model with a scale close to the usual DLSS \"Quality\" preset.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Why only DLSS? What about FSR or XeSS?",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Given that the majority of the work for integrating DLSS into this game went into creating reliable motion vectors for all scenes, we'd absolutely love to support all technologies that can make use of this. Sadly, neither AMD FSR nor Intel XeSS support the DirectX 11 API used by Trails through Daybreak II, while DLSS does. If a future release of either of the other temporal upscaling solutions adds DX11 support, we would certainly aim to integrate them as soon as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "This is also the reason why I implemented TAA, so that anyone on a non-Nvidia GPU can at least benefit from this update in this way.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Technical Background",
+     "items": [
+      {
+       "text": "As alluded to in the FAQ above, the major challenge with integrating TAA and DLSS into this game was that it does not naturally generate per-pixel motion vectors. \"Motion vectors\", in this context, are simply a vector of two numbers for each pixel on screen which indicates where this pixel was on the previous frame -- e.g. a motion vector of (20,5) would indicate that the object this pixel belongs to moved 20 pixels to the right and 5 pixels down in the current frame.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The quality of the motion vectors supplied is crucial for the final output quality of the result that DLSS (and other comparable technologies like FSR and XeSS) can produce, as it enables them to use information from previous frames not just for stationary objects, but also for those that are in motion.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "While integrating DLSS into a game which already generates motion vectors and uses some form of TAA might take just a matter of hours and potentially be completed in a working day or two, adding motion vector generation in a game and engine from scratch is a more involved process. For example, any bone-animated mesh (such as a character model) needs to be supplied with the previous frame's poses in order to compute both the previous and current vertex position, and finally deduce pixel movement from these. Other objects which require special handling for motion vectors are things like grass and foliage that sways in the wind.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Even with accurate motion vectors, there are some specific patterns which don't work well with DLSS. An example is the starry sky shown in the screenshot above, where stars are rendered as single-pixel dots (you probably need to look at the full-size image to see them). To support situations like this, a special mask can be provided to DLSS which marks areas where recent changes should have priority. We also provide this for that particular purpose. (Note that, in our testing, it seems like DLSS 4 / the transformer model currently ignores this input).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "After finishing work on DLSS, and confirming that neither FSR nor XeSS support DirectX11, I really wanted to at least provide a solid TAA implementation based on the motion vectors I put so much effort into generating. Now again, since this is a completely custom engine with no support for this, I had to start more or less from scratch -- I of course know the basics, but this paper was a great overview of the state of the art (at least as of 2020), and other resources also helped. It took some doing, but in the end I think we now have quite a solid TAA implementation that at least manages to compare decently to the state of the art -- outside AI-enhanced options. Also, since I have full control over it, I was able to optimize it specifically for the dithering patterns used in some places in the game, where it now generates an even better result than DLSS.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "As you can see in the patch notes, we also used this opportunity to solve a few remaining niggles in the interaction between the render scale setting and some UI elements. We already rendered 2D UI at the output resolution rather than the (potentially scaled) main rendering resolution, but we now also apply this to 3D UI elements, the timeline, and the map, to ensure that all of these look good when using a lower render scale.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Overall, with the integration now complete, the output of DLSS is excellent in most situations. For stationary or slow-moving objects it even rivals SGSSAA. And I am also quite pleased with my TAA implementation. While it obviously cannot rival DLAA, it provides very good anti-aliasing and is tuned to provide a good tradeoff between aliasing, sharpness, clarity in motion, and temporal stability.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Conclusion",
+     "items": [
+      {
+       "text": "I hope you enjoy this update. This took a very substantial amount of work with changes throughout the rendering pipeline, which also means a substantial amount of testing was necessary. As always, thanks to our great beta testers for their support!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Since this update by necessity touches almost everything related to rendering, despite our in-depth testing, some regressions might have made it to this version. As such, I want to remind you that you can always revert to a previous version of the game by using the Steam \"Beta\" feature.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Peter \"Durante\" Thoman, CTO, PH3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 9,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0,
+    "topNew": [
+     "Introduce a TAA anti-aliasing option.",
+     "Introduce DLSS3 and DLSS4 graphics options for compatible hardware.",
+     "Always render 3D UI at 100% scale, even if the render scale is below 100%."
+    ]
+   },
+   "headline": "9 new things and 5 other changes",
+   "keyChanges": [
+    "Introduce a TAA anti-aliasing option",
+    "Introduce DLSS3 and DLSS4 graphics options for compatible hardware",
+    "Fix the behaviour of the \"Camera Auto Center\" and \"Slope Adjust\" options"
+   ],
+   "sourceIds": [
+    "steam-2668430"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2668430/view/1794102528209890"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-03-17T17:21:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-2668430",
+      "checkedAt": "2026-12-25T13:01:30.466Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-03-17T17:21:47.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2668430",
+      "checkedAt": "2026-12-25T13:01:30.466Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-03-17T17:21:47.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:13:14.806Z"
+  },
+  {
+   "id": "the-legend-of-heroes-trails-through-daybreak-ii-185864@1.1.8",
+   "gameId": "the-legend-of-heroes-trails-through-daybreak-ii-185864",
+   "displayName": "Update 1.1.8",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-03-02T15:33:14.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "we just released an update for Trails through Daybreak II with the following changes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optimize loading time performance by reducing file metadata lookups.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix basketball minigame ball motion FPS dependence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix some specific scripted animations being locked to 30 FPS (sitar player, falling armor).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improve performance in the Marduk Support Shop in the Märchen Garten.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Force black bars during movie playback at aspect ratios where this is required when idle on the title screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Prevent direct shortcut menu actions from triggering while in turn battles or during the drone minigames.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix button prompts when applying Droplets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Offer the choice to have Steam verify the game's integrity when a crash occurs while running with Steam enabled. We've noticed that several reported crashes are caused by corrupted game content, this should make verifying that easier for everyone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Peter \"Durante\" Thoman",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "3 fixes and 9 other changes",
+   "keyChanges": [
+    "Fix basketball minigame ball motion FPS dependence",
+    "Fix some specific scripted animations being locked to 30 FPS (sitar player, falling armor)",
+    "Optimize loading time performance by reducing file metadata lookups"
+   ],
+   "sourceIds": [
+    "steam-2668430"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2668430/view/1792751526109564"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-03-02T15:33:14.000Z",
+      "verification": "official",
+      "sourceId": "steam-2668430",
+      "checkedAt": "2026-12-25T13:01:30.464Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-03-02T15:33:14.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2668430",
+      "checkedAt": "2026-12-25T13:01:30.464Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-03-02T15:33:14.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T15:40:53.769Z"
+  },
+  {
+   "id": "the-legend-of-heroes-trails-through-daybreak-ii-185864@1.1.7",
+   "gameId": "the-legend-of-heroes-trails-through-daybreak-ii-185864",
+   "displayName": "Update 1.1.7",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-02-20T18:04:56.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "we just released another update for Trails through Daybreak II with the following changes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": ": Add Steam Timeline markers when a new BGM track is played, if BGM information is enabled. This e.g. allows you to quickly check the name of a music track that started playing recently.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix a rare potential soft-lock in battle when an enemy interrupts themselves during casting an art with an S-Break.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix mouse scrolling in shop menus with more than 8 party members.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fix mouse menu navigation in exchange menus for all kinds of Sepith.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fix alignment of Camp/Tactics menu for wide aspect ratios.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix dynamic button prompt for scrolling displayed in shop menus.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix handling of cinematic bars when entering the Märchen Garten.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Correctly update Sepith/EP when opening orbment slots with mouse.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Check for direct field shortcuts only when the shortcut menu is closed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Peter \"Durante\" Thoman",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "4 fixes and 6 other changes",
+   "keyChanges": [
+    "Fix handling of cinematic bars when entering the Märchen Garten",
+    "Fix a rare potential soft-lock in battle when an enemy interrupts themselves during casting an art with an S-Break",
+    ": Add Steam Timeline markers when a new BGM track is played, if BGM information is enabled. This e.g. allows you to quickly check the name…"
+   ],
+   "sourceIds": [
+    "steam-2668430"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2668430/view/1792116353200973"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-02-20T18:04:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-2668430",
+      "checkedAt": "2026-12-25T13:01:30.464Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-02-20T18:04:56.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2668430",
+      "checkedAt": "2026-12-25T13:01:30.464Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-02-20T18:04:56.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T15:40:53.769Z"
+  },
+  {
+   "id": "the-legend-of-heroes-trails-through-daybreak-ii-185864@1.1.5",
+   "gameId": "the-legend-of-heroes-trails-through-daybreak-ii-185864",
+   "displayName": "Update 1.1.5",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-02-17T17:53:37.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "we just released an update for Trails through Daybreak II with the following changes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Solve an issue which prevented the creation of game saves on some configurations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Prevent the first auto save and system save of Trails through Daybreak I being written after choosing to load a clear save from that game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some other, less important fixes are still coming up, but we wanted to resolve these issues as quickly as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Peter \"Durante\" Thoman",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "7 changes",
+   "keyChanges": [
+    "Solve an issue which prevented the creation of game saves on some configurations",
+    "Prevent the first auto save and system save of Trails through Daybreak I being written after choosing to load a clear save from that game",
+    "Some other, less important fixes are still coming up, but we wanted to resolve these issues as quickly as possible"
+   ],
+   "sourceIds": [
+    "steam-2668430"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2668430/view/1791580426099845"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-02-17T17:53:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-2668430",
+      "checkedAt": "2026-12-25T13:01:30.463Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-02-17T17:53:37.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2668430",
+      "checkedAt": "2026-12-25T13:01:30.463Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-02-17T17:53:37.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T15:40:53.768Z"
+  },
+  {
+   "id": "the-legend-of-heroes-trails-through-daybreak-ii-185864@1.1.3",
+   "gameId": "the-legend-of-heroes-trails-through-daybreak-ii-185864",
+   "displayName": "Update 1.1.3",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-02-15T17:40:02.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "we just released an update for Trails through Daybreak II with the following changes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Prevent startup crashes on systems with very unusual number formatting locale settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Implement mouse wheel zoom for the camp/costume menu",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "No longer display the BGM information for \"pinch\" battle music every turn when in the pinch state in a command battle and \"Always\" is selected as the BGM information mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix light probes on one specific map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Add a space between item descriptions and counts in the in-game achievements rewards display",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Note: if you previously downloaded the workaround mod for a startup issue which I posted yesterday, make sure to delete it, otherwise your game will not launch after the update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Peter \"Durante\" Thoman",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "1 fix and 8 other changes",
+   "keyChanges": [
+    "Fix light probes on one specific map",
+    "Prevent startup crashes on systems with very unusual number formatting locale settings",
+    "Add a space between item descriptions and counts in the in-game achievements rewards display"
+   ],
+   "sourceIds": [
+    "steam-2668430"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2668430/view/1791580426035637"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-02-15T17:40:02.000Z",
+      "verification": "official",
+      "sourceId": "steam-2668430",
+      "checkedAt": "2026-12-25T13:01:30.462Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-02-15T17:40:02.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2668430",
+      "checkedAt": "2026-12-25T13:01:30.463Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-02-15T17:40:02.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T15:40:53.767Z"
+  }
+ ],
+ "issues": []
+}

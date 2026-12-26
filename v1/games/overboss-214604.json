@@ -1,0 +1,354 @@
+{
+ "game": {
+  "id": "overboss-214604",
+  "igdbId": 214604,
+  "name": "Overboss",
+  "cover": {
+   "imageId": "co66hd",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co66hd.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar1tat",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar1tat.jpg"
+  },
+  "ps5Release": "2024-08-15",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "overboss-214604@1.02",
+   "gameId": "overboss-214604",
+   "displayName": "Update 1.02",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-10-29T10:43:34.000Z",
+   "notes": [
+    {
+     "title": "Overboss 1.02: Clearer turns, clearer scores",
+     "items": [
+      {
+       "text": "Thanks to everyone who kept reporting problems. This update is about readability and getting started. It does not change any game rules.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New",
+     "items": [
+      {
+       "text": "Live scores. Every player's score is always on screen, with a \"Turn X/12\" counter. Hover a score to see where the points come from.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Placement preview. When you hover a square with a tile selected, you see the tile and the points it would score there. Points then fly into your score.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Rules at your fingertips. Hover a tile (in the market or on your map), a token (in the market or in your lair) or a command card to read its rule.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Restart turn (solo). Pause menu, then \"Restart turn\", goes back to the start of your turn after a confirmation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Play again at the end of solo and local games, with the same settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Continue on the main menu resumes your latest save.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Final board. The end of the game now shows your final map for a moment before the scoreboard. All players fit on one screen, and the winner gets some confetti.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "First launch. The game now offers the tutorial the first time you play. Each game mode has a short description.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Multiplayer clarity: A banner announces whose turn it is, the market shows who took a pair, a golden ring shows when your boss power can be used, and the computer's choice is shown before it plays.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New main menu and pause menu, and a faster pace between turns.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixed",
+     "items": [
+      {
+       "text": "The Options menu no longer fails to open on ultrawide screens or when your resolution is not in the list.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "On 16:10 screens, including the Steam Deck, the market and the command cards on the sides are no longer cut off.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The default nickname showed \"Player [X\"; it now shows a number.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ranks read \"3rd\" instead of \"3th\", and Japanese ranks are translated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A grey square no longer appears on the score screen, and the version number is hidden during a game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Campaign objective descriptions are easier to read, and the level 3 objective (a square of four Camps) is now detected wherever the square is on the board.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Save files are now stored in your user folder (",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "AppData/LocalLow/BlanketGames/Overboss",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "), written safely, backed up, and recovered automatically if a file is damaged. Your existing saves are picked up automatically.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Under the hood",
+     "items": [
+      {
+       "text": "The game now runs on Unity 6. If something looks off after this update, tell us.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 10,
+    "fixed": 7,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "10 new things, 7 fixes and 2 other changes",
+   "keyChanges": [
+    "Play again at the end of solo and local games, with the same settings",
+    "Live scores. Every player's score is always on screen, with a \"Turn X/12\" counter. Hover a score to see where the points come from",
+    "Placement preview. When you hover a square with a tile selected, you see the tile and the points it would score there. Points then fly into…"
+   ],
+   "sourceIds": [
+    "steam-2109390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2109390/view/1847920302234255"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-29T10:43:34.000Z",
+      "verification": "official",
+      "sourceId": "steam-2109390",
+      "checkedAt": "2026-12-25T12:57:14.610Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-29T10:43:34.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2109390",
+      "checkedAt": "2026-12-25T12:57:14.610Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-29T10:43:34.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:08:02.873Z"
+  },
+  {
+   "id": "overboss-214604@major-2024-11-08",
+   "gameId": "overboss-214604",
+   "displayName": "Update on the game's State - November",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-11-08T14:40:48.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We wanted to give you a quick update on how Overboss is doing right now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Recently, we pushed the 1.01.00 update, addressing most of the game's issues. Thanks to your feedback and reviews, we worked hard to smooth things out and make Overboss a much more enjoyable experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We took extra time with these changes to make sure they’d meet your expectations. After extensive testing and feedback, we’re confident that Overboss is now where it should be. A recent reviewer even said, “Overboss is fixed! Overboss is fixed!!!” — and that gave us the final push to share this news with you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A huge thank you for sticking with us! We know a lot of you were excited to play Overboss on PC, and we’re thrilled to finally bring you the experience we envisioned from the start.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "So, if you’ve been waiting to jump back in, now’s a perfect time to rediscover Overboss!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Wishing you all a wonderful day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "6 changes",
+   "keyChanges": [
+    "So, if you’ve been waiting to jump back in, now’s a perfect time to rediscover Overboss!",
+    "Wishing you all a wonderful day!",
+    "Recently, we pushed the 1.01.00 update, addressing most of the game's issues. Thanks to your feedback and reviews, we worked hard to smooth…"
+   ],
+   "sourceIds": [
+    "steam-2109390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2109390/view/6148070194801631035"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-08T14:40:48.000Z",
+      "verification": "official",
+      "sourceId": "steam-2109390",
+      "checkedAt": "2026-12-25T12:57:14.609Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-08T14:40:48.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2109390",
+      "checkedAt": "2026-12-25T12:57:14.609Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-11-08T14:40:48.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T09:23:46.564Z"
+  }
+ ],
+ "issues": []
+}

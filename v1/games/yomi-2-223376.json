@@ -1,0 +1,3797 @@
+{
+ "game": {
+  "id": "yomi-2-223376",
+  "igdbId": 223376,
+  "name": "Yomi 2",
+  "cover": {
+   "imageId": "co6lhq",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6lhq.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar1xqz",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar1xqz.jpg"
+  },
+  "ps5Release": "2026-05-13",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "yomi-2-223376@post-2026-08-18",
+   "gameId": "yomi-2-223376",
+   "displayName": "August 2026 Patch Notes",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-08-18T15:45:03.000Z",
+   "notes": [
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Gameplay fix: When Vendetta has Frost Web active and gets his orange storm normal attack hit, he can no longer continue this original combo before starting his Frost Web retaliation combo. Instead, the original combo stops there, and Vendetta must start his retaliation combo immediately.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Gameplay fix: When Dragon Midori has the green gem storm active, he now correctly loses 1 meter at end of combat first, then gains 1 meter at end of turn for not playing a super, instead of the other way around.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incoming live-online games sometimes accidentally stomping over Career or Async gamestates, when you get matched in live-online while playing Career or Async.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed \"$P0\" and \"$P1\" sometimes appearing on screen instead of player names, in online games with console players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a rare \"Error: Could not enter the match\" in async online games.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed replays where Midori ends the match in dragon form soft-locking the game on the VS screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Career mode's character select starting your cursor on the wrong character.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "New checkbox option, \"Reduce framerate when unfocused\". Defaults to true.: You can uncheck it if you want the game to continue running at full framerate even when it's in the background, instead of going to 25% framerate to save resources.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 8,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "8 fixes",
+   "keyChanges": [
+    "Fixed a rare \"Error: Could not enter the match\" in async online games",
+    "Fixed replays where Midori ends the match in dragon form soft-locking the game on the VS screen",
+    "Fixed the Career mode's character select starting your cursor on the wrong character"
+   ],
+   "sourceIds": [
+    "steam-2022230"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2022230/view/1840944183789148"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-18T15:45:03.000Z",
+      "verification": "official",
+      "sourceId": "steam-2022230",
+      "checkedAt": "2026-12-25T13:03:44.420Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-18T15:45:03.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2022230",
+      "checkedAt": "2026-12-25T13:03:44.420Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-18T15:45:03.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:57.221Z"
+  },
+  {
+   "id": "yomi-2-223376@post-2025-07-15",
+   "gameId": "yomi-2-223376",
+   "displayName": "July 14th Yomi 2 Patch Notes",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-07-15T18:04:41.000Z",
+   "notes": [
+    {
+     "title": "NEW CONTENT",
+     "items": [
+      {
+       "text": "Asynchronous online games are here!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "In an async game, you don't need to be online at the same time as your opponent. Instead, you can make your move whenever you're ready, then go offline and your opponent has up to 72 hours to make their move, and so on. Like play-by-mail games, async games give you the flexibility of playing multiple games in parallel, at your own pace, without needing to schedule things as tightly as for a live online game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "If you happen to both be online at the same time, of course, the moves can happen much quicker, as in a live online game! The game handles both cases seamlessly, so play as slow or as fast as you like. The server will send you notification emails to let you know when it's your turn to play, unless you disable those.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Async online games share the same ranking system as live online games, but have their own matchmaking queue. And in the same way as for live online games, you can directly send async friend match challenges, which won't count for ranking.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "—Memory optimization: The game now requires less overall RAM than before, and starts up faster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—A new on-screen button in most menu screens lets you respond to online requests right away, even after the notification itself disappears from the screen. (During gameplay, it's still in the pause menu rather than on-screen.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—The sequence of events for Troq's Giant Growth is now clearer, as the opponent gains the edge visually immediately after the openers get revealed, before the combat animations occur.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "—Eight-Point Counter (Midori Z) now actually stays Ongoing while its honor stance effect is active, instead of getting immediately discarded.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Bare Your Soul no longer accidentally leaks information to the opponent if they look at their deck while you're moving their cards to the top or bottom of the deck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed the Combo Practice dummy accidentally winning against the player, when set to \"always lose\", if the player has Troq's Giant Growth active (which gives the edge to the dummy).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed an annoying visual glitch where when playing with the mouse, the main phase buttons would sometimes incorrectly appear in a \"mouse-overed big\" scale despite not being moused over.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "—Fixed spectators incorrectly getting increased \"time played with this character\" in their profile for the watched player's character, after they choose the pause menu button \"Stop Watching\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed a few Alecto tweets that only make sense to trigger while at Golf Dragons, but that could still trigger while at Iron Claw Club. They're now restricted to trigger at Golf Dragons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--------------------------------------------------------------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 7,
+    "fixed": 6,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "7 new things and 6 fixes",
+   "keyChanges": [
+    "Asynchronous online games are here!",
+    "Memory optimization: The game now requires less overall RAM than before, and starts up faster",
+    "The sequence of events for Troq's Giant Growth is now clearer, as the opponent gains the edge visually immediately after the openers get…"
+   ],
+   "sourceIds": [
+    "steam-2022230"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2022230/view/1805065414372858"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-15T18:04:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-2022230",
+      "checkedAt": "2026-12-25T13:03:44.419Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:57.220Z"
+  },
+  {
+   "id": "yomi-2-223376@post-2025-03-25",
+   "gameId": "yomi-2-223376",
+   "displayName": "March 24th, 2025 Patch Notes",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-03-25T20:43:12.000Z",
+   "notes": [
+    {
+     "title": "March 24th, 2025 PATCH NOTES",
+     "items": [
+      {
+       "text": "------------------------------------------------------------------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "NEW CONTENT",
+     "items": [
+      {
+       "text": "You can now watch the replay for any player's last online match with a given character. On the leaderboards or on the profile screen, a new button lets you \"Watch latest game\" for that player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The leaderboards rows are character-specific and let you see the latest game played with that character, while the profile screen's \"Watch latest game\" just shows you the latest game overall. (This will only show games played starting today though.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "—In live online games, the first rematch now always alternates who's the first player relative to the first game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—Forfeiting a live online game now lets you rematch, instead of quitting the entire set.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "—Prismatic Shield now correctly avoids the block damage effect from the Lum item Coin.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed the online score screen sometimes not correctly showing the results from the last game in a set.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed Patriot Mirror incorrectly letting Quince use Dodge the Question (Z-bottom dodge) while knocked down.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed Midori's knockdown animation not playing correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed the Patriot Mirror video playing twice when it would hit the opponent, but its damage is negated by Keep Away.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Replays no longer confusingly show timers (including their annoying sounds).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed the discard viewer being accidentally left open over the game over screen if you deal lethal damage with Loyal Pets's 6 damage on knockdown.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—The leaderboards screen UI's \"Watch latest game\" and \"Profile\" keys now work correctly and display correctly in mouse mode.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "—Fixed the \"Click to stop spectating\" yellow box being unclickable in the friends screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—When you get promoted to master leagues, only the character who won the final match gets to continue that win streak. The others' win streaks are reset to 0. (Because the win streak is shared between all characters during student ranks.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Valerie's stat card no longer incorrectly shows a \"final normal\" mark next to her E.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Career mode: Fixed \"Your win record at this location\" to include tournament games played there.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Career mode: Fixed several tweets that never triggered. Mostly those that encourage you to move on to the next location after placing in a tournament.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Career mode: Your Room no longer accidentally uses your *last* tournament placing to describe \"Your best finish was #5 with Lum\". It now actually describes your best placing. (Oops.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Career mode: Tweets from beating opponents for the first time now award slightly more fans overall. (This change does apply retroactively to your existing career.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--------------------------------------------------------------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 15,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "4 new things, 15 fixes and 1 other change",
+   "keyChanges": [
+    "Forfeiting a live online game now lets you rematch, instead of quitting the entire set",
+    "In live online games, the first rematch now always alternates who's the first player relative to the first game",
+    "Prismatic Shield now correctly avoids the block damage effect from the Lum item Coin"
+   ],
+   "sourceIds": [
+    "steam-2022230"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2022230/view/1794830911044020"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-03-25T20:43:12.000Z",
+      "verification": "official",
+      "sourceId": "steam-2022230",
+      "checkedAt": "2026-12-25T13:03:44.418Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:57.218Z"
+  },
+  {
+   "id": "yomi-2-223376@post-2025-03-04",
+   "gameId": "yomi-2-223376",
+   "displayName": "March 4th, 2025 Patch Notes",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-03-04T18:29:06.000Z",
+   "notes": [
+    {
+     "title": "—Fixed a typo on Lum's strategy card (English)",
+     "items": [
+      {
+       "text": "\"whenever you dodge and hit back\" => \"whenever you dodge and *don't* hit back\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed a French text typo for Gwen's Dreadlands Portal: \"block\" => \"dodge\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fix: When Rook has the orange gem storm active and gets his normal attack hit by a faster attack, Rock Armor no longer incorrectly stops his combo. (The orange gem storm is the stronger effect, letting Rook continue the combo to other normal attacks).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed visual card mods, like green speed changes from having the edge, sometimes persisting for too long.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed the gameplay music not playing when you get an online match with the \" Mute menu music\" option checked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--------------------------------------------------------------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 6,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "6 fixes",
+   "keyChanges": [
+    "\"whenever you dodge and hit back\" => \"whenever you dodge and *don't* hit back\"",
+    "Fixed visual card mods, like green speed changes from having the edge, sometimes persisting for too long",
+    "Fixed a French text typo for Gwen's Dreadlands Portal: \"block\" => \"dodge\""
+   ],
+   "sourceIds": [
+    "steam-2022230"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2022230/view/1792751526180439"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-03-04T18:29:06.000Z",
+      "verification": "official",
+      "sourceId": "steam-2022230",
+      "checkedAt": "2026-12-25T13:03:44.417Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:57.217Z"
+  },
+  {
+   "id": "yomi-2-223376@post-2025-01-09",
+   "gameId": "yomi-2-223376",
+   "displayName": "January 8th, 2025 Patch Notes",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-01-09T18:39:21.000Z",
+   "notes": [
+    {
+     "title": "January 8th, 2025 PATCH NOTES",
+     "items": [
+      {
+       "text": "------------------------------------------------------------------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Content",
+     "items": [
+      {
+       "text": "Match timers for online games. When a match uses timers, each player has an on-screen meter of 3 bars of time. The timer depletes if it's your turn to act, and when it reaches zero, the game automatically plays a timeout move for you, which is usually \"Done\" or playing the leftmost hand card.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "\"Live Online\" matches (from the matchmaking queue) now use slow timers. Online friend matches default to not using timers, but you can now choose to use them anyway, setting them to Slow, Normal, or Fast speeds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Some details",
+     "items": [
+      {
+       "text": "—You start at a full 3 bars and can never gain more than that.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "—When you start your main phase, you gain +1 time bar.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "—When the opponent starts their main phase, you gain +0.5 time bar.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "—Whenever you play a meaningful move and you're still the active player afterwards, you gain a small +2s.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "—Whenever you gain any timer, you always fill up to at least a minimum of 5s.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "—The gem select screen now shows tooltips for the gem cards when you mouse over them, or when you zoom them. (Ex: Unsafe on block, knockdown, armored...)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "—QoL: Persephone's Dominance \"fetch 4 cards\" is now aware of your hand limit, so if you can only fetch 2 cards before hitting the hand limit, the UI will now say that you can fetch 2 more cards, rather than 4 (and so on).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—QoL: When against River's stances, Bleeding Wounds no longer shows a popup claiming that \"Bleeding Wounds: Nether Orb discards \", since Finesse stance cards cannot be discarded.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "(The Finesse card already correctly returned to hand, but it's less confusing to skip the entire Bleeding Wounds popup in this situation.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—Flash Heal (Gloria Z) now triggers to return to hand before Invigorating Winds (white gem storm) triggers drawing 2 cards, rather than after.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "(They both trigger \"at the end of combat\", but doing it in this order avoids the bad feeling of ever having Flash Heal fail to return to hand because of the hand limit.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—When Alternative Facts (Quince ability) fetches more cards than the player has space for in their hand (during Patriot Mirror), the player can now choose which cards to fetch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—When Grappling Mastery (Midori ability) fetches more throw cards than the player has space for in their hand, the player can now choose which cards to fetch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—Improved the computer performance of the AI. This especially improves Gwen's AI performance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—Gwen AI improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "—Fix: Mistress's Command can now correctly control the Tyrant Crusher on-hit effect phase. Not that this will ever happen on purpose to any human playing this game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed Final Authority's discard condition when it's a foreign ability during Ability Mismatch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fix: Research & Development no longer puts itself on top of the deck if it's no longer in discard at that point.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fix: Yagami Counter now correctly deals damage, even when it's used when Keep Away or Invisible (from Surprise Gift) is active.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—In Slugger's Delight and Guard Staredown, which have \"If you open with and don't get hit, draw a card\", you now get to draw the card before playing your combo cards, rather than only draw it at the end of combat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed several cases where an effect icon that counts down over a number of turns (ex: Deathstrike Dragon or Fireworks) could temporarily get visually duplicated, especially when playing against the AI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Prohibition no longer incorrectly goes to the Ongoing zone for one turn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Its effect also no longer stays pending indefinitely when it's affecting River in Finesse or Hyper Finesse stances. (Instead the effect fizzles and does nothing.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Midori's Dragon Form transformation now happens before Invigorating Winds (white gem storm) draws 2 cards at the end of combat. (Dragon Form doesn't say to wait before transforming.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—When Geiger uses Echoes of the past to draw cards from powering up, the powerup pair now gets discarded before Geiger draws cards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Gem storm particles no longer intermittently appear over the discard overlay. (It looked glitchy.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed Ability Mismatch foreign ability cards showing the incorrect card art.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed Chains of Ice (Gwen Z)'s hit reaction and sound being accidentally delayed by 5 entire seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed the Event Hall tournament Ability Mismatch sometimes giving you a duplicate of your existing ability when you choose Random as your character.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Career fix: Don't show the \"View Quests\" pause button when playing at the Event Hall, which does not have any quests.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fix: In Gem Bonanza, when Orange burst replenishes the extra gem storm, it now visually replenishes right away instead of only doing so at the end of the whole animation sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Don't show \"Knocked down: Lose the edge\" when you lose your own edge by knocking down the opponent. (It's confusing because you're getting something better than the edge that way.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed the known-hand-cards failing to remember when you use Phase Out to fetch another copy of Phase Out, and other similar situations where you fetch cards during combat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Visual fix: When you take an extra hit while knocked down (ex: Slots of Fun summons Coin), then instead of awkwardly standing up to play the get-hit animation, your knocked down character now flashes red to take that hit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—When Gwen plays Desperation and gets her life reduced below 0 during that combat, the life counter will now properly show negative values right away, instead of briefly showing 0.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Added hit effects to Rushing River's goldfish.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Don't show cards in a \"penalized\" red highlight when they can only be played as pumpers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "(Ex: Bursts are red-highlighted after a dodge because they can't trigger their effect, but they are no longer red-highlighted when you can discard them to pump another card.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—The first Shadow Plague log icon now correctly appears after the first turn's turn start log icon, instead of before.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—When Phase Out hits Argagarg and causes his Poison to get discarded, the \"Phase Out hits back for 8 damage\" message now appears first, and the \"Poison ends after getting hit\" message appears second, rather than the opposite.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—The replay controls for \"slower\" and \"faster\" buttons now look like the actual ▸▸ double-triangle fast-forward symbol, instead of a >> double chevron.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Improved the visuals of one of the Chinese fonts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Several localization fixes for text in the replays screen, and for \"Fans\" on career mode screens.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed German typo for Bag of Tricks (\"abund\" => \"ab und\").",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--------------------------------------------------------------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We also want to shoutout our Gamefound campaign for the physical version of Yomi 2. It’s a high quality tabletop production of the same card game you’ve been playing on Steam and EGS! Head over to our page and “Follow” to be eligible for a free gift once the campaign starts!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 11,
+    "fixed": 30,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "11 new things, 30 fixes and 6 other changes",
+   "keyChanges": [
+    "Improved the computer performance of the AI. This especially improves Gwen's AI performance",
+    "\"Live Online\" matches (from the matchmaking queue) now use slow timers. Online friend matches default to not using timers, but you can now…",
+    "Flash Heal (Gloria Z) now triggers to return to hand before Invigorating Winds (white gem storm) triggers drawing 2 cards, rather than after"
+   ],
+   "sourceIds": [
+    "steam-2022230"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2022230/view/1788311419023235"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-01-09T18:39:21.000Z",
+      "verification": "official",
+      "sourceId": "steam-2022230",
+      "checkedAt": "2026-12-25T13:03:44.416Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:57.216Z"
+  },
+  {
+   "id": "yomi-2-223376@post-2024-11-01",
+   "gameId": "yomi-2-223376",
+   "displayName": "November 1st, 2024 Patch Notes",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-11-01T22:34:01.000Z",
+   "notes": [
+    {
+     "title": "November 1st, 2024 PATCH NOTES",
+     "items": [
+      {
+       "text": "------------------------------------------------------------------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Content",
+     "items": [
+      {
+       "text": "—The last four career locations are now available, along with their related quests, tournaments, and wacky rulesets in the Event Hall:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Iron Claw Club, along with the Event Hall rulesets Knockdown Brutality, Yagami's Exhibition, and Dark Tryst",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Drummond Towers, along with the Event Hall ruleset Money Match",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Yomi World East, along with the Event Hall ruleset Yomi Counter Challenge",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Yomi World West, along with the Event Hall ruleset Gem Bonanza",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—Added sounds for Menelker and Dragon Midori's moves.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Changes",
+     "items": [
+      {
+       "text": "—Gloria's Flash Heal (Z) damage 9 -> 6.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "—New \"Versus screen\", shown right before matches (for a few seconds) in single match vs CPU, in career mode, and in live online games. It also appears when we restore a career game that's in the middle of a match, to remind you of what you were doing. (You can press a button to dismiss it faster if you want.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—During the second step of power up, the pair that's on the table is no longer considered to be known-hand-cards, for purposes of the known-hand-cards display.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "(For instance, while the opponent is powering up a pair of throws, you could still see those throws in the opponent's known-hand-cards, even though they were no longer in the opponent's hand, which could be confusing.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—In the career tournament bracket screen, you can now hold any button to speed up the bracket animations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—In the career tournament bracket screen, you can now pan around the larger brackets with the gamepad's right stick or by dragging the brackets around with the mouse.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "—Career: You can now \"like\" and \"repost\" the feed messages by clicking on the relevant icons or by pressing the Accept or Done buttons on gamepad. This lights up the related icon and adds one to the count.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "(It doesn't have any other \"real\" effect, it's just for fun.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—Career: When an incoming message makes you gain new fans, there is now a new animation where particles fly from that message to the fans counter, showing your number of fans grow \"in real time\" instead of instantly and silently.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—Clarified the Neutral Grounds quest \"Perform 5 super moves\" to \"Perform 5 super moves (and see their animation)\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—Improved CPU performance of gameplay and AI code by about 44%. This should especially improve performance when playing against the AI, which can sometimes take a moment to choose its move.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—Merely mousing over the main phase's button will no longer hide your hand cards and show the gem storm card instead. Actually clicking the button will do that.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "(This doesn't change gamepad/keyboard mode play, where focusing the button will still show the gem storm card. Only mouse mode is affected by this change.)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "—The game now remembers your last character and gem selections for Single Match vs CPU, Combo Practice, and Pass and Play modes, instead of always defaulting to Red Grave and Blue Jaina. It also remembers your last chosen difficulty for Single Match vs CPU.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—The gem select screen now has a button help to let you know you can zoom the gem cards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—Friend requests and challenges now stay on screen longer before disappearing (3s => 6s).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—Gem storm cards now say \"Red * Storm\" instead of \"Red * Gem\" at the top.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "—Fixed River's Riposting Flourish (Hyper Finesse 5-dodge) incorrectly knocking down Quince's Dodge the Question (bottom side of Z, during Two Truths or Patriot Mirror).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fix: Coin will now correctly trigger its damage when it's spawned by a special block that hit the opponent during the Wild Night ruleset.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Midori's Dragon Form super now always plays its super animation, even if it doesn't hit the opponent.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "It also always counts for the career mode quest \"Perform 5 super moves (and see their animation)\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "—The Prismatic Shield card now explicitly mentions",
+     "items": [
+      {
+       "text": "\"(Rushdown characters can punish blocked unsafe moves with a full combo.)\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "—Fixed crash when you select \"Random gem\" at the start of the fifth tutorial section.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed notifications from sending a friend match challenge not appearing at the correct time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fix: You can now correctly mouse-click on friend alerts while you're in the Friends screen.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "—Fixed especially long card tooltips (ex: Zane Y in Russian) overflowing the bottom of the screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed Russian player names not appearing correctly in-game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—AI improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--------------------------------------------------------------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We also want to shoutout our Gamefound campaign for the physical version of Yomi 2. It’s a high quality tabletop production of the same card game you’ve been playing on Steam and EGS! Head over to our page and “Follow” to be eligible for a free gift once the campaign starts!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 20,
+    "fixed": 8,
+    "balance": 1,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "20 new things, 1 balance change, 8 fixes and 4 other changes",
+   "keyChanges": [
+    "Drummond Towers, along with the Event Hall ruleset Money Match",
+    "Yomi World East, along with the Event Hall ruleset Yomi Counter Challenge",
+    "Yomi World West, along with the Event Hall ruleset Gem Bonanza"
+   ],
+   "sourceIds": [
+    "steam-2022230"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2022230/view/6146943657173947327"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-01T22:34:01.000Z",
+      "verification": "official",
+      "sourceId": "steam-2022230",
+      "checkedAt": "2026-12-25T13:03:44.415Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:57.214Z"
+  },
+  {
+   "id": "yomi-2-223376@post-2024-09-21",
+   "gameId": "yomi-2-223376",
+   "displayName": "September 20th, 2024 Patch Notes",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-09-21T03:05:11.000Z",
+   "notes": [
+    {
+     "title": "September 20th, 2024 PATCH NOTES",
+     "items": [
+      {
+       "text": "------------------------------------------------------------------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "NEW CONTENT",
+     "items": [
+      {
+       "text": "—Zane, the Blood Guard Anarchist is now available to play.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—Gloria, the Hopeful Healer is now available to play.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—Gwen, the Doomed Wanderer is now available to play.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—Quince, the Flagstone Chief Magistrate is now available to play.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "This means all 20 characters are now available to play! (Plus 2 more in the Renegades Expansion.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—The game is now playable in German and Spanish.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "(The Spanish \"tweets\" for career mode are still incomplete though, but we're working on it.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "—Bag of Tricks (Ability) has an additional effect",
+     "items": [
+      {
+       "text": "\"If you then have 4 or fewer cards, draw 4 cards.\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Green gem",
+     "items": [
+      {
+       "text": "—Crashing Rhino (Gem special move): \"Armored.\" -> \"Armored if you're not knocked down.\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "—Breath of the Wild (Gem storm)",
+     "items": [
+      {
+       "text": "Old: When you play a super, it costs no meter and instead GIVES you 1 meter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New: Your supers are free. Gain 1 meter each turn that you DON'T play a super.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Black gem",
+     "items": [
+      {
+       "text": "—Shadow Tentacles (gem storm) no longer triggers on block damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "OLD",
+     "items": [
+      {
+       "text": "If your high and low blocks are in your discard pile, then this gets:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ongoing: Your moves do +3 damage each.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Discard this from play: When you take 10 or more damage in a turn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "NEW",
+     "items": [
+      {
+       "text": "Ongoing: Your moves do +3 damage / +3 block damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Whenever you open with an attack, the opponent gets the edge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Discard this from play: When you take 10 or more damage in a turn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Onimaru",
+     "items": [
+      {
+       "text": "—The E attack no longer gives the edge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "—During the green gem storm, the Martial Law super now only gets the level 2 or 3 effect if Onimaru actually had level 2 or 3, respectively (even though the super is free during green storm).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bal-Bas-Beta",
+     "items": [
+      {
+       "text": "—Junkshot (X) is now Can't Combo, rather than Starter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "—It no longer returns to BBB's hand if Keep Away prevented damage that turn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Persephone",
+     "items": [
+      {
+       "text": "—On Your Knees (Super 2) is now unsafe on block.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "—New sound and visual effect for healing life.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—New sound for triggering Persephone's Dominance (innate).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "—During the green gem storm, Martial Law (Onimaru Super1) no longer incorrectly drains all meter when played after a dodge or as an unsafe-on-block punish.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Healing Potion is no longer legal to play when you have no blocks in hand.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "(Doing this would just discard Healing Potion for no benefit.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Lum's Bamboo now correctly gets discarded when either player is hit by something else than direct moves, like Bubble Shield or Firestorm.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Acrobatics (Vendetta Y dodge) can no longer incorrectly be played when dodges are disabled by Rainbow Disc (Valerie Super 2).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Intimidating Roar (Dragon Midori Ability) can no longer force a River stance card to the top of her deck. It also no longer voids River's known-hand-cards if used while she's in a stance. (Because stance cards are immune to getting discarded.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—The known-hand-cards now correctly track the situation when Midori is the victim of Intimidating Roar (which temporarily wipes his known-hand-cards until he draws a card), then transforms to Dragon Form before drawing a card.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed main phase buttons overlapping when your character has a fifth main phase button (like Bal-Bas-Beta) in some languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed a possible AI hang during the AI's Mistress's Command.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed crash when Blue Gwen applies both Prohibition and a throw or Chains of Ice effect at the same time to skip the opponent's main phase.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed a bad layout for the big known-hand-cards when none of the hand cards are known (i.e. when they're all shown face down).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Possible fix for the \"ghost character\" character select glitch, where the animated character in center screen displays with glitchy textures from the background image.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fix for friend match going into a bad flow (incorrectly showing the ruleset select screen) when you go into rematch character select, then press Back.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—If you played the game before we added the \"Known Hand Cards\" remappable button, we now map that button to its defaults (R3 on gamepad, Q on keyboard) rather than leave it unassigned.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "—Fixed button configs not being saved correctly when using Steam Input.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "—The game no longer shows a \"Random\" button help (that does nothing when clicked) in the gem reference screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—On MacOS, opening the Steam overlay (Shift-Tab) should now actually work.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "—When either Master Volume or Effects Volume are set to 0, super videos now don't play any sound at all, instead of incorrectly playing some very quiet sound.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Text fixes",
+     "items": [
+      {
+       "text": "—Updated several character stat cards that were out of date.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Added some text explaining the definition of a \"hit\" to the third page of Quick Rules.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—River's stances now mentions that while in a stance, you can't interact with your regular hand cards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed the career location screen's infopane about the tournament not correctly showing the location name.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed \"~~Final Authority~~\" briefly showing up when someone plays Final Authority.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—The gem select screen now correctly shows the blue burst's three lines of text",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—The friends screen no longer occasionally drops some mouse input when displayed over the gameplay pause menu.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "—The friends screen tabs now correctly get auto-placed and auto-sized according to the size of their localized text",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Gwen throws now show their ability text in a bottom secondary gray stripe, rather than in a generic white ability box.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "------------------------------------------------------------------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We’re always working on new features for Yomi 2. Thanks for being a fan of our games.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 13,
+    "fixed": 25,
+    "balance": 0,
+    "other": 13,
+    "ps5": 0,
+    "topNew": [
+     "—Zane, the Blood Guard Anarchist is now available to play.",
+     "—Gloria, the Hopeful Healer is now available to play.",
+     "—Gwen, the Doomed Wanderer is now available to play."
+    ]
+   },
+   "headline": "13 new things, 25 fixes and 13 other changes",
+   "keyChanges": [
+    "Zane, the Blood Guard Anarchist is now available to play",
+    "Gloria, the Hopeful Healer is now available to play",
+    "Gwen, the Doomed Wanderer is now available to play"
+   ],
+   "sourceIds": [
+    "steam-2022230"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2022230/view/6341720536508414684"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-09-21T03:05:11.000Z",
+      "verification": "official",
+      "sourceId": "steam-2022230",
+      "checkedAt": "2026-12-25T13:03:44.414Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:57.212Z"
+  },
+  {
+   "id": "yomi-2-223376@post-2024-07-26",
+   "gameId": "yomi-2-223376",
+   "displayName": "July 26th, 2024 Patch Notes",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-07-26T23:33:42.000Z",
+   "notes": [
+    {
+     "title": "July 26th, 2024 PATCH NOTES",
+     "items": [
+      {
+       "text": "------------------------------------------------------------------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "NEW CONTENT",
+     "items": [
+      {
+       "text": "—Vendetta, the Undead Assassin, is now available to play. Vendetta often does pokes of single hits or small combos, hiding behind the safety of his speed, Acrobatics, and Frost Web, while biding his time to land a super to close out the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—Persephone, the Nox Oracle, is now available to play. Her ability to control the opponent can be brutal when she gets fully set up. She gets a big bonus from knocking down opponents and keeping them down.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—New career location: Matrix Future Cube. (There are now four different venues to conquer in Career Mode.) In this futuristic mega casino, you'll find yourself in the middle of a turf war amongst various colorful AI characters. Try to finish the quests, unlock the venue's tournament, and win it in order to unlock the Hyperspace Portal tournament at the city's Event Hall.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—New Event Hall tournament ruleset: Hyperspace Portal: All starters and enders are linkers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Changes",
+     "items": [
+      {
+       "text": "—Research and Development (Geiger ability) now allows you to Exchange cards one more time, on top of its existing ability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "—Changed Growth Surge (Green gem special)",
+     "items": [
+      {
+       "text": "OLD: This turn, your openers deal +8 damage on hit and your opponent's openers deal -8 damage on hit to a minimum of 1.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "NEW: Fetch a super from your discard pile. This turn, your first hit deals +8 damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "—Changed Breath of the Wild (Green gem storm)",
+     "items": [
+      {
+       "text": "OLD: Your supers don't cost meter to use.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "NEW: When you play a super, it costs no meter and instead GIVES you 1 meter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "OLD: Choose one",
+     "items": [
+      {
+       "text": "Fetch a super card from your discard pile.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Draw 2 cards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "NEW: Draw 2 cards, then discard a card.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "—Changed Prismatic Shield (Diamond gem special)",
+     "items": [
+      {
+       "text": "OLD: When you block an attack, gain the edge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "NEW: When you block an attack, prevent block damage, gain the edge, ignore lockdown, and draw a card.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "—Changed Healing Potion (orange gem ability)",
+     "items": [
+      {
+       "text": "OLD: Discard a block (and this card) to heal 7 life.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "NEW: Discard a block (and this card) to heal 9 life.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "—Changed War Stomp (orange gem special)",
+     "items": [
+      {
+       "text": "OLD: 4 damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "NEW: 5 damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "(Note: Green, blue, and black gems recently saw buffs which put them more in line with pick-rates of other gems, except the green gem still struggled to find a place on most characters. These changes are partly to increase the green gem's power level so it's closer to the rest, but also to adjust its role to be more clearly about gaining supers than the white gem. Meanwhile, the diamond gem's special block has been buffed to put its power level closer to that of the special moves of other gems, and the orange gem's Healing Potion ability is slightly buffed because it was hard to actually use the card at all given its high cost of requiring discarding a block.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "—Added new card tooltips explaining the keywords Disabled and Item.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—The orange gem storm card now shows a tooltip for \"Armored\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—Rainbow Disc (Valerie Super 2) now shows a tooltip for \"Armored\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—Added a VSync option to the options screen. Especially useful for portable devices like the Steam Deck, as a way to reduce battery drain from an overly-high framerate while the game is running.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "—When launching the game for the first time",
+     "items": [
+      {
+       "text": "—The game now defaults to your computer's language, if we support it (for French, Russian, Chinese).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "—It now has a language dropdown, so you can change language without going to the main menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "—It also has some protection against accidentally button-mashing your way through it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "—Quality of life: When the round is effectively already over because one player has reached 0 life, the game:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "—Doesn't ask for a card to fetch for Purple Burst, Phase Out, and similar cards",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "—Doesn't bother showing info badges for Lockdown or Unsafe on block",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "—Doesn't ask to choose which Tyrant Crusher effect to use",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "—Changed Keep Away (Bal-Bas-Beta ability) text for clarity",
+     "items": [
+      {
+       "text": "OLD: Long range.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Prevent all combat damage you'd take (including block damage).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The opponent can't combo or pump.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "NEW: Long range.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "If you would get hit or take block damage, prevent that damage and the opponent can't play more cards this combat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "(Note: the wording consistently handles all cases the same way, so you don't have to worry exactly which type and timing of thing prevented block damage to know what is or isn't legal to play next. Regardless of whether the damage prevention triggered on an opener, or block damage from an unsafe move, or BBB triggering the red gem storm's damage just before openers are resolved, etc, etc, in all cases various kinds of followups from playing extra cards are disallowed, rather than some accidentally allowed and some disallowed.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "—The purple button to cancel your online matchmaking queue status is now correctly mouse-clickable in the character / gem select screen.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "—Fix for the purple matchmaking box and the yellow spectating box: When you move the mouse while holding down the E key (by default), the little timer circle that shows how long you still need to hold it no longer disappears.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "—When the game log shows a combat-reveal with a \"hit\" that was reduced to 0 dmg, because it was prevented by Keep Away, then it now says \"DAMAGE PREVENTED\" instead of \"HIT\" and \"GOT HIT\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed a confusing lifebar animation during the combo playback when you take damage from abilities during combat (ex: Firestorm) as well as from combo cards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed the Bare Your Soul UI showing the wrong player's gem icon when showing gem ability cards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed that same UI (target card icons) overflowing the \"(Gem) Ability\" text from the icon in non-English languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed bad text \"[cardname:-Î]\" being shown in infobadges and logs when using items in the Wild Night ruleset.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—When Gimme a Jackpot (Lum ability) deals damage, the hit sounds will now be the same as for the Coin item, instead of incorrectly being those for the last combat card that Lum used.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed a UI crash when a game ends in a time-over draw game (when both players have equal life).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed Inner Focus (white gem ability) crash when it triggers a time out while drawing the final card of the deck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—At the end of the turn, the game now always visually updates any card mods for cards in hand, instead of first waiting for the opponent's play sequence to end.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ex: Attacks and throws showing as speed 10 for knockdown, or speed +3 for the edge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—When you kill with a dodge into super, or an unsafe-on-block punish super, that super's video is no longer accidentally skipped.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Geiger's Research & Development's effect icon tooltip no longer shows a broken text tag.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—The purple gem's Phase Out can once more correctly fetch a card when it dodges an attack and deals 0 damage (because of the opponent's Keep Away or Invisible).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Localization fixes, for things that previously always showed English text instead of the correct localized text:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Career tournament brackets' player handles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—The Quick Rules p3 diagram (A > T, T > B/D, B/D > A)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—The career map markers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—The \"Discard this from play\" text from the cards Argagarg F and Bal-Bas-Beta F",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Several tutorial images",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Several popup messages from friend interactions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "—Several default player names",
+     "items": [
+      {
+       "text": "—\"Player 1\" and \"Player 2\" in Pass and Play",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "—The combo practice dummy's \"Practice Dummy\" name",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "—The generic \"Yomibot\" and \"Yomibot (Hard)\" names",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "—The default Career mode name \"YomiChamp\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "------------------------------------------------------------------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’re always working on new features for Yomi 2. Thanks for being a fan of our games.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 14,
+    "fixed": 20,
+    "balance": 1,
+    "other": 27,
+    "ps5": 0
+   },
+   "headline": "14 new things, 1 balance change, 20 fixes and 27 other changes",
+   "keyChanges": [
+    "New Event Hall tournament ruleset: Hyperspace Portal: All starters and enders are linkers",
+    "NEW: Fetch a super from your discard pile. This turn, your first hit deals +8 damage",
+    "NEW: When you play a super, it costs no meter and instead GIVES you 1 meter"
+   ],
+   "sourceIds": [
+    "steam-2022230"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2022230/view/5963413094353475743"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-26T23:33:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-2022230",
+      "checkedAt": "2026-12-25T13:03:44.412Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:57.210Z"
+  },
+  {
+   "id": "yomi-2-223376@post-2024-06-12",
+   "gameId": "yomi-2-223376",
+   "displayName": "June 12th, 2024 Patch Notes",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-06-12T21:29:47.000Z",
+   "notes": [
+    {
+     "title": "June 12th, 2024 PATCH NOTES",
+     "items": [
+      {
+       "text": "------------------------------------------------------------------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "NEW CHARACTER",
+     "items": [
+      {
+       "text": "—Bal-Bas-Beta, also known as BBB, is now available to play. He's a robot who uses keep-away tactics and is extremely strong when at long-range, but he does have one super move that he can use when close.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "MORE LANGUAGES",
+     "items": [
+      {
+       "text": "—In addition to English, the game now fully supports Chinese, French, and Russian",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "—Master volume slider now mutes music/sounds at zero volume.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—The backspace and arrow keyboard key icons are no longer displayed too low in the button help.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "—Fixed bad combat-reveal animation (missing reveal of the opponent's card, missing all on-openers-revealed UI animations) when an on-openers-revealed effect causes the combat to end prematurely. (Surprise Gift, Keep Away.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed a bad Career mode tweet trigger for winning or losing against bacon&eggs at specific locations, which could trigger the wrong win/loss tweet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Grappling Mastery (Midori Ability) is no longer legal to play when Midori has no throw cards in discard. (Because then it would do nothing.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed crash when choosing random select in online friend matches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed Lum's Gimme a Jackpot ability so that it actually reveals the hand cards shown in the game log to the opponent.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—When Bigby's Jail super kills the opponent as an opener, the game no longer plays the Jail super movie twice.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—When a super dodge or super block kills the opponent, the game no longer shows its movie twice.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fix to known-hand-cards: When you exchange to fetch a second known copy of a given card, your known-hand-cards will now show two of that card, not just one.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—When Lum's item card Coin comes from a move whose hit was prevented (it dealt no damage because of Invisible, for instance), then that Coin will no longer incorrectly deal 6 damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—When Onimaru has the green gem storm active, his Martial Law super is now always considered to be level 3, and using it no longer drains his meter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—Fixed some gamelog events such as \"Hand Limit: Can't return Low Block\" occasionally losing their text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "—River's stat/strategy card now correctly says that Bladestorm goes to Finesse stance, not to Hyper Finesse stance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "UI Improvements",
+     "items": [
+      {
+       "text": "—The AI is better able to value dealing lethal block damage, and lethal damage mixups in general.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "—AI River expects attacks much more often while in Finesse Stance, and thus no longer mashes Counter Lunge (Finesse 4) quite as often",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "------------------------------------------------------------------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We’re always working on new features for Yomi 2. We hope you had a fantastic holiday season and hope to bring you more Yomi 2 news throughout the year.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 13,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "5 new things, 13 fixes and 2 other changes",
+   "keyChanges": [
+    "The AI is better able to value dealing lethal block damage, and lethal damage mixups in general",
+    "Bal-Bas-Beta, also known as BBB, is now available to play. He's a robot who uses keep-away tactics and is extremely strong when at…",
+    "AI River expects attacks much more often while in Finesse Stance, and thus no longer mashes Counter Lunge (Finesse 4) quite as often"
+   ],
+   "sourceIds": [
+    "steam-2022230"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2022230/view/5747236506607970670"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-12T21:29:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-2022230",
+      "checkedAt": "2026-12-25T13:03:44.411Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:57.208Z"
+  },
+  {
+   "id": "yomi-2-223376@post-2024-01-07",
+   "gameId": "yomi-2-223376",
+   "displayName": "January 6th, 2024 Patch Notes",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-01-07T03:48:19.000Z",
+   "notes": [
+    {
+     "title": "January 6th, 2024 PATCH NOTES",
+     "items": [
+      {
+       "text": "------------------------------------------------------------------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Feature",
+     "items": [
+      {
+       "text": "There's now a visual game log which is very helpful in looking up what exactly just happened at any moment. You can access the log by pressing the Triangle button if you're using a PlayStation controller or mouse clicking on the small log button at the top if you're using a mouse. The visual log then opens and you can scroll through all the events of each turn and see all the interactions and effects that happened. This is a very complete implementation that's packed with info and visuals to help you understand what's happening.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new",
+       "platforms": [
+        "ps5",
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Game Speed Changes",
+     "items": [
+      {
+       "text": "--Many animations that happen throughout at turn have been sped up. For example, your own card exchange animation (as opposed to the opponent's), playing your own ability card (as opposed to the opponent playing one), the display of all \"info badges\" (the blue box with white text saying what just happened), the resolution of block vs block during combat, and more.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--There is a new feature in the game options called \"fast animations\". If you check that, the entire game will play significantly faster overall.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--During a super move, you can now hold the X button (on a PlayStation controller) to speed up the movie. On keyboard, whichever key you have bound to \"accept\" will do it (default is the Enter key) and on a mouse, you can right click to do it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5",
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Balance Changes",
+     "items": [
+      {
+       "text": "--Lum Slots of Fun super, number of items it gives is reduced 4 -> 3.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "--DeGrey Final Arbiter super, combo point cost increased 2 -> 3.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "--DeGrey Tyrant Crusher (Y-special) revised effect. Now it beats ALL strikes of speed 8 or greater, rather than only \"normal and special strikes of speed 8 or greater.\" It is now a \"can't combo\" move rather than a starter, but it gets another boost: when it beats a strike, you can choose to either return the Y card to your hand OR choose to have it deal double damage (including double damage from his innate ability).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "--Menelker: Dragon's Breath super damage reduced from 11+11 -> 11+7.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "UI Improvements",
+     "items": [
+      {
+       "text": "--When Argagarg has two Poisons active at the same time, the game now gives just a single notification about 6 damage rather than two separate ones for 3 damage in order to speed things up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "--In the main phase, when you focus one of the four main buttons (Exchange, Ability, Power Up, and Gem Storm) and it's grayed out, some red text appears that explains why it's grayed out. (This is the same red text that already appeared after you clicked on that button, but now it's visible directly on the main phase, saving you two clicks to figure out what's going on.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "--Fixed a minor visual bug where sometimes an effect that created a status icon (the icons on the far left or right of the screen) would show the card creating that effect travel to a spot below that icon, rather than to the appropriate icon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fixed an AI bug that caused the AI to sometimes choose moves 100% guaranteed to lose the game. AI now avoids these moves on all difficulties, if at all possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fixed a bad game state that occur when Midori plays Prohibition (blue gem ability), then transforms to Dragon Form while Prohibition is still ongoing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--When Lum is knocked down, the \"ZZZ\" text above his head is no longer wrongly reversed on the player 2 side of the screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Removed a stray vertical bar of blue pixels on the left side of the single player menu background.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--In Career Mode, the profile text boxes no longer show overlapping text for players who have 3 lines of profile text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fixed a case where the opponent's powered-up super card would be shown with the wrong card modifications. For example, the opponent knocks you down, then a combat passes where knockdown ends, then the opponent powers up and the super card returned to their hand would wrongly show speed changes as if knockdown where still in effect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fixed an issue where the \"known cards\" feature would be incorrect after cards were put on top of a deck from Midori's Intimidating Roar, Geiger's Research & Development, and purple gem's Future Sight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fixed issue where setting exclusive fullscreen (as opposed to borderless windowed fullscreen) on a secondary display would only show resolutions whose size fits within the primary display.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "--Fixed a slight visual error when scrolling through cards in the known-cards area. These cards slightly overlap each other on purpose, but which cards were in front or behind would suddenly change as you scrolled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Tooltips (such as the definition of Recurring, Armored, etc.) now appear anytime you zoom a card to be fullscreen. Also, they appear when you scroll through cards in the known cards area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Tooltips now also explain knockdown and the edge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fixed a slight visual issue where sometimes, combo cards and their associated combo point dots would appear on the wooden table slightly too soon. This would briefly show black combo point dots against a dark wooden table, but now they appear correctly, only after the table switches to the light colored wood version.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "------------------------------------------------------------------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We’re always working on new features for Yomi 2. We hope you had a fantastic holiday season and hope to bring you more Yomi 2 news throughout the year.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 14,
+    "balance": 4,
+    "other": 4,
+    "ps5": 2
+   },
+   "headline": "3 new things, 4 balance changes, 14 fixes and 4 other changes",
+   "keyChanges": [
+    "When Argagarg has two Poisons active at the same time, the game now gives just a single notification about 6 damage rather than two…",
+    "Lum Slots of Fun super, number of items it gives is reduced 4 -> 3",
+    "DeGrey Final Arbiter super, combo point cost increased 2 -> 3"
+   ],
+   "sourceIds": [
+    "steam-2022230"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2022230/view/5410576585190492890"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-01-07T03:48:19.000Z",
+      "verification": "official",
+      "sourceId": "steam-2022230",
+      "checkedAt": "2026-12-25T13:03:44.410Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:15:39.601Z"
+  },
+  {
+   "id": "yomi-2-223376@post-2023-10-26",
+   "gameId": "yomi-2-223376",
+   "displayName": "October 25th, 2023 Patch Notes",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-10-26T22:47:47.000Z",
+   "notes": [
+    {
+     "title": "--New card animations happen in several combat-reveal cases",
+     "items": [
+      {
+       "text": "Projectile hits",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Two projectiles negate each other",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Projectile gets blocked",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "High attack hits a low block",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "--Added a mouse-clickable button, for phases like Exchange, Ability, Power Up, and Gem Storm where you can go back one step by pressing the Back button. This lets you play with mouse only, without needing to press the Esc keyboard key to back out from these phases.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "--In many situations, when you try to play something invalid, you now get a small red popup telling you why it didn't work.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "--When you mouse over the character innate icons, the tooltip now tells you that you can click to view the character card. (This is for the mouse only, in gamepad mode the stats card automatically shows when you focus the innate icon, so the new tooltip text doesn't appear in gamepad mode.)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "--When using a 16:10 aspect ratio (rather than 16:9), the combo icons at the bottom of the screen during the combo playback are positioned better.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "--The mouse-clickable back button in career screens is now easier to see.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "--Two new tiny buttons in the bottom-right corner of the main menu, leading to our Discord chat and Twitter page.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "AI Improvements",
+     "items": [
+      {
+       "text": "--Menelker's AI is now better at avoiding getting hit while his Deathstrike's countdown is close to killing the opponent.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "--When you play as Menelker and land Deathstrike on a bot, the bot is better at trying to survive and delay the countdown.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "--Jaina now wants to fetch back her blocks and disable Recklessness when below 35 life.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "--Bots now correctly understand that they shouldn't waste combo cards that do zero damage during the blue gem's Legal Limit gem storm.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "--The \"circle with X\" close button in the upper right of the deck viewer is now 4K resolution rather than absurdly too low res.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "--Fixed a bug where undo was allowed (but shouldn't be) when Menelker uses special moves during combos. This triggers the Bleeding Wounds innate which causes the opponent to randomly discard, and undoing would give different rolls of that discard and also leaked info.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fixed bad \"\" markup in the friends screen's player dropdown. Now it correctly shows the option in grey text (to show that it's disabled), instead of writing that markup on the screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Updated Menelker's strategy card because it had text that wrongly referred to an old version of his ability card.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Career: Fixed an incorrect priority between Patient Aaron messages, where he could send a message intended for when you lose to him after you win against him, or vice-versa.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--When the AI opponent has to Wild Swing, its intents pie chart now correctly just reflects the remaining deck's composition, instead of showing the default fallback 40/30/20/10 chart.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fixed a crash when viewing the opponent's known hand cards when they're all known, and the opponent's opener is face down on the table.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--When you \"Save and Quit\" between tournament games in an unfinished set, you'll now resume at the correct place rather than wrongly resuming at the start of the first game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We’re always working on new features for Yomi 2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 12,
+    "fixed": 8,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "12 new things and 8 fixes",
+   "keyChanges": [
+    "Two projectiles negate each other",
+    "High attack hits a low block",
+    "Jaina now wants to fetch back her blocks and disable Recklessness when below 35 life"
+   ],
+   "sourceIds": [
+    "steam-2022230"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2022230/view/5229301621577549346"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-10-26T22:47:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-2022230",
+      "checkedAt": "2026-12-25T13:03:44.409Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:15:39.598Z"
+  },
+  {
+   "id": "yomi-2-223376@post-2023-10-12",
+   "gameId": "yomi-2-223376",
+   "displayName": "October 11th Patch Notes",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-10-12T18:53:51.000Z",
+   "notes": [
+    {
+     "title": "October 11th, 2023 PATCH NOTES",
+     "items": [
+      {
+       "text": "------------------------------------------------------------------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "NEW CHARACTER",
+     "items": [
+      {
+       "text": "Menelker is now available to play! He's a brutal fighter and the strongest martial artist in the realm. His Deathstrike super puts a countdown timer on the victim and they die at the end of that countdown no matter how many hit points they have!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Career Mode",
+     "items": [
+      {
+       "text": "Career mode gets a big boost here with better UI for story content, new AI opponents, and new quests, and new unlockable tournaments with special rules.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--A second venue is now open in career mode: Golf Dragons. Lots of new opponents.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--The quest system has been revisited and has better looking UI. Both locations (Lou's Card Shop and Golf Dragons) have this new quest UI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--The social media feed in the game has new UI. Now, the tweets from various AI opponents appear in a less obtrusive way. They appear automatically when the opponents have something to say, they scroll up when needed, they disappear automatically over time. You can still get to a history of these messages (Triangle button on a PlayStation controller) if you miss them. Because the tweets no longer require you to press a button to dismiss them, you can now navigate the various things to do at each venue while the tweets are appearing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "--Fixed a bug that caused too many tweets to appear at once. Before, it was common to have about twice as many tweets appear than were intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--At the Event Hall, you start with the ability to enter 4 different wacky-rules tournaments (that's not new in this patch). Now, you can unlock a 5th and 6th tournament, each with new and different wacky rules, by winning the tournament at Lou's Card Shop and the one at Golf Dragons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--When you place in tournaments at any location other than the Event Hall, you win trophies. When you place at tournaments in the Event Hall, you win medals. You can now see these trophies and medals at the \"Your Room\" location in career mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "UI Improvements",
+     "items": [
+      {
+       "text": "--Added \"Strike\" and \"Projectile\" labels on the third page of Quick Rules, when we first introduce their symbols.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "--Valerie's Rainbow Disc (Super 2) now has a red glow around the card when you try to use it as a non-opener. This is to hint to you that it's a bad idea because you won't get its special effect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "--In Combo Practice mode: You can now drag your hand cards to the discard or deck icons. This lets you quickly discard them or put them at the bottom of the deck. The dragged card shrinks down when you hover over the discard or deck icons, to hint that you can now do that.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "--When you use Undo during a combo, the focus will go to the just-undone combo card (that returned to hand), instead of going to whichever leftmost legal hand card you have.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "--When Arc Shot makes Dragonheart safe on block, the game now announces that after the combat reveal, rather than just before.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "--Clarified the wording on Lum Bomb's icon tooltip. Instead of saying \"You can still play Z or Super #1 without penalty\", the tooltip now says \"This Bomb's owner can still play Z or Super #1 without penalty\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "--Lum's Bomb now correctly allows pumping the opener, even if it stops the rest of the combo.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--When Lum's bomb explodes, it now correctly uses the bomb explosion sound, rather than using a sound from the opponent's opener.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Hand cards no longer vibrate when you place the mouse cursor at the bottom of the game window.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "--After a rematch, the first turn's openers no longer sometimes show up with incorrect green buffs or red nerfs from the past game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--As a spectator, you can no longer drag hand cards to the table to \"play\" them. (This has no real effect on the game being watched, but it was confusing.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--As a spectator, mouse-clicking on the blue button will no longer play the associated sound (since you can't meaningfully click it as a spectator).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "--As a spectator, pressing the Esc key while there's a gameplay-back command possible on screen (ex: Undo during combos, backing out of the Exchange phase) will now bring up the pause menu instead of doing nothing at all. (It would try to play the \"Back\" command, and fail because you're a spectator.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Slightly tweaked the trajectory of the opponent's power-up fetched card, so that it stays fully on screen during its travel towards the hand icon, instead of having its right edge go slightly off-screen during travel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "------------------------------------------------------------------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 7,
+    "fixed": 8,
+    "balance": 0,
+    "other": 7,
+    "ps5": 1
+   },
+   "headline": "7 new things, 8 fixes and 7 other changes",
+   "keyChanges": [
+    "Valerie's Rainbow Disc (Super 2) now has a red glow around the card when you try to use it as a non-opener. This is to hint to you that…",
+    "When you use Undo during a combo, the focus will go to the just-undone combo card (that returned to hand), instead of going to whichever…",
+    "When Arc Shot makes Dragonheart safe on block, the game now announces that after the combat reveal, rather than just before"
+   ],
+   "sourceIds": [
+    "steam-2022230"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2022230/view/6438516944121374108"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-10-12T18:53:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-2022230",
+      "checkedAt": "2026-12-25T13:03:44.408Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:15:39.597Z"
+  },
+  {
+   "id": "yomi-2-223376@post-2023-09-09",
+   "gameId": "yomi-2-223376",
+   "displayName": "September 8th Patch Notes",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-09-09T02:37:11.000Z",
+   "notes": [
+    {
+     "title": "New Feature",
+     "items": [
+      {
+       "text": "You can now watch a friend play Yomi 2 with the spectator feature. From your in-game friends list, you can already click on anyone to challenge them directly. The new thing is you can now \"Watch\" their games, too. More info about this feature:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "--When you click \"Watch\" on a friend, if that friend is currently playing online, you immediately jump into that match from the friend's perspective. You see things as your friend would, except that you can't actually take any gameplay actions. (The pause menu replaces \"Forfeit\", \"Restart with new character\", \"Quit Friend Match\" with \"Stop Watching\".)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "--If the target friend is not currently playing online, you instead go into a pending state, with a yellow box on screen reminding you that you're pending to watch their next online match. This box lets you click it to cancel your pending-to-watch state, or with a controller you can hold the square button to do that too.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "--You will continue watching a friend indefinitely, even after they finish a game and start the next one, until you leave the spectator mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "--Friends that are currently playing online have their friends screen big \"action button\" turn into an eye icon, to watch them. (Instead of the crossed-swords icon, to challenge them.) If you're already watching someone, it turns into a red eye icon, to stop watching them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "--The friends screen now has a Spectators tab, where you can see all friends who are currently watching you. You can kick them from here, which prevents them from watching you for the rest of this play session.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "--Whenever someone is watching you, a tiny yellow box appears in the bottom-right of the screen, showing how many spectators you currently have. Click it to open the friends screen to the spectators page, and see who it is.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "--Lum item cards no longer appear in his discard view. (They still appear in his deck view.) There is no discard pile for the items in this digital version, so this reduces confusion about that.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--When Lum has two active Fireworks, they can now both hit the opponent on the same combat reveal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fixed Geiger's Time Spiral Hurricane card having an extra box that hides the ability text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Lum Fireworks now deals 4 block damage, rather than wrongly dealing 5.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Lum's Gimme A Jackpot, for one-of-each, now correctly gives the edge for 1 turn, rather than 2 turns.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--You can now correctly play a \"Wild\" as the third or fourth card when revealing four-of-a-kind for Lum's Gimme A Jackpot, not just as the first or second card.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--When you play Lum's Bamboo from the Gimme A Jackpot ability, you now correctly gain the edge right away for that turn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Lum's bomb no longer makes his attacks incorrectly win combat against faster attacks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Lum's bomb now actually damages you when you get hit by an attack opener.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--When you dodge into Slots of Fun (Lum Super 1), and you get Coin items from that, these Coins now correctly deal their 6 damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--When Setsuki's Invisible prevents a recurring card from getting hit, that card now correctly returns to hand.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fixed a game freeze in the Knockdown Clash Event Hall tournament, when the opponent applies the +10 damage from knockdowns.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "------------------------------------------------------------------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 7,
+    "fixed": 13,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "7 new things and 13 fixes",
+   "keyChanges": [
+    "You will continue watching a friend indefinitely, even after they finish a game and start the next one, until you leave the spectator mode",
+    "When Lum has two active Fireworks, they can now both hit the opponent on the same combat reveal",
+    "Fixed Geiger's Time Spiral Hurricane card having an extra box that hides the ability text"
+   ],
+   "sourceIds": [
+    "steam-2022230"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2022230/view/5159491482914606798"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-09-09T02:37:11.000Z",
+      "verification": "official",
+      "sourceId": "steam-2022230",
+      "checkedAt": "2026-12-25T13:03:44.407Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:15:39.595Z"
+  },
+  {
+   "id": "yomi-2-223376@post-2023-09-01",
+   "gameId": "yomi-2-223376",
+   "displayName": "September 1st Patch Notes",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-09-01T17:28:00.000Z",
+   "notes": [
+    {
+     "title": "New Character",
+     "items": [
+      {
+       "text": "Lum, the Gambling Panda is now available to play! Some of Lum's moves can summon an item from a separate deck of item cards. Try to get lots of items going to create exciting gameplay!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Minor Card Adjustments",
+     "items": [
+      {
+       "text": "--All dodges now have text with “You may” about the option to punish so that the cards are more clear that the punish is optional.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "--Argagarg Z’s now says “If you get hit” rather than “If this gets hit” for consistency.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "--Midori’s blocks clarify that he doesn’t return them to hand if he used them as an honor throw. Adjusted font size, too.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "--Valerie Rainbow Disc (Super2). Wording changed to “When you open with this and don’t get hit” to be consistent with similar wording on other cards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "--Updated the stat reference cards for Jaina S2 and Geiger S1's recent changes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "--The game no longer asks you to \"rejoin matchmaking queue\" when your opponent disconnects during a friend match.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fixed cards sometimes having blank art at the start of online matches",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fixed Midori sometimes showing blank art cards during his Dragon Form transition",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Implemented a more sensible error message if you search for a YomiTag that doesn't exist.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--When you start a friend match and the opponent disconnects before you've chosen your character, trying to back out of that character select screen will now allow you to leave the aborted match directly, instead of forcing you to choose a character then leave the match from there.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fixed a tutorial soft-lock where the opponent Valerie would refuse to play her move (when she's forced to end a combo in E to teach about the edge, but she lost her E card beforehand).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Sound: In combo practice mode, when opening or closing the R1 quick controls panel at the right side of the screen, the swoosh sounds are now correctly coming from the right channel, rather than from the left channel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Tutorial: During part 4, on the turn where you're forced to knock down with a throw, disallow powering up with a pair of throws. This prevents getting accidentally forced to wild swing two turns in a row. If you try to do it, the throws are highlighted in red, and a red tooltip says \"Normally these are legal to power up with, but let's save them to throw.\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fixed a case where dodges that auto-hit with some damage (Eight-Point Counter, True Power of Storms, Phase Out) would mess up the combo display of the next combat by adding the dodge's own hit again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fix: When you dodge into Dragon Form, or play it to punish an unsafe-on-block attack, you now correctly transform.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Removed all quests from the Event Hall career location. (They weren't supposed to be there.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fix: Jaina's Dragonheart's self-damage no longer help the opponent's black gem storm (Shadow Tentacles) to trigger. (Because the black gem storm says \"If *you* deal at least 10 damage in a turn [...]\".)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Visuals: When opening the big known-hand-cards overlay, the cards now immediately appear at the correct place, rather than appear elsewhere then move for a second towards their correct place.--Updated the red gem storm card text so that the damage taken on block is \"block damage\". (This was already the case rules-wise, so this update is just a visual fix.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Updated the status effect icon for the white gem storm (Invigorating Winds) so that it mentions the updated effect (draw 2 cards, rather than fetch up to 3 combo cards).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--On the gem select screen, if you have the mouse over one of the cards then use the keyboard to zoom (defaults to spacebar, rather than the mouse's right button), you'll now zoom that moused-over card.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "--Gameplay fix: The purple gem storm, Hyper Tempest, no longer lets both players have the edge at the same time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--When a player's deck is empty, we now implicitly reveal that player's entire hand as known-hand-cards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Midori's known-hand-cards now recovers correctly after transforming into dragon form, then back to human form.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--When an ability like Hot Coals deals damage through an animation, we no longer have the victim play their \"get hit\" animation if they are knocked down. (The animation only makes sense if they aren't knocked down.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--When Arc Shot forces the end of the combo, skip the \"Continue combo\" phase, even against Slow Time Spiral. (Since you can't actually continue your combo then.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--When you use Time Spiral Hurricane in a situation where you can't combo afterwards (e.g. after a dodge, as a block punish, or when the combo gets stopped by something like Arc Shot), then you no longer get a message telling you that you can combo into infinite Time Spirals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--You can now see Dragon Midori's cards in the character reference screen. Open Midori's deck, then press the triangle button, as shown on screen, to switch to Dragon's cards (or click on the button help with the mouse).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "--The character select screen now shows characters' starting life.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Minor visual fix. Specials and supers below 10 speed now correctly show the speed watch icon without a ground shadow. (Normals still show the ground shadow.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Gameplay visuals: When you combo into a super move, the victim now plays their \"get hit\" animation at the end of the super move video, rather than hidden underneath the video.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Jaina's Arc Shot ability now plays an impact sound effect when the flame arrow comes down and hits the opponent.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Card mods for cards played on the table now stay fixed at the moment they get played on the table, instead of incorrectly getting updated afterwards. For instance, under Legal Limit, a single Grave throw that's played on the table will no longer claim to deal 3 damage (because Legal Limit caps *future* cards' damage to 3), and a normal attack played after it will no longer claim to deal 0 damage. Instead, the initial throw will claim 7 damage and the normal will claim 3 damage, correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--The career mode's feed history can now be opened by mouse-clicking on the button help in the top-right corner. This used to work, then was broken, now is fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 25,
+    "balance": 5,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 5 balance changes and 25 fixes",
+   "keyChanges": [
+    "Lum, the Gambling Panda is now available to play! Some of Lum's moves can summon an item from a separate deck of item cards. Try to get…",
+    "Argagarg Z’s now says “If you get hit” rather than “If this gets hit” for consistency",
+    "Updated the stat reference cards for Jaina S2 and Geiger S1's recent changes"
+   ],
+   "sourceIds": [
+    "steam-2022230"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2022230/view/5141476355661900566"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-09-01T17:28:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-2022230",
+      "checkedAt": "2026-12-25T13:03:44.406Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:15:39.593Z"
+  },
+  {
+   "id": "yomi-2-223376@post-2023-08-01",
+   "gameId": "yomi-2-223376",
+   "displayName": "July 31st Patch Notes",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-08-01T02:09:10.000Z",
+   "notes": [
+    {
+     "title": "New Feature",
+     "items": [
+      {
+       "text": "Known cards in hand. You can now move to (or mouse over) the hand card icon for the opponent or for yourself to get a popup. For the opponent's hand card icon, you'll see the cards that you know for sure they must have in their hand. For your own hand card icon, you'll see the cards the opponent knows that you have. This feature isn't revealing any new information to anyone, it's just showing what both players should know anyway if everyone is paying attention.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Balance Changes",
+     "items": [
+      {
+       "text": "--Geiger's Time Stop Super changed from 0 combo points and 1 damage to 2 combo points and 10 damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "--Jaina's Dragon's Breath super changed from speed 14 to speed 8.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "--White gem storm's effect changed to \"At the end of each combat, if you hit the opponent, draw 2 cards.\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "--Super moves no longer sometimes cost too much meter in combo practice mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--The input settings' remapping blue box no longer has a big white box to its right for no reason.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--The pause menu's \"Leave Online Queue\" button now uses title case like the rest of the buttons (instead of \"Leave online queue\").",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fixed a recent bug that made the Power Up button light up during your main phase even after you already power up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fixed a crash that could happen when loading Career mode from an older save file.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fixed a game crash when a player has 7+ status effects to display at the same time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Dragon Midori's X (Toxic Breath) is now actually recurring, as it claims to be on its card text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Jaina's Y (Dragonheart) text changed: \"Lose 5 life when you play this\" => \"Take 5 damage when you play Dragonheart\". This damage does count toward the blue gem storm's Legal Limit of 10 damage per turn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Mouse-clicking on the button help in the character select screen now works correctly to switch between Midori and Dragon Midori's stat cards.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "--Fixed an annoying grinding noise when an AI opponent plays an ability card that it just drew on that same turn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--The Future Sight ability card no longer gets stuck on screen when you play it when the deck is empty.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Grave's Wind Summon empowered projectiles (Lightning Cloud and Fireball) now correctly beat Valerie's Rainbow Stroke (Z), which \"Beats level 1 projectiles\". Also adjusted the AI to take Wind Summon's projectile level change into account.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fixed some crashes related to memory usage problems.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fixed an AI bug where the AI's combo plan could accidentally get ignored.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fixed an AI bug with Geiger where the bot would have its Slow Time Spiral blocked, then not understand that it should throw the opponent guaranteed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fixed an AI issue where the AI was so afraid to decline to punish an unsafe-on-block move that it would waste its burst as a punish (where it does only 1 damage with no extra effect).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Fixed an internal crash of the AI system that could cause the AI to hang indefinitely.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Performance Improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Optimized several technical things to speed up draw calls. Though performance was already good, this will help low end computers run with smoother framerate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Greatly improved memory usage. Reduced the amount of RAM the game needs by over 65% (in other words, the game uses only 35% of the RAM it used to use).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Improved load time. Launching the game now happens much more quickly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Loading screen. When launching the game, the brief wait time now has a loading screen rather than a blank screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--Performed deep magic on the the large info cards with each character's stats and strategy info. They now take up 1/10th the disk space, yet appear at 4x the resolution (twice as many pixels wide, twice as many tall) as before.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 22,
+    "balance": 3,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "3 balance changes and 22 fixes",
+   "keyChanges": [
+    "Geiger's Time Stop Super changed from 0 combo points and 1 damage to 2 combo points and 10 damage",
+    "Jaina's Dragon's Breath super changed from speed 14 to speed 8",
+    "White gem storm's effect changed to \"At the end of each combat, if you hit the opponent, draw 2 cards.\""
+   ],
+   "sourceIds": [
+    "steam-2022230"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2022230/view/5124584686262616942"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-08-01T02:09:10.000Z",
+      "verification": "official",
+      "sourceId": "steam-2022230",
+      "checkedAt": "2026-12-25T13:03:44.405Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:15:39.592Z"
+  }
+ ],
+ "issues": []
+}

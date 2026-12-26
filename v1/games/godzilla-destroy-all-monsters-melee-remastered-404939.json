@@ -1,0 +1,543 @@
+{
+ "game": {
+  "id": "godzilla-destroy-all-monsters-melee-remastered-404939",
+  "igdbId": 404939,
+  "name": "Godzilla: Destroy All Monsters Melee Remastered",
+  "cover": {
+   "imageId": "coctec",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coctec.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar6jcc",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar6jcc.jpg"
+  },
+  "ps5Release": "2026-11-03",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "godzilla-destroy-all-monsters-melee-remastered-404939@hotfix-2026-12-23",
+   "gameId": "godzilla-destroy-all-monsters-melee-remastered-404939",
+   "displayName": "Hotfix - December 22, 2026",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-23T00:47:59.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed an issue with rebinding controls for arrow keys",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "1 fix",
+   "keyChanges": [
+    "Fixed an issue with rebinding controls for arrow keys"
+   ],
+   "sourceIds": [
+    "steam-4251460"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4251460/view/1852363463753368"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-23T00:47:59.000Z",
+      "verification": "official",
+      "sourceId": "steam-4251460",
+      "checkedAt": "2026-12-25T12:53:08.315Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-23T00:47:59.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-4251460",
+      "checkedAt": "2026-12-25T12:53:08.315Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-23T00:47:59.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-23T09:24:02.649Z"
+  },
+  {
+   "id": "godzilla-destroy-all-monsters-melee-remastered-404939@major-2026-12-21",
+   "gameId": "godzilla-destroy-all-monsters-melee-remastered-404939",
+   "displayName": "First Major Update - Patch Notes for December 21, 2026",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-21T18:50:36.000Z",
+   "notes": [
+    {
+     "title": "Anguirus",
+     "items": [
+      {
+       "text": "Fixed block interrupt bug, which allowed Anguirus to cancel some attacks at any time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed roll duration to better match other characters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Tap roar no longer hits prone characters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Destoroyah",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Micro-Oxygen Spray now applies damage correctly across multiple targets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Destoroyah kick throw no longer spawns a seeking orb.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Destoroyah jump punch no longer hits prone characters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Destoroyah weapon resistance values fixed. (visual only)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "King Ghidorah",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Gravity Beam damage slightly increased.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Gigan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Jump Punch no longer hits prone characters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Teleport Assault (Teleport Attack while enraged) delayed 8 frames to match original game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Godzilla 2000",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Heavy attack damage values now properly referencing Godzilla 2000's intended numbers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Burning Godzilla beam audio corrected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Jump Tailwhip can no longer hit twice.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Godzilla",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Jump Tailwhip can no longer hit twice.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Jump Kick no longer hits prone opponents. (Jump Punch still does)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Kiryu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hover weapon attack damage increased.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Throw damage types fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mechagodzilla",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cross Attack Beams now target \"any\" height, not \"medium\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mecha-King Ghidorah",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Energy Shield requires 1 energy cell and 1 second of blocking before activation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Energy Shield does not heal explosive or mystic damage types. (Military, mothra airstrike)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Gravity Beam damage slightly increased.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Megalon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adventure Challenge match vs Mecha-King Ghidorah : starting score reduced from 12k to 11k.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Orga",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Paralyzing Goo range, reaction level, and stun duration reduced. (The reduced stun duration matches the \"mash-out\" time from the original game.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Orga grab effective frames slightly reduced.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed bug in Fierce throw damage. (Was much too high!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Rodan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed logic bug in Adventure Gauntlet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 33,
+    "ps5": 0
+   },
+   "headline": "4 fixes and 33 other changes",
+   "keyChanges": [
+    "Fixed block interrupt bug, which allowed Anguirus to cancel some attacks at any time",
+    "Fixed roll duration to better match other characters",
+    "Fixed bug in Fierce throw damage. (Was much too high!)"
+   ],
+   "sourceIds": [
+    "steam-4251460"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4251460/view/1852363463748856"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-21T18:50:36.000Z",
+      "verification": "official",
+      "sourceId": "steam-4251460",
+      "checkedAt": "2026-12-25T12:53:08.314Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-21T18:50:36.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-4251460",
+      "checkedAt": "2026-12-25T12:53:08.314Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-21T18:50:36.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-21T19:24:17.126Z"
+  },
+  {
+   "id": "godzilla-destroy-all-monsters-melee-remastered-404939@hotfix-2026-11-04",
+   "gameId": "godzilla-destroy-all-monsters-melee-remastered-404939",
+   "displayName": "Hotfix - 4 Nov 2026",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-04T20:52:58.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixes an issue where the character roster can become fully locked out when save data is corrupted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixes an issue with Steam using the wrong Audio output device.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "2 fixes",
+   "keyChanges": [
+    "Fixes an issue where the character roster can become fully locked out when save data is corrupted",
+    "Fixes an issue with Steam using the wrong Audio output device"
+   ],
+   "sourceIds": [
+    "steam-4251460"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4251460/view/1848557880480813"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-04T20:52:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-4251460",
+      "checkedAt": "2026-12-25T12:53:08.313Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-04T20:52:58.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-4251460",
+      "checkedAt": "2026-12-25T12:53:08.313Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-04T20:52:58.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T07:23:23.694Z"
+  },
+  {
+   "id": "godzilla-destroy-all-monsters-melee-remastered-404939@hotfix-2026-11-03",
+   "gameId": "godzilla-destroy-all-monsters-melee-remastered-404939",
+   "displayName": "Hotfix - 3 Nov 2026",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-03T21:16:19.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "VSync is now set to 'On' by default.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 change",
+   "keyChanges": [
+    "VSync is now set to 'On' by default"
+   ],
+   "sourceIds": [
+    "steam-4251460"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4251460/view/1847920302253698"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-03T21:16:19.000Z",
+      "verification": "official",
+      "sourceId": "steam-4251460",
+      "checkedAt": "2026-12-25T12:53:08.312Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-03T21:16:19.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-4251460",
+      "checkedAt": "2026-12-25T12:53:08.312Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-03T21:16:19.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T07:23:23.693Z"
+  }
+ ],
+ "issues": []
+}

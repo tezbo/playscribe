@@ -1,0 +1,241 @@
+{
+ "game": {
+  "id": "recycle-bin-battle-259103",
+  "igdbId": 259103,
+  "name": "Recycle Bin Battle",
+  "cover": {
+   "imageId": "co8wy6",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8wy6.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2fic",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2fic.jpg"
+  },
+  "ps5Release": "2025-05-14",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "recycle-bin-battle-259103@major-2026-12-24",
+   "gameId": "recycle-bin-battle-259103",
+   "displayName": "Engine update: Unity 6, new skies, Linux fixes",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-24T17:01:08.000Z",
+   "notes": [
+    {
+     "title": "What's new",
+     "items": [
+      {
+       "text": "New skies with clouds and stars on all 10 themes, and colour grading reworked theme by theme to stay close to the original look.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Clearer video screens: the instructions shown on the cockpit screens now have an outline, and the video dims behind them while they are displayed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Kaiju cannon: its lights now build up with the charge and go out after the shot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Breakout: camera shake is now capped during big combos.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Waste from previous levels is now cleared when a new level starts. It used to stay in the background and pile up, level after level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Linux: the in-game videos have been converted to a format the Linux version can play.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Linux: new minimum requirements",
+     "items": [
+      {
+       "text": "The new engine needs a more recent system: glibc 2.34 or later, for example Ubuntu 22.04, Debian 12, Fedora 35 or newer. On older distributions, the game will no longer start.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Your progress",
+     "items": [
+      {
+       "text": "Your saves, high scores and achievements carry over.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If something doesn't work for you, especially on Linux, please tell us in the Discussions. Thanks for playing!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 1,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "4 new things, 1 fix and 1 other change",
+   "keyChanges": [
+    "Kaiju cannon: its lights now build up with the charge and go out after the shot",
+    "Breakout: camera shake is now capped during big combos",
+    "New skies with clouds and stars on all 10 themes, and colour grading reworked theme by theme to stay close to the original look"
+   ],
+   "sourceIds": [
+    "steam-2470620"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2470620/view/1852363463760179"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-24T17:01:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-2470620",
+      "checkedAt": "2026-12-25T12:58:11.876Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-24T17:01:08.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2470620",
+      "checkedAt": "2026-12-25T12:58:11.876Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-24T17:01:08.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-24T22:57:31.618Z"
+  },
+  {
+   "id": "recycle-bin-battle-259103@1.3.1.1",
+   "gameId": "recycle-bin-battle-259103",
+   "displayName": "Update 1.3.1.1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-05-25T19:22:07.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Music bug fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 change",
+   "sourceIds": [
+    "steam-2470620"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2470620/view/1800357164511795"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-05-25T19:22:07.000Z",
+      "verification": "official",
+      "sourceId": "steam-2470620",
+      "checkedAt": "2026-12-25T12:58:11.875Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-05-25T19:22:07.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2470620",
+      "checkedAt": "2026-12-25T12:58:11.875Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-05-25T19:22:07.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T09:24:37.816Z"
+  }
+ ],
+ "issues": []
+}

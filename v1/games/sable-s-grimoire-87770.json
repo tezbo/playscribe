@@ -1,0 +1,745 @@
+{
+ "game": {
+  "id": "sable-s-grimoire-87770",
+  "igdbId": 87770,
+  "name": "Sable's Grimoire",
+  "cover": {
+   "imageId": "co274w",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co274w.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "arbef",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/arbef.jpg"
+  },
+  "ps5Release": "2021-06-10",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "sable-s-grimoire-87770@1.10.0",
+   "gameId": "sable-s-grimoire-87770",
+   "displayName": "Update 1.10.0",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-03-06T02:46:55.000Z",
+   "notes": [
+    {
+     "title": "Steam",
+     "items": [
+      {
+       "text": "store page updated to reflect requirements of Renpy 8",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "accessibility section added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "added social media links for Bluesky and Mastodon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "General",
+     "items": [
+      {
+       "text": "Renpy updated from 7.5.3 to 8.5.2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Windows 7 and 8 are no longer supported (you can still play on those platforms by opting into the \"win7\" beta)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "several sprite positioning changes to make them fit the screen better",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fixed the window sizing, so it's now possible to resize the game window when playing in windowed mode",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "fixed the behavior of sprites \"flashing\" when back-tracking through dialog",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed the navigation menu items' background",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "changed the buttons and menu headings for the Controls and Options screens to be consistent",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "updated content warning screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "removed a non-working animation on Drakan's route which caused a visual lag",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hira's sprite has been replaced with the new version made for Sable's Grimoire 2. (Comparison at the bottom of this post)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "navigation on several screens has been moved to the top and made larger, so it's more consistent and easier to use on touch screens",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "added a warning when loading a save file from a different computer (this is a new, required behavior of Renpy 8)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Text changes",
+     "items": [
+      {
+       "text": "around 3,000 lines of text have changed or been split. In some cases it's to make dialog clearer, less redundant, or more consistent. In others it's for the sake of fitting text in the textbox better when increasing the font size",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "terminology: magic-imbued objects -> aether-imbued objects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "terminology: magical artifact -> arcane artifact",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "terminology: magical tool -> runic tool",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Settings",
+     "items": [
+      {
+       "text": "the settings screen has been redone, with new settings and different categories",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "settings all have subtext to briefly explain what each setting does",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "new setting: textbox opacity",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "new setting: text size",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "new setting: dyslexic font",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "new setting: high contrast text",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "new setting: UI font scaling",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "removed Save On Quit setting and made it the default behavior",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Demo",
+     "items": [
+      {
+       "text": "updated to match the full game wherever applicable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fixed taskbar icon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Hira sprite comparison. Old on the left, new on the right.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 7,
+    "fixed": 3,
+    "balance": 0,
+    "other": 19,
+    "ps5": 0
+   },
+   "headline": "7 new things, 3 fixes and 19 other changes",
+   "keyChanges": [
+    "added social media links for Bluesky and Mastodon",
+    "new setting: textbox opacity",
+    "new setting: text size"
+   ],
+   "sourceIds": [
+    "steam-717850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/717850/view/1826362059922987"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-06T02:46:55.000Z",
+      "verification": "official",
+      "sourceId": "steam-717850",
+      "checkedAt": "2026-12-25T12:58:43.591Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-06T02:46:55.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-717850",
+      "checkedAt": "2026-12-25T12:58:43.592Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-06T02:46:55.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:09:54.613Z"
+  },
+  {
+   "id": "sable-s-grimoire-87770@1.09.2",
+   "gameId": "sable-s-grimoire-87770",
+   "displayName": "Update 1.09.2",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-07-18T23:38:23.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Version 1.09.2 is a minor update required for Sable's Grimoire to become Steam Deck verified. It adjusts a few things related to controllers, but otherwise doesn't alter the game.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "If you encounter any issues with the new build, please report it either on this announcement or on the bug reporting thread. If that happens, you can switch to the \"oldstable\" beta to run the previous build of this game in the interim.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 change",
+   "keyChanges": [
+    "If you encounter any issues with the new build, please report it either on this announcement or on the bug reporting thread"
+   ],
+   "sourceIds": [
+    "steam-717850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/717850/view/5969041959966375178"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-18T23:38:23.000Z",
+      "verification": "official",
+      "sourceId": "steam-717850",
+      "checkedAt": "2026-12-25T12:58:43.590Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-18T23:38:23.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-717850",
+      "checkedAt": "2026-12-25T12:58:43.591Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-07-18T23:38:23.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T10:23:39.465Z"
+  },
+  {
+   "id": "sable-s-grimoire-87770@1.09.1",
+   "gameId": "sable-s-grimoire-87770",
+   "displayName": "Update 1.09.1",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-03-24T05:24:02.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fix for one of the terminal cast images not showing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed pause button on the music player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "MacOS cloud saves now sync with Windows and Linux",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "2 fixes",
+   "keyChanges": [
+    "Fix for one of the terminal cast images not showing",
+    "Fixed pause button on the music player"
+   ],
+   "sourceIds": [
+    "steam-717850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/717850/view/5143713753731102502"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-03-24T05:24:02.000Z",
+      "verification": "official",
+      "sourceId": "steam-717850",
+      "checkedAt": "2026-12-25T12:58:43.590Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-03-24T05:24:02.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-717850",
+      "checkedAt": "2026-12-25T12:58:43.590Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-03-24T05:24:02.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T10:23:39.464Z"
+  },
+  {
+   "id": "sable-s-grimoire-87770@post-2022-12-31",
+   "gameId": "sable-s-grimoire-87770",
+   "displayName": "Steam deck fix",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-12-31T11:47:05.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hotfix for an issue some Steam Decks have with Renpy games which would cause the game to randomly freeze up for a minute",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 change",
+   "keyChanges": [
+    "Hotfix for an issue some Steam Decks have with Renpy games which would cause the game to randomly freeze up for a minute"
+   ],
+   "sourceIds": [
+    "steam-717850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/717850/view/5000716037474967882"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-12-31T11:47:05.000Z",
+      "verification": "official",
+      "sourceId": "steam-717850",
+      "checkedAt": "2026-12-25T12:58:43.589Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:52:00.658Z"
+  },
+  {
+   "id": "sable-s-grimoire-87770@1.09",
+   "gameId": "sable-s-grimoire-87770",
+   "displayName": "Update 1.09",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-10-02T13:35:38.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "added logo for Sable's Grimoire 2 (shown in the After Story prompt)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "game engine updated to Renpy 7.5.3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "smoother font rendering for bold, italic, and bold italic fonts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fix for credits page link",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "better keyboard/controller navigation on some screens",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Steam-specific updates",
+     "items": [
+      {
+       "text": "the game is now in separate depots for Mac, Windows 32 bit, Windows 64 bit, Linux 32 bit, and Linux 64 bit. This shaves around 100-130MB off the install size.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "implemented cloud saves",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Quick note on consoles",
+     "items": [
+      {
+       "text": "After Story update and Eris's route update are both being released simultaneously",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Switch and Xbox update should be out today, if they aren't already",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "No ETA on the update coming to Playstation. It's in review, but it was hard to get Sable's Grimoire through review the first time around, and Playstation have only gotten more strict since then",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "If you're unable to start the game after updating, please verify the local files.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can do this by right clicking on the game in your Steam library and selecting Properties.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Then go to the Local Files tab and click on Verify Integrity Of Game Files.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you have any problems with Cloud Saves, you can find local backups of the saves on your PC in the following places:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Windows: %APPDATA%/RenPy/SablesGrimoire-1507418173/",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "MacOS: ~/Library/RenPy/SablesGrimoire-1507418173/",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Linux: ~/.renpy/SablesGrimoire-1507418173/",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "You can copy these files, then right click on the game in your Steam library and go to Manage -> Browse Local Files",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Then go into game/saves, and paste the files you want to restore.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you encounter any other problems, please report them on this thread.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can also switch to the oldstable beta for the time being, but please note that saves from the new build won't work on the oldstable build.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 1,
+    "balance": 0,
+    "other": 15,
+    "ps5": 1
+   },
+   "headline": "2 new things, 1 fix and 15 other changes",
+   "keyChanges": [
+    "added logo for Sable's Grimoire 2 (shown in the After Story prompt)",
+    "fix for credits page link",
+    "game engine updated to Renpy 7.5.3"
+   ],
+   "sourceIds": [
+    "steam-717850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/717850/view/4588629064121599006"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-10-02T13:35:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-717850",
+      "checkedAt": "2026-12-25T12:58:43.589Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-10-02T13:35:38.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-717850",
+      "checkedAt": "2026-12-25T12:58:43.589Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-10-02T13:35:38.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:09:54.608Z"
+  }
+ ],
+ "issues": []
+}

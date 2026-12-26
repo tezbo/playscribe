@@ -1,0 +1,1618 @@
+{
+ "game": {
+  "id": "hyperviolent-167750",
+  "igdbId": 167750,
+  "name": "HyperViolent",
+  "cover": {
+   "imageId": "coahmz",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coahmz.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar48gh",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar48gh.jpg"
+  },
+  "ps5Release": "2026-10-29",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "hyperviolent-167750@major-2026-12-10",
+   "gameId": "hyperviolent-167750",
+   "displayName": "HYPERVIOLENT - New Update Available",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-10T02:11:39.000Z",
+   "notes": [
+    {
+     "title": "Full Patch Notes",
+     "items": [
+      {
+       "text": "Improved and extended the game's intro.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Rebuilt the final level and boss encounter, as per user feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Major optimization across maps, enemies, physics, and enemy logic. The game will now hold stable framerates more consistently.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added the PAK-MAXX backpack upgrade, giving players two extra storage rows later in the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added the Portable Biogenesis Device. It now works directly from inventory, allowing the player to continue crafting with plant based compounds for the entire game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved enemy awareness, low-gravity behavior, and the earlier Davolt fight. NPCs are much smarter now, and have roaming behaviour.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reworked the Arc Rifle’s effects. It now stuns enemies and sets them burning with sustained fire.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Decals such as bullet holes and blood stains now affect all environments.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cleaned up inventory and looting. Fixed disappearing items, broken datapad readouts, and menu interactions leaking into gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved controller support across terminals, passwords, maps, inventory, and pause controls. No more mouse style cursor controls on Inventory or Terminals.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added Y-invert for controller",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a shorter opening tutorial and redesigned the PTV control readout.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed broken smoke, fire, electrical, and underwater effects. Corrected missing and misleading translations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed numerous crashes, loading blackouts, save issues, and music carrying into the wrong level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 2,
+    "balance": 1,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "6 new things, 1 balance change, 2 fixes and 4 other changes",
+   "keyChanges": [
+    "Improved and extended the game's intro",
+    "Added the PAK-MAXX backpack upgrade, giving players two extra storage rows later in the game",
+    "Added Y-invert for controller"
+   ],
+   "sourceIds": [
+    "steam-1409200"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1409200/view/1851729137112655"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-10T02:11:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-1409200",
+      "checkedAt": "2026-12-25T12:54:11.516Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-10T02:11:39.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1409200",
+      "checkedAt": "2026-12-25T12:54:11.517Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-10T02:11:39.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-10T04:24:57.103Z"
+  },
+  {
+   "id": "hyperviolent-167750@1.0.0.5",
+   "gameId": "hyperviolent-167750",
+   "displayName": "Patch 1.0.0.5",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-18T17:12:26.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings, everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Despite our best efforts, the update we've released last week was not completely without issues. However, thanks to your vigilance and detailed feedback, we've already been able to catch and dispose of several pesky bugs, and even bring other highly requested improvements and changes with this latest patch:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Crash when getting the Yellow Keycard in MedBay",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed falling through Platforms in the The Eye",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Changed the fog in The Eye for better frame rate",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Further rebalanced enemy audio",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added screen fade behind inventory screen and datapad",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Changed the location for tool tips on the inventory screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added Exclamation markers to the Reactor Puzzle in Level 1 to make it easier",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Changed font for Messages, Dialogue, and Weapon Wheel to a more readable font for English",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And if you enjoy HYPERVIOLENT and want to support the game further, please, consider writing a positive review (recommendation) here on Steam - it really helps us and energizes us to keep the updates coming.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 2,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "2 new things, 2 fixes and 6 other changes",
+   "keyChanges": [
+    "Added screen fade behind inventory screen and datapad",
+    "Added Exclamation markers to the Reactor Puzzle in Level 1 to make it easier",
+    "Fixed Crash when getting the Yellow Keycard in MedBay"
+   ],
+   "sourceIds": [
+    "steam-1409200"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1409200/view/1819386365090670"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-18T17:12:26.000Z",
+      "verification": "official",
+      "sourceId": "steam-1409200",
+      "checkedAt": "2026-12-25T12:54:11.516Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T07:24:04.983Z"
+  },
+  {
+   "id": "hyperviolent-167750@1.0.0.4",
+   "gameId": "hyperviolent-167750",
+   "displayName": "Update 1.0.0.4",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-10T18:00:22.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings, everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have a big update for you today! Thanks to your feedback, we have added several quality of life improvements, such as a new option for killed enemies to drop loot on the ground instead of having to rummage through corpses' inventories, better balanced lighting and improvements to inventory management and UI readability, among many others. We have also squashed numerous pesky bugs and crashes, especially those related to the inventory system.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Before you jump off to browse those deals, or just skip down to the full list of changes and fixes at the end of this article, a few words from the developer himself:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "\"Thank you to everyone who has played HYPERVIOLENT so far. I really appreciate all of the feedback I’ve received. HYPERVIOLENT definitely does not play like most other games in the genre, and this may have taken some players by shock initially, but I am dedicated to ironing out the experience for players who appreciate the game’s slower, more nuanced take on the retro shooter genre.\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "nfoPRINCE: As you can see, we are commited to keep working on the game and supporting it with further patches. And if you enjoy HYPERVIOLENT and want to support the game further, please, consider writing a positive review (recommendation) here on Steam - it really helps us and energizes us to keep the updates coming.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Added a floodlight to the Personal Transport Vessel, per player feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a quicker \"Take All Items\" button to the loot screen. This will indiscriminately take items and will not remove ammunition from weapons; the player can still choose to do that manually during looting or in their inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an option for \"Auto-Drop Loot.\" This can be turned on or off at any time and causes enemies to drop their items on the ground at death. Drop rates are exactly the same. This removes the looting process but gives a more classic shooter feel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The generic cursor is now the default for UI instead of the red gloved hand.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes & Improvements",
+     "items": [
+      {
+       "text": "Fixed numerous crashes related to the inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved inventory alignment when placing and picking up items.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "It is now more obvious when the player is discarding an item from their inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved gamepad control for the inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved gamepad sensitivity; the player can now look around at a more reasonable speed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash that occurred if the player died while looting a corpse.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues with the player falling through the floor after leaving the Personal Transport Vessel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed numerous broken achievements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed slowdown related to blood splatters when striking enemies with projectile weapons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues where the player could fall out of the Engineering Level during low gravity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the game did not auto-save after the Valentine Mech boss fight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the player would inadvertently use health items or grenades while looting (gamepad).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the item duplication and item vanishing glitch near the edge of the inventory screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Balance Tweaks",
+     "items": [
+      {
+       "text": "Rebalanced lighting for the entire game, removing total darkness. Even without the flashlight, the player now has some limited visibility.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Improved font style for much of the UI to be more readable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Rebalanced the shotgun to make it more powerful.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Rebalanced some enemy alert sounds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Rebalanced the HMG; it now fires faster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Improved overall game performance on most machines. (Laptops with external displays may still have slowdown issues; we are still working on this.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Rebalanced drop tables for loot again based on player feedback (more ammo, especially in later levels, and fewer health items).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 13,
+    "balance": 7,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "4 new things, 7 balance changes, 13 fixes and 4 other changes",
+   "keyChanges": [
+    "Added a floodlight to the Personal Transport Vessel, per player feedback",
+    "Rebalanced the shotgun to make it more powerful",
+    "Rebalanced some enemy alert sounds"
+   ],
+   "sourceIds": [
+    "steam-1409200"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1409200/view/1818752592121554"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-10T18:00:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-1409200",
+      "checkedAt": "2026-12-25T12:54:11.515Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T07:24:04.983Z"
+  },
+  {
+   "id": "hyperviolent-167750@1.0.0.3",
+   "gameId": "hyperviolent-167750",
+   "displayName": "Update 1.0.0.3",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-20T15:35:50.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello Everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have just released the update that was previously accessible through a beta - we are grateful to all of you who participated and shared your feedback. Thanks to you, everyone can now enjoy it and use the new options the update brings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are commited to keep working on the game and supporting it with further patches. And if you enjoy HYPERVIOLENT and want to support the game further, please, consider writing a positive review (recommendation) here on Steam - it really helps us and energizes us to keep the updates coming.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Full Change Log of the v1.0.0.3 update",
+     "items": [
+      {
+       "text": "Yellow Nanocard crash no longer happens, and it should be possible to continue playing from the affected save files",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Weapon, Ammo and health vial drops rebalanced",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "1440p resolution added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Post processing can be disabled from the \"options => graphics\" menu for bloom, grain, and depth of field. Disabling bloom should fix the issue with overly bright light sources some players have reported.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dialogue for Russian language no longer cuts off early.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tutorial typos have been corrected, and the tutorial no longer waits too long to go to the next section.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Green LMG Zombie's Alert sound volume has been decreased and tweaked",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "9 changes",
+   "keyChanges": [
+    "Weapon, Ammo and health vial drops rebalanced",
+    "Dialogue for Russian language no longer cuts off early",
+    "Green LMG Zombie's Alert sound volume has been decreased and tweaked"
+   ],
+   "sourceIds": [
+    "steam-1409200"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1409200/view/1813674389071260"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-20T15:35:50.000Z",
+      "verification": "official",
+      "sourceId": "steam-1409200",
+      "checkedAt": "2026-12-25T12:54:11.514Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T07:24:04.982Z"
+  },
+  {
+   "id": "hyperviolent-167750@major-2025-10-15",
+   "gameId": "hyperviolent-167750",
+   "displayName": "HYPERVIOLENT | New Update Beta Available!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-15T14:06:47.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello Everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are working hard on a patch with various fixes and tweaks based on your reports; most notable, the fix to the game-breaking bug happening when you find the yellow nanocard. And while the updated version shows promise, thorough testing is still required before its full release. Your help with this process would be invaluable, that's why the new update has been made available as an open beta here on Steam.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "If you do decide to give it a go, first of all - huge thanks! And second, if you run into any issues. Just specify that the report you're making is for the open beta.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To access the beta branch, head to your Steam Library, right-click HYPERVIOLENT, left-click Properties, left-click Betas and from the drop-down menu select the option \"update_beta\". Your game will then update to the desired version.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can find the following fixes and changes in the update beta:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Yellow Nanocard crash no longer happens, and it should be possible to continue playing from the affected save files",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Weapon, Ammo and health vial drops rebalanced",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "1440p resolution added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Post processing can be disabled from the menu for bloom, grain, and depth of field.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dialogue for Russian language no longer cuts off early.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tutorial typos have been corrected, and the tutorial no longer waits too long to go to the next section.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Green LMG Zombie's Alert sound volume has been decreased and tweaked",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "11 changes",
+   "keyChanges": [
+    "Weapon, Ammo and health vial drops rebalanced",
+    "Dialogue for Russian language no longer cuts off early",
+    "Green LMG Zombie's Alert sound volume has been decreased and tweaked"
+   ],
+   "sourceIds": [
+    "steam-1409200"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1409200/view/1813674388906086"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-15T14:06:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-1409200",
+      "checkedAt": "2026-12-25T12:54:11.513Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T07:24:04.981Z"
+  },
+  {
+   "id": "hyperviolent-167750@3",
+   "gameId": "hyperviolent-167750",
+   "displayName": "Update 3",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-04-17T15:35:56.000Z",
+   "notes": [
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Added a new eldritch horror enemy, the 'XRG', to Biodeck level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added support for 3840x2160 resolution",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added bindable controller support",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added deeper lore, datapads and terminals to the first 3 levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Players can now save logs from terminals to their data-pad, useful for saving password and pertinent information",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Datalogs can now be looted from corpses",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Kicking melee attack (default keybind is 'F'), the player can kick while performing other attacks and using weapons. The player can also kick the Surgeons' to force them to open their helmets.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The Player can now look down, and see their legs at all times.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Weapons now have a durability stat that decreases with combat usage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Two new items: REPKIT, MTI Cruncher",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Weapons can now be repaired with the REPKIT, using materials the player's has stripped from excess items, using the MTI Cruncher",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added seven achievements:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fullauto",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fire 1,000 rounds total.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Precision I",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Get 25 headshots.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Precision II",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Get 100 headshots.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Unyielding",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Finish the early access game on Survival difficulty",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Clean Sweep",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Eliminate every enemy in a level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Balboa",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Eliminate 50 enemies bare-handed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Hardline",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Complete a level without dying.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Improvements & Bug Fixes",
+     "items": [
+      {
+       "text": "Improved performance and playability on Steam Deck",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Improved grenades",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reworked most Enemy AI",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bugs some users were having with models / textures not loading / missing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Discarded items now look more realistic as they fall, and also spin / float in zero gravity",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If the player gibs an enemy, that enemy's loot will now be thrown out into the world to be collected, instead of being vaporized.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved performance on some machines, specifically machines with on board GPU AND a dedicated GPU",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed crashes when loading a save on the Viscera Of Commodus level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues with GAMMA settings, the user can now properly darken their screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed falling through the map in multiple instances",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 25,
+    "fixed": 9,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "Added a new eldritch horror enemy, the 'XRG', to Biodeck level",
+     "Added support for 3840x2160 resolution",
+     "Added bindable controller support"
+    ]
+   },
+   "headline": "25 new things and 9 fixes",
+   "keyChanges": [
+    "Added a new eldritch horror enemy, the 'XRG', to Biodeck level",
+    "Added support for 3840x2160 resolution",
+    "Added bindable controller support"
+   ],
+   "sourceIds": [
+    "steam-1409200"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1409200/view/1797185861642660"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-04-17T15:35:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-1409200",
+      "checkedAt": "2026-12-25T12:54:11.512Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:04:29.651Z"
+  },
+  {
+   "id": "hyperviolent-167750@2",
+   "gameId": "hyperviolent-167750",
+   "displayName": "Update 2",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-09-16T17:44:51.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It is with utmost pleasure that we finally bring you the second Content Update for HYPERVIOLENT!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It took more time than we expected, as we ran into some issues in develpment, and we humbly apologize for that. But here we are, serving you what we promised and we hope you like it - and to give you an idea of what awaits you, let's watch a new trailer!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please, let us know what you think, whether it's the Content Update itself or the main game. The whole Change Log can be found below.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It is also important to mention that saves that you created before downloading this Content Update will not be compatible with the current build. This is, sadly, necessary for the game to work properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And if you don't have enough, check out the rest of the BOOMSTOCK 2024 event participants, as there are many great games running discounts, showing new trailers, adding new content or even launching!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Change Log",
+     "items": [
+      {
+       "text": "Level 7 Viscera of Commodus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "True 6-degree of freedom ship flying mechanic and combat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "1 new weapon Arc Rifle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3 new enemies Small-Drone, Medium-Drone, Legion-Drone",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "1 Boss enemy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "11 changes",
+   "keyChanges": [
+    "It is with utmost pleasure that we finally bring you the second Content Update for HYPERVIOLENT!",
+    "True 6-degree of freedom ship flying mechanic and combat",
+    "1 new weapon Arc Rifle"
+   ],
+   "sourceIds": [
+    "steam-1409200"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1409200/view/6250522009528414803"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-09-16T17:44:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-1409200",
+      "checkedAt": "2026-12-25T12:54:11.511Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T07:24:04.977Z"
+  },
+  {
+   "id": "hyperviolent-167750@patch-2023-12-13",
+   "gameId": "hyperviolent-167750",
+   "displayName": "Bug-fixing continues, new HYPERVIOLENT patch is here!",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2023-12-13T14:18:43.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As we're working on the second Content Update that we're planning to release soon, we also wanted to address some of the problems you, our beloved community, found after we launched the Content Update no. 1.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And if you have not reviewed the game yet, now is a perfect time to do so!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Change Log",
+     "items": [
+      {
+       "text": "Fixed an issue where the game crashes when exiting to the menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed multiple issues of save states not accurately saving progress",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the player could move through walls on the MedBay",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the player could move through the bullet proof glass around the Shield Generators",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the game crashed on reload",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where weapons would not retain their ammo correctly on saving",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed multiple 4k display issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed in-game Terminals not displaying on 4k",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved framerate on Level: Engineering",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where the player could headshot enemies through walls / bulletproof glass",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where standing under a descending elevator would eject the player into outer space, this kills the player instantly instead.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 10,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 10 fixes and 3 other changes",
+   "keyChanges": [
+    "Improved framerate on Level: Engineering",
+    "Fixed multiple issues of save states not accurately saving progress",
+    "Fixed an issue where the player could move through walls on the MedBay"
+   ],
+   "sourceIds": [
+    "steam-1409200"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1409200/view/5397065151386157215"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-12-13T14:18:43.000Z",
+      "verification": "official",
+      "sourceId": "steam-1409200",
+      "checkedAt": "2026-12-25T12:54:11.511Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T07:24:04.976Z"
+  },
+  {
+   "id": "hyperviolent-167750@major-2023-09-15",
+   "gameId": "hyperviolent-167750",
+   "displayName": "HYPERVIOLENT's First Content Update Coming September 28",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-09-15T15:56:46.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We know we have been quiet for a while, but we have good news - we merged the earlier announced hotfix with a huge Content Update and we can confirm the release date for it - September 28!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are super excited about this, as everyone who tested it so far really loves the update and confirms that it upgrades HYPERVIOLENT to a whole new level of gameplay, much closer to the immersive sim and horror atmosphere that we are aiming for. It's not just the content we have previously announced, but the overall atmosphere and base mechanics are being improved. For example, you will now be able to sprint or loot corpses of your defeated foes and we have done a lot of rebalancing and changed a lot of ammo placement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We will publish a new trailer showcasing all the new mechanics, but for now, here's a little teaser of the Neurotether gun at work, letting you control an enemy for a time:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please note that due to changes in the core gameplay, this update will invalidate save files from the previous version. Save files going forward will be compatible with new versions, and we will be including an option to start a new game at the beginning of the newly added content, if you don't wish to start over (but we still recommend to give it a go, a lot has changed in the early levels!). More details on that once the update is live.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Development on further updates continues of course, learn more details about what we're preparing for you in the official roadmap here.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Make sure to add HYPERVIOLENT to your wishlists so you have all the info first-hand!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "7 changes",
+   "keyChanges": [
+    "Make sure to add HYPERVIOLENT to your wishlists so you have all the info first-hand!",
+    "Development on further updates continues of course, learn more details about what we're preparing for you in the official roadmap here"
+   ],
+   "sourceIds": [
+    "steam-1409200"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1409200/view/5480373588786652144"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-09-15T15:56:46.000Z",
+      "verification": "official",
+      "sourceId": "steam-1409200",
+      "checkedAt": "2026-12-25T12:54:11.510Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:04:29.627Z"
+  },
+  {
+   "id": "hyperviolent-167750@patch-2023-04-18",
+   "gameId": "hyperviolent-167750",
+   "displayName": "The First Patch for HYPERVIOLENT Is On the Way - Keep the Feedback Coming!",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2023-04-18T12:37:58.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It's been some time since the Early Access release of HYPERVIOLENT, and we have been receiving mostly positive reviews - thank you very much for your support, we really appreciate it! And it is also what motivates us to make the game the best it can be; every positive review compels us to keep working hard and not let you down, and every bit of feedback and criticism is what allows us to find ways to improve the game further. Please keep it coming, either here on the forums or on our Discord server!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are already close to finishing the first patch based on the issues you've reported. It is still being worked on, so we don't want to promise an exact date it will be released, but it will address the sound crashes that some of you have experienced, GUI and text will scale properly on 4K monitors, we will also be fixing bugs related to the control binding and improving the hitscan delay, thus making it more fair. A full changelog will be posted as soon as we finalize and release the update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This of course will not be one of the big content updates - if you'd like to know more about our plans for new content and features, check out the Early Access Roadmap!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "4 changes",
+   "keyChanges": [
+    "It's been some time since the Early Access release of HYPERVIOLENT, and we have been receiving mostly positive reviews - thank you very…"
+   ],
+   "sourceIds": [
+    "steam-1409200"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1409200/view/6539831519503662566"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-04-18T12:37:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-1409200",
+      "checkedAt": "2026-12-25T12:54:11.509Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:04:29.626Z"
+  },
+  {
+   "id": "hyperviolent-167750@major-2022-01-07",
+   "gameId": "hyperviolent-167750",
+   "displayName": "HYPERVIOLENT Update on New... Just about Everything!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2022-01-07T15:00:26.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "INCOMING TRANSMISSION...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Greetings,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It's been a while since we've shared any news with the fans of our game, but rest assured, development is well under way and we really look forward to the moment you all get to play HYPERVIOLENT!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But proof is in the pudding, so without further ado, let us show you some of the new, well, everything we have been working on!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Commodus Asteroid 27-C houses a varied range of environments. We truly hope they will provide many moments of awesome carnage that will become memorable for you and won't just be lost in time, like tears in rain.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As you might already know, you will not be engaging in the intense old-school combat of HYPERVIOLENT only on foot, but there are levels with a... Different approach as well. No less violent though, oh no.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But even on foot, you will not be facing just simple hordes of worthless grunts - some enemies are going to be truly formidable!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There will also come times when you need to sit down and think, do research and plan ahead. The game might be HYPER in its violence, but it is by no means mindless...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Well, that will be all for now. We hope you enjoyed this small peek into the ongoing development of HYPERVIOLENT and we will have more to share with you soon - don't forget to wishlist the game, so you stay up to date!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Terminist Arcade",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 10,
+    "ps5": 0
+   },
+   "headline": "10 changes",
+   "keyChanges": [
+    "It's been a while since we've shared any news with the fans of our game, but rest assured, development is well under way and we really look…",
+    "But proof is in the pudding, so without further ado, let us show you some of the new, well, everything we have been working on!",
+    "The Commodus Asteroid 27-C houses a varied range of environments. We truly hope they will provide many moments of awesome carnage that will…"
+   ],
+   "sourceIds": [
+    "steam-1409200"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1409200/view/4224939386880141868"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-01-07T15:00:26.000Z",
+      "verification": "official",
+      "sourceId": "steam-1409200",
+      "checkedAt": "2026-12-25T12:54:11.508Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:04:29.622Z"
+  }
+ ],
+ "issues": []
+}

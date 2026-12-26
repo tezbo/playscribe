@@ -1,0 +1,2378 @@
+{
+ "game": {
+  "id": "neon-chrome-18954",
+  "igdbId": 18954,
+  "name": "Neon Chrome",
+  "cover": {
+   "imageId": "co4z6k",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4z6k.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ardb6",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ardb6.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "neon-chrome-18954@1.2.1",
+   "gameId": "neon-chrome-18954",
+   "displayName": "Update 1.2.1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2021-02-03T12:52:58.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed rendering issues on macOS Big Sur",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed launch crash on older macOS versions: The older macOS build can be found in macos_old branch, in case the newer build doesn't work on older macOS versions. To change the branch for a game:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Right click the game, and select Properties....",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Select Betas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Select the branch from Select the beta you would like to opt into drop-down list.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Close the window. The game should update to reflect the selected branch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "2 fixes and 4 other changes",
+   "keyChanges": [
+    "Right click the game, and select Properties",
+    "Select the branch from Select the beta you would like to opt into drop-down list",
+    "Close the window. The game should update to reflect the selected branch"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/4051520269922055991"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-02-03T12:52:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.344Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-02-03T12:52:58.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.344Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2021-02-03T12:52:58.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:51.752Z"
+  },
+  {
+   "id": "neon-chrome-18954@1.2.0.0",
+   "gameId": "neon-chrome-18954",
+   "displayName": "Update 1.2.0.0",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2021-01-28T09:27:45.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed rendering issues on macOS Big Sur",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The older macOS build can be found in macos_old branch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 fix and 1 other change",
+   "keyChanges": [
+    "Fixed rendering issues on macOS Big Sur",
+    "The older macOS build can be found in macos_old branch"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/4050393736337621939"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-01-28T09:27:45.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.343Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-01-28T09:27:45.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.343Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2021-01-28T09:27:45.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:51.751Z"
+  },
+  {
+   "id": "neon-chrome-18954@1.1.7",
+   "gameId": "neon-chrome-18954",
+   "displayName": "Update 1.1.7",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2018-06-21T06:28:24.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Version 1.1.7 is now live. The main thing was fixing a crash bug which occured with chinese localization. Change list:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a crash bug in localization",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 fix and 1 other change",
+   "keyChanges": [
+    "Fixed a crash bug in localization"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/2499943313629067314"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2018-06-21T06:28:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.343Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T12:56:39.343Z"
+  },
+  {
+   "id": "neon-chrome-18954@post-2018-03-19",
+   "gameId": "neon-chrome-18954",
+   "displayName": "New Mac Version in Beta!",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2018-03-19T12:55:35.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "1.1.5 for Mac is in beta. It includes the new languages and fixes accumulated during the last couple of months. Let us know how it works - we'll move it into main after some testing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 change",
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/4249665521684084047"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2018-03-19T12:55:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.342Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:07:18.396Z"
+  },
+  {
+   "id": "neon-chrome-18954@1.1.3",
+   "gameId": "neon-chrome-18954",
+   "displayName": "Update 1.1.3",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2017-12-05T07:17:13.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Version 1.1.3 is in default branch. Some changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Localization improvements (still working on these)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Auto aim now available on desktop as well (in Gameplay menu)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed some technical bugs which affected some integrated Intel GPUs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some spawner bugs fixed (special level spawned dudes inside the spawner walls)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Announcement for our upcoming game Tesla vs Lovecraft",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "1 fix and 5 other changes",
+   "keyChanges": [
+    "Fixed some technical bugs which affected some integrated Intel GPUs",
+    "Some spawner bugs fixed (special level spawned dudes inside the spawner walls)",
+    "Announcement for our upcoming game Tesla vs Lovecraft"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/4249665521684084480"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2017-12-05T07:17:13.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.341Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T12:56:39.342Z"
+  },
+  {
+   "id": "neon-chrome-18954@1.1.1",
+   "gameId": "neon-chrome-18954",
+   "displayName": "Update 1.1.1",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2017-10-31T10:27:37.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The weapon upgrade system now has improved behavior for lvl 25+ and capped upgrades: If weapon attribute is capped - for example damage at 5/5 - you get a 500 credit reward instead. If the weapon loot level is capped and you can't upgrade any attribute, you get a 1000 credit reward. We might consider other options and/or improve this in the future but now the upgrade stations have a role for advanced builds as well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game supports localization. Only Finnish available at the moment though. We'll improve the Finnish localization as we go - currently it is a bit rough :)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The exit button now says save & exit: Mac and Linux versions will update later.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "2 changes",
+   "keyChanges": [
+    "The game supports localization. Only Finnish available at the moment though. We'll improve the Finnish localization as we go - currently it…",
+    "The weapon upgrade system now has improved behavior for lvl 25+ and capped upgrades: If weapon attribute is capped - for example damage at…"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/4249665521684084576"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2017-10-31T10:27:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.341Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T12:56:39.341Z"
+  },
+  {
+   "id": "neon-chrome-18954@post-2017-09-19",
+   "gameId": "neon-chrome-18954",
+   "displayName": "Latest version is live on Windows, Mac and Linux",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2017-09-19T09:16:09.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The new version is live on all platforms!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Predator and Heavy Rifle are now automatic",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shield for techie now scales better: The more energy, the more shield you have",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Balanced crit rates for plasma SMG: was 48 crits/min now is 28 crits/min",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made heavy rifle vastly more accurate when on the move",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Scaled vampire nanites: now 0.5% of health gain instead of 1 HP",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a banner promoting our upcoming game JYDGE",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "1 new thing and 6 other changes",
+   "keyChanges": [
+    "Added a banner promoting our upcoming game JYDGE",
+    "The new version is live on all platforms!",
+    "Predator and Heavy Rifle are now automatic"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/4249665521684084788"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2017-09-19T09:16:09.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.340Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:07:18.390Z"
+  },
+  {
+   "id": "neon-chrome-18954@post-2017-09-14",
+   "gameId": "neon-chrome-18954",
+   "displayName": "New Linux & Mac versions on Beta Branch!",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2017-09-14T08:24:16.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Just what the title says - go test it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 change",
+   "keyChanges": [
+    "Just what the title says - go test it!"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/4249665521684084889"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2017-09-14T08:24:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.340Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:07:18.389Z"
+  },
+  {
+   "id": "neon-chrome-18954@post-2017-09-13",
+   "gameId": "neon-chrome-18954",
+   "displayName": "New Version for Windows in beta branch!",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2017-09-13T07:12:19.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Great news, we have a small update in the beta branch! We'll be testing the update in the coming days and wanted to give you sneak peek - head on to the beta branch to test it. You must choose the beta branch in game properties in Steam client to use it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Predator and Heavy Rifle are now automatic",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shield for techie now scales better: The more energy, the more shield you have",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Balanced crit rates for plasma SMG: was 48 crits/min now is 28 crits/min",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made heavy rifle vastly more accurate when on the move",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Scaled vampire nanites: now 0.5% of health gain instead of 1 HP",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a banner promoting our upcoming game JYDGE: We'll be updating the OS X and Linux versions after we've thoroughly tested the Windows version.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "6 changes",
+   "keyChanges": [
+    "Predator and Heavy Rifle are now automatic",
+    "Shield for techie now scales better: The more energy, the more shield you have",
+    "Balanced crit rates for plasma SMG: was 48 crits/min now is 28 crits/min"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/4249665521684085001"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2017-09-13T07:12:19.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.339Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:07:18.388Z"
+  },
+  {
+   "id": "neon-chrome-18954@major-2017-04-04",
+   "gameId": "neon-chrome-18954",
+   "displayName": "Small Arena Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2017-04-04T09:34:44.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "A quick bugfix update for the Arena",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Wall hatches for spiders can now be damaged with explosives in the Arena, they had a spawning bug which made the invulnerable to explosions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Loot amounts are now tied to highest overseer level - the higher your overseer level, the more loot you get",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Corporate Soldier's speed penalty is removed in this version. Might keep it this way, if it is more fun.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you use play-buttons in the leaderboards, the game should now work correctly. In previous versions some weird stuff happened when playing from here.: Meanwhile: Also check out Time Recoil Greenlight here: We appreciate your votes greatly!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "5 changes",
+   "keyChanges": [
+    "A quick bugfix update for the Arena",
+    "Wall hatches for spiders can now be damaged with explosives in the Arena, they had a spawning bug which made the invulnerable to explosions",
+    "Loot amounts are now tied to highest overseer level - the higher your overseer level, the more loot you get"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/75840229393724063"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2017-04-04T09:34:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.339Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T12:56:39.338Z"
+  },
+  {
+   "id": "neon-chrome-18954@post-2017-03-01",
+   "gameId": "neon-chrome-18954",
+   "displayName": "Neon Chrome Arena - Now With Local Co-Op",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2017-03-01T13:08:58.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The Arena DLC got a co-op mode (local) in the last update. Just hit Y or space to join after starting a run. The score will be posted according to player number.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We also increased the enemy power in higher arena levels. The scores were multiplied by 3 so you should be able to score higher with new runs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A bunch of other smaller fixes were included as well. The main game can now spawn \"credit crates\" to lower the amount of credits to draw in super high Overseer levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "3 changes",
+   "keyChanges": [
+    "The Arena DLC got a co-op mode (local) in the last update. Just hit Y or space to join after starting a run. The score will be posted…",
+    "A bunch of other smaller fixes were included as well. The main game can now spawn \"credit crates\" to lower the amount of credits to draw in…"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/4249665521684085819"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2017-03-01T13:08:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.338Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T12:56:39.338Z"
+  },
+  {
+   "id": "neon-chrome-18954@post-2017-02-17",
+   "gameId": "neon-chrome-18954",
+   "displayName": "Arena Co-Op in Beta",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2017-02-17T11:19:59.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The co-op update for the Arena is in beta! You'll also keep the credits from the Arena for the main game as the score and the credits were separated. The high levels now introduce enemy variants with a lots more hp, speed, and even shields.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In addition the game uses a new shader system. This may be a source for some bugs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After we've found and solved any major bugs, we'll push this to default branch plus Mac and Linux.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Please back up your profile before running the beta, as it may have some bugs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "3 changes",
+   "keyChanges": [
+    "In addition the game uses a new shader system. This may be a source for some bugs",
+    "The co-op update for the Arena is in beta!"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/4249665521684085930"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2017-02-17T11:19:59.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.337Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:07:18.381Z"
+  },
+  {
+   "id": "neon-chrome-18954@major-2016-12-22",
+   "gameId": "neon-chrome-18954",
+   "displayName": "Latest Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2016-12-22T18:19:25.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The latest update included misc. balancing and fix for late game Hovertank bug - you were able to hammer it down with knock back enhancements and big damage. Shouldn't be possible any more.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Linux version had some library issues with libpng so you need to use the beta-branch to access the latest update for now. We'll fix it when we have time.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Also check out for our upcoming game!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "2 changes",
+   "keyChanges": [
+    "Also check out for our upcoming game!",
+    "The latest update included misc. balancing and fix for late game Hovertank bug - you were able to hammer it down with knock back…"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/91593954392271111"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2016-12-22T18:19:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.337Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T12:56:39.336Z"
+  },
+  {
+   "id": "neon-chrome-18954@post-2016-11-03",
+   "gameId": "neon-chrome-18954",
+   "displayName": "Gameplay updates, Linux and Mac support",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2016-11-03T14:12:53.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The game now officially supports Linux and Mac. We've also updated the gameplay in various ways so the game should better than ever!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Enhancements branding fixed (had wrong corp brand in one enhancement)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The collider of the centipede tail is now smaller so that bullets do not hit it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made invisible spawners indestructible so that missiles wont't target them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The player should not be able to walk past the caretaker next level trigger",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Missiles and other explosives now always damage turrets and wall hatches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Time speed is always restored to normal when the player dies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The hub now opens in steps when you progress in levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spiderbot made a bit easier as the third weapon is less lethal",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Death screen is not shown anymore after the first tutorial has been finished.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Movement a bit more precise/snappier",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Centipede missiles have a kill switch at 2.4 secs to make dodging easier (was 5)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased airship text texture to 512x512",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Following gamepads are now officially supported on Mac OS X: Xbox 360, Xbox One, PS4, and PS3.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "More powerful friendly autoturrets in Hovertank-battle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 1,
+    "other": 13,
+    "ps5": 0
+   },
+   "headline": "1 balance change and 13 other changes",
+   "keyChanges": [
+    "Increased airship text texture to 512x512",
+    "Enhancements branding fixed (had wrong corp brand in one enhancement)",
+    "The collider of the centipede tail is now smaller so that bullets do not hit it"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/4249665521684086432"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2016-11-03T14:12:53.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.336Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T12:56:39.336Z"
+  },
+  {
+   "id": "neon-chrome-18954@major-2016-09-02",
+   "gameId": "neon-chrome-18954",
+   "displayName": "Latest Update Beta Version: Balancing and Linux support",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2016-09-02T12:53:53.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We're happy to announce that Linux version has entered the beta phase among with some balancing changes.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "We wanted to make it available as early as possible to get feedback quickly. You may encounter bugs. Please post any bugs or feedback",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Important: You need to opt-in for the beta branch to play this update and access the Linux version.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Linux build is available - very early, with minimal testing",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The last phase of spiderbot was made a bit easier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The movement is now a bit less \"floaty\" and more precice - let us know what you think!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The player is taken into the hub after the first tutorial level where player dies. The level stats did not make much sense after this tutorial level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Third phase of Centipede was balanced a bit: the missiles will die sooner making the maneuvering task more manageable and enjoyable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Airship texture is bigger to make it clearer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hovertank battle turrets are more useful",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You need to destroy a bit less powercells in some warehouse and hospital levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hovertank main gun made more dodgeable to allow more different playstyles in addition to using the boxes as cover.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "OS X version is also in the beta branch but currently the performance is way too low to call it playable. You can try it, but don't expect to play it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 10,
+    "ps5": 0
+   },
+   "headline": "10 changes",
+   "keyChanges": [
+    "The last phase of spiderbot was made a bit easier",
+    "Airship texture is bigger to make it clearer",
+    "Hovertank battle turrets are more useful"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/243580289117201078"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2016-09-02T12:53:53.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.335Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:07:18.374Z"
+  },
+  {
+   "id": "neon-chrome-18954@major-2016-08-09",
+   "gameId": "neon-chrome-18954",
+   "displayName": "The Latest Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2016-08-09T17:37:23.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The update which was on the beta branch was made live. Hilights from the update:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Centipede shieds stay down longer, whick makes it a bit easier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A few additional healt kits in various boss fights give a bit more leeway and choices.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shielded guards have better shield hit effects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player turn speed increased for improved aiming maneuverability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Second tutorial has some additional instructions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some tooltip bugs fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mods: Use game_settings_override.xml to override game_settings.xml \"MISC_SETTINGS\" section. Some mods which override game_settings.xml may not work properly. However, this should be more future proof as game_settings.xml may be updated in main game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "8 changes",
+   "keyChanges": [
+    "Centipede shieds stay down longer, whick makes it a bit easier",
+    "A few additional healt kits in various boss fights give a bit more leeway and choices",
+    "Shielded guards have better shield hit effects"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/252584970548806850"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2016-08-09T17:37:23.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.334Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T12:56:39.333Z"
+  },
+  {
+   "id": "neon-chrome-18954@post-2016-06-07",
+   "gameId": "neon-chrome-18954",
+   "displayName": "Modding, Improved Purchases & Balancing Available Now!",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2016-06-07T08:06:41.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The latest version is now available. There are two major things.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The first one is the improved purchasing functionality. You'll have the ability to buy multiple enhancements on higher Overseer levels. 2 on 2.0, 3 on 3.0 and so on (number of free slots also limits this). You can also buy a weapon starting from level 5 up to 25. You can buy up to level 10 on Overseer 1.0, 15 on 2.0, 20 on 3.0 and so on. The prices increase exponentially - the high levels are supposed to be very very expensive.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The second one is the mod support. The game now supports mods to some extent and there are a couple of quick example mods for you to play with. The mod support is offered always \"as is\" and we can't make guarantees of the quality of mods so you'll be using them at your own risk. We'll release more info later but this should get interested people started. We're not sure yet how much we can invest on the mod support on long term as it depends heavily on the game sales.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The mods are accessed from the options menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Purchase multiple enhancements from Overseer 2.0 onwards",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Purchase a weapon with level 5-25.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Level editor & preliminary mod support",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The first levels before the Spiderbot are a bit easier (no more borrowing enemies from higher levels)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game spawns a bit more upgrades when starting from a higher elevator",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game should now sync offline achievements to Steam",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some minor bugs fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enemy balancing: Some enemies were a bit too unforgiving compared to their power level. Elite soldier got dodgeable bullets and Model 184 was also made a bit less deadly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Boss balancing: We tweaked the bosses after reading a lot of user and press review feedback. They should be a bit more forgiving now with some added health kits and tweaked parameters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 13,
+    "ps5": 0
+   },
+   "headline": "13 changes",
+   "keyChanges": [
+    "The latest version is now available. There are two major things",
+    "Level editor & preliminary mod support",
+    "The game spawns a bit more upgrades when starting from a higher elevator"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/4249665521684086854"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2016-06-07T08:06:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.333Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T12:56:39.333Z"
+  },
+  {
+   "id": "neon-chrome-18954@major-2016-05-16",
+   "gameId": "neon-chrome-18954",
+   "displayName": "Update 16th May 2016 - Ability Scaling & General Balancing",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2016-05-16T19:01:00.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The latest update which was just moved from beta testing to default included the following changes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Abilities now scale with the damage stat and are much more useful on higher OS levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Explosive damage from player weapons also scales in similar fashion. This should make weapons with explosive damage more potent (it's also easier to blow yourself to bits if you're not careful).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Explosive damage is also taken into account in base damage calcs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Railgun loses less damage when piercing objects (33% loss instead of 50%)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Submunitions now has a 25% chance to trigger (was 20%), but spawns fewer grenades.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Psycho Darts can now convert named variants (Keymaster, Sergeant, etc), but unique minibosses (name written in white) are still immune.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where a converted Grenadier wouldn't attack enemies: In general the OS levels after 2.0 should be a clearly easier now when your damage stat starts to get over 50 and the enemies get more hp. The scaling also affects the 1.0 a bit if you spend a lot of credits on buffing damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "1 fix and 7 other changes",
+   "keyChanges": [
+    "The latest update which was just moved from beta testing to default included the following changes",
+    "Abilities now scale with the damage stat and are much more useful on higher OS levels",
+    "Explosive damage is also taken into account in base damage calcs"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/255955126826401997"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2016-05-16T19:01:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.332Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T12:56:39.332Z"
+  },
+  {
+   "id": "neon-chrome-18954@major-2016-05-11",
+   "gameId": "neon-chrome-18954",
+   "displayName": "Boss Balance Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2016-05-11T17:48:47.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "This update balances the bosses after the initial playthrough. The bosses were a bit weak on Overseer 2.0 and above compared to advanced player power levels. After this update they should offer a more serious challenge in Overseer 2.0 and above.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Advanced Overseer level scaling for Centipede",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Advanced Overseer level scaling for Caretaker",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Advanced Overseer level scaling for Spiderbot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Advanced Overseer level scaling for Hovertank",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Railgun soldier now has a small delay after the laser cone",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed buggy prefab which had spawn points inside a hacker room",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Main menu now fades in the circuits",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted global boss hp progress",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Explosive bullet projectile damage multiplier is now 1.5x (was 2.0x, a bit too much)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Currently we're working on implementing more advanced scaling for abilities. They tend to lose effectiveness after Overseer 2.0 so we'll implement some new scaling features for those as well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 1,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "1 balance change, 1 fix and 9 other changes",
+   "keyChanges": [
+    "Adjusted global boss hp progress",
+    "Fixed buggy prefab which had spawn points inside a hacker room",
+    "Advanced Overseer level scaling for Centipede"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/255955041673470080"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2016-05-11T17:48:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.331Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T12:56:39.331Z"
+  },
+  {
+   "id": "neon-chrome-18954@major-2016-05-05",
+   "gameId": "neon-chrome-18954",
+   "displayName": "Game Update May 5th 2016",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2016-05-05T07:25:00.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We updated the game with some features requested by the players after the launch. Some bugs were fixed also. Here are the patch notes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed crit color.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A special unlock terminal now shows a correct text if it has already been unlocked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Swapped the colors of player's damage and crits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed one memory leak in actor sound manager",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Centipede's head and tail now spawn \"immune\" when hit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed autodoc and ultradoc tooltips to reflect they're different",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted companion drone stat scaling to 1.0 - scales 1:1 with player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Text on floor says ROOS as in text and speech in museum",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug when reinforcements sometimes fail to appear in high overseer levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made companion drone alert sound less irritating, it repeats quite often",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added alert sound for companion drone",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed a bug with Grit achievement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The description should remain as the purchasd item",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More suitable sounds for purchase (gun clicks and some bleep for ability)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Melee hit sound is now a more meaty thud",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Companion drone is now immune to lasers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Companion drone now scales with player stats.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tip arrows for longer lists in purchases if there's content to be scrolled",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added some new loading tips",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a melee effect for the player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Now properly freeing all actor type assets before reloading.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed memory leak in releasing UISets and DropDownList UI components.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Replaced some odd floor tiles in an entry elevator room.: We're currently working on the console builds in order to release them within hopefully next two months. However, we're also working on a new update. Hopefully it'll be released next week. The update will most likely include improved and more detailed boss scaling for advanced OS 2.0+ levels.: In addition we're making the mod support a reality but the schedule on that is not yet certain (hopefully within a month).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 4,
+    "balance": 1,
+    "other": 16,
+    "ps5": 0
+   },
+   "headline": "3 new things, 1 balance change, 4 fixes and 16 other changes",
+   "keyChanges": [
+    "Added alert sound for companion drone",
+    "Added some new loading tips",
+    "Added a melee effect for the player"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/255954406937884762"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2016-05-05T07:25:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.330Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T12:56:39.329Z"
+  },
+  {
+   "id": "neon-chrome-18954@post-2016-04-28",
+   "gameId": "neon-chrome-18954",
+   "displayName": "Neon Chrome Released on Steam",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2016-04-28T15:21:45.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The game is now out - wohoo! We've done our best to make the game as good as we can and the current build is very much final. The last thing we did after the \"update beta\" yesterday was an improvement for the second tutorial where you need to break the wall - it should be quite hard to miss now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We'll try to fix any problems which remained hidden as quickly as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Anyways, enjoy the game!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "3 changes",
+   "keyChanges": [
+    "Anyways, enjoy the game!",
+    "The game is now out - wohoo!"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/4249665521684087387"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2016-04-28T15:21:45.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.328Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T12:56:39.329Z"
+  },
+  {
+   "id": "neon-chrome-18954@major-2016-04-27",
+   "gameId": "neon-chrome-18954",
+   "displayName": "Update Beta 27th April 2016",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2016-04-27T15:21:12.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We've just updated the beta branch with the latest version. The build has a bunch of nice fixes but we need a bit more testing. Let us know if you find any problems - we may elevate this build to default build tomorrow if it proves to be \"trustworthy enough\"... yes.. Trust Score is still low with this fresh build. Anyways, here's the change list.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a laser beam sometimes going through a wall in hospital.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Moved code from ActorAISpiderbot::OnHit to ActorAISpiderbot::OnDealtDamage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mainly visual fixes to a few boss stages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It is now possible to get \"kill enemies\" achievements from story levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game draws \"DISCONNECTED\" in place of energy meter if player dead, should work in coop now",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Wide button sources and visual tuning",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Centered the enhancements screen a bit better",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some minor UI tweaks and fixes (1280x960 map screen should work, centered the char sheet as it was misaligned in some situations when pinned to the side, centered yes-no answer screen, centered some stat info elements better)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Suicide is now Disconnect as it fits the theme better",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug with the unlock screen. Now co-op players can correctly press buttons with their own gamepad or mouse.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Lowered sofa hp to 80, more in line with other furniture pieces",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 1,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "1 balance change, 1 fix and 9 other changes",
+   "keyChanges": [
+    "Lowered sofa hp to 80, more in line with other furniture pieces",
+    "Fixed a laser beam sometimes going through a wall in hospital",
+    "Moved code from ActorAISpiderbot::OnHit to ActorAISpiderbot::OnDealtDamage"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/255953775610811313"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2016-04-27T15:21:12.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.328Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:07:18.358Z"
+  },
+  {
+   "id": "neon-chrome-18954@major-2016-04-26",
+   "gameId": "neon-chrome-18954",
+   "displayName": "Update Beta 26th April 2016",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2016-04-26T14:31:51.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We'll be moving the quick updates into beta branch as of today. After some testing the beta branch becomes \"the default build\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you want to play the latest version which hasn't been tested \"that much\", opt in for the \"beta\" in properties->betas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Usually the beta version includes all the latest tweaks, features and fixes, but on the other hand there may be new and interesting bugs as well :)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Here's the change list, some of this was already in 25th April update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where a hub elevator did not open after defeating a boss if one co-op player died during the battle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed \"explosion_required_to_damage\" flag from sofa.xml.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed reflections from cryocasks which don't seem to have reflections visible on ground in any case (more fps)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Moved a tutorial text marker in hub down a bit as it was on top of the stat upgrade consoles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Intro skippable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added death tips for some turrest and shooter mine",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved turret naming",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removed vibration setting from control setups (unimplemented)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed some floor tiles in the hub.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added classic resolutions to make the game playable on ultra wide monitors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Default d3d9 present interval used for improved input response in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated credits with some tester names",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added some subtle lightning to other major muzzle flashes as well (laser already had it)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removed icon from psycho dart's immune text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added spider key room to hovertank battle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated Psycho Dart description to reflect current functionality.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Special unlock removed from board room",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Loot room now opens with yellow key",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The voice overs should not overlap as there's a door between the sections of the board room",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Current max centered in stat info",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Psycho Darts now convert only organic enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Replaced Armacore and Armocorp with Armocore.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug with psycho darts. Enemies should not stay permanently converted anymore.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a rare room's miniboss to be immune to conversion.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 4,
+    "balance": 0,
+    "other": 19,
+    "ps5": 0
+   },
+   "headline": "5 new things, 4 fixes and 19 other changes",
+   "keyChanges": [
+    "Added death tips for some turrest and shooter mine",
+    "Added classic resolutions to make the game playable on ultra wide monitors",
+    "Added some subtle lightning to other major muzzle flashes as well (laser already had it)"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/255953140190119690"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2016-04-26T14:31:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-25T12:56:39.327Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:07:18.353Z"
+  }
+ ],
+ "issues": []
+}

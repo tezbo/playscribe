@@ -1,0 +1,908 @@
+{
+ "game": {
+  "id": "intrepid-izzy-135822",
+  "igdbId": 135822,
+  "name": "Intrepid Izzy",
+  "cover": {
+   "imageId": "co2p9e",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2p9e.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "arxf0",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/arxf0.jpg"
+  },
+  "ps5Release": "2022-12-02",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "intrepid-izzy-135822@major-2026-10-29",
+   "gameId": "intrepid-izzy-135822",
+   "displayName": "DirectX version update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-29T12:26:16.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "This update replaces DirectX 9 with DirectX 11. This should improve compatibility and frame rate issues with modern GPUs, some of which lack functional DirectX 9 support.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-908560"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/908560/view/1847920302234566"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-29T12:26:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-908560",
+      "checkedAt": "2026-12-25T12:54:25.067Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-29T12:26:16.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-908560",
+      "checkedAt": "2026-12-25T12:54:25.067Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-29T12:26:16.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T07:24:15.467Z"
+  },
+  {
+   "id": "intrepid-izzy-135822@1.1.00",
+   "gameId": "intrepid-izzy-135822",
+   "displayName": "Update 1.1.00",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-07-21T12:33:29.000Z",
+   "notes": [
+    {
+     "title": "Changelist",
+     "items": [
+      {
+       "text": "Upgraded to the newest version of Senile Team's custom-made game library. This means better compatibility, automatic scaling to adapt to different screen resolutions, and you can now switch between full-screen and windowed mode by pressing Alt+Enter or F11.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "More sound effects were added in various sections of the game. For example, coins now make a sound when bouncing around, which makes them more satisfying to collect. Additional sound effects were also added to the arcade, NPCs and enemies. Even more will likely be added in a future update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some players had difficulty figuring out that the large stone block in Blobby Blob Dungeon can be pushed. Now it has an arrow on it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The menus have been improved, especially the controller configuration menus. For example, an option to cancel changes to the configuration was added. And if you are using an official PS4 or PS5 controller, the game will detect this and display the appropriate button images in the menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "Pictures of Izzy in various costumes were added to the title screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Izzy in bat form is now blocked from flying through bridges, to avoid confusion about where you can and cannot go.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On the technical side, many changes were made that you will not (or should not) notice, at least not directly. They are mostly important for code maintenance and future updates. For example, the Steam SDK was updated to a newer version. Also various code optimisations were applied, and some redundant code was removed.: This update required many hundreds, perhaps even thousands, of changes to the data and code. Of course great care was taken not to introduce any bugs, but if you find any that escaped my attention, please do not hesitate to report it.: Many thanks, and have fun playing!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 1
+   },
+   "headline": "6 changes",
+   "keyChanges": [
+    "Pictures of Izzy in various costumes were added to the title screen",
+    "Some players had difficulty figuring out that the large stone block in Blobby Blob Dungeon can be pushed. Now it has an arrow on it",
+    "Izzy in bat form is now blocked from flying through bridges, to avoid confusion about where you can and cannot go"
+   ],
+   "sourceIds": [
+    "steam-908560"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/908560/view/1838407329268879"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-21T12:33:29.000Z",
+      "verification": "official",
+      "sourceId": "steam-908560",
+      "checkedAt": "2026-12-25T12:54:25.066Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-21T12:33:29.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-908560",
+      "checkedAt": "2026-12-25T12:54:25.066Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-21T12:33:29.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:04:44.388Z"
+  },
+  {
+   "id": "intrepid-izzy-135822@1.0.24",
+   "gameId": "intrepid-izzy-135822",
+   "displayName": "Update 1.0.24",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-05-14T14:00:44.000Z",
+   "notes": [
+    {
+     "title": "v1.0.24 changelist",
+     "items": [
+      {
+       "text": "Improved handling of file errors when saving",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Moved mining gear to separate level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed layout of save file previews",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Bugfix: don't allow Izzy to jump while sliding under a low ceiling",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bugfix: allow Izzy to cancel a roll into a jump while wearing the ninja suit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bugfix: corrected calculation of z coordinates in 3D Wheel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made wind look better",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bugfix: exit map scroll mode by pressing cancel button",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bugfix: fixed memory leak",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Optimisations: use less RAM, faster loading",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added option to show autosave icon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added option to show progress while loading",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added sound effects to 3D Wheel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved menu layout",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed problem with control configuration menus (failed to apply new controls when leaving menu by pressing Esc)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made button in Chocolate mine more obvious",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added more crystals to mine cart level to make it a bit easier",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed bug where rocks were spawned into level but never removed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed \"get ready\" screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Small graphical improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added backer NPC \"Lutz\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed bug where Izzy can fall through the floor during the final boss fight",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "New splash sequence",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved scrolling in menus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Sleeping now also fills spirit bar (because why not)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added confirmation before using items in inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added some details to final boss fight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed bug where bat could get past the crates in Chocolate Mine.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bug where bat could get past the ice cubes in East Pole.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Minor corrections in dialogues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "East pole: removed two inadvertently wall-jumpable tiles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Chocolate Mine: mirrors were missing the option to warp to Borkington.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where sometimes missions are displayed with an \"X\" even when they are not on the map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed dialogue balloons for some info signs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bug where save state is sometimes not restored correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added confirmation to consumably items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added hand mirror item",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added sound effects to Minotaur boss fight",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added sound effects to treasure chests",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added sound effects to various enemies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added sound effects and subtle animations to lift in Chocolate Mine",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Various other new and improved sound effects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added button graphics for Xinput controllers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed blue slime behaviour",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed debris when blowing up rock heaps and walls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Tweaked some enemies to make them less cheesy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 18,
+    "fixed": 13,
+    "balance": 0,
+    "other": 15,
+    "ps5": 0
+   },
+   "headline": "18 new things, 13 fixes and 15 other changes",
+   "keyChanges": [
+    "Improved handling of file errors when saving",
+    "Added option to show progress while loading",
+    "Added sound effects to 3D Wheel"
+   ],
+   "sourceIds": [
+    "steam-908560"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/908560/view/5849624375825560577"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-05-14T14:00:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-908560",
+      "checkedAt": "2026-12-25T12:54:25.065Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:04:44.386Z"
+  },
+  {
+   "id": "intrepid-izzy-135822@1.0.22",
+   "gameId": "intrepid-izzy-135822",
+   "displayName": "Update 1.0.22",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2020-10-27T18:25:28.000Z",
+   "notes": [
+    {
+     "title": "v1.0.22 changelist",
+     "items": [
+      {
+       "text": "Added Jack O' Lanterns here and there to celebrate Halloween.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Changed execution order of physics and entity code to fix an animation bug.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bugfix & optimisation for conditional spawning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Corrected some textual errors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Disabling some (but not all) kill rooms after use.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed one instance where Izzy could get stuck in Haunted Forest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 2,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 2 fixes and 3 other changes",
+   "keyChanges": [
+    "Added Jack O' Lanterns here and there to celebrate Halloween",
+    "Corrected some textual errors",
+    "Fixed one instance where Izzy could get stuck in Haunted Forest"
+   ],
+   "sourceIds": [
+    "steam-908560"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/908560/view/3895010671355919064"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2020-10-27T18:25:28.000Z",
+      "verification": "official",
+      "sourceId": "steam-908560",
+      "checkedAt": "2026-12-25T12:54:25.065Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:04:44.385Z"
+  },
+  {
+   "id": "intrepid-izzy-135822@1.0.20",
+   "gameId": "intrepid-izzy-135822",
+   "displayName": "Update 1.0.20",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2020-09-28T17:26:59.000Z",
+   "notes": [
+    {
+     "title": "v1.0.20 changelist",
+     "items": [
+      {
+       "text": "Map screen: objectives are now selectable and are automatically scrolled to when possible",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Map screen: smoother scrolling",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Map screen: can now be accessed even in levels without a map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added more objectives",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bugfix: sometimes too many falling rocks appeared in Chocolate Mine",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bugfix: position of objects with persistent position sometimes wasn't saved",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bugfix: gliding onto a spring with the squirrel suit broke gravity",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game now automatically pauses when window focus is lost",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Small changes to various levels and dialogues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "1 new thing and 8 other changes",
+   "keyChanges": [
+    "Map screen: objectives are now selectable and are automatically scrolled to when possible",
+    "Map screen: smoother scrolling",
+    "Map screen: can now be accessed even in levels without a map"
+   ],
+   "sourceIds": [
+    "steam-908560"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/908560/view/3715990047709598369"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2020-09-28T17:26:59.000Z",
+      "verification": "official",
+      "sourceId": "steam-908560",
+      "checkedAt": "2026-12-25T12:54:25.064Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:04:44.383Z"
+  },
+  {
+   "id": "intrepid-izzy-135822@1.0.19",
+   "gameId": "intrepid-izzy-135822",
+   "displayName": "Update 1.0.19",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2020-09-01T19:41:57.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello friends,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is not the first update to Intrepid Izzy, but it is the first one with an annoucement and a changelog!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "v1.0.19",
+     "items": [
+      {
+       "text": "The version number is now displayed on the title screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Keyboard controls: Enter no longer pauses the game, only Esc does. Enter can now be used to confirm dialogues.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Removed \"Game Over\" screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where objectives could re-appear after previously being completed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed location in East Pole where Izzy could get stuck while wearing the vampire suit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed save slot preview image for Temple of Nuts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added dotted lines between connected doors on the map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Leviathan now has some defense against the vampire special, so the fight isn't over too quickly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added crates to the uppercut tutorial in Blobby Blob Dungeon, to make sure it can't be inadvertently skipped.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bullets in \"Plerg!\" have a slightly larger hitbox now, which should make the game feel more intuitive/fair.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A new NPC in the Chocolate Mine provides hints about garlic and the helmet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Many other small changes in various levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Earlier updates",
+     "items": [
+      {
+       "text": "F,F+A move is disabled by default, because for some players it happened by accident.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed crash bug when opening the map screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several places in levels where Izzy could get stuck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed sound bug.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 6,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "2 new things, 6 fixes and 9 other changes",
+   "keyChanges": [
+    "Added dotted lines between connected doors on the map",
+    "Added crates to the uppercut tutorial in Blobby Blob Dungeon, to make sure it can't be inadvertently skipped",
+    "Fixed a bug where objectives could re-appear after previously being completed"
+   ],
+   "sourceIds": [
+    "steam-908560"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/908560/view/3788045724614212502"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2020-09-01T19:41:57.000Z",
+      "verification": "official",
+      "sourceId": "steam-908560",
+      "checkedAt": "2026-12-25T12:54:25.063Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T07:24:15.465Z"
+  }
+ ],
+ "issues": []
+}

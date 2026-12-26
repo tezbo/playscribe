@@ -1,0 +1,5541 @@
+{
+ "game": {
+  "id": "sodaman-235442",
+  "igdbId": 235442,
+  "name": "Sodaman",
+  "cover": {
+   "imageId": "co97oq",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co97oq.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar24j4",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar24j4.jpg"
+  },
+  "ps5Release": "2026-07-01",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "sodaman-235442@1.1",
+   "gameId": "sodaman-235442",
+   "displayName": "Update 1.1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-13T15:11:17.000Z",
+   "notes": [
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "Added a new difficulty: Very Hard.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a \"Saving...\" icon that shows while the game writes to disk.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added automatic save backups. If a save gets damaged, the game restores it from the backup.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a Text Size option in the Accessibility settings. On Steam Deck and small screens, text is now larger by default.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Large enemy crowds now run much smoother.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Off-screen lights and animations now pause until you get close.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enemy health bars, damage numbers and the HUD are now much lighter on performance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When too many XP orbs or coins pile up, the farthest ones now merge into a single pickup that keeps their full value.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Allies from Drinking Buddy and Seeing Double now move more naturally: they walk beside you, spread out around you when you stop and take cover from nearby enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Card bonuses in tooltips are now highlighted: positive values in green, negative ones in red.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cards with a condition, such as Wrist Watch, now show whether they are active and what they need, and light up when their bonus kicks in.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cards that power up now and then, such as on level-up, in the card shop or when your sodas change, now light up too.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Card messages in the log now say what the card gained or did, for example \"+20% Fire Rate, 2/3\" or \"Revived with 30% Health\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The card activation effect now glows upward from the card, so it is easier to notice at the bottom of the screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Gargoyle from Red Eyes and the Spectral Presence from Villain Soda now stay on screen, attack the nearest enemies and move more naturally.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The weapon display, in operations and on the ship, now shows your weapon's level next to its name.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Augmentation levels (+1, +2, +3) now show in their enchantment colors across the Augmentations screen, and enchanted augmentations get a faint outline in their level's color on the body preview.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The map now has a filter: step through the legend to show one kind of icon at a time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Auto-fire now only shoots when a target is in range and on screen, so no more wasted ammo.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Auto-aim now updates its target constantly and drops enemies that vanish, burrow or leave the screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "With no target, the auto-aim crosshair now stays close to you, facing the way you walk.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "With auto-fire on, a partly empty magazine now reloads on its own when no enemies are around.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The end-of-run screen now breaks down your grade: points from each source, your total and how many points you need for the next grade.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Saving no longer causes stutter, and save files are about half the size.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game now saves at key moments instead of on every small change.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game now takes about 1 GB less disk space.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Existing saves carry over as they are.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hard: enemies now resist knockback by 50%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Electrocute now lasts its intended duration. It used to last as long as the run so far, so electric builds are noticeably weaker.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Skill tree skills now give the value shown in their description. They were giving the next level's value.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Overwhelming Hordes now raises the enemy limit by 20% per level instead of multiplying it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Boss Devastation now raises boss damage instead of lowering it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Movement Booster (Rare) now gives +18% Movement Speed, as described.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Toned down sodas, cards and augmentations that were much stronger than described, including Solidarity, Herd Immunity, Sodahkiin, Bubble Turret, Death Punch, Cold Blood and JoJo Cola.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reworked the boss damage limit: bosses and minibosses no longer melt in seconds, but stronger builds still kill them faster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "A single hit can now take at most 3% of a boss's health, or 6% of a miniboss's.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bleed now damages bosses and minibosses over time instead of based on how far they move.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cold Blood and Wolf Cola now deal heavy damage to bosses and minibosses instead of executing them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed nearly 100 sodas, cards, skills and augmentations that didn't work as described. Most of them are now stronger.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Gravity Well's black holes disappeared early or jumped to another spot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Death's Judgement healed enemies instead of executing them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Last Stand Protocol, Guardian's Focus, Premium Cards, Glass Cannon and Void Meteor had no effect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Shattered Mirror, Helios, Verglas, Bug Bomb, Spin Soda and Tesla Burst projectiles disappeared too early.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Thunder Tornado's tornadoes kept spinning forever.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Second Wind revived you at full health and used up your other revives.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Void-Chaos could reduce your damage to zero.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Epic-demic downgraded Legendary sodas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where many sodas ignored their level, rarity or damage bonuses.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where bonuses stayed after their card, soda or augmentation was sold, swapped or sacrificed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where reload abilities only triggered when the magazine was empty.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where a missed hit's damage bonus carried over and stacked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where very large damage numbers overflowed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where removed effects kept dealing damage and slowing enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Chill stacks lasted far too long late in a run.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where delayed effects could hit a newly spawned enemy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Projectile Barrage also affected bosses.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Permanent Wounds could lower max health below 0.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Panic Decision's timer closed the next soda screen early.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where enemy bullets never disappeared.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where some enemies spawned without a health bar.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where an unrelated enemy could be destroyed when a summoner died.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Planet 1 prison quest counted enemies incorrectly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Planet 2 shrine quest counted kills outside the marked area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where enemies that explode when they die dealt no damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where an extra dash icon could appear on the HUD.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Dark Matter Orbs did not show in an augmentation's enchantment slots.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where some Planet 2 and Planet 3 quests kept running after they ended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where hit pause could leave the game in slow motion.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where enemies could stop moving for the rest of an operation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where allies' shots also shook the screen and rumbled the controller.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed character portraits missing from in-game dialogues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Quoron Watchers sometimes facing away from where they fire.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the end-of-run grade: run time only counted the seconds on the clock, elite kills were counted wrong, the damage penalty had no limit and the C grade could never be earned.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the final boss's rewards, such as blueprints, couldn't be picked up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where rain could still be heard in boss arenas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Little Friend and Vefa unlocked before they were earned. Weapons you already have stay unlocked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where some weapons unlocked from progress in another save slot. Only costumes are shared between saves.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a missing space in augmentation level labels (Level I, II, III).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where trees, rocks and grass changed when you walked away and came back.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where long runs slowly piled up leftover objects, sounds and effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed error spam from some soda combinations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed camera jitter while shooting that threw off your aim.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Screen Shake setting didn't affect the landing pod.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed tooltips staying on screen after switching tabs in the Codex.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed tooltips going off the edge of the screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a thin uncovered strip along the edges of the screen during operations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed in-game dialogues overlapping each other or the dialogues that pause the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Vefa's icon missing from the leaderboards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Minigun's firing sound kept playing after a boss died or a cinematic started.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where boss lines were sometimes spoken twice.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where bosses stood idle for a moment before their entrance animation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the enchant button saying Proceed instead of Enchant.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the locked part of the health bar in Sodapsycho grew with your maximum health until it covered the whole bar.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where a card taken from Ozzy's offerings in the Void was lost when your deck was full. You can now swap it in on the card screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where your weapon could disappear for the rest of the Entity X fight after Sodapsycho ended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed stat names and values running into each other on the inspect screen on Steam Deck and at larger text sizes.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed more than 40 issues with boss and miniboss movement, attacks and phases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bosses jittering, running past you or walking next to you without attacking.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bosses getting stuck, such as Majer hovering above you and Insectoid Lady flying around without ever attacking.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed boss phases starting too early or too late depending on the difficulty, and Nec'mhye's second phase never starting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed attacks that never came or hit nothing, such as Project Velocity's clone chakram and Entity X's tentacles and punches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed dashes covering a different distance each run, and Corrupted Core freezing in the middle of its dash.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Faceless spawning tentacles far too often, Digger showing while underground and Master Edoshi jumping at full health.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a defeated spider getting back up to summon the next one.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bosses vanishing at death instead of fading out.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed victory and defeat dialogues showing twice, and the victory scene after Project Velocity being cut short.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the camera drifting toward a defeated boss.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed boss rewards that didn't drop (UAK) or dropped in the middle of the map (the spiders).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some Chaos runs where enemy waves kept coming after the boss was defeated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Orphan Sour and Bug Bomb not stunning enemies. Bosses and minibosses can't be stunned.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Corrected more than 250 ability descriptions in all 10 languages to match what the abilities actually do.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added missing translations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Combat texts, stat lines, quest directives, ground item tooltips and the main menu news panel now appear in the selected language.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Numbers, percentages and run times now follow each language's format.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Japanese text using Chinese character forms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed broken formatting in some descriptions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a stray apostrophe in the Riot Juice and Patriot Milk descriptions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 75,
+    "balance": 1,
+    "other": 35,
+    "ps5": 0
+   },
+   "headline": "4 new things, 1 balance change, 75 fixes and 35 other changes",
+   "keyChanges": [
+    "Added a new difficulty: Very Hard",
+    "Added automatic save backups. If a save gets damaged, the game restores it from the backup",
+    "Reworked the boss damage limit: bosses and minibosses no longer melt in seconds, but stronger builds still kill them faster"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1851729137126294"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-13T15:11:17.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.441Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-13T15:11:17.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.441Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-13T15:11:17.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:44.851Z"
+  },
+  {
+   "id": "sodaman-235442@major-2026-07-13",
+   "gameId": "sodaman-235442",
+   "displayName": "Bug Fix Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-13T14:45:58.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Changelog",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Added]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added missing boss dialogues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "[Fixed]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug that caused performance issues in the last update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed overlapping dialogues on the ship.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where subtitles were not visible",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where Kayambe would appear to have different seasonal costumes while walking.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where Minigun achievement could not be obtained",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed backward compatibility of some achievements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some incorrect translations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 7,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 7 fixes and 3 other changes",
+   "keyChanges": [
+    "Added missing boss dialogues",
+    "Fixed a bug that caused performance issues in the last update",
+    "Fixed overlapping dialogues on the ship"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1837955055363645"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-13T14:45:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.439Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-13T14:45:58.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.439Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-13T14:45:58.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:44.848Z"
+  },
+  {
+   "id": "sodaman-235442@major-2026-07-01",
+   "gameId": "sodaman-235442",
+   "displayName": "Quality of Life Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-01T15:46:36.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Changelog",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Added]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added Hints for various gameplay elements. (Can be disabled in settings)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Easy, Normal and Hard game difficulty levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "[Fixed]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed formatting error on some augmentation descriptions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed offset before jumping from drop pod.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue of certain interfaces opening in places where they shouldn't.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed backward compatibility for some achievements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue of the Dash Cooldown malfunctioning when dropping below 0.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A new fix layer has been added to address some issues that arise when credit exceeds a certain limit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 5,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "2 new things, 5 fixes and 4 other changes",
+   "keyChanges": [
+    "Added Hints for various gameplay elements. (Can be disabled in settings)",
+    "Added Easy, Normal and Hard game difficulty levels",
+    "Fixed formatting error on some augmentation descriptions"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1836506165565805"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-01T15:46:36.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.438Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-01T15:46:36.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.438Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-01T15:46:36.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:44.847Z"
+  },
+  {
+   "id": "sodaman-235442@6",
+   "gameId": "sodaman-235442",
+   "displayName": "Hotfix 6",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-08T19:05:07.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Changelog",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Added]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "An option to turn the hatch lines effect on or off has been added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A text box has been added to the operation interface to show the number of remaining Augmentation blueprints.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The volume reduction has been removed from the Audio Settings menu. Additionally, test sounds have been added for Effects, Weapon, and Dialogue sounds during operation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Changed]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The brightness of the nuclear explosion effect at the moment of the explosion was reduced.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Fixed]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed many audio-related issues. We are working on crashes for audio tearing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the bullet shell sorting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue of some Augmentations lacking a Level 3.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the minimum rarity level of the soda that causes the Dash Charge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "4 fixes and 8 other changes",
+   "keyChanges": [
+    "Fixed many audio-related issues. We are working on crashes for audio tearing",
+    "Fixed the bullet shell sorting",
+    "Fixed the issue of some Augmentations lacking a Level 3"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1834602721199975"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-08T19:05:07.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.437Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:44.845Z"
+  },
+  {
+   "id": "sodaman-235442@5",
+   "gameId": "sodaman-235442",
+   "displayName": "Hotfix 5",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-07T17:17:36.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Changelog",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Fixed]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where Dragonfurutsu (Sniper), Celesta (SMG), and The Power (LMG) weapons wouldn't unlock for some players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where a previously obtained soda wouldn't increase in rarity if it was Carbonized but not selected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Ending Sequence wouldn't play for some players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the cutscene sequence would go too far when the player chose not to go on the Planet 3, Risk 3 mission.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where cybernetics that provide dash charge wouldn't provide the correct charge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Limited the audio playback range for some abilities to prevent tearing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced the \"Damage Taken\" value affecting the Letter Grade.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Many thanks to our friends who reported the bug on Discord: lucianize, yozuke90, slicktastic, leonreivu, moisttowelette0170_27104, reachf0rthesky, tyyllerr",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 5,
+    "balance": 1,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "1 balance change, 5 fixes and 4 other changes",
+   "keyChanges": [
+    "Reduced the \"Damage Taken\" value affecting the Letter Grade",
+    "Fixed an issue where the Ending Sequence wouldn't play for some players",
+    "Fixed an issue where cybernetics that provide dash charge wouldn't provide the correct charge"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1834602721196384"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-07T17:17:36.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.436Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:44.844Z"
+  },
+  {
+   "id": "sodaman-235442@4-2026-06-04",
+   "gameId": "sodaman-235442",
+   "displayName": "Hotfix 4",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-04T16:25:27.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Changelog",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Fixed]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the issue where only the music from the first planet played on all other planets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a logic error that prevented receiving the Wraith (Crossbow) achievement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The application will now run in the background when the \"Pause on Focus Lost\" setting is turned off.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New limits have been added to different audio categories to prevent tearing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed the issue where some texts in Vending Machine were not visible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some incorrect translations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 4,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 4 fixes and 3 other changes",
+   "keyChanges": [
+    "New limits have been added to different audio categories to prevent tearing",
+    "Fixed the issue where only the music from the first planet played on all other planets",
+    "Fixed a logic error that prevented receiving the Wraith (Crossbow) achievement"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1834602721188088"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-04T16:25:27.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.436Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T12:19:29.239Z"
+  },
+  {
+   "id": "sodaman-235442@3-2026-06-03",
+   "gameId": "sodaman-235442",
+   "displayName": "Hotfix 3",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-03T17:50:53.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Changelog",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Added]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "\"Pause on Focus Lost\" toggle added to Gameplay Settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Fixed]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue that occurred when \"Spinning Soda\" was upgraded.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed unnecessary vertical scrolling in the Codex interface.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing localizations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "3 fixes and 4 other changes",
+   "keyChanges": [
+    "Fixed an issue that occurred when \"Spinning Soda\" was upgraded",
+    "Fixed unnecessary vertical scrolling in the Codex interface",
+    "\"Pause on Focus Lost\" toggle added to Gameplay Settings"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1834602721185535"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-03T17:50:53.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.435Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T12:19:29.238Z"
+  },
+  {
+   "id": "sodaman-235442@2-2026-06-02",
+   "gameId": "sodaman-235442",
+   "displayName": "Hotfix 2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-02T17:18:48.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Changelog",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Added]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game will automatically pause when the game window focus changes or a device disconnects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Fixed]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Applied 3 new layers of fixes for an issue with Kayambe's dialogue sequence that was crashing game progression.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The minimum movement input required to unlock the Sleepy Skin achievement has been increased from 0.1 to 0.25.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some incomplete translations have been corrected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "7 changes",
+   "keyChanges": [
+    "The game will automatically pause when the game window focus changes or a device disconnects",
+    "Applied 3 new layers of fixes for an issue with Kayambe's dialogue sequence that was crashing game progression",
+    "The minimum movement input required to unlock the Sleepy Skin achievement has been increased from 0.1 to 0.25"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1833968530901140"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-02T17:18:48.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.434Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T12:19:29.237Z"
+  },
+  {
+   "id": "sodaman-235442@1",
+   "gameId": "sodaman-235442",
+   "displayName": "Hotfix 1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-01T12:35:10.000Z",
+   "notes": [
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "Added weekly and monthly leaderboards next to the all-time leaderboard on the ship.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a language selection screen to the first launch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an optional setting to share gameplay data that helps us balance the game and fix bugs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed the Very Hard difficulty missing from the new game screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Floating Arsenal making bullets stop well short of their maximum range.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Zenith-Strider and Nutrivolt-Rainbow blueprints being impossible to find.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the remaining blueprints counter never reaching zero.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an error that occurred after leaving the Void while lollipops from the Lollipops soda were still on the ground.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where a new lollipop could disappear early if another one had just been collected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the character could move on its own when a controller's stick rests slightly off center.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Christmas season ending on December 31 instead of January 5.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Ri'bur could be defeated without E'st and Ta'rion ever joining the fight if the player stayed close.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed placeholder names for Orphan Sour, Kiss Boxer, Camo Boxer, Ocean Boxer and Apex-Growsight in Japanese, Korean and Chinese.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Master Edoshi's name in German, French, Spanish and Russian.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Corrupted Core's name not being translated in French.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the text of the Planet 1 quest to protect the circle in Korean and Chinese.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a typo in the name of Red Eyes in Korean.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the spelling of the Lollipops soda in English.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Void being called by two different names in Turkish.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 16,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "3 new things and 16 fixes",
+   "keyChanges": [
+    "Added weekly and monthly leaderboards next to the all-time leaderboard on the ship",
+    "Added a language selection screen to the first launch",
+    "Added an optional setting to share gameplay data that helps us balance the game and fix bugs"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1833968530897454"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-01T12:35:10.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.434Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-25T12:59:33.442Z"
+  },
+  {
+   "id": "sodaman-235442@post-2026-01-27",
+   "gameId": "sodaman-235442",
+   "displayName": "Bug Fixes",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-01-27T16:22:58.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Changelog",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Fixed]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the issue of getting stuck while rescuing the survivor in the Proclivitas, Risk I mission.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue of mission icons going outside the minimap.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue of enemy healthbars not being able to be turned off.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "3 fixes and 2 other changes",
+   "keyChanges": [
+    "Fixed the issue of getting stuck while rescuing the survivor in the Proclivitas, Risk I mission",
+    "Fixed the issue of enemy healthbars not being able to be turned off",
+    "Fixed the issue of mission icons going outside the minimap"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1822556746169432"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-01-27T16:22:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.433Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:44.840Z"
+  },
+  {
+   "id": "sodaman-235442@post-2026-01-23",
+   "gameId": "sodaman-235442",
+   "displayName": "Bug Fixes",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-01-23T18:20:53.000Z",
+   "notes": [
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "[Fixed]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where Martinez Martini (Yellow Ultimate) soda was generating excessive projectiles that could break the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue caused by the Epic-demic soda.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed conditions that check whether \"Sacrifice a random soda\" and \"Sacrifice a random card\" options are available in Proclivitas, Risk 3 mission.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue preventing Steam Achievements from being awarded retroactively.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an issue where money could go negative.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Changed controller input for opening console to \"Hold Right Stick for 4 seconds\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue in additional damage calculations for creatures.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue related to creatures spawning upside down.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where creatures could take damage before spawning in some cases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where summoned creatures could spawn overlapping each other.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a stuck issue when resizing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Augmentation Schema interface has been redesigned.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 9,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "9 fixes and 3 other changes",
+   "keyChanges": [
+    "Fixed an issue caused by the Epic-demic soda",
+    "Fixed an issue where money could go negative",
+    "Fixed an issue in additional damage calculations for creatures"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1822556746162613"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-01-23T18:20:53.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.432Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:44.839Z"
+  },
+  {
+   "id": "sodaman-235442@10",
+   "gameId": "sodaman-235442",
+   "displayName": "Update 10",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-31T14:10:14.000Z",
+   "notes": [
+    {
+     "title": "Greetings Soda Lovers!",
+     "items": [
+      {
+       "text": "As we approach the full release, we're on a bug-hunting mission to offer you a cleaner and smoother Sodaman experience. In addition to fixing many bugs, we've also added several diagnostic tools. Of course, we cannot access your crash logs without your help.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Therefore, if you encounter a problem, you can email your \"Player.log\", \"Player-prev.log\" and \".xd\" extension save file to ahmeterdogan.akkulak@tapecorps.com and feel free to reach out to the same address with suggestions or feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Windows",
+     "items": [
+      {
+       "text": "%userprofile%\\AppData\\LocalLow\\Tape Corps\\Sodaman",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Linux (Steam Deck)",
+     "items": [
+      {
+       "text": "$XDG_CONFIG_HOME/unity3d/Tape Corps/Sodaman",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "MacOS",
+     "items": [
+      {
+       "text": "~/Library/Application Support/unity.tapecorps.sodaman",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We're wrapping up our first year with our deut game, and we couldn't have done it without you. Thank you for your incredible support!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "[Added]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added Key Bindings.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added Priority Aim coefficient.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Hybrid Aiming system.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Input system infrastructure has been renewed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Many systems have been added for error detection.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added input images to collectable objects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Banish rollback/undo feature added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added tooltips to settings menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "[Fixed]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Interface behavior and visibility have been improved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the issue where Void Portals would not spawn in chaos mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Bats would not attack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Priority Auto Aiming.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved readability of Soda interface.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Errors in some card descriptions have been corrected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where some sodas would continue to work when dropped.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some sodas and cards malfunctioning issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some errors that occurred when re-entering the game without closing it after failing the missions were fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the issue of bullets getting stuck in the air.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Void Portal access is now blocked during boss fights until the fight is completed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Errors in the descriptions of abilities in the Skill Tree have been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed missing abilities in the Skill Tree.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where the descriptions of cards in the Collection did not change when the language was changed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 8,
+    "balance": 0,
+    "other": 15,
+    "ps5": 0
+   },
+   "headline": "5 new things, 8 fixes and 15 other changes",
+   "keyChanges": [
+    "Added Priority Aim coefficient",
+    "Added Hybrid Aiming system",
+    "Added input images to collectable objects"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1819386365116062"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-31T14:10:14.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.432Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:44.838Z"
+  },
+  {
+   "id": "sodaman-235442@major-2025-12-18",
+   "gameId": "sodaman-235442",
+   "displayName": "Sodaman Winter Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-18T18:00:42.000Z",
+   "notes": [
+    {
+     "title": "Greetings, Soda Lovers!",
+     "items": [
+      {
+       "text": "Introducing Sodaman's Winter Update! Fizzy Fury is getting into the Noel spirit for the duration of the event! Don't forget to grab your exclusive Noel Daddy costume!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changelog",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Added]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Winter theme added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Noel Daddy costume added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Animations added for insufficient resource situations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Return to desktop button added to pause menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "VFX added for Molten Courage soda",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Fixed]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Pink Miasma pickup range increase issue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed soda values only updating when level or rarity is upgraded",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Strike Empowerment ability dealing more damage than intended",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Apex Evaluate not working",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some sodas retaining their effects despite being overridden",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Chaos button remaining active when Risk is selected in Operation UI",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Minor performance improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed player and NPC walking effects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 7,
+    "balance": 0,
+    "other": 10,
+    "ps5": 0
+   },
+   "headline": "7 fixes and 10 other changes",
+   "keyChanges": [
+    "Fixed Pink Miasma pickup range increase issue",
+    "Fixed soda values only updating when level or rarity is upgraded",
+    "Fixed Strike Empowerment ability dealing more damage than intended"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1819386365091200"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-18T18:00:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.431Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:44.837Z"
+  },
+  {
+   "id": "sodaman-235442@9-hotfix-3",
+   "gameId": "sodaman-235442",
+   "displayName": "Update 9 Hotfix 3",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-14T13:24:37.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Patch Notes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Added]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a reset option to the Skill Tree.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added game data details to Leaderboards. Planet, Risk Level, Weapon, and Weapon Level are now displayed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added image support to the localization system. The Main Menu title image has been localized for Simplified Chinese, Traditional Chinese, Japanese, and Korean.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a frame to the Soda Machine interface to indicate Soda rarity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "[Fixed]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where total damage was calculated incorrectly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added an extra safety layer to prevent crashes when no soda can be selected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved font preferences in the localization system. (You may need to re-select your language upon the first launch.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved the visual design of the Leaderboards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved UI behavior for non-mouse inputs.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an issue where players couldn't back out while hovering over the Chaos button in the Operation interface.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where certain Operation achievements could be unlocked in the Tutorial.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where \"Battle ground\", \"Call of Mission\", \"Soda Medal\", and \"Highly Probable\" achievements were not unlocking on Steam.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an issue where the Acid Rain soda created a Fire surface instead of a Toxic one.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the behavior of empty bullet casings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Card Chests would soft-lock the game in very specific situations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect behavior of certain cards and updated missing descriptions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect values in the descriptions of certain skills.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Soda interface prevented other interfaces from opening if there were no sodas left to obtain.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Minor optimization improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Balancing]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Credit drop chance is no longer affected by the Luck stat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced the Experience Points granted by the Soda Boxer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 7,
+    "fixed": 9,
+    "balance": 1,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "7 new things, 1 balance change, 9 fixes and 6 other changes",
+   "keyChanges": [
+    "Added a reset option to the Skill Tree",
+    "Added a frame to the Soda Machine interface to indicate Soda rarity",
+    "Added an extra safety layer to prevent crashes when no soda can be selected"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1818752592131108"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-14T13:24:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.430Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:58.591Z"
+  },
+  {
+   "id": "sodaman-235442@9-hotfix-2",
+   "gameId": "sodaman-235442",
+   "displayName": "Update 9 Hotfix 2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-10T13:19:28.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We read and take notes on every single one of your feedback. Feel free to leave your feedback in the community section or email it to sodaman@tapecorps.com or ahmeterdogan.akkulak@tapecorps.com.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changelog",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Fixed]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a crash that occurred when no soda could be selected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "An additional layer of precaution has been added for those who have problems with certain risk levels not opening.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Moved the check for enemy kill achievements to the save file load process.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Leaderboards have been activated and reset due to an algorithm change.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where certain sodas could not be obtained.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the game would not pause when info screens appeared.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved the reliability of unlocking achievements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed the Swamper Storm achievement key.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Veteran Outfit counter was not working.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Ultimate skills in the Skill Tree could be activated without meeting the required progress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where video settings were not being saved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue of getting stuck on the splash screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[Balancing]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slightly increased the spawn frequency of Void Portals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 8,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 8 fixes and 8 other changes",
+   "keyChanges": [
+    "Improved the reliability of unlocking achievements",
+    "Fixed a crash that occurred when no soda could be selected",
+    "Fixed an issue where certain sodas could not be obtained"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1818752592120753"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-10T13:19:28.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.429Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:58.590Z"
+  },
+  {
+   "id": "sodaman-235442@9-hotfix-1",
+   "gameId": "sodaman-235442",
+   "displayName": "Update 9 Hotfix 1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-05T09:13:23.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The leaderboard is temporarily disabled due to connection issues. Your scores will still be recorded.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 change",
+   "keyChanges": [
+    "The leaderboard is temporarily disabled due to connection issues. Your scores will still be recorded"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1818118366175581"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-05T09:13:23.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.429Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:58.589Z"
+  },
+  {
+   "id": "sodaman-235442@9",
+   "gameId": "sodaman-235442",
+   "displayName": "Update 9",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-04T16:52:50.000Z",
+   "notes": [
+    {
+     "title": "Greetings Soda Lovers!",
+     "items": [
+      {
+       "text": "We’re back with a long-awaited update! It seems no one is happier about this than Sodaman himself, because he now has a brand-new way to quench his thirst: pink sodas! With this update, we’re introducing a new soda color category along with many new sodas. We can’t wait for you to try them!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pink Sodas & Cards: Pink sodas can now appear among your options when you level up. Additionally, if you're lucky and have enough pink sodas, you can find pink cards in chests.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Leaderboard: The leaderboard has been added to compare the highest damage dealt in an operation and to show other players how much you love sodas. You can access the leaderboard menu from the Admiral. For now, a very basic version is available in the game, but it will become much more sophisticated with future updates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "See you in the next updates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Best enjoyed chilled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changelog",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Added]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added 12 new Pink Sodas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added 2 new Legendary Cards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Leaderboards to the Main Menu and to the Admiral in the Fizzy Fury.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Pink Sodas to the Codex.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added type filtering to the Drink Menu in the Codex.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new Fire visual effects for better combat readability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a HUD element to display the currently selected weapon while in the spaceship.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "[Fixed]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed rendering issues on enemies with extra objects (e.g., Purple Slime, Quorum Watcher).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Augmentation visuals failing to appear on Sodaman in the Inventory interface.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing characters in various languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed culture settings to resolve incorrect uppercase/lowercase behavior in different languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Corrected various localization text errors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect collision geometry on certain map props.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the Droppod while dashing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed formatting issues in the Patch Notes display.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where enemy effects persisted after death.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues with the Warp Bubble soda.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Watcher lasers would appear prematurely at startup.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where soda minimap icons would disappear too late.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed invincible enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Rearranged the stats interface display values for better clarity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various performance improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Balanced]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced skill costs in the Skill Tree.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Capped the maximum speed of the Ice Cube.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 7,
+    "fixed": 13,
+    "balance": 1,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "7 new things, 1 balance change, 13 fixes and 12 other changes",
+   "keyChanges": [
+    "Added 12 new Pink Sodas",
+    "Added 2 new Legendary Cards",
+    "Added Pink Sodas to the Codex"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1818752592131108"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-14T13:24:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-15T03:24:44.835Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-25T11:10:58.588Z"
+  },
+  {
+   "id": "sodaman-235442@8-hotfix-1",
+   "gameId": "sodaman-235442",
+   "displayName": "Update 8 Hotfix 1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-28T15:59:24.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed the issue where mini-boss borders were not being removed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where boss health bars were not disappearing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where the wrong boss appeared in Planet 2 Risk 3.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "3 fixes",
+   "keyChanges": [
+    "Fixed the issue where mini-boss borders were not being removed",
+    "Fixed the issue where boss health bars were not disappearing",
+    "Fixed the issue where the wrong boss appeared in Planet 2 Risk 3"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1814309641611550"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-28T15:59:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.428Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:58.587Z"
+  },
+  {
+   "id": "sodaman-235442@8",
+   "gameId": "sodaman-235442",
+   "displayName": "Update 8",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-27T21:50:44.000Z",
+   "notes": [
+    {
+     "title": "Greetings, Soda Lovers!",
+     "items": [
+      {
+       "text": "We're excited to introduce Sodaman's Halloween Update, bringing a host of quality-of-life improvements along with brand new costumes. After completing the required achievements, you can now unlock fresh new looks from the wardrobe in Sodaman's bedroom. Plus, Fizzy Fury is getting into the Halloween spirit for the duration of the event!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Costumes: Introducing the Brand New Sodaman Wardrobe!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "See you in the next updates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Best enjoyed chilled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Halloween theme added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Wardrobe added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Achievements added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Achievements can now be viewed in the Codex.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Codex entries added,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "7 new Skins added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed some non-functional Cards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some non-functional Skills.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved Card interface.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved Codex interface.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where some Achievements could not be obtained.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue of the Skill tree not being saved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue of saving Display settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed sudden frame drops occurring when killing enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Various performance improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 6,
+    "balance": 0,
+    "other": 10,
+    "ps5": 0
+   },
+   "headline": "3 new things, 6 fixes and 10 other changes",
+   "keyChanges": [
+    "Fixed some non-functional Cards",
+    "Fixed some non-functional Skills",
+    "Fixed an issue where some Achievements could not be obtained"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1814309641582884"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-27T21:50:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.427Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:58.586Z"
+  },
+  {
+   "id": "sodaman-235442@7-hotfix-3",
+   "gameId": "sodaman-235442",
+   "displayName": "Update 7 Hotfix 3",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-12T14:28:10.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "This version is built with Security updated Unity Editor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added an automatic scrolling animation for text overflowing the text area in the soda selection UI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where some achievements were not being received.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that prevented a new game from being started.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Statistic values in the inventory UI have been reorganized to display correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a localization issue in the inventory UI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Various performance improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 3,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 3 fixes and 3 other changes",
+   "keyChanges": [
+    "Fixed an issue where some achievements were not being received",
+    "Fixed an issue that prevented a new game from being started",
+    "Added an automatic scrolling animation for text overflowing the text area in the soda selection UI"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1813041031307000"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-12T14:28:10.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.427Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:58.585Z"
+  },
+  {
+   "id": "sodaman-235442@7-hotfix-2",
+   "gameId": "sodaman-235442",
+   "displayName": "Update 7 Hotfix 2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-09-22T16:25:14.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "An additional fix layer has been implemented to address cases where progress was not being saved on Proclivitas despite the Risk I threat being defeated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed looping weapon sounds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Power-up drop rates have been rebalanced.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "1 fix and 2 other changes",
+   "keyChanges": [
+    "Fixed looping weapon sounds",
+    "Power-up drop rates have been rebalanced",
+    "An additional fix layer has been implemented to address cases where progress was not being saved on Proclivitas despite the Risk I threat…"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1811138915526469"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-22T16:25:14.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.426Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:58.585Z"
+  },
+  {
+   "id": "sodaman-235442@7-hotfix-1",
+   "gameId": "sodaman-235442",
+   "displayName": "Update 7 Hotfix 1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-09-21T17:49:40.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "[Fixed]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where progress was not being saved after defeating the Trinity of Mire (Proclivitas, Risk I).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 fix and 1 other change",
+   "keyChanges": [
+    "Fixed an issue where progress was not being saved after defeating the Trinity of Mire (Proclivitas, Risk I)"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1811138915496088"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-21T17:49:40.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.426Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:58.584Z"
+  },
+  {
+   "id": "sodaman-235442@7",
+   "gameId": "sodaman-235442",
+   "displayName": "Hotfix 7",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-09-18T17:56:25.000Z",
+   "notes": [
+    {
+     "title": "Greetings, Soda Lovers!",
+     "items": [
+      {
+       "text": "We're here with the 7th update of early access! With this update, Sodaman continues his operation to find sodas that have retained their fizz after the Sodacalypse on a new planet and with new faces joining the crew.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Planet Proclivitas: The 2nd planet Proclivitas, which has been in preview for a while, is now fully playable with 3 risk levels, chaos mode, new missions, and tons of new enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Skill Tree: You can take your power to the next level with the skill tree you'll find in your ship's bar. The early sections of the skill tree can now be unlocked from the very beginning of the game, but to access its advanced levels, you need to complete missions located on Proclivitas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Void: The Void, which will make your operations more interesting and contains plenty of rewards, now becomes part of your strategy once Proclivitas missions are completed. To enter The Void, you need to find void portals on the map. You can only enter The Void once per operation, so choose when to go wisely and be smart when selecting rewards. Note: Be careful outside the safe area. Void creatures are more aggressive than ever.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "20+ New Cards: Brand new cards that can only be found among Void rewards are waiting to be used. Additionally, legendary soda cards, which are the combined form of soda powers with cards, have also taken their place in chests.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Weapon: With the Minigun (Little Friend) found among Void rewards, you can rain bullets on your enemies like never before.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Optimization: We're very happy to announce this because you can expect a significant performance boost with this update!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "See you in the next updates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Best enjoyed chilled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Changelog]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Added]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Planet 2, Proclivitas is now available.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2 new Bosses added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3 new Minibosses.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "11 new Creatures added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "1 new Weapon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Skill Tree added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New NPC’s added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "[Fixed]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a pacing vulnerability that caused a lack of storytelling.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed passing through walls while dashing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed in-game dialogue text backgrounds randomly show up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed most of the flickering lights.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where collectibles were appearing in the wrong location on the map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where some collectibles were stuck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that caused player health to be calculated incorrectly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that prevented switching between predictions in the developer console.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the appearance of the soda slots menu in the soda selection interface.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem where aiming with a controller was not possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Various performance improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 10,
+    "balance": 0,
+    "other": 17,
+    "ps5": 0
+   },
+   "headline": "3 new things, 10 fixes and 17 other changes",
+   "keyChanges": [
+    "New Planet Proclivitas: The 2nd planet Proclivitas, which has been in preview for a while, is now fully playable with 3 risk levels, chaos…",
+    "New Weapon: With the Minigun (Little Friend) found among Void rewards, you can rain bullets on your enemies like never before",
+    "Fixed a pacing vulnerability that caused a lack of storytelling"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1835236783558505"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-10T19:12:12.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.438Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 7,
+   "updatedAt": "2026-12-25T12:59:33.437Z"
+  },
+  {
+   "id": "sodaman-235442@hotfix-2025-06-11",
+   "gameId": "sodaman-235442",
+   "displayName": "Early Access Performance Update - Hotfix",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-06-11T08:15:25.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed the issue where some collectibles could not be picked up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where UI buttons could not be displayed in some cases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where some objects could not be interacted with.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "3 fixes",
+   "keyChanges": [
+    "Fixed the issue where some collectibles could not be picked up",
+    "Fixed the issue where some objects could not be interacted with",
+    "Fixed the issue where UI buttons could not be displayed in some cases"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1802261838707505"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-11T08:15:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.423Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:58.579Z"
+  },
+  {
+   "id": "sodaman-235442@major-2025-06-09",
+   "gameId": "sodaman-235442",
+   "displayName": "Early Access Performance Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-06-09T20:36:35.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We have listened to your feedback on performance in this update and focused on optimization. Your experience should be more stable with this update. We will continue to work on improving performance even more.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have also introduced the Codex, which you can see by interacting with Sophia while on the ship. For now, it only contains Cards and Sodas. In future updates, creatures and more will be included in the Codex.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your feedbacks are so important for us.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added Codex.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Patch notes in the main menu will now automatically update via the Steam API.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added cards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added sodas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where some achievements were not being received.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Optimized for better and more stable performance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 1,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "3 new things, 1 fix and 5 other changes",
+   "keyChanges": [
+    "Fixed an issue where some achievements were not being received",
+    "Your feedbacks are so important for us",
+    "Optimized for better and more stable performance"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1801617199534485"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-09T20:36:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.422Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:58.578Z"
+  },
+  {
+   "id": "sodaman-235442@6-hotfix-1",
+   "gameId": "sodaman-235442",
+   "displayName": "Update 6 Hotfix 1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-05-22T11:08:10.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed the Snake not appearing on the selection screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Snake not dealing toxic damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the World's Coldest Soda freezing some creatures forever.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Gargoyle dealing damage instead of healing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "4 fixes",
+   "keyChanges": [
+    "Fixed the Snake not appearing on the selection screen",
+    "Fixed the Snake not dealing toxic damage",
+    "Fixed the World's Coldest Soda freezing some creatures forever"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1800357164403973"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-05-22T11:08:10.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.422Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:58.577Z"
+  },
+  {
+   "id": "sodaman-235442@6-2025-05-21",
+   "gameId": "sodaman-235442",
+   "displayName": "Update 6",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-05-21T20:10:08.000Z",
+   "notes": [
+    {
+     "title": "Added",
+     "items": [
+      {
+       "text": "Crossbow added (Wraith)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "20 new sodas added, 2 sodas changed (3 Green, 5 Orange, 4 Blue, 3 Red, 3 Purple, 4 Yellow)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Armory interface activated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Cards added to the operation results screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Community",
+     "items": [
+      {
+       "text": "Steam Trading cards, Badges, Profile Backgrounds, and Emojis are now active.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added Discord Rich Presence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Accessibility",
+     "items": [
+      {
+       "text": "Added mouse movement support.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Fixed",
+     "items": [
+      {
+       "text": "Fixed some economy related issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Augmentation and Card ability translations were not working.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where some abilities were not functioning correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where some abilities continued to work after being removed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that occurred when loading debug saves files.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cleared up some unused resources.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Various localization fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Minor optimizations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 8,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "Crossbow added (Wraith)",
+     "20 new sodas added, 2 sodas changed (3 Green, 5 Orange, 4 Blue, 3 Red, 3 Purple, 4 Yellow)",
+     "New Armory interface activated."
+    ]
+   },
+   "headline": "5 new things, 8 fixes and 1 other change",
+   "keyChanges": [
+    "20 new sodas added, 2 sodas changed (3 Green, 5 Orange, 4 Blue, 3 Red, 3 Purple, 4 Yellow)",
+    "New Armory interface activated",
+    "Cards added to the operation results screen"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1800357164384355"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-05-21T20:10:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.421Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:58.577Z"
+  },
+  {
+   "id": "sodaman-235442@5-2025-04-22",
+   "gameId": "sodaman-235442",
+   "displayName": "Update 5",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-04-22T18:26:43.000Z",
+   "notes": [
+    {
+     "title": "Hello Soda Lovers!",
+     "items": [
+      {
+       "text": "In today’s update, we’re bringing you cybernetic upgrades and the brand new Chaos Mode! With Chaos Mode, you can now customize your difficulty level and earn powerful new enhancements then use those enhancements to upgrade your cybernetics even further! You can find all the details about the update below check it out and let the chaos begin!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Chaos Mode is a game mode where players can set their own difficulty level and earn rewards based on it. This mode becomes available after completing the standard risk levels and offers a highly replayable experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Core Principles",
+     "items": [
+      {
+       "text": "Players can customize the challenge by selecting various chaos parameters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Each chaos option increases the game’s difficulty in a unique way.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As the chaos level increases, the quality and quantity of loot from enemies also increases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Starting a run in this mode requires a minimum of 8 chaos points.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Teoman and Sophia have developed a device that can detect and harness dark energy. Taking it a step further, Teoman discovered a way to fuse cybernetics with dark matter orb, making them significantly more powerful. These enhanced cybernetics require increasingly larger amounts of dark energy and with his new tech, Ripperdoc Teoman has made Sodaman even more unstoppable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Chaos Mode has been added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cybernetics can now be enhanced using Dark Matter Orbs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shocan boss battle now has its own music.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dark Matter Orbs can be obtained in Chaos Mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A “Continue without making a selection” option has been added to the soda selection screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now disable the sticker warning pop-up in the soda selection UI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "12 new cybernetics have been added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Ruckus Mode, which was tied to individual risk levels, has been removed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Arsenal, Cybernetics, Soda Selection, Inventory, and Operation interfaces have been reworked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where some UI screens would overlap.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where music would continue playing after the vending machine closed or was skipped.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a sorting issue in Fizzy Fury.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where navigating back from certain UI screens caused an incorrect item to be selected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a game-breaking bug caused by corrupted or empty save files.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the intro cinematic wouldn’t play when starting a new game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We aim to include all risk levels for Map 2, and we’ve also started early development on Map 3.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Balancing adjustments for new enemies and bosses in Map 2 are also on the way.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ll also continue adding new sodas! While we don’t have a specific release date yet, we’ve already been working on some behind the scenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ll be introducing a weapon modding system. It’s still too early to share full details, but we highly recommend getting excited. We have some big plans for this feature!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lastly we'll focus on expanding the story. We plan to add new dialogues and comic-style visuals that dive deeper into the narrative.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 6,
+    "balance": 0,
+    "other": 28,
+    "ps5": 0
+   },
+   "headline": "6 fixes and 28 other changes",
+   "keyChanges": [
+    "Fixed a bug where music would continue playing after the vending machine closed or was skipped",
+    "Fixed a sorting issue in Fizzy Fury",
+    "Fixed a game-breaking bug caused by corrupted or empty save files"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1797185861806702"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-04-22T18:26:43.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.421Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:58.576Z"
+  },
+  {
+   "id": "sodaman-235442@4-hotfix-1",
+   "gameId": "sodaman-235442",
+   "displayName": "Update 4 Hotfix 1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-03-22T15:49:44.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed a bug caused by layers. Walls that prevented the player from escaping caused enemies to remain outside.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "1 fix",
+   "keyChanges": [
+    "Fixed a bug caused by layers. Walls that prevented the player from escaping caused enemies to remain outside"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1794830910940699"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-03-22T15:49:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.420Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:10:58.574Z"
+  },
+  {
+   "id": "sodaman-235442@4",
+   "gameId": "sodaman-235442",
+   "displayName": "Hotfix 4",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-03-17T15:36:17.000Z",
+   "notes": [
+    {
+     "title": "Hey Soda Lovers!",
+     "items": [
+      {
+       "text": "We’re back with Sodaman’s second regular update! This patch mainly focuses on bug fixes, missing QoL improvements, and small additions to the soundtrack and art.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Of course, that’s not all we’ve been working on! In the next update, augmentations will finally become upgradeable. We’ll be sharing a devlog soon with all the details on how this system works. Plus, this update also introduces brand-new blueprints to the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "See you in the next update!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Steam Cloud Saves are now active.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Last used device information has been added to save slots.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Corrupted Core boss music has been added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Soda card type icons have been colored in the soda selection interface.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Snow Crash, iRun, Narcoke, Conqueror’s Half-Soda and Fat Ephesus soda visuals have been added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The arrows indicating the location of the Obelisks in the Crystal Heaven 3rd risk Quest have been removed and replaced with map icons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Augmentation Leopard Boxer has been changed to a maximum of 50% Exp gain.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Augmentation Evo-Boost now gives less combo points.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the issue where experience crystals would not merge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where some functions would not work after the loading screen was completed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where music would not play after the Vending Machine.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where the font size was distorted when the Context was changed in the Soda interface.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the footer buttons not appearing correctly in the Soda interface.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the locked augmentations being able to be picked up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where multiple prompt windows would open in some cases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where the White Death, Verglas and Automatic Orange sodas would continue to have their effects even after being replaced.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where iRun movement speed would not work.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where the Zenith-Strider, Titan-Turret, Iron-Ink, Ascendrix-Mad, Garavel Boxer, Nutrivolt Green and Nova-Modular augmentations would not work.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where the automatic scrolling would not work in the augmentations interface.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where the Faceless miniboss would attack the player even if they were far away.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 12,
+    "balance": 0,
+    "other": 13,
+    "ps5": 0
+   },
+   "headline": "12 fixes and 13 other changes",
+   "keyChanges": [
+    "Fixed the issue where experience crystals would not merge",
+    "Fixed the issue where some functions would not work after the loading screen was completed",
+    "Fixed the issue where music would not play after the Vending Machine"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1834602721188088"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-04T16:25:27.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T11:10:58.600Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 5,
+   "updatedAt": "2026-12-25T12:59:33.424Z"
+  },
+  {
+   "id": "sodaman-235442@3",
+   "gameId": "sodaman-235442",
+   "displayName": "Hotfix 3",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-03-03T15:09:24.000Z",
+   "notes": [
+    {
+     "title": "Hello Soda Lovers!",
+     "items": [
+      {
+       "text": "We've made it through the stress and excitement of launching our first game. Fortunately, Sodaman is now in Early Access, and we're officially kicking off the journey toward the full release by combining your feedback and requests with our plans. We sincerely thank you for playing the game and sharing your thoughts with us.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Today, we're excited to bring you the first update for the Early Access version of Sodaman! But before diving into the details, we have an important announcement:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "From now on, every update will be available exclusively to our Discord community before the official release.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "This decision is based on two main reasons",
+     "items": [
+      {
+       "text": "Minimizing overlooked bugs before the public release.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Gathering early feedback on the changes we've made.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "What’s Changed in the First Update?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We know there’s still plenty to improve, and we are committed to making Sodaman better with each update. Based on feedback from the past 10 days, this update focuses on two key areas:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game's difficulty level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The lack of meta-progression options.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Additions",
+     "items": [
+      {
+       "text": "Weapons can now be upgraded at the Gunsmith for a fee.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Button hover animations have been added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A note has been added to indicate that \"Final Threat\" missions are optional.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Patch notes can now be viewed in the main menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Soda slot names are now visible in the inventory interface on the soda selection screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Collectibles like health, magnets, and movement speed bonuses can now be found in supply crates on the map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Help texts have been added to the soda and card selection screens.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Soda slots in the Arsenal interface are now color-coded.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Warnings have been added to prevent accidental actions, such as removing a soda or exiting before saving a card deck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "If the character’s health is 20 or lower, the damage effect will remain on the screen with low transparency.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Collectibles like health and magnets are now visible on the map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The soda interface has been improved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Magnet and health visuals have been updated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Arsenal interface has been adjusted—under the \"ALL\" category, weapons are now sorted by type.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some map object icons have been changed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Balance Updates",
+     "items": [
+      {
+       "text": "The number of supply crates (previously crystals) has been increased.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Camera distance has been increased from 6.5 to 7.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reload times for all weapons have been reduced by 30%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Crystaloid Peon Blue (Fast Dark Blue Creatures): Attack speed has been slowed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Crystaloid Edoshi (Hedgehog): Movement speed has been reduced.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Red Thirst regeneration per stack: Common & Rare: 0.015 → 0.02: Epic & Legendary: 0.025 → 0.03",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Cynosure",
+     "items": [
+      {
+       "text": "Bonus damage to nearby enemies +50 → +75%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Summon slot count 1 → 2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fire rate 1.4 → 1.6",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Critical damage 2 → 2.5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spread 15 → 20",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "The Power",
+     "items": [
+      {
+       "text": "Fire rate 11 → 12",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Magazine size 16 → 20",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Dragonfurutsu",
+     "items": [
+      {
+       "text": "+100 → +25%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bullet size 1 → 1.2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Damage 350 → 450",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fire rate 2.8 → 2.6",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Critical damage 2.5 → 4",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bunjil",
+     "items": [
+      {
+       "text": "Strike slot count 1 → 2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "FACT",
+     "items": [
+      {
+       "text": "Strike slot count 2 → 3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Celesta",
+     "items": [
+      {
+       "text": "Spark slot count 1 → 2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bonus damage on ricochet +10 → +10%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Kaneda",
+     "items": [
+      {
+       "text": "Magazine size 7 → 9",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Damage 120 → 180",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed a loading error caused by old demo save files.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Resolved hitbox issues with certain map objects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Cobra Spit effect lasted longer than intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem where the deployment slot was not visible in the Arsenal interface.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Various localization fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "UI (interface) errors at different resolutions have been corrected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the mouse cursor prevented selections in certain situations.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed malfunctions in some cybernetics.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Permafrost's duration increasing with level-up has been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Performance optimizations have been made.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We're doing our best to make Sodaman even better. We'll continue to update the game frequently and consistently based on your feedback. Thank you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 9,
+    "fixed": 10,
+    "balance": 6,
+    "other": 33,
+    "ps5": 0,
+    "topNew": [
+     "Weapons can now be upgraded at the Gunsmith for a fee.",
+     "Button hover animations have been added.",
+     "A note has been added to indicate that \"Final Threat\" missions are optional."
+    ]
+   },
+   "headline": "9 new things, 6 balance changes, 10 fixes and 33 other changes",
+   "keyChanges": [
+    "Weapons can now be upgraded at the Gunsmith for a fee",
+    "A note has been added to indicate that \"Final Threat\" missions are optional",
+    "Soda slot names are now visible in the inventory interface on the soda selection screen"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1834602721185535"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-03T17:50:53.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T11:10:58.599Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 5,
+   "updatedAt": "2026-12-25T12:59:33.424Z"
+  },
+  {
+   "id": "sodaman-235442@2",
+   "gameId": "sodaman-235442",
+   "displayName": "Hotfix 2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-02-19T18:11:45.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed the issue where music would not play in Planet 2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Increased the distance between incoming cards to increase the visibility of OR text on the card selection screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed the issue where \"OR\" text would not be translated on the card selection screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where \"OVERRIDE\" text would not be translated on the soda change screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where money would reach a negative value. (Saves with money that went negative will start the game with $500)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where key actions would not be translated on map objects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where some blueprints would not be translated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where some card descriptions would not be translated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where some card visuals would not appear.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issues with some card logic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where incorrect colors were used for stat changes when leveling up a soda.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where a removed soda would appear when the interface was refreshed after removing a soda.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some localization errors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where blueprints would not appear at some risk levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Increased soda pick-up distance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed hit area of some creatures.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed localization issue in the interface that appears when Cybernetic Schematic is found.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where the player would not start with maximum health after being upgraded with Cybernetics.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Various performance improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Note: From now on, updates will continue weekly to ensure additions and bug fixes are correct.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 16,
+    "balance": 2,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "2 balance changes, 16 fixes and 2 other changes",
+   "keyChanges": [
+    "Increased soda pick-up distance",
+    "Increased the distance between incoming cards to increase the visibility of OR text on the card selection screen",
+    "Fixed the issue where music would not play in Planet 2"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1833968530901140"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-02T17:18:48.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T11:10:58.598Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 5,
+   "updatedAt": "2026-12-25T12:59:33.417Z"
+  },
+  {
+   "id": "sodaman-235442@1-2025-02-18",
+   "gameId": "sodaman-235442",
+   "displayName": "Update 1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-02-18T21:07:39.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Added input layout icons option to Control Settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added direct aim option to Control Settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added dead zone threshold option to Control Settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Important icons will now appear fixed to the map perimeter if they are out of bounds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added large map. (Keyboard: M key, Gamepad: East button)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Footer buttons can now be clicked with the mouse.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added Preview text to 2nd Planet (Proclivitas), Risk I.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Obelisks that need to be solved in Crystal Paradise, Risk 3 mission are now dangerous.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added Steam Deck input layout icons.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed the issue where characters would play walking animation while standing still in cutscenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where 2nd Planet (Proclivitas), Risk I boss would spawn constantly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where Tarion would always open the Boss Encounter UI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where creatures would not deal damage in some cases with their dash attack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Blood Shield sound issue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed formatting issue in Verglas description.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue not receiving enemy kill achievements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue not receiving weapon achievements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue not receiving wall not disappearing after killing Faceless.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue not disappearing card in \"Give Card\" option when multiselecting on map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed inconsistency in description of some cards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Enemy projectile positions are now updated by physics engine for hitbox consistency.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Golem Spike hitbox issue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some End Game UI text issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 13,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "4 new things, 13 fixes and 3 other changes",
+   "keyChanges": [
+    "Added direct aim option to Control Settings",
+    "Added dead zone threshold option to Control Settings",
+    "Added Preview text to 2nd Planet (Proclivitas), Risk I"
+   ],
+   "sourceIds": [
+    "steam-2178990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2178990/view/1791580426137286"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-02-18T21:07:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-2178990",
+      "checkedAt": "2026-12-25T12:59:33.415Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 6,
+   "updatedAt": "2026-12-25T12:59:33.416Z"
+  }
+ ],
+ "issues": []
+}

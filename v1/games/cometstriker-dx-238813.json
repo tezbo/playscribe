@@ -1,0 +1,388 @@
+{
+ "game": {
+  "id": "cometstriker-dx-238813",
+  "igdbId": 238813,
+  "name": "CometStriker DX",
+  "cover": {
+   "imageId": "coaork",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaork.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2krq",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2krq.jpg"
+  },
+  "ps5Release": "2024-01-20",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "cometstriker-dx-238813@2.0.0.3",
+   "gameId": "cometstriker-dx-238813",
+   "displayName": "Update 2.0.0.3",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-09-29T10:10:58.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "-Fixed bug where screen could be offset wrong on certain transitions in two player mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "1 fix",
+   "keyChanges": [
+    "Fixed bug where screen could be offset wrong on certain transitions in two player mode"
+   ],
+   "sourceIds": [
+    "steam-701040"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/701040/view/6339469370192477584"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-09-29T10:10:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-701040",
+      "checkedAt": "2026-12-25T12:50:08.154Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-09-29T10:10:58.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-701040",
+      "checkedAt": "2026-12-25T12:50:08.154Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-09-29T10:10:58.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-11T21:58:23.161Z"
+  },
+  {
+   "id": "cometstriker-dx-238813@2.0.0.2",
+   "gameId": "cometstriker-dx-238813",
+   "displayName": "Update 2.0.0.2",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-01-07T21:23:48.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "-Fixed bug where \"Classic Lt. Striker\" toggle could be changed during gameplay with \"Restore Defaults\" option.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "1 fix",
+   "keyChanges": [
+    "Fixed bug where \"Classic Lt. Striker\" toggle could be changed during gameplay with \"Restore Defaults\" option"
+   ],
+   "sourceIds": [
+    "steam-701040"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/701040/view/5410576585193163592"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-01-07T21:23:48.000Z",
+      "verification": "official",
+      "sourceId": "steam-701040",
+      "checkedAt": "2026-12-25T12:50:08.153Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-11T21:58:23.160Z"
+  },
+  {
+   "id": "cometstriker-dx-238813@post-2023-02-17",
+   "gameId": "cometstriker-dx-238813",
+   "displayName": "CometStriker DX Release!",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-02-17T22:40:26.000Z",
+   "notes": [
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "-Added challenge mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "-Added two player local coop.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "-Adjusted Lt. Striker's character graphics.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "-Added \"Classic Lt. Striker\" option in extras menu for those who want the old character graphics.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "-Adjusted Lt. Striker's shot damage/rate/fire.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "-Refined analog movement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Reduced various explosions hitbox sizes to better match graphic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "-Disabled screen shake on a certain character's bullet explosion.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Adjusted Scorpiod, Knight Beetle, and Super Squire Beetle on very hard difficulty.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "-Adjusted hitbox on Fungi.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "-Adjusted Launcher Crab boss on very hard difficulty.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "-Adjusted Reanimator boss on hard and very hard difficulty.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "-Bomber parasite explodes on player contact now no matter what.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Added tell for Strider dash speed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "-Fixed Labyrinth mode not being consistent across multiple platforms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Gravity Antlion now has an intro animation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Added \"Restore Defaults\" button to options menu that will restore default settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "------------------------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Note",
+     "items": [
+      {
+       "text": "64-bit is required for CometStriker DX. Players with 32-bit computers will not receive this update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 1,
+    "balance": 7,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "5 new things, 7 balance changes, 1 fix and 6 other changes",
+   "keyChanges": [
+    "Added two player local coop",
+    "Added tell for Strider dash speed",
+    "Adjusted Lt. Striker's character graphics"
+   ],
+   "sourceIds": [
+    "steam-701040"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/701040/view/5059268099241490762"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-02-17T22:40:26.000Z",
+      "verification": "official",
+      "sourceId": "steam-701040",
+      "checkedAt": "2026-12-25T12:50:08.153Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T10:59:41.411Z"
+  },
+  {
+   "id": "cometstriker-dx-238813@major-2022-05-23",
+   "gameId": "cometstriker-dx-238813",
+   "displayName": "Update Notes For May 23",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2022-05-23T19:30:16.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Updated various libraries the game uses.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Game should run great on the Steam Deck now!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 change",
+   "keyChanges": [
+    "Updated various libraries the game uses"
+   ],
+   "sourceIds": [
+    "steam-701040"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/701040/view/4292505348840851514"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-05-23T19:30:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-701040",
+      "checkedAt": "2026-12-25T12:50:08.152Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-11T21:58:23.159Z"
+  }
+ ],
+ "issues": []
+}

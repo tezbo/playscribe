@@ -1,0 +1,1485 @@
+{
+ "game": {
+  "id": "heretic-shadow-of-the-serpent-riders-360246",
+  "igdbId": 360246,
+  "name": "Heretic: Shadow of the Serpent Riders",
+  "cover": {
+   "imageId": "coa8z3",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coa8z3.jpg"
+  },
+  "squareCover": null,
+  "artwork": null,
+  "ps5Release": "2025-08-07",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "heretic-shadow-of-the-serpent-riders-360246@2",
+   "gameId": "heretic-shadow-of-the-serpent-riders-360246",
+   "displayName": "Update 2",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-04T18:27:51.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Heretic + Hexen Update 2 introduces new additions to Raven Vault, gameplay improvements, bug fixes, and modding enhancements. Now available on all platforms!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "✨New Features",
+     "items": [
+      {
+       "text": "We have updated the Raven Vault with a new batch of development materials found shortly before we released the game in August. Be sure to go through the sections and check everything out!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "General",
+     "items": [
+      {
+       "text": "Keys will no longer reset when respawning in cooperative mode when modern cooperative is disabled",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed some rare crashes around changing music when navigating through the Raven Vault",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Sky drawing no longer repeats when looking straight up with the fullscreen HUD enabled",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Heretic",
+     "items": [
+      {
+       "text": "Improved physics when walking over explosive pods, making them harder to accidentally slip off now",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Tomed Dragon Claw sub-projectiles will no longer immediately explode when firing at the floor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Hexen",
+     "items": [
+      {
+       "text": "Enemies can no longer see or use melee attacks on you through polygonal objects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Class selection now works properly when changing class in split screen multiplayer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Disabled difficulty modifiers from incorrectly showing up when changing class",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed missing sprites in Mage's Arc of Death attack",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "🧑‍🏭🖥️PC Fixes",
+     "items": [
+      {
+       "text": "Vibration settings are now set correctly per player in split screen modes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "For creators and modders",
+     "items": [
+      {
+       "text": "Modding Changes: Additional textures and flats from the Raven Vault added to HERETIC.WAD for use in mods",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Modding Changes: Added ability to override built-in state jumps in action functions via custom state labels, similar to community source ports",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Modding Changes: EXDEFS and ANIMDEFS lumps are now loaded 'cumulatively', i.e. all lumps of the same name will be loaded, instead of only the 'last' one",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Modding Changes: EXDEFS: Added ability for actors to define a custom spawn ID for use in ACS scripts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Modding Changes: EXDEFS: Added ability to assign custom terrain definitions (e.g. water splashes, lava, ice) to floor textures",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Modding Changes: EXDEFS: Added ability to add & replace strings (text) for all supported languages",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Modding Changes: EXDEFS: Added ability to define custom switch textures",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Modding Changes: EXDEFS: Added support for MBF21 functions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Modding Changes: GAMECONF: Added ability for a mod to override Enhancement options (e.g. force enhanced enemies/weapons/items on or off)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Modding Changes: GAMECONF: Added a new \"gamedefaults\" section which allows for customizing many previously-hardcoded values that differ per-game (e.g. menu sounds, falling damage, etc.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "foldedGroups": [
+    "Modding Changes"
+   ],
+   "digest": {
+    "new": 10,
+    "fixed": 3,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "10 new things, 3 fixes and 9 other changes",
+   "keyChanges": [
+    "Improved physics when walking over explosive pods, making them harder to accidentally slip off now",
+    "Fixed some rare crashes around changing music when navigating through the Raven Vault",
+    "Fixed missing sprites in Mage's Arc of Death attack"
+   ],
+   "sourceIds": [
+    "steam-3286930"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3286930/view/1815034433041603"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-04T18:27:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-3286930",
+      "checkedAt": "2026-12-25T12:53:45.877Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-04T18:27:51.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3286930",
+      "checkedAt": "2026-12-25T12:53:45.878Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-11-04T18:27:51.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T07:23:47.639Z"
+  },
+  {
+   "id": "heretic-shadow-of-the-serpent-riders-360246@1",
+   "gameId": "heretic-shadow-of-the-serpent-riders-360246",
+   "displayName": "Update 1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-09-26T16:01:44.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Update 1 introduces a variety of new features, gameplay changes, fixes, and modding improvements and is available on all platforms",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hexen: Buffed Bloodscourge damage and adjusted autoaim behavior to work better with large crowds of enemies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Hexen: Slightly increased attack speed of Timon's Axe",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hexen: Decreased Quietus mana usage from 14 of each type to 10",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Hexen: Slightly increased Wraithverge mana usage from 18 to 20",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hexen: Improved smoothness of weapon attack animations for the weapons: Timon's Axe, Hammer of Retribution, Mace of Contrition, Wraithverge, Sapphire Wand, and Bloodscourge",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved smoothness of weapon raise and lower animations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Disable menu ambience if music soundtrack is set to None",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed option for exclusive fullscreen to fix some issues with Game Bar overlays and to allow virtual keyboard to work",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "————————————————————————————————————————————————————",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "✨New Features",
+     "items": [
+      {
+       "text": "Heretic: Added original game's Firemace placement randomization (albeit with 100% spawn chance instead of the original's 75%)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added option to disable cutscene subtitles in Accessibility menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added option to restore original two-button press behavior when selecting inventory items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added option to restore original behavior where flying forward or backward will keep you at the same height, regardless of looking up or down",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added option to disable weapon animation smoothing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added 'look up', 'look down', and 'center view' key bindings",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Allow use of more buttons to advance through intermission text screens",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Gameplay Modifiers menu is now accessible from episode and player class screens, instead of just difficulty selection",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added support for using the Windows virtual keyboard for text inputs",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "🧑‍🏭Fixes",
+     "items": [
+      {
+       "text": "Automap now scrolls at a consistent speed regardless of screen resolution",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Automap now zooms more quickly when using a mouse wheel",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Strafe left and right keys will now cancel each other out to match original game behavior",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Monsters can no longer be pushed off ledges by player weapon attacks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Triggers can no longer be skipped in certain circumstances when sliding along walls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Enemy missiles will no longer fire slightly downward, preventing incorrectly exploding on certain windowsills",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Monster melee attacks no longer have infinite height",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Multiplayer scoreboards will no longer show zeroed out stats in certain cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed cases where disabling viewbob would cause weapon sprites to offset incorrectly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Locked door messages will no longer print if door is activated from back side",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed strafe modifier key not working for mouse or controller movement",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed missing accented glyphs in supported languages when using Classic typeface",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevented messages at the top of the screen from being stuck after loading certain save games",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Heretic: The Chaos Serpent in Faith Renewed will no longer shoot fireballs over the player’s head",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Heretic: Gauntlets will no longer push enemies backward",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Heretic: Fixed status bar not redrawing correctly on level transition if crossfade option is disabled",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Heretic: Shadowspheres will now correctly penalize enemy aiming at the player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Heretic: Fix black box on Firemace sprite",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Hexen: Fixed cases where weapon sprites for certain melee weapons (e.g. Cleric Mace) would occasionally jitter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Hexen: Fixed explosions having infinite height",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Hexen: Messages for switch sequences in Deathkings will now print properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "🗺️🔀🧑‍🏭Level Changes & Fixes",
+     "items": [
+      {
+       "text": "Heretic: Fixed inconsistent blood floor texture behavior; blood floors will no longer deal damage)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Heretic: Fixed inconsistencies between types of locked door textures to be consistent with original game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Heretic: E1M6: Fixed an instance of overlapping monsters on Hard difficulty",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Heretic: E2M1: Removed a few Weredragons in singleplayer, for a bit less grind",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Heretic: E2M2: Remove mid-air floating stalactite",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Heretic: E2M5: Fixed non-damaging lava sector around yellow key",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Heretic: E2M7: Remove unreachable enemies from disabled green key track on easier difficulty modes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Heretic: E3M5: Fixed gargoyles getting randomly stuck on hanging corpses",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Heretic: E3M6: Remove out-of-bounds Quartz Flask which caused 100% items being unobtainable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Heretic: E4M2: Fixed softlock caused by skipping triggers for lowering the yellow key pyramid",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Heretic: E5M1: Fixed unobtainable secrets; add additional Tome of Power to maze area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Heretic: E5M2: Fixed missing texture on waterfall steps after blue door",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Heretic: E5M3: \"Pod-walk\" and \"Barrel-walk\" sections are no longer required to reach the non-secret exit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Heretic: E5M5: Fixed unobtainable secrets",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Heretic: E5M6: Fixed sky-pillar cutoff when viewing the starting area from the secret ledge outdoors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Faith Renewed: E5M1: Fixed unobtainable secret",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Faith Renewed: E1M3: Fixed softlock caused by progressing beyond the green doors without a green key",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Faith Renewed: E1M6: Fixed non-lava damaging floor sector",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Faith Renewed: E1M7: Fixed unintended skip to yellow key and softlock caused by leaping into firepits near start",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Faith Renewed: E1M9: Fixed being able to escape beyond the playable bounds of the map in certain areas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Vestiges of Grandeur: Serpent Temple: Fixed portals to Garden of Medea and Korax's Domain only being usable one time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Vestiges of Grandeur: Korax's Domain: Fixed softlock when choosing incorrectly for the final puzzle switch",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Vestiges of Grandeur: Korax's Domain: Fixed co-op shortcut teleporter only being usable one time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "————————————————————————————————————————————————————",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "For creators and modders",
+     "items": [
+      {
+       "text": "Modding Changes: Added warning that the mod uploader is not available when using a controller",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Modding Changes: Heretic: Added a new non-randomized Firemace actor that can be placed in custom maps",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Modding Changes: Heretic: Resolved issue where wand start option was not available when launching Heretic mods",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Modding Changes: Heretic: Removed ambient sound limit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Modding Changes: Heretic: Removed D'Sparil boss teleport spot limit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Modding Changes: Heretic: Sector type 4 will now visually scroll again",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Modding Changes: Added WF_AUTOAIMFARTHEST flag for weapons; instructs weapon to priortize the furthest available target for autoaim, rather than the nearest",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Modding Changes: Added A_MStaffAttackEX (customizable Bloodscourge attack) codepointer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Modding Changes: Fix issue when setting playerclass flags in EXDEFS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Modding Changes: A_RadiusDamage now has flags for customizing behavior",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Modding Changes: Added 'endpalette' and 'enddemon' UMAPINFO keys, allowing arbitrary maps to use finales for Heretic Episodes 2 and 3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Modding Changes: Fix crash when loading certain old mods that utilize custom textures",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Modding Changes: Updated order of graphic lumps in IWADs to match the originals, to fix potential HUD display issues in community source ports",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Modding Changes: Moved UMAPINFO lump for Heretic to heretic_ex.wad, for better compatibility with community source ports",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Modding Changes: Only evaluate the -warp commandline option on first launch, not when switching games in the game selection screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "foldedGroups": [
+    "Modding Changes"
+   ],
+   "mergedGroups": [
+    "Changes",
+    "✨New Features",
+    "Changes"
+   ],
+   "digest": {
+    "new": 14,
+    "fixed": 46,
+    "balance": 2,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "14 new things, 2 balance changes, 46 fixes and 12 other changes",
+   "keyChanges": [
+    "Improved smoothness of weapon raise and lower animations",
+    "Added option to disable weapon animation smoothing",
+    "Hexen: Improved smoothness of weapon attack animations for the weapons: Timon's Axe, Hammer of Retribution, Mace of Contrition…"
+   ],
+   "sourceIds": [
+    "steam-3286930"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3286930/view/1811772772281717"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-26T16:01:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-3286930",
+      "checkedAt": "2026-12-25T12:53:45.876Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-26T16:01:44.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3286930",
+      "checkedAt": "2026-12-25T12:53:45.877Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-09-26T16:01:44.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T07:23:47.638Z"
+  },
+  {
+   "id": "heretic-shadow-of-the-serpent-riders-360246@post-2025-08-07",
+   "gameId": "heretic-shadow-of-the-serpent-riders-360246",
+   "displayName": "Heretic + Hexen Release Notes",
+   "kind": "dayOne",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-08-07T19:27:49.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Now, the definitive re-release of Heretic + Hexen are available today on Xbox One, Xbox Series X|S, PlayStation 4, PlayStation 5 and Nintendo Switch, in addition to PC platforms and Game Pass (subscription required).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5",
+        "xboxSeries"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "What’s Included",
+     "items": [
+      {
+       "text": "Heretic: Shadow of the Serpent Riders",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hexen: Beyond Heretic",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hexen: Deathkings of the Dark Citadel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Heretic: Faith Renewed (New)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hexen: Vestiges of Grandeur (New)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🤼‍♂️Online, Local, Cooperative and Deathmatch Multiplayer – with Cross-Platform play",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Heretic + Hexen supports split-screen multiplayer for up to four players on all platforms, with eight-player split-screen available on Xbox Series X|S, and PC. Play together with friends in Co-op or face off in Deathmatch - no matter which platform they prefer! Cross-platform play is available on all platforms, so you can play Heretic + Hexen with everybody else playing it and join lobbies quickly using a room code.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "🔦Explore the Raven Vault",
+     "items": [
+      {
+       "text": "Enter the Raven Vault and explore a treasure of behind-the-scenes materials from the making of the original versions of these classic games",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🎶The Tome of Power is yours (to turn up to 11)!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Toggle between the classic MIDI and FM Synth soundtracks from the original games composed by Kevin Schilder or turn the volume knob up to 11 and play with the enhanced (Tome of Power) soundtrack by composer Andrew Hulshult",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🗿Explore and Upload Community-Published Mods",
+     "items": [
+      {
+       "text": "Explore and play mods published by other Heretic + Hexen community members or publish mods for others to enjoy (See FAQ below for details)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🗣Added Language Support & Accessibility Features",
+     "items": [
+      {
+       "text": "Twelve new translations have also been added: French, Italian, German, Castilian Spanish, Mexican Spanish, Brazilian Portuguese, Polish, Russian, Japanese, Korean, Tradition Chinese and Simplified Chinese.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "With this release, we are adding new accessibility features so Heretic + Hexen can be enjoyed by even more players. Learn more about the accessibility features in our guide at the link here.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "❔FAQs",
+     "items": [
+      {
+       "text": "🔹What platforms is Heretic + Hexen available on?: Heretic + Hexen is available on Xbox Series X|S, Xbox One, Nintendo Switch, PlayStation 5, PlayStation 4, the Windows Store/Xbox Windows app, Steam and Good Old Games",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5",
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "🔹What subscription services is Heretic + Hexen available on?: Heretic + Hexen is available on Game Pass Ultimate, including PC Game Pass. It will be available on NVIDIA’s GeForce NOW and Boosteroid soon",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "🔹What streaming services is Heretic + Hexen available on?: Heretic + Hexen is available on xCloud (requires Game Pass Ultimate subscription) and Steam (game ownership required) for cloud streaming. It will be available on NVIDIA’s GeForce NOW and Boosteroid soon",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "🔹I already own one of the original games on the Windows Store/Xbox Windows app, Steam or GOG. How do I access the new release?: Customers who already own the original DOS versions of Heretic: Shadow of the Serpent Riders, Hexen: Beyond Heretic and Hexen: Deathkings of the Dark Citadel receive a free upgrade to Heretic + Hexen in their respective game library on the same platform(s). The upgrades should already be there by the time you read this",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "pc",
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "🔹I already own one of the original games on the Windows Store/Xbox Windows app, Steam or GOG. How do I access the original versions?: Customers who already own the original version(s) of these games will be able to download and play them from their games library on the respective platform(s). The originals will also be available for all Heretic + Hexen owners in the Steam version of Heretic + Hexen as launch options and as download options in the GOG version of Heretic + Hexen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "pc",
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "🔹Will my saves carry over to Heretic + Hexen if already own one of the original games on the Windows Store/Xbox Windows app, Steam or GOG?: Save games from the original versions of Heretic: Shadow of the Serpent Riders, Hexen: Beyond Heretic and Hexen: Deathkings of the Dark Citadel aren’t compatible with the enhanced version of Heretic + Hexen. The original versions of the games are available if there are any saves you want to continue (see above for instructions). The enhanced release also allows you to play any campaign in any order, or you can use Level Select",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "pc",
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "🔹What happened to the Heretic + Hexen (Pack) Collection on Steam and GoG which included Heretic, Hexen and Hexen II?: These bundles are no longer available for purchase. Anyone who purchased them prior to August 7, 2025 will still be able to download and play any of the included titles in their library and receive the Heretic + Hexen upgrade for free on the corresponding platform",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "🔹How do I play with friends on other platforms?: The easiest way to join a cross-play match with friends is using the room code system. The room code is a four-letter code that can be seen inside the pre-game lobby.: Note that on some platforms, cross-play may be disabled at the system level. If you have problems joining cross-play matches, ensure that this option is enabled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔹What resolutions and framerates are supported on each platform?: PC: Maximum supported by video card/display (multiple display resolutions supported)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Nintendo Switch: 720p at 60 FPS (Handheld), 1080p at 60 FPS (Docked)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "PlayStation 4: 1080p at 60 FPS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "PlayStation 4 Pro: Native 4K at 60FPS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "Xbox One: 1080p at 60 FPS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "Xbox One X: Native 4K at 60 FPS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "PlayStation 5: Native 4K at 120 FPS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "Xbox Series X|S: Native 4K at 120 FPS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "🔹Do I need an always online connection to play the game?: Heretic + Hexen only requires an online connection to play online multiplayer game modes. Single player campaigns and local multiplayer via split-screen, LAN or ad-hoc on Nintendo Switch can be played while offline",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔹Do I need a Bethesda.net account to play the game?: Heretic + Hexen only requires a Bethesda.net account for online multiplayer and using the in-game mod browser (all platforms) or uploader (PC only)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "🔹Is Mouse + Keyboard support available on all platforms?: Controller, keyboard and mouse are supported on all platforms, including consoles. Split-screen is available with mixed mouse/keyboard & controller support",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔹What controllers are supported on PC?: The following controllers are supported by Heretic + Hexen on PC in both wired and wireless configurations:",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "DualShock 4 (gyroscopic aiming and vibration also supported)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "DualSense (gyroscopic aiming and vibration also supported)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Nintendo Switch Pro (gyroscopic aiming and vibration also supported)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Xbox controllers (vibration also supported)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "Heretic + Hexen should also be compatible with all Xinput-compatible controllers, and many other third-party controllers; however, input mappings may need to be manually set up",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔹Is the Steam Controller supported?: Heretic + Hexen does not support the Steam Controller",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "🔹How do I create a mod?: DoomTools offers an array of essential utilities for creating a compatible WAD file (requires Java), Ultimate DOOM Builder for level editing (requires Microsoft .Net Framework 4.7.2) and SLADE for WAD file editing: We also recommend utilizing online DOOM community wikis such as: DoomWiki.org: , and Discords, such as UDB’s and SLADE’s",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔹How do I publish a mod?: Mod uploading is only available on PC versions and you must be signed in to your Bethesda.net account to do so. To begin, select Bethesda.net from the Main Menu and sign into an existing or create a new account, back out to the Main Menu and select a game (e.g. Heretic). Next, select \"MODS\" from the Menu and then select \"UPLOAD\" and follow the instructions given",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "🔹How come I only see Featured mods on Nintendo Switch?: Only Featured Mods are available on Nintendo Switch due to platform policies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔹When will I be able to purchase Heretic + Hexen in South Korea?: We plan on releasing Heretic Hexen on the supported digital platform storefronts in South Korea within a few weeks. Stay tuned for the announcement",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🖥PC Specs",
+     "items": [
+      {
+       "text": "Minimum Spec (1080p/60 HZ)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "OS: Win 10 64-bit version",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "CPU: Intel Core i5-3570 @3.4 GHz or AMD Ryzen 3 1300X @3.5 GHz",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "GPU: NVIDIA GeForce GTX 650 TI (2GB) or AMD HD 7750 (1GB) - make sure to have the latest public release drivers installed",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "8GB System RAM",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Minimum 2GB free space on hard drive",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "High speed broadband connection required for online play",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Recommended Spec (*4K/120 HZ)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "OS: Win 10 64-bit version",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "CPU:Intel Core i5-6600k @3.5 GHz or AMD Ryzen 5 1600 @3.2 GHz",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "GPU: NVIDIA GeForce GTX 1070 (8GB) or AMD RX Vega 56 (8GB) or Intel Arc A 580 (8GB) - make sure to have the latest public release drivers installed",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "8GB System RAM",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Minimum 2GB free space on hard drive",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "High speed broadband connection required for online play",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "*Compatible display required",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "✔Known Issues",
+     "items": [
+      {
+       "text": "All Platforms",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔸Issue: In some cases, usernames will not be visible in multiplayer lobbies: Resolution: If encountered, this issue should be resolved by having affected players leave and rejoin the lobby",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔸Issue: In rare instances, players can get stuck and not be able to move: Resolution: If encountered, this issue can be resolved by restarting the level or by using noclip (keyboard required) to get unstuck",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "🔸Issue: If additional players are added locally via other controllers when the primary player accepts an online multiplayer invite, only the primary player will join the lobby: Resolution: To work around this issue, set up additional players for split-screen play before the primary user accepts the multiplayer invite",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔸Issue: Text may overlap in some multiplayer menus if using the classic font in a non-widescreen display resolution: Resolution: To work around this issue, use the modern font and/or set the game to display at a widescreen resolution (compatible display required)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔸Issue: Opening and closing the chat menu with a controller results in menu input needing to be entered twice: Resolution: To work around this issue, avoid opening and closing the chat window using a controller, attach a mouse and keyboard for menu navigation (supported on all platforms) or restart the game: Xbox Series X|S",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "🔸Issue: Attempting to join an online multiplayer lobby with 8 players set up for local split-screen play on a single console may result in a message indicating on or more accounts failed to sign in: Resolution: To work around this issue, go online with 4 players in local slit-screen then back out and add another player and go online. Repeat this process for every player added until you get to 8: PC - Steam and Steam Deck",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔸Issue: If different input actions are mapped simultaneously to controller and mouse + keyboard buttons, the corresponding HUD indicator may not appear: Resolution: To work around this issue, avoid assigning conflicting controller and keyboard + mouse inputs. If encountered, resetting the inputs to default values should also resolve it: PC (All Versions)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "🔸Issue: When attempting to upload/publish a mod, an “Error getting content ID (InvalidArgument)” error message will appear if a given text field contains too many text characters: Resolution: To work around this issue, reduce the number of characters in any text field that is heavily populated and reattempt the mod upload/publish action. Repeat until the message no longer appears",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 0,
+    "other": 53,
+    "ps5": 5
+   },
+   "headline": "2 new things and 53 other changes",
+   "keyChanges": [
+    "With this release, we are adding new accessibility features so Heretic + Hexen can be enjoyed by even more players. Learn more about the…",
+    "🤼‍♂️Online, Local, Cooperative and Deathmatch Multiplayer – with Cross-Platform play",
+    "🎶The Tome of Power is yours (to turn up to 11)!"
+   ],
+   "sourceIds": [
+    "steam-3286930"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3286930/view/1807332909580380"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-07T19:27:49.000Z",
+      "verification": "official",
+      "sourceId": "steam-3286930",
+      "checkedAt": "2026-12-25T12:53:45.874Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-07T19:27:49.000Z",
+      "verification": "official",
+      "sourceId": "steam-3286930",
+      "checkedAt": "2026-12-25T12:53:45.875Z"
+     },
+     "bundles": [],
+     "verification": "official",
+     "alert": {
+      "style": "standard",
+      "from": "2025-08-07T19:27:49.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T12:11:25.387Z"
+  }
+ ],
+ "issues": [
+  {
+   "id": "ea75d962302f",
+   "text": "All Platforms",
+   "status": "addressed",
+   "firstReleaseId": "heretic-shadow-of-the-serpent-riders-360246@post-2025-08-07",
+   "addressedBy": "heretic-shadow-of-the-serpent-riders-360246@1",
+   "addressedAt": "2025-09-26T16:01:44.000Z"
+  },
+  {
+   "id": "f37d5244deef",
+   "text": "🔸Issue: In some cases, usernames will not be visible in multiplayer lobbies: Resolution: If encountered, this issue should be resolved by having affected players leave and rejoin the lobby",
+   "status": "open",
+   "firstReleaseId": "heretic-shadow-of-the-serpent-riders-360246@post-2025-08-07"
+  },
+  {
+   "id": "8d483e3249f8",
+   "text": "🔸Issue: If additional players are added locally via other controllers when the primary player accepts an online multiplayer invite, only the primary player will join the lobby: Resolution: To work around this issue, set up additional players for split-screen play before the primary user accepts the multiplayer invite",
+   "status": "open",
+   "firstReleaseId": "heretic-shadow-of-the-serpent-riders-360246@post-2025-08-07"
+  },
+  {
+   "id": "6fb48d9fa30b",
+   "text": "🔸Issue: Text may overlap in some multiplayer menus if using the classic font in a non-widescreen display resolution: Resolution: To work around this issue, use the modern font and/or set the game to display at a widescreen resolution (compatible display required)",
+   "status": "open",
+   "firstReleaseId": "heretic-shadow-of-the-serpent-riders-360246@post-2025-08-07"
+  },
+  {
+   "id": "c2e1135945d7",
+   "text": "🔸Issue: Opening and closing the chat menu with a controller results in menu input needing to be entered twice: Resolution: To work around this issue, avoid opening and closing the chat window using a controller, attach a mouse and keyboard for menu navigation (supported on all platforms) or restart the game: Xbox Series X|S",
+   "status": "open",
+   "firstReleaseId": "heretic-shadow-of-the-serpent-riders-360246@post-2025-08-07"
+  },
+  {
+   "id": "0eb1ae697d86",
+   "text": "🔸Issue: Attempting to join an online multiplayer lobby with 8 players set up for local split-screen play on a single console may result in a message indicating on or more accounts failed to sign in: Resolution: To work around this issue, go online with 4 players in local slit-screen then back out and add another player and go online. Repeat this process for every player added until you get to 8: PC - Steam and Steam Deck",
+   "status": "open",
+   "firstReleaseId": "heretic-shadow-of-the-serpent-riders-360246@post-2025-08-07"
+  },
+  {
+   "id": "52627ca112c3",
+   "text": "🔸Issue: When attempting to upload/publish a mod, an “Error getting content ID (InvalidArgument)” error message will appear if a given text field contains too many text characters: Resolution: To work around this issue, reduce the number of characters in any text field that is heavily populated and reattempt the mod upload/publish action. Repeat until the message no longer appears",
+   "status": "open",
+   "firstReleaseId": "heretic-shadow-of-the-serpent-riders-360246@post-2025-08-07"
+  }
+ ]
+}

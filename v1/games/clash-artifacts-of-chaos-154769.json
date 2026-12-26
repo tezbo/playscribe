@@ -1,0 +1,642 @@
+{
+ "game": {
+  "id": "clash-artifacts-of-chaos-154769",
+  "igdbId": 154769,
+  "name": "Clash: Artifacts of Chaos",
+  "cover": {
+   "imageId": "co60e1",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co60e1.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ary9l",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ary9l.jpg"
+  },
+  "ps5Release": "2023-03-09",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "clash-artifacts-of-chaos-154769@major-2024-03-15",
+   "gameId": "clash-artifacts-of-chaos-154769",
+   "displayName": "Clash minor Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-03-15T13:48:05.000Z",
+   "notes": [
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Prevents the duplicate bosses bug (which could happen late in the game).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a few rare crashes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "2 fixes",
+   "keyChanges": [
+    "Prevents the duplicate bosses bug (which could happen late in the game)",
+    "Fixed a few rare crashes"
+   ],
+   "sourceIds": [
+    "steam-1430680"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1430680/view/7309977427438589282"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-03-15T13:48:05.000Z",
+      "verification": "official",
+      "sourceId": "steam-1430680",
+      "checkedAt": "2026-12-25T12:49:58.730Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-03-15T13:48:05.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1430680",
+      "checkedAt": "2026-12-25T12:49:58.730Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-03-15T13:48:05.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-11T21:58:15.296Z"
+  },
+  {
+   "id": "clash-artifacts-of-chaos-154769@28515",
+   "gameId": "clash-artifacts-of-chaos-154769",
+   "displayName": "Patch 28515",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-03-15T14:28:16.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings, dear fighters!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've just rolled out a new update, bringing lots of tweaks to exploration, inventory and more...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Exploration",
+     "items": [
+      {
+       "text": "Added additional details to environments to help with navigation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved world map legibility.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Progression tab moved to the first slot for easy access.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Levelling",
+     "items": [
+      {
+       "text": "Enemy health bars change color when they are highly above your level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Skill points and experience points notifications added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player stats now include effect of armor in the player level tab.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Inventory",
+     "items": [
+      {
+       "text": "Inventory tabs can be cycled through.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tchaks can now be equipped and unequipped from the inventory slots.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Combat",
+     "items": [
+      {
+       "text": "Created short tutorial videos in the game over screen to remind players of the core combat mechanics.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some special attacks have minor buffs to stun.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Parry buffed in damage output and slightly larger active frames.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hornet Artifact damage scaled for Titan enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed potential crash at startup.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed non-progression at temple entrance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bug when summoning identical characters with the pact artifact.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed flasks not producing mixtures when mixing certain ingredients.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Dark Enemies not appearing when defeating day time counterpart.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed boss being able to kill player after being defeated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed enemies not having proper level when summoned with Pact Artifact.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed poison damage animation not showing up on certain enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 8,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "2 new things, 8 fixes and 12 other changes",
+   "keyChanges": [
+    "Added additional details to environments to help with navigation",
+    "Improved world map legibility",
+    "Fixed potential crash at startup"
+   ],
+   "sourceIds": [
+    "steam-1430680"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1430680/view/5125698536850445292"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-03-15T14:28:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-1430680",
+      "checkedAt": "2026-12-25T12:49:58.729Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-03-15T14:28:16.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1430680",
+      "checkedAt": "2026-12-25T12:49:58.729Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-03-15T14:28:16.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-11T21:58:15.294Z"
+  },
+  {
+   "id": "clash-artifacts-of-chaos-154769@28402",
+   "gameId": "clash-artifacts-of-chaos-154769",
+   "displayName": "Patch 28402",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-03-10T13:56:15.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A small patch has just been pushed to Steam to fix a number of issues that were reported to us.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Here's what changed",
+     "items": [
+      {
+       "text": "Added confirmation pop-up for assigning skill points and figurines.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed Boy disappearing after the Palace Cinematic. For corrupt save files visiting the area where Claw Boss is located restores the Boy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Boss not responding after being attacked in night phase.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added additional facial animations and lip syncing to Pseudo and other characters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed enemy physics bug where they could be pushed at a great distance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed first person camera pain animation not showing up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Dead enemies no longer collide with invisible walls.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed water volumes sometimes not working.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved smoke artifact Player vs Enemy (enemies strike each other accidentally)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed issues with hard lock in first person mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed foot placement \"jittering\" and collision detection for giant enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved enemy placement for non-targeted enemies in first person mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Titan mammoth has updated hitboxes and less predictable attack patterns",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Credits updated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We want to thank you for your cooperation and patience, and hope you're having a grand time in the lands of Zenozoik.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 7,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "4 new things, 7 fixes and 6 other changes",
+   "keyChanges": [
+    "Added additional facial animations and lip syncing to Pseudo and other characters",
+    "Improved smoke artifact Player vs Enemy (enemies strike each other accidentally)",
+    "Improved enemy placement for non-targeted enemies in first person mode"
+   ],
+   "sourceIds": [
+    "steam-1430680"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1430680/view/5070528810295882836"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-03-10T13:56:15.000Z",
+      "verification": "official",
+      "sourceId": "steam-1430680",
+      "checkedAt": "2026-12-25T12:49:58.728Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-03-10T13:56:15.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1430680",
+      "checkedAt": "2026-12-25T12:49:58.728Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-03-10T13:56:15.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-11T21:58:15.293Z"
+  },
+  {
+   "id": "clash-artifacts-of-chaos-154769@post-2022-10-06",
+   "gameId": "clash-artifacts-of-chaos-154769",
+   "displayName": "Steam Next Fest Demo - Patch Notes",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-10-06T13:21:43.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Howdy All,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thanks for checking out the Clash: Artifacts of Chaos demo as part of the Steam Next Fest. We've been blown away by the support and feedback we've received so far. We're hard at work preparing for the release on February 9th, but we couldn't leave some of the problems with the demo unaddressed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So we've pushed out a small patch that should fix a few cases of crashing and expand on a few missing options.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Steam Fest Demo Patch",
+     "items": [
+      {
+       "text": "Added Invert Y axis to camera options in settings menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added camera sensitivity options in the settings menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed crash in dialog manager.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed crash related to challenge totems.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed stability issue related to achievements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed AIs not locating the player if they were too far away.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ensured enemies will not retreat when they are engaged in first person.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "AIs not participating in the Ritual can no longer attack the player during it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Manual camera lock is enabled on ragdolled enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Area confinement function uses a collision mesh instead of gradually affecting the player’s velocity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 4,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "2 new things, 4 fixes and 7 other changes",
+   "keyChanges": [
+    "Fixed crash in dialog manager",
+    "Fixed crash related to challenge totems",
+    "Fixed stability issue related to achievements"
+   ],
+   "sourceIds": [
+    "steam-1430680"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1430680/view/4613399405940204198"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-10-06T13:21:43.000Z",
+      "verification": "official",
+      "sourceId": "steam-1430680",
+      "checkedAt": "2026-12-25T12:49:58.727Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T15:11:29.543Z"
+  }
+ ],
+ "issues": []
+}

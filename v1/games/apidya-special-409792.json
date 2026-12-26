@@ -1,0 +1,357 @@
+{
+ "game": {
+  "id": "apidya-special-409792",
+  "igdbId": 409792,
+  "name": "Apidya' Special",
+  "cover": {
+   "imageId": "cocdqn",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocdqn.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar6aby",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar6aby.jpg"
+  },
+  "ps5Release": "2026-08-25",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "apidya-special-409792@1",
+   "gameId": "apidya-special-409792",
+   "displayName": "Patch 1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-21T13:34:23.000Z",
+   "notes": [
+    {
+     "title": "Hey Apidya fans!",
+     "items": [
+      {
+       "text": "It's great to see you enjoying Apidya' Special so much. Team Apidya has been hard at work fixing some bugs reported by you, as well as adding a few QoL improvements:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Features",
+     "items": [
+      {
+       "text": "Player 2's gear is now saved and reapplied when joining a loaded session or a previous session",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Face buttons can be assigned to Auto Fire, Single Shot, Extra Select",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Stage 4 Intro can now be skipped",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Game Lives / Continues are now saved in Settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Gamespeed Setting has been reworded to be easier to understand",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Sometimes you kept the temporary shield after defeating a boss",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "When P2 left the game but had a high-score, they were prompted to enter a name, resulting in a soft-lock",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Scene 5-3 enemy bullets could go missing after a stage reset",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Player 2 dying animation when leaving the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "When Player 2 exits while Player 1 is already dead, the game went directly to the title screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Potential softlock when boss dies whilst player dies as well",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Voice-overs in intro sometimes started when in Classic Mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Atmospheric SFX would sometimes be played in Classic Mode after the bonus stage or credits or after using in-game menus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The wrong image of Yuri was sometimes shown in the outro.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cowfish lasers would sometimes miss after a stage reset",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Slug bullets in Scene 2 Boss (Big Pike) would not collide at 'faster' game speed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "After a stage reset, sometimes hitpoints of enemies would be increased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "You were erroneously able to re-open the high-score input keyboard whilst the high-score screen was fading out",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "You can now end the high-score input via the controller's 'Start' button",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "When stopping high-score entry, the display could get stuck",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "PC Only",
+     "items": [
+      {
+       "text": "Game pauses when the Steam overlay is opened, or the application loses focus",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Layout of high-score text could be off when entering text via keyboard",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "When the game is set to 4:3, it will fill a 4:3 window fully now",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Your ININ Team <3",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 14,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0,
+    "topNew": [
+     "Player 2's gear is now saved and reapplied when joining a loaded session or a previous session",
+     "Face buttons can be assigned to Auto Fire, Single Shot, Extra Select",
+     "Stage 4 Intro can now be skipped"
+    ]
+   },
+   "headline": "5 new things, 14 fixes and 2 other changes",
+   "keyChanges": [
+    "Player 2's gear is now saved and reapplied when joining a loaded session or a previous session",
+    "Stage 4 Intro can now be skipped",
+    "New Game Lives / Continues are now saved in Settings"
+   ],
+   "sourceIds": [
+    "steam-3956980"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3956980/view/1852363463747728"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-21T13:34:23.000Z",
+      "verification": "official",
+      "sourceId": "steam-3956980",
+      "checkedAt": "2026-12-25T12:48:07.819Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-21T13:34:23.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3956980",
+      "checkedAt": "2026-12-25T12:48:07.819Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-21T13:34:23.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-21T17:25:19.168Z"
+  },
+  {
+   "id": "apidya-special-409792@1.0.1",
+   "gameId": "apidya-special-409792",
+   "displayName": "Hotfix 1.0.1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-03T07:49:40.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixes an issue with the name entry into the leaderboard after finishing the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "1 fix",
+   "keyChanges": [
+    "Fixes an issue with the name entry into the leaderboard after finishing the game"
+   ],
+   "sourceIds": [
+    "steam-3956980"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3956980/view/1842846814442535"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-03T07:49:40.000Z",
+      "verification": "official",
+      "sourceId": "steam-3956980",
+      "checkedAt": "2026-12-25T12:48:07.818Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-03T07:49:40.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3956980",
+      "checkedAt": "2026-12-25T12:48:07.818Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-03T07:49:40.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-11T18:34:00.404Z"
+  }
+ ],
+ "issues": []
+}

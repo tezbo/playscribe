@@ -1,0 +1,1773 @@
+{
+ "game": {
+  "id": "rubato-222115",
+  "igdbId": 222115,
+  "name": "Rubato",
+  "cover": {
+   "imageId": "co8f26",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8f26.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar24p5",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar24p5.jpg"
+  },
+  "ps5Release": "2026-03-20",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "rubato-222115@1.3",
+   "gameId": "rubato-222115",
+   "displayName": "Update 1.3",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-18T05:12:15.000Z",
+   "notes": [
+    {
+     "title": "Revamp to the second half of RUBATO",
+     "items": [
+      {
+       "text": "Unravelling this was an immensely difficult task. It was clear that I was dissatisfied with the final state of the game, a dissatisfaction that only deepened every time I replayed the game. I was prepared to discard everything I had built up until then, to cast it all aside, without a shred of regret or lingering attachment, and replace it with something entirely different. But, in truth…",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "That would have been dumb.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Even so, I still want to make changes. There are genuine issues that need addressing, and parts of the original game that I feel failed to fully convey what I intended. That said, this revised second half of the game isn’t so much a complete rejection or a total reset as it is a \"retake.\" While a large portion has indeed been rebuilt, it’s less about tearing everything out by the roots and more about refining the original script; tidying it up and polishing it to a higher standard whilst also making it a little less overwhelming to digest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is likely exactly what everyone was hoping for when the update was first announced, wasn't it? Granted, it did take a few months to reach this point.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Although I made actual progress on a version with significant changes, I ultimately concluded that refining the existing content was the best approach. While some differences remain, the core elements (such as gameplay/plot) have been preserved, with aspects such as pacing, tone, text, and art now more polished. While I was very fond of what I had planned for this version, I concluded that attempting to implement it would push the update’s release back to the latter half of 2027 and result in something significantly different from the original release.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Since I couldn’t allocate much of a budget to this update, it may end up retaining a certain unique \"roughness.\" That said, I’ve come to accept this. My primary focus was ensuring that the key points are conveyed with sufficient clarity; as long as the core message comes across effectively, a few flaws or rough edges are perfectly fine. Even so, I truly hope that my own growth in skill, as well as my personal worldview, come through clearly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "The Original Version of the Game",
+     "items": [
+      {
+       "text": "I explored various methods for preserving early versions of the game’s story progression, including implementing \"game_change()\" function, but found that the workload required to maintain such a system would be immense. While technically feasible, it would necessitate managing a vast number of redundant, duplicate files, which is not only highly cumbersome but would also consume a significant amount of valuable development time. Steam’s \"game version\" feature will continue to be used for archiving such versions. Regarding the itch.io version, I'm currently evaluating whether a similar approach can be implemented there as well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Updated Character Controller",
+     "items": [
+      {
+       "text": "I have rewritten and updated the swinging physics for the tongue. I explored other potential improvements for the character controller, but it seems I have reached the limit for how much things can be polished without losing their character. As a result, swinging with your tongue now feels exceptionally smooth. It’s the kind of thing that’s hard to convey without actually playing it yourself, but I hope you’ll take my word for it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Updated Level Design",
+     "items": [
+      {
+       "text": "I have revisited the level design for each area, making adjustments to improve clarity. In response to frequent feedback that players were getting lost, I've streamlined the layouts to make navigation more intuitive. Most of these changes have been applied to \"The City\" area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Additionally, I've introduced new \"gimmicks\" across all areas. These additions will encourage players to make more active use of the items they acquire throughout the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Furthermore, I've refined all the sub-areas throughout the game. While some updates involved minor tweaks to the presentation or bug fixes, other sections have been completely rebuilt. The boat subarea is less of a silly jankfest now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Resolution Increase",
+     "items": [
+      {
+       "text": "The resolution has been increased from 373x210 to 424x240! Awesome! This allows for a wider field of view; you can see just how much the visible area has expanded in the image below. Please note that cutscenes remain at 373x210. There is an option to toggle between different display ranges, as well as a feature that enables a dynamic window-resizing effect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Release",
+     "items": [
+      {
+       "text": "I'm hoping to get this out in the first half of 2027. Still a long ways away, I know...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This really is only the tip of the iceberg for what I plan to add. There are so many smaller features that I've already implemented, ranging from subarea timers to entirely new game modes and extras. This update has more content than even your typical \"remaster\" would.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Many of the core gameplay features have already been implemented, so my current priority is updating of the latter part of the game. I believe that the first half of 2027 is a reasonable target; however, there are still many aspects that require verification, and I also need to confirm with Headcannon that a smooth port to consoles is feasible. I think I’ll keep a low profile for a while, until I’m ready to share some news. I'm feeling pretty confident and happy with this, in a way I didn't before the initial release of the game. See you again!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 15,
+    "ps5": 0
+   },
+   "headline": "15 changes",
+   "keyChanges": [
+    "That would have been dumb",
+    "I'm hoping to get this out in the first half of 2027. Still a long ways away, I know",
+    "Additionally, I've introduced new \"gimmicks\" across all areas. These additions will encourage players to make more active use of the items…"
+   ],
+   "sourceIds": [
+    "steam-2244030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2244030/view/1852363463735264"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-18T05:12:15.000Z",
+      "verification": "official",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.773Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-18T05:12:15.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.774Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-18T05:12:15.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-18T13:24:13.508Z"
+  },
+  {
+   "id": "rubato-222115@1.2b",
+   "gameId": "rubato-222115",
+   "displayName": "Update 1.2B",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-10T17:49:59.000Z",
+   "notes": [
+    {
+     "title": "RUBATO V1.2B",
+     "items": [
+      {
+       "text": "Fixed game not saving on hard mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved pop in",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "City room 2 lag reduced",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed items during cutscenes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Disabled zoom out in computer room area 5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Auto reset zoom at the start of the room",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Planet sequence has a softlock towards the end that's now fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Give up option removed from area 2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The degradation system is now separated from the amount of \"deaths\" you have. Using the car wash will no longer reset your death counter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Additionally, an experimental \"VM\" branch for RUBATO V1.2B has been added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "RUBATO V1.3",
+     "items": [
+      {
+       "text": "Right now, I am pouring all my energy into the current update work. Ideally, I should be preparing for my move, but in reality, I am sitting at my laptop in a room surrounded by cardboard boxes, completely immersed in planning and programming. While the release date is not yet set, I am working hard on this almost every day, so I hope for your understanding.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I feel that I am currently facing the most challenging phase of development.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I’m working on an update that involves a comprehensive overhaul of the game and a major reconstruction of the final third of the story. It is a massive undertaking. While such overhauls are not uncommon for live-service games, doing this for a self-contained, single-player, narrative-driven game is unexpected and slightly insane.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Making this decision required me to engage in deep introspection and return to the fundamental reason why I create things in the first place.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To be honest, after releasing the game, I was thinking about quitting game development altogether. However, after this update, I feel like I’ve realised why I want to create something again. I’m really looking forward to what comes next. That thrilling sense of infinite possibility I felt during the early stages of development has returned.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It may take a little more time before I can share further updates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 1,
+    "balance": 0,
+    "other": 14,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 1 fix and 14 other changes",
+   "keyChanges": [
+    "Fixed game not saving on hard mode",
+    "City room 2 lag reduced",
+    "Removed items during cutscenes"
+   ],
+   "sourceIds": [
+    "steam-2244030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2244030/view/1843481262693060"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-10T17:49:59.000Z",
+      "verification": "official",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.772Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-10T17:49:59.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.772Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-10T17:49:59.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T10:23:31.403Z"
+  },
+  {
+   "id": "rubato-222115@1.2a",
+   "gameId": "rubato-222115",
+   "displayName": "Update 1.2A",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-07-01T04:04:40.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed using \"exit subarea\" for some subareas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Forest map crash",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed camera zoom out in some rooms of the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Changed \"lbame\" to \"blame\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed seizure-y jetpack animations when you fly under a lamppost in Area 3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed achievement typo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed typos",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ball count doesn't reset after Area 4.5 any more",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Disabled accidentally enabled unused cutscenes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased Hugo Mech's piss if you open a pre V1.2 save file",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 6,
+    "balance": 1,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "1 balance change, 6 fixes and 3 other changes",
+   "keyChanges": [
+    "Increased Hugo Mech's piss if you open a pre V1.2 save file",
+    "Fixed using \"exit subarea\" for some subareas",
+    "Fixed Forest map crash"
+   ],
+   "sourceIds": [
+    "steam-2244030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2244030/view/1836506165564229"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-01T04:04:40.000Z",
+      "verification": "official",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.772Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-01T04:04:40.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.772Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-01T04:04:40.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T10:23:31.400Z"
+  },
+  {
+   "id": "rubato-222115@1.1g",
+   "gameId": "rubato-222115",
+   "displayName": "Update 1.1G",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-03-25T18:20:29.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed a particularly nasty and obscure softlock that teleports you out of bounds when on the field map after starting a new save file AFTER you beat the game in the same session",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "They got me in the hotfix mines, get me outta here!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 fix and 1 other change",
+   "keyChanges": [
+    "Fixed a particularly nasty and obscure softlock that teleports you out of bounds when on the field map after starting a new save file AFTER…",
+    "They got me in the hotfix mines, get me outta here!"
+   ],
+   "sourceIds": [
+    "steam-2244030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2244030/view/1827626365768837"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-25T18:20:29.000Z",
+      "verification": "official",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.771Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-25T18:20:29.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.771Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-25T18:20:29.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T10:23:31.397Z"
+  },
+  {
+   "id": "rubato-222115@1.1f",
+   "gameId": "rubato-222115",
+   "displayName": "Update 1.1F",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-03-24T21:07:24.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "I think I actually fixed the achievement this time. It worked after clearing all of my achievements and adding them back in...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The developer is having a very tough day today",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "2 changes",
+   "keyChanges": [
+    "The developer is having a very tough day today",
+    "I think I actually fixed the achievement this time. It worked after clearing all of my achievements and adding them back in"
+   ],
+   "sourceIds": [
+    "steam-2244030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2244030/view/1827626365766820"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-24T21:07:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.771Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-24T21:07:24.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.771Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-24T21:07:24.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T10:23:31.396Z"
+  },
+  {
+   "id": "rubato-222115@1.1e",
+   "gameId": "rubato-222115",
+   "displayName": "Update 1.1E",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-03-24T17:15:07.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed \"The Hero of the Stars and the Sky\" achievement",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "1 fix",
+   "keyChanges": [
+    "Fixed \"The Hero of the Stars and the Sky\" achievement"
+   ],
+   "sourceIds": [
+    "steam-2244030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2244030/view/1827626365766388"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-24T17:15:07.000Z",
+      "verification": "official",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.770Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-24T17:15:07.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.770Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-24T17:15:07.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T10:23:31.395Z"
+  },
+  {
+   "id": "rubato-222115@1.1d",
+   "gameId": "rubato-222115",
+   "displayName": "Update 1.1D",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-03-24T00:46:58.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Changed the unlock method for \"Achievement Lover Who Loves Achievements Find My Achievements\" and \"Ok No I Don't Lol\" to be less annoying",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 change",
+   "keyChanges": [
+    "Changed the unlock method for \"Achievement Lover Who Loves Achievements Find My Achievements\" and \"Ok No I Don't Lol\" to be less annoying"
+   ],
+   "sourceIds": [
+    "steam-2244030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2244030/view/1827626365764708"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-24T00:46:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.770Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-24T00:46:58.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.770Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-24T00:46:58.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T10:23:31.395Z"
+  },
+  {
+   "id": "rubato-222115@1.1c",
+   "gameId": "rubato-222115",
+   "displayName": "Update 1.1C",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-03-23T20:06:41.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed item inventory order being weird.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made the boat subarea kinder",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Falling far enough below a room will now restart it, prevent any minor softlocks when using any of the accessibility toggles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bunch of minor typos",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "New experimental VM compiler branch added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 2,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 2 fixes and 2 other changes",
+   "keyChanges": [
+    "New experimental VM compiler branch added",
+    "Fixed item inventory order being weird",
+    "Made the boat subarea kinder"
+   ],
+   "sourceIds": [
+    "steam-2244030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2244030/view/1827626365764404"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-23T20:06:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.769Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-23T20:06:41.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.769Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-23T20:06:41.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T10:23:31.394Z"
+  },
+  {
+   "id": "rubato-222115@1.1b",
+   "gameId": "rubato-222115",
+   "displayName": "Update 1.1B",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-03-23T01:55:15.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed Steam screenshots not working.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Apparently I had to program that in myself? That was weird. I thought it just worked as is...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But, whatever! It works now. Yay!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "1 fix and 2 other changes",
+   "keyChanges": [
+    "Fixed Steam screenshots not working",
+    "But, whatever! It works now. Yay!"
+   ],
+   "sourceIds": [
+    "steam-2244030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2244030/view/1827626365762555"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-23T01:55:15.000Z",
+      "verification": "official",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.769Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-23T01:55:15.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.769Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-23T01:55:15.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T10:23:31.393Z"
+  },
+  {
+   "id": "rubato-222115@1.1",
+   "gameId": "rubato-222115",
+   "displayName": "Update 1.1",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-03-21T00:50:21.000Z",
+   "notes": [
+    {
+     "title": "RUBATO V1.1",
+     "items": [
+      {
+       "text": "Save files from the demo can now be transferred to the main game on console",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where music would stop playing after restoring a planet",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A certain portion of the game now has nametags on the textboxes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "An item exclusive to certain sequences of the game can now be rotated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added the horse.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Various grammar fixes and dialogue adjustments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed misassigned textbox voice sounds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevent time paradoxes for certain NPCs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added Tony's chair into the world map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved the vacuum sound effect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjusted the difficulty balancing of the first Area 3 boss.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "A certain type of projectile in the first Area 3 boss can be parried in a secret way.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a door loading screen transition to a certain part of the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a few more 'Planet Bit Get!' messages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added birds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Planets can no longer be formed in subareas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed some incorrect names on the credits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Rubato can now be moved around on the world map loading screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various design adjustments have been made to the final area of the game to make it less obvious it was designed on a single brain cell.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various graphical improvements have been made across the entire game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issues with missiles in the seventh phase of the final boss.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Various minor bug fixes and adjustments.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "RUBATO V1.1A (PC Only)",
+     "items": [
+      {
+       "text": "Fixed an incorrect date on a certain fictional in-game article.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed the \"Get All Achievements\" achievement so it would actually activate when you get all of them",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Made the game easier for French people (item buttons can now be rebinded)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Steam Cloud fixed",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 4,
+    "balance": 1,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "6 new things, 1 balance change, 4 fixes and 11 other changes",
+   "keyChanges": [
+    "Added Tony's chair into the world map",
+    "Improved the vacuum sound effect",
+    "Added a door loading screen transition to a certain part of the game"
+   ],
+   "sourceIds": [
+    "steam-2244030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2244030/view/1827626365759252"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-21T00:50:21.000Z",
+      "verification": "official",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.768Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-21T00:50:21.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.768Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-21T00:50:21.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T10:23:31.393Z"
+  },
+  {
+   "id": "rubato-222115@30",
+   "gameId": "rubato-222115",
+   "displayName": "Update 30",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-09-19T22:02:13.000Z",
+   "notes": [
+    {
+     "title": "Version 30 Changelog",
+     "items": [
+      {
+       "text": "New art everywhere. New portraits, new main menu, new fonts, new lots of things. It's been a year since the last demo update, so a lot has changed!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A handful of new costumes, though there will be more once the game is finally released!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Significant optimisations - the game will run faster on all platforms thanks to the work put in to getting the game running on Switch 1.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Significant QoL since the last demo version - scrollable menu, extendable camera, you name it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Significant bug fixes - apparently I forgot to make it so control bindings save. Nice one me.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lots of other stuff I forgot about.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Version 31 Changelog",
+     "items": [
+      {
+       "text": "Fixed a pesky bug regarding textbox layering issues…",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The game is pretty much done now. Hopefully in a few months, a release date can be announced! See you very soon!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 1,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 1 fix and 6 other changes",
+   "keyChanges": [
+    "A handful of new costumes, though there will be more once the game is finally released!",
+    "Significant bug fixes - apparently I forgot to make it so control bindings save. Nice one me",
+    "Lots of other stuff I forgot about"
+   ],
+   "sourceIds": [
+    "steam-2244030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2244030/view/1811138915438531"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-19T22:02:13.000Z",
+      "verification": "official",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.767Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:09:44.717Z"
+  },
+  {
+   "id": "rubato-222115@24",
+   "gameId": "rubato-222115",
+   "displayName": "Update 24",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-10-26T00:16:22.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "I've been pushing a lot of updates this week based on feedback I've got from in-person events. Watching people pick up the game for the first time was fun but I kept noticing something was off whilst observing gameplay from a far...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In response, I've changed the controls a little in regards to game's main mechanic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "By default, you now have to hold down on the lick button. The old style of licking is still available in the game's accessibility settings! But, I wanted to trial this as a little experiment and see how people react, both those who are completely new to the game and to those more experienced players (who are probably the ones reading this post!). The game is 75% complete, so adding this kind of feature this late into development is weird.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "3 changes",
+   "keyChanges": [
+    "In response, I've changed the controls a little in regards to game's main mechanic",
+    "I've been pushing a lot of updates this week based on feedback I've got from in-person events",
+    "By default, you now have to hold down on the lick button"
+   ],
+   "sourceIds": [
+    "steam-2244030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2244030/view/6212245217911871324"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-26T00:16:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.767Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T15:23:15.640Z"
+  },
+  {
+   "id": "rubato-222115@23",
+   "gameId": "rubato-222115",
+   "displayName": "Update 23",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-10-23T21:02:06.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Added improved tongue interaction with non-lickable objects!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added some small tongue interaction based easter eggs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Level design changes made to \"The BAKERY\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bugfixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "2 new things and 2 other changes",
+   "keyChanges": [
+    "Added improved tongue interaction with non-lickable objects!",
+    "Added some small tongue interaction based easter eggs",
+    "Level design changes made to \"The BAKERY\""
+   ],
+   "sourceIds": [
+    "steam-2244030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2244030/view/6212245217911800061"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-23T21:02:06.000Z",
+      "verification": "official",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.766Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T15:23:15.640Z"
+  },
+  {
+   "id": "rubato-222115@major-2024-05-24",
+   "gameId": "rubato-222115",
+   "displayName": "RUBATO Demo Update @ Steam Next Fest June 2024",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-05-24T23:42:03.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "RUBATO arrives to Steam Next Fest, this June! The event will run from June 10th - June 17th, featuring a plethora of new and upcoming games. Gameplay footage will be streamed to the store page, allowing those who haven't seen the game yet to get a quick fix on what it's all about.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Additionally, a new, heavily revised version of the demo will be released alongside the event, featuring a heavily reworked intro sequence and lots of changes and fixes! Expect this demo update to release May 27th!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "2 changes",
+   "keyChanges": [
+    "Additionally, a new, heavily revised version of the demo will be released alongside the event, featuring a heavily reworked intro sequence…",
+    "RUBATO arrives to Steam Next Fest, this June!"
+   ],
+   "sourceIds": [
+    "steam-2244030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2244030/view/5741605105612495310"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-05-24T23:42:03.000Z",
+      "verification": "official",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.766Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T15:23:15.639Z"
+  },
+  {
+   "id": "rubato-222115@14",
+   "gameId": "rubato-222115",
+   "displayName": "Update 14",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-04-07T14:10:44.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed some issues regarding the objective system. Introduced very minor quality-of-life improvements, such as introducing more checkpoints in subareas and making things like the tutorial text have clearer wording.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "1 fix",
+   "keyChanges": [
+    "Fixed some issues regarding the objective system. Introduced very minor quality-of-life improvements, such as introducing more checkpoints…"
+   ],
+   "sourceIds": [
+    "steam-2244030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2244030/view/5756237364319209467"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-04-07T14:10:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.765Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T15:23:15.638Z"
+  },
+  {
+   "id": "rubato-222115@13",
+   "gameId": "rubato-222115",
+   "displayName": "Update 13",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-03-20T18:31:57.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Released a very, very quickly put together hotfix fixing a bunch of crashes related to NPCs and menus, as a result of some content being scrubbed from the demo builds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 change",
+   "keyChanges": [
+    "Released a very, very quickly put together hotfix fixing a bunch of crashes related to NPCs and menus, as a result of some content being…"
+   ],
+   "sourceIds": [
+    "steam-2244030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2244030/view/5686430301715129224"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-03-20T18:31:57.000Z",
+      "verification": "official",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.765Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T15:23:15.638Z"
+  },
+  {
+   "id": "rubato-222115@12",
+   "gameId": "rubato-222115",
+   "displayName": "Update 12",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-03-19T23:23:04.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Wow! Two years since the RUBATO Demo has launched! I've gone ahead and updated the game to match how the game is currently in-development. Likely the last update I'll do before the game releases - now I've just got to get the damn game finished!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "The most notable changes are",
+     "items": [
+      {
+       "text": "Improved performance. Massive changes have been done under the hood to improve the game. If you found earlier versions of the demo to struggle on your computer, then this should fare a lot better!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved controller support and UI!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New layouts and some new Bakery content. Some new secrets too!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved graphics, sounds and music. Don't know how much has changed since I last updated the game, but I imagine it's alot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A lot of insignificant changes! You probably won't notice all of them!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I'm still a little while away from announcing any sort of release date away, but hopefully this gives a little preview into some of the under-the-hood improvements I'm making to the game!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "4 new things and 3 other changes",
+   "keyChanges": [
+    "New layouts and some new Bakery content. Some new secrets too!",
+    "Improved performance. Massive changes have been done under the hood to improve the game. If you found earlier versions of the demo to…",
+    "Improved graphics, sounds and music. Don't know how much has changed since I last updated the game, but I imagine it's alot"
+   ],
+   "sourceIds": [
+    "steam-2244030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2244030/view/5686430301712220451"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-03-19T23:23:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-2244030",
+      "checkedAt": "2026-12-25T12:58:34.764Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T15:23:15.637Z"
+  }
+ ],
+ "issues": []
+}

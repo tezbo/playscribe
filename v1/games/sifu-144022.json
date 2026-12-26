@@ -1,0 +1,999 @@
+{
+ "game": {
+  "id": "sifu-144022",
+  "igdbId": 144022,
+  "name": "Sifu",
+  "cover": {
+   "imageId": "co4h5s",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4h5s.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar12vu",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar12vu.jpg"
+  },
+  "ps5Release": "2022-02-08",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "sifu-144022@1.24",
+   "gameId": "sifu-144022",
+   "displayName": "Patch 1.24",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2023-09-12T10:16:17.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The final Content Update is now out, bringing 75 challenges, 6 Arenas, 2 outfits, and 27 cheats and modifiers. We're also introducing the Custom Mode, where you can play and replay the Arenas while adding your own touch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In response to our community's request for even more challenging content, this update was designed to cater especially to the needs of more seasoned players, and they will only be able to unlock new challenges after successfully completing previous ones.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Check out the complete list of changes",
+     "items": [
+      {
+       "text": "Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the game's language could reset to default.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where scrubbing through the timeline of a large replay file could crash the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that could cause crashes in some Hardpoint Arenas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Jinfeng's grab attack in Replays.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue in the Death Menu with the \"Reversed Aging\" cheat, for which pendant coins would reappear too early with a high Death Counter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Avoid tutorial against the Juggernaut grab attack in the Squats couldn't be cleared if the Press Type was set to \"Toggle\" for guarding in the controller settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where some SFX could be heard repeatedly during gameplay and in the Replay Editor when cheats are active.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the incorrect age display when the \"Infinite Lives\" cheat is active.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the overlapping boss bars in the \"Travel Broadens the Mind\" challenge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Sound Design",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a new \"tension\" SFX when reaching the end part of a challenge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Renamed the \"Gameplay SFX\" setting as \"Extradiegetic Sound Effects\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added the Arenas soundtrack to the Replay Editor music selection.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Various fixes and mixing improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added new SFX for walkie-talkies when thrown.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Art",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added 6 new Arenas!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added 2 new Oufits (Professional & Wisdom)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "UI/UX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a button to access the Arenas Custom Mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an \"Increase Menu Text Size\" setting, which increases the size of small UI elements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new thumbnails and text for the new Arenas in the Replay selection menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added visual feedback on the enemies and bosses' structure bar when using the \"Environmental Weakness\" and \"Structure Only\" cheats.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed various UI issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Design",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added 8 new Modifiers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added 19 new Cheats, including 8 individual move replacements, and 3 full moveset replacements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Moveset cheats replacements: Jump Punch: Running Light Attack → Duck Strike: Bodyguard Grab: Crooked Foot → Running Light Attack",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Arenas Custom Mode: You can choose modifiers or cheats to overwrite a challenge’s with. Stamps cannot be earned with the Custom Mode active. Not all cheats/modifiers are available in this mode. An arena-exclusive “Master Difficulty” cheat is available in the “Miscellaneous” tab",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A Modifiers Randomizer has been added to the Modifiers menu. You can customize, to a degree, which random selection of Modifiers/Cheats will be used for the next level/challenge. Modifiers & Cheats not yet unlocked may be randomly selected too. Progress is stopped with the Randomizer enabled, except with the “Modifiers only” parameter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Moved the “Permanent Damage” modifier to its own category (“Health Recovery'') to which the “Legacy” cheat has been added. The Goals texts have been updated accordingly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "10 new achievements (clearing them is not needed for the platinum trophy/“Fist of the Immortal” achievement)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased the currency given by the goals \"Strike!\", \"Friendly fire\", \"Teamwork\" and \"Inspiration Windfall\" by 50 to prevent a very rare softlock preventing further Cheat unlocks. The total 200 additional currency should be retroactively added to your total if you had already cleared these goals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Localisation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New localisation for the entire fifth content update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed pieces of Chinese text on some walls in the Tower and in the Sanctuary.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 12,
+    "fixed": 12,
+    "balance": 1,
+    "other": 14,
+    "ps5": 0
+   },
+   "headline": "12 new things, 1 balance change, 12 fixes and 14 other changes",
+   "keyChanges": [
+    "Added a new \"tension\" SFX when reaching the end part of a challenge",
+    "Added the Arenas soundtrack to the Replay Editor music selection",
+    "Added new SFX for walkie-talkies when thrown"
+   ],
+   "sourceIds": [
+    "steam-2138710"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2138710/view/5159491482926701739"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-09-12T10:16:17.000Z",
+      "verification": "official",
+      "sourceId": "steam-2138710",
+      "checkedAt": "2026-12-25T12:59:17.955Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-09-12T10:16:17.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2138710",
+      "checkedAt": "2026-12-25T12:59:17.956Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-09-12T10:16:17.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T19:32:47.716Z"
+  },
+  {
+   "id": "sifu-144022@major-2023-09-07",
+   "gameId": "sifu-144022",
+   "displayName": "Out Now: Sifu's Final Content Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-09-07T13:02:12.000Z",
+   "notes": [],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-2138710"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2138710/view/5159491482908897185"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-09-07T13:02:12.000Z",
+      "verification": "official",
+      "sourceId": "steam-2138710",
+      "checkedAt": "2026-12-25T12:59:17.954Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-09-07T13:02:12.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2138710",
+      "checkedAt": "2026-12-25T12:59:17.954Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-09-07T13:02:12.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T19:32:47.715Z"
+  },
+  {
+   "id": "sifu-144022@1.22",
+   "gameId": "sifu-144022",
+   "displayName": "Patch 1.22",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2023-05-11T08:29:58.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We've pushed a new patch focusing on fixing lots of small bugs and issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Dev",
+     "items": [
+      {
+       "text": "Multiple bug fixes in the Replay Editor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Multiple crash fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved lip-sync for the Cantonese voiceover.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where Focus attacks could whiff in some cases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Sean’s staff is invisible at the start of his second phase after skipping the cut-scene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a blocking issue related to input management in the Training/Lessons menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where skipping a cut-scene was impossible when using remapped/custom inputs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Main Character would move at unexpected speeds after a Down attack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed AI collision issues with defeated AI bodies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed AI navigation issue that was blocking progression in the Crossroads arena’s challenges.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug preventing Yang from entering the Red Room arena.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Art",
+     "items": [
+      {
+       "text": "Fixed the fog effect on “Low” settings in the second and third phases of the Crossroads arena.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "UI/UX",
+     "items": [
+      {
+       "text": "Added a counter to the Year by Year modifier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Tweaked the Age counter animation for the Vampire modifier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed pop-ups navigation issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a corrupted transition in the Arenas’ death screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Minor changes to the game’s credits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Localisation",
+     "items": [
+      {
+       "text": "Various updates to the Simplified Chinese localisation based on cultural review.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various corrections to the French localization of the Training mode’s Lessons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Sound Design",
+     "items": [
+      {
+       "text": "Updated the Cantonese voiceover that plays on entering the Squats’ corridor section.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tweaked the subtitle duration on the very first Cantonese voice line in the Prologue section.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tweaked the Environmental Structure Break SFX’s volume.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Trophies/Achievements",
+     "items": [
+      {
+       "text": "The Steam version of the “Fist of the Immortal” achievement should now behave the same as on other platforms (obtaining all non-arena-related achievements, instead of all achievements).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 11,
+    "balance": 0,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "2 new things, 11 fixes and 11 other changes",
+   "keyChanges": [
+    "Improved lip-sync for the Cantonese voiceover",
+    "Added a counter to the Year by Year modifier",
+    "Fixed an issue where Focus attacks could whiff in some cases"
+   ],
+   "sourceIds": [
+    "steam-2138710"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2138710/view/6557848386940514232"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-05-11T08:29:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-2138710",
+      "checkedAt": "2026-12-25T12:59:17.953Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-05-11T08:29:58.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2138710",
+      "checkedAt": "2026-12-25T12:59:17.953Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-05-11T08:29:58.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T19:32:47.713Z"
+  },
+  {
+   "id": "sifu-144022@post-2023-03-30",
+   "gameId": "sifu-144022",
+   "displayName": "Sifu | Steam Release Notes",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-03-30T09:09:58.000Z",
+   "notes": [
+    {
+     "title": "New Features Recap",
+     "items": [
+      {
+       "text": "Arenas: Nine brand new closed maps with five challenges each, for a whopping forty-five challenges across the board! We've also added a few new trophies related to the Arenas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Cheats/Modifiers: New Cheats & Modifiers have been added. Alongside a slew of new ways to play the game, you can finally customize your moveset with new moves!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Outfits: Added 3 new outfits (including 1 Deluxe-exclusive) with unlock conditions tied to the newly added Arenas mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Cantonese Voiceover: We have added Cantonese voice-over to the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Arenas",
+     "items": [
+      {
+       "text": "9 new maps.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "45 challenges/5 challenges per Arena.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "5 game modes: Capture, Performance, Survival, Time Attack, and Manhunt.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Cheats, Modifiers and Goals",
+     "items": [
+      {
+       "text": "9 new Modifiers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "28 Cheats added (including 16 moveset-related cheats, each replacing specific attacks with alternate moves).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed the \"Double Damage\" Modifier to \"Damage Multiplier\": you can now set the damage taken from enemy attacks with a multiplier ranging from 0.5x to 4x.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reworked the \"Chanbara\" Goal: you now need the newly-added (and more thematically accurate) Golden Kodachi (previously required the Golden Machete).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reworked the \"Fast Recovery\" Goal: has been changed to accommodate for the latest scoring system changes (time limit increased from 2 seconds to 10 seconds).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Trophies",
+     "items": [
+      {
+       "text": "Tweaked the score-related Trophies requirements in accordance with the scoring system changes introduced after the game's launch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "8 new Arenas-related Trophies have been added (4 of which have hidden requirements).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Tutorial",
+     "items": [
+      {
+       "text": "New tutorials have been added, which are accessible from the main menu, or by interacting with the training dummy in the Wuguan.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Design Fixes",
+     "items": [
+      {
+       "text": "Master Difficulty: Fajar's elbow combo now has a hitbox on every attack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fajar should no longer get stuck in a specific attack loop when the player flees.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Disciple enemies can now use a wall jump attack from their left side.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The remapping option \"Press Type: Toggle\" is now properly taken into account in the training room.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Sparing bosses now rewards experience points.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The player character should no longer drop from ledges when avoiding near one.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Enemies should no longer drop from ledges when avoiding or blocking near one.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Cheat \"Health Management: Structure Only\" should no longer alter bosses' behaviour.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The scoring now freezes when finishing the last enemy of a wave/area, and resumes only when engaging new enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Enemies should now be more reactive to the player character using traversal actions (such as hopping over an obstacle).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Art",
+     "items": [
+      {
+       "text": "Added more enemy variety (appearance only).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "9 new maps (Arenas), with dynamic transitions for 5 of them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3D Arenas menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Golden Weapons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Various minor art fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "UI/UX - Arenas",
+     "items": [
+      {
+       "text": "Added a \"Traversal/Jump\" hint.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Arenas can be accessed from the game's Main menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "UI/UX - Replay Editor",
+     "items": [
+      {
+       "text": "Can now delete keys directly from the Timeline.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Undo/Redo available on more screens.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Steam/EGS] Replay size limitation removed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Replays now display their \"Last Modified\" date in the Replay Manager.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some options now have more detailed tooltips.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved Key Templates for Time Dilation and Fade keys.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Localisation",
+     "items": [
+      {
+       "text": "Various fixes regarding the translation of Attacks/Skills names in Brazilian Portuguese.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added the missing mention in most languages regarding a Shrine bonus affecting Focus gain on both avoids and parries.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Replaced all instances of the word \"Temple\" by \"Sanctuaire\" in French.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Sound Design",
+     "items": [
+      {
+       "text": "An attack of which special properties are absorbed or nullified by an enemy will now use a regular \"impact\" SFX.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added an SFX when enemies are knocked out when Gameplay Sound Effects are turned off.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved the audio sync from takedowns during Time Dilation effects from the Replay Editor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 12,
+    "fixed": 10,
+    "balance": 2,
+    "other": 20,
+    "ps5": 0
+   },
+   "headline": "12 new things, 2 balance changes, 10 fixes and 20 other changes",
+   "keyChanges": [
+    "Cantonese Voiceover: We have added Cantonese voice-over to the game",
+    "Added more enemy variety (appearance only)",
+    "Added a \"Traversal/Jump\" hint"
+   ],
+   "sourceIds": [
+    "steam-2138710"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2138710/view/6839319551981307700"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-03-30T09:09:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-2138710",
+      "checkedAt": "2026-12-25T12:59:17.952Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T12:19:06.249Z"
+  }
+ ],
+ "issues": []
+}

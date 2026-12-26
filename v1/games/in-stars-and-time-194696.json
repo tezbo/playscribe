@@ -1,0 +1,910 @@
+{
+ "game": {
+  "id": "in-stars-and-time-194696",
+  "igdbId": 194696,
+  "name": "In Stars and Time",
+  "cover": {
+   "imageId": "co5bsf",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5bsf.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar1rk5",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar1rk5.jpg"
+  },
+  "ps5Release": "2023-11-20",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "in-stars-and-time-194696@post-2026-11-22",
+   "gameId": "in-stars-and-time-194696",
+   "displayName": "Reverting to earlier build",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-11-22T02:41:31.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We are aware of some issues with the latest build.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We appreciate people sending in bug reports and issues with the localization. We're asking In Stars and Time's publisher to review the localization with TransPerfect, and will follow up when we have more information. We can confirm our contract includes a clear full human localization, and a clause not to use AI at all on this project, but obviously there are other quality issues present. Thanks to everyone for their input and patience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you'd like to check out the french loc nonetheless, follow these steps:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Right click on ISAT, click on Properties",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Go to \"Game Versions & Betas\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Enter the password \"frenchbranch\" and click \"check code\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-And opt in! Your saves should follow with the new build as well. To go back to the default branch, follow the same steps.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Once again, thank you for your patience!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "8 changes",
+   "keyChanges": [
+    "Right click on ISAT, click on Properties",
+    "Enter the password \"frenchbranch\" and click \"check code\"",
+    "Once again, thank you for your patience!"
+   ],
+   "sourceIds": [
+    "steam-1677310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1677310/view/1849827110437433"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-22T02:41:31.000Z",
+      "verification": "official",
+      "sourceId": "steam-1677310",
+      "checkedAt": "2026-12-25T12:54:19.080Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-22T02:41:31.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1677310",
+      "checkedAt": "2026-12-25T12:54:19.080Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-22T02:41:31.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-22T11:28:22.458Z"
+  },
+  {
+   "id": "in-stars-and-time-194696@1.0.6.3",
+   "gameId": "in-stars-and-time-194696",
+   "displayName": "Patch 1.0.6.3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-07-03T16:21:35.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Patch notes are here! Cool important fixes are in bold. There's only one. Console patches are on their way as well. Thank you for your patience, console owners!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As always, if you find a bug/issue of any kind, please make sure to log them here! Thank you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Typo fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Continuity fixes (including That One Line during the optional final boss fight. Yes a certain character is linked to the prologue. IT MADE SENSE IN MY MIND OK)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Starry hat won't become a second Traveler's Hat when entering the House in Act 5.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Garden Scissors wont become Siffrin's Knife when entering the House in Act 5.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Throwing away the Long Thingy Thing in Act 5 will actually do so and not add one to your inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Equipping Memory of Family and going up against a boss won't cause party members to level up enough to skip an unlock level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Added Bathroom Event failsafe, so an eavesdropping event will happen if no siffrin monologues are available at this moment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "-Loop Hangout and Bad Touch events happening at the same time won't softlock the player anymore.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Xbox gamepad inputs fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "-Screenbreak at start of battle will happen uuuuh somewhere specific on the screen for the optional final boss, and on middle of the screen for the actual final boss. i'm trying so hard not to spoil you guys",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "By the way, did you know I (insertdisc5) now have a mailing list? Where you will get News and Stuff? Ooooh you wanna subscribe so bad.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "1 new thing and 12 other changes",
+   "keyChanges": [
+    "Added Bathroom Event failsafe, so an eavesdropping event will happen if no siffrin monologues are available at this moment",
+    "As always, if you find a bug/issue of any kind, please make sure to log them here! Thank you!",
+    "Starry hat won't become a second Traveler's Hat when entering the House in Act 5"
+   ],
+   "sourceIds": [
+    "steam-1677310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1677310/view/5842939267331898536"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-03T16:21:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-1677310",
+      "checkedAt": "2026-12-25T12:54:19.079Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-03T16:21:35.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1677310",
+      "checkedAt": "2026-12-25T12:54:19.079Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-07-03T16:21:35.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:04:37.461Z"
+  },
+  {
+   "id": "in-stars-and-time-194696@1.0.5.1",
+   "gameId": "in-stars-and-time-194696",
+   "displayName": "Patch 1.0.5.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-03-06T13:02:42.000Z",
+   "notes": [
+    {
+     "title": "THIS IS FIXED NOW",
+     "items": [
+      {
+       "text": "-You won't get two Memory of Puns when finishing the event anymore.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-VS Friends fight now has Siffrin's battle portraits work correctly (aka, it looks slightly different now. Maybe you can check it out even if you finished the game if you want. Hee hoo).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-One specific Loop Chat should be easier to get now instead of getting a 1/23 chance to get it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Fixed input errors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Portraits will now be invisible for: Head Housemaiden Act 4 dialogue, Change God event, Teleport screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Friendquest skills will now only get removed if you go back to the meadow (previously: would get removed if you looped to Floor 1 with doors locked also).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Can't keep the Doll souvenir through loops anymore! Sorry!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Beating the King but using the dagger before talking to the HHM will still give you EXP for beating the King later on.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Disabled Fast Forward right before the King Battle starts, to hopefully fix an issue where text would sometimes proceed automatically during the King battle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Memory of Craft Buff and Memory of Sparkle Heal descriptions aren't cut off anymore (not retroactive).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Added a Pillar Count failsafe so you can't get Memory of Pillars in Act 1.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Added failsafe so exiting a snack room and coming back won't have everyone eating still.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Added failsafe for party members getting two of their friendquest skills.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Added failsafe for Act 6, where you could get 2 Traveler's Hat in your inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Added failsafe so player can't jump off bench and out of the traversable area of the level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Typos fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Destroyed all peep birds for sure (except the one near the tree in act 6. that's Soupe. they can live)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 17,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "17 fixes",
+   "keyChanges": [
+    "You won't get two Memory of Puns when finishing the event anymore",
+    "One specific Loop Chat should be easier to get now instead of getting a 1/23 chance to get it",
+    "Can't keep the Doll souvenir through loops anymore! Sorry!"
+   ],
+   "sourceIds": [
+    "steam-1677310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1677310/view/5679673637648490289"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-03-06T13:02:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-1677310",
+      "checkedAt": "2026-12-25T12:54:19.078Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-03-06T13:02:42.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1677310",
+      "checkedAt": "2026-12-25T12:54:19.078Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-03-06T13:02:42.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:04:37.459Z"
+  },
+  {
+   "id": "in-stars-and-time-194696@1.0.4.1",
+   "gameId": "in-stars-and-time-194696",
+   "displayName": "Patch 1.0.4.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2023-12-14T19:59:36.000Z",
+   "notes": [
+    {
+     "title": "THIS IS FIXED NOW",
+     "items": [
+      {
+       "text": "-Pressing F12 won't open devtools anymore. You can take screenshots on Steam now!!!!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "-Might have fixed the \"Uncaught TypeError: Cannot read property 'width' of null.\" error. We couldn't replicate the error however, so let us know if it still pops up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Fixed up Japanese profiles so the words aren't offscreen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Against the King, when he does his OHKO attack, if you had less than 4 people with the Mirabelle normal shield, everyone would die. THIS IS FIXED!!!!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-You won't get 2 Memories of Tonics anymore. Just one. (Not retroactive! Sorry)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Fixed an issue in dialogue with Examining Bourdon where if the player defeated more than one rock or paper hand, the game thinks you defeated a scissors hand no matter what",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Memory of SO WEAK!!! now will give the corresponding skill.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Bonnie's Snack 2 event conversation will now only FF through choices you’ve made once before",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Using your dagger during a King fight in Act 3 wont let you keep the (Ask…) skill after the battle anymore",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-On max lvl, replaced current EXP with \"MAX\" and EXP to next level with \"0\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-If youre in act 5, did Miraquest but didn’t do Odilequest yet: entering the shop forbids you from exiting. You HAVE to do it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Act 5, after king fight, going down and then being forced to go back up wont softlock you if you bump into Odile",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-If got the random event in the meadow when Siffrin forgets Mirabelle's name, afterwards the game won't act as if you're in loop 1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Hitting Mirabelle, Isabeau or Odile's max lvl event won't make the event repeat after every fight",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-If you never stepped on the banana peel before Act 5, stepping on it wont be allowed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Fixed all locked doors so you can't get stuck between a locked door and a sadness",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Sif won't look SUPER DEPRESSED when fighting Tutokid in Act 4",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Resized a certain Act 5 illustration",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Can't show items to loop during Act 5 anymore",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Lowered shock, surprise, and info SFX during dialogue to 55%. So chances are it won't blow up your fragile eardrums",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-If you ONLY have the short gizmo gadget and the secret ingredient, you won't be able to create the bomb anymore.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Upped max number of Memories of Skirmish you can get from 99 to 999. Should fix all teleport math. Since the max was 99, anything over that would get lost during teleport.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Added a failsafe to the gameover screen so you don't have the FF symbol/can't FF during gameover. Dying and getting a gameover screen should fix any burned in nodding sif issues as well. Seems like it was happening in NG+? (dont get too excited NG+ just adds an option to fast forward thru all convos)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Fixed continuity error where on Floor 1, after getting the Crest, Mirabelle would say \"maybe it will help clear the way\" if you have NOT seen the row of tears, and \"maybe it'll be useful later\" if you did.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Translated Fast-Forward option in Japanese.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Added text variable update to battle start (so memory of family text can be updated for the end of each battle)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "I NOTICED THIS WAS WRONG BUT I'M THE ONLY ONE",
+     "items": [
+      {
+       "text": "-Tutokid battle now gets a small event as the battle starts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Sif will now walk to the middle of the screen on first tutorial enemy scene",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "-A certain bird is now French like everyone else",
+     "items": [
+      {
+       "text": "-Fixed text tones for a couple dialogue boxes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Changed English description for NOT OVER YET skill",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-In Act 5 Snack 2, NPCs now disappear during the glitch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Buncha typo fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Changed where ghost Sif appears and disappears on Act 5 Floor 3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Last ghost Sifs in Act 5 Floor 3 are now visible",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Enemies from Bonniquest will make Siffrin and Bonnie flinch in their portraits",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Bonniequest 1st fight will have the bg scroll as intended",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Bonnie now faces down at the end of their quest instead of facing left the whole time. What's over there Bonnie",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Fixed up a couple skill descriptions to add the friends/allies/family members variable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Fixed up credits",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-During the normal King fight, at the last fight event, music will stop For Dramatic Effect and come back",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-If Odilequest has been done during the loop, Odile won't look suspiciously at lists in the library",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-You're now more likely to find things in barrels if Memory of Barrels is equipped",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Added battle song failsafe so the king song doesn’t start during normal battles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "PHEW! Here we go! As always, if you are enjoying the game, don't forget to drop a review ;) We are SO CLOSE to 500 reviews we are SO CLOSE i can TASTE IT",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 28,
+    "balance": 0,
+    "other": 14,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 28 fixes and 14 other changes",
+   "keyChanges": [
+    "Added battle song failsafe so the king song doesn’t start during normal battles",
+    "Fixed up Japanese profiles so the words aren't offscreen",
+    "You won't get 2 Memories of Tonics anymore. Just one. (Not retroactive! Sorry)"
+   ],
+   "sourceIds": [
+    "steam-1677310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1677310/view/7585814657461537163"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-12-14T19:59:36.000Z",
+      "verification": "official",
+      "sourceId": "steam-1677310",
+      "checkedAt": "2026-12-25T12:54:19.077Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-12-14T19:59:36.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1677310",
+      "checkedAt": "2026-12-25T12:54:19.077Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-12-14T19:59:36.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:04:37.457Z"
+  },
+  {
+   "id": "in-stars-and-time-194696@1.6",
+   "gameId": "in-stars-and-time-194696",
+   "displayName": "Patch 1.6",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-10-04T21:49:38.000Z",
+   "notes": [
+    {
+     "title": "CHANGELOG",
+     "items": [
+      {
+       "text": "-Rancoeur and Amertume now attack correctly, according to their type",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Fixed some descriptions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Losing in battle now teleports you to the big gate room and doesn't lock you out",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Checking path North of Dormont won't softlock you anymore",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-You can now talk to the fisherperson twice",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Torch in shop won't change graphics when interacted with",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Fixed problem with pressing shift during convos",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you come accross any bugs, please log them here!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "2 fixes and 6 other changes",
+   "keyChanges": [
+    "Fixed problem with pressing shift during convos",
+    "Rancoeur and Amertume now attack correctly, according to their type",
+    "Losing in battle now teleports you to the big gate room and doesn't lock you out"
+   ],
+   "sourceIds": [
+    "steam-1677310"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1677310/view/4613399405934200737"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-10-04T21:49:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-1677310",
+      "checkedAt": "2026-12-25T12:54:19.075Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:04:37.451Z"
+  }
+ ],
+ "issues": []
+}

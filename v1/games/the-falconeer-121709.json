@@ -1,0 +1,3806 @@
+{
+ "game": {
+  "id": "the-falconeer-121709",
+  "igdbId": 121709,
+  "name": "The Falconeer",
+  "cover": {
+   "imageId": "codclg",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/codclg.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar8gw",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar8gw.jpg"
+  },
+  "ps5Release": "2021-08-05",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "the-falconeer-121709@major-2026-11-05",
+   "gameId": "the-falconeer-121709",
+   "displayName": "Major update, performance and bugs",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-05T12:04:40.000Z",
+   "notes": [
+    {
+     "title": "A maintenance update",
+     "items": [
+      {
+       "text": "Hi everyone, due to some unannounced opportunities, I've had some time to do a good proper update on the Falconeer and clear some longstanding issues and upgrade the lighting system. It also fixes some of the issues with the mouse camera and orbiting and target tracking.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "it's been on beta for a number of weeks and it's time to release..",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Below is the changelist , but let me explain that a lot of these improvements are thanks to Shipshaper.. Work on shipshaper is getting backported into the Falconeer;) such as the lighting system.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But cool news is also that Shipshaper just got multiplayer, it's still in beta, but if you own Shipshaper, you cain get the public beta and try out my first ever multiplayer outing. And it seems to be getting good marks from the player..",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Now I don't know what that means for the Falconeer, but it is letting me dream of multiplayer air combat..;) but dreams for now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you own shipshaper,, have a go,, it's been going from strenght to strenght, and more support there is going to lead to more support here as well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Also this is what folks are doing in shipshaper.. It's making me want to add these behemoths to Falco somehow.. who knows in the future..",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Without further delays..",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Lighting",
+     "items": [
+      {
+       "text": "New lighting system for gunfire, explosions and world lights.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "No more limit on the number of lights shown at once.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "World lights (lighthouses, lanterns) are cheaper to render.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Combat",
+     "items": [
+      {
+       "text": "More accurate bullet hit detection.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hit effects play at the impact point.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shots hitting the sea splash correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enemy aim no longer depends on frame rate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Auto-targeting picks the nearest enemy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed shots damaging one target too many.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed wreckage splash timing and position.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Controls",
+     "items": [
+      {
+       "text": "Fixed mouse wheel map zoom.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Smoother map zoom.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tighter middle mouse camera orbit, no jump on press.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Keyboard steering works during middle mouse orbit.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Aim reticule blends between mouse and forward aim.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed Reset in the Controls menu not saving.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Performance",
+     "items": [
+      {
+       "text": "Fixed several memory leaks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed a per-frame input hitch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheaper voice line and particle playback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed a crash in the intro.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed pterodactyl animations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed cave collisions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Restored missing map icons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed broken sails in cutscenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the cave showing at a distance in cutscenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed wrong or missing horn and damage sounds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cheerio, Tomas!!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 12,
+    "balance": 0,
+    "other": 18,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 12 fixes and 18 other changes",
+   "keyChanges": [
+    "New lighting system for gunfire, explosions and world lights",
+    "Fixed shots damaging one target too many",
+    "Fixed wreckage splash timing and position"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/1848664643341037"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-05T12:04:40.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.723Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-05T12:04:40.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.723Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-05T12:04:40.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:48.479Z"
+  },
+  {
+   "id": "the-falconeer-121709@hotfix-2026-09-20",
+   "gameId": "the-falconeer-121709",
+   "displayName": "a hotfix for the htofix",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-20T20:39:38.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed the map zooming, cuz unity 6 bloody changed scroll wheel calculations.. sigh",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "1 fix",
+   "keyChanges": [
+    "Fixed the map zooming, cuz unity 6 bloody changed scroll wheel calculations.. sigh"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/1844115010499806"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-20T20:39:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.722Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-20T20:39:38.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.722Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-20T20:39:38.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:48.477Z"
+  },
+  {
+   "id": "the-falconeer-121709@post-2026-09-20",
+   "gameId": "the-falconeer-121709",
+   "displayName": "htofix to prevent the bird from getting stuck on the perch due to bad physics",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-09-20T17:09:14.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "A physics reset was missing after a death, respawn would keep the bird stuck to the perch or physics entangled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Now physics is correctly reset after death",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Also some optimizations and memory leaks fixed for console port prep.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "3 changes",
+   "keyChanges": [
+    "Now physics is correctly reset after death",
+    "Also some optimizations and memory leaks fixed for console port prep",
+    "A physics reset was missing after a death, respawn would keep the bird stuck to the perch or physics entangled"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/1844115010499427"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-20T17:09:14.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.722Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-20T17:09:14.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.722Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-20T17:09:14.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:48.477Z"
+  },
+  {
+   "id": "the-falconeer-121709@post-2026-09-14",
+   "gameId": "the-falconeer-121709",
+   "displayName": "performance fix",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-09-14T07:38:47.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "re-fixed the performance issues on the patch and optimized several physics items for better fps overall",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 change",
+   "keyChanges": [
+    "re-fixed the performance issues on the patch and optimized several physics items for better fps overall"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/1843481262700949"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-14T07:38:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.722Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-14T07:38:47.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.722Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-14T07:38:47.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:48.476Z"
+  },
+  {
+   "id": "the-falconeer-121709@hotfix-2026-09-13",
+   "gameId": "the-falconeer-121709",
+   "displayName": "small hotfix",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-13T00:57:12.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "1. ships that spawn as part of an enemy wave , will do so at the nearest routepoint, meaning they will spawn in a legal spot not too far away from their intented location. This was bugged causing ships to be spawned outside the mission area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2. improved the quality of the ocean to shipshaper levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "2 changes",
+   "keyChanges": [
+    "2. improved the quality of the ocean to shipshaper levels",
+    "1. ships that spawn as part of an enemy wave , will do so at the nearest routepoint, meaning they will spawn in a legal spot not too far…"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/1843481262698594"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-13T00:57:12.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.721Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-13T00:57:12.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.721Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-13T00:57:12.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:48.474Z"
+  },
+  {
+   "id": "the-falconeer-121709@major-2026-03-11",
+   "gameId": "the-falconeer-121709",
+   "displayName": "Beta update fixing several issues now available for testing on beta",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-11T14:07:09.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Time for a maintenance update for the Falconeer, here's the breakdown",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "updated to a newer unity version, should improve performance and compatibility",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fixed a fresh game corruption where you would start with several items, permits and locations unlocked",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed that the starting treasures near Dunkle wouldn't spawn",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed a visual issue with sails",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed that the \"find the cave entrance\" message pops up with the train mission",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "rebalanced the scramble and defense missions, they are now epic in scale with lots of defenders added so they become more accesible without feeling smaller.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "prevented a zero vector causing raycasting failures",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "reset the player rigidbody after death and respawn to prevent weird jitters and slowdown",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "increased price of green sublime ammopot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Sorry this took a bit longer, have been otherwise engaged with shipshaper and this franchise has gotten a lot larger",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheerio,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tomas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 5,
+    "balance": 2,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "2 balance changes, 5 fixes and 7 other changes",
+   "keyChanges": [
+    "rebalanced the scramble and defense missions, they are now epic in scale with lots of defenders added so they become more accesible without…",
+    "fixed that the starting treasures near Dunkle wouldn't spawn",
+    "fixed a visual issue with sails"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/1826992588590122"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-11T14:07:09.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.720Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:48.473Z"
+  },
+  {
+   "id": "the-falconeer-121709@hotfix-2025-11-18",
+   "gameId": "the-falconeer-121709",
+   "displayName": "aiming hotfix on beta",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-18T12:51:07.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "So folks mentioned some of the following items, so a hotfix is on the beta branch",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-you can lock much further away",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-you cannot accidentally lock onto a friendly target when you accidentaly shoot,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "unless you use the lock button",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "unless there is nothing else to target",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-fishing is bit easier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "enjoy, let me know if the changes are good so this can go to live branch",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "7 changes",
+   "keyChanges": [
+    "So folks mentioned some of the following items, so a hotfix is on the beta branch",
+    "you can lock much further away",
+    "you cannot accidentally lock onto a friendly target when you accidentaly shoot"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/1816307528973538"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-18T12:51:07.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.720Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:48.472Z"
+  },
+  {
+   "id": "the-falconeer-121709@post-2025-11-15",
+   "gameId": "the-falconeer-121709",
+   "displayName": "changes to cloudsave for Steamdeck and readability for steamdeck on beta",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-11-15T15:38:35.000Z",
+   "notes": [
+    {
+     "title": "Global changes today",
+     "items": [
+      {
+       "text": "Your settings and controller bindings will no longer be cloud-synced. This so you can play the falconeer with different controller settings and quality settings on different devices.. This is live for all users now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Beta changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game is undergoing new certification for steamdeck to fix it not detecting proton automatically, I had to increase the text size of many ingame items as a new requirement.. So that is live on beta for testing.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "bugfix.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you had any sort of superscaling or downscaling the mouse cursor would not point to the right spot on the worldmap,, this is fixed on beta",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "3 changes",
+   "keyChanges": [
+    "Your settings and controller bindings will no longer be cloud-synced. This so you can play the falconeer with different controller settings…"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/1816307528966681"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-15T15:38:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.719Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:48.471Z"
+  },
+  {
+   "id": "the-falconeer-121709@hotfix-2025-11-13",
+   "gameId": "the-falconeer-121709",
+   "displayName": "rebalance hotfix, reduced microstutter",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-13T08:13:51.000Z",
+   "notes": [
+    {
+     "title": "Hey a small hotfix is live",
+     "items": [
+      {
+       "text": "I removed some micro stutters when using v-sync, this was apparent when orbiting the camera. Should be smooth now",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "reduced the Verne capital airship base health",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "reduced the piranha health to be the same as the base pirate skullship",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "improved base health of the freehouse warhship escort in several missions, making it more survivable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Hope these help;)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 2,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 2 balance changes and 2 other changes",
+   "keyChanges": [
+    "improved base health of the freehouse warhship escort in several missions, making it more survivable",
+    "reduced the Verne capital airship base health",
+    "reduced the piranha health to be the same as the base pirate skullship"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/1816307528906524"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-13T08:13:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.719Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-13T08:13:51.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.719Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-11-13T08:13:51.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:48.470Z"
+  },
+  {
+   "id": "the-falconeer-121709@hotfix-2025-11-11",
+   "gameId": "the-falconeer-121709",
+   "displayName": "Controls and aiming hotfix",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-11T17:38:47.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "So some helpful players brought some very precise feedback on why the aiming and controls weren't clicking. Developer tunnelvision was in full effect here cuz basically the vertical controls weren't the same sensitivity as turning controls. Making everything feel slightly off and causing much nosediving.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Also fixed the rolls not responding",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Vertical sensitivity reduced to match horizontal sensitivity, without sacrificing agility, just matched",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "reduced the auto leveling so vertical aiming isn't fighting the auto leveling",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "fixed the rolls and dives not triggering if you pressed the directional controls after pressing the roll button modifier (trigger or E).. so it feels more responsive now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "I wish I fixed this earlier,,, doooh...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tomas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 1,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "1 balance change, 1 fix and 5 other changes",
+   "keyChanges": [
+    "reduced the auto leveling so vertical aiming isn't fighting the auto leveling",
+    "Also fixed the rolls not responding",
+    "I wish I fixed this earlier,,, doooh"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/1815580768431225"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-11T17:38:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.718Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-11T17:38:47.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.719Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-11-11T17:38:47.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T03:24:48.469Z"
+  },
+  {
+   "id": "the-falconeer-121709@post-2025-11-08",
+   "gameId": "the-falconeer-121709",
+   "displayName": "Auto detect KBM or PAD on first startup",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-11-08T18:51:23.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi there,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I added a detection system at first boot, if you pass the title screen with a keyboard or mouse press it will set the controls to mouse and keyboard. If you press with pad, it will set it to pad.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "After that the setting is saved and can be changed in the control menu. This won't affect existing saves.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It will show you what control method is loaded at the title screen tho.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I also fixed that during the tutorial it says to roll left stick + left Trigger.. and the same for mouse, so people know its a combo press..",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Hope this helps folks with controller issue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "4 changes",
+   "keyChanges": [
+    "It will show you what control method is loaded at the title screen tho",
+    "Hope this helps folks with controller issue",
+    "After that the setting is saved and can be changed in the control menu. This won't affect existing saves"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/1815580768334964"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-08T18:51:23.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.718Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-08T18:51:23.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.718Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-11-08T18:51:23.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:12:59.501Z"
+  },
+  {
+   "id": "the-falconeer-121709@hotfix-2025-11-07",
+   "gameId": "the-falconeer-121709",
+   "displayName": "Hotfix on beta",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-07T10:48:37.000Z",
+   "notes": [
+    {
+     "title": "from the earlier hotfix on BETA",
+     "items": [
+      {
+       "text": "tied the camera more directly to the left stick on gamepad, removed unnessecary deadcurve",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "added colored aiming reticules, its the white box in the gui colors settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "fixed ships from going upside down",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed localisation text typos",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "moved the mouse aim reticule closer to the bird, so your shots land on the reticule , and the reticule isn't showing long distance aiming for a more accurate feel.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "enemy flyers won't investigate first contact if you are stealthy in the maw (important for chapter 4 missions and epilogue)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "new changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "made the right stick camera softer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "tried to reduce hiccups in the camera orbit code",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fixed that the wrong key prompt was shown when you need to fire in the tutorial",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "made it that using the subtarget button if you don't have anything targeted, will then target something near.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "the Dash wasn't rebindable , now fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "These changes are available if you go to game properties/betas and select the remaster beta in the pulldown. Then the game will update. I am hesitant to put these changes live, since its evening.. but if anyone wants to confirm they are good, that would be nice. if not I will launch this hotfix tommorow morning",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 3,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "2 new things, 3 fixes and 7 other changes",
+   "keyChanges": [
+    "added colored aiming reticules, its the white box in the gui colors settings",
+    "fixed ships from going upside down",
+    "fixed that the wrong key prompt was shown when you need to fire in the tutorial"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/1815580768291231"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-07T10:48:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.716Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-07T22:42:03.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.717Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-11-07T22:42:03.000Z"
+     }
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-25T13:01:15.717Z"
+  },
+  {
+   "id": "the-falconeer-121709@8",
+   "gameId": "the-falconeer-121709",
+   "displayName": "Hotfix 8",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-03T20:12:56.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone, here's the changelist for todays and yesterday evening's updates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "added some details to witchrock and kithera biochemists",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Further cloud tweaking.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "reduced the range at which random enemy patrols spawn, so they don't interfere with missions so much",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "made it that random patrols or fortress patrols don't respawn instantly..",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "made a supporter DLC armorset that will be available thursday at release",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fixed an issue where units would spawn much to far away.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "cheerio,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tomas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 1,
+    "balance": 1,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 1 balance change, 1 fix and 6 other changes",
+   "keyChanges": [
+    "added some details to witchrock and kithera biochemists",
+    "reduced the range at which random enemy patrols spawn, so they don't interfere with missions so much",
+    "fixed an issue where units would spawn much to far away"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/1815034433011221"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-03T20:12:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.715Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-03T20:12:56.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.715Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-11-03T20:12:56.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:12:59.496Z"
+  },
+  {
+   "id": "the-falconeer-121709@7",
+   "gameId": "the-falconeer-121709",
+   "displayName": "Hotfix 7",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-31T23:12:43.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You may have seen a bunch of updates the last few days, this is because when someone reports a bug , I tend to patch in a solution that can be tested right away.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I did today upload a build that was less performant, so that also got patched out earlier tonight with a build that should be a little bit more performant, especially if you go to high shadows instead of ultra.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "bugfix for the dreadnot mission that refocuses if you lose the item",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "attempted some performance improvements for steamdeck",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "added a 85% downsample option to AA, this basically allows steamdeck users to have a lower gameplay resolution but keep the UI readable at native resolution.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "added a few fishing boats and fish",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "upgraded the nodbomb cutscene",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "improved cloud performance, better spread",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "added window mode settings",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "reduced the ridiculous aim assist values for easy mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "reduced the shadow quality in high to accommodate steamdeck better",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "balance",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 1,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "2 new things, 1 balance change and 5 other changes",
+   "keyChanges": [
+    "added a few fishing boats and fish",
+    "improved cloud performance, better spread",
+    "reduced the ridiculous aim assist values for easy mode"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/1815034432918548"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-31T23:12:43.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.715Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:12:59.496Z"
+  },
+  {
+   "id": "the-falconeer-121709@6",
+   "gameId": "the-falconeer-121709",
+   "displayName": "Hotfix 6",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-29T19:09:20.000Z",
+   "notes": [
+    {
+     "title": "Here's the list",
+     "items": [
+      {
+       "text": "added a WASD axis option to assign different options to WASD when in mkb mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "added a 'green district' to westgate",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "added a 'stone district' to port remit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "changed that under mkb controls the fast travel on the map is LMB based and more button-ey",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fixed crabton not appearing, chapter 1 finale not ending.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "added missing voices",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "tuned the sunset colors a bit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "So the WASD and mouse button changes are actually some of the last changes to the MKB that have been made. Any player should be able to recreate the \"legacy\" mkb controller systems, except the flying turret option, tho a hybrid of that is now possible. Basically you can set core flight controls to WASD (and then have to rely on E+wasd to do acrobatics) or the acrobatics. That way you can have a WASD for motion control setup, the mouse will also steer the bird, but if you remain in the middle dead zone of semi-fixed gun arc, then it's basically WASD + mouselook-esque.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "All in all that brings the MKB up to something a bit more flexible, probably not perfect but more in line with what can be expected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I also added the rest of the voice acting, this time it has been done on a shoestring budget, so some of the procedural sidemissions won't be voiced in-play, but most of the town npcs are now voiced, giving a much better quality feel. I've had to change genders on a few characters in order to accomadate the actors that were available, so let me know if I messed up a NPC. ;)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There are also a few bits of extra worldbuilding, cuz I tend to use that to wind down and relax. :)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Westgate got a district made of the greenstone, similar to a few temples I put up in Imperial cities. This is a bit more commercial with a SquidBelly Mercenary Company also being housed there.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Port Remit was a bit small, so i added a small stonequarry on an island, I might expand it a bit more cuz I love Port Remit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Alright everything from now on is likely to be bugs and pressing Issues, so do keep reporting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheerio,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tomas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 1,
+    "balance": 1,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "4 new things, 1 balance change, 1 fix and 9 other changes",
+   "keyChanges": [
+    "added a WASD axis option to assign different options to WASD when in mkb mode",
+    "added a 'green district' to westgate",
+    "added a 'stone district' to port remit"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/1814942955109420"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-29T19:09:20.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.714Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:12:59.495Z"
+  },
+  {
+   "id": "the-falconeer-121709@5",
+   "gameId": "the-falconeer-121709",
+   "displayName": "Hotfix 5",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-27T20:49:45.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The pace of improvement is going at a good clip. I've been busy pretty much on a whim to implement a really cool tech art solution for dynamic damage. Specifically for the blimp balloons. It always irked me that it was just shooting duds at what is a really vulnerable giant outerskin to a set of inner airblatters. I was really missing that \"ooh the humanity\" moment when the airships go down. So I tried to make that. It's certainly coming at the cost of some gpu cycles but its worth it I think.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The UX for the chapter selection and some other menus didn't have rollovers or really any good UX for mouse,, also improved that (ongoing).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "final version of the dynamic damage system for airshops, now polished and applied correctly to all airships.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added rollovers to perch npcs portraits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "improved chapter select with rollovers and design",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "changed fonts for readability",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "reduced landing overshoot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "fixed some npc genders to match the voice (hoping this week brings the missing voices)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "SteamdecK.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "My wonderful sister repaired my steamdeck ! (which I won from a Unity3D contest at gamescom a few years back). This is wonderful cuz I don't buy much of that type of hardware for myself and now I can test again. Literally VR happened cuz I got a old index headset as a loaner... That's how ports happen .",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Happy to report the game is still playable on deck. Just turn of reflections and tone down shadows to high. and you should get 50-60fps .",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheerio,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tomas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 1,
+    "balance": 1,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "2 new things, 1 balance change, 1 fix and 6 other changes",
+   "keyChanges": [
+    "Added rollovers to perch npcs portraits",
+    "improved chapter select with rollovers and design",
+    "fixed some npc genders to match the voice (hoping this week brings the missing voices)"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/1814309641581099"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-27T20:49:45.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.714Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-27T20:49:45.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.714Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-10-27T20:49:45.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:12:59.494Z"
+  },
+  {
+   "id": "the-falconeer-121709@4",
+   "gameId": "the-falconeer-121709",
+   "displayName": "Hotfix 4",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-26T15:58:53.000Z",
+   "notes": [
+    {
+     "title": "On the positive side",
+     "items": [
+      {
+       "text": "I am in the midst of delivering a balloon dynamic damage model. Exposing the internal air bladders and lattice framework. This is tied to gun impacts so your shots have a chance of actualy tearing away the outer skin.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It's a cool effect, it will receive more updates , cuz at the moment the impacts aren't cooling down and they keep glowing, which looks cool, but is a bit naff.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Here is the hotfix #4 changelist",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "added destructible balloon visual FX and damage visualization",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "made sub target cycling much faster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "made distance a target may be locked greater",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fixed that some enemies would not notice the player and fly away",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "added more randomness to the defense and scramble missions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Next week will hopefully see some missing voice acting and off course more user reported bugfixes and improvements. I also have my repaired steamdeck back. (hence the linux changes, I finally noticed that was messing up things on deck), so gonna see if its good on deck (or melts its gpu).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 1,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "2 new things, 1 fix and 6 other changes",
+   "keyChanges": [
+    "added destructible balloon visual FX and damage visualization",
+    "added more randomness to the defense and scramble missions",
+    "fixed that some enemies would not notice the player and fly away"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/1814309641541980"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-26T15:58:53.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.713Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-26T15:58:53.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.713Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-10-26T15:58:53.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:12:59.492Z"
+  },
+  {
+   "id": "the-falconeer-121709@3",
+   "gameId": "the-falconeer-121709",
+   "displayName": "Hotfix 3",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-25T08:04:58.000Z",
+   "notes": [
+    {
+     "title": "So changelist",
+     "items": [
+      {
+       "text": "use Arrow keys to also steer the bird, combine at will with mouse steering and wasd acrobatics to form a more complete mkb control scheme.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "To do on this matter",
+     "items": [
+      {
+       "text": "find a way to swap the wasd acrobatics and arrow keys. or find some more rebind options for both that don't require a full rebuild of the controller menu (perhaps clicking on the acrobatics rebinds , cycles thru options, such as arrow keys or wasd keys).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Honestly I think that you need need WASD and arrow keys to control fully on the keyboard. But swapping it out makes left handed control much more comfortable.. So likely that is the minimal change you can expect.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "There is some difficulty here cuz technically the WASD and arrow keys are all \"axis controls\" so they need a 4 button pre-defined 'axis' layout to work in the underlying input system, which is hmmmm very suspect. But gotta work with what is there atm..",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hope this helps,, I am quite grateful for both remarks even though the solution might not yet be 100% what is requested, I hope it shows there's a lot of potential in the current single mkb scheme concept..",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheerio, Tomas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "p.s. no further updates until later tonite / tommorow or perhaps monday, due to life.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "5 changes",
+   "keyChanges": [
+    "p.s. no further updates until later tonite / tommorow or perhaps monday, due to life",
+    "Hope this helps,, I am quite grateful for both remarks even though the solution might not yet be 100% what is requested, I hope it shows…",
+    "find a way to swap the wasd acrobatics and arrow keys"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/1814309641499353"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-25T08:04:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.712Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:12:59.491Z"
+  },
+  {
+   "id": "the-falconeer-121709@2",
+   "gameId": "the-falconeer-121709",
+   "displayName": "Hotfix 2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-24T22:59:31.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "fixed some spelling",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "reset mouse when taking off",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "in mouse mode you don't need to hold mmb to turn in photomode",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "made photomode turning on gamepad more sensitive",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "the Entagon headquarters on imperial peak is only active in chapter 4 and beyond.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "added a few static temples dedicated to the daughter at a few imperial spots.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "added a fire button prompt to the weapons section of the tutorial",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "added a drop item button prompt to the bombing tutorial",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Entagonized the Dreadnot!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "increased the amount of clouds that may spawn, (not the density, just that here are fewer clear zones)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "moved some traderoute nodes around so tradeships don't clip thru islands at points.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "reduced minimum distance for fast travel to 800 instead of 1000 units",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "added a few animated naval gun emplacements at shard and Basilicus Primus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "made some pirate attacks have a random chance of being verne units for more diversity",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "more evenly powered waves, that only the biggest battles have two enemy capital airships spawn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "made photomode controls more framerate independent",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Don't Entagonize the Dreadnot...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I’m flying, Jack!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I like big guns and I cannot lie...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 1,
+    "balance": 2,
+    "other": 10,
+    "ps5": 0
+   },
+   "headline": "4 new things, 2 balance changes, 1 fix and 10 other changes",
+   "keyChanges": [
+    "added a few static temples dedicated to the daughter at a few imperial spots",
+    "added a few animated naval gun emplacements at shard and Basilicus Primus",
+    "reduced minimum distance for fast travel to 800 instead of 1000 units"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/1814309641487499"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-24T22:59:31.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.711Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-24T22:59:31.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.712Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-10-24T22:59:31.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:12:59.490Z"
+  },
+  {
+   "id": "the-falconeer-121709@1",
+   "gameId": "the-falconeer-121709",
+   "displayName": "Hotfix 1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-23T23:59:19.000Z",
+   "notes": [
+    {
+     "title": "So changelist",
+     "items": [
+      {
+       "text": "made the right stick camera softer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "tied the camera more directly to the left stick on gamepad, removed unnessecary deadcurve",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "added colored aiming reticules, its the white box in the gui colors settings, so the 4th box is the reticule color.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "fixed ships from going upside down",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed localisation text typos",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "moved the mouse aim reticule closer to the bird, so your shots land on the reticule , and the reticule isn't showing long distance aiming for a more accurate feel.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "enemy flyers won't investigate first contact if you are stealthy in the maw (important for chapter 4 missions and epilogue)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "tried to reduce hiccups in the camera orbit code",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fixed that the wrong key prompt was shown when you need to fire in the tutorial",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "made it that using the subtarget button if you don't have anything targeted, will then target something near.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "the Dash wasn't rebindable , now fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 3,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 3 fixes and 6 other changes",
+   "keyChanges": [
+    "added colored aiming reticules, its the white box in the gui colors settings, so the 4th box is the reticule color",
+    "fixed ships from going upside down",
+    "fixed that the wrong key prompt was shown when you need to fire in the tutorial"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/1814309641456103"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-23T23:59:19.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.711Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-08T09:31:14.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.717Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-11-08T09:31:14.000Z"
+     }
+    }
+   ],
+   "revision": 6,
+   "updatedAt": "2026-12-25T13:01:15.717Z"
+  },
+  {
+   "id": "the-falconeer-121709@post-2023-02-06",
+   "gameId": "the-falconeer-121709",
+   "displayName": "Mouse issue fix and titlescreen hang fix (again)",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-02-06T11:07:45.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Two issues have fixes in this patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-the recent title screen hangs should be ok now. or not lead to a block",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-mouse control in the menus could hang for no reasons, should be fixed",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "2 changes",
+   "keyChanges": [
+    "Two issues have fixes in this patch",
+    "the recent title screen hangs should be ok now. or not lead to a block"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/5035622743894216963"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-02-06T11:07:45.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.709Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-02-06T11:07:45.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.710Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-02-06T11:07:45.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:12:59.480Z"
+  },
+  {
+   "id": "the-falconeer-121709@post-2023-01-09",
+   "gameId": "the-falconeer-121709",
+   "displayName": "Title screen hang prevention",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-01-09T16:20:10.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "In certain cases the title screen could hang while attempting to load files, added preventions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 change",
+   "keyChanges": [
+    "In certain cases the title screen could hang while attempting to load files, added preventions"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/5035620387702866126"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-01-09T16:20:10.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.709Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-01-09T16:20:10.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.709Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-01-09T16:20:10.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:12:59.479Z"
+  },
+  {
+   "id": "the-falconeer-121709@major-2023-01-09",
+   "gameId": "the-falconeer-121709",
+   "displayName": "Flat Version input update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-01-09T11:10:15.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "-updated the input system to 1.4.4. (unity latest) in hopes of preventing reported issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-changed some buttonUp code to make sure menu interactions only occur on button release (preventing button bashing weirdness)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-fixed PC HDR support to be working",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-turned on hardware tessellation on the portraits",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "1 fix and 3 other changes",
+   "keyChanges": [
+    "fixed PC HDR support to be working",
+    "updated the input system to 1.4.4. (unity latest) in hopes of preventing reported issues",
+    "turned on hardware tessellation on the portraits"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/5035620387702080725"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-01-09T11:10:15.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.709Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-01-09T11:10:15.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.709Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-01-09T11:10:15.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:12:59.478Z"
+  },
+  {
+   "id": "the-falconeer-121709@post-2022-12-22",
+   "gameId": "the-falconeer-121709",
+   "displayName": "Performance , Minimap moved and some freeze prevention",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-12-22T21:52:30.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "-removed a sneaky debug log that could drain a lot of performance, might be smoother now",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-per request moved the minimap forward an up a bit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-prevented some freezup potentials, (blind guessing for a reported issue, let's pray)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "1 fix and 2 other changes",
+   "keyChanges": [
+    "prevented some freezup potentials, (blind guessing for a reported issue, let's pray)",
+    "removed a sneaky debug log that could drain a lot of performance, might be smoother now",
+    "per request moved the minimap forward an up a bit"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/5000716037443708309"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-12-22T21:52:30.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.708Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-12-22T21:52:30.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.708Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-12-22T21:52:30.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:12:59.477Z"
+  },
+  {
+   "id": "the-falconeer-121709@1.0",
+   "gameId": "the-falconeer-121709",
+   "displayName": "Patch 1.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2022-12-14T08:45:04.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "When the rubber hits the road, there's bound to be issues. I hope this patch fixes the two reported issues. Here's the breakdown. (this only affects the VR binary)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A cheat keycombo was enabled (oops), has now been disabled to prevent random behavior",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Legacy mousebutton inputs have been removed to prevent random input weirdness",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changes to input methods to prevent conflicts with other VR controllers (I hope this prevents the reported Issues but seems to work locally)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some of the map UX was invisble or out of VR view, now fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed legacy screenfade FX that might cause grey screen flickers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "added fixedUpdate call for the targeting reticules , changed execution order of said targeting reticules, to add a tiny bit more stability to them and reduce jitter. Partially successful, but my Index is very worn and old so its sensors are jittery all over, hard to verify the issue for me.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "1 new thing and 6 other changes",
+   "keyChanges": [
+    "A cheat keycombo was enabled (oops), has now been disabled to prevent random behavior",
+    "Legacy mousebutton inputs have been removed to prevent random input weirdness",
+    "Some of the map UX was invisble or out of VR view, now fixed"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/4991708208073921076"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-12-14T08:45:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.708Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-12-14T08:45:04.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.708Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-12-14T08:45:04.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:12:59.476Z"
+  },
+  {
+   "id": "the-falconeer-121709@post-2022-12-13",
+   "gameId": "the-falconeer-121709",
+   "displayName": "VR support added",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-12-13T12:15:40.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi Everyone VR is now an option when you boot the Falconeer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is a sit down VR experience with regular controller support, (no wands and such).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It is a full VR conversion including all the interfaces and effects and generous auto aim to make it a smooth experience in VR.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "the hud is now available when you look down, but I suggest to hide the minimap at most times to improve the VR experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "4 changes",
+   "keyChanges": [
+    "It is a full VR conversion including all the interfaces and effects and generous auto aim to make it a smooth experience in VR",
+    "the hud is now available when you look down, but I suggest to hide the minimap at most times to improve the VR experience"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/4980448574126690940"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-12-13T12:15:40.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.707Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-12-13T12:15:40.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.707Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-12-13T12:15:40.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:12:59.475Z"
+  },
+  {
+   "id": "the-falconeer-121709@post-2022-04-12",
+   "gameId": "the-falconeer-121709",
+   "displayName": "Fixed rebinding issues on Windows and Linux",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-04-12T18:44:02.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "-Rebinding user interface behavior had become irresponsive and random in a previous update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Rebinding now works as expected. Press a binding, press a new key, the binding is assigned and binding done.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "2 changes",
+   "keyChanges": [
+    "Rebinding now works as expected. Press a binding, press a new key, the binding is assigned and binding done",
+    "Rebinding user interface behavior had become irresponsive and random in a previous update"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/4353300134244128348"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-04-12T18:44:02.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.706Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:12:59.473Z"
+  },
+  {
+   "id": "the-falconeer-121709@post-2022-01-28",
+   "gameId": "the-falconeer-121709",
+   "displayName": "Linux native preparations",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-01-28T11:18:50.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "-Preparation for Linux native release",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "-No changes for windows",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 change",
+   "keyChanges": [
+    "No changes for windows"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/4237326104322847830"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-01-28T11:18:50.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.706Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:12:59.472Z"
+  },
+  {
+   "id": "the-falconeer-121709@major-2021-12-09",
+   "gameId": "the-falconeer-121709",
+   "displayName": "Update to postprocessing version, no visible changes",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2021-12-09T21:57:38.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "No visible changes, maintenance to keep the code up2date and prep linux versions",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/4224936849651860350"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-12-09T21:57:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.705Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-12-09T21:57:38.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.705Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2021-12-09T21:57:38.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:12:59.471Z"
+  },
+  {
+   "id": "the-falconeer-121709@patch-2021-11-06",
+   "gameId": "the-falconeer-121709",
+   "displayName": "revert previous patch",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2021-11-06T18:08:18.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "reverted build due undetermined launch crash",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 change",
+   "keyChanges": [
+    "reverted build due undetermined launch crash"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/4186652991117524733"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-11-06T18:08:18.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.705Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-11-06T18:08:18.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.705Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2021-11-06T18:08:18.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:12:59.469Z"
+  },
+  {
+   "id": "the-falconeer-121709@major-2021-11-04",
+   "gameId": "the-falconeer-121709",
+   "displayName": "minor maintenance update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2021-11-04T16:53:10.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The previously targeted enemy when dispatched for whatever reason also provides XP to the player: -Change death sequence so xp sequences is always calculated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 change",
+   "keyChanges": [
+    "The previously targeted enemy when dispatched for whatever reason also provides XP to the player: -Change death sequence so xp sequences is…"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/4186652991110052494"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-11-04T16:53:10.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.704Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-11-04T16:53:10.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.705Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2021-11-04T16:53:10.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:12:59.468Z"
+  },
+  {
+   "id": "the-falconeer-121709@post-2021-08-05",
+   "gameId": "the-falconeer-121709",
+   "displayName": "The Falconeer Edge Of The World Patch Notes",
+   "kind": "dayOne",
+   "kindBasis": "inferred",
+   "announcedAt": "2021-08-05T13:20:24.000Z",
+   "notes": [
+    {
+     "title": "New Content Added",
+     "items": [
+      {
+       "text": "Added Edge of the World DLC mission content",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Mawspring Neverin and The Benthic locations for the DLC: (Available even without DLC)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new DLC classes, Arbiter and Corsair",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Overhauled prologue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New voice acting for ALL the content added in the last 8 months.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Map expanded",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added shocklance weapon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Missiles will target proper center of target",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Resolution switching will select a lower resolution when using gamepad left (instead of always going higher)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Mouse resets upon take off",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed magnetar impact not showing (again)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "AI no longer targets submerged debris",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "15th temple issue solved, the temple of assula is no longer counted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Travel ahead could remain visible in the wreck dive cutscene",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some wreck diving cutscene creature animations were broken",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Camera unlinking and bird going wobbly after death should now be prevented",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevented ships from respawning with a rotation offset caused by sinking",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Visual Changes",
+     "items": [
+      {
+       "text": "Emotion animations integrated for NPC portraits",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spotlights added to imperial and mancer turrets at nighttime or during storms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added red lights to bow of Mancer Questor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added red lights to weaver head",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Cinematic zoom now always zooms at center of target",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay Changes",
+     "items": [
+      {
+       "text": "Upon starting a new chapter , if your base ammo is destroyed you get 3 new pots",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Diving mechanic now redesigned, hold brake button while heading down and you can keep diving for as long as you want/possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Diving manoeuvre now gains you energy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bloodlust, rage and resistance chants now have a visual and audio effect ingame when they are consumed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The 6 splinters in the seachantress sequence now accurately represent your campaign progression",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Using your movement axis to skip dialogue sequences has been replaced with the hold for 1 second functionality, inline with other sequences",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shortened the distance map fast travel is allowed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Going pirate now instantly updates the map to represent the new status",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Flying home during a mission, takes you to the mission starting point instead of home.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rebalanced a few key turrets to prevent ship insta kills of all turrets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Limited the raw quantity of turrets a missile can deal splash damage to",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Exploration missions no longer show the target to discover on map or compass",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shrine and settlement defense and assault missions, now target a more diverse selection of locations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Level cap has been increased , unlockable thru the items of assula (3 out of 4 are locked to the DLC)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bird stat levelling has been rebalanced, and max value set to six instead of 5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 9,
+    "fixed": 9,
+    "balance": 1,
+    "other": 17,
+    "ps5": 0,
+    "topNew": [
+     "Added Edge of the World DLC mission content",
+     "Added Mawspring Neverin and The Benthic locations for the DLC: (Available even without DLC)",
+     "Added new DLC classes, Arbiter and Corsair"
+    ]
+   },
+   "headline": "9 new things, 1 balance change, 9 fixes and 17 other changes",
+   "keyChanges": [
+    "Added Edge of the World DLC mission content",
+    "Added Mawspring Neverin and The Benthic locations for the DLC: (Available even without DLC)",
+    "Added new DLC classes, Arbiter and Corsair"
+   ],
+   "sourceIds": [
+    "steam-1135260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1135260/view/4032396530940702085"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-08-05T13:20:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.704Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-08-05T13:20:24.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1135260",
+      "checkedAt": "2026-12-25T13:01:15.704Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2021-08-05T13:20:24.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-25T11:12:59.467Z"
+  }
+ ],
+ "issues": []
+}
