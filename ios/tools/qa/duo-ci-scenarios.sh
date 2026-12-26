@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quinn's five cloud runs on a booted, app-installed iPhone Duo (hosted runner or Mac). Needs sim-use.
-#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: worldsources kc155 norun143 likely152 tourgate-std tourgate-ax5 tourgate-<std|ax5>-<book|open-landscape|tabletop|open-portrait|closed-landscape|closed-portrait|closed> bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen inline blocked tour notify personapush companion fsxctest foldfails
+#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: tabslots worldsources kc155 norun143 likely152 tourgate-std tourgate-ax5 tourgate-<std|ax5>-<book|open-landscape|tabletop|open-portrait|closed-landscape|closed-portrait|closed> bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen inline blocked tour notify personapush companion fsxctest foldfails
 # Pose sweeps shoot the fold poses first and the cover display last (tourgate, welcomegate): a landscape launch on the cover left later folds stuck.
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
@@ -1267,6 +1267,19 @@ welcomegate-std|welcomegate-ax5) # 0.6.0 gate: the first-run welcome card (tour/
   sim-use tap --label "Skip" --device "$UDID" >/dev/null 2>&1; sleep 4; snap welcomegate $z-open-portrait-after-skip
   launch -qaRoute tour/welcome $ex -qaOrientation landscape; sleep 4; snap welcomegate $z-closed-landscape
   launch -qaRoute tour/welcome $ex; sleep 4; snap welcomegate $z-closed-portrait ;;
+tabslots) # s-tour-b-01b (#1119, Iris): the Tabletop pick-games stage, std and AX5, light and dark, empty and with one pick
+  for sz in std ax5; do for ap in light dark; do
+    xa=""; [ "$sz" = ax5 ] && xa="-UIPreferredContentSizeCategoryName $AX5"
+    launch -qaRoute tour/pick -qaAppearance $ap $xa; fold 120 portrait; sleep 4
+    for k in 1 2 3 4 5 6 7 8; do sim-use ui --device "$UDID" 2>/dev/null | head -1 | grep -q "could not be confirmed" || break; sleep 2; done
+    sim-use ui --device "$UDID" 2>/dev/null | grep -q "pose: tabletop" || { echo "FAIL tabslots-$sz-$ap: the pose is not Tabletop"; FAILED="$FAILED tabslots-$sz-$ap-pose"; }
+    snap tabslots "$sz-$ap-empty"
+    if [ "$sz" = std ]; then
+      tid=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o 'tourPick-[0-9A-Za-z_-]*' | head -1)
+      if [ -n "$tid" ]; then sim-use tap "#$tid" --device "$UDID" >/dev/null 2>&1; sleep 2; snap tabslots "$sz-$ap-onepick"; echo "tabslots: tapped $tid"
+      else echo "FAIL tabslots-$sz-$ap: no tile id on screen"; FAILED="$FAILED tabslots-$sz-$ap-notile"; fi
+    fi
+  done; done ;;
 worldsources) # s-world-lite-03 (Iris on #1107): the Sources footer at AX5 in Tabletop. world/wukong/entries, fold to Tabletop, scroll to the end, one swipe back
   # down so the Sources row (one block above the page basics) rests inside the lower panel, then the still and a line naming the footer's frame.
   launch -qaRoute world/wukong/entries -UIPreferredContentSizeCategoryName $AX5; fold 120 portrait; sleep 4
