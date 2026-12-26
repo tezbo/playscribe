@@ -1663,7 +1663,7 @@ foldtypesa|foldtypesb) # PROPOSAL (Theo for Quinn, Sam's conditions, 26 Dec): fo
   # 18 of 37 closed-after outlines in runs 51971347669..51992372998 read that, none read 466x678 after a Book fold), Book 951x669 landscape-left inner, Open portrait 669x951 inner. Polled every 3 s, up to
   # 45 s after the fold. A pose not settled by then is UNCLEAR (re-run it), never a pass. Every settled read must say KEYBOARD UP.
   settled() { # pose -> waits, echoes "settled Ns" or "UNCLEAR"
-    local want t0 head; case "$1" in closed) want='(466x678 .*|678x466 .*landscape-right, )cover display';; book) want='951x669 .*landscape-left, inner display';;
+    local want t0 head; case "$1" in closed) want='(466x678 .*|678x466 .*landscape-(left|right), )cover display';; book) want='951x669 .*landscape-left, inner display';;
       open) want='669x951 .*\(inner display\)';; esac
     t0=$(date +%s)
     local ui n
@@ -1673,6 +1673,8 @@ foldtypesa|foldtypesb) # PROPOSAL (Theo for Quinn, Sam's conditions, 26 Dec): fo
       # (mid-rotation composite) is not settled. After a fold to the cover display sim-use can stick on "Subtree: <bundle id>":
       # reset its app tracking (28 Nov lesson) and look again.
       if echo "$head" | grep -q '^Subtree:'; then sim-use app-state --reset --device "$UDID" >/dev/null 2>&1; fi
+      # Quinn 26 Dec: a Closed read also needs addstate pose=closed (the app agrees it is closed).
+      { [ "$1" != closed ] || echo "$ui" | grep -q 'addstate pose=closed'; } && \
       echo "$head" | grep -Eq "^App: Playscribe .*$want" && [ "$n" -ge 3 ] && { echo "settled $(( $(date +%s) - t0 ))s, $(echo "$head" | grep -o '[0-9]*x[0-9]*' | head -1)"; return 0; }
       sleep 3
     done; echo "UNCLEAR last=[$head] elements=$n"; return 1; }
