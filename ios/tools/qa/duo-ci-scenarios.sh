@@ -1659,10 +1659,11 @@ offertab) # Iris pass bar (N-1, bug-135) for the alerts offer at Tabletop AX5: a
   done ;;
 foldtypesa|foldtypesb) # PROPOSAL (Theo for Quinn, Sam's conditions, 26 Dec): foldtype paths A and B, but each read waits until the scene has
   # SETTLED into the pose, judged only by the outline's first line (scene size and direction), never by the keyboard or the field:
-  # Closed portrait 466x678 cover display, Book 951x669 landscape-left inner, Open portrait 669x951 inner. Polled every 3 s, up to
+  # Closed 466x678 cover display, or 678x466 landscape-right cover display (the sim brings the cover back sideways after most folds:
+  # 18 of 37 closed-after outlines in runs 51971347669..51992372998 read that, none read 466x678 after a Book fold), Book 951x669 landscape-left inner, Open portrait 669x951 inner. Polled every 3 s, up to
   # 45 s after the fold. A pose not settled by then is UNCLEAR (re-run it), never a pass. Every settled read must say KEYBOARD UP.
   settled() { # pose -> waits, echoes "settled Ns" or "UNCLEAR"
-    local want t0 head; case "$1" in closed) want='466x678 .*cover display';; book) want='951x669 .*landscape-left, inner display';;
+    local want t0 head; case "$1" in closed) want='(466x678 .*|678x466 .*landscape-right, )cover display';; book) want='951x669 .*landscape-left, inner display';;
       open) want='669x951 .*\(inner display\)';; esac
     t0=$(date +%s)
     local ui n
@@ -1672,7 +1673,7 @@ foldtypesa|foldtypesb) # PROPOSAL (Theo for Quinn, Sam's conditions, 26 Dec): fo
       # (mid-rotation composite) is not settled. After a fold to the cover display sim-use can stick on "Subtree: <bundle id>":
       # reset its app tracking (28 Nov lesson) and look again.
       if echo "$head" | grep -q '^Subtree:'; then sim-use app-state --reset --device "$UDID" >/dev/null 2>&1; fi
-      echo "$head" | grep -Eq "^App: Playscribe .*$want" && [ "$n" -ge 3 ] && { echo "settled $(( $(date +%s) - t0 ))s"; return 0; }
+      echo "$head" | grep -Eq "^App: Playscribe .*$want" && [ "$n" -ge 3 ] && { echo "settled $(( $(date +%s) - t0 ))s, $(echo "$head" | grep -o '[0-9]*x[0-9]*' | head -1)"; return 0; }
       sleep 3
     done; echo "UNCLEAR last=[$head] elements=$n"; return 1; }
   fks() { # step pose
