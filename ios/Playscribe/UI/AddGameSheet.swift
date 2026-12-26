@@ -29,6 +29,8 @@ struct AddGameSheet: View {
     /// s-09-play-status: asked on add for Owned games only; unset unless the player chose (we ask, never guess).
     @State private var play: PlayStatus = .unset
     @State private var query = ""
+    /// bug-223 (Sam): when the person last typed; a field just typed in is never let go by the re-ask.
+    @State private var lastTyped: Date?
     @State private var debounced = ""
     /// Tabletop: first-letter filter instead of typing (the keyboard never opens there).
     @State private var letter: String?
@@ -168,6 +170,7 @@ struct AddGameSheet: View {
                 }
             }
             .onDisappear { model.addKeyboardUp = false }
+            .onChange(of: query) { _, _ in if searchFocused { lastTyped = .now } }
             .onChange(of: searchFocused) { _, f in
                 // Wanted is set when the field takes focus. It is NOT cleared when focus is lost: a sheet that is rebuilt or
                 // re-presented loses focus on the way out, sometimes well before onDisappear (the launch re-presentation at
@@ -622,31 +625,43 @@ struct AddGameSheet: View {
     /// A-1: asks for the search field's focus until UIKit really has it. The field appears only after the method switch, and the sheet
     /// can still be settling well after it shows (Open portrait at 600 ms, 7161347 gate; a busy CI runner after 5 s, ui run 51885124730),
     /// so it asks every 500 ms for up to 20 s, and stops as soon as the person puts the keyboard away or leaves Type it.
+    /// bug-223: one look of the re-ask loop. Held: the field is focused and the keyboard is drawn, or the person typed in the last
+    /// 5 s (a hardware keyboard draws little or none, Sam), or the let-go cap is spent. Let go: a field is first responder with no
+    /// keyboard drawn and no typing (the old sheet's field after a fold, or this one's after a hide); at most `letGoCap` per re-ask.
+    enum FocusStep: Equatable { case held, letGoAndAsk, ask }
+    static let letGoCap = 2
+    static func focusStep(focused: Bool, firstResponder: Bool, keyboardShown: Bool, typedRecently: Bool, letGos: Int) -> FocusStep {
+        if firstResponder && (keyboardShown || typedRecently) { return focused ? .held : .ask }
+        if firstResponder { return letGos < letGoCap ? .letGoAndAsk : (focused ? .held : .ask) }
+        return .ask
+    }
+
     private func askForFocus() {
         Task {
             // bug-223: a fold can hold two sheets for about a second (onAppear twice, 2be7e23), and the field that answers "first
             // responder" can be the old sheet's, on its way out. One good look is not enough: focus must hold 3 s in a row first.
-            var held = 0
+            var held = 0, letGos = 0
             for _ in 0..<40 {
                 try? await Task.sleep(for: .milliseconds(500))
                 // Once the field has had focus, "wanted" is set; the person putting the keyboard away clears it, and that ends the asking.
                 if model.addKeyboardWanted == false && KeyboardState.fieldIsFirstResponder == false && searchFocusedOnce { break }
-                // SwiftUI can say "focused" while the field never became first responder (sheet still settling, hand check
-                // 1de7e9e: cold launch, no caret until a tap). Trust UIKit: if the keyboard isn't really up, toggle and ask again.
                 if duo.pose == .tabletop { break }   // Tabletop never types (typing needs the flat screen)
                 if !model.addSheetOpen || method != .typeIt { break }
-                // bug-223: held means the keyboard is really drawn, not only that some field is first responder.
-                if searchFocused && KeyboardState.fieldIsFirstResponder && KeyboardState.keyboardShown {
+                let typed = lastTyped.map { Date.now.timeIntervalSince($0) < 5 } ?? false
+                switch Self.focusStep(focused: searchFocused, firstResponder: KeyboardState.fieldIsFirstResponder,
+                                      keyboardShown: KeyboardState.keyboardShown, typedRecently: typed, letGos: letGos) {
+                case .held:
                     held += 1
-                    if held >= 6 { break }
+                    if held >= 6 { return }
                     continue
-                }
-                held = 0
-                // A field left first responder with no keyboard (the old sheet's, or this one's after a hide) is let go first, so the
-                // focus asked for next really becomes first responder and the keyboard comes up.
-                if KeyboardState.fieldIsFirstResponder && !KeyboardState.keyboardShown {
+                case .letGoAndAsk:
+                    letGos += 1
                     KeyboardState.firstResponderInput?.resignFirstResponder()
+                case .ask:
+                    break
                 }
+                // SwiftUI can say "focused" while the field never became first responder (hand check 1de7e9e): toggle and ask again.
+                held = 0
                 searchFocused = false
                 try? await Task.sleep(for: .milliseconds(60))
                 searchFocused = true
