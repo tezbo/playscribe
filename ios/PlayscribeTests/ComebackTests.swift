@@ -200,5 +200,24 @@ struct ComebackTests {
         #expect(s.reasonLine("You took a break because of a bug or crash.", lead: .fixes)?.contains("aren’t sorted, so more fixes may be among its 5 changes") == true)
         let only = ComebackSummary(releases: [rs[0]], since: Self.at("2026-12-01"), now: Self.now)
         #expect(only.reasonLine("x", lead: .fixes)?.contains("a fix may be among them") == true)
+
+    /// bug-233: the count under a heading is the lines the page can show, for every reason, and "and N more" names the rest.
+    @Test func theCountAndTheLinesComeFromOneSet() {
+        let fixes = (1...8).map { Self.item("Fixed the lighting problem number \($0) in the harbour", "fixed") }
+        let news = (1...3).map { Self.item("Added a brand new region number \($0) to explore", "new") }
+        let balance = (1...2).map { Self.item("Reduced the health of boss number \($0) by ten percent", "balance") }
+        let junk = [Self.item("Fixed a secret ending cutscene that spoils the finale", "fixed", spoiler: true),
+                    Self.item("Fixed it", "fixed")]
+        let rs = [Self.rel("Patch 2", "2026-12-10", [NoteSection(title: "All", items: fixes + news + balance + junk)])]
+        let s = ComebackSummary(releases: rs, since: Self.at("2026-12-01"), now: Self.now)
+        for lead in [ComebackLead.fixes, .new, .balance] {
+            for g in s.groups(lead: lead) where !g.lines.isEmpty {
+                let counted = Int(g.countLine.split(separator: " ").dropFirst().first ?? "") ?? -1
+                #expect(counted == g.lines.count + g.more, "\(g.heading): the lines counted are the lines shown plus the more")
+            }
+        }
+        let f = s.groups(lead: .fixes)[0]
+        #expect(f.countLine == "Lists 8 fixes" && f.lines.count == ComebackSummary.shown && f.more == 3, "spoiler and too-short lines are not counted")
+        #expect(s.groups(lead: .balance)[0].countLine == "Lists 2 balance changes" && s.groups(lead: .balance)[0].more == 0)
     }
 }

@@ -26,6 +26,8 @@ nonisolated struct ComebackGroup: Hashable {
     var countLine: String
     /// Up to `ComebackSummary.shown` lines.
     var lines: [ComebackLine]
+    /// bug-233: lines counted but not shown here ("and 3 more"); 0 when every counted line is shown.
+    var more = 0
 }
 
 /// bug-173 (Jun, Leah, beta 5): what one update brings, from its own PS5 headline and key changes, shown whatever the break reason so
@@ -92,8 +94,10 @@ nonisolated struct ComebackSummary: Hashable {
     /// fixes" (bug-224). Any other break, or nothing of that kind listed, keeps the update count.
     func countLine(lead: ComebackLead) -> String {
         let counted: (Int, String, String)?
-        if lead == .balance, balanceCount > 0 { counted = (balanceCount, "balance change", "balance changes") }
-        else if lead == .fixes, fixedCount > 0 { counted = (fixedCount, "fix", "fixes") }
+        // bug-233: the count is of the lines the page can show (spoiler, creator, too short or too long, greeting and repeated lines
+        // are not), so the lines under it are the lines counted.
+        if lead == .balance, balanceLines.count > 0 { counted = (balanceLines.count, "balance change", "balance changes") }
+        else if lead == .fixes, fixLines.count > 0 { counted = (fixLines.count, "fix", "fixes") }
         else if lead == .fixes, unsortedCount > 0 { counted = (changeCount, "change", "changes") }
         else { counted = nil }
         guard let (n, one, many) = counted else { return stageLine }
@@ -209,25 +213,26 @@ nonisolated struct ComebackSummary: Hashable {
     /// The groups in page order. Fixes lead only for a bug break; crash, freeze and save fixes come first in that case.
     func groups(lead: ComebackLead) -> [ComebackGroup] {
         let tail = finished ? "since you finished" : "since your break"
-        let fixes = ComebackGroup(heading: "Fixes \(tail)", countLine: Self.lists(fixedCount, "fix", "fixes"),
-                                  lines: Array((lead == .fixes ? Self.urgentFirst(fixLines) : fixLines).prefix(Self.shown)))
-        let new = ComebackGroup(heading: "New \(tail)", countLine: Self.lists(newCount, "new change", "new changes"),
-                                lines: Array(newLines.prefix(Self.shown)))
-        let balance = ComebackGroup(heading: "Balance \(tail)", countLine: Self.lists(balanceCount, "balance change", "balance changes"),
-                                    lines: Array(balanceLines.prefix(Self.shown)))
+        func group(_ heading: String, _ one: String, _ many: String, _ all: [ComebackLine]) -> ComebackGroup {
+            ComebackGroup(heading: heading, countLine: Self.lists(all.count, one, many), lines: Array(all.prefix(Self.shown)),
+                          more: max(0, all.count - Self.shown))
+        }
+        let fixes = group("Fixes \(tail)", "fix", "fixes", lead == .fixes ? Self.urgentFirst(fixLines) : fixLines)
+        let new = group("New \(tail)", "new change", "new changes", newLines)
+        let balance = group("Balance \(tail)", "balance change", "balance changes", balanceLines)
+        let fixesCountOnly = ComebackGroup(heading: fixes.heading, countLine: fixes.countLine, lines: [])
         switch lead {
-        case .balance where balanceCount > 0:
+        case .balance where !balanceLines.isEmpty:
             // Balance leads with its lines, New follows with its own, Fixed as a count line only.
-            return [balance] + (newCount > 0 ? [new] : [])
-                + (fixedCount > 0 ? [ComebackGroup(heading: fixes.heading, countLine: fixes.countLine, lines: [])] : [])
+            return [balance] + (!newLines.isEmpty ? [new] : []) + (!fixLines.isEmpty ? [fixesCountOnly] : [])
         case .fixes:
             // Fixes lead with their lines, then New with its own.
-            return (fixedCount > 0 ? [fixes] : []) + (newCount > 0 ? [new] : [])
+            return (!fixLines.isEmpty ? [fixes] : []) + (!newLines.isEmpty ? [new] : [])
         case .new, .balance:
             // New leads with its lines; Fixed follows as a count line only.
             var out: [ComebackGroup] = []
-            if newCount > 0 { out.append(new) }
-            if fixedCount > 0 { out.append(ComebackGroup(heading: fixes.heading, countLine: fixes.countLine, lines: [])) }
+            if !newLines.isEmpty { out.append(new) }
+            if !fixLines.isEmpty { out.append(fixesCountOnly) }
             return out
         }
     }

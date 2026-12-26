@@ -42,13 +42,13 @@ struct ComebackView: View {
     var body: some View {
         Group {
             if duo.oneColumn {
-                scroll { stage; brings; changed; gallery; world; if pins { secondaryActions } else { actions } }
+                scroll { stage; leadGroup; brings; changed; gallery; world; if pins { secondaryActions } else { actions } }
                     .safeAreaInset(edge: .bottom, spacing: 0) { if pins { pinnedActions } }
             } else if duo.pose == .book {
                 // bug-173 (Iris): the left page carries the case to return (stage, what it brings, what changed), so it is never half
                 // empty; the right page the gallery, the world and the actions, its primary action pinned in view at std.
                 SplitArrangement {
-                    scroll { stage; brings; changed }
+                    scroll { stage; leadGroup; brings; changed }
                 } secondary: {
                     scroll { gallery; world; if pins { secondaryActions } else { actions } }
                         .safeAreaInset(edge: .bottom, spacing: 0) { if pins { pinnedActions } }
@@ -61,7 +61,7 @@ struct ComebackView: View {
                         .environment(\.viewOnlyStage, true)
                         .auditActive(false)
                 } secondary: {
-                    scroll { countAndReason; brings; changed; gallery; world; if pins { secondaryActions } else { actions } }
+                    scroll { countAndReason; leadGroup; brings; changed; gallery; world; if pins { secondaryActions } else { actions } }
                         .safeAreaInset(edge: .bottom, spacing: 0) { if pins { pinnedActions } }
                         // The rail stands over the lower half's trailing edge (9ef6352 stills: lines and the bar ran under it).
                         .padding(.trailing, railWidth)
@@ -238,23 +238,42 @@ struct ComebackView: View {
 
     // MARK: 2. What changed
 
+    /// bug-233: for a bug or stuck break the counted lines (the fixes, the balance changes) sit directly under the count, ahead of what
+    /// each update brings, so the lines under the count are the lines counted. Other reasons keep the page's order.
+    private var leadGroupFirst: Bool {
+        guard content.lead == .fixes || content.lead == .balance, let g = content.summary.groups(lead: content.lead).first else { return false }
+        return !g.lines.isEmpty && (g.heading.hasPrefix("Fixes") || g.heading.hasPrefix("Balance"))
+    }
+
+    @ViewBuilder private var leadGroup: some View {
+        if leadGroupFirst, let g = content.summary.groups(lead: content.lead).first { groupView(g) }
+    }
+
+    private func groupView(_ g: ComebackGroup) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionHeader(title: g.heading)
+            if !g.countLine.isEmpty {
+                Text(g.countLine).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+            }
+            ForEach(g.lines, id: \.self) { l in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(l.text).font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(l.caption).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
+                }
+                .accessibilityElement(children: .combine)
+            }
+            if g.more > 0 {
+                Text("and \(g.more) more").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .accessibilityIdentifier("comebackMore")
+            }
+        }
+    }
+
     private var changed: some View {
         VStack(alignment: .leading, spacing: 20) {
-            ForEach(content.summary.groups(lead: content.lead), id: \.heading) { g in
-                VStack(alignment: .leading, spacing: 10) {
-                    SectionHeader(title: g.heading)
-                    if !g.countLine.isEmpty {
-                        Text(g.countLine).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                    }
-                    ForEach(g.lines, id: \.self) { l in
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(l.text).font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
-                                .fixedSize(horizontal: false, vertical: true)
-                            Text(l.caption).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
-                        }
-                        .accessibilityElement(children: .combine)
-                    }
-                }
+            ForEach(Array(content.summary.groups(lead: content.lead).dropFirst(leadGroupFirst ? 1 : 0)), id: \.heading) { g in
+                groupView(g)
             }
             if let url = content.summary.updates.lazy.compactMap({ $0.links?.ps5Page }).first(where: { LinkHost.name($0) != "PlayStation" }) {
                 Link(destination: url) { Label(LinkHost.label("PS5 update page", url), systemImage: "arrow.up.right.square").multilineTextAlignment(.leading) }
