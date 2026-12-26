@@ -155,17 +155,18 @@ struct TourPickGames: View {
         .padding(.top, safe.top).padding(.bottom, max(safe.bottom, 0))
     }
 
-    /// Tabletop: the upper half is a view-only stage (title, line and a large preview of the last pick); search, grid and
+    /// Tabletop: the upper half is a view-only stage (title, line and three slots the first picks fill, s-tour-b-01b); search, grid and
     /// buttons are all in the lower half.
     private func tabletopLayout(division d: CGRect) -> some View {
         let m = TourPickLayout.margin
         return VStack(spacing: 0) {
-            VStack(alignment: .leading, spacing: 12) {
-                titleBlock.dynamicTypeSize(...DynamicTypeSize.accessibility2)
-                // No preview at accessibility sizes: the words fill the stage, and the tile spilled over the search field below (Quinn, AX5).
-                if let last = picked.last, !typeSize.isAccessibilitySize {
-                    TileCover(game: last).frame(width: 96, height: 128)
-                }
+            // s-tour-b-01b: three soft tile-outline slots under the title show where the games will appear, so the stage is never blank;
+            // the first three picks fill them in order. Decorative and view only. The slots drop to a smaller size, then away, where the
+            // words leave no room (accessibility sizes), so nothing spills past the stage.
+            ViewThatFits(in: .vertical) {
+                VStack(alignment: .leading, spacing: 12) { stageTitle; stageSlots(width: 72) }
+                VStack(alignment: .leading, spacing: 12) { stageTitle; stageSlots(width: 48) }
+                stageTitle
             }
             .padding(.horizontal, m).padding(.top, safe.top + m)
             .frame(width: duo.size.width, height: d.minY, alignment: .topLeading)
@@ -184,6 +185,28 @@ struct TourPickGames: View {
             }
             .padding(.horizontal, m).padding(.top, m).padding(.bottom, max(safe.bottom, m))
         }
+    }
+
+    private var stageTitle: some View { titleBlock.dynamicTypeSize(...DynamicTypeSize.accessibility2) }
+
+    /// Tabletop stage: three tile-shaped slots (3:4, as the tiles are), an outline when empty, the pick's cover once picked.
+    private func stageSlots(width w: CGFloat) -> some View {
+        HStack(spacing: 12) {
+            ForEach(0..<3, id: \.self) { i in
+                let h = (w * 4 / 3).rounded()
+                ZStack {
+                    if i < picked.count {
+                        TileCover(game: picked[i]).frame(width: w, height: h).clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    } else {
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .strokeBorder(PlayscribeRole.textSecondary.opacity(0.35), lineWidth: 1.5)
+                            .frame(width: w, height: h)
+                    }
+                }
+                .frame(width: w, height: h)
+            }
+        }
+        .accessibilityHidden(true)
     }
 
     // MARK: Parts
