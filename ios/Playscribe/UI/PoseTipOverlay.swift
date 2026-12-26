@@ -10,7 +10,7 @@ struct PoseTipOverlay: View {
     var body: some View {
         if model.poseTip == .bookPrompt, duo.pose == .closed {
             GeometryReader { _ in
-                PoseTipCard(tip: .bookPrompt, floating: true)
+                PoseTipCard(tip: .bookPrompt, floating: true, maxHeight: duo.size.height * 0.7)
                     .frame(width: max(0, duo.size.width - duo.safeArea.trailing - 32 - 68))
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                     .padding(EdgeInsets(top: 0, leading: 16, bottom: 16, trailing: 0))
@@ -52,30 +52,53 @@ struct InFlowPoseTip: View {
 
 struct PoseTipCard: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     var tip: PoseTip
     /// True for the Closed prompt, which floats over the page and so carries a shadow.
     var floating: Bool
+    /// The floating prompt's height cap (bug-227): where the words need more, they scroll and the button stays under them, on screen.
+    var maxHeight: CGFloat? = nil
+
+    /// bug-227: at accessibility sizes the fold picture goes (it is decorative) so the words get the whole card width and wrap on whole words.
+    private var showsPicture: Bool { tip == .bookPrompt && !typeSize.isAccessibilitySize }
+
+    private var words: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(tip.title).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
+                .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+            Text(tip.line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    // A real button: a capsule with a border, and a 44 pt hit area inside the label (a frame outside the Button
+    // left only the words tappable, Iris on 53d7565a).
+    private var button: some View {
+        Button { model.endPoseTip() } label: {
+            Text(tip.button).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.action)
+                .padding(.horizontal, 16)
+                .frame(minWidth: 44, minHeight: 44)
+                .controlBorder(.outlinedButton, in: Capsule())
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("poseTipButton")
+        .tappableFrame()
+    }
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            if tip == .bookPrompt { FoldPicture().accessibilityHidden(true) }
-            VStack(alignment: .leading, spacing: 6) {
-                Text(tip.title).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
-                    .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
-                Text(tip.line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                // A real button: a capsule with a border, and a 44 pt hit area inside the label (a frame outside the Button
-                // left only the words tappable, Iris on 53d7565a).
-                Button { model.endPoseTip() } label: {
-                    Text(tip.button).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.action)
-                        .padding(.horizontal, 16)
-                        .frame(minWidth: 44, minHeight: 44)
-                        .controlBorder(.outlinedButton, in: Capsule())
-                        .contentShape(Capsule())
+            if showsPicture { FoldPicture().accessibilityHidden(true) }
+            if let maxHeight, floating {
+                // The words first in full; when they and the button do not fit the cap, the words scroll above a button that stays put.
+                ViewThatFits(in: .vertical) {
+                    VStack(alignment: .leading, spacing: 6) { words; button }
+                    VStack(alignment: .leading, spacing: 6) { ScrollView { words }.scrollIndicators(.hidden); button }
                 }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("poseTipButton")
-                .tappableFrame()
+                .frame(maxHeight: maxHeight)
+            } else {
+                VStack(alignment: .leading, spacing: 6) { words; button }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

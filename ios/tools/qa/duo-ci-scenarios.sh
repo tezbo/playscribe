@@ -1235,11 +1235,14 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     stepgate "$name-pick" tour/pick/selected "tourPickSearch tourPickAdd tourPickSkip tourPickSkipTour" "$@"
     SCROLLREQ="tourAlertsTurnOn tourAlertsNotNow" stepgate "$name-first" tour/first "tourTipGotIt tourSkipTour" "$@"
     case "$name" in
-      *-closed-*) stepgate "$name-posetip" tour/pose/prompt "poseTipButton" "$@" ;;
+      # bug-227: Not now is always inside the screen in Closed (a button at y 845 on a 678 pt screen cannot be tapped).
+      *-closed-*) TOUR_WITHIN=1 stepgate "$name-posetip" tour/pose/prompt "poseTipButton" "$@" ;;
       *-book) stepgate "$name-posetip" tour/pose/book "poseTipButton" "$@" ;;
       *-tabletop) stepgate "$name-posetip" tour/pose/tabletop "poseTipButton" "$@" ;;
     esac
-    stepgate "$name-outer" tour/outer "outerNoticeTurnOn outerNoticeNotNow" "$@"; }
+    # bug-226: all three warning lines are on the page, and from AX1 the last one sits above Turn on, so it is read before either button can be tapped.
+    local ordered=""; case "$name" in ax5-*) ordered="outerNoticeLine2<outerNoticeTurnOn outerNoticeLine0<outerNoticeLine2" ;; esac
+    stepgate "$name-outer" tour/outer "outerNoticeLine0 outerNoticeLine1 outerNoticeLine2 outerNoticeTurnOn outerNoticeNotNow $ordered" "$@"; }
   tpose() { local name=$1; shift; [ -n "$CUT" ] && { CUT="$CUT $s:$name"; return 0; }; timeleft "${TOUR_POSE_S:-1020}" "$s:$name" || return 0
     gate2 "$name" "$@"; tourcheck "$name"; tourflow "$name" "$@"; echo "tourgate $name: done at $(( $(date +%s) - T0 )) s"; }
   tskip() { local name=$1; shift; [ -n "$CUT" ] && { CUT="$CUT $s:$name-skip"; return 0; }; timeleft "${TOUR_SKIP_S:-420}" "$s:$name-skip" || return 0

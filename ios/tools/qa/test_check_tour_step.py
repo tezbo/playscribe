@@ -46,5 +46,23 @@ class Check(unittest.TestCase):
         self.assertEqual(run(ADD + SKIP + text, "tabletop"), [])
 
 
+    def test_warning_must_sit_above_the_button(self):
+        line = '  @4  StaticText  "Camera"  #outerNoticeLine1  (40,%d 300x40)\n'
+        btn = '  @5  Button  "Turn on"  #outerNoticeTurnOn  (40,400 300x44)\n'
+        order = ["outerNoticeLine1<outerNoticeTurnOn"]
+        self.assertEqual(run(line % 100 + btn, "other", order), [])
+        self.assertEqual(len(run(line % 500 + btn, "other", order)), 1)
+        self.assertEqual(len(run(btn, "other", order)), 1)
+
+    def test_within_requires_the_whole_frame_on_screen(self):
+        btn = '  @5  Button  "Not now"  #poseTipButton  (40,845 200x44)\n'
+        os.environ["TOUR_WITHIN"] = "1"
+        try:
+            self.assertEqual(len(run(btn, "other", ["poseTipButton"])), 1)  # y 845 + 44 on a 835 pt screen
+        finally:
+            del os.environ["TOUR_WITHIN"]
+        self.assertEqual(run(btn, "other", ["poseTipButton"]), [])
+
+
 if __name__ == "__main__":
     unittest.main()
