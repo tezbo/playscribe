@@ -36,7 +36,7 @@ struct UpdateRowText: Equatable {
         if r.ps5State == .onPS5, let stale = r.staleLikely(now: now) {
             lead = stale.lead
             date = stale.day.shortDay
-            spokenDate = stale.spoken
+            spokenDate = stale.spoken(day: stale.day.spokenDay)
             status = Release.StaleLikely.notConfirmed
         }
         // bug-217 (Ezra): an update seen only on PC says what we hold, as the update page and the stale rows do: "Out on PC <date>",

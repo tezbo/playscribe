@@ -450,7 +450,7 @@ nonisolated extension Release {
         /// `notConfirmed` says where PS5 stands without claiming it did or didn't arrive.
         var lead: String { switch self { case .outOnPC: "PC update"; case .announced: "Update announced" } }
         static let notConfirmed = "Not confirmed on PS5"
-        var spoken: String { "\(lead), \(day.spokenDay), not confirmed on PS5" }
+        func spoken(day said: String) -> String { "\(lead), \(said), not confirmed on PS5" }
         /// The update page's second line.
         var pageNote: String {
             switch self {
