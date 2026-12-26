@@ -172,7 +172,7 @@ struct AddGameSheet: View {
                 if ProcessInfo.processInfo.arguments.contains("-qaRoute") {
                     Color.clear.frame(width: 1, height: 1)
                         .accessibilityElement()
-                        .accessibilityLabel("addstate pose=\(String(describing: duo.pose)) kb=\(Int(keyboardHeight)) picked=\(picked.count) q=\(query.count) feed=\(model.feedIndexGames != nil) first=\(results.prefix(3).map(\.id).joined(separator: ",")) fx=\(AppModel.qaFocusFlips)")
+                        .accessibilityLabel("addstate pose=\(String(describing: duo.pose)) kb=\(Int(keyboardHeight)) picked=\(picked.count) q=\(query.count) feed=\(model.feedIndexGames != nil) first=\(results.prefix(3).map(\.id).joined(separator: ",")) fx=\(AppModel.qaFocusFlips) want=\(model.addKeyboardWanted)")
                 }
             }
             .onDisappear { model.addKeyboardUp = false }
@@ -182,9 +182,32 @@ struct AddGameSheet: View {
                 // about 6 s, ccf69f3 timeline: focus false while the sheet is still sliding away), and that must not count as the person putting the keyboard away. Only what the person does clears it.
                 if f && model.addSheetOpen { model.addKeyboardWanted = true }
                 #if INTERNAL
-                AppModel.qaFocusFlips += "\(f ? "+" : "-")\(Int(Date.now.timeIntervalSince(AppModel.qaLaunch)))"
+                AppModel.qaFocusFlips += "\(f ? "+" : "-")\(Int(Date.now.timeIntervalSince(AppModel.qaLaunch)))w\(model.addKeyboardWanted ? 1 : 0) "
                 #endif
             }
+            #if INTERNAL
+            // DIAGNOSTIC (not for merge): what happens around a focus drop.
+            .onReceive(NotificationCenter.default.publisher(for: UIWindow.didBecomeKeyNotification)) { n in
+                let w = n.object as? UIWindow
+                AppModel.qaFocusFlips += "K\(Int(Date.now.timeIntervalSince(AppModel.qaLaunch)))[\(Int(w?.bounds.width ?? 0))x\(Int(w?.bounds.height ?? 0)) \(w.map { String(describing: type(of: $0)) } ?? "-")] "
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIWindow.didResignKeyNotification)) { n in
+                let w = n.object as? UIWindow
+                AppModel.qaFocusFlips += "k\(Int(Date.now.timeIntervalSince(AppModel.qaLaunch)))[\(Int(w?.bounds.width ?? 0))x\(Int(w?.bounds.height ?? 0))] "
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
+                AppModel.qaFocusFlips += "H\(Int(Date.now.timeIntervalSince(AppModel.qaLaunch))) "
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIScene.willDeactivateNotification)) { n in
+                AppModel.qaFocusFlips += "D\(Int(Date.now.timeIntervalSince(AppModel.qaLaunch)))[\((n.object as? UIScene)?.session.role.rawValue.suffix(12) ?? "-")] "
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .keyboardPutAwayByTap)) { _ in
+                AppModel.qaFocusFlips += "T\(Int(Date.now.timeIntervalSince(AppModel.qaLaunch))) "
+            }
+            .onScrollPhaseChange { _, phase in
+                if phase == .interacting { AppModel.qaFocusFlips += "S\(Int(Date.now.timeIntervalSince(AppModel.qaLaunch))) " }
+            }
+            #endif
             .onReceive(NotificationCenter.default.publisher(for: .keyboardPutAwayByTap)) { _ in model.addKeyboardWanted = false }
             .onScrollPhaseChange { _, phase in if phase == .interacting { model.addKeyboardWanted = false } }
             .onSubmit(of: .text) { model.addKeyboardWanted = false }

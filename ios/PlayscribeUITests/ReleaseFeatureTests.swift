@@ -530,6 +530,38 @@ final class ReleaseFeatureTests: XCTestCase {
         XCTAssertNil(lostAt, "focus was lost at \(lostAt ?? 0) s; the feed arrived at \(feedAt ?? -1) s")
     }
 
+    /// A-1 (Sam, 26 Dec): a tester taps the Add search field and leaves it alone. The keyboard must stay up for 30 s.
+    /// Samples focus, the keyboard and the app's addstate line (with its focus, key-window, scene and keyboard-hide trace) every 500 ms.
+    func testAddSearchTappedStaysFocusedFor30s() throws {
+        app.launchArguments = ["-qaRoute", "add/type"]
+        app.launch()
+        if inTabletop { throw XCTSkip("Tabletop has no keyboard") }
+        let search = app.textFields.matching(NSPredicate(format: "placeholderValue CONTAINS 'PS5 games'")).firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 20))
+        sleep(3)
+        search.tap()
+        let state = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'addstate'")).firstMatch
+        let start = Date()
+        var timeline: [String] = []
+        var gainedAt: Double?
+        var lostAt: Double?
+        while Date().timeIntervalSince(start) < 30 {
+            let t = Date().timeIntervalSince(start)
+            let f = (search.value(forKey: "hasKeyboardFocus") as? Bool) == true
+            let k = app.keyboards.firstMatch.exists
+            timeline.append(String(format: "%.1fs focus=%@ keyboard=%@ %@", t, "\(f)", "\(k)", state.exists ? state.label : "no state"))
+            if f && gainedAt == nil { gainedAt = t }
+            if !f && gainedAt != nil && lostAt == nil { lostAt = t }
+            usleep(500_000)
+        }
+        let a = XCTAttachment(string: timeline.joined(separator: "\n")); a.name = "tap-wait-timeline"; a.lifetime = .keepAlways; add(a)
+        print("TAPWAIT TIMELINE\n" + timeline.joined(separator: "\n"))
+        print("TAPWAIT gained=\(gainedAt ?? -1) lost=\(lostAt ?? -1)")
+        XCTAssertNotNil(gainedAt, "a tap did not focus the search")
+        XCTAssertNil(lostAt, "the tapped search lost focus at \(lostAt ?? 0) s with nothing touched")
+        XCTAssertTrue((search.value(forKey: "hasKeyboardFocus") as? Bool) == true, "still focused after 30 s")
+    }
+
     // MARK: - Accessibility (G-7, G-10)
 
     /// The new screens pass the system audit for hit regions and element descriptions.

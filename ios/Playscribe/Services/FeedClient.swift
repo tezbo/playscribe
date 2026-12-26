@@ -65,6 +65,7 @@ extension AppModel {
         guard FeedClient.baseURL != nil else { return }
         #if INTERNAL
         // DIAGNOSTIC (not for merge): -qaFeedAfter <s> holds the first feed read back that long, so a test can watch the feed arrive.
+        _ = AppModel.qaLaunch
         let hold = UserDefaults.standard.double(forKey: "qaFeedAfter")
         if hold > 0, !AppModel.qaFeedHeld {
             AppModel.qaFeedHeld = true
