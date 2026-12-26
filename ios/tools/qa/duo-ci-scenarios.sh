@@ -1649,6 +1649,14 @@ comeback173) # bug-173 (Jun, Leah; Iris): the comeback page makes the case to re
   launch -qaRoute comeback/dawnwalker/bug/major -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 5
   sim-use tap "#comebackSeeWhatsNew" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 3; snap comeback173 8-closed-see-whats-new-std
   sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "simulated|taking a break|playing now" | head -6 | sed "s/^/comeback173 after-see-whats-new: /" ;;
+offertab) # Iris pass bar (N-1, bug-135) for the alerts offer at Tabletop AX5: add-game-offer/dawnwalker, fold 90 portrait, then ONE short swipe at a time (150 pt) up to 8 times, a still and the Alerts/Turn on alerts/Not now lines of the outline after each, so the offer shows between the first row of tiles and the chips if it is there. Pass bar: (1) offer right after the first row of tiles, before the chips; (2) title wraps whole; (3) Turn on alerts and Not now stacked, primary first, each 44 pt or more; (4) nothing tappable above the fold.
+  launch -qaRoute add-game-offer/dawnwalker -UIPreferredContentSizeCategoryName $AX5; fold 90 portrait; sleep 6
+  for k in 1 2 3 4 5 6 7 8 9; do sim-use ui --device "$UDID" 2>/dev/null | grep -q 'is smaller than the' || break; sleep 2; done
+  snap offertab "0-first"; echo "offertab 0 words: $(sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'alerts|Not now|tabletopSearch|tile-' | cut -c1-120 | head -8 | tr '\n' '|')"
+  for k in 1 2 3 4 5 6 7 8; do
+    sim-use swipe --from 300,900 --to 300,750 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap offertab "$k-swipe"
+    echo "offertab $k words: $(sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'alerts|Not now|tabletopSearch|tile-' | cut -c1-120 | head -8 | tr '\n' '|')"
+  done ;;
 foldtype) # Sam 26 Dec (search focus hold): fold and unfold WHILE TYPING in the Add sheet, std size. Variant A (tester path): route add/type (Type it, no autofocus), TAP the field, so the keyboard comes up by a real tap and the app sets addKeyboardWanted. Variant B: route add/picked/elden+ring (typed text "elden ring", one pick, keyboard wanted). Each variant: 3 rounds of fold 120 landscape-left (Book), unfold to Closed (fold 0), then Open portrait (fold 180) and back to Closed. After EACH pose wait 12 s then read the outline: the "addstate pose= kb= picked= q=" label (kb>0 = keyboard height, q = typed characters) and keyboard rows. Pass bar: every Book/Open/Closed read says KEYBOARD UP with kb>0; variant B keeps q=10. Tabletop is NOT folded to: by design (#973) the keyboard goes down there and does not return.
   fk() { local ui; ui=$(sim-use ui --device "$UDID" 2>/dev/null)
     local st kb; st=$(echo "$ui" | grep -o 'addstate [^"]*' | head -1); kb=$(echo "$st" | grep -o 'kb=[0-9]*' | head -1 | cut -d= -f2)
