@@ -93,8 +93,9 @@ struct PoseTipCard: View {
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             if showsPicture { FoldPicture().accessibilityHidden(true) }
-            if let maxHeight, floating {
-                // The words first in full; when they and the button do not fit the cap, the words scroll above a button that stays put.
+            if let maxHeight, floating, typeSize.isAccessibilitySize {
+                // Only at accessibility sizes can the words outrun the card (at standard sizes they fit, and ViewThatFits left the card at its full
+                // cap with the words centred in it: Closed portrait std still, run 51950100402). The words first in full; when they and the button do not fit the cap, the words scroll above a button that stays put.
                 ViewThatFits(in: .vertical) {
                     VStack(alignment: .leading, spacing: 6) { words; button }
                     VStack(alignment: .leading, spacing: 6) {
