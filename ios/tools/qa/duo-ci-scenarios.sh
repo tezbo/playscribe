@@ -1229,7 +1229,7 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
       # its first lines sit before and after the swipes.
       local sw all before after; before=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#outerNoticeLine0|#tourAlertsTurnOn|Heading' | head -2 | cut -c1-140 | tr '\n' '|')
       for sw in 1 2 3 4 5 6 7 8 9 10; do
-        sim-use swipe --from "200,450" --to "200,170" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
+        sim-use swipe --from "200,380" --to "200,150" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
         all=1; local o; o=$(sim-use ui --device "$UDID" 2>/dev/null); for id in $SCROLLREQ; do case "$id" in *"<"*) continue;; esac; echo "$o" | grep -q "#$id " || all=""; done
         [ -n "$all" ] && break
       done
