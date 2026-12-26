@@ -328,7 +328,7 @@ struct ReleasePage: View {
         }
     }
 
-    private var tourCardsLead: Bool { typeSize.isAccessibilitySize && duo.pose != .tabletop }
+    private var tourCardsLead: Bool { (typeSize.isAccessibilitySize || (duo.pose == .closed && duo.isLandscape)) && duo.pose != .tabletop }
 
     var body: some View {
         let r = release
@@ -433,7 +433,7 @@ struct ReleasePage: View {
             }
             .dynamicTypeSize(...(duo.pose == .tabletop ? DynamicTypeSize.accessibility3 : DynamicTypeSize.accessibility5))
             // s-tour-b-02: the intro tour's one tip, under the status block and above what changed, only on the update it opened.
-            // bug-228a: from AX1 the status block is so tall the first screen ends before it, so the tip leads the page (the update's name and headline next, then the alerts card).
+            // bug-228a: from AX1 the status block is so tall the first screen ends before it, so the tip leads the page (the update's name and headline next, then the alerts card); Closed landscape is only 466 pt tall, so it leads there at every size (run 51940991959).
             if !tourCardsLead { TourFirstUpdateCard(releaseID: r.id) }
             TourAlertsCard(releaseID: r.id, gameName: model.game(r.gameID)?.name ?? "this game")
             ForYouCard(release: r)
