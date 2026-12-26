@@ -1267,3 +1267,14 @@ test('a date-named press row with a noted release up to 3 days before it folds i
   store.upsertPlatform(db, later, 'ps5', { status: 'announced', verification: 'reported' })
   assert.equal(store.mergeSilentDuplicates(db), 0)
 })
+
+test('bug-225: the push digest says "unsorted" only for one untyped group, with the count of its lines', async () => {
+  const { unsortedDigest } = await import('../src/push/notify.ts')
+  const d = (n: number, f: number, b: number, o: number) => ({ new: n, fixed: f, balance: b, other: o, ps5: 0 })
+  const g = (pcOnly = false) => ({ items: [{ pcOnly }] })
+  assert.deepEqual(unsortedDigest({ notes: [g()], digest: d(0, 0, 0, 7) }), { unsorted: true, other: 7 })
+  assert.deepEqual(unsortedDigest({ notes: [g(), g()], digest: d(0, 0, 0, 7) }), {}, 'two groups: sorted by the post')
+  assert.deepEqual(unsortedDigest({ notes: [g()], digest: d(0, 3, 0, 4) }), {}, 'a line typed fixed: sorted')
+  assert.deepEqual(unsortedDigest({ notes: [g(), g(true)], digest: d(0, 0, 0, 2) }), { unsorted: true, other: 2 }, 'a group of PC-only lines does not count')
+  assert.deepEqual(unsortedDigest({ notes: [], digest: d(0, 0, 0, 0) }), {}, 'no notes: nothing to say')
+})
