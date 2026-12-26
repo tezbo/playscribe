@@ -60,6 +60,12 @@ nonisolated struct ComebackSummary: Hashable {
     var newLines: [ComebackLine] = []
     var fixLines: [ComebackLine] = []
     var withoutNotes = 0
+    /// bug-224: lines in notes the feed never sorted into new, fixed or balance (one "N changes" group). They are neither fixes nor a
+    /// reason to say there are none.
+    var unsortedCount = 0
+    /// Updates with any unsorted line, and every counted line (PC-only lines left out): the words for notes that are not sorted.
+    var unsortedUpdates = 0
+    var changeCount = 0
 
     /// bug-173: what each update in range brings, newest first: up to three updates, each with its PS5 headline and up to three
     /// key changes that are not the headline again. An update with neither is skipped (the groups below still count it).
@@ -86,15 +92,34 @@ nonisolated struct ComebackSummary: Hashable {
         let tail = finished ? "since you finished" : "since your break"
         // bug-214 (Nadia): a player who got stuck sees the balance changes counted first; none, and the plain page.
         if lead == .balance, balanceCount > 0 { return "\(Self.lists(balanceCount, "balance change", "balance changes")) \(tail)" }
-        guard lead == .fixes, fixedCount > 0 else { return stageLine }
-        return "\(Self.lists(fixedCount, "fix", "fixes")) \(tail)"
+        guard lead == .fixes else { return stageLine }
+        if fixedCount > 0 { return "\(Self.lists(fixedCount, "fix", "fixes")) \(tail)" }
+        // bug-224 (Ezra): notes the feed never sorted are counted as changes, never as "no fixes".
+        if unsortedCount > 0 { return "\(Self.lists(changeCount, "change", "changes")) \(tail)" }
+        return stageLine
     }
 
     /// The page's reason line under the stage. A bug break whose updates list no fixes says so (Iris), in the singular for one update.
     func reasonLine(_ base: String?, lead: ComebackLead) -> String? {
         guard let base else { return nil }
-        guard lead == .fixes, fixedCount == 0 else { return base }
-        return base + (updates.count == 1 ? " This update lists no fixes." : " These updates list no fixes.")
+        guard lead == .fixes else { return base }
+        let n = { (c: Int) in "\(c) \(c == 1 ? "change" : "changes")" }
+        if fixedCount == 0 {
+            // bug-224 (Ezra's count rule): "no fixes" only when every line is sorted and none is a fix. Unsorted notes say how many
+            // changes they list and that a fix may be among them.
+            if unsortedCount > 0 {
+                let list = updates.count == 1 ? "This update lists" : "These updates list"
+                return base + " \(list) \(n(changeCount)). The notes aren’t sorted, so a fix may be among them."
+            }
+            return base + (updates.count == 1 ? " This update lists no fixes." : " These updates list no fixes.")
+        }
+        // Mixed: the fixes counted are the sorted ones; the unsorted notes may hold more.
+        if unsortedCount > 0 {
+            return unsortedUpdates == 1
+                ? base + " The notes for one update aren’t sorted, so more fixes may be among its \(n(unsortedCount))."
+                : base + " The notes for \(unsortedUpdates) updates aren’t sorted, so more fixes may be among their \(n(unsortedCount))."
+        }
+        return base
     }
     var isEmpty: Bool { updates.isEmpty }
 
@@ -114,10 +139,15 @@ nonisolated struct ComebackSummary: Hashable {
         for r in updates {
             if r.isLikelyOnPS5 { likely += 1 } else { confirmed += 1 }   // pending joins assumed (bug-152, Iris)
             var lines = 0
+            var unsortedHere = 0
             for s in r.notes {
                 for i in s.items where !i.isPCOnly {
                     lines += 1
+                    changeCount += 1
                     let c = i.category ?? "other"
+                    // api.md: `other` is "the section title says nothing" and a missing category reads as `other`; both are unsorted notes.
+                    // (Quinn on 0454de88: Dawnwalker's real notes carry `other`, so counting only a missing category missed them.)
+                    if c == "other" { unsortedCount += 1; unsortedHere += 1 }
                     if c == "new" { newCount += 1 } else if c == "fixed" { fixedCount += 1 } else if c == "balance" { balanceCount += 1 }
                     guard c == "new" || c == "fixed" || c == "balance", i.spoiler != true, s.title != Self.creatorGroup else { continue }
                     let text = LinkedText.clean(i.text).trimmingCharacters(in: .whitespacesAndNewlines)
@@ -131,6 +161,7 @@ nonisolated struct ComebackSummary: Hashable {
                 }
             }
             if lines == 0 { withoutNotes += 1 }
+            if unsortedHere > 0 { unsortedUpdates += 1 }
         }
     }
 
