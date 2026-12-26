@@ -186,15 +186,15 @@ addbreak|addbreak2) # bug-235 (Jun's Aiko item 4; Iris): Add with "Taking a brea
   # top is 8 pt or more below the summary's bottom. Iris's sign: Closed std and AX5 before and after the fold, one Book std.
   ab_check() { # step
     local ui fld sum bar h; ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2)
-    fld=$(echo "$ui" | grep -E '#addSearchField' | head -1 | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1)
-    sum=$(echo "$ui" | grep -E '#playSummary ' | head -1 | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1)
-    bar=$(echo "$ui" | grep -E '#addPicked' | head -1 | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1)
+    fld=$(echo "$ui" | grep -E '#addSearchField' | head -1 | grep -o '(-\{0,1\}[0-9.]*,-\{0,1\}[0-9.]* [0-9.]*x[0-9.]*)' | tail -1)
+    sum=$(echo "$ui" | grep -E '#playSummary ' | head -1 | grep -o '(-\{0,1\}[0-9.]*,-\{0,1\}[0-9.]* [0-9.]*x[0-9.]*)' | tail -1)
+    bar=$(echo "$ui" | grep -E '#addPicked' | head -1 | grep -o '(-\{0,1\}[0-9.]*,-\{0,1\}[0-9.]* [0-9.]*x[0-9.]*)' | tail -1)
     echo "addbreak $1: screen h=$h field=$fld summary=$sum bar=$bar | $(echo "$ui" | grep -o '"Taking a break[^"]*"' | head -1)"
     python3 - "$1" "$h" "$fld" "$sum" "$bar" <<'PY' || FAILED="$FAILED addbreak:$1"
 import re,sys
 step,h,fld,sum_,bar=sys.argv[1:]
 def f(s):
-    m=re.match(r'\(([\d.]+),([\d.]+) ([\d.]+)x([\d.]+)\)',s); return tuple(map(float,m.groups())) if m else None
+    m=re.match(r'\((-?[\d.]+),(-?[\d.]+) ([\d.]+)x([\d.]+)\)',s); return tuple(map(float,m.groups())) if m else None
 F,S,B=f(fld),f(sum_),f(bar); bad=[]
 if ("start" in step or "typing" in step) and (F is None or (h and F[1]+F[3]>float(h))): bad.append("search field not on screen")
 if "folded" in step and S is None: bad.append("no folded summary")
