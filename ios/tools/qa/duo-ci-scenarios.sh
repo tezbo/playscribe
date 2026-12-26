@@ -211,7 +211,10 @@ PY
       if [ -z "$l" ] && [ "$1" = "playchip-Taking a break" ]; then
         l=$(echo "$ui" | grep -F "#playchip-Playing now  (" | head -1)
         read -r x y w hh <<<"$(echo "$l" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
-        [ -n "${x:-}" ] && [ "${w%.*}" -lt 200 ] && x=$(python3 -c "print($x+$w+8)") || l=""
+        # At AX sizes the chips stack one per line: then it sits under "Playing now".
+        if [ -n "${x:-}" ]; then
+          if [ "${w%.*}" -lt 200 ]; then x=$(python3 -c "print($x+$w+8)"); else y=$(python3 -c "print($y+$hh+8)"); fi
+        fi
       fi
       if { [ -z "$l" ] && [ "$1" = addSearchField ]; } || { [ -n "${y:-}" ] && python3 -c "import sys; sys.exit(0 if $y < 100 else 1)"; }; then
         sx=$(echo "$ui" | grep -F '#addSearchField' | head -1 | grep -o '([0-9.]*,' | tr -d '(,'); sx=${sx:-200}
@@ -224,6 +227,10 @@ PY
       sx=$(echo "$ui" | grep -F '#addSearchField' | head -1 | grep -o '([0-9.]*,' | tr -d '(,'); sx=${sx:-200}
       sim-use swipe --from "$((sx+40)),$((h*7/10))" --to "$((sx+40)),$((h*4/10))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1
     done; echo "addbreak tap $1: NOT FOUND"; FAILED="$FAILED addbreak-tap:$1"; }
+  ab_top() { # swipe the sheet back to its top (4 swipes down on the field's column, or x 200)
+    local i ui h sx; for i in 1 2 3 4; do ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2)
+      sx=$(echo "$ui" | grep -F '#addSearchField' | head -1 | grep -o '([0-9.]*,' | tr -d '(,'); sx=${sx:-200}
+      sim-use swipe --from "$((sx+40)),$((h*3/10))" --to "$((sx+40)),$((h*8/10))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done; }
   ab_run() { # name size fold-angle orientation (fold after launch)
     launch -qaRoute add/type -UIPreferredContentSizeCategoryName $2; sleep 5
     if [ "$3" != 0 ] || [ "$4" != portrait ]; then fold "$3" "$4"; sleep 6; fi
@@ -232,7 +239,7 @@ PY
     ab_tap "playchip-Got stuck or found it too hard"; sleep 2
     snap addbreak "$1-1-open"; ab_check "$1-1-open"
     ab_tap "playchip-A year or more"; sleep 2
-    snap addbreak "$1-2-folded"; ab_check "$1-2-folded"
+    ab_top; snap addbreak "$1-2-folded"; ab_check "$1-2-folded"
     ab_tap addRow; sleep 3
     snap addbreak "$1-3-folded-picked"; ab_check "$1-3-folded-picked"
     # Typing: the field leads with the keyboard up (bug-163 puts the questions aside while typing). Tabletop has no field.
