@@ -109,6 +109,11 @@ struct AddGameSheet: View {
                                           matches: matches, custom: custom, customName: customName, customPlatform: customPlatform, letter: letter, play: play)
             }
             .onAppear {
+                // bug-223: a sheet built in Tabletop starts with no keyboard, whatever the pose before it had up.
+                if duo.pose == .tabletop {
+                    keyboardHeight = 0
+                    KeyboardState.firstResponderInput?.resignFirstResponder()
+                }
                 if let d = model.addDraft {
                     status = d.status; query = d.query; debounced = d.query; picked = d.picked; pickOrder = d.pickOrder
                     method = d.method; matches = d.matches; custom = d.custom; customName = d.customName
@@ -142,17 +147,20 @@ struct AddGameSheet: View {
             // height through frame changes, and is down on willHide or a zero-height frame. No screen-height test: after a fold
             // UIScreen and even the scene's size lag the keyboard's own frame (Duo scenario runs: Open AX5 read
             // the scene as 466 pt with the keyboard top at 601, so the keyboard counted as hidden).
+            // bug-223 (Jun, 002d3c82 largest text): Tabletop has no text field (#973), so no keyboard of its own. A show or frame change
+            // still in flight from the pose before the fold reached a sheet rebuilt in Tabletop and left kb=265 behind, and with a
+            // keyboard "up" Tabletop hid the Add bar (it expects the keyboard's toolbar), so one game picked showed no Add button.
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { note in
                 let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
-                keyboardHeight = end.height
+                keyboardHeight = duo.pose == .tabletop ? 0 : end.height
             }
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)) { note in
                 let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
-                if keyboardHeight == 0, end.height > 0 { keyboardHeight = end.height }
+                if keyboardHeight == 0, end.height > 0, duo.pose != .tabletop { keyboardHeight = end.height }
             }
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { note in
                 let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
-                if end.height == 0 { keyboardHeight = 0 } else if keyboardHeight > 0 { keyboardHeight = end.height }
+                if end.height == 0 || duo.pose == .tabletop { keyboardHeight = 0 } else if keyboardHeight > 0 { keyboardHeight = end.height }
             }
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardHeight = 0 }
             // bug-136: a pill waits while the keyboard is up (AppModel.addKeyboardUp).
