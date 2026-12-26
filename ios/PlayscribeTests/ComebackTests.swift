@@ -200,6 +200,7 @@ struct ComebackTests {
         #expect(s.reasonLine("You took a break because of a bug or crash.", lead: .fixes)?.contains("aren’t sorted, so more fixes may be among its 5 changes") == true)
         let only = ComebackSummary(releases: [rs[0]], since: Self.at("2026-12-01"), now: Self.now)
         #expect(only.reasonLine("x", lead: .fixes)?.contains("a fix may be among them") == true)
+    }
 
     /// bug-233: the count under a heading is the lines the page can show, for every reason, and "and N more" names the rest.
     @Test func theCountAndTheLinesComeFromOneSet() {
