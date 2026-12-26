@@ -10,8 +10,8 @@ struct PoseTipOverlay: View {
     var body: some View {
         if model.poseTip == .bookPrompt, duo.pose == .closed {
             GeometryReader { _ in
-                PoseTipCard(tip: .bookPrompt, floating: true, maxHeight: duo.size.height * 0.7, cardWidth: max(0, duo.size.width - duo.safeArea.trailing - 32 - 68))
-                    .frame(width: max(0, duo.size.width - duo.safeArea.trailing - 32 - 68))
+                PoseTipCard(tip: .bookPrompt, floating: true, maxHeight: duo.size.height * 0.7, cardWidth: max(0, duo.size.width - 32))
+                    .frame(width: max(0, duo.size.width - 32))
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                     .padding(EdgeInsets(top: 0, leading: 16, bottom: 16, trailing: 0))
             }
