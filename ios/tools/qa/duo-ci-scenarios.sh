@@ -1657,6 +1657,27 @@ offertab) # Iris pass bar (N-1, bug-135) for the alerts offer at Tabletop AX5: a
     sim-use swipe --from 300,900 --to 300,750 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap offertab "$k-swipe"
     echo "offertab $k words: $(sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'alerts|Not now|tabletopSearch|tile-' | cut -c1-120 | head -8 | tr '\n' '|')"
   done ;;
+foldtypeb) # Theo 26 Dec (bug-223, Sam's three explanations for a keyboard hide every ~6 s in Open): three passes of path A, one round
+  # each (Book, Closed, Open, Closed). In Open: 60 s with NO outline reads, only a screenshot every 10 s, then one read with the trace.
+  # Pass 1 as shipped; pass 2 with the outer cover off (-outerCoverMode off); pass 3 with the app asking only once (-qaFocusAskOnce).
+  fkb() { local ui st; ui=$(sim-use ui --device "$UDID" 2>/dev/null); st=$(echo "$ui" | grep -o 'addstate [^"]*' | head -1)
+    echo "foldtypeb $1: $st"; echo "foldtypeb $1 trace: $(echo "$ui" | grep -o '"qt[0-9]* [^"]*"' | sed -E 's/^"qt[0-9]+ //; s/"$//' | tr -d '\n')"; }
+  fb_pass() { # name extra-args
+    launch -qaRoute add/type $2; sleep 4
+    l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'addSearchField' | head -1)
+    read -r x y w h <<<"$(echo "$l" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+    [ -n "${x:-}" ] && sim-use tap -x "$(python3 -c "print(int($x+$w/2))")" -y "$(python3 -c "print(int($y+$h/2))")" --device "$UDID" >/dev/null 2>&1; sleep 5
+    echo "foldtypeb $1 tapped at $(date -u +%H:%M:%S)Z"; fkb "$1-0-closed"
+    fold 120 landscape-left; sleep 12; fkb "$1-book"
+    fold 0 portrait; sleep 12; fkb "$1-closed-after-book"
+    fold 180 portrait; echo "foldtypeb $1 open from $(date -u +%H:%M:%S)Z"
+    for k in 1 2 3 4 5 6; do sleep 10; xcrun simctl io "$UDID" screenshot --display=3 "$OUT/$SHA-foldtypeb-$1-open-quiet-$k-shot.png" >/dev/null 2>&1; echo "foldtypeb $1 quiet shot $k at $(date -u +%H:%M:%S)Z"; done
+    fkb "$1-open-after-60s"
+    fold 0 portrait; sleep 12; fkb "$1-closed-after-open"
+  }
+  fb_pass p1-shipped ""
+  fb_pass p2-outer-off "-outerCoverMode off"
+  fb_pass p3-ask-once "-qaFocusAskOnce" ;;
 foldtypea) # Theo 26 Dec (bug-223 diagnostic): foldtype variant A only, plus the app's focus trace (qt0.. elements) after each read.
   fk() { local ui; ui=$(sim-use ui --device "$UDID" 2>/dev/null)
     local st kb; st=$(echo "$ui" | grep -o 'addstate [^"]*' | head -1); kb=$(echo "$st" | grep -o 'kb=[0-9]*' | head -1 | cut -d= -f2)
