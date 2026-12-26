@@ -36,15 +36,16 @@ struct UpdateRowText: Equatable {
         if r.ps5State == .onPS5, let stale = r.staleLikely(now: now) {
             lead = stale.lead
             date = stale.day.shortDay
-            spokenDate = "\(stale.lead) \(stale.day.spokenDay)"
-            status = nil
+            spokenDate = stale.spoken
+            status = Release.StaleLikely.notConfirmed
         }
         // bug-217 (Ezra): an update seen only on PC says what we hold, as the update page and the stale rows do: "Out on PC <date>",
         // or "Announced <date>" with no PC sighting. Never a PS5 negative.
         if !r.isPS5Listed, r.ps5State == .pending {
             let onPC = r.platforms.contains { $0.platform == .pc && $0.status == .live }
-            lead = onPC ? "Out on PC" : "Announced"
-            spokenDate = "\(lead ?? "") \(day.spokenDay)"
+            lead = onPC ? "PC update" : "Update announced"
+            status = Release.StaleLikely.notConfirmed
+            spokenDate = "\(lead ?? ""), \(day.spokenDay), not confirmed on PS5"
         }
         noNotes = HonestMiss.hasNoNotes(r)
     }

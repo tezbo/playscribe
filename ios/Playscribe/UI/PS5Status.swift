@@ -81,7 +81,7 @@ struct PS5StatusLines: Equatable {
     /// line on that same UTC day reads only its lead ("Out on PC"), so the day is not said twice; a different day keeps its date.
     static func page(_ r: Release, inPlace: Bool, now: Date = .now) -> PS5StatusLines {
         var s = inPlace ? Self.inPlace(r, now: now) : PS5StatusLines(r, now: now)
-        if r.ps5State == .onPS5, let stale = r.staleLikely(now: now), stale.day.shortDay == r.ps5Date.shortDay { s.primary = stale.lead }
+        if r.ps5State == .onPS5, let stale = r.staleLikely(now: now) { s.note = stale.pageNote }
         return s
     }
 

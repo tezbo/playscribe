@@ -913,7 +913,7 @@ final class AppModel {
     /// days old (its own stale words). One story for the tile, the list and the game page. Launch markers are history, not updates.
     func newestPCStory(_ gameID: String) -> (lead: String, day: Date)? {
         let all = releases(gameID).filter { $0.launch != true }
-        let pc = all.filter { !$0.isPS5Listed }.map { (lead: "Out on PC", day: $0.latestDate) }
+        let pc = all.filter { !$0.isPS5Listed }.map { (lead: "PC update", day: $0.latestDate) }
         let stale = all.compactMap { r in r.staleLikely().map { (lead: $0.lead, day: $0.day) } }
         return (pc + stale).max { $0.day < $1.day }
     }

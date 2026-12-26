@@ -93,7 +93,7 @@ struct ComebackBug214Tests {
         let fresh = Self.rel("Patch 1.2", "2026-12-23", [Self.item("Added a new region to explore in the north", "new")], ver: .assumed)
         let s = ComebackSummary(releases: [old, week, fresh], since: Self.at("2026-01-01"), now: Self.now)
         #expect(s.updates.count == 3)
-        #expect(ComebackSummary.caption(old, now: Self.now) == "Patch 1.0, out on PC 16 Mar 2026", "the 30-day flip, not 'likely on PS5'")
+        #expect(ComebackSummary.caption(old, now: Self.now) == "Patch 1.0, PC update 16 Mar 2026", "the 30-day flip, not 'likely on PS5'")
         #expect(ComebackSummary.caption(week, now: Self.now) == "Patch 1.1, likely on PS5")
         #expect(PS5StatusLines.unconfirmedNote(week, now: Self.now) == "Not confirmed by the publisher.", "from day 7")
         #expect(PS5StatusLines.unconfirmedNote(fresh, now: Self.now) == nil)

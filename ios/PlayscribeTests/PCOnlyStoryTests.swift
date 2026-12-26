@@ -18,8 +18,8 @@ struct PCOnlyStoryTests {
     @Test("A PC-only row says what we hold, in the update page's words, and never a PS5 line or number")
     func rowSaysWhatWeHold() {
         let t = UpdateRowText(Self.pcOnly("Patch 7", "2026-11-02"))
-        #expect(t.lead == "Out on PC" && t.date == "2 Nov 2026" && t.status == nil)
-        #expect(t.spokenDate == "Out on PC 2 November 2026")
+        #expect(t.lead == "PC update" && t.date == "2 Nov 2026" && t.status == "Not confirmed on PS5")
+        #expect(t.spokenDate == "PC update, 2 November 2026, not confirmed on PS5")
         #expect(!Self.pcOnly("Patch 7", "2026-11-02").isPS5Listed)
     }
 

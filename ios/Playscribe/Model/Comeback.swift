@@ -199,7 +199,7 @@ nonisolated struct ComebackSummary: Hashable {
         if updates.count == 1, let r = updates.first {
             // bug-167: once a likely update is 30 days old, say what we know without PS5.
             if let s = r.staleLikely(now: now) {
-                if case .outOnPC = s { return "\(r.displayName) is out on PC" }
+                if case .outOnPC = s { return "\(r.displayName) is a PC update, not confirmed on PS5" }
                 return "\(r.displayName) was announced"
             }
             return likely == 1 ? "\(r.displayName) is likely on PS5" : "\(r.displayName) is out on PS5"
@@ -257,8 +257,7 @@ nonisolated struct ComebackSummary: Hashable {
     /// A line's caption: the update's name, then "likely on PS5" while that holds, or bug-167's "out on PC 14 Aug 2026" /
     /// "announced 14 Aug 2026" once it is 30 days old. Never a claim about the player's PS5.
     static func caption(_ r: Release, now: Date = .now) -> String {
-        // Only the first letter drops to lower case: "out on PC", never "out on pc".
-        if let s = r.staleLikely(now: now) { return "\(r.displayName), \(s.lead.prefix(1).lowercased() + s.lead.dropFirst()) \(dayMonthYear(s.day))" }
+        if let s = r.staleLikely(now: now) { return "\(r.displayName), \(s.lead) \(dayMonthYear(s.day))" }
         return r.isLikelyOnPS5 ? "\(r.displayName), likely on PS5" : r.displayName
     }
 

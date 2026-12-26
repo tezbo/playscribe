@@ -446,7 +446,18 @@ nonisolated extension Release {
         case outOnPC(Date)
         case announced(Date)
 
-        var lead: String { switch self { case .outOnPC: "Out on PC"; case .announced: "Announced" } }
+        /// bug-234 (Ezra, Iris): "PC update" says it is not the game's release and where it was seen; the pair with
+        /// `notConfirmed` says where PS5 stands without claiming it did or didn't arrive.
+        var lead: String { switch self { case .outOnPC: "PC update"; case .announced: "Update announced" } }
+        static let notConfirmed = "Not confirmed on PS5"
+        var spoken: String { "\(lead), \(day.spokenDay), not confirmed on PS5" }
+        /// The update page's second line.
+        var pageNote: String {
+            switch self {
+            case .outOnPC: "This update was seen on PC. Not confirmed on PS5."
+            case .announced: "No platform named. Not confirmed on PS5."
+            }
+        }
         var day: Date { switch self { case .outOnPC(let d), .announced(let d): d } }
     }
 
