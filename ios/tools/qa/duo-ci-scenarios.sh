@@ -1657,6 +1657,40 @@ offertab) # Iris pass bar (N-1, bug-135) for the alerts offer at Tabletop AX5: a
     sim-use swipe --from 300,900 --to 300,750 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap offertab "$k-swipe"
     echo "offertab $k words: $(sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'alerts|Not now|tabletopSearch|tile-' | cut -c1-120 | head -8 | tr '\n' '|')"
   done ;;
+foldtypesa|foldtypesb) # PROPOSAL (Theo for Quinn, Sam's conditions, 26 Dec): foldtype paths A and B, but each read waits until the scene has
+  # SETTLED into the pose, judged only by the outline's first line (scene size and direction), never by the keyboard or the field:
+  # Closed portrait 466x678 cover display, Book 951x669 landscape-left inner, Open portrait 669x951 inner. Polled every 3 s, up to
+  # 45 s after the fold. A pose not settled by then is UNCLEAR (re-run it), never a pass. Every settled read must say KEYBOARD UP.
+  settled() { # pose -> waits, echoes "settled Ns" or "UNCLEAR"
+    local want t0 head; case "$1" in closed) want='466x678 .*cover display';; book) want='951x669 .*landscape-left, inner display';;
+      open) want='669x951 .*\(inner display\)';; esac
+    t0=$(date +%s)
+    while [ $(( $(date +%s) - t0 )) -lt 45 ]; do
+      head=$(sim-use ui --device "$UDID" 2>/dev/null | head -1)
+      echo "$head" | grep -Eq "App: .*$want" && { echo "settled $(( $(date +%s) - t0 ))s"; return 0; }
+      sleep 3
+    done; echo "UNCLEAR"; return 1; }
+  fks() { # step pose
+    local s; s=$(settled "$2"); if [ "$s" = UNCLEAR ]; then echo "foldtypes $1: UNCLEAR (not settled in 45 s, re-run)"; FAILED="$FAILED foldtypes-unclear:$1"; return; fi
+    local ui st kb; ui=$(sim-use ui --device "$UDID" 2>/dev/null); st=$(echo "$ui" | grep -o 'addstate [^"]*' | head -1); kb=$(echo "$st" | grep -o 'kb=[0-9]*' | cut -d= -f2)
+    snap foldtype "$1"
+    if [ -n "$kb" ] && [ "$kb" -gt 0 ]; then echo "foldtypes $1: KEYBOARD UP ($s) | $st"; else echo "foldtypes $1: KEYBOARD DOWN ($s) | $st"; FAILED="$FAILED foldtypes-down:$1"; fi; }
+  fs_loop() { local v=$1 r; for r in 1 2 3; do
+      fold 120 landscape-left; fks "$v-r$r-book" book
+      fold 0 portrait; fks "$v-r$r-closed-after-book" closed
+      fold 180 portrait; fks "$v-r$r-open" open
+      fold 0 portrait; fks "$v-r$r-closed-after-open" closed
+    done; }
+  # Two dispatches to stay inside the 60 min job limit: foldtypesa (tap path) and foldtypesb (typed path).
+  if [ "$s" = foldtypesa ]; then
+    launch -qaRoute add/type; sleep 4
+    l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'addSearchField' | head -1)
+    read -r x y w h <<<"$(echo "$l" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+    [ -n "${x:-}" ] && sim-use tap -x "$(python3 -c "print(int($x+$w/2))")" -y "$(python3 -c "print(int($y+$h/2))")" --device "$UDID" >/dev/null 2>&1; sleep 5
+    fks A-0-closed closed; fs_loop A
+  else
+    launch -qaRoute add/picked/elden+ring; sleep 6; fks B-0-closed closed; fs_loop B
+  fi ;;
 foldtypeb) # Theo 26 Dec (bug-223, Sam's three explanations for a keyboard hide every ~6 s in Open): three passes of path A, one round
   # each (Book, Closed, Open, Closed). In Open: 60 s with NO outline reads, only a screenshot every 10 s, then one read with the trace.
   # Pass 1 as shipped; pass 2 with the outer cover off (-outerCoverMode off); pass 3 with the app asking only once (-qaFocusAskOnce).
