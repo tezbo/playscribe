@@ -40,7 +40,9 @@ extension AppModel {
         for g in games {
             // A game just added may still be loading its history; the first one with a notes-bearing newest update wins.
             await refreshHistories([g.id])
-            guard tourOpening, let r = Self.firstTourRelease(releases(g.id)) else { continue }
+            // bug-228b: "newest" is only said of a history the feed served this session. A bundled or cached list can end at an older
+            // update (Update 1.1 where the feed's newest is Hotfix 1.2.1), so a game whose history did not load is skipped, never named.
+            guard tourOpening, historyStamps[g.id] != nil, let r = Self.firstTourRelease(releases(g.id)) else { continue }
             openRelease(gameID: g.id, releaseID: r.id)
             tourTipRelease = r.id
             tourResumeUpdates = true
@@ -48,6 +50,14 @@ extension AppModel {
             return
         }
         if tourOpening { tourStep = .openGame }
+    }
+
+    /// bug-228b: the tip says "newest" only while this release is still the newest of the game's history (a late history can move it).
+    /// The QA route holds the tip for its stills, so it is not asked.
+    func tourTipStillNewest(_ releaseID: String) -> Bool {
+        if qaHoldTourTip { return true }
+        guard let gid = nav.gameID else { return false }
+        return Self.firstTourRelease(releases(gid))?.id == releaseID
     }
 
     /// A game's newest PS5 update when it has a notes body; nil otherwise (a game with no notes is never the first one opened, bug-077).

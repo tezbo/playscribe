@@ -1216,16 +1216,25 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     else python3 "$(dirname "$0")/check_tour_step.py" "$u" "$name" "$pz" $req || FAILED="$FAILED tourgate-$name"; fi
     # SCROLLREQ: the controls that sit further down the page (the alerts card under the tip at the largest text, run 51797220258): one swipe
     # up in the page, a second still, and the same check on those ids. Never two ways to pass: a step whose card is missing fails here.
-    local need="" id; for id in ${SCROLLREQ:-}; do grep -q "#$id " "$u" 2>/dev/null || need=1; done
+    local need="" id; for id in ${SCROLLREQ:-}; do case "$id" in *"<"*) continue;; esac; grep -q "#$id " "$u" 2>/dev/null || need=1; done
     if [ -z "$need" ] && [ -n "${SCROLLREQ:-}" ]; then echo "PASS $name: ${SCROLLREQ// /, } on screen without a scroll"
     elif [ -n "${SCROLLREQ:-}" ]; then
       # A short scroll: the page's outline keeps what has scrolled under the stage, so a long one reads as controls above the fold (the
       # scrolled check does not apply the fold rule for that reason).
-      # Up to 5 swipes of 200 pt until the first id shows (run 51824163443, AX5: the card's words are 269 pt tall, so one swipe left its buttons below the edge).
-      local sw; for sw in 1 2 3 4 5; do
-        sim-use swipe --from "200,800" --to "200,600" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
-        sim-use ui --device "$UDID" 2>/dev/null | grep -q "#${SCROLLREQ%% *} " && break
+      # Up to 10 swipes of 200 pt until the first id shows (run 51824163443, AX5: the card's words are 269 pt tall, so one swipe left its buttons below the edge;
+      # run 51929064062, AX5 Closed portrait: the alerts card and the outer notice's last lines sit 500 pt and more down). The swipe stays inside the
+      # 678 pt cover display (y 620 to 420). An "A<B" token is an order rule for the checker, not an id to wait for.
+      # Every id has to show (run 51940988176: the loop stopped at "Turn on alerts" and "Not now" sat just below it). The swipe starts mid-screen
+      # (y 450 to 170): run 51940988176's ten swipes from y 620 left the outer notice exactly where it was, so the diagnostic below prints where
+      # its first lines sit before and after the swipes.
+      local sw all before after; before=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#outerNoticeLine0|#tourAlertsTurnOn|Heading' | head -2 | cut -c1-140 | tr '\n' '|')
+      for sw in 1 2 3 4 5 6 7 8 9 10; do
+        sim-use swipe --from "200,450" --to "200,170" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
+        all=1; local o; o=$(sim-use ui --device "$UDID" 2>/dev/null); for id in $SCROLLREQ; do case "$id" in *"<"*) continue;; esac; echo "$o" | grep -q "#$id " || all=""; done
+        [ -n "$all" ] && break
       done
+      after=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#outerNoticeLine0|#tourAlertsTurnOn|Heading' | head -2 | cut -c1-140 | tr '\n' '|')
+      echo "scroll diag $name: $sw swipes; before: $before after: $after"
       snap tourgate "$name-scrolled"
       u=$(ls "$OUT/$SHA-tourgate-$name-scrolled-"*-ui.txt 2>/dev/null | head -1)
       if [ -z "$u" ]; then echo "FAIL tourgate $name-scrolled: no outline was written"; FAILED="$FAILED tourgate-$name-scrolled"
@@ -1235,11 +1244,17 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     stepgate "$name-pick" tour/pick/selected "tourPickSearch tourPickAdd tourPickSkip tourPickSkipTour" "$@"
     SCROLLREQ="tourAlertsTurnOn tourAlertsNotNow" stepgate "$name-first" tour/first "tourTipGotIt tourSkipTour" "$@"
     case "$name" in
-      *-closed-*) stepgate "$name-posetip" tour/pose/prompt "poseTipButton" "$@" ;;
+      # bug-227: Not now is always inside the screen in Closed (a button at y 845 on a 678 pt screen cannot be tapped).
+      *-closed-*) TOUR_WITHIN=1 stepgate "$name-posetip" tour/pose/prompt "poseTipButton" "$@" ;;
       *-book) stepgate "$name-posetip" tour/pose/book "poseTipButton" "$@" ;;
       *-tabletop) stepgate "$name-posetip" tour/pose/tabletop "poseTipButton" "$@" ;;
     esac
-    stepgate "$name-outer" tour/outer "outerNoticeTurnOn outerNoticeNotNow" "$@"; }
+    # bug-226: all three warning lines are on the page, and from AX1 the last one sits above Turn on, so it is read before either button can be tapped.
+    # At AX5 the notice is one scroll, so only the top of it is in the first outline: the first lines there, the rest and the order in the scrolled one.
+    case "$name" in
+      ax5-*) SCROLLREQ="outerNoticeLine2 outerNoticeTurnOn outerNoticeNotNow outerNoticeLine2<outerNoticeTurnOn" stepgate "$name-outer" tour/outer "outerNoticeLine0" "$@" ;;
+      *) stepgate "$name-outer" tour/outer "outerNoticeLine0 outerNoticeLine1 outerNoticeLine2 outerNoticeTurnOn outerNoticeNotNow" "$@" ;;
+    esac; }
   tpose() { local name=$1; shift; [ -n "$CUT" ] && { CUT="$CUT $s:$name"; return 0; }; timeleft "${TOUR_POSE_S:-1020}" "$s:$name" || return 0
     gate2 "$name" "$@"; tourcheck "$name"; tourflow "$name" "$@"; echo "tourgate $name: done at $(( $(date +%s) - T0 )) s"; }
   tskip() { local name=$1; shift; [ -n "$CUT" ] && { CUT="$CUT $s:$name-skip"; return 0; }; timeleft "${TOUR_SKIP_S:-420}" "$s:$name-skip" || return 0

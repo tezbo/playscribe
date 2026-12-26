@@ -10,7 +10,7 @@ struct PoseTipOverlay: View {
     var body: some View {
         if model.poseTip == .bookPrompt, duo.pose == .closed {
             GeometryReader { _ in
-                PoseTipCard(tip: .bookPrompt, floating: true)
+                PoseTipCard(tip: .bookPrompt, floating: true, maxHeight: duo.size.height * 0.7, cardWidth: max(0, duo.size.width - duo.safeArea.trailing - 32 - 68))
                     .frame(width: max(0, duo.size.width - duo.safeArea.trailing - 32 - 68))
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                     .padding(EdgeInsets(top: 0, leading: 16, bottom: 16, trailing: 0))
@@ -52,30 +52,61 @@ struct InFlowPoseTip: View {
 
 struct PoseTipCard: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     var tip: PoseTip
     /// True for the Closed prompt, which floats over the page and so carries a shadow.
     var floating: Bool
+    /// The floating prompt's height cap (bug-227): where the words need more, they scroll and the button stays under them, on screen.
+    var maxHeight: CGFloat? = nil
+    /// The card's width where the caller fixes it: the picture goes when it would leave the words under 150 pt (a 90 pt column broke "Open", bug-227).
+    var cardWidth: CGFloat? = nil
+
+    /// bug-227 (Iris): the fold picture is the quickest way to say "fold like this", so it stays through AX2 (64 pt) and goes from AX3, where the
+    /// words need the card's whole width to wrap on whole words.
+    private var showsPicture: Bool { tip == .bookPrompt && typeSize < .accessibility3 && (cardWidth ?? .infinity) - 32 - 64 - 12 >= 150 }
+
+    private var words: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(tip.title).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
+                .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+            Text(tip.line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    // A real button: a capsule with a border, and a 44 pt hit area inside the label (a frame outside the Button
+    // left only the words tappable, Iris on 53d7565a).
+    private var button: some View {
+        Button { model.endPoseTip() } label: {
+            Text(tip.button).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.action)
+                .padding(.horizontal, 16)
+                .frame(minWidth: 44, minHeight: 44)
+                .controlBorder(.outlinedButton, in: Capsule())
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("poseTipButton")
+        .tappableFrame()
+    }
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            if tip == .bookPrompt { FoldPicture().accessibilityHidden(true) }
-            VStack(alignment: .leading, spacing: 6) {
-                Text(tip.title).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
-                    .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
-                Text(tip.line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                // A real button: a capsule with a border, and a 44 pt hit area inside the label (a frame outside the Button
-                // left only the words tappable, Iris on 53d7565a).
-                Button { model.endPoseTip() } label: {
-                    Text(tip.button).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.action)
-                        .padding(.horizontal, 16)
-                        .frame(minWidth: 44, minHeight: 44)
-                        .controlBorder(.outlinedButton, in: Capsule())
-                        .contentShape(Capsule())
+            if showsPicture { FoldPicture().accessibilityHidden(true) }
+            if let maxHeight, floating {
+                // The words first in full; when they and the button do not fit the cap, the words scroll above a button that stays put.
+                ViewThatFits(in: .vertical) {
+                    VStack(alignment: .leading, spacing: 6) { words; button }
+                    VStack(alignment: .leading, spacing: 6) {
+                        // The words run on past the card's cap: their bottom edge fades so it is clear there is more (Iris).
+                        ScrollView { words }.scrollIndicators(.hidden)
+                            .mask(LinearGradient(stops: [.init(color: .black, location: 0), .init(color: .black, location: 0.85), .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom))
+                        button
+                    }
                 }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("poseTipButton")
-                .tappableFrame()
+                .frame(maxHeight: maxHeight)
+            } else {
+                VStack(alignment: .leading, spacing: 6) { words; button }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

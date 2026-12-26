@@ -85,9 +85,10 @@ struct OuterCoverNoticeText: View {
                         .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
                 }
                 if part != .head {
-                    ForEach(OuterCoverNoticeCopy.lines, id: \.self) { line in
+                    ForEach(Array(OuterCoverNoticeCopy.lines.enumerated()), id: \.offset) { i, line in
                         Text(line).font(PlayscribeFont.body).foregroundStyle(heading ? primary : secondary)
                             .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("outerNoticeLine\(i)")   // the tour gate reads them before Turn on (bug-226)
                     }
                 }
             }
@@ -160,6 +161,18 @@ struct OuterCoverNoticePanel: View {
         ScrollView { OuterCoverNoticeText(denied: model.outerNoticeDenied).padding(.bottom, 8) }.scrollIndicators(.hidden)
     }
 
+    /// bug-226: at accessibility sizes the words and the two buttons are one scroll, the words first, so all three warnings are read before
+    /// either button can be reached (and VoiceOver reads them first). At standard sizes the text scrolls over buttons that stay pinned.
+    @ViewBuilder private var textAndButtons: some View {
+        if splitsWords {
+            ScrollView {
+                VStack(spacing: 16) { OuterCoverNoticeText(denied: model.outerNoticeDenied); OuterCoverNoticeButtons() }.padding(.bottom, 8)
+            }.scrollIndicators(.hidden)
+        } else {
+            VStack(spacing: 12) { scrollText; OuterCoverNoticeButtons() }
+        }
+    }
+
     private func card<C: View>(_ content: C) -> some View {
         content
             .padding(20)
@@ -171,7 +184,7 @@ struct OuterCoverNoticePanel: View {
     private var bottomSheet: some View {
         VStack(spacing: 0) {
             Spacer(minLength: 0)
-            card(VStack(spacing: 12) { scrollText; OuterCoverNoticeButtons() })
+            card(textAndButtons)
                 .frame(maxHeight: duo.size.height * (typeSize >= .accessibility3 ? 0.9 : 0.58))
                 .padding(.horizontal, 8).padding(.bottom, 8)
         }
@@ -179,9 +192,13 @@ struct OuterCoverNoticePanel: View {
 
     /// Closed landscape: the text scrolls on the leading side, the buttons stack in a trailing column clear of the rail.
     private var closedLandscape: some View {
-        card(HStack(alignment: .top, spacing: 20) {
-            scrollText
-            OuterCoverNoticeButtons().frame(width: 240)
+        card(Group {
+            if splitsWords { textAndButtons } else {
+                HStack(alignment: .top, spacing: 20) {
+                    scrollText
+                    OuterCoverNoticeButtons().frame(width: 240)
+                }
+            }
         })
         .frame(maxHeight: duo.size.height - 24)
         .padding(.leading, 16).padding(.trailing, trailingInset)
@@ -190,14 +207,14 @@ struct OuterCoverNoticePanel: View {
     private func rightPage(leading: CGFloat) -> some View {
         HStack(spacing: 0) {
             Spacer(minLength: 0).frame(width: leading)
-            card(VStack(spacing: 12) { scrollText; OuterCoverNoticeButtons() })
+            card(textAndButtons)
                 .frame(maxHeight: duo.size.height * 0.8)
                 .padding(.trailing, trailingInset)
         }
     }
 
     private var centred: some View {
-        card(VStack(spacing: 12) { scrollText; OuterCoverNoticeButtons() })
+        card(textAndButtons)
             .frame(maxWidth: 540, maxHeight: duo.size.height * 0.8)
             .padding(.horizontal, 16)
     }
@@ -228,9 +245,16 @@ struct OuterCoverNoticePanel: View {
                         // Accessibility sizes: the stage cut the explainer, so everything after its first words reads here, scrolling,
                         // with the buttons pinned under it (Quinn, AX5 Tabletop).
                         if splitsWords {
-                            ScrollView { OuterCoverNoticeText(heading: false, denied: model.outerNoticeDenied, part: .rest) }.scrollIndicators(.hidden)
+                            // bug-226: the buttons end the same scroll, so the warnings are read before either can be tapped.
+                            ScrollView {
+                                VStack(spacing: 16) {
+                                    OuterCoverNoticeText(heading: false, denied: model.outerNoticeDenied, part: .rest)
+                                    OuterCoverNoticeButtons()
+                                }
+                            }.scrollIndicators(.hidden)
+                        } else {
+                            OuterCoverNoticeButtons()
                         }
-                        OuterCoverNoticeButtons()
                     }
                     .padding(16)
                     .dynamicTypeSize(...DynamicTypeSize.accessibility2)
