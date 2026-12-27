@@ -1743,6 +1743,12 @@ tabadd|tabadd-*) # bug-230 (#1125, Theo): Add with one game picked, keyboard up 
     if [ -n "$pt" ]; then
       bl=$(echo "$ui" | grep -E '#back ' | head -1 | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x' '   ' | awk '{split($1,a,","); printf "%d %d", a[2], a[2]+$3}')
       by0=${bl% *}; hb=${bl#* }
+      # Iris (27 Dec), AX5 only: at rest the search row with the typed words is whole at the top of the lower half, below the pinned row.
+      if [ "$zn" = AX5 ]; then
+        rl=$(echo "$ui" | grep -E '#tabletopSearch' | head -1); ry=$(echo "$rl" | grep -o '([0-9.]*,[0-9.]* ' | tail -1 | tr -d '(' | cut -d, -f2 | cut -d. -f1)
+        echo "tabadd $zn from$from IRIS at rest: search: ${rl:-NONE} | pinned row bottom ${hb:-none}"
+        { echo "$rl" | grep -q 'value="elden ring"' && [ -n "$ry" ] && [ -n "$hb" ] && [ "$ry" -ge "$hb" ]; } || FAILED="$FAILED tabadd-search-notatrest:$zn-from$from-y${ry:-none}"
+      fi
       sim-use swipe --from 300,$(( pt + 120 )) --to 300,$(( pt + 420 )) --duration 0.15 --device "$UDID" >/dev/null 2>&1; sleep 3
       snap tabadd "$zn-from$from-tabletop-flicked"
       ui4=$(sim-use ui --device "$UDID" 2>/dev/null); fl=$(echo "$ui4" | grep -E '#tabletopSearch' | head -1)
@@ -1758,6 +1764,18 @@ tabadd|tabadd-*) # bug-230 (#1125, Theo): Add with one game picked, keyboard up 
       snap tabadd "$zn-from$from-tabletop-swiped"
       sl=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#tabletopSearch' | head -1)
       echo "tabadd $zn from$from RECORDED slow drag after the flick (not the gate): search: ${sl:-NONE}"
+      # Iris (27 Dec), AX5 only: one flick down the list (finger moves up) from the top reaches the first result: whole, below the pinned
+      # row and above the Add bar. Starts from the top (the slow drag above leaves the list there; the search row read proves it).
+      if [ "$zn" = AX5 ]; then
+        sim-use swipe --from 300,$(( pt + 420 )) --to 300,$(( pt + 120 )) --duration 0.15 --device "$UDID" >/dev/null 2>&1; sleep 3
+        snap tabadd "$zn-from$from-tabletop-to-results"
+        ui5=$(sim-use ui --device "$UDID" 2>/dev/null); al=$(echo "$ui5" | grep -E '#addRow' | head -1); bar=$(echo "$ui5" | grep -E 'Add 1 game' | head -1)
+        ab=$(echo "$al" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x' '   ' | awk '{split($1,a,","); printf "%d %d", a[2], a[2]+$3}')
+        bt=$(echo "$bar" | grep -o '([0-9.]*,[0-9.]* ' | tail -1 | tr -d '(' | cut -d, -f2 | cut -d. -f1)
+        at=${ab% *}; ae=${ab#* }
+        echo "tabadd $zn from$from IRIS flick to results: first result: ${al:-NONE} | bar top ${bt:-none}"
+        { [ -n "$ab" ] && [ -n "$bt" ] && [ -n "$hb" ] && [ "$at" -ge "$hb" ] && [ "$ae" -le "$bt" ]; } || FAILED="$FAILED tabadd-results-unreached:$zn-from$from-y${at:-none}-${ae:-none}"
+      fi
     fi
   done ;;
 video) # row 9: hinge sweep recording with frame timing
