@@ -42,6 +42,9 @@ fold() {
     xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; sim-use ios rotate portrait --device "$UDID" >/dev/null 2>&1; sim-use ios fold 0 --device "$UDID" >/dev/null 2>&1; sleep 5
     # shellcheck disable=SC2086
     xcrun simctl launch "$UDID" $B $LAUNCHED >/dev/null 2>&1; sleep 10
+    # A scenario whose state came from a tap, not the route (foldtypesa: the keyboard is up only because the field was tapped), sets
+    # AFTER_RESTART to redo it; without it every read after the restart tested a sheet nobody tapped (runs 52100623774, 52106525873).
+    if [ -n "${AFTER_RESTART:-}" ]; then echo "fold $1 ${2:-portrait}: after restart: $AFTER_RESTART"; $AFTER_RESTART; fi
     IN_RECOVERY=1; fold "$@"; local rc=$?; IN_RECOVERY=0; return $rc
   fi
   # Diagnostic (run 51655136064: the first fold of a fresh run stayed on the cover display; was the app alive?): app process, crash
@@ -1694,11 +1697,15 @@ foldtypesa|foldtypesb) # PROPOSAL (Theo for Quinn, Sam's conditions, 26 Dec): fo
     done; }
   # Two dispatches to stay inside the 60 min job limit: foldtypesa (tap path) and foldtypesb (typed path).
   if [ "$s" = foldtypesa ]; then
-    launch -qaRoute add/type; sleep 4
-    l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'addSearchField' | head -1)
-    read -r x y w h <<<"$(echo "$l" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
-    [ -n "${x:-}" ] && sim-use tap -x "$(python3 -c "print(int($x+$w/2))")" -y "$(python3 -c "print(int($y+$h/2))")" --device "$UDID" >/dev/null 2>&1; sleep 5
+    fta_tap() { # tap the search field, as a tester does: the only thing that makes the keyboard wanted on add/type
+      local l x y w h; l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'addSearchField' | head -1)
+      read -r x y w h <<<"$(echo "$l" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+      [ -n "${x:-}" ] && sim-use tap -x "$(python3 -c "print(int($x+$w/2))")" -y "$(python3 -c "print(int($y+$h/2))")" --device "$UDID" >/dev/null 2>&1
+      echo "foldtypes A tap: ${l:-no field found}"; sleep 5; }
+    launch -qaRoute add/type; sleep 4; fta_tap
+    AFTER_RESTART=fta_tap
     fks A-0-closed closed; fs_loop A
+    AFTER_RESTART=
   else
     launch -qaRoute add/picked/elden+ring; sleep 6; fks B-0-closed closed; fs_loop B
   fi ;;
