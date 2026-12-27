@@ -54,7 +54,7 @@ struct ComebackBug214Tests {
         #expect(g[0].countLine == "Lists 1 balance change")
         #expect(g[0].lines.map(\.text) == ["Reduced the health of the second boss by ten percent"])
         #expect(g[2].lines.isEmpty, "Fixed follows as a count line only")
-        #expect(s.countLine(lead: .balance) == "Lists 1 balance change since your break", "the stage counts them, as a bug break counts fixes")
+        #expect(s.countLine(lead: .balance) == "Patch 2 lists 1 balance change.", "the stage counts them, with the update as its subject (bug-229)")
     }
 
     @Test func stuckWithNoBalanceLinesLeadsAsEveryOtherReason() {
@@ -93,7 +93,7 @@ struct ComebackBug214Tests {
         let fresh = Self.rel("Patch 1.2", "2026-12-23", [Self.item("Added a new region to explore in the north", "new")], ver: .assumed)
         let s = ComebackSummary(releases: [old, week, fresh], since: Self.at("2026-01-01"), now: Self.now)
         #expect(s.updates.count == 3)
-        #expect(ComebackSummary.caption(old, now: Self.now) == "Patch 1.0, out on PC 16 Mar 2026", "the 30-day flip, not 'likely on PS5'")
+        #expect(ComebackSummary.caption(old, now: Self.now) == "Patch 1.0, PC update 16 Mar 2026", "the 30-day flip, not 'likely on PS5'")
         #expect(ComebackSummary.caption(week, now: Self.now) == "Patch 1.1, likely on PS5")
         #expect(PS5StatusLines.unconfirmedNote(week, now: Self.now) == "Not confirmed by the publisher.", "from day 7")
         #expect(PS5StatusLines.unconfirmedNote(fresh, now: Self.now) == nil)
