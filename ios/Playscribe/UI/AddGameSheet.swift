@@ -35,6 +35,8 @@ struct AddGameSheet: View {
     /// Tabletop: first-letter filter instead of typing (the keyboard never opens there).
     @State private var letter: String?
     @State private var hintShown = false
+    /// The last AX Tabletop scroll trigger, to tell a fold (only the keyboard changed) from a new letter or search.
+    @State private var lastAXScroll: AXScrollKey?
     @State private var custom = false
     @State private var customName = ""
     @State private var customPlatform: Platform = .ps5
@@ -421,7 +423,15 @@ struct AddGameSheet: View {
                     .task(id: AXScrollKey(letter: letter, query: debounced.count >= 2 ? debounced : "", keyboard: keyboardHeight > 0)) {
                         try? await Task.sleep(for: .milliseconds(400))
                         if Task.isCancelled { return }
-                        if let first = results.first?.id { withAnimation(Motion.moving(.snappy)) { proxy.scrollTo(first, anchor: .top) } }
+                        // Iris (27 Dec, after Quinn's flick read on #1137: from Open one flick fell 70-90 pt short of the search row at
+                        // AX5): from AX3, when the panel opens or the keyboard comes or goes (a fold), the list opens at its top with
+                        // the search row and the player's own words, and the results are one flick down. A letter or a search still
+                        // brings the results to the top. AX1 and AX2 are unchanged.
+                        let key = AXScrollKey(letter: letter, query: debounced.count >= 2 ? debounced : "", keyboard: keyboardHeight > 0)
+                        let prev = lastAXScroll; lastAXScroll = key
+                        if Self.searchLeads(previous: prev, now: key, typeSize: typeSize) {
+                            withAnimation(Motion.moving(.snappy)) { proxy.scrollTo(Self.searchRowID, anchor: .top) }
+                        } else if let first = results.first?.id { withAnimation(Motion.moving(.snappy)) { proxy.scrollTo(first, anchor: .top) } }
                     }
             }
         } else if typeSize.isAccessibilitySize && duo.pose != .tabletop {
@@ -443,7 +453,15 @@ struct AddGameSheet: View {
         }
     }
 
-    private struct AXScrollKey: Hashable { var letter: String?; var query: String; var keyboard: Bool }
+    struct AXScrollKey: Hashable { var letter: String?; var query: String; var keyboard: Bool }
+
+    /// AX Tabletop from AX3: the search row leads on opening and when only the keyboard changed (a fold); a new letter or search
+    /// brings the results up as before (Iris, 27 Dec).
+    static func searchLeads(previous: AXScrollKey?, now: AXScrollKey, typeSize: DynamicTypeSize) -> Bool {
+        guard typeSize >= .accessibility3 else { return false }
+        guard let previous else { return true }
+        return previous.letter == now.letter && previous.query == now.query
+    }
 
     private var listCore: some View {
         List {
@@ -500,6 +518,7 @@ struct AddGameSheet: View {
                             TabletopLetterStrip(letter: $letter).dynamicTypeSize(...DynamicTypeSize.accessibility1)
                         }
                         .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
+                        .id(Self.searchRowID)
                         playRow
                     } else if !twoPage {
                         // bug-235 (Iris): search is the job of Add, so it leads under the status; the play questions follow it.
