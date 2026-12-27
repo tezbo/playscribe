@@ -174,7 +174,7 @@ struct AddGameSheet: View {
                 if ProcessInfo.processInfo.arguments.contains("-qaRoute") {
                     Color.clear.frame(width: 1, height: 1)
                         .accessibilityElement()
-                        .accessibilityLabel("addstate pose=\(String(describing: duo.pose)) kb=\(Int(keyboardHeight)) picked=\(picked.count) q=\(query.count)")
+                        .accessibilityLabel("addstate pose=\(String(describing: duo.pose)) kb=\(Int(keyboardHeight)) picked=\(picked.count) q=\(query.count) sys=\(Int(KeyboardState.keyboardHeight))")
                 }
             }
             .onDisappear { model.addKeyboardUp = false }
@@ -245,11 +245,6 @@ struct AddGameSheet: View {
                 // sat on a row's second line. Tabletop keeps the keyboard toolbar's button (#810): its lower half has no room for a 72 pt bar.
                 if !picked.isEmpty && !custom && (keyboardHeight == 0 || duo.pose != .tabletop) { addPickedBar }
             }
-            // bug-230 (Iris, run 51996451327, AX5 from Closed): Tabletop has no text field, yet after a fold with the keyboard up
-            // the system can keep a keyboard frame across the bottom of the screen. Its safe area lifted the bar to mid-sheet
-            // (y 622 of a sheet ending at 807), cut the first result's name and left the space below empty. Tabletop ignores
-            // the keyboard's safe area, so the bar sits on the sheet's bottom edge and the list ends above it.
-            .ignoresSafeArea(.keyboard, edges: duo.pose == .tabletop ? .bottom : [])
         }
         // Trailing placement on the inner display keeps the sheet's bar vertical and in the
         // lower-trailing region when folded; the outer display uses the system default.
