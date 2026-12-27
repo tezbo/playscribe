@@ -180,6 +180,115 @@ addpicked) # bug-121: Type it with a game picked and a second search typed, keyb
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 180 portrait; sleep 9; snap addpicked "3-open-portrait-$n"
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 90 portrait; sleep 9; snap addpicked "4-tabletop-$n"
   done ;;
+addbreak|addbreak2|addorder) # bug-235 (Jun's Aiko item 4; Iris): Add with "Taking a break" chosen. All six poses at AX5, Closed and Book at std. After each step the
+  # outline gives the search field, the folded summary and the Add bar frames. Pass bar: the field is on the first screen with the
+  # questions open and after they fold; the folded row "Taking a break, after getting stuck, a year or more" shows whole; the Add bar's
+  # top is 8 pt or more below the summary's bottom. Iris's sign: Closed std and AX5 before and after the fold, one Book std.
+  ab_check() { # step
+    local ui fld sum bar h; ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2)
+    fld=$(echo "$ui" | grep -E '#addSearchField' | head -1 | grep -o '(-\{0,1\}[0-9.]*,-\{0,1\}[0-9.]* [0-9.]*x[0-9.]*)' | tail -1)
+    sum=$(echo "$ui" | grep -E '#playSummary ' | head -1 | grep -o '(-\{0,1\}[0-9.]*,-\{0,1\}[0-9.]* [0-9.]*x[0-9.]*)' | tail -1)
+    bar=$(echo "$ui" | grep -E '#addPicked' | head -1 | grep -o '(-\{0,1\}[0-9.]*,-\{0,1\}[0-9.]* [0-9.]*x[0-9.]*)' | tail -1)
+    echo "addbreak $1: screen h=$h field=$fld summary=$sum bar=$bar | $(echo "$ui" | grep -o '"Taking a break[^"]*"' | head -1)"
+    python3 - "$1" "$h" "$fld" "$sum" "$bar" <<'PY' || FAILED="$FAILED addbreak:$1"
+import re,sys
+step,h,fld,sum_,bar=sys.argv[1:]
+def f(s):
+    m=re.match(r'\((-?[\d.]+),(-?[\d.]+) ([\d.]+)x([\d.]+)\)',s); return tuple(map(float,m.groups())) if m else None
+F,S,B=f(fld),f(sum_),f(bar); bad=[]
+if ("start" in step or "typing" in step) and (F is None or (h and F[1]+F[3]>float(h))): bad.append("search field not on screen")
+import os
+if "folded" in step and S is None and os.environ.get("AB_NOFOLD") != "1": bad.append("no folded summary")
+# Only where they share columns: in Book the bar is on the right page and the summary on the left.
+if S and B and B[0] < S[0]+S[2] and S[0] < B[0]+B[2] and B[1] < S[1]+S[3]+8 and B[1]+B[3] > S[1]: bad.append(f"Add bar top {B[1]} within 8 pt of summary bottom {S[1]+S[3]}")
+print(f"addbreak {step}: {'PASS' if not bad else 'FAIL '+'; '.join(bad)}"); sys.exit(1 if bad else 0)
+PY
+  }
+  ab_sx() { # x of the sheet's column, from the field, a chip or the Type it heading (the sheet is a side panel in Open landscape)
+    local v; v=$(echo "$1" | grep -E '#addSearchField|#playchip-|#playSummary|"Type it"' | head -1 | grep -o '([0-9.]*,' | tr -d '(,'); echo "${v%.*}" | grep -E '^[0-9]+$' || echo 200; }
+  ab_tap() { # id: swipe the sheet up until the element is whole on screen (60 pt clear of the bottom), then tap its centre
+    local i ui l h x y w hh sx; for i in 1 2 3 4 5 6 7 8; do
+      ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2)
+      l=$(echo "$ui" | grep -F "#$1  (" | head -1)
+      x=""; y=""; read -r x y w hh <<<"$(echo "$l" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+      # sim-use's outline can drop a real chip (bug-129 lesson): "Taking a break" sits right of "Playing now" on its row.
+      if [ -z "$l" ] && [ "$1" = "playchip-Taking a break" ]; then
+        l=$(echo "$ui" | grep -F "#playchip-Playing now  (" | head -1)
+        read -r x y w hh <<<"$(echo "$l" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+        # At AX sizes the chips stack one per line: then it sits under "Playing now".
+        if [ -n "${x:-}" ]; then
+          if [ "${w%.*}" -lt 200 ]; then x=$(python3 -c "print($x+$w+8)"); else y=$(python3 -c "print($y+$hh+8)"); fi
+        else # both dropped: stacked, it sits right above "Finished" (tap a 40 pt strip ending 8 pt above Finished's top)
+          l=$(echo "$ui" | grep -F "#playchip-Finished  (" | head -1)
+          read -r x y w hh <<<"$(echo "$l" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+          if [ -n "${x:-}" ] && [ "${w%.*}" -ge 200 ]; then y=$(python3 -c "print($y-48)"); hh=40; else l=""; x=""; y=""; fi
+        fi
+      fi
+      if { [ -z "$l" ] && [ "$1" = addSearchField ]; } || { [ -n "${y:-}" ] && python3 -c "import sys; sys.exit(0 if $y < 100 else 1)"; }; then
+        sx=$(ab_sx "$ui")
+        sim-use swipe --from "$((sx+40)),$((h*4/10))" --to "$((sx+40)),$((h*7/10))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; y=""; continue
+      fi
+      if [ -n "${y:-}" ] && python3 -c "import sys; sys.exit(0 if $y+$hh <= $h-60 and $y >= 100 else 1)"; then
+        sim-use tap -x "$(python3 -c "print(int($x+$w/2))")" -y "$(python3 -c "print(int($y+$hh/2))")" --device "$UDID" >/dev/null 2>&1
+        echo "addbreak tap $1 at ($x,$y) after $((i-1)) swipes"; return 0
+      fi
+      sx=$(ab_sx "$ui")
+      # Short swipes (20% of the screen): 30% ones skipped past a chip row and down into Popular (run 52006921359).
+      sim-use swipe --from "$((sx+40)),$((h*65/100))" --to "$((sx+40)),$((h*45/100))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1
+    done; echo "addbreak tap $1: NOT FOUND"; FAILED="$FAILED addbreak-tap:$1"; }
+  ab_top() { # scroll the sheet back until the summary or the field shows; never swipe once either does (a swipe down at the top
+    # dismissed the Closed landscape sheet, run 51999662512). Short swipes from the middle.
+    local i ui h sx; for i in 1 2 3 4; do ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2)
+      echo "$ui" | grep -Eq '#playSummary |#addSearchField' && return 0
+      sx=$(ab_sx "$ui")
+      sim-use swipe --from "$((sx+40)),$((h*4/10))" --to "$((sx+40)),$((h*6/10))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done; }
+  ab_run() { # name size fold-angle orientation (fold after launch)
+    launch -qaRoute add/type -UIPreferredContentSizeCategoryName $2; sleep 5
+    if [ "$3" != 0 ] || [ "$4" != portrait ]; then fold "$3" "$4"; sleep 6; fi
+    snap addbreak "$1-0-start"; ab_check "$1-0-start"
+    ab_tap "playchip-Taking a break"; sleep 2
+    ab_tap "playchip-Got stuck or found it too hard"; sleep 2
+    snap addbreak "$1-1-open"; ab_check "$1-1-open"
+    ab_tap "playchip-A year or more"; sleep 2
+    ab_top; snap addbreak "$1-2-folded"; ab_check "$1-2-folded"
+    ab_tap addRow; sleep 3
+    snap addbreak "$1-3-folded-picked"; ab_check "$1-3-folded-picked"
+    # Typing: the field leads with the keyboard up (bug-163 puts the questions aside while typing). Tabletop has no field.
+    if [ "$3" != 90 ]; then
+      ab_tap addSearchField; sleep 3; sim-use type "zelda" --device "$UDID" >/dev/null 2>&1; sleep 3
+      snap addbreak "$1-4-typing"; ab_check "$1-4-typing"
+    fi
+    # Sam (bug-223 fallback facts): with the keyboard down and text typed, one tap on the field brings it back and keeps the text.
+    # Tabletop puts the keyboard down by design (#973) and unfolding leaves it down; then one tap.
+    if [ "$1" = closed-std ]; then
+      fold 90 portrait; sleep 6; fold 0 portrait; sleep 8
+      echo "addbreak $1-5-down: $(sim-use ui --device "$UDID" 2>/dev/null | grep -o 'addstate [^"]*' | head -1)"
+      ab_tap addSearchField; sleep 4
+      local st; st=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o 'addstate [^"]*' | head -1)
+      snap addbreak "$1-6-one-tap"; echo "addbreak $1-6-one-tap: $st"
+      case "$st" in *"kb=0"*|"") echo "addbreak $1-6-one-tap: FAIL keyboard not back after one tap"; FAILED="$FAILED addbreak:one-tap";;
+        *"q=5"*) echo "addbreak $1-6-one-tap: PASS keyboard back, text kept";;
+        *) echo "addbreak $1-6-one-tap: FAIL text not kept"; FAILED="$FAILED addbreak:one-tap-text";; esac
+    fi
+    if [ "$3" != 0 ] || [ "$4" != portrait ]; then fold 0 portrait; fi
+  }
+  # Six poses at AX5 (Terry: a finding is fixed in all six or not fixed), std where the layout differs (Closed, Book). Two dispatches
+  # to stay inside the 60 min job limit: addbreak (Iris's sign set and the one-tap check) or addbreak2 (the other AX5 poses).
+  # addorder (bug-235 smaller step, Nadia): search leads, the answers stay unfolded; same steps, no folded-summary check.
+  [ "$s" = addorder ] && { export AB_NOFOLD=1; s=addbreak; }
+  if [ "$s" = addbreak ]; then
+    # closed-std last: its one-tap check folds to Tabletop, and a failed Tabletop fold ends the run (twice: 51986240110, 52006921359).
+    ab_run book-std UICTContentSizeCategoryL 120 landscape-left
+    ab_run closed-ax5 $AX5 0 portrait
+    ab_run closed-std UICTContentSizeCategoryL 0 portrait
+  else
+    ab_run closedland-ax5 $AX5 0 landscape-right
+    ab_run book-ax5 $AX5 120 landscape-left
+    ab_run openland-ax5 $AX5 180 landscape-left
+    ab_run openport-ax5 $AX5 180 portrait
+    ab_run tabletop-ax5 $AX5 90 portrait
+  fi ;;
+
 tabax) # bug-tabletop-ax5-add-panel-no-results (Iris spec): Tabletop Add panel, L and AX5, one game picked (route add/picked/co: keyboard up). Pass bar (written first): (1) keyboard up at AX5: pinned Back and Close, then the first result's top shows (an addRow frame whose top is inside the sheet, above the sheet bottom) and its title is readable; (2) a swipe up dismisses the keyboard, then at least one addRow frame lies WHOLE between the pinned row and the Add bar; (3) after tapping letter C the results header leads; (4) swiping down shows the menu, Search and the strip whole. Frames of addRow, addPicked, back, close, letters printed per step.
   for sz in L:UICTContentSizeCategoryL AX5:$AX5; do
     n=${sz%%:*}; c=${sz#*:}
