@@ -1759,6 +1759,10 @@ extension AppModel {
         }
     }
 
+    /// bug-234: the visible tile words, 16 characters or fewer so they wrap whole in the narrowest tile at AX5.
+    static let pcOnlyTileLine = "Seen on PC only"
+    static let announcedTileLine = "Announced only"
+
     func tileCaption(_ row: LibraryRow) -> TileCaptionParts {
         let state = tileDate(row)
         var p = TileCaptionParts(date: state.text)
@@ -1779,7 +1783,10 @@ extension AppModel {
             if state.text == "TBA" { p.date = row.game.isAddedByYou ? CatalogGame.addedByYou : "Release date TBA" }
             else if row.game.releaseState().map({ $0 != .upcoming }) ?? false { p.lead = "Released" }
             else { p.lead = "Expected" }
-        case .pcOnly: p.lead = newestPCStory(row.id)?.lead
+        case .pcOnly:
+            // bug-234 (Iris, 26 Dec, on the Book AX5 still): the tile line is short, whole words, no date: "Seen on PC only"
+            // ("Announced only" when no platform is named). The full "PC update, 28 July 2026, not confirmed on PS5" is its VoiceOver label.
+            if let l = newestPCStory(row.id)?.lead { p.lead = l == "PC update" ? Self.pcOnlyTileLine : Self.announcedTileLine; p.date = "" }
         case .playsOnPS5, .notOnPS5: break
         }
         return p
@@ -1847,9 +1854,9 @@ extension AppModel {
         case .pcOnly:
             // Ezra: VoiceOver gets the month in full, as the update row's spoken date does ("5 June 2026"), never "Jun".
             let story = newestPCStory(row.id)
-            let lead = story?.lead.lowercased() ?? "out on pc"
+            let lead = story?.lead ?? "PC update"
             let said = story?.day.spokenDay ?? state.text
-            return "\(row.game.name), \(lead) \(said), \(row.status.label.lowercased())"
+            return "\(row.game.name), \(lead), \(said), not confirmed on PS5, \(row.status.label.lowercased())"
         case .notOnPS5: return "\(row.game.name), not on PS5, \(row.status.label.lowercased())"
         case .playsOnPS5: return "\(row.game.name), plays on PS5 as the PS4 version, \(row.status.label.lowercased())"
         case .none:

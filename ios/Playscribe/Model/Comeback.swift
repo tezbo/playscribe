@@ -26,6 +26,8 @@ nonisolated struct ComebackGroup: Hashable {
     var countLine: String
     /// Up to `ComebackSummary.shown` lines.
     var lines: [ComebackLine]
+    /// bug-233: lines counted but not shown here ("and 3 more"); 0 when every counted line is shown.
+    var more = 0
 }
 
 /// bug-173 (Jun, Leah, beta 5): what one update brings, from its own PS5 headline and key changes, shown whatever the break reason so
@@ -86,17 +88,40 @@ nonisolated struct ComebackSummary: Hashable {
     /// A finished game gets the page only when an update adds something (Nadia, 15 Dec).
     var addsSomething: Bool { newCount > 0 }
 
-    /// The count under the name. A bug break leads with the fix count ("Lists 38 fixes since your break", Ezra, 18 Dec; a fix is only
-    /// ever "lists N fixes"); any other break, or no fixes listed, keeps the update count.
+    /// The count under the name, with a subject (bug-229, Ezra): "The 10 PS5 updates since your break list 38 fixes." for several updates
+    /// ("The 10 updates" when any is assumed, "since you finished" for a finished game), "Patch 2 lists 14 fixes." for one. The kind follows
+    /// the reason: fixes for a bug break, balance changes for stuck (bug-214), and, for notes the feed never sorted, changes, never "no
+    /// fixes" (bug-224). Any other break, or nothing of that kind listed, keeps the update count.
     func countLine(lead: ComebackLead) -> String {
-        let tail = finished ? "since you finished" : "since your break"
-        // bug-214 (Nadia): a player who got stuck sees the balance changes counted first; none, and the plain page.
-        if lead == .balance, balanceCount > 0 { return "\(Self.lists(balanceCount, "balance change", "balance changes")) \(tail)" }
-        guard lead == .fixes else { return stageLine }
-        if fixedCount > 0 { return "\(Self.lists(fixedCount, "fix", "fixes")) \(tail)" }
-        // bug-224 (Ezra): notes the feed never sorted are counted as changes, never as "no fixes".
-        if unsortedCount > 0 { return "\(Self.lists(changeCount, "change", "changes")) \(tail)" }
-        return stageLine
+        let counted: (Int, String, String)?
+        // bug-233: the count is of the lines the page can show (spoiler, creator, too short or too long, greeting and repeated lines
+        // are not), so the lines under it are the lines counted.
+        if lead == .balance, balanceLines.count > 0 { counted = (balanceLines.count, "balance change", "balance changes") }
+        else if lead == .fixes, fixLines.count > 0 { counted = (fixLines.count, "fix", "fixes") }
+        else if lead == .fixes, unsortedCount > 0 { counted = (changeCount, "change", "changes") }
+        else { counted = nil }
+        guard let (n, one, many) = counted else { return stageLine }
+        let what = "\(n) \(n == 1 ? one : many)"
+        if updates.count == 1, let r = updates.first { return "\(r.displayName) lists \(what)." }
+        let from = finished ? "you finished" : "your break"
+        return "The \(updates.count) \(likely == 0 ? "PS5 updates" : "updates") since \(from) list \(what)."
+    }
+
+    /// bug-229 (Ezra): for a stuck break, one line when the notes plainly name a difficulty or a mode: "Update 1.1 lists a Story mode." or
+    /// "Update 1.1 lists a new difficulty setting." The verb is "lists", never "added", and nothing says "easier". When the notes name
+    /// none there is no line. Spoiler lines and PC-only lines are never quoted.
+    func modeLine(lead: ComebackLead) -> String? {
+        guard lead == .balance else { return nil }
+        for r in updates {
+            for s in r.notes where s.title != Self.creatorGroup {
+                for i in s.items where !i.isPCOnly && i.spoiler != true {
+                    let text = i.text.lowercased()
+                    if text.contains("story mode") { return "\(r.displayName) lists a Story mode." }
+                    if text.contains("difficulty") { return "\(r.displayName) lists a new difficulty setting." }
+                }
+            }
+        }
+        return nil
     }
 
     /// The page's reason line under the stage. A bug break whose updates list no fixes says so (Iris), in the singular for one update.
@@ -174,7 +199,7 @@ nonisolated struct ComebackSummary: Hashable {
         if updates.count == 1, let r = updates.first {
             // bug-167: once a likely update is 30 days old, say what we know without PS5.
             if let s = r.staleLikely(now: now) {
-                if case .outOnPC = s { return "\(r.displayName) is out on PC" }
+                if case .outOnPC = s { return "\(r.displayName) is a PC update, not confirmed on PS5" }
                 return "\(r.displayName) was announced"
             }
             return likely == 1 ? "\(r.displayName) is likely on PS5" : "\(r.displayName) is out on PS5"
@@ -188,25 +213,26 @@ nonisolated struct ComebackSummary: Hashable {
     /// The groups in page order. Fixes lead only for a bug break; crash, freeze and save fixes come first in that case.
     func groups(lead: ComebackLead) -> [ComebackGroup] {
         let tail = finished ? "since you finished" : "since your break"
-        let fixes = ComebackGroup(heading: "Fixes \(tail)", countLine: Self.lists(fixedCount, "fix", "fixes"),
-                                  lines: Array((lead == .fixes ? Self.urgentFirst(fixLines) : fixLines).prefix(Self.shown)))
-        let new = ComebackGroup(heading: "New \(tail)", countLine: Self.lists(newCount, "new change", "new changes"),
-                                lines: Array(newLines.prefix(Self.shown)))
-        let balance = ComebackGroup(heading: "Balance \(tail)", countLine: Self.lists(balanceCount, "balance change", "balance changes"),
-                                    lines: Array(balanceLines.prefix(Self.shown)))
+        func group(_ heading: String, _ one: String, _ many: String, _ all: [ComebackLine]) -> ComebackGroup {
+            ComebackGroup(heading: heading, countLine: Self.lists(all.count, one, many), lines: Array(all.prefix(Self.shown)),
+                          more: max(0, all.count - Self.shown))
+        }
+        let fixes = group("Fixes \(tail)", "fix", "fixes", lead == .fixes ? Self.urgentFirst(fixLines) : fixLines)
+        let new = group("New \(tail)", "new change", "new changes", newLines)
+        let balance = group("Balance \(tail)", "balance change", "balance changes", balanceLines)
+        let fixesCountOnly = ComebackGroup(heading: fixes.heading, countLine: fixes.countLine, lines: [])
         switch lead {
-        case .balance where balanceCount > 0:
+        case .balance where !balanceLines.isEmpty:
             // Balance leads with its lines, New follows with its own, Fixed as a count line only.
-            return [balance] + (newCount > 0 ? [new] : [])
-                + (fixedCount > 0 ? [ComebackGroup(heading: fixes.heading, countLine: fixes.countLine, lines: [])] : [])
+            return [balance] + (!newLines.isEmpty ? [new] : []) + (!fixLines.isEmpty ? [fixesCountOnly] : [])
         case .fixes:
             // Fixes lead with their lines, then New with its own.
-            return (fixedCount > 0 ? [fixes] : []) + (newCount > 0 ? [new] : [])
+            return (!fixLines.isEmpty ? [fixes] : []) + (!newLines.isEmpty ? [new] : [])
         case .new, .balance:
             // New leads with its lines; Fixed follows as a count line only.
             var out: [ComebackGroup] = []
-            if newCount > 0 { out.append(new) }
-            if fixedCount > 0 { out.append(ComebackGroup(heading: fixes.heading, countLine: fixes.countLine, lines: [])) }
+            if !newLines.isEmpty { out.append(new) }
+            if !fixLines.isEmpty { out.append(fixesCountOnly) }
             return out
         }
     }
@@ -231,8 +257,7 @@ nonisolated struct ComebackSummary: Hashable {
     /// A line's caption: the update's name, then "likely on PS5" while that holds, or bug-167's "out on PC 14 Aug 2026" /
     /// "announced 14 Aug 2026" once it is 30 days old. Never a claim about the player's PS5.
     static func caption(_ r: Release, now: Date = .now) -> String {
-        // Only the first letter drops to lower case: "out on PC", never "out on pc".
-        if let s = r.staleLikely(now: now) { return "\(r.displayName), \(s.lead.prefix(1).lowercased() + s.lead.dropFirst()) \(dayMonthYear(s.day))" }
+        if let s = r.staleLikely(now: now) { return "\(r.displayName), \(s.lead) \(dayMonthYear(s.day))" }
         return r.isLikelyOnPS5 ? "\(r.displayName), likely on PS5" : r.displayName
     }
 

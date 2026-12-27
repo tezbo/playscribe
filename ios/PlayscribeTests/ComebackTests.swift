@@ -100,13 +100,13 @@ struct ComebackTests {
     @Test func aBugBreakLeadsTheCountWithFixesAndTheReasonLinesAreWorded() {
         let s = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"), now: Self.now)
         #expect(s.fixedCount == 2)
-        #expect(s.countLine(lead: .fixes) == "Lists 2 fixes since your break")
+        #expect(s.countLine(lead: .fixes) == "The \(s.updates.count) \(s.likely == 0 ? "PS5 updates" : "updates") since your break list 2 fixes.", "bug-229: a subject and how many updates")
         #expect(s.countLine(lead: .new) == s.stageLine, "only a bug break leads with fixes")
         let none = ComebackSummary(releases: [Self.releases[1]], since: Self.at("2026-12-01"), now: Self.now)
         #expect(none.fixedCount == 0 && none.countLine(lead: .fixes) == none.stageLine, "no fixes listed: the update count stays")
         let one = ComebackSummary(releases: [Self.rel("Solo", "2026-12-04", [NoteSection(title: "Fixes", items: [Self.item("Fixed a crash when opening the map on a new save file", "fixed")])])], since: Self.at("2026-12-01"), now: Self.now)
-        #expect(one.fixedCount == 1 && one.countLine(lead: .fixes) == "Lists 1 fix since your break", "singular")
-        #expect(one.countLine(lead: .fixes) != "Lists 1 fixes since your break")
+        #expect(one.fixedCount == 1 && one.countLine(lead: .fixes) == "Solo lists 1 fix.", "singular")
+        #expect(one.countLine(lead: .fixes) != "Solo lists 1 fixes.")
         #expect(BreakReason.bug.comebackLine == "You took a break because of a bug or crash.")
         #expect(BreakReason.waitingForContent.comebackLine == "You were waiting for new content.")
         #expect(BreakReason.drifted.comebackLine == nil, "drifted off: no line at all")
@@ -122,18 +122,31 @@ struct ComebackTests {
         let one = ComebackSummary(releases: [unsorted], since: Self.at("2026-12-01"), now: Self.now)
         #expect(one.fixedCount == 0 && one.unsortedCount == 7)
         #expect(one.reasonLine(reason, lead: .fixes) == reason + " This update lists 7 changes. The notes aren’t sorted, so a fix may be among them.")
-        #expect(one.countLine(lead: .fixes) == "Lists 7 changes since your break")
+        #expect(one.countLine(lead: .fixes) == "Hotfix lists 7 changes.")
         let two = ComebackSummary(releases: [unsorted, Self.releases[1]], since: Self.at("2026-12-01"), now: Self.now)
         #expect(two.reasonLine(reason, lead: .fixes)?.contains("no fixes") == false, "a pair with unsorted notes claims nothing about fixes")
         #expect(two.reasonLine(reason, lead: .fixes)?.contains("These updates list 8 changes. The notes aren’t sorted") == true)
         // Mixed: sorted fixes count, and the unsorted update says more may be among its changes.
         let sortedFix = Self.rel("Fix", "2026-12-05", [NoteSection(title: "Fixes", items: [Self.item("Fixed a crash when opening the map on a new save file", "fixed")])])
         let mixed = ComebackSummary(releases: [unsorted, sortedFix], since: Self.at("2026-12-01"), now: Self.now)
-        #expect(mixed.countLine(lead: .fixes) == "Lists 1 fix since your break")
+        #expect(mixed.countLine(lead: .fixes) == "The 2 PS5 updates since your break list 1 fix.")
         #expect(mixed.reasonLine(reason, lead: .fixes) == reason + " The notes for one update aren’t sorted, so more fixes may be among its 7 changes.")
         // The alert says the same, and "lists N fixes" only for sorted notes.
         #expect(ComebackAlertWords.body(label: "Dawnwalker Hotfix 1.2.1", ownFixed: 0, ownNew: 0, ownChanges: 7, hasNotes: true, count: 1,
                                         finished: false, reason: "bug") == "Dawnwalker Hotfix 1.2.1 lists 7 changes.")
+    }
+
+    /// bug-229 (Ezra): a stuck break's page names a Story mode or a difficulty setting when the notes plainly do, and says nothing otherwise.
+    @Test func aStuckBreakNamesAStoryModeOrDifficultyOnlyWhenTheNotesDo() {
+        let story = Self.rel("Update 1.1", "2026-12-04", [NoteSection(title: "New", items: [Self.item("Added a Story mode for players who want to focus on the tale", "new")])])
+        let diff = Self.rel("Update 1.2", "2026-12-05", [NoteSection(title: "New", items: [Self.item("Added a new difficulty option to the options menu for combat", "new")])])
+        let plain = Self.rel("Update 1.3", "2026-12-06", [NoteSection(title: "New", items: [Self.item("Added a new boss fight in the sunken temple", "new")])])
+        let hidden = Self.rel("Update 1.4", "2026-12-07", [NoteSection(title: "New", items: [Self.item("Added a Story mode in the secret ending", "new", spoiler: true)])])
+        func line(_ rs: [Release]) -> String? { ComebackSummary(releases: rs, since: Self.at("2026-12-01"), now: Self.now).modeLine(lead: .balance) }
+        #expect(line([story]) == "Update 1.1 lists a Story mode.")
+        #expect(line([diff]) == "Update 1.2 lists a new difficulty setting.")
+        #expect(line([plain, hidden]) == nil, "none named, and a spoiler line is never quoted")
+        #expect(ComebackSummary(releases: [story], since: Self.at("2026-12-01"), now: Self.now).modeLine(lead: .fixes) == nil, "only a stuck break")
     }
 
     /// bug-224: the pushed alert is the fourth place the count speaks (page count line, page reason line and the stage line are the
@@ -187,5 +200,25 @@ struct ComebackTests {
         #expect(s.reasonLine("You took a break because of a bug or crash.", lead: .fixes)?.contains("aren’t sorted, so more fixes may be among its 5 changes") == true)
         let only = ComebackSummary(releases: [rs[0]], since: Self.at("2026-12-01"), now: Self.now)
         #expect(only.reasonLine("x", lead: .fixes)?.contains("a fix may be among them") == true)
+    }
+
+    /// bug-233: the count under a heading is the lines the page can show, for every reason, and "and N more" names the rest.
+    @Test func theCountAndTheLinesComeFromOneSet() {
+        let fixes = (1...8).map { Self.item("Fixed the lighting problem number \($0) in the harbour", "fixed") }
+        let news = (1...3).map { Self.item("Added a brand new region number \($0) to explore", "new") }
+        let balance = (1...2).map { Self.item("Reduced the health of boss number \($0) by ten percent", "balance") }
+        let junk = [Self.item("Fixed a secret ending cutscene that spoils the finale", "fixed", spoiler: true),
+                    Self.item("Fixed it", "fixed")]
+        let rs = [Self.rel("Patch 2", "2026-12-10", [NoteSection(title: "All", items: fixes + news + balance + junk)])]
+        let s = ComebackSummary(releases: rs, since: Self.at("2026-12-01"), now: Self.now)
+        for lead in [ComebackLead.fixes, .new, .balance] {
+            for g in s.groups(lead: lead) where !g.lines.isEmpty {
+                let counted = Int(g.countLine.split(separator: " ").dropFirst().first ?? "") ?? -1
+                #expect(counted == g.lines.count + g.more, "\(g.heading): the lines counted are the lines shown plus the more")
+            }
+        }
+        let f = s.groups(lead: .fixes)[0]
+        #expect(f.countLine == "Lists 8 fixes" && f.lines.count == ComebackSummary.shown && f.more == 3, "spoiler and too-short lines are not counted")
+        #expect(s.groups(lead: .balance)[0].countLine == "Lists 2 balance changes" && s.groups(lead: .balance)[0].more == 0)
     }
 }

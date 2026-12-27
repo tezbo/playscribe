@@ -18,8 +18,8 @@ struct PCOnlyStoryTests {
     @Test("A PC-only row says what we hold, in the update page's words, and never a PS5 line or number")
     func rowSaysWhatWeHold() {
         let t = UpdateRowText(Self.pcOnly("Patch 7", "2026-11-02"))
-        #expect(t.lead == "Out on PC" && t.date == "2 Nov 2026" && t.status == nil)
-        #expect(t.spokenDate == "Out on PC 2 November 2026")
+        #expect(t.lead == "PC update" && t.date == "2 Nov 2026" && t.status == "Not confirmed on PS5")
+        #expect(t.spokenDate == "PC update, 2 November 2026, not confirmed on PS5")
         #expect(!Self.pcOnly("Patch 7", "2026-11-02").isPS5Listed)
     }
 
@@ -44,5 +44,11 @@ struct PCOnlyShelfTests {
         let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "pc217-\(UUID().uuidString).json"))
         // No game id has releases here: nothing to say.
         #expect(m.newestPCStory("no-such-game") == nil)
+    }
+
+    /// bug-234 (Iris): the tile's visible words stay short enough to wrap whole in the narrowest tile at AX5.
+    @Test func theTileWordsAreShort() {
+        #expect(AppModel.pcOnlyTileLine == "Seen on PC only" && AppModel.announcedTileLine == "Announced only")
+        #expect(AppModel.pcOnlyTileLine.count <= 16 && AppModel.announcedTileLine.count <= 16)
     }
 }
