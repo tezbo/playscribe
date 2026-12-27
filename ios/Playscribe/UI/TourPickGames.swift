@@ -276,9 +276,10 @@ struct TourPickGames: View {
         let tile = TourPickLayout.tileWidth(columns: n, width: width)
         let items = Array(repeating: GridItem(.fixed(tile), spacing: TourPickLayout.gap, alignment: .top), count: n)
         let head = header(), foot = footer()
-        return ScrollView {
+        return ScrollViewReader { proxy in
+        ScrollView {
           VStack(alignment: .leading, spacing: 12) {
-            head
+            head.id("pickTop")
             if shown.isEmpty {
                 Text(searching ? TourPickCopy.noMatch(query) : TourPickCopy.offline)
                     .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
@@ -304,6 +305,14 @@ struct TourPickGames: View {
                 LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom).frame(height: TourPickLayout.fade)
             }
         )
+        // bug-239 (Quinn, run 52079844869): the system scrolled the content up 18 pt to "reveal" the focused field, which cut the top of the
+        // box. While the field has focus the content is put back at the top once the keyboard has settled.
+        .task(id: searchFocused) {
+            guard searchFocused else { return }
+            try? await Task.sleep(for: .milliseconds(450))
+            if !Task.isCancelled { proxy.scrollTo("pickTop", anchor: .top) }
+        }
+        }
         .frame(width: width)
         .frame(maxHeight: .infinity)
     }
