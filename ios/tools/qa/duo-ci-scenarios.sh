@@ -1679,6 +1679,30 @@ foldtype|foldtype-a|foldtype-b) # Sam 26 Dec (search focus hold): fold and unfol
   snap foldtype A-0-closed-after-tap; fk A-0-closed-after-tap; ftloop A ;; esac
   case "$s" in foldtype|foldtype-b)
   launch -qaRoute add/picked/elden+ring; sleep 8; snap foldtype B-0-closed-start; fk B-0-closed-start; ftloop B ;; esac ;;
+tabkb|tabkb-*) # bug-247 follow-up (Sam): Library search and the tour's pick screen, AX5, field tapped (keyboard up) in Closed, then FOLD
+  # INTO Tabletop. Not touched by the bug-247 fix; this looks for the same stale-keyboard fault there. Evidence first: prints every
+  # control's frame, shoots before/after and after one swipe on the lower half, and fails only on what a player could not reach
+  # (field or control missing, or drawn off screen or above the fold band top, y < 400 of 951).
+  ks="lib:demo:librarySearchField:librarySearchField pick:tour/pick/selected:tourPickSearch:tourPickSearch,tourPickAdd,tourPickSkip"
+  case "$s" in tabkb-*) w=${s#tabkb-}; ks=$(for k in $ks; do case "$k" in "$w":*) echo "$k";; esac; done);; esac
+  for k in $ks; do
+    kn=${k%%:*}; r=${k#*:}; rt=${r%%:*}; r=${r#*:}; fld=${r%%:*}; ctl=${r#*:}
+    launch -qaRoute "$rt" -UIPreferredContentSizeCategoryName $AX5; sleep 10
+    sim-use tap "#$fld" --wait-timeout 8 --device "$UDID" >/dev/null 2>&1 || echo "tabkb $kn: no #$fld to tap"; sleep 4
+    snap tabkb "$kn-AX5-closed-kb"
+    echo "tabkb $kn closed kb: $(sim-use ui --device "$UDID" 2>/dev/null | grep -ciE 'keyboard|#shift|"space"') keyboard lines"
+    fold 90 portrait || continue; sleep 12; snap tabkb "$kn-AX5-tabletop"
+    ui=$(sim-use ui --device "$UDID" 2>/dev/null)
+    echo "tabkb $kn tabletop kb: $(echo "$ui" | grep -ciE 'keyboard|#shift|"space"') keyboard lines"
+    for c in $(echo "$ctl" | tr , ' '); do
+      cl=$(echo "$ui" | grep -E "#$c " | head -1)
+      fy=$(echo "$cl" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x' '   ' | awk '{split($1,a,","); printf "%d %d", a[2], a[2]+$3}')
+      echo "tabkb $kn tabletop $c: ${cl:-NONE}"
+      set -- $fy; { [ -n "${1:-}" ] && [ "$1" -ge 400 ] && [ "$2" -le 951 ]; } || FAILED="$FAILED tabkb-unreached:$kn-$c-y${1:-none}-${2:-none}"
+    done
+    sim-use swipe --from 300,800 --to 300,560 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap tabkb "$kn-AX5-tabletop-swiped"
+    echo "tabkb $kn swiped: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E "#$fld " | head -1)"
+  done ;;
 tabadd|tabadd-*) # bug-230 (#1125, Theo): Add with one game picked, keyboard up in Closed (0) or Open portrait (180), then FOLD INTO Tabletop (90 portrait): "Add 1 game" must be on screen in the lower half (minY >= 400 of 951). tabadd-<L|AX5>-<0|180> is one variant; tabadd is all four (a failed fold ends a scenario, so run them as separate names in one dispatch).
   vs="L:0 L:180 AX5:0 AX5:180"; case "$s" in tabadd-*) r=${s#tabadd-}; vs="${r%%-*}:${r#*-}";; esac
   for v in $vs; do
