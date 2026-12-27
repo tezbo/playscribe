@@ -1684,7 +1684,8 @@ tabkb|tabkb-*) # bug-247 follow-up (Sam): Library search and the tour's pick scr
   # control's frame, shoots before/after and after one swipe on the lower half, and fails only on what a player could not reach
   # (field or control missing, or drawn off screen or above the fold band top, y < 400 of 951).
   ks="lib:demo:librarySearchField:librarySearchField pick:tour/pick/selected:tourPickSearch:tourPickSearch,tourPickAdd,tourPickSkip"
-  case "$s" in tabkb-*) w=${s#tabkb-}; ks=$(for k in $ks; do case "$k" in "$w":*) echo "$k";; esac; done);; esac
+  # macOS bash 3.2: no case inside $( ) (run 52166957229); filter with a plain loop.
+  if [ "${s#tabkb-}" != "$s" ]; then w=${s#tabkb-}; kk=""; for k in $ks; do [ "${k%%:*}" = "$w" ] && kk="$kk $k"; done; ks=$kk; fi
   for k in $ks; do
     kn=${k%%:*}; r=${k#*:}; rt=${r%%:*}; r=${r#*:}; fld=${r%%:*}; ctl=${r#*:}
     launch -qaRoute "$rt" -UIPreferredContentSizeCategoryName $AX5; sleep 10
