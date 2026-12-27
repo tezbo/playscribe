@@ -242,6 +242,21 @@ PY
       echo "$ui" | grep -Eq '#playSummary |#addSearchField' && return 0
       sx=$(ab_sx "$ui")
       sim-use swipe --from "$((sx+40)),$((h*4/10))" --to "$((sx+40)),$((h*6/10))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done; }
+  ab_reach() { # step id: with a game picked (Add bar up), scroll until the chip sits whole above the bar, then tap it (Jun: the bar
+    # covered the stop dates). PASS only if it got clear of the bar; scrolls both ways.
+    local i ui h l x y w hh bt dir=up; for i in 1 2 3 4 5 6 7 8 9 10; do
+      ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2)
+      bt=$(echo "$ui" | grep -F '#addPicked' | head -1 | grep -o '([0-9.-]*,[0-9.-]* ' | tail -1 | cut -d, -f2 | tr -d ' ')
+      l=$(echo "$ui" | grep -F "#$2  (" | head -1); x=""; y=""
+      read -r x y w hh <<<"$(echo "$l" | grep -o '(-\{0,1\}[0-9.]*,-\{0,1\}[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+      if [ -n "${y:-}" ] && [ -n "${bt:-}" ] && python3 -c "import sys; sys.exit(0 if $y >= 100 and $y+$hh <= $bt-4 else 1)"; then
+        sim-use tap -x "$(python3 -c "print(int($x+$w/2))")" -y "$(python3 -c "print(int($y+$hh/2))")" --device "$UDID" >/dev/null 2>&1; sleep 2
+        snap addbreak "$1"; echo "addbreak $1: PASS $2 at y $y..$(python3 -c "print($y+$hh)") clear of the Add bar (top $bt) after $((i-1)) swipes"; return 0; fi
+      [ -n "${y:-}" ] && python3 -c "import sys; sys.exit(0 if $y < 100 else 1)" && dir=down
+      sx=$(ab_sx "$ui")
+      if [ $dir = up ]; then sim-use swipe --from "$((sx+40)),$((h*6/10))" --to "$((sx+40)),$((h*45/100))" --duration 0.6 --device "$UDID" >/dev/null 2>&1
+      else sim-use swipe --from "$((sx+40)),$((h*45/100))" --to "$((sx+40)),$((h*55/100))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; fi; sleep 1
+    done; snap addbreak "$1"; echo "addbreak $1: FAIL $2 never whole above the Add bar (bar top ${bt:-none}, chip ${y:-not listed})"; FAILED="$FAILED addbreak-reach:$1"; }
   ab_run() { # name size fold-angle orientation (fold after launch)
     launch -qaRoute add/type -UIPreferredContentSizeCategoryName $2; sleep 5
     if [ "$3" != 0 ] || [ "$4" != portrait ]; then fold "$3" "$4"; sleep 6; fi
@@ -253,6 +268,8 @@ PY
     ab_top; snap addbreak "$1-2-folded"; ab_check "$1-2-folded"
     ab_tap addRow; sleep 3
     snap addbreak "$1-3-folded-picked"; ab_check "$1-3-folded-picked"
+    # Unfolded (addorder): every stop date reachable above the Add bar with a game picked; the last one is the hardest.
+    if [ "${AB_NOFOLD:-}" = 1 ] && [ "$3" != 90 ]; then ab_reach "$1-3b-reach-last" "playchip-A year or more"; fi
     # Typing: the field leads with the keyboard up (bug-163 puts the questions aside while typing). Tabletop has no field.
     if [ "$3" != 90 ]; then
       ab_tap addSearchField; sleep 3; sim-use type "zelda" --device "$UDID" >/dev/null 2>&1; sleep 3
