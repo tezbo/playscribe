@@ -202,7 +202,8 @@ struct ComebackTests {
         #expect(only.reasonLine("x", lead: .fixes)?.contains("a fix may be among them") == true)
     }
 
-    /// bug-233: the count under a heading is the lines the page can show, for every reason, and "and N more" names the rest.
+    /// bug-233 and Jun's Leah (c689dd1a): the count under a heading counts the update's own items; the lines under it are the first of
+    /// them, and "and N more" names the rest, so count == lines + more for every reason, spoilers and short lines included.
     @Test func theCountAndTheLinesComeFromOneSet() {
         let fixes = (1...8).map { Self.item("Fixed the lighting problem number \($0) in the harbour", "fixed") }
         let news = (1...3).map { Self.item("Added a brand new region number \($0) to explore", "new") }
@@ -214,11 +215,32 @@ struct ComebackTests {
         for lead in [ComebackLead.fixes, .new, .balance] {
             for g in s.groups(lead: lead) where !g.lines.isEmpty {
                 let counted = Int(g.countLine.split(separator: " ").dropFirst().first ?? "") ?? -1
-                #expect(counted == g.lines.count + g.more, "\(g.heading): the lines counted are the lines shown plus the more")
+                #expect(counted == g.lines.count + g.more, "\(g.heading): the count is the lines shown plus the more")
             }
         }
         let f = s.groups(lead: .fixes)[0]
-        #expect(f.countLine == "Lists 8 fixes" && f.lines.count == ComebackSummary.shown && f.more == 3, "spoiler and too-short lines are not counted")
+        #expect(f.countLine == "Lists 10 fixes" && f.lines.count == ComebackSummary.shown && f.more == 5, "every fix item is counted; the rest is \"and 5 more\"")
+        #expect(s.countLine(lead: .fixes) == "Patch 2 lists 10 fixes.", "the top line counts the same set")
         #expect(s.groups(lead: .balance)[0].countLine == "Lists 2 balance changes" && s.groups(lead: .balance)[0].more == 0)
+    }
+
+    /// Jun's Leah, c689dd1a, Valhalla Update 1.8.0: "lists 161 changes", the update's count line and "Lists 9 new changes" disagreed
+    /// (the feed's line counted 3 items the app files as PC-only, and the group counted only the lines it quotes). One set now.
+    @Test func everyCountOnTheBreakPageAddsUp() {
+        func many(_ n: Int, _ cat: String, _ word: String) -> [NoteItem] { (1...n).map { Self.item("\(word) entry number \($0) in the notes", cat) } }
+        var pc = Self.item("Fixed the shadows on the docks at sunset on PC", "other"); pc.pcOnly = true
+        var r = Self.rel("Update 1.8.0", "2026-12-10", [NoteSection(title: "Changes", items:
+            many(20, "new", "Added thing") + many(15, "balance", "Tuned stat") + many(126, "other", "Adjusted value") + [pc, pc, pc])])
+        r.headline = "20 new things, 15 balance changes and 129 other changes"
+        let s = ComebackSummary(releases: [r], since: Self.at("2026-12-01"), now: Self.now)
+        #expect(s.changeCount == 161 && s.newCount == 20 && s.balanceCount == 15)
+        #expect(s.countLine(lead: .fixes) == "Update 1.8.0 lists 161 changes.")
+        #expect(s.brings(lead: .fixes).first?.headline == "20 new things, 15 balance changes and 126 other changes", "20 + 15 + 126 = 161")
+        let g = s.groups(lead: .fixes)
+        #expect(g.first { $0.heading.hasPrefix("New") }?.countLine == "Lists 20 new changes", "the group counts the same 20, not the lines it quotes")
+        #expect(g.first { $0.heading.hasPrefix("New") }?.more == 20 - ComebackSummary.shown)
+        // A subtitle that is not a count line is left alone.
+        r.headline = "Update 1.8.0: Ravensthorpe"
+        #expect(ComebackSummary(releases: [r], since: Self.at("2026-12-01"), now: Self.now).brings(lead: .fixes).first?.headline == "Update 1.8.0: Ravensthorpe")
     }
 }

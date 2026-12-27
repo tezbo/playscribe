@@ -943,6 +943,13 @@ final class AppModel {
         ps5Releases(gameID).first { $0.ps5State == .onPS5 && $0.staleLikely() == nil }
     }
 
+    /// The game's newest press-reported PS5 update (not a PS4 one) when it is newer than `latest`, the date its page leads with.
+    func newestReportedPS5(_ gameID: String, after latest: Release?) -> Release? {
+        guard let r = ps5Releases(gameID).first(where: { $0.ps5State == .reported && $0.ps4 != true && $0.staleLikely() == nil }) else { return nil }
+        guard let latest else { return r }
+        return r.ps5Date > latest.ps5Date ? r : nil
+    }
+
     func notifyLevel(_ gameID: String) -> NotifyLevel { data.notify[gameID]?.level ?? notifyDefault }
     var notifyDefault: NotifyLevel { data.notifyDefault ?? .all }
     func hasOwnNotify(_ gameID: String) -> Bool { data.notify[gameID] != nil }
@@ -964,15 +971,22 @@ final class AppModel {
         var addedAt: Date
         var unread: Int
         var latest: Release?
+        /// Marcus, c689dd1a: a press-reported PS5 update newer than `latest` (Gran Turismo 7's August update): the page leads with it,
+        /// so the tile and the sort read it too, as "Reported on PS5 <date>". Never unread, never an alert, never the hero.
+        var reported: Release?
         var id: String { game.id }
-        var updatedKey: UpdatedKey { UpdatedKey(latest: latest?.ps5Date, releaseDate: game.releaseDate?.isoDay, name: game.name) }
+        var updatedKey: UpdatedKey {
+            UpdatedKey(latest: [latest?.ps5Date, reported?.ps5Date].compactMap { $0 }.max(), releaseDate: game.releaseDate?.isoDay, name: game.name)
+        }
     }
 
     var libraryRows: [LibraryRow] {
         let all = games
         return data.collection.compactMap { c in
             guard let g = all[c.gameID] else { return nil }
-            return LibraryRow(game: g, status: c.status, addedAt: c.addedAt, unread: unreadCount(c.gameID), latest: latestOnPS5(c.gameID))
+            let latest = latestOnPS5(c.gameID)
+            return LibraryRow(game: g, status: c.status, addedAt: c.addedAt, unread: unreadCount(c.gameID), latest: latest,
+                              reported: newestReportedPS5(c.gameID, after: latest))
         }
     }
 
