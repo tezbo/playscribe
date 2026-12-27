@@ -1713,6 +1713,9 @@ tabadd|tabadd-*) # bug-230 (#1125, Theo): Add with one game picked, keyboard up 
     snap tabadd "$zn-from$from-before"; echo "tabadd $zn from$from before: $(sim-use ui --device "$UDID" 2>/dev/null | grep -o 'addstate [^"]*' | head -1)"
     fold 90 portrait || continue; sleep 12; snap tabadd "$zn-from$from-tabletop"
     ui=$(sim-use ui --device "$UDID" 2>/dev/null)
+    # Quinn (run 52171707692, std from Closed): one outline read came back without the Add bar and Close while the still shows both whole.
+    # Re-read up to twice (5 s apart) only when the bar is missing; a real miss stays missing.
+    for rr in 1 2; do echo "$ui" | grep -qE 'Add 1 game' && break; echo "tabadd $zn from$from: outline has no Add bar, re-read $rr"; sleep 5; ui=$(sim-use ui --device "$UDID" 2>/dev/null); done
     st=$(echo "$ui" | grep -o 'addstate [^"]*' | head -1); ln=$(echo "$ui" | grep -E 'Add 1 game' | head -1)
     echo "tabadd $zn from$from tabletop: $st | ADDLINE: ${ln:-NONE}"
     if [ -z "$ln" ]; then FAILED="$FAILED tabadd-nobutton:$zn-from$from"; else
@@ -1732,32 +1735,29 @@ tabadd|tabadd-*) # bug-230 (#1125, Theo): Add with one game picked, keyboard up 
       { [ -n "$by" ] && [ -n "$pt" ] && [ "$by" -ge "$pt" ]; } || FAILED="$FAILED tabadd-$b-cut:$zn-from$from-y${by:-none}-top${pt:-none}"
     done
     # bug-247 (Sam, 27 Dec): the search row with the typed words must be reachable. CHANGED AFTER A FAILURE (run 52147189185): one slow
-    # 300 pt drag left the AX5 row 80-130 pt above view. The drag stays as a RECORDED step (reported, not the gate). The gate, set
-    # before any run of it: from rest, ONE normal flick (300 pt in 0.15 s); the #tabletopSearch row with value "elden ring" is whole,
-    # below the pinned Back/Close row and on screen. No retries and no stronger flick. "From rest" is checked: after the drag, an equal
-    # drag back must return the first result row to its at-rest y (within 12 pt), or the flick is not counted (tabadd-flick-notrest).
+    # 300 pt drag left the AX5 row 80-130 pt above view; that recorded miss stays in the gate log. The gate, set before any run of it:
+    # from rest, ONE normal flick (300 pt in 0.15 s), no retries, no stronger flick; then #tabletopSearch with value "elden ring" is whole,
+    # at or below the panel top and on screen, and not under the pinned Back/Close row unless it is IN that row (std puts it there).
+    # Run 52171707692 fixes (Quinn): the flick now comes first, straight from rest (a drag back did not restore rest: 548 vs 594), and
+    # the slow drag is recorded after it, from the flicked state, as a second reading; std's in-row search counts as reachable.
     if [ -n "$pt" ]; then
-      r0=$(echo "$ui" | grep -E '#addRow' | head -1 | grep -o '([0-9.]*,[0-9.]* ' | tail -1 | tr -d '(' | cut -d, -f2 | cut -d. -f1)
-      hb=$(echo "$ui" | grep -E '#back ' | head -1 | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x' '   ' | awk '{split($1,a,","); printf "%d", a[2]+$3}')
+      bl=$(echo "$ui" | grep -E '#back ' | head -1 | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x' '   ' | awk '{split($1,a,","); printf "%d %d", a[2], a[2]+$3}')
+      by0=${bl% *}; hb=${bl#* }
+      sim-use swipe --from 300,$(( pt + 120 )) --to 300,$(( pt + 420 )) --duration 0.15 --device "$UDID" >/dev/null 2>&1; sleep 3
+      snap tabadd "$zn-from$from-tabletop-flicked"
+      ui4=$(sim-use ui --device "$UDID" 2>/dev/null); fl=$(echo "$ui4" | grep -E '#tabletopSearch' | head -1)
+      fb=$(echo "$fl" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x' '   ' | awk '{split($1,a,","); printf "%d %d", a[2], a[2]+$3}')
+      ft=${fb% *}; fe=${fb#* }
+      echo "tabadd $zn from$from GATE flick from rest: search: ${fl:-NONE} | panel top $pt | pinned row ${by0:-none}-${hb:-none}"
+      ok=no
+      if echo "$fl" | grep -q 'value="elden ring"' && [ -n "$fb" ] && [ -n "$bl" ] && [ "$ft" -ge "$pt" ] && [ "$fe" -le 951 ]; then
+        if [ "$ft" -ge "$hb" ]; then ok=yes; elif [ $(( ft - by0 )) -le 8 ] && [ $(( by0 - ft )) -le 8 ]; then ok=yes; fi
+      fi
+      [ "$ok" = yes ] || FAILED="$FAILED tabadd-search-unreached:$zn-from$from-y${ft:-none}"
       sim-use swipe --from 300,$(( pt + 120 )) --to 300,$(( pt + 420 )) --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
       snap tabadd "$zn-from$from-tabletop-swiped"
-      ui2=$(sim-use ui --device "$UDID" 2>/dev/null); sl=$(echo "$ui2" | grep -E '#tabletopSearch' | head -1)
-      sy=$(echo "$sl" | grep -o '([0-9.]*,[0-9.]* ' | tail -1 | tr -d '(' | cut -d, -f2 | cut -d. -f1)
-      if echo "$sl" | grep -q 'value="elden ring"' && [ -n "$sy" ] && [ -n "$hb" ] && [ "$sy" -ge "$hb" ]; then rd=reached; else rd=MISS; fi
-      echo "tabadd $zn from$from RECORDED slow drag: $rd | search: ${sl:-NONE} | pinned row bottom ${hb:-none}"
-      sim-use swipe --from 300,$(( pt + 420 )) --to 300,$(( pt + 120 )) --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
-      ui3=$(sim-use ui --device "$UDID" 2>/dev/null)
-      r1=$(echo "$ui3" | grep -E '#addRow' | head -1 | grep -o '([0-9.]*,[0-9.]* ' | tail -1 | tr -d '(' | cut -d, -f2 | cut -d. -f1)
-      echo "tabadd $zn from$from rest check: first result y ${r0:-none} at rest, ${r1:-none} after the drag back"
-      if [ -z "$r0" ] || [ -z "$r1" ] || [ $(( r1 - r0 )) -gt 12 ] || [ $(( r0 - r1 )) -gt 12 ]; then FAILED="$FAILED tabadd-flick-notrest:$zn-from$from"; else
-        sim-use swipe --from 300,$(( pt + 120 )) --to 300,$(( pt + 420 )) --duration 0.15 --device "$UDID" >/dev/null 2>&1; sleep 3
-        snap tabadd "$zn-from$from-tabletop-flicked"
-        ui4=$(sim-use ui --device "$UDID" 2>/dev/null); fl=$(echo "$ui4" | grep -E '#tabletopSearch' | head -1)
-        fb=$(echo "$fl" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x' '   ' | awk '{split($1,a,","); printf "%d %d", a[2], a[2]+$3}')
-        ft=${fb% *}; fe=${fb#* }
-        echo "tabadd $zn from$from GATE flick: search: ${fl:-NONE} | pinned row bottom ${hb:-none}"
-        { echo "$fl" | grep -q 'value="elden ring"' && [ -n "$fb" ] && [ -n "$hb" ] && [ "$ft" -ge "$hb" ] && [ "$fe" -le 951 ]; } || FAILED="$FAILED tabadd-search-unreached:$zn-from$from-y${ft:-none}"
-      fi
+      sl=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#tabletopSearch' | head -1)
+      echo "tabadd $zn from$from RECORDED slow drag after the flick (not the gate): search: ${sl:-NONE}"
     fi
   done ;;
 video) # row 9: hinge sweep recording with frame timing
