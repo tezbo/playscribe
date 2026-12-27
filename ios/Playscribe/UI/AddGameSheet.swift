@@ -459,7 +459,7 @@ struct AddGameSheet: View {
                                 .pickerStyle(.menu)
                                 .fixedSize()
                                 .frame(minHeight: 44)
-                                TabletopSearchButton(letter: letter, prompt: "Search PS5 games", hintShown: $hintShown)
+                                TabletopSearchButton(letter: letter, prompt: "Search PS5 games", typed: query, hintShown: $hintShown)
                                 if tabletopTypeIt && !axTabletop {
                                     Button { dismiss() } label: {
                                         Image(systemName: "xmark").font(PlayscribeFont.headline)
