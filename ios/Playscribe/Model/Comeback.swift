@@ -74,7 +74,10 @@ nonisolated struct ComebackSummary: Hashable {
     /// For a bug break, crash, freeze and save changes come first inside each update's list (Iris).
     func brings(lead: ComebackLead) -> [ComebackBrings] {
         Array(updates.lazy.compactMap { (r: Release) -> ComebackBrings? in
-            let head = r.ps5Headline.flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 }
+            var head = r.ps5Headline.flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 }
+            // The feed's count line ("20 new things, 15 balance changes and 129 other changes") counts items the app files as PC-only, so
+            // it would not add up with the rest of this page. Say the page's own counts instead (Jun's Leah, c689dd1a).
+            if let h = head, Self.isCountLine(h) { head = Self.countHeadline(r) }
             let headKey = head.map(FeedLine.key)
             var rest = r.ps5KeyChanges.filter { FeedLine.key($0) != headKey }
             if lead == .fixes { rest = Self.urgentFirst(rest.map { ComebackLine(text: $0, releaseID: r.id, caption: "") }).map(\.text) }
@@ -83,6 +86,29 @@ nonisolated struct ComebackSummary: Hashable {
             return ComebackBrings(releaseID: r.id, title: r.displayName, headline: head, changes: changes, caption: Self.caption(r, now: now),
                                   note: PS5StatusLines.unconfirmedNote(r, now: now))
         }.prefix(3))
+    }
+
+    /// The feed's count headline: digits first, then a kind word, nothing else (backend/src/digest.ts countLine).
+    static func isCountLine(_ s: String) -> Bool {
+        s.range(of: #"^\d+ (new things?|balance changes?|fix(es)?|other changes?|changes?)( |,|$)"#, options: .regularExpression) != nil
+            && s.range(of: #"^[\d ,a-z]+$"#, options: .regularExpression) != nil
+    }
+
+    /// One update's own count line, over the same items as `changeCount`, in the feed's words and order: new things, balance changes,
+    /// fixes, other changes; "changes" when other is the only kind. nil with no counted items.
+    static func countHeadline(_ r: Release) -> String? {
+        var n = ["new": 0, "balance": 0, "fixed": 0, "other": 0]
+        for s in r.notes { for i in s.items where !i.isPCOnly { n[["new", "balance", "fixed"].contains(i.category ?? "") ? i.category! : "other", default: 0] += 1 } }
+        let kinds: [(String, String, String)] = [("new", "new thing", "new things"), ("balance", "balance change", "balance changes"),
+                                                  ("fixed", "fix", "fixes"), ("other", "other change", "other changes")]
+        let present = kinds.filter { (n[$0.0] ?? 0) > 0 }
+        guard !present.isEmpty else { return nil }
+        let parts = present.map { k -> String in
+            let c = n[k.0] ?? 0
+            let word = present.count == 1 && k.0 == "other" ? (c == 1 ? "change" : "changes") : (c == 1 ? k.1 : k.2)
+            return "\(c) \(word)"
+        }
+        return parts.count == 1 ? parts[0] : parts.dropLast().joined(separator: ", ") + " and " + parts[parts.count - 1]
     }
 
     /// A finished game gets the page only when an update adds something (Nadia, 15 Dec).
@@ -94,10 +120,11 @@ nonisolated struct ComebackSummary: Hashable {
     /// fixes" (bug-224). Any other break, or nothing of that kind listed, keeps the update count.
     func countLine(lead: ComebackLead) -> String {
         let counted: (Int, String, String)?
-        // bug-233: the count is of the lines the page can show (spoiler, creator, too short or too long, greeting and repeated lines
-        // are not), so the lines under it are the lines counted.
-        if lead == .balance, balanceLines.count > 0 { counted = (balanceLines.count, "balance change", "balance changes") }
-        else if lead == .fixes, fixLines.count > 0 { counted = (fixLines.count, "fix", "fixes") }
+        // Jun's Leah, c689dd1a: one set of counts for the whole page. Every count is over the update's non-PC-only items (the same set
+        // as `changeCount`), so "lists 161 changes", "20 new things, 15 balance changes and 126 other changes" and "Lists 20 new changes"
+        // add up; the lines under a count are the first of those, with "and N more" naming the rest (bug-233).
+        if lead == .balance, balanceCount > 0 { counted = (balanceCount, "balance change", "balance changes") }
+        else if lead == .fixes, fixedCount > 0 { counted = (fixedCount, "fix", "fixes") }
         else if lead == .fixes, unsortedCount > 0 { counted = (changeCount, "change", "changes") }
         else { counted = nil }
         guard let (n, one, many) = counted else { return stageLine }
@@ -213,26 +240,26 @@ nonisolated struct ComebackSummary: Hashable {
     /// The groups in page order. Fixes lead only for a bug break; crash, freeze and save fixes come first in that case.
     func groups(lead: ComebackLead) -> [ComebackGroup] {
         let tail = finished ? "since you finished" : "since your break"
-        func group(_ heading: String, _ one: String, _ many: String, _ all: [ComebackLine]) -> ComebackGroup {
-            ComebackGroup(heading: heading, countLine: Self.lists(all.count, one, many), lines: Array(all.prefix(Self.shown)),
-                          more: max(0, all.count - Self.shown))
+        func group(_ heading: String, _ one: String, _ many: String, _ count: Int, _ all: [ComebackLine]) -> ComebackGroup {
+            ComebackGroup(heading: heading, countLine: Self.lists(count, one, many), lines: Array(all.prefix(Self.shown)),
+                          more: max(0, count - min(all.count, Self.shown)))
         }
-        let fixes = group("Fixes \(tail)", "fix", "fixes", lead == .fixes ? Self.urgentFirst(fixLines) : fixLines)
-        let new = group("New \(tail)", "new change", "new changes", newLines)
-        let balance = group("Balance \(tail)", "balance change", "balance changes", balanceLines)
+        let fixes = group("Fixes \(tail)", "fix", "fixes", fixedCount, lead == .fixes ? Self.urgentFirst(fixLines) : fixLines)
+        let new = group("New \(tail)", "new change", "new changes", newCount, newLines)
+        let balance = group("Balance \(tail)", "balance change", "balance changes", balanceCount, balanceLines)
         let fixesCountOnly = ComebackGroup(heading: fixes.heading, countLine: fixes.countLine, lines: [])
         switch lead {
-        case .balance where !balanceLines.isEmpty:
+        case .balance where balanceCount > 0:
             // Balance leads with its lines, New follows with its own, Fixed as a count line only.
-            return [balance] + (!newLines.isEmpty ? [new] : []) + (!fixLines.isEmpty ? [fixesCountOnly] : [])
+            return [balance] + (newCount > 0 ? [new] : []) + (fixedCount > 0 ? [fixesCountOnly] : [])
         case .fixes:
             // Fixes lead with their lines, then New with its own.
-            return (!fixLines.isEmpty ? [fixes] : []) + (!newLines.isEmpty ? [new] : [])
+            return (fixedCount > 0 ? [fixes] : []) + (newCount > 0 ? [new] : [])
         case .new, .balance:
             // New leads with its lines; Fixed follows as a count line only.
             var out: [ComebackGroup] = []
-            if !newLines.isEmpty { out.append(new) }
-            if !fixLines.isEmpty { out.append(fixesCountOnly) }
+            if newCount > 0 { out.append(new) }
+            if fixedCount > 0 { out.append(fixesCountOnly) }
             return out
         }
     }
