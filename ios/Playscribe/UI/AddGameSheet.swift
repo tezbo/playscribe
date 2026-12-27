@@ -250,6 +250,22 @@ struct AddGameSheet: View {
                 // sat on a row's second line. Tabletop keeps the keyboard toolbar's button (#810): its lower half has no room for a 72 pt bar.
                 if !picked.isEmpty && !custom && (keyboardHeight == 0 || duo.pose != .tabletop) { addPickedBar }
             }
+            // bug-246 (Quinn, tabadd x3 on 0d7678d): after a fold from Closed with the keyboard up, the system can keep a keyboard frame,
+            // and this NavigationStack applies it to its own content: the bar above sat 272 pt up the panel (y 622) though the panel
+            // itself ignores the keyboard (LowerHalfPanel), because that modifier does not reach inside the hosted stack. Tabletop has
+            // no text field (#973), so its content ignores the keyboard here too, outside the bottom insets so they read no keyboard.
+            // Not the custom-game form, whose fields still need lifting above a real keyboard (Max).
+            .ignoresSafeArea(.keyboard, edges: duo.pose == .tabletop && !custom ? .bottom : [])
+            // bug-246 diagnostic (internal QA routes only): the bottom inset this stack's content gets, and the system keyboard height.
+            .background {
+                if ProcessInfo.processInfo.arguments.contains("-qaRoute") {
+                    GeometryReader { p in
+                        Color.clear.frame(width: 1, height: 1)
+                            .accessibilityElement()
+                            .accessibilityLabel("addinset b=\(Int(p.safeAreaInsets.bottom)) sys=\(Int(KeyboardState.keyboardHeight))")
+                    }
+                }
+            }
         }
         // Trailing placement on the inner display keeps the sheet's bar vertical and in the
         // lower-trailing region when folded; the outer display uses the system default.
