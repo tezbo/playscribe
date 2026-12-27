@@ -1681,11 +1681,10 @@ foldtype|foldtype-a|foldtype-b) # Sam 26 Dec (search focus hold): fold and unfol
   launch -qaRoute add/picked/elden+ring; sleep 8; snap foldtype B-0-closed-start; fk B-0-closed-start; ftloop B ;; esac ;;
 pickkb|pickkb-*) # Max #1131: intro pick screen with the keyboard really up: tap the search box, shoot, print frames. pickkb-<pose>-<std|ax5>-<empty|selected> is one run (pose: closed closedl book tabletop open openl); several poses at once: pickkb with PICKKB_POSES etc is NOT supported, dispatch one name per variant (space list in scenarios works).
   pz=closed; sz=ax5; rt=empty; case "$s" in pickkb-*) IFS=- read -r _ pz sz rt <<<"$s";; esac
-  [ "$sz" = std ] && za=UICTContentSizeCategoryL || za=$AX5
+  case $sz in std) za=UICTContentSizeCategoryL;; ax3) za=UICTContentSizeCategoryAccessibilityL;; *) za=$AX5;; esac
   launch -qaRoute tour/pick/$rt -UIPreferredContentSizeCategoryName $za; sleep 8
   case $pz in closed) :;; closedl) fold 0 landscape-left || continue;; book) fold 120 landscape-left || continue;; tabletop) fold 90 portrait || continue;; open) fold 180 portrait || continue;; openl) fold 180 landscape-left || continue;; esac
   sleep 8; snap pickkb "$pz-$sz-$rt-1-before"
-  if [ "$pz" = closedl ]; then for _i in 1 2; do sim-use swipe --from 130,330 --to 130,120 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; done; snap pickkb "$pz-$sz-$rt-1b-scrolled"; fi
   sim-use tap "#tourPickSearch" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 6; snap pickkb "$pz-$sz-$rt-2-keyboard"
   echo "pickkb $pz $sz $rt: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'tourPickSearch|tourPickAdd|tourPickSkip|tile-' | cut -c1-110 | head -8 | tr '\n' '|')" ;;
 tourseq) # Max #1131: Closed std, pick two games, tap Add, then stills at 6, 10 and 15 s: the first-update tip and Got it, never under an Added toast, the pose prompt only after the tip. Also prints the outline's toast/tip/prompt words at each time.
