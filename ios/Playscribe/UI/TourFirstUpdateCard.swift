@@ -6,6 +6,13 @@ import SwiftUI
 enum TourFirstUpdateCopy {
     /// bug-240 (Marcus): the tip says "PS5" only of an update that is live and official on PS5. A likely or reported one is "the newest update", so
     /// the tip never says more than the status block above it ("Likely on PS5. Not confirmed by the publisher.").
+    /// The tip says "PS5" only where the status block under it says "Out on PS5": the one rule the cover, page and rows read
+    /// (`PS5StatusLines.liveWords`). A live row the publisher has not confirmed ("Likely on PS5"), or a stale one, gets the plain words.
+    /// bug-240, second fix: the first version tested `ps5State == .onPS5` alone, which holds for likely rows too.
+    static func sayPS5(_ r: Release?, now: Date = .now) -> Bool {
+        guard let r, r.ps5State == .onPS5 else { return false }
+        return PS5StatusLines.liveWords(r, now: now) == PS5StatusLines.outWords
+    }
     static func title(onPS5: Bool) -> String { onPS5 ? "This is the newest PS5 update." : "This is the newest update." }
     static func tabletopLine(onPS5: Bool) -> String { onPS5 ? tabletopLine : "The newest update is above. What changed is below." }
     static func announcement(onPS5: Bool) -> String { onPS5 ? announcement : "Tour. This is the newest update. What changed is below." }
@@ -46,7 +53,7 @@ struct TourFirstUpdateCard: View {
 
     /// Live and official on PS5, as the status block says it (bug-240).
     private var onPS5: Bool {
-        model.nav.gameID.flatMap { model.release($0, releaseID) }?.ps5State == .onPS5
+        TourFirstUpdateCopy.sayPS5(model.nav.gameID.flatMap { model.release($0, releaseID) })
     }
 
     private var card: some View {
