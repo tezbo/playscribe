@@ -98,7 +98,9 @@ extension AppModel {
     /// Whether an added game needs its history fetched now: the feed follows it, but none is held yet (bug-093: a tracked game
     /// added from search showed "No patch notes yet" on the hero until the next refresh, while its page already had notes).
     func needsHistoryLoad(_ game: CatalogGame) -> Bool {
-        guard gameReleases[game.id] == nil, ps5Releases(game.id).isEmpty else { return false }
+        // Jun's Leah, c689dd1a: only the feed's history counts as held. Bundled releases (Dawnwalker's Update 1.1) are a starting point, not
+        // the newest update, so a bundled game added from search used to skip this and led its cover with a stale update until a restart.
+        guard gameReleases[game.id] == nil else { return false }
         if feedTracksGame(game.id) { return true }
         // bug-199 (Jun, beta 6): a game the feed lists with no notes source (Gran Turismo 7, Astro Bot) can still hold PS5 rows the press
         // reports. feedTracksGame reads "no" until such a history is held, so its history was never fetched on add and the tile, deck card

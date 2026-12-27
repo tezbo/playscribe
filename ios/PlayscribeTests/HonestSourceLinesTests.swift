@@ -171,4 +171,15 @@ struct HonestSourceLinesTests {
         #expect(TileCaption.captionSizes(.large) == [.large])
         #expect(TileCaption.captionSizes(.xxxLarge) == [.xxxLarge])
     }
+
+    @Test("Jun's Leah, c689dd1a: a game with bundled releases and no feed history is fetched on add, so its cover never leads with a stale update")
+    func bundledGameLoadsHistoryOnAdd() throws {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "leah-\(UUID().uuidString).json"))
+        let g = try #require(m.fixtures.games.first { $0.id == "dawnwalker" })
+        m.feedIndexGames = [.init(id: "dawnwalker", igdbId: g.igdbID ?? 0, name: g.name, patchSource: true)]
+        #expect(!m.ps5Releases("dawnwalker").isEmpty, "the bundled Update 1.1 is held")
+        #expect(m.needsHistoryLoad(g))
+        m.gameReleases["dawnwalker"] = []
+        #expect(!m.needsHistoryLoad(g), "once the feed's history is held it is not fetched again")
+    }
 }
