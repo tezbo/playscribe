@@ -1687,6 +1687,11 @@ pickkb|pickkb-*) # Max #1131: intro pick screen with the keyboard really up: tap
   sleep 8; snap pickkb "$pz-$sz-$rt-1-before"
   sim-use tap "#tourPickSearch" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 6; snap pickkb "$pz-$sz-$rt-2-keyboard"
   echo "pickkb $pz $sz $rt: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'tourPickSearch|tourPickAdd|tourPickSkip|tile-' | cut -c1-110 | head -8 | tr '\n' '|')" ;;
+tourseq) # Max #1131: Closed std, pick two games, tap Add, then stills at 6, 10 and 15 s: the first-update tip and Got it, never under an Added toast, the pose prompt only after the tip. Also prints the outline's toast/tip/prompt words at each time.
+  launch -qaRoute tour/pick/selected -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 8; snap tourseq 0-pick
+  sim-use tap "#tourPickAdd" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; t0=$(date +%s)
+  for t in 6 10 15; do now=$(( $(date +%s) - t0 )); [ "$now" -lt "$t" ] && sleep $(( t - now )); snap tourseq "$t-s"
+    echo "tourseq $t s: $(sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'Added|tourTipGotIt|poseTip|Got it|Undo' | cut -c1-100 | head -6 | tr '\n' '|')"; done ;;
 tabadd|tabadd-*) # bug-230 (#1125, Theo): Add with one game picked, keyboard up in Closed (0) or Open portrait (180), then FOLD INTO Tabletop (90 portrait): "Add 1 game" must be on screen in the lower half (minY >= 400 of 951). tabadd-<L|AX5>-<0|180> is one variant; tabadd is all four (a failed fold ends a scenario, so run them as separate names in one dispatch).
   vs="L:0 L:180 AX5:0 AX5:180"; case "$s" in tabadd-*) r=${s#tabadd-}; vs="${r%%-*}:${r#*-}";; esac
   for v in $vs; do
