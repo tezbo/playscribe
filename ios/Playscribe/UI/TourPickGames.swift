@@ -77,6 +77,12 @@ struct TourPickGames: View {
         ZStack {
             PlayscribeRole.surface.ignoresSafeArea().contentShape(Rectangle())
             content
+            #if INTERNAL
+            // Diagnostic (blind-fix-limit, bug-239 second push): what the layout was given while the keyboard is up, in the outline.
+            Color.clear.frame(width: 1, height: 1).accessibilityElement()
+                .accessibilityLabel("pickstate typing=\(typing ? 1 : 0) size=\(Int(duo.size.width))x\(Int(duo.size.height)) safeT=\(Int(safe.top)) safeB=\(Int(safe.bottom)) sys=\(Int(KeyboardState.keyboardHeight)) picked=\(picked.count)")
+                .accessibilityIdentifier("tourPickState").allowsHitTesting(false)
+            #endif
         }
         .frame(width: duo.size.width, height: duo.size.height)
         .accessibilityElement(children: .contain)
@@ -126,8 +132,13 @@ struct TourPickGames: View {
         }
         .frame(width: width)
         .padding(.top, safe.top + TourPickLayout.margin)
-        .padding(.bottom, max(safe.bottom, TourPickLayout.margin))
+        .padding(.bottom, bottomInset)
     }
+
+    /// bug-239 (Quinn, run 52085567007 stills): with the keyboard up the container is already the space above it, and its bottom safe-area
+    /// inset is the keyboard's height as well. Padding by that inset took the keyboard off twice, so the grid's viewport shrank to the height
+    /// of the search box (box clipped, no tile, Add squeezed up to y 53). While the field has focus the bottom padding is the margin alone.
+    private var bottomInset: CGFloat { typing ? TourPickLayout.margin : max(safe.bottom, TourPickLayout.margin) }
 
     /// Closed landscape: title, line and search lead (40%), the grid trails with the button bar under it, clear of the rail side.
     private var landscapeLayout: some View {
@@ -145,7 +156,7 @@ struct TourPickGames: View {
             VStack(alignment: .leading, spacing: 12) { grid(width: gridW); buttonBar.dynamicTypeSize(...DynamicTypeSize.accessibility2) }.frame(width: gridW)
         }
         .padding(.leading, safe.leading + m).padding(.trailing, safe.trailing + m)
-        .padding(.top, max(safe.top, m)).padding(.bottom, max(safe.bottom, m))
+        .padding(.top, max(safe.top, m)).padding(.bottom, typing ? m : max(safe.bottom, m))
     }
 
     /// Book: the left page holds title, line, search and the button bar; the right page holds the grid. Nothing in the hinge band.
@@ -160,7 +171,7 @@ struct TourPickGames: View {
             Color.clear.frame(width: hingeW)
             grid(width: rightW - 2 * m).padding(m).frame(width: rightW)
         }
-        .padding(.top, safe.top).padding(.bottom, max(safe.bottom, 0))
+        .padding(.top, safe.top).padding(.bottom, typing ? 0 : max(safe.bottom, 0))
     }
 
     /// Tabletop: the upper half is a view-only stage (title, line and three slots the first picks fill, s-tour-b-01b); search, grid and
@@ -191,7 +202,7 @@ struct TourPickGames: View {
                 }
                 buttonBar.dynamicTypeSize(...DynamicTypeSize.accessibility2)
             }
-            .padding(.horizontal, m).padding(.top, m).padding(.bottom, max(safe.bottom, m))
+            .padding(.horizontal, m).padding(.top, m).padding(.bottom, typing ? m : max(safe.bottom, m))
         }
     }
 
