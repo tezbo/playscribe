@@ -12,7 +12,40 @@ enum FeedClient {
         var releases: [Release]
     }
 
+    /// `checked.json`: `{ "version": 1, "checkedAt": "<ISO UTC>" }`, moved by every feed run that really read its sources (docs/api.md).
+    nonisolated struct Checked: Decodable { var version: Int?; var checkedAt: Date }
+
     static var baseURL: URL? { PushRegistrar.baseURL }
+
+    static var checkedCacheURL: URL { URL.applicationSupportDirectory.appending(path: "feed-checked.json") }
+
+    /// The time "Checked" shows: the feed's `checkedAt` when it has one that is not older than the data's `updatedAt`, else `updatedAt`
+    /// (file missing, undecodable, or older: bug-238).
+    nonisolated static func effectiveChecked(updatedAt: Date, checkedAt: Date?) -> Date {
+        guard let checkedAt, checkedAt >= updatedAt else { return updatedAt }
+        return checkedAt
+    }
+
+    nonisolated static func decodeChecked(_ raw: Data) -> Date? {
+        try? JSONCoding.decoder.decode(Checked.self, from: raw).checkedAt
+    }
+
+    /// The cached latest.json's check time, with the cached `checkedAt` applied.
+    static func loadCachedChecked() -> Date? {
+        guard let latest = loadCache() else { return nil }
+        let at = (try? Data(contentsOf: checkedCacheURL)).flatMap(decodeChecked)
+        return effectiveChecked(updatedAt: latest.updatedAt, checkedAt: at)
+    }
+
+    /// Off the main actor. Nil on any failure: the caller falls back to `updatedAt`.
+    @concurrent static func fetchChecked(baseURL: URL?) async -> (Date, Data)? {
+        guard let url = baseURL?.appending(path: "checked.json") else { return nil }
+        var request = URLRequest(url: url)
+        request.cachePolicy = .reloadRevalidatingCacheData
+        guard let (data, response) = try? await URLSession.shared.data(for: request),
+              (response as? HTTPURLResponse)?.statusCode == 200, let at = decodeChecked(data) else { return nil }
+        return (at, data)
+    }
 
     static var cacheURL: URL { URL.applicationSupportDirectory.appending(path: "feed-latest.json") }
 
@@ -53,7 +86,7 @@ extension AppModel {
         loadCachedHistories()
         if let cached = FeedClient.loadCache() {
             feedReleases = cached.releases
-            feedStatus = .updated(cached.updatedAt)
+            feedStatus = .updated(FeedClient.loadCachedChecked() ?? cached.updatedAt)
         }
         if data.knownOnPS5 == nil {
             // First run: what is already On PS5 is not news.
@@ -68,7 +101,14 @@ extension AppModel {
         do {
             let (latest, raw) = try await FeedClient.fetchLatest(baseURL: FeedClient.baseURL)
             try? raw.write(to: FeedClient.cacheURL, options: .atomic)
-            applyLatest(releases: latest.releases, updatedAt: latest.updatedAt)
+            var checkedAt: Date?
+            if let (at, rawChecked) = await FeedClient.fetchChecked(baseURL: FeedClient.baseURL) {
+                try? rawChecked.write(to: FeedClient.checkedCacheURL, options: .atomic)
+                checkedAt = at
+            } else {
+                try? FileManager.default.removeItem(at: FeedClient.checkedCacheURL)
+            }
+            applyLatest(releases: latest.releases, updatedAt: FeedClient.effectiveChecked(updatedAt: latest.updatedAt, checkedAt: checkedAt))
             await refreshHistories()
             await PlusStore.shared.load()
         } catch let error as URLError where [.notConnectedToInternet, .networkConnectionLost, .timedOut].contains(error.code) {
@@ -155,7 +195,7 @@ extension AppModel {
 
     private var lastFeedDate: Date? {
         if case .updated(let d) = feedStatus { return d }
-        return FeedClient.loadCache()?.updatedAt
+        return FeedClient.loadCachedChecked()
     }
 
     /// V-1 and N-3: a release that is newly On PS5 for a followed game notifies once.
@@ -190,7 +230,7 @@ extension AppModel {
     /// When the feed was last checked (GR-1), else the bundled data's check time.
     var lastChecked: Date {
         if case .updated(let d) = feedStatus { return d }
-        return FeedClient.loadCache()?.updatedAt ?? "2026-10-23".isoDay ?? .now
+        return FeedClient.loadCachedChecked() ?? "2026-10-23".isoDay ?? .now
     }
 
     /// The Library's quiet status line (E-1, E-2).
