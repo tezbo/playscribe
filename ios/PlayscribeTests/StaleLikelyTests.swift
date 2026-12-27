@@ -124,8 +124,8 @@ struct StaleLikelyTests {
         let r = release(.assumed), later = Self.at("2026-12-18")
         #expect(ComebackSummary.caption(r, now: later) == "Update 9, PC update 14 Aug 2026")
         #expect(ComebackSummary.caption(r, now: pcDay) == "Update 9, likely on PS5")
-        #expect(ComebackSummary(releases: [r], since: Self.at("2026-08-01"), now: later).stageLine == "Update 9 is a PC update, not confirmed on PS5")
-        #expect(ComebackSummary(releases: [release(.pending, pc: false)], since: Self.at("2026-08-01"), now: later).stageLine == "Update 9 was announced")
+        #expect(ComebackSummary(releases: [r], since: Self.at("2026-08-01"), now: later).isEmpty, "a PC update on the game's page is not a PS5 update since the break")
+        #expect(ComebackSummary(releases: [release(.pending, pc: false)], since: Self.at("2026-08-01"), now: later).isEmpty)
     }
 
     @Test("bug-206: a likely row keeps its words and adds the not-confirmed line from day 7, not before, and not once confirmed or flipped")

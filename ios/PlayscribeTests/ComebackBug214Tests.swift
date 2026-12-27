@@ -67,14 +67,24 @@ struct ComebackBug214Tests {
 
     // 2. A year or more
 
-    @Test func aYearOrMoreCountsEveryUpdateHeld() {
-        let old = Self.rel("Patch 1", "2025-10-14", [Self.item("Added a bench beside the lake in the north", "new")])
+    @Test func aYearOrMoreCountsTheLastYearOnly() {
+        let old = Self.rel("Patch 0", "2025-10-14", [Self.item("Added a bench beside the lake in the north", "new")])
+        let inYear = Self.rel("Patch 1", "2026-01-14", [Self.item("Added a bench beside the river in the south", "new")])
         let newer = Self.rel("Patch 2", "2026-03-16", [Self.item("Added a new language option to the menu", "new")])
         let status = PlayStatus.onBreak(reason: nil, since: Self.at("2026-12-24")).choosing(.yearOrMore, now: Self.now)
         #expect(status.since == PlayStatus.openEnded)
-        let s = ComebackSummary(releases: [old, newer], since: status.since!, now: Self.now)
-        #expect(s.updates.map(\.id) == ["Patch 2", "Patch 1"], "the October 2025 update is not dropped")
+        let s = ComebackSummary(releases: [old, inYear, newer], since: status.since!, now: Self.now)
+        #expect(s.updates.map(\.id) == ["Patch 2", "Patch 1"], "an update older than a year is not something a player who left a year ago has had (Marcus, c689dd1a)")
         #expect(s.stageLine == "2 PS5 updates since your break", "no 1970 date is printed")
+        #expect(ComebackSummary(releases: [old], since: status.since!, now: Self.now).isEmpty, "nothing in the last year: no page, as with any break")
+    }
+
+    /// Marcus, Hogwarts Legacy: "8 updates since your break" and "Lists 496 fixes" for 2023 to Jan 2025 updates, three of them filed under PC updates.
+    @Test func anUpdateTheGamePageFilesUnderPCUpdatesIsNeverCounted() {
+        let pc = Self.rel("PC patch", "2026-09-01", [Self.item("Fixed the lighting in the harbour at night time", "fixed")], ver: .assumed)
+        let s = ComebackSummary(releases: [pc], since: Self.at("2026-08-01"), now: Self.now)
+        #expect(pc.staleLikely(now: Self.now) != nil, "30 days old and only assumed: a PC update on the page")
+        #expect(s.isEmpty && s.fixedCount == 0, "so the break page does not count it")
     }
 
     @Test func theYearChipStaysChosenAndSaysItInWords() {
