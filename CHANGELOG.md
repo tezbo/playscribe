@@ -3,6 +3,44 @@
 Playscribe follows semantic versioning. Each `## x.y.z` section becomes that build's "What to Test" in TestFlight,
 so write it for testers. Release steps are in docs/release.md.
 
+## 0.8.0 candidate
+
+Playscribe 0.8 is a closed beta. It shows what changed in your PS5 games and whether an update reached your console. Checks marked Duo need an iPhone Duo; skip those on another phone. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
+
+What's new
+- A new introduction: pick your games (on Duo in Tabletop, the stage above shows three empty slots that fill with your first three picks), open a real update, and get an alerts offer in context. On Duo it also prompts you for Book and Tabletop, and explains the outer cover before it turns on. You can skip it or replay it.
+- News leads with one big story, with a picture on every row.
+- A game with little news says honestly that nothing is new, and shows stories from the rest of its series.
+- Companion shows "Setting and premise" for every game, and World entries for 12 games, such as Elden Ring, Baldur's Gate 3 and The Witcher 3.
+- In Tabletop, the comeback stage shows a reel of the game's world.
+- The break page asks why you left and counts the updates you missed.
+- A PC-only update gets one clear PS5 story, not a borrowed headline.
+- An update's second line now counts what changed, such as "3 new things, 2 balance changes and 9 fixes", instead of repeating the first fix in the list.
+- For God of War and four other Sony games, Playscribe says plainly that it can't get their PS5 updates.
+
+Checks
+1. Duo: Settings, Reset to first run. The tour opens on "Which PS5 games do you play?". Pick some and tap the button, which counts your picks ("Add 1 game", "Add 3 games"). In Tabletop the first three picks fill the slots on the stage above. The first game opens on its newest update.
+2. In the tour, the alerts step names the game and says when it will alert you. "Not now" does not ask again during the tour.
+3. Duo: follow the tour's Book and Tabletop prompts. Each tip appears once, matches the pose you are in, and Skip tour works on every step.
+4. Duo: turn on the outer cover. Before it turns on you see "Before you turn on the outer cover", with "Turn on the outer cover" and "Not now".
+5. Open News. One lead story with a picture, and a picture on each row below it.
+6. Open a game with little news. It says nothing is new since a date, with "From the <Series> series" and "Older stories" below it.
+7. Open a game you have never seen news for. It says no stories were found yet.
+8. Open a game page and find "Setting and premise". Open one of the 12 games with a World entry.
+9. Duo, Tabletop: open a game you left a while ago. The comeback stage shows the world reel.
+10. Open a game you have not played in a while. The break page asks why you left and shows how many updates you missed.
+11. Open five games you play. Each lands on its newest update, or says plainly that no notes were found yet. None opens blank. An update's second line counts what changed, not just its first fix.
+12. Largest text size: repeat 1 to 11. Words wrap whole and nothing is cut off.
+
+Known in this beta
+- Large text, Tabletop, with the Add sheet open: the Library's Previous and Next buttons can break mid-word behind it. The fix is first after this beta.
+- Large text, Book: the "Seen on PC only" caption on a PC-only tile wraps one word per line. Planned for 0.9.
+- Real Duo only: folding the Duo while typing in Add may bring the keyboard back. Please tell us what you see.
+- Large text, Open landscape: the "Turn on the outer cover" card needs one scroll to reach "Not now", the same as Closed at large text.
+- A rare glitch where a scrolled Companion page showed a stray element was not reproduced and is not fixed.
+
+Feedback you send through TestFlight, including its comment, may appear in our public issue tracker, so leave out personal details.
+
 ## 0.7.0 candidate
 
 Playscribe 0.7 is about finding what changed the moment your PS5 updates. Beta 8 fixes what was found on a real Duo in beta 7: Library search is at the top and the hero dots are the same everywhere. News is not fixed yet; see Known. On the 21 December feed, 224 of the 276 most popular PS5 games that are out show their newest PS5 update with notes, or have no newer patch; 13 more link to the official notes. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
