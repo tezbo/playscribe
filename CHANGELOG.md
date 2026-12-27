@@ -35,8 +35,9 @@ Checks
 Known in this beta
 - Large text, Tabletop, with the Add sheet open: the Library's Previous and Next buttons can break mid-word behind it. The fix is first after this beta.
 - Large text, Book: the "Seen on PC only" caption on a PC-only tile wraps one word per line. Planned for 0.9.
-- Real Duo only: folding the Duo while typing in Add may bring the keyboard back. Please tell us what you see.
-- Large text, Open landscape: the "Turn on the outer cover" card needs one scroll to reach "Not now", the same as Closed at large text.
+- Folding the Duo while typing in Add: the keyboard does not always come back. Tap the search box to bring it back, and please tell us what you see.
+- Large text: the "Turn on the outer cover" card needs scrolling to reach its buttons.
+- Tabletop: the tour's Tabletop tip may not show.
 - A rare glitch where a scrolled Companion page showed a stray element was not reproduced and is not fixed.
 
 Feedback you send through TestFlight, including its comment, may appear in our public issue tracker, so leave out personal details.
