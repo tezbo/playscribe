@@ -1692,7 +1692,12 @@ tabadd|tabadd-*) # bug-230 (#1125, Theo): Add with one game picked, keyboard up 
     echo "tabadd $zn from$from tabletop: $st | ADDLINE: ${ln:-NONE}"
     if [ -z "$ln" ]; then FAILED="$FAILED tabadd-nobutton:$zn-from$from"; else
       y=$(echo "$ln" | grep -o '([0-9.]*,[0-9.]* ' | tail -1 | tr -d '(' | cut -d, -f2 | cut -d. -f1)
-      [ -n "$y" ] && [ "$y" -ge 400 ] || FAILED="$FAILED tabadd-notlower:$zn-from$from-y${y:-none}"; fi
+      [ -n "$y" ] && [ "$y" -ge 400 ] || FAILED="$FAILED tabadd-notlower:$zn-from$from-y${y:-none}"
+      # Iris (#1125): the bar must sit within 48 pt of the sheet's bottom edge (the Group "" frame at x=0), so no keyboard-sized gap under it.
+      bb=$(echo "$ln" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x' '   ' | awk '{split($1,a,","); printf "%d", a[2]+$3}')
+      sb=$(echo "$ui" | grep -E 'Group  ""  \(0,' | head -1 | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x' '   ' | awk '{split($1,a,","); printf "%d", a[2]+$3}')
+      echo "tabadd $zn from$from sheetbottom=${sb:-none} barbottom=${bb:-none} gap=$(( ${sb:-0} - ${bb:-0} ))"
+      { [ -n "$sb" ] && [ -n "$bb" ] && [ $(( sb - bb )) -le 48 ]; } || FAILED="$FAILED tabadd-bargap:$zn-from$from-gap$(( ${sb:-0} - ${bb:-0} ))"; fi
   done ;;
 video) # row 9: hinge sweep recording with frame timing
   launch -qaRoute library/playing; fold 180 landscape-left
