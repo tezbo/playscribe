@@ -42,13 +42,23 @@ struct TabletopSearch: View {
 struct TabletopSearchButton: View {
     var letter: String?
     var prompt: String
+    /// bug-fold-typed-text-hidden (Marcus, 0.8 candidate 2): words typed before folding into Tabletop. They are kept and still filter
+    /// the list, so the box shows them as a field would, instead of the empty prompt. A letter, once picked, leads.
+    var typed: String = ""
     @Binding var hintShown: Bool
+
+    private var shownTyped: String? {
+        let t = typed.trimmingCharacters(in: .whitespacesAndNewlines)
+        return t.isEmpty ? nil : t
+    }
 
     var body: some View {
         Button { hintShown.toggle() } label: {
             HStack(spacing: 8) {
                 Image(systemName: "magnifyingglass").foregroundStyle(PlayscribeRole.textSecondary)
-                Text(letter.map { "Starting with \($0)" } ?? prompt).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(1)
+                Text(letter.map { "Starting with \($0)" } ?? shownTyped ?? prompt)
+                    .foregroundStyle(letter == nil && shownTyped != nil ? PlayscribeRole.textPrimary : PlayscribeRole.textSecondary)
+                    .lineLimit(1).truncationMode(.tail)
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 12)
@@ -60,6 +70,7 @@ struct TabletopSearchButton: View {
         .buttonStyle(.plain)
         .accessibilityIdentifier("tabletopSearch")
         .accessibilityLabel(prompt)
+        .accessibilityValue(letter == nil ? (shownTyped ?? "") : "")
         .accessibilityHint("Typing needs the flat screen")
         .tappableFrame()
     }
