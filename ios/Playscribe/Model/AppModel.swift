@@ -2566,7 +2566,8 @@ final class AppModel {
         for g in new { startSourceSearch(g) }
         for g in new where sourceSearches[g.id] == nil { startHistoryLoad(g) }
         let text = new.count == 1 ? "Added \(new[0].name)" : "Added \(new.count) games"
-        show(Toast(text: text, undo: { [weak self] in ids.forEach { self?.removeGame($0, toast: false) } }))
+        // bug-240 (Marcus): the tour's own "Add N games" already says what happened, and the toast sat over the first update's "Got it".
+        if !tourPicking { show(Toast(text: text, undo: { [weak self] in ids.forEach { self?.removeGame($0, toast: false) } })) }
         #if INTERNAL
         lap("toast")
         #endif

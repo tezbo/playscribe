@@ -30,11 +30,13 @@ struct TourFirstUpdateCard: View {
         }
         // s-tour-b-04: seen for 3 s, the Closed pose prompt follows (the tour's own step, so only while it runs).
         // bug-240 (Marcus): the prompt used to arrive 3 s after the tip and the "Added N games" toast, and the three piled up over "Got it". It now
-        // waits for the toast to go and the tip to end (Got it, a scroll, its 12 s or leaving the page), then 1 s, and never longer than 15 s.
+        // waits until the tip is no longer on screen (Got it, a scroll, its 12 s, or leaving the page) and any toast has gone, then 1 s. The tip
+        // closes itself at 12 s, so a slow reader or VoiceOver user is never met by the prompt while it is open; 40 s is only a safety stop.
         .task(id: releaseID) {
             guard model.tourResumeUpdates, model.tourTipRelease == releaseID else { return }
-            for _ in 0..<50 {
-                if Task.isCancelled || (model.tourTipRelease != releaseID && model.toast == nil) { break }
+            for _ in 0..<135 {
+                let tipShown = model.tourTipRelease == releaseID && model.tourTipStillNewest(releaseID)
+                if Task.isCancelled || (!tipShown && model.toast == nil) { break }
                 try? await Task.sleep(for: .milliseconds(300))
             }
             try? await Task.sleep(for: .seconds(1))
