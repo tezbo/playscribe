@@ -1679,6 +1679,15 @@ foldtype|foldtype-a|foldtype-b) # Sam 26 Dec (search focus hold): fold and unfol
   snap foldtype A-0-closed-after-tap; fk A-0-closed-after-tap; ftloop A ;; esac
   case "$s" in foldtype|foldtype-b)
   launch -qaRoute add/picked/elden+ring; sleep 8; snap foldtype B-0-closed-start; fk B-0-closed-start; ftloop B ;; esac ;;
+pickkb|pickkb-*) # Max #1131: intro pick screen at AX5 with the keyboard really up: tap the search box, shoot, print the search and first tile frames. pickkb-<closed|closedl|book|tabletop|open|openl> is one pose.
+  ps="closed closedl book tabletop open openl"; case "$s" in pickkb-*) ps=${s#pickkb-};; esac
+  for pz in $ps; do
+    launch -qaRoute tour/pick/empty -UIPreferredContentSizeCategoryName $AX5; sleep 8
+    case $pz in closed) :;; closedl) fold 0 landscape-left || continue;; book) fold 120 landscape-left || continue;; tabletop) fold 90 portrait || continue;; open) fold 180 portrait || continue;; openl) fold 180 landscape-left || continue;; esac
+    sleep 8; snap pickkb "$pz-1-before"
+    sim-use tap "#tourPickSearch" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 6; snap pickkb "$pz-2-keyboard"
+    echo "pickkb $pz: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'tourPickSearch|tourPickSkip|tile-|Keyboard|keyboard' | cut -c1-110 | head -8 | tr '\n' '|')"
+  done ;;
 tabadd|tabadd-*) # bug-230 (#1125, Theo): Add with one game picked, keyboard up in Closed (0) or Open portrait (180), then FOLD INTO Tabletop (90 portrait): "Add 1 game" must be on screen in the lower half (minY >= 400 of 951). tabadd-<L|AX5>-<0|180> is one variant; tabadd is all four (a failed fold ends a scenario, so run them as separate names in one dispatch).
   vs="L:0 L:180 AX5:0 AX5:180"; case "$s" in tabadd-*) r=${s#tabadd-}; vs="${r%%-*}:${r#*-}";; esac
   for v in $vs; do
