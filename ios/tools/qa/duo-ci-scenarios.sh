@@ -1692,6 +1692,11 @@ tourseq) # Max #1131: Closed std, pick two games, tap Add, then stills at 6, 10 
   sim-use tap "#tourPickAdd" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; t0=$(date +%s)
   for t in 6 10 15; do now=$(( $(date +%s) - t0 )); [ "$now" -lt "$t" ] && sleep $(( t - now )); snap tourseq "$t-s"
     echo "tourseq $t s: $(sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'Added|tourTipGotIt|poseTip|Got it|Undo' | cut -c1-100 | head -6 | tr '\n' '|')"; done ;;
+libbook|libbook-*) # #1134 (Nadia's condition): the Library tiles' captions in Book (120 landscape-left), whole words at the largest text. libbook-<std|ax5>; the left page is scrolled to its end in steps, one still each.
+  sz=ax5; case "$s" in libbook-*) sz=${s#libbook-};; esac
+  [ "$sz" = std ] && za=UICTContentSizeCategoryL || za=$AX5
+  launch -qaRoute ${LIBBOOK_ROUTE:-library/playing} -UIPreferredContentSizeCategoryName $za; fold 120 landscape-left || continue; sleep 8; snap libbook "$sz-1-top"
+  for k in 1 2 3; do sim-use swipe --from "220,560" --to "220,200" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap libbook "$sz-2-scroll$k"; done ;;
 tabadd|tabadd-*) # bug-230 (#1125, Theo): Add with one game picked, keyboard up in Closed (0) or Open portrait (180), then FOLD INTO Tabletop (90 portrait): "Add 1 game" must be on screen in the lower half (minY >= 400 of 951). tabadd-<L|AX5>-<0|180> is one variant; tabadd is all four (a failed fold ends a scenario, so run them as separate names in one dispatch).
   vs="L:0 L:180 AX5:0 AX5:180"; case "$s" in tabadd-*) r=${s#tabadd-}; vs="${r%%-*}:${r#*-}";; esac
   for v in $vs; do
