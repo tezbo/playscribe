@@ -180,7 +180,7 @@ addpicked) # bug-121: Type it with a game picked and a second search typed, keyb
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 180 portrait; sleep 9; snap addpicked "3-open-portrait-$n"
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 90 portrait; sleep 9; snap addpicked "4-tabletop-$n"
   done ;;
-addbreak|addbreak2|addorder|addorder2) # bug-235 (Jun's Aiko item 4; Iris): Add with "Taking a break" chosen. All six poses at AX5, Closed and Book at std. After each step the
+addbreak|addbreak2|addorder|addorder2|addorder3) # bug-235 (Jun's Aiko item 4; Iris): Add with "Taking a break" chosen. All six poses at AX5, Closed and Book at std. After each step the
   # outline gives the search field, the folded summary and the Add bar frames. Pass bar: the field is on the first screen with the
   # questions open and after they fold; the folded row "Taking a break, after getting stuck, a year or more" shows whole; the Add bar's
   # top is 8 pt or more below the summary's bottom. Iris's sign: Closed std and AX5 before and after the fold, one Book std.
@@ -244,7 +244,7 @@ PY
       sim-use swipe --from "$((sx+40)),$((h*4/10))" --to "$((sx+40)),$((h*6/10))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done; }
   ab_reach() { # step id: with a game picked (Add bar up), scroll until the chip sits whole above the bar, then tap it (Jun: the bar
     # covered the stop dates). PASS only if it got clear of the bar; scrolls both ways.
-    local i ui h l x y w hh bt dir=up; for i in 1 2 3 4 5 6 7 8 9 10; do
+    local i ui h l x y w hh bt dir=up; for i in $(seq 1 24); do
       ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2)
       bt=$(echo "$ui" | grep -F '#addPicked' | head -1 | grep -o '([0-9.-]*,[0-9.-]* ' | tail -1 | cut -d, -f2 | tr -d ' ')
       l=$(echo "$ui" | grep -F "#$2  (" | head -1); x=""; y=""
@@ -292,8 +292,10 @@ PY
   # Six poses at AX5 (Terry: a finding is fixed in all six or not fixed), std where the layout differs (Closed, Book). Two dispatches
   # to stay inside the 60 min job limit: addbreak (Iris's sign set and the one-tap check) or addbreak2 (the other AX5 poses).
   # addorder (bug-235 smaller step, Nadia): search leads, the answers stay unfolded; same steps, no folded-summary check.
-  case "$s" in addorder) export AB_NOFOLD=1; s=addbreak;; addorder2) export AB_NOFOLD=1; s=addbreak2;; esac
-  if [ "$s" = addbreak ]; then
+  case "$s" in addorder) export AB_NOFOLD=1; s=addbreak;; addorder2) export AB_NOFOLD=1; s=addbreak2;; addorder3) export AB_NOFOLD=1; s=addorder3;; esac
+  # addorder3: Closed AX5 alone, with up to 24 scroll swipes to reach the last date (10 ran out in run 52035285508).
+  if [ "$s" = addorder3 ]; then ab_run closed-ax5 $AX5 0 portrait; elif
+  [ "$s" = addbreak ]; then
     # closed-std last: its one-tap check folds to Tabletop, and a failed Tabletop fold ends the run (twice: 51986240110, 52006921359).
     ab_run book-std UICTContentSizeCategoryL 120 landscape-left
     ab_run closed-ax5 $AX5 0 portrait
