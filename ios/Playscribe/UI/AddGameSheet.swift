@@ -113,6 +113,11 @@ struct AddGameSheet: View {
                                           matches: matches, custom: custom, customName: customName, customPlatform: customPlatform, letter: letter, play: play)
             }
             .onAppear {
+                // bug-230: a sheet built in Tabletop starts with no keyboard, whatever the pose before it had up.
+                if duo.pose == .tabletop {
+                    keyboardHeight = 0
+                    KeyboardState.firstResponderInput?.resignFirstResponder()
+                }
                 KeyboardState.startTracking()
                 // bug-223: a sheet built while the keyboard is up gets no willShow of its own; start from the keyboard's real height.
                 if duo.pose != .tabletop, KeyboardState.keyboardShown { keyboardHeight = KeyboardState.keyboardHeight }
@@ -136,17 +141,20 @@ struct AddGameSheet: View {
             // height through frame changes, and is down on willHide or a zero-height frame. No screen-height test: after a fold
             // UIScreen and even the scene's size lag the keyboard's own frame (Duo scenario runs: Open AX5 read
             // the scene as 466 pt with the keyboard top at 601, so the keyboard counted as hidden).
+            // bug-230 (Jun, 002d3c82 largest text): Tabletop has no text field (#973), so no keyboard of its own. A show or frame change
+            // still in flight from the pose before the fold reached a sheet rebuilt in Tabletop and left kb=265 behind, and with a
+            // keyboard "up" Tabletop hid the Add bar (it expects the keyboard's toolbar), so one game picked showed no Add button.
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { note in
                 let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
-                keyboardHeight = end.height
+                keyboardHeight = Self.keyboardHeight(after: .willShow, end: end.height, current: keyboardHeight, pose: duo.pose)
             }
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)) { note in
                 let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
-                if keyboardHeight == 0, end.height > 0 { keyboardHeight = end.height }
+                keyboardHeight = Self.keyboardHeight(after: .didShow, end: end.height, current: keyboardHeight, pose: duo.pose)
             }
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { note in
                 let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
-                if end.height == 0 { keyboardHeight = 0 } else if keyboardHeight > 0 { keyboardHeight = end.height }
+                keyboardHeight = Self.keyboardHeight(after: .changeFrame, end: end.height, current: keyboardHeight, pose: duo.pose)
             }
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardHeight = 0 }
             // bug-136: a pill waits while the keyboard is up (AppModel.addKeyboardUp).
@@ -166,7 +174,7 @@ struct AddGameSheet: View {
                 if ProcessInfo.processInfo.arguments.contains("-qaRoute") {
                     Color.clear.frame(width: 1, height: 1)
                         .accessibilityElement()
-                        .accessibilityLabel("addstate pose=\(String(describing: duo.pose)) kb=\(Int(keyboardHeight)) picked=\(picked.count) q=\(query.count)")
+                        .accessibilityLabel("addstate pose=\(String(describing: duo.pose)) kb=\(Int(keyboardHeight)) picked=\(picked.count) q=\(query.count) sys=\(Int(KeyboardState.keyboardHeight))")
                 }
             }
             .onDisappear { model.addKeyboardUp = false }
@@ -622,6 +630,20 @@ struct AddGameSheet: View {
     }
 
     static let searchRowID = "addSearchRow"
+
+    enum KeyboardEvent { case willShow, didShow, changeFrame }
+
+    /// The keyboard height the sheet keeps after a keyboard notification. Up from willShow (or didShow, if this sheet was built after
+    /// the show), follows frame changes while up, down on a zero-height frame. Always 0 in Tabletop, which has no text field (#973):
+    /// a show still in flight from the pose before the fold must not leave a height behind (bug-230).
+    static func keyboardHeight(after event: KeyboardEvent, end: CGFloat, current: CGFloat, pose: Pose) -> CGFloat {
+        if pose == .tabletop { return 0 }
+        switch event {
+        case .willShow: return end
+        case .didShow: return current == 0 && end > 0 ? end : current
+        case .changeFrame: return end == 0 ? 0 : (current > 0 ? end : current)
+        }
+    }
 
     /// A-1: asks for the search field's focus until UIKit really has it. The field appears only after the method switch, and the sheet
     /// can still be settling well after it shows (Open portrait at 600 ms, 7161347 gate; a busy CI runner after 5 s, ui run 51885124730),
