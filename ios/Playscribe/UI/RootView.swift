@@ -176,7 +176,13 @@ struct RootView: View {
     @State private var tourLane: CGRect?
 
     var body: some View {
-        DuoReader { duo in
+        DuoReader { liveDuo in
+            // bug-247 (Jun, AX5 tabadd on e738f38): with Add open in Tabletop after a fold from Closed with the keyboard up, the system
+            // can keep a keyboard frame, and the stage and the panel's pinned row were laid out in what it left (dh=473 of 835): the
+            // Library squeezed and Back and Close drawn above the panel's clip. While Add (not its custom form, whose fields still lift
+            // above a real keyboard) is open in Tabletop, the whole tree takes the keyboard-free size and ignores the keyboard.
+            let addFree = liveDuo.pose == .tabletop && model.addSheetOpen && !model.addCustomOpen
+            let duo = addFree ? liveDuo.keyboardFreeInTabletop() : liveDuo
             let _ = { model.livePose = duo.pose; model.liveRightPage = duo.pose == .book || (duo.pose == .flat && duo.isLandscape) }()
             ZStack {
                 TabRoot(duo: duo)
@@ -205,6 +211,11 @@ struct RootView: View {
                         .zIndex(10)
                 }
             }
+            // bug-247: always present, so the tree keeps its identity; outside Add in Tabletop they are the live size and no edges.
+            .environment(\.duo, duo)
+            .frame(width: duo.size.width, height: duo.size.height, alignment: .topLeading)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .ignoresSafeArea(.keyboard, edges: addFree ? .bottom : [])
             .animation(poseAnimation, value: duo.pose)
             // s-tour-b-04: Book and Tabletop each get one tip the first time; the Closed prompt goes on any tap or scroll elsewhere.
             .onChange(of: duo.pose, initial: true) { _, pose in model.poseChanged(to: pose) }

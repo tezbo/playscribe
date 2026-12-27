@@ -29,4 +29,18 @@ struct TabletopPanelHeightTests {
         // Smaller than the live size (stale after a resize): ignored.
         #expect(ctx(size: CGSize(width: 669, height: 951), stable: CGSize(width: 669, height: 900)).fullHeight == 951)
     }
+
+    @Test("bug-247: in Tabletop the whole context takes the keyboard-free size; Book and Closed keep the live size")
+    func rootKeyboardFree() {
+        let c = ctx(size: CGSize(width: 669, height: 473), stable: CGSize(width: 669, height: 835)).keyboardFreeInTabletop()
+        #expect(c.pose == .tabletop)
+        #expect(c.size == CGSize(width: 669, height: 835))
+        let book = DuoReader<EmptyView>.context(size: CGSize(width: 951, height: 405), compact: false,
+                                                division: CGRect(x: 455, y: 0, width: 40, height: 405), occlusions: [])
+            .withStableSize(CGSize(width: 951, height: 669)).keyboardFreeInTabletop()
+        #expect(book.size.height == 405, "a keyboard in Book still shapes the page")
+        let closed = DuoReader<EmptyView>.context(size: CGSize(width: 466, height: 374), compact: true, division: nil, occlusions: [])
+            .withStableSize(CGSize(width: 466, height: 678)).keyboardFreeInTabletop()
+        #expect(closed.size.height == 374)
+    }
 }
