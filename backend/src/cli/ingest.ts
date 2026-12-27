@@ -16,6 +16,7 @@ import { infoContractProblems } from '../contract.ts'
 import { feedProblems, plusGameGaps, plusGameProblems, registryCoverProblems } from '../quality.ts'
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { checkedFile, claimsCheck } from '../checked.ts'
 import { Igdb } from '../ingest/igdb.ts'
 import { runIngest, seedGames } from '../ingest/pipeline.ts'
 import { checkOneGame } from '../ingest/checkOne.ts'
@@ -95,6 +96,13 @@ if (exportDir && existsSync(join(exportDir, 'state'))) writeFileSync(join(export
 apns?.close()
 // A one-game check (--igdb) rewrites only that game's files on top of the feed already in the output folder; without one it exports all.
 if (exportDir) console.log('exported', checked && exportOneGame(db, exportDir, checked.gameId) ? { oneGame: checked.gameId } : exportStatic(db, exportDir))
+// bug-checked-line (Jun, 26 Dec: "Checked 8 hours ago" on a quiet night): index.json's updatedAt is the newest DATA change, so the app's Checked
+// line stood still while the Feed ran every 10 minutes. v1/checked.json is a few bytes that move only when this run really read its sources: at
+// least one polled, and no more than half of them failed. A run that read nothing, or mostly failed, leaves the old time.
+if (exportDir && !igdbArg) {
+  if (claimsCheck(summary)) writeFileSync(join(exportDir, 'v1', 'checked.json'), checkedFile(new Date()))
+  else console.log(`checked.json left as it was: ${summary.polled.length} sources polled, ${summary.errors.length} failed`)
+}
 // Feed health: sources failing 3 polls in a row, and the exported data's quality rules.
 const sick = failingSources(db)
 for (const h of sick) console.log(`::error title=Source failing::${h.sourceId} failed ${h.failStreak} polls in a row: ${h.lastError ?? h.lastStatus}`)

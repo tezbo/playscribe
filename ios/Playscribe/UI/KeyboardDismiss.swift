@@ -104,6 +104,27 @@ enum KeyboardState {
     static func removeKeepRegion(_ id: String) { keepRegions[id] = nil }
     static func keepRegionContains(_ p: CGPoint) -> Bool { keepRegions.values.contains { $0.contains(p) } }
 
+    /// bug-223: the keyboard's own height, app-wide, from the system's notifications. A sheet built while the keyboard is already up
+    /// gets no willShow of its own, and a field can stay first responder with no keyboard drawn (Duo trace 51971347669: a hide at
+    /// 182 s, then focus "held" with kb=0 for the rest of the read), so "first responder" alone does not mean the keyboard is up.
+    nonisolated(unsafe) private(set) static var keyboardHeight: CGFloat = 0
+    nonisolated(unsafe) private static var tracking: [NSObjectProtocol] = []
+    static var keyboardShown: Bool { keyboardHeight > 0 }
+    nonisolated private static func endHeight(_ n: Notification) -> CGFloat {
+        ((n.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero).height
+    }
+    static func startTracking() {
+        guard tracking.isEmpty else { return }
+        let nc = NotificationCenter.default
+        tracking = [
+            nc.addObserver(forName: UIResponder.keyboardWillShowNotification, object: nil, queue: .main) { keyboardHeight = endHeight($0) },
+            nc.addObserver(forName: UIResponder.keyboardWillChangeFrameNotification, object: nil, queue: .main) { n in
+                let h = endHeight(n); if h == 0 || keyboardHeight > 0 { keyboardHeight = h }
+            },
+            nc.addObserver(forName: UIResponder.keyboardWillHideNotification, object: nil, queue: .main) { _ in keyboardHeight = 0 },
+        ]
+    }
+
     /// The text field or text view that is first responder now, if any.
     static var firstResponderInput: UIView? {
         func find(_ v: UIView) -> UIView? {
