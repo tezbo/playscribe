@@ -22,7 +22,7 @@ struct TourFirstUpdateCard: View {
     var body: some View {
         Group {
             // Tabletop: the stage is view only and has the fold, so the tip is drawn in the lower half (TabletopUpdateState) instead.
-            if model.tourTipRelease == releaseID, !viewOnly { card }
+            if model.tourTipRelease == releaseID, !viewOnly, model.tourTipStillNewest(releaseID) { card }
         }
         // s-tour-b-04: seen for 3 s, the Closed pose prompt follows (the tour's own step, so only while it runs).
         .task(id: releaseID) {

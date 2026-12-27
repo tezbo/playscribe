@@ -29,6 +29,8 @@ struct AddGameSheet: View {
     /// s-09-play-status: asked on add for Owned games only; unset unless the player chose (we ask, never guess).
     @State private var play: PlayStatus = .unset
     @State private var query = ""
+    /// bug-223 (Sam): when the person last typed; a field just typed in is never let go by the re-ask.
+    @State private var lastTyped: Date?
     @State private var debounced = ""
     /// Tabletop: first-letter filter instead of typing (the keyboard never opens there).
     @State private var letter: String?
@@ -66,6 +68,8 @@ struct AddGameSheet: View {
     /// The right page's section header steps aside while typing, as in Closed (#934, #947).
     private var headerStepsAside: Bool { typingCompact || (twoPage && keyboardHeight > 0) }
     @FocusState private var searchFocused: Bool
+    /// A-1: the field has had focus at least once in this sheet, so a later "not wanted" is the person's own choice.
+    @State private var searchFocusedOnce = false
     private var draftKey: String {
         "\(status)|\(query)|\(pickOrder)|\(String(describing: method))|\(matches?.count ?? -1)|\(custom)|\(customName)|\(customPlatform)|\(letter ?? "")|\(play)"
     }
@@ -109,6 +113,14 @@ struct AddGameSheet: View {
                                           matches: matches, custom: custom, customName: customName, customPlatform: customPlatform, letter: letter, play: play)
             }
             .onAppear {
+                // bug-230: a sheet built in Tabletop starts with no keyboard, whatever the pose before it had up.
+                if duo.pose == .tabletop {
+                    keyboardHeight = 0
+                    KeyboardState.firstResponderInput?.resignFirstResponder()
+                }
+                KeyboardState.startTracking()
+                // bug-223: a sheet built while the keyboard is up gets no willShow of its own; start from the keyboard's real height.
+                if duo.pose != .tabletop, KeyboardState.keyboardShown { keyboardHeight = KeyboardState.keyboardHeight }
                 if let d = model.addDraft {
                     status = d.status; query = d.query; debounced = d.query; picked = d.picked; pickOrder = d.pickOrder
                     method = d.method; matches = d.matches; custom = d.custom; customName = d.customName
@@ -121,20 +133,7 @@ struct AddGameSheet: View {
                 if model.addKeyboardWanted && method == .typeIt { model.addSearchFocus = true }
                 if model.addSearchFocus {
                     model.addSearchFocus = false
-                    // The field appears only after the method switch above, and in Open portrait the sheet is still settling at 600 ms
-                    // (7161347 gate: the one request was lost, the field never took focus). Ask again until it holds, up to 5 s.
-                    Task {
-                        for _ in 0..<10 {
-                            try? await Task.sleep(for: .milliseconds(500))
-                            // SwiftUI can say "focused" while the field never became first responder (sheet still settling, hand check
-                            // 1de7e9e: cold launch, no caret until a tap). Trust UIKit: if the keyboard isn't really up, toggle and ask again.
-                            if duo.pose == .tabletop { break }   // Tabletop never types (typing needs the flat screen)
-                            if searchFocused && KeyboardState.fieldIsFirstResponder { break }
-                            searchFocused = false
-                            try? await Task.sleep(for: .milliseconds(60))
-                            searchFocused = true
-                        }
-                    }
+                    askForFocus()
                 }
             }
             .navigationTitle(titleHidden || typingCompact || twoPage || duo.pose == .tabletop ? "" : sheetTitle)
@@ -142,17 +141,20 @@ struct AddGameSheet: View {
             // height through frame changes, and is down on willHide or a zero-height frame. No screen-height test: after a fold
             // UIScreen and even the scene's size lag the keyboard's own frame (Duo scenario runs: Open AX5 read
             // the scene as 466 pt with the keyboard top at 601, so the keyboard counted as hidden).
+            // bug-230 (Jun, 002d3c82 largest text): Tabletop has no text field (#973), so no keyboard of its own. A show or frame change
+            // still in flight from the pose before the fold reached a sheet rebuilt in Tabletop and left kb=265 behind, and with a
+            // keyboard "up" Tabletop hid the Add bar (it expects the keyboard's toolbar), so one game picked showed no Add button.
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { note in
                 let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
-                keyboardHeight = end.height
+                keyboardHeight = Self.keyboardHeight(after: .willShow, end: end.height, current: keyboardHeight, pose: duo.pose)
             }
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)) { note in
                 let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
-                if keyboardHeight == 0, end.height > 0 { keyboardHeight = end.height }
+                keyboardHeight = Self.keyboardHeight(after: .didShow, end: end.height, current: keyboardHeight, pose: duo.pose)
             }
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { note in
                 let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
-                if end.height == 0 { keyboardHeight = 0 } else if keyboardHeight > 0 { keyboardHeight = end.height }
+                keyboardHeight = Self.keyboardHeight(after: .changeFrame, end: end.height, current: keyboardHeight, pose: duo.pose)
             }
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardHeight = 0 }
             // bug-136: a pill waits while the keyboard is up (AppModel.addKeyboardUp).
@@ -172,17 +174,39 @@ struct AddGameSheet: View {
                 if ProcessInfo.processInfo.arguments.contains("-qaRoute") {
                     Color.clear.frame(width: 1, height: 1)
                         .accessibilityElement()
-                        .accessibilityLabel("addstate pose=\(String(describing: duo.pose)) kb=\(Int(keyboardHeight)) picked=\(picked.count) q=\(query.count)")
+                        .accessibilityLabel("addstate pose=\(String(describing: duo.pose)) kb=\(Int(keyboardHeight)) picked=\(picked.count) q=\(query.count) sys=\(Int(KeyboardState.keyboardHeight))")
                 }
             }
             .onDisappear { model.addKeyboardUp = false }
+            .onChange(of: query) { _, _ in if searchFocused { lastTyped = .now } }
             .onChange(of: searchFocused) { _, f in
                 // Wanted is set when the field takes focus. It is NOT cleared when focus is lost: a sheet that is rebuilt or
                 // re-presented loses focus on the way out, sometimes well before onDisappear (the launch re-presentation at
                 // about 6 s, ccf69f3 timeline: focus false while the sheet is still sliding away), and that must not count as the person putting the keyboard away. Only what the person does clears it.
                 if f && model.addSheetOpen { model.addKeyboardWanted = true }
+                if f { searchFocusedOnce = true }
+                // A-1: focus lost while the keyboard is still wanted (nothing the person did cleared it: a tap outside, a scroll, Return or
+                // another method all do) is the sheet settling after a fold, a rotation or the launch. Ask for it back. The short wait
+                // lets a tap-outside or scroll that caused the loss clear "wanted" first, so this never fights the person.
+                if !f, model.addKeyboardWanted, model.addSheetOpen, method == .typeIt {
+                    Task {
+                        try? await Task.sleep(for: .milliseconds(400))
+                        if !searchFocused, model.addKeyboardWanted, model.addSheetOpen, method == .typeIt { askForFocus() }
+                    }
+                }
             }
             .onReceive(NotificationCenter.default.publisher(for: .keyboardPutAwayByTap)) { _ in model.addKeyboardWanted = false }
+            // bug-223: the keyboard can go down with the focus state left saying true (no change, so the onChange above never asks).
+            // A hide while the keyboard is still wanted asks again after the same short wait; a tap outside, a scroll, Return, a pick
+            // or another method clear "wanted" first, and Tabletop never asks.
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
+                guard model.addKeyboardWanted, model.addSheetOpen, method == .typeIt, duo.pose != .tabletop else { return }
+                Task {
+                    try? await Task.sleep(for: .milliseconds(400))
+                    if model.addKeyboardWanted, model.addSheetOpen, method == .typeIt, duo.pose != .tabletop,
+                       !KeyboardState.keyboardShown { askForFocus() }
+                }
+            }
             .onScrollPhaseChange { _, phase in if phase == .interacting { model.addKeyboardWanted = false } }
             .onSubmit(of: .text) { model.addKeyboardWanted = false }
             // Leaving Type it for Say it, a photo or the camera is the person moving on; the keyboard is not wanted back.
@@ -455,9 +479,10 @@ struct AddGameSheet: View {
                         .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
                         playRow
                     } else if !twoPage {
+                        // bug-235 (Iris): search is the job of Add, so it leads under the status; the play questions follow it.
                         if !typingCompact { statusPicker }
-                        playRow
                         searchField
+                        playRow
                     }
                     // Offline state 7: rows keep their placeholder covers; say why.
                     if case .failed(offline: true) = model.checkState {
@@ -540,8 +565,8 @@ struct AddGameSheet: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(sheetTitle).font(PlayscribeFont.title3).accessibilityAddTraits(.isHeader)
                     statusPicker
-                    playRow
                     searchField
+                    playRow
                     if debounced.count < 2 && keyboardHeight == 0 {
                         ForEach(AddMethod.available.filter { $0 != .typeIt }) { m in
                             Button { method = m } label: {
@@ -605,6 +630,67 @@ struct AddGameSheet: View {
     }
 
     static let searchRowID = "addSearchRow"
+
+    enum KeyboardEvent { case willShow, didShow, changeFrame }
+
+    /// The keyboard height the sheet keeps after a keyboard notification. Up from willShow (or didShow, if this sheet was built after
+    /// the show), follows frame changes while up, down on a zero-height frame. Always 0 in Tabletop, which has no text field (#973):
+    /// a show still in flight from the pose before the fold must not leave a height behind (bug-230).
+    static func keyboardHeight(after event: KeyboardEvent, end: CGFloat, current: CGFloat, pose: Pose) -> CGFloat {
+        if pose == .tabletop { return 0 }
+        switch event {
+        case .willShow: return end
+        case .didShow: return current == 0 && end > 0 ? end : current
+        case .changeFrame: return end == 0 ? 0 : (current > 0 ? end : current)
+        }
+    }
+
+    /// A-1: asks for the search field's focus until UIKit really has it. The field appears only after the method switch, and the sheet
+    /// can still be settling well after it shows (Open portrait at 600 ms, 7161347 gate; a busy CI runner after 5 s, ui run 51885124730),
+    /// so it asks every 500 ms for up to 20 s, and stops as soon as the person puts the keyboard away or leaves Type it.
+    /// bug-223: one look of the re-ask loop. Held: the field is focused and the keyboard is drawn, or the person typed in the last
+    /// 5 s (a hardware keyboard draws little or none, Sam), or the let-go cap is spent. Let go: a field is first responder with no
+    /// keyboard drawn and no typing (the old sheet's field after a fold, or this one's after a hide); at most `letGoCap` per re-ask.
+    enum FocusStep: Equatable { case held, letGoAndAsk, ask }
+    static let letGoCap = 2
+    static func focusStep(focused: Bool, firstResponder: Bool, keyboardShown: Bool, typedRecently: Bool, letGos: Int) -> FocusStep {
+        if firstResponder && (keyboardShown || typedRecently) { return focused ? .held : .ask }
+        if firstResponder { return letGos < letGoCap ? .letGoAndAsk : (focused ? .held : .ask) }
+        return .ask
+    }
+
+    private func askForFocus() {
+        Task {
+            // bug-223: a fold can hold two sheets for about a second (onAppear twice, 2be7e23), and the field that answers "first
+            // responder" can be the old sheet's, on its way out. One good look is not enough: focus must hold 3 s in a row first.
+            var held = 0, letGos = 0
+            for _ in 0..<40 {
+                try? await Task.sleep(for: .milliseconds(500))
+                // Once the field has had focus, "wanted" is set; the person putting the keyboard away clears it, and that ends the asking.
+                if model.addKeyboardWanted == false && KeyboardState.fieldIsFirstResponder == false && searchFocusedOnce { break }
+                if duo.pose == .tabletop { break }   // Tabletop never types (typing needs the flat screen)
+                if !model.addSheetOpen || method != .typeIt { break }
+                let typed = lastTyped.map { Date.now.timeIntervalSince($0) < 5 } ?? false
+                switch Self.focusStep(focused: searchFocused, firstResponder: KeyboardState.fieldIsFirstResponder,
+                                      keyboardShown: KeyboardState.keyboardShown, typedRecently: typed, letGos: letGos) {
+                case .held:
+                    held += 1
+                    if held >= 6 { return }
+                    continue
+                case .letGoAndAsk:
+                    letGos += 1
+                    KeyboardState.firstResponderInput?.resignFirstResponder()
+                case .ask:
+                    break
+                }
+                // SwiftUI can say "focused" while the field never became first responder (hand check 1de7e9e): toggle and ask again.
+                held = 0
+                searchFocused = false
+                try? await Task.sleep(for: .milliseconds(60))
+                searchFocused = true
+            }
+        }
+    }
 
     private var customForm: some View {
         Form {

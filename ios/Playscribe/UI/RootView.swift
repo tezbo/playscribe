@@ -129,6 +129,11 @@ struct LowerHalfPanel: View {
                 }
                 .environment(\.panelClose, { model.addSheetOpen = false; model.settingsOpen = false; model.trailer = nil; model.linksSheetOpen = false; model.tagExplainer = nil; model.keepCurrentDetailsOpen = false })
                 .environment(\.railWidth, 0)
+                // bug-230 (Iris, runs 51996451327 and 52035671921, AX5 from Closed): Tabletop has no text field, yet after a fold
+                // with the keyboard up the system can keep a keyboard frame across the bottom of the screen (top about y 681 of 951).
+                // Honoured inside the panel, it lifted the Add bar to mid-panel and clipped the list there; ignored on the sheet's
+                // inner view only, the bar slid below the panel's clip. The whole lower-half panel ignores it instead.
+                .ignoresSafeArea(.keyboard)
                 .frame(width: width, height: height)
                 // Solid through the bottom safe area too: the Library's tiles used to show, and take
                 // taps, in the strip under the sheet.
@@ -142,6 +147,7 @@ struct LowerHalfPanel: View {
             // in the strip below it. A solid filler hangs below the panel's bottom edge (outside the
             // clip) to cover it; the panel itself still starts exactly at the fold.
             .overlay(alignment: .bottomLeading) { PlayscribeRole.bg.frame(width: width, height: 120).offset(y: 120) }
+            .ignoresSafeArea(.keyboard)
             .slideTransition(.bottom)
             .zIndex(5)
         }
