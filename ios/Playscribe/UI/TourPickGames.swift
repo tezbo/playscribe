@@ -150,10 +150,19 @@ struct TourPickGames: View {
         let gridW = duo.size.width - safe.leading - safe.trailing - leadW - 3 * m
         return HStack(alignment: .top, spacing: m) {
             // From AX3 the leading column scrolls, so the title, line and search are reachable on a short landscape screen.
-            ScrollView { VStack(alignment: .leading, spacing: 12) { titleBlock; searchField } }
+            // From AX3 the line moves under the tiles, as in Closed portrait (the title, a 4-line line and the box did not fit 432 pt: the
+            // box showed as a 17 pt sliver, Quinn, AX5 Closed landscape), so the column reads title, box and the box is on screen unscrolled.
+            ScrollView { VStack(alignment: .leading, spacing: 12) { if splitsLine { if !typing { titleText } } else { titleBlock }; searchField } }
                 .dynamicTypeSize(...DynamicTypeSize.accessibility3)
                 .scrollIndicators(.hidden).scrollDisabled(!splitsLine).frame(width: leadW)
-            VStack(alignment: .leading, spacing: 12) { grid(width: gridW); buttonBar.dynamicTypeSize(...DynamicTypeSize.accessibility2) }.frame(width: gridW)
+            VStack(alignment: .leading, spacing: 12) {
+                if splitsLine {
+                    gridScroll(width: gridW, header: { EmptyView() }, footer: { if !typing { lineText.dynamicTypeSize(...DynamicTypeSize.accessibility3) } })
+                } else {
+                    grid(width: gridW)
+                }
+                buttonBar.dynamicTypeSize(...DynamicTypeSize.accessibility2)
+            }.frame(width: gridW)
         }
         .padding(.leading, safe.leading + m).padding(.trailing, safe.trailing + m)
         .padding(.top, max(safe.top, m)).padding(.bottom, typing ? m : max(safe.bottom, m))
