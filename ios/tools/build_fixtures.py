@@ -174,7 +174,7 @@ igdb = lambda gid: (snap.get(gid, {}).get("igdb") or {}).get("id") or IGDB_FALLB
 catalog = [
     {"id": "dawnwalker", "name": "The Blood of Dawnwalker", "developer": "Rebel Wolves", "publisher": "Bandai Namco Entertainment",
      "platforms": ["ps5", "pc", "xboxSeries"], "releaseDate": "2026-09-03", "igdbID": igdb("dawnwalker"),
-     "coverAsset": "dw-cover", "heroAsset": "dw-gameart-16x9", "featureAsset": "dw-wall-1736593755", "tones": ["#b2300f", "#1a0906"], "coverage": "full",
+     "coverAsset": "dw-cover", "heroAsset": "dw-gameart-16x9", "featureAsset": "dw-wall-1736593755", "tones": ["#b2300f", "#1a0906"], "coverage": "partial",
      "chapterArt": {"companion": ["dw-kv-16x9", "dw-kv-9x16"],
                     "world": ["dw-wall-1736593755", "dw-wall-1736593755"], "default": ["dw-gameart-16x9", "dw-gameart-9x16"]},
      # Scene 2 outer cover (docs/cover-motion-open.md): the official Steam launch trailer, streamed; 46.3-55.3 s is cut to cut.

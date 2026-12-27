@@ -175,6 +175,11 @@ struct AddGameSheet: View {
                     Color.clear.frame(width: 1, height: 1)
                         .accessibilityElement()
                         .accessibilityLabel("addstate pose=\(String(describing: duo.pose)) kb=\(Int(keyboardHeight)) picked=\(picked.count) q=\(query.count) sys=\(Int(KeyboardState.keyboardHeight))")
+                    // bug-246 diagnostic: the container height a keyboard leaves (dh) and the keyboard-free one (fh), in its own short element
+                    // (sim-use cuts labels at about 60 characters).
+                    Color.clear.frame(width: 1, height: 1)
+                        .accessibilityElement()
+                        .accessibilityLabel("addgeo dh=\(Int(duo.size.height)) fh=\(Int(duo.fullHeight))")
                 }
             }
             .onDisappear { model.addKeyboardUp = false }
@@ -244,6 +249,22 @@ struct AddGameSheet: View {
                 // keyboard and lays the list out above it, so no result sits under the button. The keyboard toolbar's button floated over the list and
                 // sat on a row's second line. Tabletop keeps the keyboard toolbar's button (#810): its lower half has no room for a 72 pt bar.
                 if !picked.isEmpty && !custom && (keyboardHeight == 0 || duo.pose != .tabletop) { addPickedBar }
+            }
+            // bug-246 (Quinn, tabadd x3 on 0d7678d): after a fold from Closed with the keyboard up, the system can keep a keyboard frame,
+            // and this NavigationStack applies it to its own content: the bar above sat 272 pt up the panel (y 622) though the panel
+            // itself ignores the keyboard (LowerHalfPanel), because that modifier does not reach inside the hosted stack. Tabletop has
+            // no text field (#973), so its content ignores the keyboard here too, outside the bottom insets so they read no keyboard.
+            // Not the custom-game form, whose fields still need lifting above a real keyboard (Max).
+            .ignoresSafeArea(.keyboard, edges: duo.pose == .tabletop && !custom ? .bottom : [])
+            // bug-246 diagnostic (internal QA routes only): the bottom inset this stack's content gets, and the system keyboard height.
+            .background {
+                if ProcessInfo.processInfo.arguments.contains("-qaRoute") {
+                    GeometryReader { p in
+                        Color.clear.frame(width: 1, height: 1)
+                            .accessibilityElement()
+                            .accessibilityLabel("addinset b=\(Int(p.safeAreaInsets.bottom)) sys=\(Int(KeyboardState.keyboardHeight))")
+                    }
+                }
             }
         }
         // Trailing placement on the inner display keeps the sheet's bar vertical and in the
@@ -459,7 +480,7 @@ struct AddGameSheet: View {
                                 .pickerStyle(.menu)
                                 .fixedSize()
                                 .frame(minHeight: 44)
-                                TabletopSearchButton(letter: letter, prompt: "Search PS5 games", hintShown: $hintShown)
+                                TabletopSearchButton(letter: letter, prompt: "Search PS5 games", typed: query, hintShown: $hintShown)
                                 if tabletopTypeIt && !axTabletop {
                                     Button { dismiss() } label: {
                                         Image(systemName: "xmark").font(PlayscribeFont.headline)

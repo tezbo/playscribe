@@ -113,11 +113,13 @@ struct LowerHalfPanel: View {
 
     var body: some View {
         if open {
-            let height = max(0, duo.size.height - fold.maxY)
+            // bug-246: the panel is the whole lower half whatever keyboard frame the system still reports, so its height comes from
+            // the keyboard-free container and it is placed from the fold down, not from a bottom edge a keyboard can move.
+            let height = max(0, duo.fullHeight - fold.maxY)
             // Beside the rail, never under it (Mac at 86a4b104: Settings rows ran to x 649 under the rail at 619 to 663, so a tap
             // on the Video lab switch hit the rail's Library button). The rail stays visible and works while a panel is open.
             let width = max(0, duo.size.width - TabletopRail.width)
-            ZStack(alignment: .bottomLeading) {
+            ZStack(alignment: .topLeading) {
                 // The stage above stays view only: a dimmer that takes no touches.
                 Color.black.opacity(0.4).ignoresSafeArea().allowsHitTesting(false)
                 Group {
@@ -142,11 +144,15 @@ struct LowerHalfPanel: View {
                 // Every touch inside the panel's frame is the panel's, never the page's beneath it.
                 .contentShape(Rectangle())
                 .accessibilityAddTraits(.isModal)
+                // The panel stops at the bottom safe area, so the Library's chips showed, and took taps,
+                // in the strip below it. A solid filler hangs below the panel's bottom edge (outside the
+                // clip) to cover it; the panel itself still starts exactly at the fold.
+                .overlay(alignment: .bottomLeading) { PlayscribeRole.bg.frame(width: width, height: 120).offset(y: 120) }
+                .position(x: width / 2, y: fold.maxY + height / 2)
             }
-            // The panel stops at the bottom safe area, so the Library's chips showed, and took taps,
-            // in the strip below it. A solid filler hangs below the panel's bottom edge (outside the
-            // clip) to cover it; the panel itself still starts exactly at the fold.
-            .overlay(alignment: .bottomLeading) { PlayscribeRole.bg.frame(width: width, height: 120).offset(y: 120) }
+            // Top-aligned in the space a keyboard leaves, so a taller keyboard-free frame runs on downward and never re-centres upward.
+            .frame(width: duo.size.width, height: duo.fullHeight, alignment: .topLeading)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .ignoresSafeArea(.keyboard)
             .slideTransition(.bottom)
             .zIndex(5)
