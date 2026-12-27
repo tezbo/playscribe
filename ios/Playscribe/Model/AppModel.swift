@@ -1880,7 +1880,7 @@ final class AppModel {
             let kind = extra.first { ["bug", "waiting", "stuck", "drifted", "other", "finished"].contains($0) } ?? ""
             func applyStatus(_ since: Date) {
                 setPlayStatus(gameID, kind == "finished" ? .finished(since: since)
-                              : .onBreak(reason: ([String: BreakReason](uniqueKeysWithValues: [("bug", .bug), ("waiting", .waitingForContent), ("stuck", .stuck), ("drifted", .drifted), ("other", .other)]))[kind], since: since))
+                              : .onBreak(reason: ([String: BreakReason](uniqueKeysWithValues: [("bug", .bug), ("waiting", .waitingForContent), ("stuck", .stuck), ("drifted", .drifted), ("other", .other)]))[kind], since: since), dated: true)
             }
             if entry(gameID) == nil, let g = fixtures.games.first(where: { $0.id == gameID }) { addGames([g], status: .owned) }
             setStatus(gameID, .owned)
@@ -2412,12 +2412,12 @@ final class AppModel {
             let aug = Date(timeIntervalSince1970: 1_786_000_000)
             switch parts[1] {
             case "playing": setPlayStatus(parts[0], .playing)
-            case "break": setPlayStatus(parts[0], .onBreak(reason: nil, since: aug))
-            case "reason": setPlayStatus(parts[0], .onBreak(reason: .bug, since: aug))
+            case "break": setPlayStatus(parts[0], .onBreak(reason: nil, since: aug), dated: true)
+            case "reason": setPlayStatus(parts[0], .onBreak(reason: .bug, since: aug), dated: true)
             // bug-164: the other two reasons, for the status line stills.
-            case "content": setPlayStatus(parts[0], .onBreak(reason: .waitingForContent, since: aug))
-            case "drifted": setPlayStatus(parts[0], .onBreak(reason: .drifted, since: aug))
-            case "finished": setPlayStatus(parts[0], .finished(since: aug))
+            case "content": setPlayStatus(parts[0], .onBreak(reason: .waitingForContent, since: aug), dated: true)
+            case "drifted": setPlayStatus(parts[0], .onBreak(reason: .drifted, since: aug), dated: true)
+            case "finished": setPlayStatus(parts[0], .finished(since: aug), dated: true)
             case "still": setPlayStatus(parts[0], .playing); qaForceStillPlaying = true
             default: break
             }
@@ -2608,7 +2608,10 @@ final class AppModel {
         if fixtures.games.first(where: { $0.id == game.id }) == nil, !data.customGames.contains(where: { $0.id == game.id }) {
             data.customGames.append(game)
         }
-        data.collection.insert(CollectionEntry(gameID: game.id, status: status, addedAt: .now, play: status == .owned && play != .unset ? play : nil), at: 0)
+        let owned = status == .owned && play != .unset
+        // bug-finish-date-never-given: dated only when the Add sheet's "When did you stop/finish?" was answered (the tap's own moment is not an answer).
+        data.collection.insert(CollectionEntry(gameID: game.id, status: status, addedAt: .now, play: owned ? play : nil,
+                                               playDated: owned ? play.datedAfterSet(from: .unset, wasDated: false) : nil), at: 0)
         // A-9: Owned follows all updates; Wishlist and Watching follow major ones.
         // New games follow the default; a per-game level is only set from the game's bell.
         if isFirst { data.notificationCardShows = max(data.notificationCardShows, 0) }
@@ -2645,10 +2648,15 @@ final class AppModel {
     /// s-09-play-status: the player's own word on playing a game. Owned games only; `.unset` clears it. No toast: the status line shows it.
     func playStatus(_ gameID: String) -> PlayStatus { entry(gameID)?.playStatus ?? .unset }
 
-    func setPlayStatus(_ gameID: String, _ play: PlayStatus) {
+    /// bug-finish-date-never-given: `dated` nil works out whether the player answered "When did you stop/finish?" (`PlayStatus.datedAfterSet`); QA routes
+    /// that stand for an answer pass true.
+    func setPlayStatus(_ gameID: String, _ play: PlayStatus, dated: Bool? = nil, now: Date = .now) {
         guard let i = data.collection.firstIndex(where: { $0.gameID == gameID }), data.collection[i].status == .owned else { return }
         let new: PlayStatus? = play == .unset ? nil : play
         guard data.collection[i].play != new else { return }
+        let old = data.collection[i].playStatus
+        let isDated = dated ?? play.datedAfterSet(from: old, wasDated: data.collection[i].playDated == true, now: now)
+        data.collection[i].playDated = new == nil ? nil : isDated
         data.collection[i].play = new
         Haptics.selection()
         publishComebackAlertSnapshot()

@@ -120,7 +120,7 @@ struct StillPlayingCard: View {
                     Button("Still playing") { model.markStillPlayingAsked(gameID) }
                         .buttonStyle(.bordered).buttonBorderShape(.capsule).controlBorder(.outlinedButton, in: Capsule()).frame(minHeight: 44).accessibilityIdentifier("stillPlayingYes").tappableFrame()
                     Button("Taking a break") {
-                        model.setPlayStatus(gameID, .onBreak(reason: nil, since: since))
+                        model.setPlayStatus(gameID, .onBreak(reason: nil, since: since), dated: false)   // bug-finish-date-never-given: an inferred date, never the player's answer
                         model.markStillPlayingAsked(gameID)
                         model.stillPlayingAsking = gameID
                     }
