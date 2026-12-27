@@ -175,6 +175,11 @@ struct AddGameSheet: View {
                     Color.clear.frame(width: 1, height: 1)
                         .accessibilityElement()
                         .accessibilityLabel("addstate pose=\(String(describing: duo.pose)) kb=\(Int(keyboardHeight)) picked=\(picked.count) q=\(query.count) sys=\(Int(KeyboardState.keyboardHeight))")
+                    // bug-246 diagnostic: the container height a keyboard leaves (dh) and the keyboard-free one (fh), in its own short element
+                    // (sim-use cuts labels at about 60 characters).
+                    Color.clear.frame(width: 1, height: 1)
+                        .accessibilityElement()
+                        .accessibilityLabel("addgeo dh=\(Int(duo.size.height)) fh=\(Int(duo.fullHeight))")
                 }
             }
             .onDisappear { model.addKeyboardUp = false }
