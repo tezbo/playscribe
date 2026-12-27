@@ -1698,7 +1698,7 @@ tabkb|tabkb-*) # bug-247 follow-up (Sam): Library search and the tour's pick scr
       cl=$(echo "$ui" | grep -E "#$c " | head -1)
       fy=$(echo "$cl" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x' '   ' | awk '{split($1,a,","); printf "%d %d", a[2], a[2]+$3}')
       echo "tabkb $kn tabletop $c: ${cl:-NONE}"
-      set -- $fy; { [ -n "${1:-}" ] && [ "$1" -ge 400 ] && [ "$2" -le 951 ]; } || FAILED="$FAILED tabkb-unreached:$kn-$c-y${1:-none}-${2:-none}"
+      t=${fy% *}; b=${fy#* }; { [ -n "$fy" ] && [ "$t" -ge 400 ] && [ "$b" -le 951 ]; } || FAILED="$FAILED tabkb-unreached:$kn-$c-y${t:-none}-${b:-none}"
     done
     sim-use swipe --from 300,800 --to 300,560 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap tabkb "$kn-AX5-tabletop-swiped"
     echo "tabkb $kn swiped: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E "#$fld " | head -1)"
