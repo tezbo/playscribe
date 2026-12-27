@@ -180,7 +180,7 @@ addpicked) # bug-121: Type it with a game picked and a second search typed, keyb
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 180 portrait; sleep 9; snap addpicked "3-open-portrait-$n"
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 90 portrait; sleep 9; snap addpicked "4-tabletop-$n"
   done ;;
-addbreak|addbreak2|addorder) # bug-235 (Jun's Aiko item 4; Iris): Add with "Taking a break" chosen. All six poses at AX5, Closed and Book at std. After each step the
+addbreak|addbreak2|addorder|addorder2) # bug-235 (Jun's Aiko item 4; Iris): Add with "Taking a break" chosen. All six poses at AX5, Closed and Book at std. After each step the
   # outline gives the search field, the folded summary and the Add bar frames. Pass bar: the field is on the first screen with the
   # questions open and after they fold; the folded row "Taking a break, after getting stuck, a year or more" shows whole; the Add bar's
   # top is 8 pt or more below the summary's bottom. Iris's sign: Closed std and AX5 before and after the fold, one Book std.
@@ -292,7 +292,7 @@ PY
   # Six poses at AX5 (Terry: a finding is fixed in all six or not fixed), std where the layout differs (Closed, Book). Two dispatches
   # to stay inside the 60 min job limit: addbreak (Iris's sign set and the one-tap check) or addbreak2 (the other AX5 poses).
   # addorder (bug-235 smaller step, Nadia): search leads, the answers stay unfolded; same steps, no folded-summary check.
-  [ "$s" = addorder ] && { export AB_NOFOLD=1; s=addbreak; }
+  case "$s" in addorder) export AB_NOFOLD=1; s=addbreak;; addorder2) export AB_NOFOLD=1; s=addbreak2;; esac
   if [ "$s" = addbreak ]; then
     # closed-std last: its one-tap check folds to Tabletop, and a failed Tabletop fold ends the run (twice: 51986240110, 52006921359).
     ab_run book-std UICTContentSizeCategoryL 120 landscape-left
