@@ -58,11 +58,12 @@ struct TourPickGames: View {
     @AccessibilityFocusState private var titleFocused: Bool
     @FocusState private var searchFocused: Bool
 
-    /// bug-239 (Jun, Leah, AX5 Closed): with the keyboard up the title, the search box and every result left the screen, because the
-    /// button bar (three buttons at the largest text) took all of the height the keyboard left. While the search field has focus at an
-    /// accessibility size the title block and the "Skip" buttons step aside: the search box and the first results stay on screen, and
-    /// "Add N games" stays when something is picked. They come back when the keyboard goes.
-    private var typing: Bool { searchFocused && typeSize.isAccessibilitySize }
+    /// bug-239 (Jun, Leah, AX5 Closed; Marcus, usual size, Closed): with the keyboard up the title, the search box and every result left the
+    /// screen, because the title and the button bar took all of the height the keyboard left (the box was cut off at the top from the second
+    /// game, when "Add 1 game" joined the bar). While the search field has focus, at every size, the title block and the two "Skip" buttons
+    /// step aside: the search box and the first results stay on screen, and "Add N games" stays when something is picked. They come back
+    /// when the keyboard goes.
+    private var typing: Bool { searchFocused }
 
     private var searching: Bool { query.trimmingCharacters(in: .whitespaces).count >= 2 }
     /// Search results replace the grid while typing; a tapped result is picked, not opened.
@@ -254,6 +255,7 @@ struct TourPickGames: View {
                 .autocorrectionDisabled()
                 .submitLabel(.search)
                 .focused($searchFocused)
+                .onSubmit { searchFocused = false }
                 .accessibilityIdentifier("tourPickSearch")
             if !query.isEmpty {
                 Button { query = "" } label: {
