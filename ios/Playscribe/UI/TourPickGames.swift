@@ -56,6 +56,13 @@ struct TourPickGames: View {
     @State private var offered: [CatalogGame] = []
     @State private var seeded = false
     @AccessibilityFocusState private var titleFocused: Bool
+    @FocusState private var searchFocused: Bool
+
+    /// bug-239 (Jun, Leah, AX5 Closed): with the keyboard up the title, the search box and every result left the screen, because the
+    /// button bar (three buttons at the largest text) took all of the height the keyboard left. While the search field has focus at an
+    /// accessibility size the title block and the "Skip" buttons step aside: the search box and the first results stay on screen, and
+    /// "Add N games" stays when something is picked. They come back when the keyboard goes.
+    private var typing: Bool { searchFocused && typeSize.isAccessibilitySize }
 
     private var searching: Bool { query.trimmingCharacters(in: .whitespaces).count >= 2 }
     /// Search results replace the grid while typing; a tapped result is picked, not opened.
@@ -108,7 +115,7 @@ struct TourPickGames: View {
         VStack(alignment: .leading, spacing: 12) {
             // From AX3 the title scrolls with the tiles and the line follows them (Quinn, AX5: no tile on the first screen).
             if splitsLine {
-                gridScroll(width: width, header: { VStack(alignment: .leading, spacing: 12) { titleText; searchField } }, footer: { lineText })
+                gridScroll(width: width, header: { VStack(alignment: .leading, spacing: 12) { if !typing { titleText }; searchField } }, footer: { if !typing { lineText } })
             } else {
                 titleBlock
                 searchField
@@ -187,7 +194,7 @@ struct TourPickGames: View {
         }
     }
 
-    private var stageTitle: some View { titleBlock.dynamicTypeSize(...DynamicTypeSize.accessibility2) }
+    private var stageTitle: some View { titleBlockAlways.dynamicTypeSize(...DynamicTypeSize.accessibility2) }
 
     /// Tabletop stage: three tile-shaped slots (3:4, as the tiles are), an outline when empty, the pick's cover once picked.
     private func stageSlots(width w: CGFloat) -> some View {
@@ -225,9 +232,13 @@ struct TourPickGames: View {
             .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private var titleBlock: some View {
+    private var titleBlockAlways: some View {
         VStack(alignment: .leading, spacing: 6) { titleText; lineText }
             .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder private var titleBlock: some View {
+        if !typing { titleBlockAlways }
     }
 
     /// From AX3 the title and line cannot share a first screen with a tile (B-12: a game is on the first screen), so the line moves
@@ -242,6 +253,7 @@ struct TourPickGames: View {
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.search)
+                .focused($searchFocused)
                 .accessibilityIdentifier("tourPickSearch")
             if !query.isEmpty {
                 Button { query = "" } label: {
@@ -309,6 +321,7 @@ struct TourPickGames: View {
                 .accessibilityShowsLargeContentViewer()
                 .tappableFrame()
             }
+            if !typing {
             Button { model.finishTourPicking(adding: []) } label: {
                 Text(TourPickCopy.skip).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.action)
                     .frame(maxWidth: .infinity, minHeight: 44)
@@ -327,6 +340,7 @@ struct TourPickGames: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("tourPickSkipTour")
             .tappableFrame()
+            }
         }
         .frame(maxWidth: .infinity)
     }
