@@ -28,13 +28,15 @@ struct TileMatchesPageTests {
     func likelyTile() {
         let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "tile-likely-\(UUID().uuidString).json"))
         let r = release("Update 26.70", daysAgo: 12, .assumed)
+        let official = release("Update 1", daysAgo: 12, .official)
+        m.markRead(r.id); m.markRead(official.id)
         #expect(r.isLikelyOnPS5)
         let p = m.tileCaption(row(latest: r))
         #expect(p.lead == "Likely on PS5" && p.statusLead)
         #expect(p.plain.hasPrefix("Likely on PS5 ") && !p.plain.contains("Updated"))
         #expect(m.tileAccessibilityLabel(row(latest: r)).contains("likely on PS5"))
         // An official update keeps the plain words.
-        #expect(m.tileCaption(row(latest: release("Update 1", daysAgo: 12, .official))).lead == "Updated")
+        #expect(m.tileCaption(row(latest: official)).lead == "Updated")
     }
 
     @Test("a newer press-reported PS5 update leads the tile as Reported on PS5, and the sort reads its date")
