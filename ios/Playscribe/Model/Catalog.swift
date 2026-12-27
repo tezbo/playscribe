@@ -355,10 +355,18 @@ struct CollectionEntry: Codable, Hashable {
     var play: PlayStatus?
     /// "Still playing?" was asked or dismissed for this game: it is asked once, ever.
     var stillPlayingAsked: Bool?
+    /// bug-finish-date-never-given (Jun's Leah, candidate 2): true only when the player answered "When did you stop?" or "When did you finish?". A break or
+    /// finish with no answer keeps the tap's moment as `since` (the comeback page counts from it) but the status line names no month.
+    /// Older saves have no key and can't tell an answer from a tap, so they read as unanswered ("A year or more" excepted: it is the epoch).
+    var playDated: Bool?
 
-    init(gameID: String, status: OwnershipStatus, addedAt: Date, play: PlayStatus? = nil, stillPlayingAsked: Bool? = nil) {
+    init(gameID: String, status: OwnershipStatus, addedAt: Date, play: PlayStatus? = nil, stillPlayingAsked: Bool? = nil, playDated: Bool? = nil) {
         self.gameID = gameID; self.status = status; self.addedAt = addedAt; self.play = play; self.stillPlayingAsked = stillPlayingAsked
+        self.playDated = playDated
     }
+
+    /// bug-finish-date-never-given: the game page's status line; a month only when the player gave one.
+    var playStatusLine: String { playStatus.ownedLine(dated: playDated == true) }
 
     /// Only an Owned game has a play status; Wishlist and Watching read as unset whatever was stored.
     var playStatus: PlayStatus { status == .owned ? (play ?? .unset) : .unset }
@@ -531,13 +539,25 @@ nonisolated enum PlayStatus: Codable, Hashable {
     }
 
     /// "Owned", "Owned, playing now", "Owned, taking a break since Aug 2026", "Owned, finished in Oct 2026" (UTC month, as release dates).
-    func ownedLine(monthFormat: (Date) -> String = PlayStatus.monthYear) -> String {
+    /// bug-finish-date-never-given: `dated` false (the player left "When did you stop/finish?" unanswered) names no month: "Owned, taking a break",
+    /// "Owned, finished". "A year or more" is always an answer, so it keeps its words.
+    func ownedLine(dated: Bool = true, monthFormat: (Date) -> String = PlayStatus.monthYear) -> String {
         switch self {
         case .unset: "Owned"
         case .playing: "Owned, playing now"
-        case let .onBreak(reason, since): "Owned, taking a break \(since == Self.openEnded ? "for over a year" : "since \(monthFormat(since))")\(reason?.statusClause.map { ", \($0)" } ?? "")"
-        case let .finished(since): since == Self.openEnded ? "Owned, finished over a year ago" : "Owned, finished in \(monthFormat(since))"
+        case let .onBreak(reason, since):
+            "Owned, taking a break\(since == Self.openEnded ? " for over a year" : dated ? " since \(monthFormat(since))" : "")\(reason?.statusClause.map { ", \($0)" } ?? "")"
+        case let .finished(since): since == Self.openEnded ? "Owned, finished over a year ago" : dated ? "Owned, finished in \(monthFormat(since))" : "Owned, finished"
         }
+    }
+
+    /// bug-finish-date-never-given: whether a newly set status carries the player's own answer to "When did you stop/finish?". A status with the same
+    /// `since` as before (only the reason changed) keeps the earlier flag; otherwise it is dated only if `since` is one of today's
+    /// answers (`stopEstimate`), never the tap's own moment or a date Playscribe inferred.
+    func datedAfterSet(from old: PlayStatus, wasDated: Bool, now: Date = .now) -> Bool {
+        guard let since else { return false }
+        if old.since == since { return wasDated }
+        return stopEstimate(now: now) != nil
     }
 
     nonisolated static func monthYear(_ d: Date) -> String {
