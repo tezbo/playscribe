@@ -1698,6 +1698,24 @@ tabadd|tabadd-*) # bug-230 (#1125, Theo): Add with one game picked, keyboard up 
       sb=$(echo "$ui" | grep -E 'Group  ""  \(0,' | head -1 | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x' '   ' | awk '{split($1,a,","); printf "%d", a[2]+$3}')
       echo "tabadd $zn from$from sheetbottom=${sb:-none} barbottom=${bb:-none} gap=$(( ${sb:-0} - ${bb:-0} ))"
       { [ -n "$sb" ] && [ -n "$bb" ] && [ $(( sb - bb )) -le 48 ]; } || FAILED="$FAILED tabadd-bargap:$zn-from$from-gap$(( ${sb:-0} - ${bb:-0} ))"; fi
+    # bug-247 (Sam): Back and Close whole and below the panel's top edge (the sheet Group's y; at AX5 the stale keyboard frame drew
+    # them at 461-510 over a panel clipped from about 495, run 52137409175), and the panel drawn from the fold (rail top).
+    pt=$(echo "$ui" | grep -E 'Group  ""  \(0,' | head -1 | grep -o '([0-9.]*,[0-9.]* ' | tail -1 | tr -d '(' | cut -d, -f2 | cut -d. -f1)
+    for b in back close; do
+      bl=$(echo "$ui" | grep -E "#$b " | head -1); by=$(echo "$bl" | grep -o '([0-9.]*,[0-9.]* ' | tail -1 | tr -d '(' | cut -d, -f2 | cut -d. -f1)
+      echo "tabadd $zn from$from $b: ${bl:-NONE} | panel top ${pt:-none}"
+      { [ -n "$by" ] && [ -n "$pt" ] && [ "$by" -ge "$pt" ]; } || FAILED="$FAILED tabadd-$b-cut:$zn-from$from-y${by:-none}-top${pt:-none}"
+    done
+    # bug-247 (Sam): the search row with the typed words is one swipe away. Swipe down once on the list (middle of the panel), shoot,
+    # and read the Tabletop search box: value "elden ring" (the route's typed words), whole and below the panel top.
+    if [ -n "$pt" ]; then
+      sim-use swipe --from 300,$(( pt + 120 )) --to 300,$(( pt + 420 )) --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
+      snap tabadd "$zn-from$from-tabletop-swiped"
+      ui2=$(sim-use ui --device "$UDID" 2>/dev/null); sl=$(echo "$ui2" | grep -E '#tabletopSearch' | head -1)
+      sy=$(echo "$sl" | grep -o '([0-9.]*,[0-9.]* ' | tail -1 | tr -d '(' | cut -d, -f2 | cut -d. -f1)
+      echo "tabadd $zn from$from swiped search: ${sl:-NONE}"
+      { echo "$sl" | grep -q 'value="elden ring"' && [ -n "$sy" ] && [ "$sy" -ge "$pt" ]; } || FAILED="$FAILED tabadd-search-unreached:$zn-from$from"
+    fi
   done ;;
 video) # row 9: hinge sweep recording with frame timing
   launch -qaRoute library/playing; fold 180 landscape-left
