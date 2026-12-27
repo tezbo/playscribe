@@ -150,8 +150,14 @@ extension AppModel {
             try? await Task.sleep(for: after)
             guard let self, let now = self.sourceSearches[id], now.startedAt == started, now.isSearching else { return }
             self.sourceSearchTasks[id]?.cancel()
-            self.finishSourceSearch(id, .nothingFound(checkedAt: .now))
+            self.finishSourceSearch(id, self.deadlinePhase(id))
         }
+    }
+
+    /// The state a search ends in when its time is up. A game that holds bundled releases but no feed history asked for it and got no
+    /// answer: that is a failed look ("Couldn’t look for PS5 updates."), never "No PS5 updates found yet" under an update it shows.
+    func deadlinePhase(_ id: String, now: Date = .now) -> SourceSearch.Phase {
+        gameReleases[id] == nil && !ps5Releases(id).isEmpty ? .requestFailed : .nothingFound(checkedAt: now)
     }
 
     /// Refreshes the feed until the game's updates arrive or the timeout passes.
@@ -176,7 +182,8 @@ extension AppModel {
     func retrySourceSearch(_ id: String) {
         guard let g = game(id) else { return }
         sourceSearches[id] = nil
-        startSourceSearch(g)
+        // A tracked game whose history failed to load asks for that history again; any other asks the search again.
+        if needsHistoryLoad(g) { startHistoryLoad(g) } else { startSourceSearch(g) }
     }
 
     /// Whether this game's page, card or tile shows a source-on-add state right now.
