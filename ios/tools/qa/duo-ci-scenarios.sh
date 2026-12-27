@@ -1698,7 +1698,11 @@ foldtypesa|foldtypesb) # PROPOSAL (Theo for Quinn, Sam's conditions, 26 Dec): fo
   # Two dispatches to stay inside the 60 min job limit: foldtypesa (tap path) and foldtypesb (typed path).
   if [ "$s" = foldtypesa ]; then
     fta_tap() { # tap the search field, as a tester does: the only thing that makes the keyboard wanted on add/type
-      local l x y w h; l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'addSearchField' | head -1)
+      # After a relaunch sim-use still tracks the old process and its outline has no field (run 52116357602: "no field found"):
+      # reset its app tracking and look again for up to 30 s.
+      local l x y w h i; for i in 1 2 3 4 5 6 7 8 9 10; do
+        l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'addSearchField' | head -1); [ -n "$l" ] && break
+        sim-use app-state --reset --device "$UDID" >/dev/null 2>&1; sleep 3; done
       read -r x y w h <<<"$(echo "$l" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
       [ -n "${x:-}" ] && sim-use tap -x "$(python3 -c "print(int($x+$w/2))")" -y "$(python3 -c "print(int($y+$h/2))")" --device "$UDID" >/dev/null 2>&1
       echo "foldtypes A tap: ${l:-no field found}"; sleep 5; }
