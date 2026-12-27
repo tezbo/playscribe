@@ -471,9 +471,10 @@ struct AddGameSheet: View {
                         .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
                         playRow
                     } else if !twoPage {
+                        // bug-235 (Iris): search is the job of Add, so it leads under the status; the play questions follow it.
                         if !typingCompact { statusPicker }
-                        playRow
                         searchField
+                        playRow
                     }
                     // Offline state 7: rows keep their placeholder covers; say why.
                     if case .failed(offline: true) = model.checkState {
@@ -556,8 +557,8 @@ struct AddGameSheet: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(sheetTitle).font(PlayscribeFont.title3).accessibilityAddTraits(.isHeader)
                     statusPicker
-                    playRow
                     searchField
+                    playRow
                     if debounced.count < 2 && keyboardHeight == 0 {
                         ForEach(AddMethod.available.filter { $0 != .typeIt }) { m in
                             Button { method = m } label: {
