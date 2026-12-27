@@ -1230,7 +1230,7 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
       local sw all before after; before=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#outerNoticeLine0|#tourAlertsTurnOn|Heading' | head -2 | cut -c1-140 | tr '\n' '|')
       # Tabletop: the upper half is a view-only stage, so the swipe must start and end in the lower half (run 52027736930: a swipe from y 380
       # began on the stage and the page never moved).
-      local swf="200,380" swt="200,150"; case "$name" in *tabletop*) swf="300,880"; swt="300,560";; esac
+      local swf="200,380" swt="200,150"; case "$name" in *tabletop*) swf="300,880"; swt="300,560";; *book*|*open-landscape*) swf="720,380"; swt="720,150";; esac   # Book and Open landscape: the update is on the right page (run 52043334984: x 200 swiped the game page)
       for sw in 1 2 3 4 5 6 7 8 9 10; do
         sim-use swipe --from "$swf" --to "$swt" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
         all=1; local o; o=$(sim-use ui --device "$UDID" 2>/dev/null); for id in $SCROLLREQ; do case "$id" in *"<"*) continue;; esac; echo "$o" | grep -q "#$id " || all=""; done
