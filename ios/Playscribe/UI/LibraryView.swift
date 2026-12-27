@@ -1599,7 +1599,12 @@ struct TileCaption: View {
         let lead = p.newUpdate && p.newUpdateInline ? p.newUpdateText : p.lead
         let action = p.newUpdate && p.newUpdateInline
         let date = p.date
-        if let lead, !date.isEmpty {
+        if p.statusLead, let lead, !date.isEmpty {
+            VStack(alignment: .leading, spacing: 0) {
+                Self.word(lead, action: false)
+                Text(date).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+            }
+        } else if let lead, !date.isEmpty {
             ViewThatFits(in: .horizontal) {
                 Text("\(Text(lead).foregroundStyle(action ? PlayscribeRole.action : PlayscribeRole.textSecondary)) \(Text(date).foregroundStyle(PlayscribeRole.textSecondary))")
                     .lineLimit(1).fixedSize(horizontal: true, vertical: true)
@@ -1711,6 +1716,9 @@ struct StatusCircle: View {
 
 extension AppModel {
     enum TileDateKind { case unread, recent, older, none, playsOnPS5, notOnPS5
+        /// Marcus, c689dd1a: the tile says what the page says. A likely update is "Likely on PS5 8 Dec", never "Updated 8 Dec"; a newer
+        /// press-reported one is "Reported on PS5 19 Aug", never the game's release date.
+        case likely, reported
         /// bug-217: no confirmed PS5 update, but the app holds a newer PC-only one: "Out on PC 5 Jun", never just "Released".
         case pcOnly }
 
@@ -1721,12 +1729,14 @@ extension AppModel {
         if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay) {
             return (row.latest.map { isUnread($0) ? .unread : .none } ?? .none, line)
         }
+        if let rep = row.reported { return (.reported, Self.tileDay(rep.ps5Date)) }
         if let r = row.latest {
             let d = r.ps5Date
             if isUnread(r) { return (.unread, Self.tileDay(d)) }
             // bug-217 (Priya's data answers: Stardew Valley read "Updated Feb 2021" over assumed 2024 rows, 82 games like it): the tile
             // never gives an old confirmed date alone while the app holds a newer PC-only or assumed update. It says what the page says.
             if let s = newestPCStory(row.id), s.day > d { return (.pcOnly, s.day.shortDay.replacingOccurrences(of: " ", with: "\u{00A0}")) }
+            if r.isLikelyOnPS5 { return (.likely, Self.tileDay(d)) }
             return (d > .now.addingTimeInterval(-7 * 86400) ? .recent : .older, Self.tileDay(d))
         }
         if let s = newestPCStory(row.id), row.game.releaseDate?.isoDay.map({ s.day > $0 }) ?? true { return (.pcOnly, s.day.shortDay.replacingOccurrences(of: " ", with: "\u{00A0}")) }
@@ -1746,6 +1756,8 @@ extension AppModel {
         var newUpdate = false
         var newUpdateInline = false
         var lead: String?
+        /// The lead is a PS5 status ("Likely on PS5"), not a verb: it wraps on whole words above its date and is never dropped.
+        var statusLead = false
         var date: String
         var newUpdateText: String { "New\u{00A0}update" }
         /// The words as shown, for tests: "Wishlist / New update 10 Dec".
@@ -1779,6 +1791,8 @@ extension AppModel {
         switch state.kind {
         case .unread: p.newUpdate = true; p.newUpdateInline = true
         case .recent, .older: p.lead = "Updated"
+        case .likely: p.lead = PS5StatusLines.likelyWords; p.statusLead = true
+        case .reported: p.lead = "Reported on PS5"; p.statusLead = true
         case .none:
             if state.text == "TBA" { p.date = row.game.isAddedByYou ? CatalogGame.addedByYou : "Release date TBA" }
             else if row.game.releaseState().map({ $0 != .upcoming }) ?? false { p.lead = "Released" }
@@ -1851,6 +1865,8 @@ extension AppModel {
             when = Self.tileUpdateWords(state.kind, state.text)
                 // bug-169 (Iris): no new visible text on the tile; VoiceOver hears it after the New update chip.
                 + (state.kind == .unread && notesUnreadable(row.id) ? ", \(HonestMiss.spokenUnreadable)" : "")
+        case .likely, .reported:
+            when = (state.kind == .likely ? "likely on PS5 " : "reported on PS5 ") + state.text
         case .pcOnly:
             // Ezra: VoiceOver gets the month in full, as the update row's spoken date does ("5 June 2026"), never "Jun".
             let story = newestPCStory(row.id)
