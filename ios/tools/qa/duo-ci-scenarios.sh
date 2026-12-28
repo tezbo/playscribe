@@ -319,6 +319,11 @@ removemenu) # s-06-remove-row-ax5-wrap + r060-version-chip-spoken: the game's st
   sim-use swipe --from 200,500 --to 200,200 --device "$UDID" >/dev/null 2>&1; sleep 2; snap removemenu 1b-closed-portrait-AX5-scrolled-to-remove
   launch -qaRoute gamepage/dawnwalker -qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5; tapRail status; snap removemenu 2-closed-landscape-AX5
   launch -qaRoute gamepage/dawnwalker -qaOrientation portrait -UIPreferredContentSizeCategoryName $AX5; fold 90 portrait; tapRail status; snap removemenu 3-tabletop-AX5 ;;
+libcap) # Quinn: Library tile captions, Closed portrait AX5, tiles in frame. Launch library/playing, swipe up a step at a time (outline read each time, no still) until a #tile- is listed on screen, then a still; two more steps with stills.
+  launch -qaRoute library/playing -qaOrientation portrait -UIPreferredContentSizeCategoryName $AX5; sleep 4
+  for k in 1 2 3 4 5 6 7 8; do sim-use swipe --from 233,560 --to 233,220 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
+    ui=$(sim-use ui --device "$UDID" 2>/dev/null); tl=$(echo "$ui" | grep -c '#tile-'); echo "libcap swipe $k: tiles listed $tl"
+    if [ "$tl" -gt 0 ]; then snap libcap "tiles-$k"; echo "$ui" | grep -E 'tile-|Likely|Updated|New update|PS5' | cut -c1-140 | head -12 | sed 's/^/libcap words: /'; sim-use swipe --from 233,560 --to 233,300 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap libcap "tiles-$k-more"; break; fi; done ;;
 lane) # AX/VoiceOver lane (0.6.0): LANE_ROUTES (space list of -qaRoute values), each at AX5 in Closed portrait, Closed landscape and Tabletop;
   # first screen then scrolled to the end, so a baseline on main and the PR share one matrix. LANE_AX (AX5|std) picks the text size.
   size=$AX5; [ "${LANE_AX:-AX5}" = std ] && size=UICTContentSizeCategoryL
