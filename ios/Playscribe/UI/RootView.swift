@@ -181,10 +181,13 @@ struct RootView: View {
             // can keep a keyboard frame, and the stage and the panel's pinned row were laid out in what it left (dh=473 of 835): the
             // Library squeezed and Back and Close drawn above the panel's clip. While Add (not its custom form, whose fields still lift
             // above a real keyboard) is open in Tabletop, the whole tree takes the keyboard-free size and ignores the keyboard.
-            let addFree = liveDuo.pose == .tabletop && model.addSheetOpen && !model.addCustomOpen
+            // bug-257: not only while Add is open. After Close the system can keep a keyboard inset with no keyboard, so the rail and
+            // the splits sat in what it left; Tabletop keeps the keyboard-free size until a field that raises the keyboard is in use.
+            let addFree = DuoContext.tabletopKeyboardFree(pose: liveDuo.pose, addCustomOpen: model.addSheetOpen && model.addCustomOpen,
+                                                          fieldFocused: model.keyboardFieldFocused)
             let duo = addFree ? liveDuo.keyboardFreeInTabletop() : liveDuo
             let _ = { model.livePose = duo.pose; model.liveRightPage = duo.pose == .book || (duo.pose == .flat && duo.isLandscape)
-                      model.liveSizes = "live=\(Int(liveDuo.size.width))x\(Int(liveDuo.size.height)) full=\(Int(liveDuo.fullHeight)) root=\(Int(duo.size.width))x\(Int(duo.size.height))" }()
+                      model.liveSizes = "live=\(Int(liveDuo.size.width))x\(Int(liveDuo.size.height)) full=\(Int(liveDuo.fullHeight)) root=\(Int(duo.size.width))x\(Int(duo.size.height)) free=\(addFree)" }()
             ZStack {
                 TabRoot(duo: duo)
                     .environment(\.railWidth, duo.pose == .tabletop ? TabletopRail.width : 0)

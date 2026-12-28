@@ -317,6 +317,11 @@ final class AppModel {
     @ObservationIgnored var addDraft: AddDraft?
     /// bug-247: the Add sheet is on its custom-game form (observed, unlike the draft), whose fields can raise a real keyboard in Tabletop.
     var addCustomOpen = false
+    /// bug-257: a text field that raises the keyboard has focus (Library search, the tour's pick-screen search). Only then does the
+    /// Tabletop shell give way to the keyboard.
+    var keyboardFieldFocused = false
+    /// bug-257: the keyboard edges a Tabletop split ignores: none while a field is in use, else the bottom.
+    static func splitKeyboardEdges(fieldFocused: Bool) -> Edge.Set { fieldFocused ? [] : .bottom }
     /// bug-136: Add's draft kept across a close that a pill tap caused (see openPill).
     @ObservationIgnored var parkedAddDraft: AddDraft?
     /// bug-136 (Iris): while Add or Settings is up, the N-7 pill shows on that sheet (SheetPill), not on the page under it.
