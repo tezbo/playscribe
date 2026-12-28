@@ -34,12 +34,11 @@ Checks
 
 Known in this beta
 - Large text, Tabletop, with the Add sheet open: the Library's Previous and Next buttons can break mid-word behind it. The fix is first after this beta.
-- Large text, Book: the "Seen on PC only" caption on a PC-only tile wraps one word per line. Planned for 0.9.
+- Largest text: Library tile captions such as "Seen on PC only" wrap one word per line, and a date can lose its word ("10 Dec" for "Updated 10 Dec").
 - Rarely, the keyboard closes when you fold while searching in Add. Your words stay; tap the search box to carry on.
 - Large text: the "Turn on the outer cover" card needs scrolling to reach its buttons.
 - Tabletop: the tour's Tabletop tip may not show.
 - Largest text, Tabletop: in Add, results sit below the play questions. Scroll to reach them.
-- Largest text: a tile with a bare date, such as "14 Dec", is showing the release date.
 - A rare glitch where a scrolled Companion page showed a stray element was not reproduced and is not fixed.
 
 Feedback you send through TestFlight, including its comment, may appear in our public issue tracker, so leave out personal details.
