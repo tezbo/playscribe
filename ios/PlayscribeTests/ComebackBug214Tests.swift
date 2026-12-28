@@ -118,7 +118,7 @@ struct ComebackBug214Tests {
         let b = Self.rel("Patch 1.1.33502", "2026-12-23", [Self.item("Fixed a gap in the wall near the bench", "fixed")], ver: .assumed)
         let s = ComebackSummary(releases: [old, a, b], since: PlayStatus.openEnded, now: Self.now)
         #expect(s.updates.count == 2 && s.pcOnlyLeftOut == 1)
-        #expect(s.leftOutLine == "1 update seen on PC only isn’t counted here.")
+        #expect(s.leftOutLine == "1 update seen on PC only isn’t in this count.")
         let none = ComebackSummary(releases: [a, b], since: PlayStatus.openEnded, now: Self.now)
         #expect(none.leftOutLine == nil)
     }

@@ -181,11 +181,11 @@ nonisolated struct ComebackSummary: Hashable {
     /// Updates in the window the page does not count because the game page files them under PC updates (30 days old, never confirmed on PS5).
     private(set) var pcOnlyLeftOut = 0
 
-    /// "1 update seen on PC only isn’t counted here." The tile's own words ("Seen on PC only"), never a claim about the player's PS5.
+    /// "1 update seen on PC only isn’t in this count." The tile's own words ("Seen on PC only"), never a claim about the player's PS5.
     var leftOutLine: String? {
         guard pcOnlyLeftOut > 0, !updates.isEmpty else { return nil }
-        return pcOnlyLeftOut == 1 ? "1 update seen on PC only isn’t counted here."
-                                  : "\(pcOnlyLeftOut) updates seen on PC only aren’t counted here."
+        return pcOnlyLeftOut == 1 ? "1 update seen on PC only isn’t in this count."
+                                  : "\(pcOnlyLeftOut) updates seen on PC only aren’t in this count."
     }
 
     init(releases: [Release], since: Date, finished: Bool = false, now: Date = .now) {
