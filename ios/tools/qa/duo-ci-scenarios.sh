@@ -1754,6 +1754,7 @@ tabpanel) # Quinn (Theo bug-257 #1140): Tabletop game page scrolled down, a pane
   snap tabpanel 1-scrolled
   ui=$(sim-use ui --device "$UDID" 2>/dev/null); echo "tabpanel before: $(echo "$ui" | grep -o 'qa-arrange epoch=[0-9]*' | head -1)"; echo "$ui" | grep -E 'Button|Heading|StaticText' | cut -c1-130 | head -24 | sed 's/^/tabpanel before: /'
   tg=$(echo "$ui" | grep -E 'Button  "(Out on PS5|Likely on PS5|Reported|Official|PC update)' | head -1); echo "tabpanel tag: ${tg:-NONE}"
+  [ -n "$tg" ] || { tg=$(echo "$ui" | grep -E '#ps5Status' | head -1); echo "tabpanel fallback status element: ${tg:-NONE}"; }
   tx=$(echo "$tg" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $1+$3/2}'); ty=$(echo "$tg" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $2+$4/2}')
   [ -n "$tx" ] && { sim-use tap -x $tx -y $ty --device "$UDID" >/dev/null 2>&1; sleep 4; snap tabpanel 2-panel-open; cl=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#close ' | head -1); echo "tabpanel close: ${cl:-NONE}"
     cx=$(echo "$cl" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $1+$3/2}'); cy=$(echo "$cl" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $2+$4/2}')
