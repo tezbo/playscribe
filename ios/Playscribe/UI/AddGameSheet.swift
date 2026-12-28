@@ -183,6 +183,8 @@ struct AddGameSheet: View {
                 }
             }
             .onDisappear { model.addKeyboardUp = false }
+            // bug-247: not cleared on disappear (a fold builds two sheets and the old one goes last); the next sheet sets it at once.
+            .onChange(of: custom, initial: true) { _, c in model.addCustomOpen = c }
             .onChange(of: query) { _, _ in if searchFocused { lastTyped = .now } }
             .onChange(of: searchFocused) { _, f in
                 // Wanted is set when the field takes focus. It is NOT cleared when focus is lost: a sheet that is rebuilt or

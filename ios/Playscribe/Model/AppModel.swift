@@ -315,6 +315,8 @@ final class AppModel {
     /// What the Add UI held when its form switched (sheet, right-page panel or Tabletop panel) while still open, so the typed
     /// query and the picks come back in the new form. Cleared whenever Add opens or closes.
     @ObservationIgnored var addDraft: AddDraft?
+    /// bug-247: the Add sheet is on its custom-game form (observed, unlike the draft), whose fields can raise a real keyboard in Tabletop.
+    var addCustomOpen = false
     /// bug-136: Add's draft kept across a close that a pill tap caused (see openPill).
     @ObservationIgnored var parkedAddDraft: AddDraft?
     /// bug-136 (Iris): while Add or Settings is up, the N-7 pill shows on that sheet (SheetPill), not on the page under it.
