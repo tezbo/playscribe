@@ -159,6 +159,12 @@ struct ComebackView: View {
                     .accessibilityIdentifier("comebackMode")
             }
             reasonOnly
+            // Iris: the last line of the header block, after the reason and any unsorted-notes caveat, before the first group.
+            if let left = content.summary.leftOutLine {
+                Text(left).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("comebackLeftOut")
+            }
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility3)
     }
