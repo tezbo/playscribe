@@ -1709,6 +1709,9 @@ tabclose3|tabclose3-*) # Quinn (Sam 28 Dec): Add-open fold to Tabletop then Clos
     miny=$(echo "$u2" | grep -E '#deckStepPrevious|#tabletopSearch|#tile-' | grep -o '([0-9.]*,[0-9.]* ' | tr -d '(' | cut -d, -f2 | cut -d. -f1 | sort -n | head -1)
     cnt=$(echo "$u2" | grep -cE '#deckStepPrevious|#tabletopSearch|#tile-')
     echo "tabclose3 valid $tcv Library controls: $cnt listed, lowest y=${miny:-none}"
+    rl=$(echo "$u2" | grep -E '#rail.add|#settingsButton|"Library"' | grep -o '"[A-Za-z ]*"  [^(]*([0-9]*,[0-9]*' | tr '\n' ';'); raily=$(echo "$u2" | grep -E '#rail.add' | grep -o '([0-9]*,[0-9]*' | tr -d '(' | cut -d, -f2 | head -1)
+    echo "tabclose3 valid $tcv rail: ${rl:-none} (rail Add must be y>=496; it is y=${raily:-none})"
+    [ -n "$raily" ] && [ "$raily" -ge 496 ] || miny=0
     if [ "${cnt:-0}" -ge 2 ] && [ -n "$miny" ] && [ "$miny" -ge 504 ]; then tcp=$((tcp+1)); echo "tabclose3 valid $tcv RESULT: PASS"; else echo "tabclose3 valid $tcv RESULT: WRONG-OR-UNREAD (see still)"; fi
   done
   echo "tabclose3 SUMMARY: valid folds $tcv of 3, passed $tcp, tries $tcn"
