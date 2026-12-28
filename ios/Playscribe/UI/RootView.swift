@@ -702,6 +702,10 @@ struct LowerMessages: View {
                             .tappableFrame()
                     }
                 }
+                // bug-236 (Jun, Aiko at the largest text): at AX5 the toast was four lines, 178 by 241 pt, over the Library heading and the
+                // Checked line. It reads at most AX2 (the comeback page caps its header the same way); the words still wrap whole and the
+                // VoiceOver label is unchanged.
+                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 10)
                 .frame(minHeight: 44)
