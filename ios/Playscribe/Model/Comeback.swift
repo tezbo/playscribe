@@ -178,6 +178,16 @@ nonisolated struct ComebackSummary: Hashable {
     }
     var isEmpty: Bool { updates.isEmpty }
 
+    /// Updates in the window the page does not count because the game page files them under PC updates (30 days old, never confirmed on PS5).
+    private(set) var pcOnlyLeftOut = 0
+
+    /// "1 update seen on PC only isn’t in this count." The tile's own words ("Seen on PC only"), never a claim about the player's PS5.
+    var leftOutLine: String? {
+        guard pcOnlyLeftOut > 0, !updates.isEmpty else { return nil }
+        return pcOnlyLeftOut == 1 ? "1 update seen on PC only isn’t in this count."
+                                  : "\(pcOnlyLeftOut) updates seen on PC only aren’t in this count."
+    }
+
     init(releases: [Release], since: Date, finished: Bool = false, now: Date = .now) {
         self.since = since
         self.finished = finished
@@ -185,15 +195,16 @@ nonisolated struct ComebackSummary: Hashable {
         // "A year or more" has no date, but it is not "ever": an update older than a year, or one the game's page files under PC updates, is
         // not something the player has had since they left (Marcus, Hogwarts Legacy, c689dd1a). It counts the last year.
         let sinceDay = Self.day(since == PlayStatus.openEnded ? now.addingTimeInterval(-Self.yearOrMoreDays * 86_400) : since)
-        updates = releases
-            .filter { r in
-                // bug-178 (Quinn on #1051): a press-only row shows quietly on the game page, never as a reason to return or as "out on PS5".
-                r.ps4 != true && r.launch != true && !r.isPressOnlyPS5 && Self.day(r.announcedAt) >= sinceDay
-                    && r.platforms.contains { $0.platform == .ps5 && $0.status == .live }
-                    // The same rule as the game page's two lists: a likely update 30 days old is a PC update there, never a PS5 one.
-                    && r.staleLikely(now: now) == nil
-            }
-            .sorted { $0.announcedAt > $1.announcedAt }
+        let inWindow = releases.filter { r in
+            // bug-178 (Quinn on #1051): a press-only row shows quietly on the game page, never as a reason to return or as "out on PS5".
+            r.ps4 != true && r.launch != true && !r.isPressOnlyPS5 && Self.day(r.announcedAt) >= sinceDay
+                && r.platforms.contains { $0.platform == .ps5 && $0.status == .live }
+        }
+        // The same rule as the game page's two lists: a likely update 30 days old is a PC update there, never a PS5 one.
+        updates = inWindow.filter { $0.staleLikely(now: now) == nil }.sorted { $0.announcedAt > $1.announcedAt }
+        // Jun's Silksong, final candidate: "The 2 updates since your break" left out a third, 287 days old and only assumed. The page says
+        // so rather than let the count read as the whole year.
+        pcOnlyLeftOut = inWindow.count - updates.count
         var seen = Set<String>()
         for r in updates {
             if r.isLikelyOnPS5 { likely += 1 } else { confirmed += 1 }   // pending joins assumed (bug-152, Iris)
