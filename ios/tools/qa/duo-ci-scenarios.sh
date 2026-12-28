@@ -1689,12 +1689,12 @@ tabclose3-*) # Quinn (Sam 28 Dec): the Add-open fold-to-Tabletop then Close, thr
   for n in 1 2 3; do
     launch -qaRoute add/picked/elden+ring -UIPreferredContentSizeCategoryName $tcs; sleep 8
     fold 90 portrait || { echo "tabclose3 $n: FOLD FAILED"; continue; }; sleep 14; snap tabclose3 "$n-1-tabletop"
-    u1=$(sim-use ui --device "$UDID" 2>/dev/null); echo "tabclose3 $n behind-sheet epoch: $(echo "$u1" | grep -o 'qa-arrange epoch=[0-9]*' | head -1)"
+    u1=$(sim-use ui --device "$UDID" 2>/dev/null); echo "tabclose3 $n behind-sheet epoch: $(echo "$u1" | grep -o 'qa-arrange epoch=[0-9]*' | head -1)"; echo "tabclose3 $n behind-sheet trail: $(echo "$u1" | grep -o 'qaArrange[^"]*' | head -3)"
     cl=$(echo "$u1" | grep -E '#close ' | head -1)
     cx=$(echo "$cl" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $1+$3/2}'); cy=$(echo "$cl" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $2+$4/2}')
     [ -n "$cx" ] || { cx=555; cy=526; echo "tabclose3 $n: Close not in outline, tapping 555,526"; }
     sim-use tap -x $cx -y $cy --device "$UDID" >/dev/null 2>&1; sleep 6; snap tabclose3 "$n-2-after-close"
-    u2=$(sim-use ui --device "$UDID" 2>/dev/null); echo "tabclose3 $n after-close epoch: $(echo "$u2" | grep -o 'qa-arrange epoch=[0-9]*' | head -1)"
+    u2=$(sim-use ui --device "$UDID" 2>/dev/null); echo "tabclose3 $n after-close epoch: $(echo "$u2" | grep -o 'qa-arrange epoch=[0-9]*' | head -1)"; echo "tabclose3 $n after-close trail: $(echo "$u2" | grep -o 'qaArrange[^"]*' | head -3)"; echo "$u1" > "$OUT/tabclose3-$n-a1-outline.txt" 2>/dev/null; echo "$u2" > "$OUT/tabclose3-$n-a3-outline.txt" 2>/dev/null
     miny=$(echo "$u2" | grep -E '#deckStepPrevious|#tabletopSearch|#tile-' | grep -o '([0-9.]*,[0-9.]* ' | tr -d '(' | cut -d, -f2 | cut -d. -f1 | sort -n | head -1)
     cnt=$(echo "$u2" | grep -cE '#deckStepPrevious|#tabletopSearch|#tile-')
     echo "tabclose3 $n after-close Library controls: $cnt listed, lowest y=${miny:-none}"
