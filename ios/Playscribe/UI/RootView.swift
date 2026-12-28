@@ -109,7 +109,7 @@ struct LowerHalfPanel: View {
     var duo: DuoContext
     var fold: CGRect
 
-    private var open: Bool { model.addSheetOpen || model.settingsOpen || model.linksSheetOpen || model.tagExplainer != nil || model.keepCurrentDetailsOpen }
+    private var open: Bool { model.lowerPanelUp }
 
     var body: some View {
         if open {
@@ -218,7 +218,9 @@ struct RootView: View {
             .ignoresSafeArea(.keyboard, edges: addFree ? .bottom : [])
             .animation(poseAnimation, value: duo.pose)
             // s-tour-b-04: Book and Tabletop each get one tip the first time; the Closed prompt goes on any tap or scroll elsewhere.
-            .onChange(of: duo.pose, initial: true) { _, pose in model.poseChanged(to: pose) }
+            .onChange(of: duo.pose, initial: true) { _, pose in model.poseChanged(to: pose); model.arrangementPoseChanged(to: pose) }
+            // bug-257: the lower-half panel closing in Tabletop builds the splits once more if a fold met a sheet.
+            .onChange(of: model.lowerPanelUp) { _, up in if !up { model.lowerPanelClosed() } }
             .simultaneousGesture(DragGesture(minimumDistance: 12).onChanged { _ in if model.poseTip == .bookPrompt { model.endPoseTip() } },
                                  including: model.poseTip == .bookPrompt ? .all : .none)
             .simultaneousGesture(TapGesture().onEnded { if model.poseTip == .bookPrompt { model.endPoseTip() } },
@@ -275,29 +277,32 @@ struct RootView: View {
                     .accessibilityElement().accessibilityLabel("qa-log")
                     .accessibilityIdentifier("qaLogFull \(NotificationService.shared.qaScheduleLog)")
                     .allowsHitTesting(false)
-                // bug-257: how many times a fold into Tabletop took a sheet down and the splits were built again.
+                // bug-257: how many times a fold into Tabletop met a sheet and the splits were built again; the identifier holds the
+                // whole trail (sheet up and gone, pose changes, rebuilds, ms since launch), which the outline prints whole.
                 Color.clear.frame(width: 1, height: 1)
                     .accessibilityElement().accessibilityLabel("qa-arrange epoch=\(model.arrangementEpoch)")
+                    .accessibilityIdentifier("qaArrange \(model.arrangeTrail.joined(separator: " | "))")
                     .allowsHitTesting(false)
                 #endif
             }
-            // bug-257: each sheet's dismissal tells the model, so a fold into Tabletop that takes it down rebuilds the splits behind it.
+            // bug-257: each sheet's content tells the model when it is up and gone, so a fold into Tabletop that meets one rebuilds the
+            // Tabletop splits behind it (AppModel.arrangementPoseChanged).
             // The sheets hang inside the DuoReader, so their content reads the real pose and placement (Open: the Add sheet's
             // trailing placement, its stage height) instead of DuoContext's Closed default (r054-add-settings-duo-environment, #424).
-            .sheet(isPresented: Binding(get: { model.addSheetOpen && model.livePose != .tabletop && (model.addIsSystemSheet || !model.liveRightPage) }, set: { if !$0 && model.livePose != .tabletop && (model.addIsSystemSheet || !model.liveRightPage) { model.addSheetOpen = false } }), onDismiss: { model.sheetDismissed() }) {
+            .sheet(isPresented: Binding(get: { model.addSheetOpen && model.livePose != .tabletop && (model.addIsSystemSheet || !model.liveRightPage) }, set: { if !$0 && model.livePose != .tabletop && (model.addIsSystemSheet || !model.liveRightPage) { model.addSheetOpen = false } })) {
                 // Full height: a shorter sheet left the Library's first-run strip showing, inert, beneath it.
-                AddGameSheet().coversStatusBar().presentationDetents([.large])
+                AddGameSheet().coversStatusBar().presentationDetents([.large]).tracksSystemSheet("add", model)
             }
-            .sheet(isPresented: Binding(get: { model.settingsOpen && model.livePose != .tabletop && model.livePose != .book }, set: { if !$0 && model.livePose != .tabletop && model.livePose != .book { model.settingsOpen = false } }), onDismiss: { model.sheetDismissed() }) {
+            .sheet(isPresented: Binding(get: { model.settingsOpen && model.livePose != .tabletop && model.livePose != .book }, set: { if !$0 && model.livePose != .tabletop && model.livePose != .book { model.settingsOpen = false } })) {
                 // Full height, as Add: the trailing sheet then stops before the rail (Iris on #611, Open landscape).
-                SettingsView().coversStatusBar().presentationDetents([.large])
+                SettingsView().coversStatusBar().presentationDetents([.large]).tracksSystemSheet("settings", model)
             }
-            .sheet(item: Binding(get: { model.livePose == .tabletop ? nil : model.tagExplainer }, set: { if $0 == nil && model.livePose != .tabletop { model.tagExplainer = nil } }), onDismiss: { model.sheetDismissed() }) { kind in
-                VerificationExplainer(kind: kind).presentationDetents([.medium])
+            .sheet(item: Binding(get: { model.livePose == .tabletop ? nil : model.tagExplainer }, set: { if $0 == nil && model.livePose != .tabletop { model.tagExplainer = nil } })) { kind in
+                VerificationExplainer(kind: kind).presentationDetents([.medium]).tracksSystemSheet("explainer", model)
             }
             // N-9's "What is sent" (Iris, #455): a system sheet, except Tabletop, where the lower-half panel shows it.
-            .sheet(isPresented: Binding(get: { model.keepCurrentDetailsOpen && model.livePose != .tabletop }, set: { if !$0 && model.livePose != .tabletop { model.keepCurrentDetailsOpen = false } }), onDismiss: { model.sheetDismissed() }) {
-                KeepCurrentDetailsSheet().presentationDetents([.medium, .large])
+            .sheet(isPresented: Binding(get: { model.keepCurrentDetailsOpen && model.livePose != .tabletop }, set: { if !$0 && model.livePose != .tabletop { model.keepCurrentDetailsOpen = false } })) {
+                KeepCurrentDetailsSheet().presentationDetents([.medium, .large]).tracksSystemSheet("keepCurrent", model)
             }
         }
         .background(PlayscribeRole.bg)
@@ -337,8 +342,8 @@ struct RootView: View {
         // s-07-in-app-browser (Iris, 29 Nov): a web page in the system web view, full screen. bug-187 (product owner, beta 5): Open's
         // form sheet closed on a tap beside it and lost the reader's place, so Open is full screen too and only Done closes it.
         // Book and Tabletop never set browserPage (InAppBrowser.opens), so the page goes to the default browser there.
-        .fullScreenCover(item: Binding(get: { model.browserPage }, set: { model.browserPage = $0 }), onDismiss: { model.sheetDismissed() }) { page in
-            InAppBrowserSheet(url: page.url).ignoresSafeArea()
+        .fullScreenCover(item: Binding(get: { model.browserPage }, set: { model.browserPage = $0 })) { page in
+            InAppBrowserSheet(url: page.url).ignoresSafeArea().tracksSystemSheet("browser", model)
         }
         // R-11: every link the app opens passes here, sheets and covers included; a YouTube video plays in our player, and a web
         // page opens in the in-app browser when that is on.
@@ -832,5 +837,12 @@ private struct UnderLowerPanel: ViewModifier {
         content
             .allowsHitTesting(!covered)
             .accessibilityHidden(covered)
+    }
+}
+
+/// bug-257: a system sheet's or cover's content reports when it is on screen and when it has gone.
+private extension View {
+    func tracksSystemSheet(_ name: String, _ model: AppModel) -> some View {
+        onAppear { model.systemSheetAppeared(name) }.onDisappear { model.systemSheetGone(name) }
     }
 }

@@ -548,12 +548,75 @@ final class AppModel {
     }
     /// Book, or Open in landscape: two pages side by side, so the Add sheet is a right-page panel, not a system sheet.
     @ObservationIgnored var liveRightPage = false
-    /// bug-257 (Quinn, tabclose run 52277321587): a system sheet that a fold into Tabletop takes down leaves the system
-    /// ArrangementView behind it split side by side (it arranged while the sheet covered it, and the reserved region does not change
-    /// again), so Library controls sat above the fold even after Close. Each such dismissal bumps this, and the Tabletop splits
-    /// (Library, game page) take it as their identity, so they are built again against the settled fold.
+    /// bug-257 (Quinn, tabclose run 52277321587): a fold into Tabletop while a system sheet is up leaves the system ArrangementView
+    /// behind it split side by side (it arranged while the sheet covered it), so Library controls sat above the fold even after
+    /// Close. The Tabletop splits (Library, game page) take this as their identity, so a bump builds them again. #1140's first
+    /// trigger (the sheet's onDismiss) never fired on CI (epoch 0 at std and AX5, runs 52289001526, 52289004536), so the trigger is
+    /// the pose instead: a fold into Tabletop with a sheet up, or one gone in the last 2 s, marks the splits stale; they are
+    /// rebuilt once the pose has settled there, and again when the lower-half panel that took the sheet's place closes.
     var arrangementEpoch = 0
-    func sheetDismissed() { if livePose == .tabletop { arrangementEpoch += 1 } }
+    /// System sheets and covers on screen now (their content's onAppear and onDisappear).
+    @ObservationIgnored private(set) var systemSheetsUp = 0
+    @ObservationIgnored private var lastSheetGone: Date?
+    /// A fold into Tabletop met a sheet; cleared when the panel closes or the pose leaves Tabletop.
+    @ObservationIgnored private(set) var arrangementStale = false
+    @ObservationIgnored var arrangementSettle: Duration = .milliseconds(800)
+    /// bug-257 trace (INTERNAL, #qaArrange): sheet up and gone, each pose change, each rebuild, in order. Last 16 entries.
+    var arrangeTrail: [String] = []
+    static let arrangeLog = Logger(subsystem: "co.codeconnectors.playscribe", category: "arrange")
+    private let arrangeClock = ContinuousClock.now
+    private func traceArrange(_ line: String) {
+        let ms = Int((ContinuousClock.now - arrangeClock) / .milliseconds(1))
+        Self.arrangeLog.notice("arrange \(ms, privacy: .public)ms \(line, privacy: .public)")
+        #if INTERNAL
+        arrangeTrail.append("\(ms) \(line)")
+        if arrangeTrail.count > 16 { arrangeTrail.removeFirst(arrangeTrail.count - 16) }
+        #endif
+    }
+    func systemSheetAppeared(_ name: String) {
+        systemSheetsUp += 1
+        traceArrange("up \(name) n=\(systemSheetsUp) pose=\(livePose.rawValue)")
+    }
+    func systemSheetGone(_ name: String, now: Date = .now) {
+        systemSheetsUp = max(0, systemSheetsUp - 1)
+        lastSheetGone = now
+        traceArrange("gone \(name) n=\(systemSheetsUp) pose=\(livePose.rawValue)")
+    }
+    /// RootView's onChange of the pose. A fold into Tabletop with a sheet up (or just gone, whichever order the system tells us
+    /// in) marks the splits stale and rebuilds them once the pose has stayed Tabletop for arrangementSettle: unfolding Closed to
+    /// Open passes through Tabletop angles, and a passing pose must not rebuild anything.
+    func arrangementPoseChanged(to pose: Pose, now: Date = .now) {
+        let sheetNear = systemSheetsUp > 0 || lastSheetGone.map { now.timeIntervalSince($0) < 2 } == true
+        traceArrange("pose \(pose.rawValue) sheets=\(systemSheetsUp) near=\(sheetNear)")
+        guard pose == .tabletop else { arrangementStale = false; return }
+        guard sheetNear else { return }
+        arrangementStale = true
+        let settle = arrangementSettle
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: settle)
+            self?.arrangementSettled()
+        }
+    }
+    /// The settle check: still Tabletop and still stale, so build the splits again.
+    func arrangementSettled() {
+        guard arrangementStale, livePose == .tabletop else {
+            traceArrange("settle skip stale=\(arrangementStale) pose=\(livePose.rawValue)")
+            return
+        }
+        arrangementEpoch += 1
+        traceArrange("rebuild settle epoch=\(arrangementEpoch)")
+    }
+    /// Something the Tabletop lower-half panel shows (in other poses, a sheet) is open.
+    var lowerPanelUp: Bool { addSheetOpen || settingsOpen || linksSheetOpen || tagExplainer != nil || keepCurrentDetailsOpen }
+    /// The lower-half panel (Add, Settings, an explainer) closed in Tabletop: if a fold met a sheet, build the splits once more
+    /// against the Library's own layout, so Close never leaves what was arranged behind the panel.
+    func lowerPanelClosed() {
+        traceArrange("panel closed stale=\(arrangementStale) pose=\(livePose.rawValue)")
+        guard arrangementStale, livePose == .tabletop else { return }
+        arrangementStale = false
+        arrangementEpoch += 1
+        traceArrange("rebuild close epoch=\(arrangementEpoch)")
+    }
     /// Tabletop Reader: the section shown per game (TT-2). Transient.
     var readerIndex: [String: Int] = [:]
     var feedStatus: FeedStatus = .idle
