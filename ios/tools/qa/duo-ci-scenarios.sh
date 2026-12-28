@@ -1689,11 +1689,20 @@ tabkb|tabkb-*) # bug-247 follow-up (Sam): Library search and the tour's pick scr
   for k in $ks; do
     kn=${k%%:*}; r=${k#*:}; rt=${r%%:*}; r=${r#*:}; fld=${r%%:*}; ctl=${r#*:}
     launch -qaRoute "$rt" -UIPreferredContentSizeCategoryName $AX5; sleep 10
+    # Quinn (run 52186970718): in Closed AX5 the Library search sits below the 506 pt front cover, so it is not in the outline until
+    # scrolled to. Swipe up on the content (up to 5 times) until the field shows, then tap it.
+    for sw in 1 2 3 4 5; do sim-use ui --device "$UDID" 2>/dev/null | grep -q "#$fld " && break
+      echo "tabkb $kn: #$fld not shown yet, swipe $sw"; sim-use swipe --from 200,700 --to 200,300 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; done
     sim-use tap "#$fld" --wait-timeout 8 --device "$UDID" >/dev/null 2>&1 || echo "tabkb $kn: no #$fld to tap"; sleep 4
     snap tabkb "$kn-AX5-closed-kb"
     echo "tabkb $kn closed kb: $(sim-use ui --device "$UDID" 2>/dev/null | grep -ciE 'keyboard|#shift|"space"') keyboard lines"
     fold 90 portrait || continue; sleep 12; snap tabkb "$kn-AX5-tabletop"
     ui=$(sim-use ui --device "$UDID" 2>/dev/null)
+    # In Tabletop AX5 the Library search sits after the tiles (by design): scroll the lower half (up to 5 swipes) until the field shows,
+    # counting the swipes, so "reachable" means reachable by scrolling, as a player would.
+    for sw in 1 2 3 4 5; do echo "$ui" | grep -q "#$fld " && break
+      echo "tabkb $kn tabletop: #$fld not shown yet, swipe $sw"; sim-use swipe --from 300,880 --to 300,600 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
+      ui=$(sim-use ui --device "$UDID" 2>/dev/null); done
     echo "tabkb $kn tabletop kb: $(echo "$ui" | grep -ciE 'keyboard|#shift|"space"') keyboard lines"
     for c in $(echo "$ctl" | tr , ' '); do
       cl=$(echo "$ui" | grep -E "#$c " | head -1)
