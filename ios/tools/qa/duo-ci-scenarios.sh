@@ -1685,7 +1685,7 @@ foldtype|foldtype-a|foldtype-b) # Sam 26 Dec (search focus hold): fold and unfol
   case "$s" in foldtype|foldtype-b)
   launch -qaRoute add/picked/elden+ring; sleep 8; snap foldtype B-0-closed-start; fk B-0-closed-start; ftloop B ;; esac ;;
 tabclose|tabclose-*) # Quinn (Nadia/Sam 28 Dec): Library in Tabletop at std. (a) Add open with a typed search in Closed, fold to Tabletop, settle, tap Close, shoot the Library; (b) Library only, fold to Tabletop, shoot. Prints every tappable element with its y (upper half is y < 496; a Library element under 496 is fine).
-  for v in a b; do
+  for v in ${TABCLOSE_V:-a b}; do
     case $v in a) launch -qaRoute add/picked/elden+ring -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 8;;
                b) launch -qaRoute library/playing -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 8;; esac
     fold 90 portrait || continue; sleep 14; snap tabclose "$v-1-tabletop"
@@ -1693,7 +1693,7 @@ tabclose|tabclose-*) # Quinn (Nadia/Sam 28 Dec): Library in Tabletop at std. (a)
       cl=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#close ' | head -1); echo "tabclose a close: ${cl:-NONE}"
       cx=$(echo "$cl" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $1+$3/2}')
       cy=$(echo "$cl" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $2+$4/2}')
-      [ -n "$cx" ] && { sim-use tap -x $cx -y $cy --device "$UDID" >/dev/null 2>&1; sleep 6; } || echo "tabclose a: no Close to tap"
+      [ -n "$cx" ] || { cx=555; cy=526; echo "tabclose a: Close not in outline (read incomplete, still shows it); tapping its usual centre 555,526"; }; sim-use tap -x $cx -y $cy --device "$UDID" >/dev/null 2>&1; sleep 6
       snap tabclose "a-2-after-close"
     fi
     for t in 0 5; do sleep $t; echo "tabclose $v read +${t}s: tappable elements (fold 0-669 inner, upper half is y<496):"; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|RadioButton|TextField|SearchField|#tile-|#tabletopSearch|#librarySearch|Previous|Next' | cut -c1-140 | head -30 | sed "s/^/tabclose $v: /"; done
