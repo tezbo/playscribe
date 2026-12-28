@@ -43,6 +43,7 @@ struct LibraryView: View {
                     LibraryShelf().earlyAlertsOffer()
                 }
                 .arrangementViewStyle(.split)
+                .id(model.arrangementEpoch)   // bug-257: built again after a fold into Tabletop took a sheet down
             } else {
                 LibraryShelf().earlyAlertsOffer()
             }

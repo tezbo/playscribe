@@ -548,6 +548,12 @@ final class AppModel {
     }
     /// Book, or Open in landscape: two pages side by side, so the Add sheet is a right-page panel, not a system sheet.
     @ObservationIgnored var liveRightPage = false
+    /// bug-257 (Quinn, tabclose run 52277321587): a system sheet that a fold into Tabletop takes down leaves the system
+    /// ArrangementView behind it split side by side (it arranged while the sheet covered it, and the reserved region does not change
+    /// again), so Library controls sat above the fold even after Close. Each such dismissal bumps this, and the Tabletop splits
+    /// (Library, game page) take it as their identity, so they are built again against the settled fold.
+    var arrangementEpoch = 0
+    func sheetDismissed() { if livePose == .tabletop { arrangementEpoch += 1 } }
     /// Tabletop Reader: the section shown per game (TT-2). Transient.
     var readerIndex: [String: Int] = [:]
     var feedStatus: FeedStatus = .idle

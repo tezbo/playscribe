@@ -44,6 +44,7 @@ private struct GameBookPages: View {
                 } secondary: {
                     ContentsView(gameID: gameID)
                 }
+                .id(model.arrangementEpoch)   // bug-257: built again after a fold into Tabletop took a sheet down
             }
         }
         .background(PlayscribeRole.bg)

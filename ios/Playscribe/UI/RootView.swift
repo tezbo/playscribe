@@ -275,23 +275,28 @@ struct RootView: View {
                     .accessibilityElement().accessibilityLabel("qa-log")
                     .accessibilityIdentifier("qaLogFull \(NotificationService.shared.qaScheduleLog)")
                     .allowsHitTesting(false)
+                // bug-257: how many times a fold into Tabletop took a sheet down and the splits were built again.
+                Color.clear.frame(width: 1, height: 1)
+                    .accessibilityElement().accessibilityLabel("qa-arrange epoch=\(model.arrangementEpoch)")
+                    .allowsHitTesting(false)
                 #endif
             }
+            // bug-257: each sheet's dismissal tells the model, so a fold into Tabletop that takes it down rebuilds the splits behind it.
             // The sheets hang inside the DuoReader, so their content reads the real pose and placement (Open: the Add sheet's
             // trailing placement, its stage height) instead of DuoContext's Closed default (r054-add-settings-duo-environment, #424).
-            .sheet(isPresented: Binding(get: { model.addSheetOpen && model.livePose != .tabletop && (model.addIsSystemSheet || !model.liveRightPage) }, set: { if !$0 && model.livePose != .tabletop && (model.addIsSystemSheet || !model.liveRightPage) { model.addSheetOpen = false } })) {
+            .sheet(isPresented: Binding(get: { model.addSheetOpen && model.livePose != .tabletop && (model.addIsSystemSheet || !model.liveRightPage) }, set: { if !$0 && model.livePose != .tabletop && (model.addIsSystemSheet || !model.liveRightPage) { model.addSheetOpen = false } }), onDismiss: { model.sheetDismissed() }) {
                 // Full height: a shorter sheet left the Library's first-run strip showing, inert, beneath it.
                 AddGameSheet().coversStatusBar().presentationDetents([.large])
             }
-            .sheet(isPresented: Binding(get: { model.settingsOpen && model.livePose != .tabletop && model.livePose != .book }, set: { if !$0 && model.livePose != .tabletop && model.livePose != .book { model.settingsOpen = false } })) {
+            .sheet(isPresented: Binding(get: { model.settingsOpen && model.livePose != .tabletop && model.livePose != .book }, set: { if !$0 && model.livePose != .tabletop && model.livePose != .book { model.settingsOpen = false } }), onDismiss: { model.sheetDismissed() }) {
                 // Full height, as Add: the trailing sheet then stops before the rail (Iris on #611, Open landscape).
                 SettingsView().coversStatusBar().presentationDetents([.large])
             }
-            .sheet(item: Binding(get: { model.livePose == .tabletop ? nil : model.tagExplainer }, set: { if $0 == nil && model.livePose != .tabletop { model.tagExplainer = nil } })) { kind in
+            .sheet(item: Binding(get: { model.livePose == .tabletop ? nil : model.tagExplainer }, set: { if $0 == nil && model.livePose != .tabletop { model.tagExplainer = nil } }), onDismiss: { model.sheetDismissed() }) { kind in
                 VerificationExplainer(kind: kind).presentationDetents([.medium])
             }
             // N-9's "What is sent" (Iris, #455): a system sheet, except Tabletop, where the lower-half panel shows it.
-            .sheet(isPresented: Binding(get: { model.keepCurrentDetailsOpen && model.livePose != .tabletop }, set: { if !$0 && model.livePose != .tabletop { model.keepCurrentDetailsOpen = false } })) {
+            .sheet(isPresented: Binding(get: { model.keepCurrentDetailsOpen && model.livePose != .tabletop }, set: { if !$0 && model.livePose != .tabletop { model.keepCurrentDetailsOpen = false } }), onDismiss: { model.sheetDismissed() }) {
                 KeepCurrentDetailsSheet().presentationDetents([.medium, .large])
             }
         }
@@ -332,7 +337,7 @@ struct RootView: View {
         // s-07-in-app-browser (Iris, 29 Nov): a web page in the system web view, full screen. bug-187 (product owner, beta 5): Open's
         // form sheet closed on a tap beside it and lost the reader's place, so Open is full screen too and only Done closes it.
         // Book and Tabletop never set browserPage (InAppBrowser.opens), so the page goes to the default browser there.
-        .fullScreenCover(item: Binding(get: { model.browserPage }, set: { model.browserPage = $0 })) { page in
+        .fullScreenCover(item: Binding(get: { model.browserPage }, set: { model.browserPage = $0 }), onDismiss: { model.sheetDismissed() }) { page in
             InAppBrowserSheet(url: page.url).ignoresSafeArea()
         }
         // R-11: every link the app opens passes here, sheets and covers included; a YouTube video plays in our player, and a web
