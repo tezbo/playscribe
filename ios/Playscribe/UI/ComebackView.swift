@@ -153,6 +153,11 @@ struct ComebackView: View {
                 .foregroundStyle(PlayscribeRole.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("comebackCount")
+            if let left = content.summary.leftOutLine {
+                Text(left).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("comebackLeftOut")
+            }
             if let mode = content.summary.modeLine(lead: content.lead) {
                 Text(mode).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)

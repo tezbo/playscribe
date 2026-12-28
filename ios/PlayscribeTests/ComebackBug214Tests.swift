@@ -109,4 +109,17 @@ struct ComebackBug214Tests {
         #expect(PS5StatusLines.unconfirmedNote(fresh, now: Self.now) == nil)
         #expect(PS5StatusLines.unconfirmedNote(old, now: Self.now) == nil, "after day 30 the PC words stand alone")
     }
+
+    /// Jun's Silksong, final candidate: three assumed updates in the last year, one of them 287 days old. The count says 2, so the page says
+    /// what it left out (R-7); a game with nothing left out says nothing.
+    @Test func theBreakPageSaysWhenItLeftOutAnOlderPCUpdate() {
+        let old = Self.rel("Patch 1.0.30000", "2026-03-16", [Self.item("Fixed a crash when loading a save file", "fixed")], ver: .assumed)
+        let a = Self.rel("Patch 1.1.33404", "2026-12-14", [Self.item("Fixed a crash when loading a save file", "fixed")], ver: .assumed)
+        let b = Self.rel("Patch 1.1.33502", "2026-12-23", [Self.item("Fixed a gap in the wall near the bench", "fixed")], ver: .assumed)
+        let s = ComebackSummary(releases: [old, a, b], since: PlayStatus.openEnded, now: Self.now)
+        #expect(s.updates.count == 2 && s.pcOnlyLeftOut == 1)
+        #expect(s.leftOutLine == "1 update seen on PC only isn’t counted here.")
+        let none = ComebackSummary(releases: [a, b], since: PlayStatus.openEnded, now: Self.now)
+        #expect(none.leftOutLine == nil)
+    }
 }
