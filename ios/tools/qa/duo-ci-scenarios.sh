@@ -1683,7 +1683,7 @@ tabkb|tabkb-*) # bug-247 follow-up (Sam): Library search and the tour's pick scr
   # INTO Tabletop. Not touched by the bug-247 fix; this looks for the same stale-keyboard fault there. Evidence first: prints every
   # control's frame, shoots before/after and after one swipe on the lower half, and fails only on what a player could not reach
   # (field or control missing, or drawn off screen or above the fold band top, y < 400 of 951).
-  ks="lib:demo:librarySearchField:librarySearchField pick:tour/pick/selected:tourPickSearch:tourPickSearch,tourPickAdd,tourPickSkip"
+  ks="lib:demo:librarySearchField:tabletopSearch pick:tour/pick/selected:tourPickSearch:tourPickSearch,tourPickAdd,tourPickSkip"
   # macOS bash 3.2: no case inside $( ) (run 52166957229); filter with a plain loop.
   if [ "${s#tabkb-}" != "$s" ]; then w=${s#tabkb-}; kk=""; for k in $ks; do [ "${k%%:*}" = "$w" ] && kk="$kk $k"; done; ks=$kk; fi
   for k in $ks; do
@@ -1700,8 +1700,10 @@ tabkb|tabkb-*) # bug-247 follow-up (Sam): Library search and the tour's pick scr
     ui=$(sim-use ui --device "$UDID" 2>/dev/null)
     # In Tabletop AX5 the Library search sits after the tiles (by design): scroll the lower half (up to 5 swipes) until the field shows,
     # counting the swipes, so "reachable" means reachable by scrolling, as a player would.
-    for sw in 1 2 3 4 5; do echo "$ui" | grep -q "#$fld " && break
-      echo "tabkb $kn tabletop: #$fld not shown yet, swipe $sw"; sim-use swipe --from 300,880 --to 300,600 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
+    # Quinn (run 52192371348): in Tabletop the Library search is the panel's #tabletopSearch ("Search your library"), not the Closed
+    # #librarySearchField, so the Tabletop reads look for the first control listed for the screen.
+    for sw in 1 2 3 4 5; do echo "$ui" | grep -q "#${ctl%%,*} " && break
+      echo "tabkb $kn tabletop: #${ctl%%,*} not shown yet, swipe $sw"; sim-use swipe --from 300,880 --to 300,600 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
       ui=$(sim-use ui --device "$UDID" 2>/dev/null); done
     echo "tabkb $kn tabletop kb: $(echo "$ui" | grep -ciE 'keyboard|#shift|"space"') keyboard lines"
     for c in $(echo "$ctl" | tr , ' '); do
