@@ -1684,22 +1684,35 @@ foldtype|foldtype-a|foldtype-b) # Sam 26 Dec (search focus hold): fold and unfol
   snap foldtype A-0-closed-after-tap; fk A-0-closed-after-tap; ftloop A ;; esac
   case "$s" in foldtype|foldtype-b)
   launch -qaRoute add/picked/elden+ring; sleep 8; snap foldtype B-0-closed-start; fk B-0-closed-start; ftloop B ;; esac ;;
-tabclose3-*) # Quinn (Sam 28 Dec): the Add-open fold-to-Tabletop then Close, three times in one run, std or ax5. Each round: relaunch add/picked, fold 90 portrait, read epoch, tap Close, read the Library: PASS needs deckStepPrevious, #tabletopSearch and every #tile- at y>=504 AND a real layout read; epoch is printed (expect >=1 after Close when the rebuild fires).
+tabclose3|tabclose3-*) # Quinn (Sam 28 Dec): Add-open fold to Tabletop then Close, until 3 VALID folds (max 6 tries). Valid = outline says 669x951 AND #close listed (Add up in Tabletop) before Close; Close tapped by its frame read just before the tap (never blind); Add gone (no #close) after the tap. Then read epoch + qaArrange trail and every Library control; PASS = all y>=504. Invalid tries are named and not counted.
   tcs=UICTContentSizeCategoryL; case "$s" in tabclose3-ax5) tcs=$AX5;; esac
-  for n in 1 2 3; do
+  tcv=0; tcp=0; tcn=0
+  while [ "$tcv" -lt 3 ] && [ "$tcn" -lt 6 ]; do
+    tcn=$((tcn+1)); k=$tcn
     launch -qaRoute add/picked/elden+ring -UIPreferredContentSizeCategoryName $tcs; sleep 8
-    fold 90 portrait || { echo "tabclose3 $n: FOLD FAILED"; continue; }; sleep 14; snap tabclose3 "$n-1-tabletop"
-    u1=$(sim-use ui --device "$UDID" 2>/dev/null); echo "tabclose3 $n behind-sheet epoch: $(echo "$u1" | grep -o 'qa-arrange epoch=[0-9]*' | head -1)"; echo "tabclose3 $n behind-sheet trail: $(echo "$u1" | grep -o 'qaArrange[^"]*' | head -3)"
-    cl=$(echo "$u1" | grep -E '#close ' | head -1)
-    cx=$(echo "$cl" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $1+$3/2}'); cy=$(echo "$cl" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $2+$4/2}')
-    [ -n "$cx" ] || { cx=555; cy=526; echo "tabclose3 $n: Close not in outline, tapping 555,526"; }
-    sim-use tap -x $cx -y $cy --device "$UDID" >/dev/null 2>&1; sleep 6; snap tabclose3 "$n-2-after-close"
-    u2=$(sim-use ui --device "$UDID" 2>/dev/null); echo "tabclose3 $n after-close epoch: $(echo "$u2" | grep -o 'qa-arrange epoch=[0-9]*' | head -1)"; echo "tabclose3 $n after-close trail: $(echo "$u2" | grep -o 'qaArrange[^"]*' | head -3)"; echo "$u1" > "$OUT/tabclose3-$n-a1-outline.txt" 2>/dev/null; echo "$u2" > "$OUT/tabclose3-$n-a3-outline.txt" 2>/dev/null
+    fold 90 portrait || { echo "tabclose3 try $k INVALID: FOLD FAILED"; continue; }
+    u1=""; cl=""; for t in 1 2 3 4 5 6; do sleep 4; u1=$(sim-use ui --device "$UDID" 2>/dev/null); if echo "$u1" | grep -q '669x951' && echo "$u1" | grep -qE '#close '; then cl=$(echo "$u1" | grep -E '#close ' | head -1); break; fi; done
+    snap tabclose3 "$k-1-tabletop"; echo "$u1" > "$OUT/tabclose3-$k-a1-outline.txt"
+    [ -n "$cl" ] || { echo "tabclose3 try $k INVALID: Add not up in Tabletop 669x951 after 24 s (no #close / wrong size)"; continue; }
+    echo "tabclose3 try $k behind-sheet epoch: $(echo "$u1" | grep -o 'qa-arrange epoch=[0-9]*' | head -1)"; echo "tabclose3 try $k behind-sheet trail: $(echo "$u1" | grep -o 'qaArrange[^"]*' | head -3)"
+    # read the Close frame again right before the tap
+    u1b=$(sim-use ui --device "$UDID" 2>/dev/null); cl2=$(echo "$u1b" | grep -E '#close ' | head -1); [ -n "$cl2" ] && cl=$cl2
+    fr=$(echo "$cl" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ')
+    cx=$(echo "$fr" | awk '{printf "%d", $1+$3/2}'); cy=$(echo "$fr" | awk '{printf "%d", $2+$4/2}')
+    echo "tabclose3 try $k Close frame: $fr tap $cx,$cy"
+    sim-use tap -x $cx -y $cy --device "$UDID" >/dev/null 2>&1
+    gone=0; u2=""; for t in 1 2 3 4 5; do sleep 3; u2=$(sim-use ui --device "$UDID" 2>/dev/null); if echo "$u2" | grep -q '669x951' && ! echo "$u2" | grep -qE '#close '; then gone=1; break; fi; done
+    if [ "$gone" != 1 ]; then snap tabclose3 "$k-2-after-close"; echo "tabclose3 try $k INVALID: Close tap missed (#close still listed or size not 669x951)"; continue; fi
+    sleep 3; u2=$(sim-use ui --device "$UDID" 2>/dev/null); snap tabclose3 "$k-2-after-close"; echo "$u2" > "$OUT/tabclose3-$k-a3-outline.txt"
+    tcv=$((tcv+1))
+    echo "tabclose3 valid $tcv (try $k) after-close epoch: $(echo "$u2" | grep -o 'qa-arrange epoch=[0-9]*' | head -1)"; echo "tabclose3 valid $tcv after-close trail: $(echo "$u2" | grep -o 'qaArrange[^"]*' | head -3)"
     miny=$(echo "$u2" | grep -E '#deckStepPrevious|#tabletopSearch|#tile-' | grep -o '([0-9.]*,[0-9.]* ' | tr -d '(' | cut -d, -f2 | cut -d. -f1 | sort -n | head -1)
     cnt=$(echo "$u2" | grep -cE '#deckStepPrevious|#tabletopSearch|#tile-')
-    echo "tabclose3 $n after-close Library controls: $cnt listed, lowest y=${miny:-none}"
-    if [ "${cnt:-0}" -ge 2 ] && [ -n "$miny" ] && [ "$miny" -ge 504 ]; then echo "tabclose3 $n RESULT: PASS"; else echo "tabclose3 $n RESULT: WRONG-OR-UNREAD (see still)"; fi
-  done ;;
+    echo "tabclose3 valid $tcv Library controls: $cnt listed, lowest y=${miny:-none}"
+    if [ "${cnt:-0}" -ge 2 ] && [ -n "$miny" ] && [ "$miny" -ge 504 ]; then tcp=$((tcp+1)); echo "tabclose3 valid $tcv RESULT: PASS"; else echo "tabclose3 valid $tcv RESULT: WRONG-OR-UNREAD (see still)"; fi
+  done
+  echo "tabclose3 SUMMARY: valid folds $tcv of 3, passed $tcp, tries $tcn"
+  [ "$tcv" -ge 3 ] || FAILED="$FAILED tabclose3-fewer-than-3-valid:$tcv" ;;
 tabclose|tabclose-*) # Quinn (Nadia/Sam 28 Dec): Library in Tabletop at std. (a) Add open with a typed search in Closed, fold to Tabletop, settle, tap Close, shoot the Library; (b) Library only, fold to Tabletop, shoot. Prints every tappable element with its y (upper half is y < 496; a Library element under 496 is fine).
   tcs=UICTContentSizeCategoryL; case "$s" in tabclose-ax5) tcs=$AX5;; esac
   for v in ${TABCLOSE_V:-a b}; do
