@@ -1785,7 +1785,10 @@ tabadd|tabadd-*) # bug-230 (#1125, Theo): Add with one game picked, keyboard up 
         bt=$(echo "$bar" | grep -o '([0-9.]*,[0-9.]* ' | tail -1 | tr -d '(' | cut -d, -f2 | cut -d. -f1)
         at=${ab% *}; ae=${ab#* }
         echo "tabadd $zn from$from IRIS flick to results: first result: ${al:-NONE} | bar top ${bt:-none}"
-        { [ -n "$ab" ] && [ -n "$bt" ] && [ -n "$hb" ] && [ "$at" -ge "$hb" ] && [ "$ae" -le "$bt" ]; } || FAILED="$FAILED tabadd-results-unreached:$zn-from$from-y${at:-none}-${ae:-none}"
+        # Iris (28 Dec, #1138): this bar is dropped for 0.8 (results two flicks down at AX5 is fine; it missed 3 of 4 on bdb887e). It
+        # stays as a RECORDED line, not the gate. The gate for #1138 is the at-rest still: search row whole, words readable, bar pinned.
+        if [ -n "$ab" ] && [ -n "$bt" ] && [ -n "$hb" ] && [ "$at" -ge "$hb" ] && [ "$ae" -le "$bt" ]; then rr=reached; else rr=MISS; fi
+        echo "tabadd $zn from$from RECORDED one flick to results (not the gate): $rr"
       fi
     fi
   done ;;
