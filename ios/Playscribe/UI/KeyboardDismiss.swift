@@ -144,6 +144,25 @@ enum KeyboardState {
         }
     }
 
+    /// bug-257 diagnostic: where a bottom inset with no keyboard comes from. For the app's main (largest) window: its bottom safe
+    /// area, the root controller's view bottom safe area and additional insets, the keyboard layout guide's frame, the presented
+    /// controller chain, and every window's class and size.
+    static var insetsTrace: String {
+        let windows = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.windows }.flatMap { $0 }
+        guard let w = windows.max(by: { $0.bounds.width * $0.bounds.height < $1.bounds.width * $1.bounds.height }) else { return "nowin" }
+        func i(_ v: CGFloat) -> Int { Int(v.rounded()) }
+        var s = "win=\(i(w.bounds.width))x\(i(w.bounds.height)) wsb=\(i(w.safeAreaInsets.bottom))"
+        if let root = w.rootViewController {
+            let g = root.view.keyboardLayoutGuide.layoutFrame
+            s += " rvsb=\(i(root.view.safeAreaInsets.bottom)) add=\(i(root.additionalSafeAreaInsets.bottom)) klg=\(i(g.minY))+\(i(g.height))"
+            var chain: [String] = []; var p = root.presentedViewController
+            while let c = p, chain.count < 4 { chain.append(String(describing: type(of: c)).prefix(24).description); p = c.presentedViewController }
+            s += " pres=\(chain.isEmpty ? "none" : chain.joined(separator: ">"))"
+        }
+        s += " wins=" + windows.map { "\(String(describing: type(of: $0)).prefix(18)):\(i($0.bounds.height)):\($0.isHidden ? "h" : "v")" }.joined(separator: ",")
+        return s
+    }
+
     /// The text field or text view that is first responder now, if any.
     static var firstResponderInput: UIView? {
         func find(_ v: UIView) -> UIView? {

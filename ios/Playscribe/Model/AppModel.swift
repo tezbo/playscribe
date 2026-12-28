@@ -563,7 +563,7 @@ final class AppModel {
     private let arrangeClock = ContinuousClock.now
     func traceSizes(_ event: String, settle: Bool = false) {
         let ms = Int((ContinuousClock.now - arrangeClock) / .milliseconds(1))
-        let line = "\(ms) \(event) pose=\(livePose.rawValue) \(liveSizes) kb=\(Int(KeyboardState.keyboardHeight)) fr=\(KeyboardState.firstResponderInput.map { String(describing: type(of: $0)) } ?? "none")"
+        let line = "\(ms) \(event) pose=\(livePose.rawValue) \(liveSizes) kb=\(Int(KeyboardState.keyboardHeight)) fr=\(KeyboardState.firstResponderInput.map { String(describing: type(of: $0)) } ?? "none") \(KeyboardState.insetsTrace)"
         Self.arrangeLog.notice("arrange \(line, privacy: .public)")
         #if INTERNAL
         arrangeTrail.append(line)
