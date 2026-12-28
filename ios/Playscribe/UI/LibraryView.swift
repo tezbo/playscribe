@@ -471,6 +471,7 @@ struct LibraryShelf: View {
                         if searchFocused { setAnchor("library-search") }
                     }
                     .onChange(of: searchFocused) { _, f in
+                        model.keyboardFieldFocused = f   // bug-257: RootView keeps the live, keyboard-shaped size while this has focus
                         // On blur the position id is dropped, so the flip of the anchor back to .top cannot re-align the page
                         // to the field and jump it to the top as the keyboard goes.
                         if !f, scrollID == "library-search" { setAnchor(nil) }

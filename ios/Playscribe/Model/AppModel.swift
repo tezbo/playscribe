@@ -317,6 +317,9 @@ final class AppModel {
     @ObservationIgnored var addDraft: AddDraft?
     /// bug-247: the Add sheet is on its custom-game form (observed, unlike the draft), whose fields can raise a real keyboard in Tabletop.
     var addCustomOpen = false
+    /// bug-257: a text field that raises the keyboard has focus (Library search, the tour's pick-screen search). RootView keeps the
+    /// keyboard-free size in Tabletop only while none has (TabletopKeyboardFree).
+    var keyboardFieldFocused = false
     /// bug-136: Add's draft kept across a close that a pill tap caused (see openPill).
     @ObservationIgnored var parkedAddDraft: AddDraft?
     /// bug-136 (Iris): while Add or Settings is up, the N-7 pill shows on that sheet (SheetPill), not on the page under it.
@@ -548,6 +551,28 @@ final class AppModel {
     }
     /// Book, or Open in landscape: two pages side by side, so the Add sheet is a right-page panel, not a system sheet.
     @ObservationIgnored var liveRightPage = false
+    /// Something the Tabletop lower-half panel shows (in other poses, a sheet) is open.
+    var lowerPanelUp: Bool { addSheetOpen || settingsOpen || linksSheetOpen || tagExplainer != nil || keepCurrentDetailsOpen }
+    /// bug-257 trace: the sizes RootView laid out last (live, keyboard-free height, the tree's), written while rendering. Not observed.
+    @ObservationIgnored var liveSizes = ""
+    /// bug-257 trace (INTERNAL, #qaArrange): each pose change and panel open or close with liveSizes, and again 0.8 s later. Last 16.
+    var arrangeTrail: [String] = []
+    static let arrangeLog = Logger(subsystem: "co.codeconnectors.playscribe", category: "arrange")
+    private let arrangeClock = ContinuousClock.now
+    func traceSizes(_ event: String, settle: Bool = false) {
+        let ms = Int((ContinuousClock.now - arrangeClock) / .milliseconds(1))
+        let line = "\(ms) \(event) pose=\(livePose.rawValue) \(liveSizes)"
+        Self.arrangeLog.notice("arrange \(line, privacy: .public)")
+        #if INTERNAL
+        arrangeTrail.append(line)
+        if arrangeTrail.count > 16 { arrangeTrail.removeFirst(arrangeTrail.count - 16) }
+        #endif
+        guard settle else { return }
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(800))
+            self?.traceSizes("\(event) +0.8s")
+        }
+    }
     /// Tabletop Reader: the section shown per game (TT-2). Transient.
     var readerIndex: [String: Int] = [:]
     var feedStatus: FeedStatus = .idle

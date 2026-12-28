@@ -84,6 +84,14 @@ struct DuoContext: Equatable {
     /// bug-247: in Tabletop, the keyboard-free size (`fullHeight`): a keyboard frame left from the pose before the fold must not shrink
     /// the stage or the Add panel. Other poses keep the live size, which the keyboard shapes. RootView uses it only while Add (not
     /// its custom-game form) is open, because Library search, the tour's pick screen and that form can still raise a keyboard (Max).
+    /// bug-257 (Quinn, tabclose on 5bf0533): only while Add was open, so after Close the tree went back to the live size, which still
+    /// carried the keyboard frame left from Closed (b=264): 669 by about 571, wider than tall, and the Library's split arranged side by
+    /// side with its controls above the fold. Tabletop now keeps the keyboard-free size unless something that raises the keyboard is in
+    /// use: Add's custom-game form, or a focused field (Library search, the tour's pick screen).
+    static func tabletopKeyboardFree(pose: Pose, addCustomOpen: Bool, fieldFocused: Bool) -> Bool {
+        pose == .tabletop && !addCustomOpen && !fieldFocused
+    }
+
     func keyboardFreeInTabletop() -> DuoContext {
         guard pose == .tabletop, fullHeight > size.height else { return self }
         var c = self; c.size.height = fullHeight; return c
