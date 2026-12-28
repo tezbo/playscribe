@@ -1684,6 +1684,22 @@ foldtype|foldtype-a|foldtype-b) # Sam 26 Dec (search focus hold): fold and unfol
   snap foldtype A-0-closed-after-tap; fk A-0-closed-after-tap; ftloop A ;; esac
   case "$s" in foldtype|foldtype-b)
   launch -qaRoute add/picked/elden+ring; sleep 8; snap foldtype B-0-closed-start; fk B-0-closed-start; ftloop B ;; esac ;;
+tabclose3-*) # Quinn (Sam 28 Dec): the Add-open fold-to-Tabletop then Close, three times in one run, std or ax5. Each round: relaunch add/picked, fold 90 portrait, read epoch, tap Close, read the Library: PASS needs deckStepPrevious, #tabletopSearch and every #tile- at y>=504 AND a real layout read; epoch is printed (expect >=1 after Close when the rebuild fires).
+  tcs=UICTContentSizeCategoryL; case "$s" in tabclose3-ax5) tcs=$AX5;; esac
+  for n in 1 2 3; do
+    launch -qaRoute add/picked/elden+ring -UIPreferredContentSizeCategoryName $tcs; sleep 8
+    fold 90 portrait || { echo "tabclose3 $n: FOLD FAILED"; continue; }; sleep 14; snap tabclose3 "$n-1-tabletop"
+    u1=$(sim-use ui --device "$UDID" 2>/dev/null); echo "tabclose3 $n behind-sheet epoch: $(echo "$u1" | grep -o 'qa-arrange epoch=[0-9]*' | head -1)"
+    cl=$(echo "$u1" | grep -E '#close ' | head -1)
+    cx=$(echo "$cl" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $1+$3/2}'); cy=$(echo "$cl" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $2+$4/2}')
+    [ -n "$cx" ] || { cx=555; cy=526; echo "tabclose3 $n: Close not in outline, tapping 555,526"; }
+    sim-use tap -x $cx -y $cy --device "$UDID" >/dev/null 2>&1; sleep 6; snap tabclose3 "$n-2-after-close"
+    u2=$(sim-use ui --device "$UDID" 2>/dev/null); echo "tabclose3 $n after-close epoch: $(echo "$u2" | grep -o 'qa-arrange epoch=[0-9]*' | head -1)"
+    miny=$(echo "$u2" | grep -E '#deckStepPrevious|#tabletopSearch|#tile-' | grep -o '([0-9.]*,[0-9.]* ' | tr -d '(' | cut -d, -f2 | cut -d. -f1 | sort -n | head -1)
+    cnt=$(echo "$u2" | grep -cE '#deckStepPrevious|#tabletopSearch|#tile-')
+    echo "tabclose3 $n after-close Library controls: $cnt listed, lowest y=${miny:-none}"
+    if [ "${cnt:-0}" -ge 2 ] && [ -n "$miny" ] && [ "$miny" -ge 504 ]; then echo "tabclose3 $n RESULT: PASS"; else echo "tabclose3 $n RESULT: WRONG-OR-UNREAD (see still)"; fi
+  done ;;
 tabclose|tabclose-*) # Quinn (Nadia/Sam 28 Dec): Library in Tabletop at std. (a) Add open with a typed search in Closed, fold to Tabletop, settle, tap Close, shoot the Library; (b) Library only, fold to Tabletop, shoot. Prints every tappable element with its y (upper half is y < 496; a Library element under 496 is fine).
   tcs=UICTContentSizeCategoryL; case "$s" in tabclose-ax5) tcs=$AX5;; esac
   for v in ${TABCLOSE_V:-a b}; do
