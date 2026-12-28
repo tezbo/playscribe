@@ -548,6 +548,29 @@ final class AppModel {
     }
     /// Book, or Open in landscape: two pages side by side, so the Add sheet is a right-page panel, not a system sheet.
     @ObservationIgnored var liveRightPage = false
+    /// Something the Tabletop lower-half panel shows (in other poses, a sheet) is open.
+    var lowerPanelUp: Bool { addSheetOpen || settingsOpen || linksSheetOpen || tagExplainer != nil || keepCurrentDetailsOpen }
+    /// bug-257 trace: the sizes RootView laid out last (live, keyboard-free height, the tree's), written while rendering. Not observed.
+    @ObservationIgnored var liveSizes = ""
+    /// bug-257 trace (INTERNAL, #qaArrange): pose changes, panel open and close and keyboard notifications, each with liveSizes, the
+    /// system keyboard height and whether a text input is first responder. Last 20.
+    var arrangeTrail: [String] = []
+    static let arrangeLog = Logger(subsystem: "co.codeconnectors.playscribe", category: "arrange")
+    private let arrangeClock = ContinuousClock.now
+    func traceSizes(_ event: String, settle: Bool = false) {
+        let ms = Int((ContinuousClock.now - arrangeClock) / .milliseconds(1))
+        let line = "\(ms) \(event) pose=\(livePose.rawValue) \(liveSizes) kb=\(Int(KeyboardState.keyboardHeight)) fr=\(KeyboardState.firstResponderInput.map { String(describing: type(of: $0)) } ?? "none")"
+        Self.arrangeLog.notice("arrange \(line, privacy: .public)")
+        #if INTERNAL
+        arrangeTrail.append(line)
+        if arrangeTrail.count > 20 { arrangeTrail.removeFirst(arrangeTrail.count - 20) }
+        #endif
+        guard settle else { return }
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(800))
+            self?.traceSizes("\(event) +0.8s")
+        }
+    }
     /// Tabletop Reader: the section shown per game (TT-2). Transient.
     var readerIndex: [String: Int] = [:]
     var feedStatus: FeedStatus = .idle

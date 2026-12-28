@@ -113,15 +113,26 @@ enum KeyboardState {
     nonisolated private static func endHeight(_ n: Notification) -> CGFloat {
         ((n.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero).height
     }
+    /// bug-257 trace: each keyboard notification, with its end frame (AppModel.traceSizes). Main queue only.
+    nonisolated(unsafe) static var onEvent: ((String) -> Void)?
+    nonisolated private static func endFrame(_ n: Notification) -> String {
+        let r = (n.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
+        return "\(Int(r.minY))+\(Int(r.height))"
+    }
     static func startTracking() {
         guard tracking.isEmpty else { return }
         let nc = NotificationCenter.default
         tracking = [
-            nc.addObserver(forName: UIResponder.keyboardWillShowNotification, object: nil, queue: .main) { keyboardHeight = endHeight($0) },
+            nc.addObserver(forName: UIResponder.keyboardWillShowNotification, object: nil, queue: .main) { n in
+                keyboardHeight = endHeight(n); onEvent?("kb show \(endFrame(n))")
+            },
             nc.addObserver(forName: UIResponder.keyboardWillChangeFrameNotification, object: nil, queue: .main) { n in
                 let h = endHeight(n); if h == 0 || keyboardHeight > 0 { keyboardHeight = h }
+                onEvent?("kb frame \(endFrame(n))")
             },
-            nc.addObserver(forName: UIResponder.keyboardWillHideNotification, object: nil, queue: .main) { _ in keyboardHeight = 0 },
+            nc.addObserver(forName: UIResponder.keyboardWillHideNotification, object: nil, queue: .main) { n in
+                keyboardHeight = 0; onEvent?("kb hide \(endFrame(n))")
+            },
         ]
     }
 
