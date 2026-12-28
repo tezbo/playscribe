@@ -1685,9 +1685,10 @@ foldtype|foldtype-a|foldtype-b) # Sam 26 Dec (search focus hold): fold and unfol
   case "$s" in foldtype|foldtype-b)
   launch -qaRoute add/picked/elden+ring; sleep 8; snap foldtype B-0-closed-start; fk B-0-closed-start; ftloop B ;; esac ;;
 tabclose|tabclose-*) # Quinn (Nadia/Sam 28 Dec): Library in Tabletop at std. (a) Add open with a typed search in Closed, fold to Tabletop, settle, tap Close, shoot the Library; (b) Library only, fold to Tabletop, shoot. Prints every tappable element with its y (upper half is y < 496; a Library element under 496 is fine).
+  tcs=UICTContentSizeCategoryL; case "$s" in tabclose-ax5) tcs=$AX5;; esac
   for v in ${TABCLOSE_V:-a b}; do
-    case $v in a) launch -qaRoute add/picked/elden+ring -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 8;;
-               b) launch -qaRoute library/playing -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 8;; esac
+    case $v in a) launch -qaRoute add/picked/elden+ring -UIPreferredContentSizeCategoryName $tcs; sleep 8;;
+               b) launch -qaRoute library/playing -UIPreferredContentSizeCategoryName $tcs; sleep 8;; esac
     fold 90 portrait || continue; sleep 14; snap tabclose "$v-1-tabletop"
     if [ $v = a ]; then
       cl=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#close ' | head -1); echo "tabclose a close: ${cl:-NONE}"
@@ -1696,9 +1697,23 @@ tabclose|tabclose-*) # Quinn (Nadia/Sam 28 Dec): Library in Tabletop at std. (a)
       [ -n "$cx" ] || { cx=555; cy=526; echo "tabclose a: Close not in outline (read incomplete, still shows it); tapping its usual centre 555,526"; }; sim-use tap -x $cx -y $cy --device "$UDID" >/dev/null 2>&1; sleep 6
       snap tabclose "a-2-after-close"
     fi
+    echo "tabclose $v epoch: $(sim-use ui --device "$UDID" 2>/dev/null | grep -o 'qa-arrange epoch=[0-9]*' | head -1)"
     for t in 0 5; do sleep $t; echo "tabclose $v read +${t}s: tappable elements (fold 0-669 inner, upper half is y<496):"; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|RadioButton|TextField|SearchField|#tile-|#tabletopSearch|#librarySearch|Previous|Next' | cut -c1-140 | head -30 | sed "s/^/tabclose $v: /"; done
     snap tabclose "$v-3-end"
   done ;;
+tabpanel) # Quinn (Theo bug-257 #1140): Tabletop game page scrolled down, a panel (tag explainer) opened then closed: reading position unchanged and qa-arrange epoch stays 0.
+  launch -qaRoute gamepage/dawnwalker -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 8
+  fold 90 portrait || exit 0; sleep 14
+  for k in 1 2; do sim-use swipe --from 300,880 --to 300,560 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; done
+  snap tabpanel 1-scrolled
+  ui=$(sim-use ui --device "$UDID" 2>/dev/null); echo "tabpanel before: $(echo "$ui" | grep -o 'qa-arrange epoch=[0-9]*' | head -1)"; echo "$ui" | grep -E 'Button|Heading|StaticText' | cut -c1-130 | head -24 | sed 's/^/tabpanel before: /'
+  tg=$(echo "$ui" | grep -E 'Button  "(Out on PS5|Likely on PS5|Reported|Official|PC update)' | head -1); echo "tabpanel tag: ${tg:-NONE}"
+  tx=$(echo "$tg" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $1+$3/2}'); ty=$(echo "$tg" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $2+$4/2}')
+  [ -n "$tx" ] && { sim-use tap -x $tx -y $ty --device "$UDID" >/dev/null 2>&1; sleep 4; snap tabpanel 2-panel-open; cl=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#close ' | head -1); echo "tabpanel close: ${cl:-NONE}"
+    cx=$(echo "$cl" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $1+$3/2}'); cy=$(echo "$cl" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $2+$4/2}')
+    [ -n "$cx" ] || { cx=555; cy=526; echo "tabpanel: Close not listed, tapping 555,526"; }; sim-use tap -x $cx -y $cy --device "$UDID" >/dev/null 2>&1; sleep 5; } || echo "tabpanel: no tag to tap"
+  snap tabpanel 3-after-close
+  ui=$(sim-use ui --device "$UDID" 2>/dev/null); echo "tabpanel after: $(echo "$ui" | grep -o 'qa-arrange epoch=[0-9]*' | head -1)"; echo "$ui" | grep -E 'Button|Heading|StaticText' | cut -c1-130 | head -24 | sed 's/^/tabpanel after: /' ;;
 pickkb|pickkb-*) # Max #1131: intro pick screen with the keyboard really up: tap the search box, shoot, print frames. pickkb-<pose>-<std|ax5>-<empty|selected> is one run (pose: closed closedl book tabletop open openl); several poses at once: pickkb with PICKKB_POSES etc is NOT supported, dispatch one name per variant (space list in scenarios works).
   pz=closed; sz=ax5; rt=empty; case "$s" in pickkb-*) IFS=- read -r _ pz sz rt <<<"$s";; esac
   case $sz in std) za=UICTContentSizeCategoryL;; ax3) za=UICTContentSizeCategoryAccessibilityL;; *) za=$AX5;; esac
