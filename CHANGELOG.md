@@ -38,6 +38,7 @@ Known in this beta
 - Rarely, the keyboard closes when you fold while searching in Add. Your words stay; tap the search box to carry on.
 - Large text: the "Turn on the outer cover" card needs scrolling to reach its buttons.
 - Tabletop: the tour's Tabletop tip may not show.
+- Largest text, Tabletop: in Add, results sit below the play questions. Scroll to reach them.
 - A rare glitch where a scrolled Companion page showed a stray element was not reproduced and is not fixed.
 
 Feedback you send through TestFlight, including its comment, may appear in our public issue tracker, so leave out personal details.
