@@ -1684,6 +1684,20 @@ foldtype|foldtype-a|foldtype-b) # Sam 26 Dec (search focus hold): fold and unfol
   snap foldtype A-0-closed-after-tap; fk A-0-closed-after-tap; ftloop A ;; esac
   case "$s" in foldtype|foldtype-b)
   launch -qaRoute add/picked/elden+ring; sleep 8; snap foldtype B-0-closed-start; fk B-0-closed-start; ftloop B ;; esac ;;
+tabpick) # Quinn (Sam 28 Dec): a typed query with a row picked by tap survives the fold into Tabletop. Closed std keyboard up (route add/picked/co: one game already picked, query co), tap the first result row, "Add 2 games", fold to Tabletop, read "Add 2 games" + the row's selected state + the query.
+  launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 9
+  u0=$(sim-use ui --device "$UDID" 2>/dev/null); snap tabpick 1-before
+  echo "tabpick before: $(echo "$u0" | grep -E 'addPicked|addRow|addSearchField' | cut -c1-170 | tr '\n' '|')"
+  fr=$(echo "$u0" | grep -E '#addRow' | head -1 | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ')
+  cx=$(echo "$fr" | awk '{printf "%d", $1+$3/2}'); cy=$(echo "$fr" | awk '{printf "%d", $2+$4/2}')
+  if [ -z "$fr" ]; then echo "tabpick INVALID: no #addRow before tap"; FAILED="$FAILED tabpick-norow"; else
+    echo "tabpick tapping row at $cx,$cy"; sim-use tap -x $cx -y $cy --device "$UDID" >/dev/null 2>&1; sleep 3; snap tabpick 2-after-tap
+    u1=$(sim-use ui --device "$UDID" 2>/dev/null); echo "tabpick after tap: $(echo "$u1" | grep -E 'addPicked|addRow|addSearchField|addstate' | cut -c1-170 | tr '\n' '|')"
+    fold 90 portrait || { echo "tabpick FOLD FAILED"; FAILED="$FAILED tabpick-fold"; }
+    sleep 14; snap tabpick 3-tabletop
+    u2=$(sim-use ui --device "$UDID" 2>/dev/null); echo "tabpick tabletop: $(echo "$u2" | head -1 | cut -c1-60) | $(echo "$u2" | grep -E 'addPicked|addRow|addSearchField|addstate' | cut -c1-170 | tr '\n' '|')"
+    echo "tabpick tabletop bar: $(echo "$u2" | grep -oE 'Add [0-9]+ games?' | head -1)"
+  fi ;;
 tabclose3|tabclose3-*) # Quinn (Sam 28 Dec): Add-open fold to Tabletop then Close, until 3 VALID folds (max 6 tries). Valid = outline says 669x951 AND #close listed (Add up in Tabletop) before Close; Close tapped by its frame read just before the tap (never blind); Add gone (no #close) after the tap. Then read epoch + qaArrange trail and every Library control; PASS = all y>=504. Invalid tries are named and not counted.
   tcs=UICTContentSizeCategoryL; case "$s" in tabclose3-ax5) tcs=$AX5;; esac
   tcv=0; tcp=0; tcn=0
