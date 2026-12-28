@@ -328,6 +328,7 @@ struct TourPickGames: View {
         // bug-239 (Quinn, run 52079844869): the system scrolled the content up 18 pt to "reveal" the focused field, which cut the top of the
         // box. While the field has focus the content is put back at the top once the keyboard has settled.
         .onChange(of: searchFocused) { _, f in model.keyboardFieldFocused = f }   // bug-257, as Library search
+        .onDisappear { model.keyboardFieldFocused = false }
         .task(id: searchFocused) {
             guard searchFocused else { return }
             try? await Task.sleep(for: .milliseconds(450))

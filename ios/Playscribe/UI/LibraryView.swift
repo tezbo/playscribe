@@ -470,6 +470,9 @@ struct LibraryShelf: View {
                         // writes the id, and the next run starts again. Blur writes its own state, so it is not overridden here.
                         if searchFocused { setAnchor("library-search") }
                     }
+                    // bug-257: a fold can tear this field down (Closed's tree into Tabletop's) while it has focus, with no onChange; a stale
+                    // true would hold the keyboard-shaped size in Tabletop, the same side-by-side split.
+                    .onDisappear { model.keyboardFieldFocused = false }
                     .onChange(of: searchFocused) { _, f in
                         model.keyboardFieldFocused = f   // bug-257: RootView keeps the live, keyboard-shaped size while this has focus
                         // On blur the position id is dropped, so the flip of the anchor back to .top cannot re-align the page
