@@ -113,16 +113,54 @@ enum KeyboardState {
     nonisolated private static func endHeight(_ n: Notification) -> CGFloat {
         ((n.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero).height
     }
+    /// bug-257 trace: each keyboard notification, with its end frame (AppModel.traceSizes). Main queue only.
+    nonisolated(unsafe) static var onEvent: ((String) -> Void)?
+    nonisolated private static func endFrame(_ n: Notification) -> String {
+        let r = (n.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
+        return "\(Int(r.minY))+\(Int(r.height))"
+    }
     static func startTracking() {
         guard tracking.isEmpty else { return }
         let nc = NotificationCenter.default
         tracking = [
-            nc.addObserver(forName: UIResponder.keyboardWillShowNotification, object: nil, queue: .main) { keyboardHeight = endHeight($0) },
+            nc.addObserver(forName: UIResponder.keyboardWillShowNotification, object: nil, queue: .main) { n in
+                keyboardHeight = endHeight(n); onEvent?("kb show \(endFrame(n))")
+            },
             nc.addObserver(forName: UIResponder.keyboardWillChangeFrameNotification, object: nil, queue: .main) { n in
                 let h = endHeight(n); if h == 0 || keyboardHeight > 0 { keyboardHeight = h }
+                onEvent?("kb frame \(endFrame(n))")
             },
-            nc.addObserver(forName: UIResponder.keyboardWillHideNotification, object: nil, queue: .main) { _ in keyboardHeight = 0 },
+            nc.addObserver(forName: UIResponder.keyboardWillHideNotification, object: nil, queue: .main) { n in
+                keyboardHeight = 0; onEvent?("kb hide \(endFrame(n))")
+            },
         ]
+    }
+
+    /// bug-257: resign whatever is first responder, in every window of every scene, so the system drops its keyboard and inset.
+    static func endEditingEverywhere() {
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        for scene in UIApplication.shared.connectedScenes {
+            for w in (scene as? UIWindowScene)?.windows ?? [] { w.endEditing(true) }
+        }
+    }
+
+    /// bug-257 diagnostic: where a bottom inset with no keyboard comes from. For the app's main (largest) window: its bottom safe
+    /// area, the root controller's view bottom safe area and additional insets, the keyboard layout guide's frame, the presented
+    /// controller chain, and every window's class and size.
+    static var insetsTrace: String {
+        let windows = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.windows }.flatMap { $0 }
+        guard let w = windows.max(by: { $0.bounds.width * $0.bounds.height < $1.bounds.width * $1.bounds.height }) else { return "nowin" }
+        func i(_ v: CGFloat) -> Int { Int(v.rounded()) }
+        var s = "win=\(i(w.bounds.width))x\(i(w.bounds.height)) wsb=\(i(w.safeAreaInsets.bottom))"
+        if let root = w.rootViewController {
+            let g = root.view.keyboardLayoutGuide.layoutFrame
+            s += " rvsb=\(i(root.view.safeAreaInsets.bottom)) add=\(i(root.additionalSafeAreaInsets.bottom)) klg=\(i(g.minY))+\(i(g.height))"
+            var chain: [String] = []; var p = root.presentedViewController
+            while let c = p, chain.count < 4 { chain.append(String(describing: type(of: c)).prefix(24).description); p = c.presentedViewController }
+            s += " pres=\(chain.isEmpty ? "none" : chain.joined(separator: ">"))"
+        }
+        s += " wins=" + windows.map { "\(String(describing: type(of: $0)).prefix(18)):\(i($0.bounds.height)):\($0.isHidden ? "h" : "v")" }.joined(separator: ",")
+        return s
     }
 
     /// The text field or text view that is first responder now, if any.

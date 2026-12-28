@@ -43,6 +43,9 @@ struct LibraryView: View {
                     LibraryShelf().earlyAlertsOffer()
                 }
                 .arrangementViewStyle(.split)
+                // bug-257: the system's split reads its own container, which can keep a keyboard inset with no keyboard after Close;
+                // it ignores the keyboard unless a field is in use (RootView keeps the rest of the shell keyboard-free the same way).
+                .ignoresSafeArea(.keyboard, edges: AppModel.splitKeyboardEdges(fieldFocused: model.keyboardFieldFocused))
             } else {
                 LibraryShelf().earlyAlertsOffer()
             }
@@ -470,7 +473,10 @@ struct LibraryShelf: View {
                         // writes the id, and the next run starts again. Blur writes its own state, so it is not overridden here.
                         if searchFocused { setAnchor("library-search") }
                     }
+                    // bug-257: a fold can tear this field down while it has focus, with no onChange; never leave the flag set.
+                    .onDisappear { model.keyboardFieldFocused = false }
                     .onChange(of: searchFocused) { _, f in
+                        model.keyboardFieldFocused = f
                         // On blur the position id is dropped, so the flip of the anchor back to .top cannot re-align the page
                         // to the field and jump it to the top as the keyboard goes.
                         if !f, scrollID == "library-search" { setAnchor(nil) }
