@@ -550,6 +550,10 @@ final class AppModel {
     @ObservationIgnored var liveRightPage = false
     /// Something the Tabletop lower-half panel shows (in other poses, a sheet) is open.
     var lowerPanelUp: Bool { addSheetOpen || settingsOpen || linksSheetOpen || tagExplainer != nil || keepCurrentDetailsOpen }
+    /// bug-257: Add closing in Tabletop ends editing app-wide; never while Add is open (typing may go on) and never in another pose.
+    static func endsEditingAfterAdd(pose: Pose, addWasOpen: Bool, addOpen: Bool) -> Bool {
+        pose == .tabletop && addWasOpen && !addOpen
+    }
     /// bug-257 trace: the sizes RootView laid out last (live, keyboard-free height, the tree's), written while rendering. Not observed.
     @ObservationIgnored var liveSizes = ""
     /// bug-257 trace (INTERNAL, #qaArrange): pose changes, panel open and close and keyboard notifications, each with liveSizes, the

@@ -222,6 +222,17 @@ struct RootView: View {
             .onChange(of: duo.pose, initial: true) { _, pose in model.poseChanged(to: pose); model.traceSizes("pose \(pose.rawValue)", settle: true) }
             // bug-257 trace: the sizes when the lower-half panel opens or closes, and 0.8 s later.
             .onChange(of: model.lowerPanelUp) { _, up in model.traceSizes(up ? "panel open" : "panel closed", settle: true) }
+            // bug-257 (Quinn, tabclose3 on cba0f9a): after a fold from Closed with Add open and typed in, Close left the system's
+            // keyboard inset behind (live 605 of 835) and the Library's split arranged side by side, controls above the fold. Once Add
+            // has closed in Tabletop, editing ends app-wide so the system can drop that keyboard. Only then: while Add is open the
+            // player may still be typing (#1122, #1133), and Tabletop's own Library has no field that a Close could leave focused.
+            .onChange(of: model.addSheetOpen) { was, open in
+                if AppModel.endsEditingAfterAdd(pose: model.livePose, addWasOpen: was, addOpen: open) {
+                    model.traceSizes("end editing")
+                    KeyboardState.endEditingEverywhere()
+                    model.traceSizes("ended editing", settle: true)
+                }
+            }
             .onAppear { KeyboardState.startTracking(); KeyboardState.onEvent = { [weak model] e in model?.traceSizes(e) } }
             .simultaneousGesture(DragGesture(minimumDistance: 12).onChanged { _ in if model.poseTip == .bookPrompt { model.endPoseTip() } },
                                  including: model.poseTip == .bookPrompt ? .all : .none)

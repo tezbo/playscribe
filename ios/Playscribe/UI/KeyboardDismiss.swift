@@ -136,6 +136,14 @@ enum KeyboardState {
         ]
     }
 
+    /// bug-257: resign whatever is first responder, in every window of every scene, so the system drops its keyboard and inset.
+    static func endEditingEverywhere() {
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        for scene in UIApplication.shared.connectedScenes {
+            for w in (scene as? UIWindowScene)?.windows ?? [] { w.endEditing(true) }
+        }
+    }
+
     /// The text field or text view that is first responder now, if any.
     static var firstResponderInput: UIView? {
         func find(_ v: UIView) -> UIView? {
