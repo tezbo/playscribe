@@ -471,7 +471,11 @@ struct AddGameSheet: View {
                         // Tabletop (0.2.0 gate): the status control sits beside the search field in one row so
                         // at least three results stay visible in the lower half.
                         VStack(alignment: .leading, spacing: 4) {
-                            HStack(spacing: 8) {
+                            // Iris (27 Dec, #1138): from AX3 the search box has its own full-width row under "Add as", so the typed
+                            // words show whole ("e…" beside the menu at AX5). AnyLayout keeps the controls' identity across sizes.
+                            let searchOwnRow = axTabletop && typeSize >= .accessibility3
+                            let row = searchOwnRow ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
+                            row {
                                 if axTabletop {
                                     EmptyView()   // Back and Close are the pinned row above
                                 } else if tabletopTypeIt {
