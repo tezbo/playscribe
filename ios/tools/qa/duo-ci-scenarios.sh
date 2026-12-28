@@ -1692,6 +1692,11 @@ tourseq) # Max #1131: Closed std, pick two games, tap Add, then stills at 6, 10 
   sim-use tap "#tourPickAdd" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; t0=$(date +%s)
   for t in 6 10 15; do now=$(( $(date +%s) - t0 )); [ "$now" -lt "$t" ] && sleep $(( t - now )); snap tourseq "$t-s"
     echo "tourseq $t s: $(sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'Added|tourTipGotIt|poseTip|Got it|Undo' | cut -c1-100 | head -6 | tr '\n' '|')"; done ;;
+tourtip) # Quinn: the 7 Days to Die Likely case. Closed std, pick two games, tap Add, then read the outline at once, 8 times, no stills in between (a still takes 20 s and the tip leaves by itself): prints #ps5Status and the tip words each time, then one still.
+  launch -qaRoute tour/pick/selected -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 8; snap tourtip 0-pick
+  sim-use tap "#tourPickAdd" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; t0=$(date +%s)
+  for i in 1 2 3 4 5 6 7 8; do echo "tourtip @$(( $(date +%s) - t0 )) s: $(sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'ps5Status|newest|Got it|tourTipGotIt|Get alerts|Update ' | cut -c1-110 | head -6 | tr '\n' '|')"; done
+  snap tourtip end ;;
 tourfirst) # #1136: the first update page with the tour tip on several games: status line and tip words printed, one still each.
   for g in ${TOURFIRST_GAMES:-dawnwalker 7-days-to-die wukong bg3 control-resonant}; do
     launch -qaRoute tour/first/$g -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 9; snap tourfirst "$g"
