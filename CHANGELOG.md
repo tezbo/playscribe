@@ -33,7 +33,6 @@ Checks
 12. Largest text size: repeat 1 to 11. Words wrap whole and nothing is cut off.
 
 Known in this beta
-- Large text, Tabletop, with the Add sheet open: the Library's Previous and Next buttons can break mid-word behind it. The fix is first after this beta.
 - Largest text: Library tile captions such as "Seen on PC only" wrap one word per line, and a date can lose its word ("10 Dec" for "Updated 10 Dec").
 - Rarely, the keyboard closes when you fold while searching in Add. Your words stay; tap the search box to carry on.
 - Large text: the "Turn on the outer cover" card needs scrolling to reach its buttons.
