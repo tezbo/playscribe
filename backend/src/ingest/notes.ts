@@ -32,7 +32,7 @@ export const toLines = (body: string) =>
       .replace(/\[h\d\]([\s\S]*?)\[\/h\d\]/gi, '\n## $1\n')
       // A line that is only bold ("[b]Multiplayer Balance – Nik Skandaro [/b]", with or without a colon) is the post's own sub-heading: Steam
       // and feed posts use bold lines where other posts use heading tags. A bold lead-in to a sentence on the same line stays text.
-      .replace(/^[ \t]*\[b\]([^\[\]\n]{2,70}?)\s*:?\s*\[\/b\]\s*:?[ \t]*$/gim, '\n## $1\n')
+      .replace(/^[ \t]*(?:\[p\])?[ \t]*\[b\]([^\[\]\n]{2,70}?)\s*:?\s*\[\/b\][ \t]*:?[ \t]*(?:\[\/p\])?[ \t]*$/gim, '\n## $1\n')
       .replace(/<p[^>]*>\s*<(b|strong)>([^<]{2,70}?)\s*:?\s*<\/\1>\s*:?\s*<\/p>/gi, '\n## $2\n')
       // A studio's own [spoiler] span: the lines inside it are marked, so they stay behind the player's spoiler switch (R-5).
       .replace(/\[spoiler\]([\s\S]*?)\[\/spoiler\]/gi, (_, inner: string) => (inner.includes('\n') ? `\n${SPOILER_MARK}\n${inner}\n${SPOILER_END}\n` : `${SPOILER_INLINE}${inner}`))
@@ -105,7 +105,7 @@ export const categoryOf = (title: string): NoteCategory =>
 // mf-04: words that make a "reduced"/"increased" line a setting or presentation change, not a change to how the game plays.
 const PRESENTATION = /\b(volumes?|sound|audio|music|voice[- ]?over|subtitles?|captions?|fonts?|text size|menus?|hud|ui|cursor|icons?|tooltips?|camera|resolution|frame ?rate|fps|textures?|lighting|shadows?|brightness|colou?rs?|cutscenes?|loading screens?|animations?)\b/i
 // A line that says a fault is gone: a fix verb, a "bug fixes" label, or "no longer / now correctly" beside a fault word.
-const FIX_VERB = /^(?:(?:minor|small|various|several|some|many|other|general|more)\s+)?(?:(?:bug|stability|crash|localization|localisation|text)\s+)?(?:fix(?:ed|es|ing)?|resolved|resolves|corrected|corrects|addressed|addresses|prevented|prevents|patched)\b(?!\s+(?:price|rate|camera|position|cost|amount|damage|time|point))/i
+const FIX_VERB = /^(?:(?:minor|small|various|several|multiple|some|many|other|general|more)\s+)?(?:(?:bug|stability|crash|localization|localisation|text)\s+)?(?:fix(?:ed|es|ing)?|resolved|resolves|corrected|corrects|addressed|addresses|prevented|prevents|patched)\b(?!\s+(?:price|rate|camera|position|cost|amount|damage|time|point))/i
 const FIXED_WORD = /\bfixed\b(?!\s+(?:price|rate|camera|position|cost|amount|damage|time|point))|\bfix(?:es)?\s+(?:an?|the|for|issues?|some|where|many|several)\b/i
 const FAULT_GONE = /\bno longer\b[^.]{0,70}\b(?:crash\w*|freez\w*|hang\w*|stuck|softlock\w*|overlap\w*|clip\w*|disappear\w*|flicker\w*|falls? through|appears? (?:black|wrong|broken)|leads? to a crash)\b|\b(?:crash\w*|freez\w*|stuck|softlock\w*)\b[^.]{0,70}\bno longer\b/i
 
@@ -527,6 +527,8 @@ export const isSocialLine = (text: string) => withoutSocialCalls(text) === ''
  */
 export const isSignOffLine = (text: string, atEnd = false): boolean => {
   const t = text.trim()
+  // mf-regroup: "We will continue to make improvements so that you can enjoy X more comfortably. Thank you for your support and patience." is a promise and a thank-you, not a change.
+  if (atEnd && t.length <= 220 && /^we(?:'|’|\s+wi)ll\s+(?:continue|keep)\b/i.test(t) && /\b(?:thank(?:s| you)?|appreciate|patience)\b/i.test(t)) return true
   if (OPENS_WITH_CHANGE.test(t) || CHANGE_VERB.test(t)) return false
   const words = t.split(/\s+/).length
   // A signature: names only (each word capitalised), so "Customize your Deviation team" is not one.
@@ -622,8 +624,35 @@ const demoteSentenceTitles = (sections: NoteSection[]): NoteSection[] =>
  */
 export const stripListMark = (text: string) => text.replace(/^(?:[\s\u00b7\u2022\u2219\u25cf\u25e6\u25aa\u2023\u2043\u25ba\u25b6\u27a4\u27a2\u2794]|[*+\-\u2013\u2014>]+(?=\s))+/, '')
 
+/**
+ * A source heading that was stored as a change ("General", "Stability", "Miscellaneous" in Blood of Dawnwalker 1.2.1; 3,200 updates in
+ * 928 games on the 29 Dec feed): a bare label from this list, with another line after it, opens a group named by it and its following
+ * lines go under it, until the next such label. A label with nothing under it is dropped. Only these labels, so a table cell ("Price",
+ * "Base Stats") or a one-word change is never taken for a heading. New posts are grouped as they are read; this repairs the stored ones.
+ */
+const HEADING_LABEL = /^(?:general|miscellaneous|misc|others?|stability|performance|stability (?:&|and) performance|performance (?:&|and) stability|bug ?fix(?:es)?|fixed bugs|fixes|fixes (?:&|and) improvements|improvements|gameplay|ui|user interface|interface|audio|sound|graphics|visuals|localization|localisation|content|controls|multiplayer|balance|balancing|accessibility|quests|combat|new features|new content|technical|optimization|optimisation|miscellaneous fixes|general fixes|other changes|other fixes)$/i
+export const regroupBareHeadings = <T extends { title: string; items: NoteItem[] }>(sections: T[]): T[] => {
+  const label = (i: NoteItem) => HEADING_LABEL.test(i.text.trim().replace(/[:.]+$/, ''))
+  if (!sections.some((s) => s.items.some((i, k) => label(i) && !i.text.includes(' - ') && k < s.items.length))) return sections
+  const out: T[] = []
+  for (const s of sections) {
+    if (!s.items.some(label)) { out.push(s); continue }
+    let cur: T | null = null
+    const lead: NoteItem[] = []
+    const groups: T[] = []
+    for (const i of s.items) {
+      if (label(i)) { cur = { ...s, title: i.text.trim().replace(/[:.]+$/, ''), items: [] }; groups.push(cur); continue }
+      if (cur) cur.items.push(i)
+      else lead.push(i)
+    }
+    if (lead.length) out.push({ ...s, items: lead })
+    for (const g of groups) if (g.items.length) out.push(g)
+  }
+  return out
+}
+
 export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLines = false): NoteSection[] =>
-  withoutSignOff(demoteSentenceTitles(sections)).map((s0) => {
+  withoutSignOff(regroupBareHeadings(demoteSentenceTitles(sections))).map((s0) => {
     const s = { ...s0, title: leadInTitle(cleanTitle(s0.title)), items: stripStray(s0.items, keepGapLines) }
     const section = sectionPlatforms(s.title)
     return {
