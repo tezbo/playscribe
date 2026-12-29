@@ -19,6 +19,22 @@ struct FlowLayoutSlackTests {
         #expect(height(width: 208) == 44 + 8 + 44)
     }
 
+    /// Iris (#1153): badges flow side by side whenever they fit, for one, three and six badges including a long one; a row breaks only at a
+    /// whole badge, and the reported height is the rows actually drawn.
+    @Test func oneThreeAndSixBadgesFlowWholeIncludingALongOne() {
+        func rows(_ widths: [CGFloat], in width: CGFloat) -> CGFloat {
+            let host = UIHostingController(rootView: FlowLayout(spacing: 8) {
+                ForEach(Array(widths.enumerated()), id: \.offset) { Color.clear.frame(width: $0.element, height: 44) }
+            }.fixedSize(horizontal: false, vertical: true))
+            return host.sizeThatFits(in: CGSize(width: width, height: 2000)).height
+        }
+        #expect(rows([80], in: 300) == 44)
+        #expect(rows([80, 140, 90], in: 330) == 44, "three that fit one row sit side by side")
+        #expect(rows([80, 140, 90], in: 300) == 44 + 8 + 44, "the third breaks as a whole badge")
+        #expect(rows([80, 140, 90, 100, 70, 120], in: 300) == 44 * 3 + 8 * 2)
+        #expect(rows([80, 290, 90], in: 300) == 44 * 3 + 8 * 2, "a long badge takes a row of its own")
+    }
+
     @Test func aRowThatCannotFitStillWraps() {
         #expect(height(width: 150) == 44 * 3 + 8 * 2)
         #expect(height(width: 320) == 44, "all three fit one row")

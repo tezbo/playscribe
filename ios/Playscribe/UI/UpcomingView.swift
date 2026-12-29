@@ -10,9 +10,9 @@ enum LibraryTab: String, CaseIterable, Identifiable {
 
 extension CatalogGame {
     /// Where a vague date ranks on a day it shares with others: a year or quarter is stored as the period's last day, so "Q4 2026" and
-    /// "2026" are both 31 Dec. The narrower promise comes first (day, month, quarter, year, no date).
+    /// "2026" are both 31 Dec. The narrower promise comes first (day, month, quarter, year, early access, no date).
     private var datePrecisionRank: Int {
-        switch releasePrecision ?? .day { case .day: 0; case .month: 1; case .quarter: 2; case .year: 3; case .tbd: 4 }
+        switch releasePrecision ?? .day { case .day: 0; case .month: 1; case .quarter: 2; case .year: 3; case .tbd: 5 }
     }
 
     /// Upcoming order: soonest first, then the narrower date ("Q4 2026" before "2026", mf-09), then by name, then by id, so games that share a date keep one order from launch to
@@ -22,7 +22,7 @@ extension CatalogGame {
         let da = a.earlyAccess == true ? Date.distantFuture : (a.releaseDate?.isoDay ?? Date.distantFuture)
         let db = b.earlyAccess == true ? Date.distantFuture : (b.releaseDate?.isoDay ?? Date.distantFuture)
         if da != db { return da < db }
-        let (ra, rb) = (a.earlyAccess == true ? 4 : a.datePrecisionRank, b.earlyAccess == true ? 4 : b.datePrecisionRank)
+        let (ra, rb) = (a.earlyAccess == true ? 4 : a.datePrecisionRank, b.earlyAccess == true ? 4 : b.datePrecisionRank   // early access, then undated)
         if ra != rb { return ra < rb }
         switch a.name.localizedStandardCompare(b.name) {
         case .orderedAscending: return true

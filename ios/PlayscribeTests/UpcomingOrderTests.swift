@@ -46,6 +46,24 @@ struct UpcomingOrderTests {
         #expect([n, ea, y, q].sorted { CatalogGame.upcomingOrder($0, $1) }.map(\.id) == ["q", "y", "ea", "n"])
     }
 
+    /// Iris (#1153): each date sorts by the end of the period it names (15 Dec before Q4 before the year before the next year), then early
+    /// access, then undated, whatever order the games arrive in.
+    @Test func exactMonthQuarterYearEarlyAccessAndUndatedSortInThatOrder() {
+        func g(_ id: String, _ date: String?, _ p: DatePrecision, ea: Bool = false) -> CatalogGame {
+            var x = CatalogGame(id: id, name: id, platforms: [.ps5], releaseDate: date, releasePrecision: p, coverage: .none)
+            x.earlyAccess = ea ? true : nil
+            return x
+        }
+        let expected = ["a-day", "b-month", "c-quarter", "d-year", "e-next", "f-early", "g-undated"]
+        let list = [g("a-day", "2026-12-15", .day), g("b-month", "2026-12-31", .month), g("c-quarter", "2026-12-31", .quarter),
+                    g("d-year", "2026-12-31", .year), g("e-next", "2027-01-08", .day), g("f-early", "2026-12-31", .quarter, ea: true),
+                    g("g-undated", nil, .tbd)]
+        for seed in 0..<30 {
+            var rng = SeededRandom(seed: UInt64(seed))
+            #expect(list.shuffled(using: &rng).sorted { CatalogGame.upcomingOrder($0, $1) }.map(\.id) == expected)
+        }
+    }
+
     private struct SeededRandom: RandomNumberGenerator {
         var state: UInt64
         init(seed: UInt64) { state = seed &+ 0x9E3779B97F4A7C15 }
