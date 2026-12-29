@@ -1532,9 +1532,9 @@ struct GameTile: View {
         .shelfSource(row.id, in: shelfNamespace)
         // s-081 Shelf: only the opened game's tile reports, so scrolling the grid changes nothing else.
         .onScrollVisibilityChange(threshold: 0.5) { visible in
+            ShelfTrace.note("tile \(row.id) visible=\(visible) opened=\(model.shelfTileGameID ?? "-")")
             if model.shelfTileGameID == row.id, model.shelfTileOnScreen != visible { model.shelfTileOnScreen = visible }
         }
-        .onDisappear { if model.shelfTileGameID == row.id, model.shelfTileOnScreen { model.shelfTileOnScreen = false } }
         .squeezePop(id: row.id, isNew: model.highlightSet.contains(row.id))
         .accessibilityElement(children: .ignore)
         // One id per game, so a UI test can address one tile. The cover's own width, which the frame tests measure (the

@@ -63,6 +63,23 @@ extension AppModel {
 
     /// Whether this game page's push gets the Shelf zoom now.
     func shelfZooms(_ gameID: String) -> Bool {
-        GoingBack.zooms(setting: goingBack, pose: livePose, openedFromTile: shelfTileGameID == gameID && shelfTileOnScreen)
+        let z = GoingBack.zooms(setting: goingBack, pose: livePose, openedFromTile: shelfTileGameID == gameID && shelfTileOnScreen)
+        ShelfTrace.note("page \(gameID) zooms=\(z) setting=\(goingBack.rawValue) pose=\(livePose.rawValue) tile=\(shelfTileGameID ?? "-") onScreen=\(shelfTileOnScreen)")
+        return z
+    }
+}
+
+/// QA (INTERNAL, `-qaShelfTrace YES`), for the s-081 trial run: each tile visibility change and each zoom decision, appended to
+/// Documents/qa-shelf.txt so a Duo scenario can print what a still can't show. Remove before the signs.
+enum ShelfTrace {
+    static func note(_ line: String) {
+        #if INTERNAL
+        guard UserDefaults.standard.bool(forKey: "qaShelfTrace"),
+              let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return }
+        let url = dir.appendingPathComponent("qa-shelf.txt")
+        let text = "\(Date().timeIntervalSince1970) \(line)\n"
+        if let h = try? FileHandle(forWritingTo: url) { h.seekToEndOfFile(); h.write(Data(text.utf8)); try? h.close() }
+        else { try? text.write(to: url, atomically: true, encoding: .utf8) }
+        #endif
     }
 }
