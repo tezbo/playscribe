@@ -100,3 +100,61 @@ test('a real line that begins "Available" or "Version" is not taken for a sub-he
   // and a capitalised sub-heading still is one
   assert.equal(headlinesOf([{ title: 'Changes', items: [it('Multiplayer Balance – Nik Skandaro')] }], '').headline, undefined)
 })
+
+// mf-regroup: source headings are groups, never changes (Blood of Dawnwalker 1.2.1: "7 changes" for 3).
+import { regroupBareHeadings, tagNotes as tagNotesForRegroup } from '../src/ingest/notes.ts'
+
+test('a bold paragraph wrapped in [p] is a heading, and the closing promise and thank-you is no change', async () => {
+  const { extractNotes } = await import('../src/ingest/notes.ts')
+  const body = '[h3][b]Change list:[/b][/h3][p][b]General[/b][/p][list][*][p]Multiple fixes and improvements to the Simplified Chinese localization.[/p][/*][/list][p][b]Stability[/b][/p][list][*][p]Multiple optimization changes to reduce Out of Memory crashes across all platforms.[/p][/*][/list][p][b]Miscellaneous[/b][/p][list][*][p]Readables available via the Eclipse Edition can now be downloaded.[/p][/*][/list][h3]We will continue to make improvements so that you can enjoy [b]The Blood of Dawnwalker[/b] more comfortably. [b]Thank you for your support and patience.[/b][/h3]'
+  const notes = tagNotesForRegroup(extractNotes(body), true)
+  assert.deepEqual(notes.map((s) => s.title), ['General', 'Stability', 'Miscellaneous'])
+  assert.equal(notes.reduce((n, s) => n + s.items.length, 0), 3)
+  assert.equal(notes[0]!.items[0]!.category, 'fixed')
+})
+
+test('notes stored with their headings as items are regrouped on read: labels from the list only, an empty label goes, table cells stay', () => {
+  const it = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const stored = [{ title: 'Change list', items: ['Stability', 'Reduced memory crashes.', 'Misc', 'Price', '10', 'Gameplay'].map(it) }]
+  const out = regroupBareHeadings(stored)
+  assert.deepEqual(out.map((s) => [s.title, s.items.map((i) => i.text)]), [['Stability', ['Reduced memory crashes.']], ['Misc', ['Price', '10']]])
+  assert.equal(regroupBareHeadings([{ title: 'Changes', items: ['Price', 'Base Stats'].map(it) }])[0]!.items.length, 2)
+})
+
+test('"New" alone is a table cell or a one-word change, never a heading (Trails in the Sky 1.07 terminology table)', () => {
+  const it = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const out = regroupBareHeadings([{ title: 'Adjusted English Terminology', items: ['Old', 'New', 'Hollow', 'New'].map(it) }])
+  assert.equal(out.length, 1)
+  assert.equal(out[0]!.items.length, 4)
+})
+
+test('"Known Issues" is not a heading label: a section of that name would publish its lines as followed known issues (issues.ts)', () => {
+  const it = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const out = regroupBareHeadings([{ title: 'Changes', items: ['Stability', 'Fixed a crash.', 'Known Issues', 'Rare freeze on load.'].map(it) }])
+  assert.deepEqual(out.map((s) => s.title), ['Stability'])
+  assert.equal(out[0]!.items.length, 3)
+})
+
+test('bug-263: a first line that only announces the update is not a change, a line with news stays', async () => {
+  const { tagNotes, isAnnouncementLine } = await import('../src/ingest/notes.ts')
+  const it = (text: string) => ({ text, category: 'other' as const, pcOnly: false, ps5ProOnly: false })
+  assert.equal(isAnnouncementLine('Update 1.1 is out now on PC, PlayStation 5, and Xbox Series X|S!'), true)
+  assert.equal(isAnnouncementLine('Patch 1.18 is now live, and the DLC final release date is now set for February 26th!'), false)
+  assert.equal(isAnnouncementLine('A small hotfix is live on every platform fixing a bug from update 1.6.'), false)
+  const out = tagNotes([{ title: 'Changes', items: [it('Update 1.1 is out now on PC, PlayStation 5, and Xbox Series X|S!')] }, { title: 'Miscellaneous', items: [it('Added controller deadzone settings in Options.')] }])
+  assert.deepEqual(out.map((s) => s.title), ['Miscellaneous'])
+  const alone = tagNotes([{ title: 'Changes', items: [it('Patch 1.0.4 is now live!')] }])
+  assert.equal(alone[0]?.items.length, 1)
+})
+
+test('bug-263: "Highlights" is a heading only alone between two long lines', async () => {
+  const { regroupBareHeadings } = await import('../src/ingest/notes.ts')
+  const it = (text: string) => ({ text, category: 'other' as const, pcOnly: false, ps5ProOnly: false })
+  const long = (n: number) => `Added a long enough line number ${n} of this group.`
+  const mid = regroupBareHeadings([{ title: 'New Features', items: [it(long(1)), it('Highlights'), it(long(2))] }])
+  assert.deepEqual(mid.map((s) => s.title), ['New Features', 'Highlights'])
+  const cell = regroupBareHeadings([{ title: 'Changes', items: [it('Highlights'), it(long(1))] }])
+  assert.deepEqual(cell.map((s) => s.title), ['Changes'])
+  const short = regroupBareHeadings([{ title: 'Changes', items: [it(long(1)), it('Overview'), it('Price')] }])
+  assert.deepEqual(short.map((s) => s.title), ['Changes'])
+})
