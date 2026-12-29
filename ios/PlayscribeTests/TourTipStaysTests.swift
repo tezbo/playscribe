@@ -1,5 +1,6 @@
 import Testing
 import Foundation
+import SwiftUI
 @testable import Playscribe
 
 /// mf-05 (Jun as Leah): the first tip used to leave by itself after about 12 s; it now stays until the player acts (Got it, Skip tour, leaving the page).
