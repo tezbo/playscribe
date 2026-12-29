@@ -1,3 +1,4 @@
+import { contentLaunchesOf } from './launches.ts'
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { DB } from './db.ts'
@@ -124,7 +125,8 @@ const writeGame = (db: DB, root: string, g: ReturnType<typeof gameFromRow>, auto
   // Companion tips (s-07-tips-app-wire): only those whose release's live PS5 row is official or reported; absent when none, so a game
   // without tips writes the same file as before.
   const tips = tipsToPublish(loadTipFile(g.id), releases)
-  write(join(root, 'games', `${g.id}.json`), { game: g, releases, issues: issuesOf(g.id, releases), ...(tips.length ? { tips } : {}), ...(check ?? {}) })
+  const contentLaunches = contentLaunchesOf(g.id, g.name, newsOf(db, g.id, 200), new Date().toISOString().slice(0, 10))
+  write(join(root, 'games', `${g.id}.json`), { game: g, releases, issues: issuesOf(g.id, releases), ...(tips.length ? { tips } : {}), ...(contentLaunches.length ? { contentLaunches } : {}), ...(check ?? {}) })
   // `changed` is the real newest data change (it feeds the feed's own updatedAt); the entry's updatedAt carries the floor.
   return { entry: { ...g, latestReleaseId: releases[0]?.id ?? null, releaseCount: releases.length, updatedAt: updatedAt ? (updatedAt > SHAPE_STAMP ? updatedAt : SHAPE_STAMP) : null, ...(noSource ? { patchSource: false } : {}), ...(isPs5Unreadable(g.id, releases) ? { ps5Unreadable: true } : {}), ...(isPlusLineup(db, g.igdbId) ? { plusLineup: true } : {}), ...(notesUnreadable(g.id, releases) ? { notesReadable: false } : {}), ...(notesLinkOf(g.id, releases) ? { notesLink: notesLinkOf(g.id, releases) } : {}), ...(check ?? {}) }, changed: updatedAt }
 }
