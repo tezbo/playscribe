@@ -44,6 +44,8 @@ private struct GameBookPages: View {
                 } secondary: {
                     ContentsView(gameID: gameID)
                 }
+                // bug-257: as the Library's split, a sheet folded into Tabletop here must not leave it in a keyboard-shaped box.
+                .ignoresSafeArea(.keyboard, edges: AppModel.splitKeyboardEdges(fieldFocused: model.keyboardFieldFocused))
             }
         }
         .background(PlayscribeRole.bg)

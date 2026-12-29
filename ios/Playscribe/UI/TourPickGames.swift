@@ -56,6 +56,14 @@ struct TourPickGames: View {
     @State private var offered: [CatalogGame] = []
     @State private var seeded = false
     @AccessibilityFocusState private var titleFocused: Bool
+    @FocusState private var searchFocused: Bool
+
+    /// bug-239 (Jun, Leah, AX5 Closed; Marcus, usual size, Closed): with the keyboard up the title, the search box and every result left the
+    /// screen, because the title and the button bar took all of the height the keyboard left (the box was cut off at the top from the second
+    /// game, when "Add 1 game" joined the bar). While the search field has focus, at every size, the title block and the two "Skip" buttons
+    /// step aside: the search box and the first results stay on screen, and "Add N games" stays when something is picked. They come back
+    /// when the keyboard goes.
+    private var typing: Bool { searchFocused }
 
     private var searching: Bool { query.trimmingCharacters(in: .whitespaces).count >= 2 }
     /// Search results replace the grid while typing; a tapped result is picked, not opened.
@@ -69,6 +77,12 @@ struct TourPickGames: View {
         ZStack {
             PlayscribeRole.surface.ignoresSafeArea().contentShape(Rectangle())
             content
+            #if INTERNAL
+            // Diagnostic (blind-fix-limit, bug-239 second push): what the layout was given while the keyboard is up, in the outline.
+            Color.clear.frame(width: 1, height: 1).accessibilityElement()
+                .accessibilityLabel("pickstate typing=\(typing ? 1 : 0) size=\(Int(duo.size.width))x\(Int(duo.size.height)) safeT=\(Int(safe.top)) safeB=\(Int(safe.bottom)) sys=\(Int(KeyboardState.keyboardHeight)) picked=\(picked.count)")
+                .accessibilityIdentifier("tourPickState").allowsHitTesting(false)
+            #endif
         }
         .frame(width: duo.size.width, height: duo.size.height)
         .accessibilityElement(children: .contain)
@@ -108,7 +122,7 @@ struct TourPickGames: View {
         VStack(alignment: .leading, spacing: 12) {
             // From AX3 the title scrolls with the tiles and the line follows them (Quinn, AX5: no tile on the first screen).
             if splitsLine {
-                gridScroll(width: width, header: { VStack(alignment: .leading, spacing: 12) { titleText; searchField } }, footer: { lineText })
+                gridScroll(width: width, header: { VStack(alignment: .leading, spacing: 12) { if !typing { titleText }; searchField } }, footer: { if !typing { lineText } })
             } else {
                 titleBlock
                 searchField
@@ -118,8 +132,13 @@ struct TourPickGames: View {
         }
         .frame(width: width)
         .padding(.top, safe.top + TourPickLayout.margin)
-        .padding(.bottom, max(safe.bottom, TourPickLayout.margin))
+        .padding(.bottom, bottomInset)
     }
+
+    /// bug-239 (Quinn, run 52085567007 stills): with the keyboard up the container is already the space above it, and its bottom safe-area
+    /// inset is the keyboard's height as well. Padding by that inset took the keyboard off twice, so the grid's viewport shrank to the height
+    /// of the search box (box clipped, no tile, Add squeezed up to y 53). While the field has focus the bottom padding is the margin alone.
+    private var bottomInset: CGFloat { typing ? TourPickLayout.margin : max(safe.bottom, TourPickLayout.margin) }
 
     /// Closed landscape: title, line and search lead (40%), the grid trails with the button bar under it, clear of the rail side.
     private var landscapeLayout: some View {
@@ -131,13 +150,22 @@ struct TourPickGames: View {
         let gridW = duo.size.width - safe.leading - safe.trailing - leadW - 3 * m
         return HStack(alignment: .top, spacing: m) {
             // From AX3 the leading column scrolls, so the title, line and search are reachable on a short landscape screen.
-            ScrollView { VStack(alignment: .leading, spacing: 12) { titleBlock; searchField } }
+            // From AX3 the line moves under the tiles, as in Closed portrait (the title, a 4-line line and the box did not fit 432 pt: the
+            // box showed as a 17 pt sliver, Quinn, AX5 Closed landscape), so the column reads title, box and the box is on screen unscrolled.
+            ScrollView { VStack(alignment: .leading, spacing: 12) { if splitsLine { if !typing { titleText } } else { titleBlock }; searchField } }
                 .dynamicTypeSize(...DynamicTypeSize.accessibility3)
                 .scrollIndicators(.hidden).scrollDisabled(!splitsLine).frame(width: leadW)
-            VStack(alignment: .leading, spacing: 12) { grid(width: gridW); buttonBar.dynamicTypeSize(...DynamicTypeSize.accessibility2) }.frame(width: gridW)
+            VStack(alignment: .leading, spacing: 12) {
+                if splitsLine {
+                    gridScroll(width: gridW, header: { EmptyView() }, footer: { if !typing { lineText.dynamicTypeSize(...DynamicTypeSize.accessibility3) } })
+                } else {
+                    grid(width: gridW)
+                }
+                buttonBar.dynamicTypeSize(...DynamicTypeSize.accessibility2)
+            }.frame(width: gridW)
         }
         .padding(.leading, safe.leading + m).padding(.trailing, safe.trailing + m)
-        .padding(.top, max(safe.top, m)).padding(.bottom, max(safe.bottom, m))
+        .padding(.top, max(safe.top, m)).padding(.bottom, typing ? m : max(safe.bottom, m))
     }
 
     /// Book: the left page holds title, line, search and the button bar; the right page holds the grid. Nothing in the hinge band.
@@ -152,20 +180,21 @@ struct TourPickGames: View {
             Color.clear.frame(width: hingeW)
             grid(width: rightW - 2 * m).padding(m).frame(width: rightW)
         }
-        .padding(.top, safe.top).padding(.bottom, max(safe.bottom, 0))
+        .padding(.top, safe.top).padding(.bottom, typing ? 0 : max(safe.bottom, 0))
     }
 
-    /// Tabletop: the upper half is a view-only stage (title, line and a large preview of the last pick); search, grid and
+    /// Tabletop: the upper half is a view-only stage (title, line and three slots the first picks fill, s-tour-b-01b); search, grid and
     /// buttons are all in the lower half.
     private func tabletopLayout(division d: CGRect) -> some View {
         let m = TourPickLayout.margin
         return VStack(spacing: 0) {
-            VStack(alignment: .leading, spacing: 12) {
-                titleBlock.dynamicTypeSize(...DynamicTypeSize.accessibility2)
-                // No preview at accessibility sizes: the words fill the stage, and the tile spilled over the search field below (Quinn, AX5).
-                if let last = picked.last, !typeSize.isAccessibilitySize {
-                    TileCover(game: last).frame(width: 96, height: 128)
-                }
+            // s-tour-b-01b: three soft tile-outline slots under the title show where the games will appear, so the stage is never blank;
+            // the first three picks fill them in order. Decorative and view only. The slots drop to a smaller size, then away, where the
+            // words leave no room (accessibility sizes), so nothing spills past the stage.
+            ViewThatFits(in: .vertical) {
+                VStack(alignment: .leading, spacing: 12) { stageTitle; stageSlots(width: 72) }
+                VStack(alignment: .leading, spacing: 12) { stageTitle; stageSlots(width: 48) }
+                stageTitle
             }
             .padding(.horizontal, m).padding(.top, safe.top + m)
             .frame(width: duo.size.width, height: d.minY, alignment: .topLeading)
@@ -182,8 +211,30 @@ struct TourPickGames: View {
                 }
                 buttonBar.dynamicTypeSize(...DynamicTypeSize.accessibility2)
             }
-            .padding(.horizontal, m).padding(.top, m).padding(.bottom, max(safe.bottom, m))
+            .padding(.horizontal, m).padding(.top, m).padding(.bottom, typing ? m : max(safe.bottom, m))
         }
+    }
+
+    private var stageTitle: some View { titleBlockAlways.dynamicTypeSize(...DynamicTypeSize.accessibility2) }
+
+    /// Tabletop stage: three tile-shaped slots (3:4, as the tiles are), an outline when empty, the pick's cover once picked.
+    private func stageSlots(width w: CGFloat) -> some View {
+        HStack(spacing: 12) {
+            ForEach(0..<3, id: \.self) { i in
+                let h = (w * 4 / 3).rounded()
+                ZStack {
+                    if i < picked.count {
+                        TileCover(game: picked[i]).frame(width: w, height: h).clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    } else {
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .strokeBorder(PlayscribeRole.textSecondary.opacity(0.35), lineWidth: 1.5)
+                            .frame(width: w, height: h)
+                    }
+                }
+                .frame(width: w, height: h)
+            }
+        }
+        .accessibilityHidden(true)
     }
 
     // MARK: Parts
@@ -202,9 +253,13 @@ struct TourPickGames: View {
             .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private var titleBlock: some View {
+    private var titleBlockAlways: some View {
         VStack(alignment: .leading, spacing: 6) { titleText; lineText }
             .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder private var titleBlock: some View {
+        if !typing { titleBlockAlways }
     }
 
     /// From AX3 the title and line cannot share a first screen with a tile (B-12: a game is on the first screen), so the line moves
@@ -219,6 +274,8 @@ struct TourPickGames: View {
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.search)
+                .focused($searchFocused)
+                .onSubmit { searchFocused = false }
                 .accessibilityIdentifier("tourPickSearch")
             if !query.isEmpty {
                 Button { query = "" } label: {
@@ -239,9 +296,10 @@ struct TourPickGames: View {
         let tile = TourPickLayout.tileWidth(columns: n, width: width)
         let items = Array(repeating: GridItem(.fixed(tile), spacing: TourPickLayout.gap, alignment: .top), count: n)
         let head = header(), foot = footer()
-        return ScrollView {
+        return ScrollViewReader { proxy in
+        ScrollView {
           VStack(alignment: .leading, spacing: 12) {
-            head
+            head.id("pickTop")
             if shown.isEmpty {
                 Text(searching ? TourPickCopy.noMatch(query) : TourPickCopy.offline)
                     .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
@@ -267,6 +325,16 @@ struct TourPickGames: View {
                 LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom).frame(height: TourPickLayout.fade)
             }
         )
+        // bug-239 (Quinn, run 52079844869): the system scrolled the content up 18 pt to "reveal" the focused field, which cut the top of the
+        // box. While the field has focus the content is put back at the top once the keyboard has settled.
+        .onChange(of: searchFocused) { _, f in model.keyboardFieldFocused = f }   // bug-257, as Library search
+        .onDisappear { model.keyboardFieldFocused = false }
+        .task(id: searchFocused) {
+            guard searchFocused else { return }
+            try? await Task.sleep(for: .milliseconds(450))
+            if !Task.isCancelled { proxy.scrollTo("pickTop", anchor: .top) }
+        }
+        }
         .frame(width: width)
         .frame(maxHeight: .infinity)
     }
@@ -286,6 +354,7 @@ struct TourPickGames: View {
                 .accessibilityShowsLargeContentViewer()
                 .tappableFrame()
             }
+            if !typing {
             Button { model.finishTourPicking(adding: []) } label: {
                 Text(TourPickCopy.skip).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.action)
                     .frame(maxWidth: .infinity, minHeight: 44)
@@ -304,6 +373,7 @@ struct TourPickGames: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("tourPickSkipTour")
             .tappableFrame()
+            }
         }
         .frame(maxWidth: .infinity)
     }

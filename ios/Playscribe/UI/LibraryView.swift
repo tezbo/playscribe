@@ -43,6 +43,9 @@ struct LibraryView: View {
                     LibraryShelf().earlyAlertsOffer()
                 }
                 .arrangementViewStyle(.split)
+                // bug-257: the system's split reads its own container, which can keep a keyboard inset with no keyboard after Close;
+                // it ignores the keyboard unless a field is in use (RootView keeps the rest of the shell keyboard-free the same way).
+                .ignoresSafeArea(.keyboard, edges: AppModel.splitKeyboardEdges(fieldFocused: model.keyboardFieldFocused))
             } else {
                 LibraryShelf().earlyAlertsOffer()
             }
@@ -470,7 +473,10 @@ struct LibraryShelf: View {
                         // writes the id, and the next run starts again. Blur writes its own state, so it is not overridden here.
                         if searchFocused { setAnchor("library-search") }
                     }
+                    // bug-257: a fold can tear this field down while it has focus, with no onChange; never leave the flag set.
+                    .onDisappear { model.keyboardFieldFocused = false }
                     .onChange(of: searchFocused) { _, f in
+                        model.keyboardFieldFocused = f
                         // On blur the position id is dropped, so the flip of the anchor back to .top cannot re-align the page
                         // to the field and jump it to the top as the keyboard goes.
                         if !f, scrollID == "library-search" { setAnchor(nil) }
@@ -1599,7 +1605,12 @@ struct TileCaption: View {
         let lead = p.newUpdate && p.newUpdateInline ? p.newUpdateText : p.lead
         let action = p.newUpdate && p.newUpdateInline
         let date = p.date
-        if let lead, !date.isEmpty {
+        if p.statusLead, let lead, !date.isEmpty {
+            VStack(alignment: .leading, spacing: 0) {
+                Self.word(lead, action: false)
+                Text(date).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+            }
+        } else if let lead, !date.isEmpty {
             ViewThatFits(in: .horizontal) {
                 Text("\(Text(lead).foregroundStyle(action ? PlayscribeRole.action : PlayscribeRole.textSecondary)) \(Text(date).foregroundStyle(PlayscribeRole.textSecondary))")
                     .lineLimit(1).fixedSize(horizontal: true, vertical: true)
@@ -1710,7 +1721,12 @@ struct StatusCircle: View {
 }
 
 extension AppModel {
-    enum TileDateKind { case unread, recent, older, none, playsOnPS5, notOnPS5 }
+    enum TileDateKind { case unread, recent, older, none, playsOnPS5, notOnPS5
+        /// Marcus, c689dd1a: the tile says what the page says. A likely update is "Likely on PS5 8 Dec", never "Updated 8 Dec"; a newer
+        /// press-reported one is "Reported on PS5 19 Aug", never the game's release date.
+        case likely, reported
+        /// bug-217: no confirmed PS5 update, but the app holds a newer PC-only one: "Out on PC 5 Jun", never just "Released".
+        case pcOnly }
 
     func tileDate(_ row: LibraryRow) -> (kind: TileDateKind, text: String) {
         // Source on add: one secondary line under the title while the feed is being read (found, nothing found and failed show the date).
@@ -1719,11 +1735,17 @@ extension AppModel {
         if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay) {
             return (row.latest.map { isUnread($0) ? .unread : .none } ?? .none, line)
         }
+        if let rep = row.reported { return (.reported, Self.tileDay(rep.ps5Date)) }
         if let r = row.latest {
             let d = r.ps5Date
             if isUnread(r) { return (.unread, Self.tileDay(d)) }
+            // bug-217 (Priya's data answers: Stardew Valley read "Updated Feb 2021" over assumed 2024 rows, 82 games like it): the tile
+            // never gives an old confirmed date alone while the app holds a newer PC-only or assumed update. It says what the page says.
+            if let s = newestPCStory(row.id), s.day > d { return (.pcOnly, s.day.shortDay.replacingOccurrences(of: " ", with: "\u{00A0}")) }
+            if r.isLikelyOnPS5 { return (.likely, Self.tileDay(d)) }
             return (d > .now.addingTimeInterval(-7 * 86400) ? .recent : .older, Self.tileDay(d))
         }
+        if let s = newestPCStory(row.id), row.game.releaseDate?.isoDay.map({ s.day > $0 }) ?? true { return (.pcOnly, s.day.shortDay.replacingOccurrences(of: " ", with: "\u{00A0}")) }
         if let d = row.game.releaseDate?.isoDay { return (.none, Self.tileDay(d)) }
         if row.game.notOnPS5Line != nil { return (.notOnPS5, "Not on PS5") }
         if row.game.playsOnPS5AsPS4 { return (.playsOnPS5, "Plays on PS5") }
@@ -1740,6 +1762,8 @@ extension AppModel {
         var newUpdate = false
         var newUpdateInline = false
         var lead: String?
+        /// The lead is a PS5 status ("Likely on PS5"), not a verb: it wraps on whole words above its date and is never dropped.
+        var statusLead = false
         var date: String
         var newUpdateText: String { "New\u{00A0}update" }
         /// The words as shown, for tests: "Wishlist / New update 10 Dec".
@@ -1752,6 +1776,10 @@ extension AppModel {
             return lines.joined(separator: " / ").replacingOccurrences(of: "\u{00A0}", with: " ")
         }
     }
+
+    /// bug-234: the visible tile words, 16 characters or fewer so they wrap whole in the narrowest tile at AX5.
+    static let pcOnlyTileLine = "Seen on PC only"
+    static let announcedTileLine = "Announced only"
 
     func tileCaption(_ row: LibraryRow) -> TileCaptionParts {
         let state = tileDate(row)
@@ -1769,10 +1797,16 @@ extension AppModel {
         switch state.kind {
         case .unread: p.newUpdate = true; p.newUpdateInline = true
         case .recent, .older: p.lead = "Updated"
+        case .likely: p.lead = PS5StatusLines.likelyWords; p.statusLead = true
+        case .reported: p.lead = "Reported on PS5"; p.statusLead = true
         case .none:
             if state.text == "TBA" { p.date = row.game.isAddedByYou ? CatalogGame.addedByYou : "Release date TBA" }
             else if row.game.releaseState().map({ $0 != .upcoming }) ?? false { p.lead = "Released" }
             else { p.lead = "Expected" }
+        case .pcOnly:
+            // bug-234 (Iris, 26 Dec, on the Book AX5 still): the tile line is short, whole words, no date: "Seen on PC only"
+            // ("Announced only" when no platform is named). The full "PC update, 28 July 2026, not confirmed on PS5" is its VoiceOver label.
+            if let l = newestPCStory(row.id)?.lead { p.lead = l == "PC update" ? Self.pcOnlyTileLine : Self.announcedTileLine; p.date = "" }
         case .playsOnPS5, .notOnPS5: break
         }
         return p
@@ -1837,6 +1871,14 @@ extension AppModel {
             when = Self.tileUpdateWords(state.kind, state.text)
                 // bug-169 (Iris): no new visible text on the tile; VoiceOver hears it after the New update chip.
                 + (state.kind == .unread && notesUnreadable(row.id) ? ", \(HonestMiss.spokenUnreadable)" : "")
+        case .likely, .reported:
+            when = (state.kind == .likely ? "likely on PS5 " : "reported on PS5 ") + state.text
+        case .pcOnly:
+            // Ezra: VoiceOver gets the month in full, as the update row's spoken date does ("5 June 2026"), never "Jun".
+            let story = newestPCStory(row.id)
+            let lead = story?.lead ?? "PC update"
+            let said = story?.day.spokenDay ?? state.text
+            return "\(row.game.name), \(lead), \(said), not confirmed on PS5, \(row.status.label.lowercased())"
         case .notOnPS5: return "\(row.game.name), not on PS5, \(row.status.label.lowercased())"
         case .playsOnPS5: return "\(row.game.name), plays on PS5 as the PS4 version, \(row.status.label.lowercased())"
         case .none:
@@ -1917,7 +1959,7 @@ struct NotificationInviteCard: View {
     /// The card's body line, shown under the heading and read by VoiceOver as part of it.
     private var bodyText: String {
         denied
-            ? "Turn notifications on in Settings and \(Brand.name) will tell you when " + (gameName.map { "\($0) and your other games" } ?? "your games") + " update on PS5."  // copy-lint: ok, conditional on the person turning notifications on, which is true
+            ? "Turn on alerts in Settings and \(Brand.name) will tell you when " + (gameName.map { "\($0) and your other games" } ?? "your games") + " update on PS5."  // copy-lint: ok, conditional on the person turning notifications on, which is true
             : AlertsOfferCopy.body
     }
 
@@ -1971,7 +2013,7 @@ struct NotificationInviteCard: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityHidden(true)
                 } else if denied {
-                    Text("Turn notifications on in Settings.")
+                    Text("Turn on alerts in Settings.")
                         .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityHidden(true)

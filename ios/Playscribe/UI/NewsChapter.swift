@@ -256,6 +256,9 @@ struct NewsChapter: View {
             }
         }
         .task(id: gameID) { await store.load(gameID: gameID, igdbID: model.game(gameID)?.igdbID) }
+        // The pictures use the game's feed stills (s-news-rich-01). Opened straight on News (a route, an alert) nothing else had
+        // loaded its info shard, so the stills never came (newsleadhold run 51841976265: the next visit matched the first).
+        .task(id: gameID) { if let id = model.game(gameID)?.igdbID { await GameInfoStore.shared.load(igdbID: id) } }
         .onChange(of: gameID) { seriesExpanded = false }
     }
 

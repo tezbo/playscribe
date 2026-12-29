@@ -36,8 +36,16 @@ struct UpdateRowText: Equatable {
         if r.ps5State == .onPS5, let stale = r.staleLikely(now: now) {
             lead = stale.lead
             date = stale.day.shortDay
-            spokenDate = "\(stale.lead) \(stale.day.spokenDay)"
-            status = nil
+            spokenDate = stale.spoken(day: stale.day.spokenDay)
+            status = Release.StaleLikely.notConfirmed
+        }
+        // bug-217 (Ezra): an update seen only on PC says what we hold, as the update page and the stale rows do: "Out on PC <date>",
+        // or "Announced <date>" with no PC sighting. Never a PS5 negative.
+        if !r.isPS5Listed, r.ps5State == .pending {
+            let onPC = r.platforms.contains { $0.platform == .pc && $0.status == .live }
+            lead = onPC ? "PC update" : "Update announced"
+            status = Release.StaleLikely.notConfirmed
+            spokenDate = "\(lead ?? ""), \(day.spokenDay), not confirmed on PS5"
         }
         noNotes = HonestMiss.hasNoNotes(r)
     }
@@ -52,6 +60,7 @@ struct UpdateRowText: Equatable {
         case .pending: nil
         }
     }
+
 }
 
 /// One row of a game's update list (s3.png). "New" in accent text, not colour alone, at the end of the patch name's line

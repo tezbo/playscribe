@@ -42,16 +42,26 @@ struct SheetScrollTests {
 @MainActor
 @Suite(.serialized)
 struct GamePageOverlapProbeTests {
-    @Test(.timeLimit(.minutes(2)), arguments: ["closed", "open", "openPortrait", "book"], [0, 1])
+    /// Hang net 3 minutes, not 2 (#1113 run 51786195290): on a CPU-starved runner Book std rendered in 75 s, inside the 90 s render
+    /// budget, but the case also spent about 52 s outside the render and crossed 2 minutes. The render budget is still the slow-layout
+    /// check; each phase's wall time is logged so the next slow case names where its time went.
+    @Test(.timeLimit(.minutes(3)), arguments: ["closed", "open", "openPortrait", "book"], [0, 1])
     func gamePageOverlapProbe(_ id: String, _ sizeIndex: Int) async throws {
+        let clock = ContinuousClock()
+        let start = clock.now
+        func secs(_ d: Duration) -> String { String(format: "%.1f", Double(d.components.seconds) + Double(d.components.attoseconds) / 1e18) }
         let model = FoldHost.demoModel()
+        let built = clock.now
         model.handle(url: try #require(URL(string: "playscribe://game/kcd2")))
+        let linked = clock.now
         let size: UIContentSizeCategory = sizeIndex == 0 ? .large : .accessibilityExtraExtraExtraLarge
         let r = try #require(await HarnessRules.timedRender(HarnessPose.named(id), type: size, model: model))
-        defer { FoldHost.dispose(r) }
+        let rendered = clock.now
         let pairs = HarnessRules.overlappingPairs(r.frames)
         let label = sizeIndex == 0 ? "std" : "AX5"
         print("harness error: [info, probe] game page \(id) \(label): \(r.frames.count) tappable frames, \(pairs.count) crossing pair(s): \(pairs.prefix(6)); named: \(r.named.keys.sorted())")
+        FoldHost.dispose(r)
+        print("harness error: [info, probe-time] game page \(id) \(label): model \(secs(built - start)) s, link \(secs(linked - built)) s, render \(secs(rendered - linked)) s, dispose \(secs(clock.now - rendered)) s")
     }
 }
 

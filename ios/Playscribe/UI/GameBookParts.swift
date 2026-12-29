@@ -328,11 +328,14 @@ struct ReleasePage: View {
         }
     }
 
+    private var tourCardsLead: Bool { (typeSize.isAccessibilitySize || (duo.pose == .closed && duo.isLandscape)) && duo.pose != .tabletop }
+
     var body: some View {
         let r = release
         let ps5Page = r.isPS5Listed
         let status = PS5StatusLines.page(r, inPlace: inPlace)
         VStack(alignment: .leading, spacing: 12) {
+            if tourCardsLead { TourFirstUpdateCard(releaseID: r.id) }
             // Tabletop only: the header is capped at AX3 when the setting is AX4 or AX5, so the lower half is not all header; the notes
             // below keep the reader's full size (Iris, #529: AX5 still gates).
             VStack(alignment: .leading, spacing: 12) {
@@ -430,7 +433,8 @@ struct ReleasePage: View {
             }
             .dynamicTypeSize(...(duo.pose == .tabletop ? DynamicTypeSize.accessibility3 : DynamicTypeSize.accessibility5))
             // s-tour-b-02: the intro tour's one tip, under the status block and above what changed, only on the update it opened.
-            TourFirstUpdateCard(releaseID: r.id)
+            // bug-228a: from AX1 the status block is so tall the first screen ends before it, so the tip leads the page (the update's name and headline next, then the alerts card); Closed landscape is only 466 pt tall, so it leads there at every size (run 51940991959).
+            if !tourCardsLead { TourFirstUpdateCard(releaseID: r.id) }
             TourAlertsCard(releaseID: r.id, gameName: model.game(r.gameID)?.name ?? "this game")
             ForYouCard(release: r)
             if r.notes.contains(where: { $0.items.contains { $0.spoiler == true } }) {
@@ -910,7 +914,9 @@ struct ContentsView: View {
                     // Tabletop, News: the whole section, which the fold cut on the stage (Iris on #1102, bug-220).
                     if duo.pose == .tabletop { NewsPanelRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
                     if duo.pose == .tabletop { CompanionGlanceRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
+                    if duo.pose == .tabletop { CompanionWorldRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
                     if duo.pose == .tabletop { CompanionLinkRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
+                    if duo.pose == .tabletop { CompanionSourcesRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
                     // Book: the edge that faces the hinge keeps 24 pt clear of the division band (r054-book-gamepage-hinge-inset).
                     ContentsHead(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing)
                         .background(alignment: .bottom) {
@@ -1149,7 +1155,7 @@ struct NotesSearchField: View {
         if duo.pose == .tabletop {
             // Tabletop: no keyboard; a read-only button and an A to Z strip (Iris, 0.2.0 ruling).
             VStack(alignment: .leading, spacing: 8) {
-                TabletopSearch(letter: $model.noteLetter, prompt: prompt)
+                TabletopSearch(letter: $model.noteLetter, prompt: prompt, noun: "notes")
                 if model.noteLetter != nil {
                     Picker("Search in", selection: $model.noteScope) {
                         ForEach(NoteScope.allCases, id: \.self) { Text($0.label).tag($0) }
@@ -1653,7 +1659,7 @@ struct GameTitleWithStatus: View {
             }
             // s-09-play-status: only what the player told us; an unset game shows no line, as today.
             if let e = model.entry(gameID), e.status == .owned, e.playStatus != .unset {
-                Text(e.playStatus.ownedLine()).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                Text(e.playStatusLine).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .dynamicTypeSize(...DynamicTypeSize.accessibility3)   // as the title: at AX5 the line was nearly as tall as the name
                     .accessibilityIdentifier("playStatusLine")
             }

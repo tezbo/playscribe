@@ -400,10 +400,11 @@ nonisolated extension Release {
         return keys.filter { norm($0) != head }
     }
 
-    /// The headline for a PS5 page; a PC-only headline gives way to the top PS5 key change.
+    /// The headline for a PS5 page: the feed's own, unless it is PC-only. bug-219 (Jun's Aiko, beta 8): never the first key change as a
+    /// stand-in, which put "Reduced likelihood of Coglings targeting off-screen enemies" over Silksong; no headline, no second line.
     var ps5Headline: String? {
         if let h = headline, !PCOnly.matches(h) { return h }
-        return ps5KeyChanges.first ?? (headline == nil ? nil : displayName)
+        return nil
     }
 
     var ps5Summary: String? { summary.flatMap { PCOnly.matches($0) ? nil : $0 } }
@@ -445,7 +446,18 @@ nonisolated extension Release {
         case outOnPC(Date)
         case announced(Date)
 
-        var lead: String { switch self { case .outOnPC: "Out on PC"; case .announced: "Announced" } }
+        /// bug-234 (Ezra, Iris): "PC update" says it is not the game's release and where it was seen; the pair with
+        /// `notConfirmed` says where PS5 stands without claiming it did or didn't arrive.
+        var lead: String { switch self { case .outOnPC: "PC update"; case .announced: "Update announced" } }
+        static let notConfirmed = "Not confirmed on PS5"
+        func spoken(day said: String) -> String { "\(lead), \(said), not confirmed on PS5" }
+        /// The update page's second line.
+        var pageNote: String {
+            switch self {
+            case .outOnPC: "This update was seen on PC. Not confirmed on PS5."
+            case .announced: "No platform named. Not confirmed on PS5."
+            }
+        }
         var day: Date { switch self { case .outOnPC(let d), .announced(let d): d } }
     }
 

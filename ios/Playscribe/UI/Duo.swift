@@ -47,6 +47,13 @@ struct DuoContext: Equatable {
         let s = useStable ? stableSize : size
         return s.width > s.height
     }
+    /// bug-246 (Quinn, tabadd on c689dd1, 2 of 2 from Closed): the container's height with any keyboard frame added back. `size`
+    /// is what a keyboard leaves, and after a fold from Closed with the keyboard up the system can keep a frame for a while (304 pt
+    /// on CI), so a panel sized from `size` came out 304 pt tall. Same rule as `isLandscape`: the stable size only while it is the
+    /// same container (same width, at least as tall).
+    var fullHeight: CGFloat {
+        stableSize != .zero && stableSize.width == size.width && stableSize.height >= size.height ? stableSize.height : size.height
+    }
     var isFolded: Bool { division != nil }
     /// R-7: the game page is one column, with the section bar pinned and updates pushed, in Closed and in Open portrait. Book,
     /// Open held upright (wide, bug-125) and Tabletop split on the fold.
@@ -73,6 +80,22 @@ struct DuoContext: Equatable {
         return c
     }
     func withStableSize(_ s: CGSize) -> DuoContext { var c = self; c.stableSize = s; return c }
+
+    /// bug-247: in Tabletop, the keyboard-free size (`fullHeight`): a keyboard frame left from the pose before the fold must not shrink
+    /// the stage or the Add panel. Other poses keep the live size, which the keyboard shapes. RootView uses it only while Add (not
+    /// its custom-game form) is open, because Library search, the tour's pick screen and that form can still raise a keyboard (Max).
+    /// bug-257 (Quinn, tabclose3 on cba0f9a and f3990e6): after a fold from Closed with Add open, Close can leave a bottom inset the
+    /// system counts as keyboard with no keyboard up and nothing focused (230 pt at AX5). The split and the rail laid out in what it
+    /// left: side by side, controls above the fold. In Tabletop the whole shell keeps the keyboard-free size unless something that
+    /// raises the keyboard is in use: Add's custom-game form, or a focused field (Library search, the tour's pick screen).
+    static func tabletopKeyboardFree(pose: Pose, addCustomOpen: Bool, fieldFocused: Bool) -> Bool {
+        pose == .tabletop && !addCustomOpen && !fieldFocused
+    }
+
+    func keyboardFreeInTabletop() -> DuoContext {
+        guard pose == .tabletop, fullHeight > size.height else { return self }
+        var c = self; c.size.height = fullHeight; return c
+    }
 
     /// Tabletop: how far content whose bottom edge is at `bottom` (screen coordinates) must be
     /// lifted so it ends `gap` pt above the division band. Zero in every other pose.

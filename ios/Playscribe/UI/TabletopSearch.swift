@@ -19,13 +19,22 @@ enum LetterIndex {
 struct TabletopSearch: View {
     @Binding var letter: String?
     var prompt = "Search"
+    /// What a letter filters, for the line above the strip ("notes", "games"; bug-218).
+    var noun = "games"
     @State private var hintShown = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             TabletopSearchButton(letter: letter, prompt: prompt, hintShown: $hintShown)
             TabletopSearchHint(shown: hintShown)
-            TabletopLetterStrip(letter: $letter)
+            // bug-218 (Jun, beta 6 and 8: "a row of letters, A to L, running off the edge. Letters for what?"): the strip says what it
+            // does. It is the keyboard's stand-in on the flat-screen-only Tabletop (Iris, 0.2.0), so it stays; its chips stop growing
+            // at AX1 so a screenful of them shows, and it scrolls with fading edges for the rest.
+            Text("Tap a letter to show \(noun) that start with it.")
+                .font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("tabletopLetterCaption")
+            TabletopLetterStrip(letter: $letter).dynamicTypeSize(...DynamicTypeSize.accessibility1)
         }
     }
 }
@@ -33,13 +42,23 @@ struct TabletopSearch: View {
 struct TabletopSearchButton: View {
     var letter: String?
     var prompt: String
+    /// bug-fold-typed-text-hidden (Marcus, 0.8 candidate 2): words typed before folding into Tabletop. They are kept and still filter
+    /// the list, so the box shows them as a field would, instead of the empty prompt. A letter, once picked, leads.
+    var typed: String = ""
     @Binding var hintShown: Bool
+
+    private var shownTyped: String? {
+        let t = typed.trimmingCharacters(in: .whitespacesAndNewlines)
+        return t.isEmpty ? nil : t
+    }
 
     var body: some View {
         Button { hintShown.toggle() } label: {
             HStack(spacing: 8) {
                 Image(systemName: "magnifyingglass").foregroundStyle(PlayscribeRole.textSecondary)
-                Text(letter.map { "Starting with \($0)" } ?? prompt).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(1)
+                Text(letter.map { "Starting with \($0)" } ?? shownTyped ?? prompt)
+                    .foregroundStyle(letter == nil && shownTyped != nil ? PlayscribeRole.textPrimary : PlayscribeRole.textSecondary)
+                    .lineLimit(1).truncationMode(.tail)
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 12)
@@ -51,6 +70,7 @@ struct TabletopSearchButton: View {
         .buttonStyle(.plain)
         .accessibilityIdentifier("tabletopSearch")
         .accessibilityLabel(prompt)
+        .accessibilityValue(letter == nil ? (shownTyped ?? "") : "")
         .accessibilityHint("Typing needs the flat screen")
         .tappableFrame()
     }

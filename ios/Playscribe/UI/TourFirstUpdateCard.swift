@@ -4,7 +4,18 @@ import SwiftUI
 /// the status block and above "What changed", on the update the tour opened only. It ends on Got it, on a scroll of 44 pt, after
 /// 12 s, or when the person leaves the page; the update is already read (R-6a).
 enum TourFirstUpdateCopy {
-    static let title = "This is the newest PS5 update."
+    /// bug-240 (Marcus): the tip says "PS5" only of an update that is live and official on PS5. A likely or reported one is "the newest update", so
+    /// the tip never says more than the status block above it ("Likely on PS5. Not confirmed by the publisher.").
+    /// The tip says "PS5" only where the status block under it says "Out on PS5": the one rule the cover, page and rows read
+    /// (`PS5StatusLines.liveWords`). A live row the publisher has not confirmed ("Likely on PS5"), or a stale one, gets the plain words.
+    /// bug-240, second fix: the first version tested `ps5State == .onPS5` alone, which holds for likely rows too.
+    static func sayPS5(_ r: Release?, now: Date = .now) -> Bool {
+        guard let r, r.ps5State == .onPS5 else { return false }
+        return PS5StatusLines.liveWords(r, now: now) == PS5StatusLines.outWords
+    }
+    static func title(onPS5: Bool) -> String { onPS5 ? "This is the newest PS5 update." : "This is the newest update." }
+    static func tabletopLine(onPS5: Bool) -> String { onPS5 ? tabletopLine : "The newest update is above. What changed is below." }
+    static func announcement(onPS5: Bool) -> String { onPS5 ? announcement : "Tour. This is the newest update. What changed is below." }
     static let line = "What changed is below."
     /// Tabletop keeps the update's text on the stage, so the tip points up to it (spec 02, Tabletop).
     static let tabletopLine = "The newest PS5 update is above. What changed is below."
@@ -22,24 +33,37 @@ struct TourFirstUpdateCard: View {
     var body: some View {
         Group {
             // Tabletop: the stage is view only and has the fold, so the tip is drawn in the lower half (TabletopUpdateState) instead.
-            if model.tourTipRelease == releaseID, !viewOnly { card }
+            if model.tourTipRelease == releaseID, !viewOnly, model.tourTipStillNewest(releaseID) { card }
         }
         // s-tour-b-04: seen for 3 s, the Closed pose prompt follows (the tour's own step, so only while it runs).
+        // bug-240 (Marcus): the prompt used to arrive 3 s after the tip and the "Added N games" toast, and the three piled up over "Got it". It now
+        // waits until the tip is no longer on screen (Got it, a scroll, its 12 s, or leaving the page) and any toast has gone, then 1 s. The tip
+        // closes itself at 12 s, so a slow reader or VoiceOver user is never met by the prompt while it is open; 40 s is only a safety stop.
         .task(id: releaseID) {
             guard model.tourResumeUpdates, model.tourTipRelease == releaseID else { return }
-            try? await Task.sleep(for: .seconds(3))
+            for _ in 0..<135 {
+                let tipShown = model.tourTipRelease == releaseID && model.tourTipStillNewest(releaseID)
+                if Task.isCancelled || (!tipShown && model.toast == nil) { break }
+                try? await Task.sleep(for: .milliseconds(300))
+            }
+            try? await Task.sleep(for: .seconds(1))
             if !Task.isCancelled, model.tourResumeUpdates { model.offerBookPrompt(pose: duo.pose) }
         }
+    }
+
+    /// Live and official on PS5, as the status block says it (bug-240).
+    private var onPS5: Bool {
+        TourFirstUpdateCopy.sayPS5(model.nav.gameID.flatMap { model.release($0, releaseID) })
     }
 
     private var card: some View {
         VStack(alignment: .leading, spacing: 8) {
             if duo.pose == .tabletop {
-                Text(TourFirstUpdateCopy.tabletopLine)
+                Text(TourFirstUpdateCopy.tabletopLine(onPS5: onPS5))
                     .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
-                Text(TourFirstUpdateCopy.title)
+                Text(TourFirstUpdateCopy.title(onPS5: onPS5))
                     .font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(TourFirstUpdateCopy.line)
@@ -64,7 +88,7 @@ struct TourFirstUpdateCard: View {
         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(PlayscribeColor.vellum300.opacity(0.25), lineWidth: 1))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("tourFirstUpdateTip")
-        .onAppear { AccessibilityNotification.Announcement(TourFirstUpdateCopy.announcement).post() }
+        .onAppear { AccessibilityNotification.Announcement(TourFirstUpdateCopy.announcement(onPS5: onPS5)).post() }
         .task(id: releaseID) {
             guard !model.qaHoldTourTip else { return }
             try? await Task.sleep(for: .seconds(TourFirstUpdateCopy.seconds))
