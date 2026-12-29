@@ -24,6 +24,28 @@ struct UpcomingOrderTests {
         }
     }
 
+    /// mf-09 (Terry, build 33): a year and a quarter are both stored as the period's last day, so every "Coming 2026" and "Coming Q4 2026"
+    /// game tied on 31 Dec and the list read A to Z. The narrower date goes first; a day or month before either.
+    @Test func aNarrowerDateComesBeforeAVaguerOneOnTheSameDay() {
+        func vague(_ id: String, _ name: String, _ date: String, _ p: DatePrecision) -> CatalogGame {
+            CatalogGame(id: id, name: name, platforms: [.ps5], releaseDate: date, releasePrecision: p, coverage: .none)
+        }
+        let list = [vague("y1", "AlterMage", "2026-12-31", .year), vague("q1", "Blue Bite", "2026-12-31", .quarter),
+                    vague("y2", "Baradroid", "2026-12-31", .year), vague("q2", "Aegis Force", "2026-12-31", .quarter),
+                    vague("m", "Zed", "2026-12-31", .month), vague("d", "Yak", "2026-12-31", .day), vague("n", "Nameless", nil, .tbd)]
+        #expect(list.sorted { CatalogGame.upcomingOrder($0, $1) }.map(\.id) == ["d", "m", "q2", "q1", "y1", "y2", "n"])
+    }
+
+    /// bug-259: early access reads "Early access" in place of a date, so it ranks last with the undated, by name.
+    @Test func earlyAccessGamesRankLastWithTheUndated() {
+        var ea = CatalogGame(id: "ea", name: "Aegis Force", platforms: [.ps5], releaseDate: "2026-12-31", releasePrecision: .quarter, coverage: .none)
+        ea.earlyAccess = true
+        let q = CatalogGame(id: "q", name: "Blue Bite", platforms: [.ps5], releaseDate: "2026-12-31", releasePrecision: .quarter, coverage: .none)
+        let y = CatalogGame(id: "y", name: "AlterMage", platforms: [.ps5], releaseDate: "2026-12-31", releasePrecision: .year, coverage: .none)
+        let n = CatalogGame(id: "n", name: "Zero", platforms: [.ps5], coverage: .none)
+        #expect([n, ea, y, q].sorted { CatalogGame.upcomingOrder($0, $1) }.map(\.id) == ["q", "y", "ea", "n"])
+    }
+
     private struct SeededRandom: RandomNumberGenerator {
         var state: UInt64
         init(seed: UInt64) { state = seed &+ 0x9E3779B97F4A7C15 }
