@@ -158,3 +158,32 @@ test('bug-263: "Highlights" is a heading only alone between two long lines', asy
   const short = regroupBareHeadings([{ title: 'Changes', items: [it(long(1)), it('Overview'), it('Price')] }])
   assert.deepEqual(short.map((s) => s.title), ['Changes'])
 })
+
+test('bug-266: a first line that names what the update fixes is a change, not only an announcement', async () => {
+  const { tagNotes, isAnnouncementLine } = await import('../src/ingest/notes.ts')
+  const it = (text: string) => ({ text, category: 'other' as const, pcOnly: false, ps5ProOnly: false })
+  const lead = 'Patch 1.4.1 (Hotfix) is now live, which addresses an issue that was causing servers to crash.'
+  assert.equal(isAnnouncementLine(lead), false)
+  assert.equal(isAnnouncementLine('Title Update #15.1 is now available and addresses instances of a stability issue that could have occurred.'), false)
+  assert.equal(isAnnouncementLine('Hotfix 1.30.1 has been released to address an issue impacting the sprint bar'), false)
+  const out = tagNotes([{ title: 'Changes', items: [it(lead), it('Please restart your game to update to 1.4.1!')] }])
+  assert.equal(out[0]?.items[0]?.text, lead)
+})
+
+test('bug-266: a first line that says PC only, a test build or other platforms later stays; one naming PS5 or every platform goes', async () => {
+  const { isAnnouncementLine } = await import('../src/ingest/notes.ts')
+  for (const kept of [
+    'Patch 1.10 for DEATH STRANDING 2: ON THE BEACH is out now on PC!',
+    'Hotfix #49 (1.5.2) is now live on Steam and it will shortly be live on our other platforms.',
+    'Update 2.5 of the Early Access of The Bus is now available as BETA for testing.',
+    'Patch 0.2.6.1649 is now available on the Public Beta Branch.',
+    "DIRT 5's Energy Content Pack and FREE Update 3.00 are rolling out now for all platforms!",
+  ]) assert.equal(isAnnouncementLine(kept), false, kept)
+  for (const dropped of [
+    'Update 1.1 is out now on PC, PlayStation 5, and Xbox Series X|S!',
+    'Update 1.9.0 for CarX Street is now available on Steam, Xbox, and PlayStation.',
+    'Hotfix 11 is now available on PC and consoles.',
+    'Hotfix 2.0.2 is now live on all platforms!',
+    'EA SPORTS FC 27 version 1.2.1 is now live and includes the updates below.',
+  ]) assert.equal(isAnnouncementLine(dropped), true, dropped)
+})
