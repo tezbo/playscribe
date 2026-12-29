@@ -41,9 +41,9 @@ struct ContentLaunchTests {
 
     @Test func aBreakWithOnlyALaunchCountsLaunchesNotUpdates() {
         let one = ComebackSummary(releases: [], since: Self.since, launches: [Self.launch("a", "2026-07-01")])
-        #expect(one.stageLine == "1 new launch since your break" && one.addsSomething)
+        #expect(one.stageLine == "1 piece of new content since your break" && one.addsSomething)
         let two = ComebackSummary(releases: [], since: Self.since, finished: true, launches: [Self.launch("a", "2026-07-01"), Self.launch("b", "2026-08-01")])
-        #expect(two.stageLine == "2 new launches since you finished")
+        #expect(two.stageLine == "2 pieces of new content since you finished")
     }
 
     @Test func aYearOrMoreCountsOnlyTheLastYearOfLaunches() {

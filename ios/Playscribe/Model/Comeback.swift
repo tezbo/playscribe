@@ -293,7 +293,7 @@ nonisolated struct ComebackSummary: Hashable {
         // A break whose only news is a content launch: no update count to give (mf-01).
         if updates.isEmpty, !launches.isEmpty {
             let tail = finished ? "since you finished" : "since your break"
-            return launches.count == 1 ? "1 new launch \(tail)" : "\(launches.count) new launches \(tail)"
+            return launches.count == 1 ? "1 piece of new content \(tail)" : "\(launches.count) pieces of new content \(tail)"
         }
         if updates.count == 1, let r = updates.first {
             // bug-167: once a likely update is 30 days old, say what we know without PS5.
