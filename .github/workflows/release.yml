@@ -40,6 +40,10 @@ on:
         description: 'Internal beta number, e.g. 1 tags v0.6.0-beta.1 and builds marketing version 0.6.0 (a pre-release); empty for the real release'
         required: false
         default: ''
+      outside_build:
+        description: 'true builds the outside-player build: no outer cover (tour step, Settings rows, camera route). Default false is the internal build, unchanged (t-081)'
+        type: boolean
+        default: false
       notes_only:
         description: 'true only creates the GitHub release for a tag that already exists at sha (no tag, no build)'
         type: boolean
@@ -126,6 +130,7 @@ jobs:
           {
             echo "### $tag at \`$SHA\`"
             echo "Every guard passed. Approval: $APPROVAL"
+            echo "Build kind: ${{ inputs.outside_build && 'outside (outer cover off)' || 'internal (outer cover on)' }}"
           } >> "$GITHUB_STEP_SUMMARY"
           if [ "$DRY_RUN" = "true" ]; then echo "Dry run: every guard passed, nothing tagged or built." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
 
@@ -155,13 +160,14 @@ jobs:
           set -euo pipefail
           if [ -n "$EXISTING" ]; then echo "$TAG already at $SHA"; exit 0; fi
           gh api -X POST "repos/$REPO/git/refs" -f ref="refs/tags/$TAG" -f sha="$SHA" > /dev/null
-          echo "Tagged $TAG at $SHA. Approval: $APPROVAL" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Tagged $TAG at $SHA. Approval: $APPROVAL. Build kind: ${{ inputs.outside_build && 'outside (outer cover off)' || 'internal (outer cover on)' }}" | tee -a "$GITHUB_STEP_SUMMARY"
 
   testflight:
     needs: tag
     uses: ./.github/workflows/testflight.yml
     with:
       tag: ${{ needs.tag.outputs.tag }}
+      outer_cover: ${{ inputs.outside_build && 'off' || 'on' }}
     secrets: inherit
 
   # The GitHub release for the tag, with the CHANGELOG section as its notes (kept if one already exists).
