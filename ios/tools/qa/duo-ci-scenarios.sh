@@ -1747,6 +1747,22 @@ tabclose|tabclose-*) # Quinn (Nadia/Sam 28 Dec): Library in Tabletop at std. (a)
     for t in 0 5; do sleep $t; echo "tabclose $v read +${t}s: tappable elements (fold 0-669 inner, upper half is y<496):"; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|RadioButton|TextField|SearchField|#tile-|#tabletopSearch|#librarySearch|Previous|Next' | cut -c1-140 | head -30 | sed "s/^/tabclose $v: /"; done
     snap tabclose "$v-3-end"
   done ;;
+tourdead|tourdead-*) # Quinn (Max, #1143 mf-02): tour dead end, Dome Keeper (igdb 200611). tourdead-<std|ax5>-<closed|tabletop>; default all four. Stills: 1 step after Add, 2 Library with alerts offer after Done, 3 (Closed only) Book prompt after Not now.
+  for v in std-closed ax5-closed std-tabletop ax5-tabletop; do
+    case "$1" in tourdead-*) [ "tourdead-$v" = "$1" ] || continue ;; esac
+    sz=UICTContentSizeCategoryL; case "$v" in ax5*) sz=$AX5 ;; esac
+    for part in step done; do
+      rt=tour/deadend/200611; [ $part = done ] && rt=tour/deadend/200611/done
+      launch -qaRoute $rt -UIPreferredContentSizeCategoryName $sz; sleep 8
+      case "$v" in *tabletop) fold 90 portrait || { echo "tourdead $v: FOLD FAILED"; continue; }; sleep 14 ;; esac
+      snap tourdead "$v-$part"; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading|StaticText' | cut -c1-140 | head -26 | sed "s/^/tourdead $v $part: /"
+      if [ $part = done ]; then
+        nn=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '"Not now"' | head -1); echo "tourdead $v not-now: ${nn:-NONE}"
+        nx=$(echo "$nn" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $1+$3/2}'); ny=$(echo "$nn" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $2+$4/2}')
+        if [ -n "$nx" ]; then sim-use tap -x $nx -y $ny --device "$UDID" >/dev/null 2>&1; sleep 5; snap tourdead "$v-after-not-now"; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading|StaticText' | cut -c1-140 | head -26 | sed "s/^/tourdead $v after-not-now: /"; fi
+      fi
+    done
+  done ;;
 tabpanel) # Quinn (Theo bug-257 #1140): Tabletop game page scrolled down, a panel (tag explainer) opened then closed: reading position unchanged and qa-arrange epoch stays 0.
   launch -qaRoute gamepage/dawnwalker -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 8
   fold 90 portrait || exit 0; sleep 14
