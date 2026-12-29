@@ -1987,9 +1987,14 @@ tourprompt) # Quinn (Iris hold 8201180901, #1143): Closed std, the alerts offer 
   sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading|StaticText' | cut -c1-150 | sed 's/^/tourprompt offer-up: /'
   while [ $(( $(date +%s) - t0 )) -lt 80 ]; do sleep 2; done
   echo "tourprompt: offer Not now tapped at 210,604, $(( $(date +%s) - t0 )) s after the notice closed"
-  sim-use tap -x 210 -y 604 --device "$UDID" >/dev/null 2>&1; sleep 3; snap tourprompt "2-after-not-now-3s"
+  sim-use tap -x 210 -y 604 --device "$UDID" >/dev/null 2>&1; echo "tourprompt: tap done $(date -u +%H:%M:%SZ)"; sleep 3; snap tourprompt "2-after-not-now-3s"
   sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading|StaticText' | cut -c1-150 | sed 's/^/tourprompt after: /'
-  sleep 25; snap tourprompt "3-later" ;;
+  sleep 25; snap tourprompt "3-later"
+  # second launch: Turn on alerts instead; the prompt must not show while iPhone's permission alert is up
+  launch -qaRoute tour/deadend/200611/done -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 8
+  sim-use tap -x 191 -y 594 --device "$UDID" >/dev/null 2>&1; sleep 6; snap tourprompt "4-second-offer-up"
+  sim-use tap -x 97 -y 604 --device "$UDID" >/dev/null 2>&1; echo "tourprompt: Turn on alerts tapped at 97,604"; sleep 5; snap tourprompt "5-permission-alert"
+  sim-use ui --device "$UDID" 2>/dev/null | cut -c1-150 | head -30 | sed 's/^/tourprompt permission: /' ;;
 tourdead2|tourdead2-*) # Quinn (Iris hold, #1143): what tourdead could not reach. tourdead2-<std|ax5>-<closed|tabletop|open>; default ax5-closed ax5-tabletop std-closed std-open. Route tour/deadend/200611/done: scroll the outer notice to its Not now and tap it, still of the Library with the alerts offer, scroll once, still, tap the offer Not now, still of what follows (Book prompt is Closed only).
   vs="ax5-closed ax5-tabletop std-closed std-open"; case "$s" in tourdead2-*) vs="${s#tourdead2-}";; esac
   for v in $vs; do
