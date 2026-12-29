@@ -1,5 +1,5 @@
 import unittest
-from rerun_dropped import DROPPED, decide
+from rerun_dropped import DROPPED, decide, together
 
 REPO = "tezbo/playscribe"
 
@@ -73,6 +73,21 @@ class Rerun(unittest.TestCase):
 
     def test_unknown_branch_is_left_alone(self):
         self.assertEqual(decide(run(), REPO, lambda b: None, [job(1)], ann({1: [DROPPED]}))[0], [])
+
+    def test_two_dropped_jobs_go_together(self):
+        jobs = [job(1), job(2), job(3, "success", "GitHub Actions 7"), job(4, "skipped")]
+        ids, _ = decide(run(conclusion="failure"), REPO, LATEST, jobs, ann({1: [DROPPED], 2: [DROPPED]}))
+        self.assertTrue(together(jobs, ids))
+
+    def test_never_together_when_another_job_ran_and_failed(self):
+        for other in ("failure", "cancelled", "timed_out"):
+            jobs = [job(1), job(2), job(3, other, "GitHub Actions 7", [{"started_at": "t"}])]
+            ids, _ = decide(run(conclusion="failure"), REPO, LATEST, jobs, ann({1: [DROPPED], 2: [DROPPED]}))
+            self.assertEqual(ids, [1, 2])
+            self.assertFalse(together(jobs, ids), other)
+
+    def test_one_dropped_job_is_not_a_group(self):
+        self.assertFalse(together([job(1)], [1]))
 
 
 if __name__ == "__main__":

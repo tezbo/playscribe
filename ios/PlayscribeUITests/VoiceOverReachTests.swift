@@ -60,4 +60,21 @@ final class VoiceOverReachTests: XCTestCase {
         assertReachable(app, ["Turn on alerts", "Not now"])
         app.terminate()
     }
+
+    /// mf-05 (#1144, Iris): the tour's alerts card, after "Got it", has its heading and both buttons on the first screen with no scroll,
+    /// at standard text (pinned) and at AX5 (in the page flow, no body line).
+    func testTourAlertsCardIsWholeAfterGotIt() throws {
+        for ax5 in [false, true] {
+            let app = launch("tour/first/dawnwalker", ax5: ax5)
+            let gotIt = app.buttons["tourTipGotIt"]
+            XCTAssertTrue(gotIt.waitForExistence(timeout: 15), "Got it not in the tree (ax5 \(ax5))")
+            XCTAssertTrue(app.scrollUntilHittable(gotIt), "Got it not hittable (ax5 \(ax5)), frame \(gotIt.frame)")
+            gotIt.tap()
+            let notNow = app.buttons["tourAlertsNotNow"], turnOn = app.buttons["tourAlertsTurnOn"]
+            XCTAssertTrue(notNow.waitForExistence(timeout: 10), "Not now not in the tree (ax5 \(ax5))")
+            XCTAssertTrue(turnOn.exists && turnOn.isHittable, "Turn on alerts not on the first screen (ax5 \(ax5)), frame \(turnOn.frame)")
+            XCTAssertTrue(notNow.isHittable, "Not now not on the first screen without a scroll (ax5 \(ax5)), frame \(notNow.frame)")
+            app.terminate()
+        }
+    }
 }

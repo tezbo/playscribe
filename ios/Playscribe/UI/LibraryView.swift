@@ -1583,19 +1583,37 @@ struct TileCaption: View {
         wholeWords(text).foregroundStyle(action ? PlayscribeRole.action : PlayscribeRole.textSecondary)
     }
 
-    /// One line if it fits; else one word per line; else the words scaled down a little on one line each; only then a plain wrap.
-    /// A word is never cut inside ("updat / e" under a narrow Book tile at AX5, bug-191).
+    /// One line if it fits; else wrapped by whole words onto up to four lines ("Seen on / PC only", "Likely / on PS5", never a word a line
+    /// while two words fit one); else the words scaled down a little on one line each; only then a plain wrap. A word is never cut inside
+    /// ("updat / e" under a narrow Book tile at AX5, bug-191). mf-08: the old second candidate set every word on its own line.
     private static func wholeWords(_ text: String) -> some View {
         let words = text.split(separator: " ").map(String.init)
         return ViewThatFits(in: .horizontal) {
             Text(text).lineLimit(1).fixedSize(horizontal: true, vertical: true)
+            wrapSafe(text, lines: 4)
             VStack(alignment: .leading, spacing: 0) {
-                ForEach(Array(words.enumerated()), id: \.offset) { Text($0.element).lineLimit(1).fixedSize(horizontal: true, vertical: true) }
-            }
-            VStack(alignment: .leading, spacing: 0) {
-                ForEach(Array(words.enumerated()), id: \.offset) { Text($0.element).lineLimit(1).minimumScaleFactor(0.7) }
+                // ViewThatFits judges a candidate by its ideal width, and a scaled Text's ideal width is its unscaled one, so without
+                // idealWidth 0 this candidate never "fit" and the plain wrap below split "Updated" as "Update / d" (Quinn, #1145, AX5).
+                ForEach(Array(words.enumerated()), id: \.offset) {
+                    Text($0.element).lineLimit(1).minimumScaleFactor(0.7)
+                        .frame(minWidth: 0, idealWidth: 0, maxWidth: .infinity, alignment: .leading)
+                }
             }
             Text(text).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    /// Wraps by words and asks, as its ideal width, only for its longest word, so ViewThatFits takes it only where no word would break by
+    /// character. The colour is the caller's.
+    private static func wrapSafe(_ text: String, lines: Int) -> some View {
+        let words = text.split(separator: " ").map(String.init)
+        return ZStack(alignment: .topLeading) {
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(words.enumerated()), id: \.offset) { Text($0.element).lineLimit(1).fixedSize() }
+            }
+            .frame(height: 0, alignment: .top).clipped().hidden().accessibilityHidden(true)
+            Text(text).lineLimit(lines).fixedSize(horizontal: false, vertical: true)
+                .frame(minWidth: 0, idealWidth: 0, maxWidth: .infinity, alignment: .leading)
         }
     }
 
@@ -1618,14 +1636,11 @@ struct TileCaption: View {
                     Text(lead).foregroundStyle(action ? PlayscribeRole.action : PlayscribeRole.textSecondary).lineLimit(1).fixedSize(horizontal: true, vertical: true)
                     Text(date).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(1).fixedSize(horizontal: true, vertical: true)
                 }
-                if action {
-                    // "New update" must show: let its two words wrap whole, then the date.
-                    VStack(alignment: .leading, spacing: 0) {
-                        Self.wholeWords(lead).foregroundStyle(PlayscribeRole.action)
-                        Self.wholeWords(date).foregroundStyle(PlayscribeRole.textSecondary)
-                    }
-                } else {
-                    Text(date).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(3).fixedSize(horizontal: false, vertical: true)
+                // mf-08: the lead is never dropped ("Released" lost, a bare "14 Dec" left, Jun as Aiko, AX5): its words wrap whole or scale a
+                // little, then the date. "New update" must show the same way.
+                VStack(alignment: .leading, spacing: 0) {
+                    Self.wholeWords(lead).foregroundStyle(action ? PlayscribeRole.action : PlayscribeRole.textSecondary)
+                    Self.wholeWords(date).foregroundStyle(PlayscribeRole.textSecondary)
                 }
             }
         } else if let lead {
@@ -2118,6 +2133,8 @@ struct ContinueTile: View {
 /// Lays children left to right, wrapping, each at its own size.
 struct FlowLayout: Layout {
     var spacing: CGFloat = 14
+    /// Points of slack when deciding whether an item still fits the row (see `place`).
+    static let slack: CGFloat = 1
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         place(proposal.width ?? .infinity, subviews).size
     }
@@ -2132,10 +2149,17 @@ struct FlowLayout: Layout {
     private static func fit(_ width: CGFloat) -> ProposedViewSize { ProposedViewSize(width: width.isFinite ? width : nil, height: nil) }
 
     private func place(_ width: CGFloat, _ subviews: Subviews) -> (points: [CGPoint], size: CGSize) {
+        Self.arrange(subviews.map { $0.sizeThatFits(Self.fit(width)) }, in: width, spacing: spacing)
+    }
+
+    /// The flow itself, on plain sizes, so it can be tested without a view (FlowLayoutSlackTests).
+    static func arrange(_ sizes: [CGSize], in width: CGFloat, spacing: CGFloat) -> (points: [CGPoint], size: CGSize) {
         var points: [CGPoint] = [], x: CGFloat = 0, y: CGFloat = 0, row: CGFloat = 0, maxX: CGFloat = 0
-        for v in subviews {
-            let s = v.sizeThatFits(Self.fit(width))
-            if x > 0 && x + s.width > width { x = 0; y += row + spacing; row = 0 }
+        for s in sizes {
+            // bug-260 (Terry, build 33: trailer rows drawn over a third genre row): the width this layout reports is its widest row, and a
+            // parent hands that same width back at placement, rounded to a pixel. A row that filled it exactly then wrapped at placement
+            // (e.g. 227.0 pt against 226.7 pt), adding a row the height never counted. A point of slack makes both passes agree.
+            if x > 0 && x + s.width > width + slack { x = 0; y += row + spacing; row = 0 }
             points.append(CGPoint(x: x, y: y))
             x += s.width + spacing; row = max(row, s.height); maxX = max(maxX, x - spacing)
         }

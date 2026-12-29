@@ -112,8 +112,15 @@ extension AppModel {
     /// The in-flow tips collapse and the content moves back up: the standard ease, a fade under Reduce Motion (its transition is `.opacity`).
     private func collapsePoseTip() { withAnimation(.easeOut(duration: 0.25)) { poseTip = nil } }
 
-    /// The tip ends: on Got it, on a scroll of 44 pt, after 12 s, or when the person leaves the page.
+    /// The tip ends: on Got it, on Skip tour, or when the person leaves the page. Scrolling never ends it (mf-05, Nadia), and it never closes by itself.
     func endTourTip() { tourTipRelease = nil }
+
+    /// The tip is on its page now: this is the newest update and the player has not acted on the tip yet.
+    func tourTipShowing(for releaseID: String) -> Bool { tourTipRelease == releaseID && tourTipStillNewest(releaseID) }
+
+    /// mf-05, Nadia's call after Quinn's stills: one at a time at every text size. The tip stays until the player acts on it, and the alerts
+    /// offer comes in the moment the tip is gone, never while it is up, so neither covers the other nor the update's name.
+    func tourAlertsOfferVisible(for releaseID: String) -> Bool { tourAlertsRelease == releaseID && !tourTipShowing(for: releaseID) }
 
     /// s-tour-b-03: the alerts card goes with the tip, only while the system has not been asked yet; already on or denied, no card.
     func offerTourAlerts(_ releaseID: String) {

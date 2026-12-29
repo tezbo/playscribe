@@ -58,12 +58,17 @@ jobs:
             cp ios/tools/qa/duo-ci-scenarios.sh /tmp/duo-ci-scenarios.sh
             cp ios/tools/qa/check-no-youtube-buttons.sh /tmp/check-no-youtube-buttons.sh
             cp ios/tools/qa/check-inline-player.sh /tmp/check-inline-player.sh
+            # t-081: keep this ref's prebuilt action too, so the reuse step below runs for app_ref (another branch may lack it).
+            rm -rf /tmp/prebuilt-action && cp -R .github/actions/prebuilt /tmp/prebuilt-action
             git fetch --depth=1 origin "$APP_REF" && git checkout -q FETCH_HEAD || { echo "app_ref $APP_REF could not be fetched"; exit 1; }
             git log -1 --format="app built from %H"
             cp /tmp/duo-ci-scenarios.sh ios/tools/qa/duo-ci-scenarios.sh
             cp /tmp/check-no-youtube-buttons.sh ios/tools/qa/check-no-youtube-buttons.sh
             cp /tmp/check-inline-player.sh ios/tools/qa/check-inline-player.sh
+            mkdir -p .github/actions && rm -rf .github/actions/prebuilt && cp -R /tmp/prebuilt-action .github/actions/prebuilt
           fi
+          # The app this job shoots: its commit and ios/ tree. Reuse below takes only products of this exact ios/ tree.
+          git log -1 --format="app commit %H, ios tree $(git rev-parse HEAD:ios)"
       - run: sudo xcode-select -s /Applications/Xcode_27.1.app && brew install xcodegen ffmpeg && (cd ios && xcodegen generate)
       - name: Install sim-use
         run: |
@@ -74,9 +79,10 @@ jobs:
       # the build. The same app, built by the same Xcode; a miss builds as before.
       - name: Compiled app for this tree, if Precheck kept it
         id: pre
-        # Off while app_ref is set: that step swaps in another branch's tree, which may lack this local action (24 Dec, run
-        # 51602528877). The dispatched ref's own tree has it. #1097 restores reuse for app_ref runs after a proof.
-        if: ${{ inputs.app_ref == '' && inputs.apps == '' }}
+        # For app_ref the step above swapped in that branch's tree and put this ref's action back (t-081; it was off since
+        # run 51602528877 because another branch may lack the action). The key is the checked-out ios/ tree, so a hit is
+        # only ever the products of the app being shot; a miss compiles as before.
+        if: ${{ inputs.apps == '' }}
         uses: ./.github/actions/prebuilt
         with: { token: '${{ github.token }}' }
       - name: Boot the Duo and build the app
