@@ -310,13 +310,16 @@ struct ReleaseBody: View {
             }
             // A-reader: changes grouped New, Fixed, Balance; the heading has no count, the sub-sections keep theirs (Terry, 0.5.4).
             let groups = ChangeKind.grouped(r.notes, ps5Only: ps5Page)
-            ForEach(groups, id: \.kind) { g in
+            // R-5a (Terry, build 33, Stardew Valley): a group's open state and spoiler reveals are keyed by its title, so keys come from one place and
+            // a title that appears twice (the feed's "Quality of life changes" under both New and Fixed) gets its own key each time.
+            let sectionKeys = NoteSectionView.keys(releaseID: r.id, titles: groups.map { $0.sections.map(\.title) })
+            ForEach(Array(groups.enumerated()), id: \.element.kind) { gi, g in
                 // Reading marks (0.5.6): a pose change returns to the heading or section being read.
                 Text(g.kind.rawValue).font(PlayscribeFont.title3).padding(.top, 6)
                     .accessibilityAddTraits(.isHeader)
                     .readingMark("mark-\(r.id)-\(g.kind.rawValue)")
                 ForEach(Array(g.sections.enumerated()), id: \.offset) { i, section in
-                    NoteSectionView(release: r, section: section).readingMark("mark-\(r.id)-\(g.kind.rawValue)-\(i)")
+                    NoteSectionView(release: r, section: section, key: sectionKeys[gi][i]).readingMark("mark-\(r.id)-\(g.kind.rawValue)-\(i)")
                 }
             }
             // Accessibility sizes: the Bookmark and Mark as read buttons stack, each the full width, so a label wraps on
@@ -481,7 +484,22 @@ struct NoteSectionView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     var release: Release
     var section: NoteSection
+    /// The key for this group's open state and spoiler reveals; unique on the page (see `keys`).
+    var key: String
     @State private var showPC = false
+
+    /// One key per group, in page order, for every group of every kind. The first group with a title keeps the key it always had
+    /// ("cat:<release>:<title>", so a spoiler already revealed stays revealed); a later group with the same title gets "#2", "#3"...
+    nonisolated static func keys(releaseID: String, titles: [[String]]) -> [[String]] {
+        var seen: [String: Int] = [:]
+        return titles.map { row in
+            row.map { title in
+                let n = (seen[title] ?? 0) + 1
+                seen[title] = n
+                return "cat:\(releaseID):\(title)" + (n > 1 ? "#\(n)" : "")
+            }
+        }
+    }
 
     /// The count beside a group name. When the name itself already reads "Hidden for spoilers", the count is just the number,
     /// so the row never says it twice ("Hidden for spoilers / 2, 2 hidden for spoilers", bug-114, R-5).
@@ -498,7 +516,6 @@ struct NoteSectionView: View {
     }
 
     var body: some View {
-        let key = "cat:\(release.id):\(section.title)"
         let open = model.isExpanded(key)
         // Kept in the model, not @State, so a re-created page never snaps it shut (TestFlight #302).
         let allShown = model.isExpanded("\(key):more")
@@ -508,7 +525,8 @@ struct NoteSectionView: View {
         let pcOnly = release.isPS5Listed ? shown.filter(\.isPCOnly) : []
         let hidden = ps5Items.filter { $0.spoiler == true }.count
         VStack(alignment: .leading, spacing: 8) {
-            Button { model.setExpanded(key, !open) } label: {
+            // The same animation as Details and More (snappy, instant under Reduce Motion), not a bare state change.
+            Button { withAnimation(Motion.moving(.snappy)) { model.setExpanded(key, !open) } } label: {
                 // A group whose every line is a spoiler hides its name too: a sub-heading can name a character or a reveal (R-5).
                 let titleHidden = !ps5Items.isEmpty && hidden == ps5Items.count && !model.isRevealed(key, gameID: release.gameID)
                 let title = titleHidden ? "Hidden for spoilers" : LinkedText.clean(section.title)
