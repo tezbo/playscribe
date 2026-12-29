@@ -244,15 +244,17 @@ struct ComebackTests {
         #expect(ComebackSummary(releases: [r], since: Self.at("2026-12-01"), now: Self.now).brings(lead: .fixes).first?.headline == "Update 1.8.0: Ravensthorpe")
     }
 
-    /// mf-04 (Leah and Aiko, c689dd1a): a bug break quotes only lines the feed typed "fixed"; an unsorted line is counted in the caveat and
-    /// never offered as an example fix.
-    @Test func anUnsortedLineIsNeverQuotedAsAFix() {
+    /// mf-04 (Remy on #1157): the weapon-animation line Leah saw was typed "fixed" by the feed, so the page cannot tell; backend #1148 fixes
+    /// that typing. The page's own part: it quotes exactly the lines typed "fixed" and counts the unsorted ones in the caveat, never as
+    /// example fixes. This passes on main too: it pins the rule and is not the change.
+    @Test func aBugBreakQuotesOnlyLinesTypedFixed() {
         let rs = [Self.rel("Hotfix 1.2.1", "2026-12-10", [NoteSection(title: "Changes", items: [Self.item("Adjusted the speed of the weapon animations a little", "other")])]),
                   Self.rel("Patch 2", "2026-12-09", [NoteSection(title: "Fixes", items: [Self.item("Fixed the lighting in the harbour at night time", "fixed")])])]
         let s = ComebackSummary(releases: rs, since: Self.at("2026-12-01"), now: Self.now)
         let fixes = s.groups(lead: .fixes).first
         #expect(fixes?.lines.map(\.text) == ["Fixed the lighting in the harbour at night time"])
         #expect(fixes?.more == 0, "the count and the lines are the same set")
+        #expect(s.unsortedCount == 1)
     }
 
     /// mf-04: a break for being stuck says so when no update lists a balance change, as a bug break does for fixes.
