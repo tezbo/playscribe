@@ -35,6 +35,14 @@ import Foundation
         #expect(OuterCoverBuild.enabled)
     }
 
+    @Test func theOutsideBuildsCameraWordsNameScanningOnly() throws {
+        let yml = try String(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("project.yml"), encoding: .utf8)
+        let line = try #require(yml.split(separator: "\n").first { $0.contains("PLAYSCRIBE_CAMERA_PURPOSE_OUTSIDE:") })
+        #expect(!line.lowercased().contains("outer") && !line.lowercased().contains("test build"), "no outer cover words where the cover is off")
+        #expect(line.contains("read game titles"))
+        #expect(yml.contains("Set :NSCameraUsageDescription $PLAYSCRIBE_CAMERA_PURPOSE_OUTSIDE"))
+    }
+
     @Test func theSourceGatesEveryOuterCoverSurfaceOnTheSwitch() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Playscribe")
         let cover = try String(contentsOf: root.appendingPathComponent("UI/OuterCover.swift"), encoding: .utf8)
