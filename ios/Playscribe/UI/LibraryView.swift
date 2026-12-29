@@ -359,6 +359,7 @@ struct LibraryShelf: View {
             if model.showsNotificationCard, !all.isEmpty, !model.earlyAlertsOfferDue, !model.poseTipInFlow {
                 // Named only after a game the feed tracks: an alert is never promised for one it doesn't (Astro Bot, beta 3).
                 NotificationInviteCard(gameName: all.first(where: { model.feedTracksGame($0.game.id) })?.game.name)
+                    .fixedSize(horizontal: false, vertical: true)
                     .readingMark("card-notify")   // inside the `if`: no gap when absent
             }
             // N-9: one ask per screen. Shows only once the alerts card has been answered, on a later Library appearance (Iris).
