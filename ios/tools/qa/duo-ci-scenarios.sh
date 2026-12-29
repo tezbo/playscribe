@@ -1818,7 +1818,11 @@ tourfirst|tourfirst-*) # Quinn (Max, #1144 mf-05): tour/first/dawnwalker, alerts
     launch -qaRoute tour/first/dawnwalker -qaOrientation $ori -UIPreferredContentSizeCategoryName $sz; sleep 8
     case "$v" in *book) fold 120 landscape-left || { echo "tourfirst $v: FOLD FAILED"; continue; }; sleep 12 ;; *tabletop) fold 90 portrait || { echo "tourfirst $v: FOLD FAILED"; continue; }; sleep 14 ;; esac
     snap tourfirst "$v-1-first-screen"; ui=$(sim-use ui --device "$UDID" 2>/dev/null); echo "$ui" | grep -E 'Button|Heading|StaticText' | cut -c1-150 | head -30 | sed "s/^/tourfirst $v first: /"
-    gi=$(echo "$ui" | grep -E '#tourTipGotIt' | head -1); echo "tourfirst $v got-it: ${gi:-NONE}"
+    gi=$(echo "$ui" | grep -E '#tourTipGotIt|"Got it"' | head -1)
+    if [ -z "$gi" ]; then echo "tourfirst $v got-it NOT LISTED; full outline follows"; echo "$ui" | cut -c1-170 | head -60 | sed "s/^/tourfirst $v fulllist: /"
+      case "$v" in *tabletop) sim-use tap -x 104 -y 873 --device "$UDID" >/dev/null 2>&1; echo "tourfirst $v blind tap at 104,873 (Got it as seen in the 2f7b6eee still)"; sleep 5; snap tourfirst "$v-1a-after-blind-got-it"; ui=$(sim-use ui --device "$UDID" 2>/dev/null); echo "$ui" | grep -E 'Button|Heading|StaticText' | cut -c1-150 | head -30 | sed "s/^/tourfirst $v after-blind: /" ;; esac
+    fi
+    echo "tourfirst $v got-it: ${gi:-NONE}"
     gx=$(echo "$gi" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $1+$3/2}'); gy=$(echo "$gi" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $2+$4/2}')
     if [ -n "$gx" ]; then sim-use tap -x $gx -y $gy --device "$UDID" >/dev/null 2>&1; sleep 5; snap tourfirst "$v-1b-after-got-it"; ui=$(sim-use ui --device "$UDID" 2>/dev/null); echo "$ui" | grep -E 'Button|Heading|StaticText' | cut -c1-150 | head -30 | sed "s/^/tourfirst $v after-got-it: /"; fi
     if ! echo "$ui" | grep -q '"Not now"'; then
