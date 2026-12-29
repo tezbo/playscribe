@@ -17,7 +17,7 @@ enum GoingBack: String, Codable, CaseIterable, Identifiable {
     var detail: String {
         switch self {
         case .shelf: "The page shrinks back into its game on your shelf."
-        case .slide: "The page slides away, as in most apps."
+        case .slide: "The page slides away."
         }
     }
 
