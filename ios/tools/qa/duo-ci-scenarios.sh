@@ -1980,6 +1980,16 @@ upcomingorder) # Quinn (Max, #1153 bug-259): library/upcoming (UpcomingView, liv
     sim-use ui --device "$UDID" 2>/dev/null | grep -E '"[^"]*(Coming|Early access|Q[1-4] 20|20[0-9][0-9]|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[^"]*"' | grep -vE 'Checked|Heading  "Library"|qa-' | cut -c1-170 | sed "s/^/upcomingorder $k: /"
     sim-use swipe --from 233,560 --to 233,220 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2
   done ;;
+tourprompt) # Quinn (Iris hold 8201180901, #1143): Closed std, the alerts offer left up for more than 60 s, then Not now, then a still about 3 s later: the Book prompt must show on its own (it hides itself after 20 s).
+  launch -qaRoute tour/deadend/200611/done -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 8
+  ln=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#outerNoticeNotNow' | head -1); echo "tourprompt notice Not now: ${ln:-NONE}"
+  sim-use tap -x 191 -y 594 --device "$UDID" >/dev/null 2>&1; t0=$(date +%s); sleep 5; snap tourprompt "1-offer-up"
+  sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading|StaticText' | cut -c1-150 | sed 's/^/tourprompt offer-up: /'
+  while [ $(( $(date +%s) - t0 )) -lt 80 ]; do sleep 2; done
+  echo "tourprompt: offer Not now tapped at 210,604, $(( $(date +%s) - t0 )) s after the notice closed"
+  sim-use tap -x 210 -y 604 --device "$UDID" >/dev/null 2>&1; sleep 3; snap tourprompt "2-after-not-now-3s"
+  sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading|StaticText' | cut -c1-150 | sed 's/^/tourprompt after: /'
+  sleep 25; snap tourprompt "3-later" ;;
 tourdead2|tourdead2-*) # Quinn (Iris hold, #1143): what tourdead could not reach. tourdead2-<std|ax5>-<closed|tabletop|open>; default ax5-closed ax5-tabletop std-closed std-open. Route tour/deadend/200611/done: scroll the outer notice to its Not now and tap it, still of the Library with the alerts offer, scroll once, still, tap the offer Not now, still of what follows (Book prompt is Closed only).
   vs="ax5-closed ax5-tabletop std-closed std-open"; case "$s" in tourdead2-*) vs="${s#tourdead2-}";; esac
   for v in $vs; do
