@@ -171,4 +171,26 @@ struct HonestSourceLinesTests {
         #expect(TileCaption.captionSizes(.large) == [.large])
         #expect(TileCaption.captionSizes(.xxxLarge) == [.xxxLarge])
     }
+
+    @Test("Jun's Leah, c689dd1a: a game with bundled releases and no feed history is fetched on add, so its cover never leads with a stale update")
+    func bundledGameLoadsHistoryOnAdd() throws {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "leah-\(UUID().uuidString).json"))
+        let g = try #require(m.fixtures.games.first { $0.id == "dawnwalker" })
+        m.feedIndexGames = [.init(id: "dawnwalker", igdbId: g.igdbID ?? 0, name: g.name, patchSource: true)]
+        #expect(!m.ps5Releases("dawnwalker").isEmpty, "the bundled Update 1.1 is held")
+        #expect(m.needsHistoryLoad(g))
+        m.gameReleases["dawnwalker"] = []
+        #expect(!m.needsHistoryLoad(g), "once the feed's history is held it is not fetched again")
+    }
+
+    @Test("Jun's Leah, c689dd1a: when the history can't load for a bundled game, it says it could not look, with Retry, and never No PS5 updates found yet")
+    func failedHistoryLoadSaysSo() throws {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "leahfail-\(UUID().uuidString).json"))
+        #expect(AppModel.historyLoadResult(historyHeld: false) == .requestFailed, "a fetch that returns no history is a failed look")
+        #expect(SourceSearchLine.words(.requestFailed, showsChecked: true) == "Couldn’t look for PS5 updates.")
+        #expect(m.deadlinePhase("dawnwalker") == .requestFailed, "bundled releases held, no feed history: the deadline is a failed look")
+        #expect(m.deadlinePhase("no-such-game") != .requestFailed, "nothing held at all keeps the honest nothing-found ending")
+        m.gameReleases["dawnwalker"] = []
+        #expect(m.deadlinePhase("dawnwalker") != .requestFailed, "a held history, even empty, was a successful look")
+    }
 }

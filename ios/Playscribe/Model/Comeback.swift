@@ -26,6 +26,8 @@ nonisolated struct ComebackGroup: Hashable {
     var countLine: String
     /// Up to `ComebackSummary.shown` lines.
     var lines: [ComebackLine]
+    /// bug-233: lines counted but not shown here ("and 3 more"); 0 when every counted line is shown.
+    var more = 0
 }
 
 /// bug-173 (Jun, Leah, beta 5): what one update brings, from its own PS5 headline and key changes, shown whatever the break reason so
@@ -38,6 +40,36 @@ nonisolated struct ComebackBrings: Hashable {
     var caption: String
     /// bug-214: "Not confirmed by the publisher." for an assumed update a week old or more, as on the update page (bug-206).
     var note: String? = nil
+}
+
+/// 0.9 idea-content-launches-on-break-page: a big content launch (expansion, DLC, major free update) the feed names, even when the studio
+/// filed it as news and not as patch notes. Words for its label and alert are Ezra's; the field is agreed with Priya (games/<id>.json
+/// `contentLaunches`, absent when none).
+nonisolated struct ComebackLaunchRow: Hashable, Identifiable {
+    var id: String
+    var name: String
+    var line: String
+    var spoken: String
+}
+
+nonisolated struct ContentLaunch: Decodable, Hashable, Identifiable {
+    enum Kind: String, Decodable {
+        case expansion, dlc, freeUpdate = "free-update"
+        /// Ezra: "Expansion", "DLC", "Free update".
+        var label: String { switch self { case .expansion: "Expansion"; case .dlc: "DLC"; case .freeUpdate: "Free update" } }
+    }
+    var id: String
+    var name: String
+    var kind: Kind
+    /// "YYYY-MM-DD", a UTC day.
+    var date: String
+    /// A formatter per call: `ISO8601DateFormatter` is not Sendable, so it cannot be a static in this nonisolated type (Precheck, dae66890).
+    var day: Date? {
+        let f = ISO8601DateFormatter()
+        f.formatOptions = [.withFullDate]
+        f.timeZone = .gmt
+        return f.date(from: date)
+    }
 }
 
 nonisolated struct ComebackSummary: Hashable {
@@ -60,13 +92,22 @@ nonisolated struct ComebackSummary: Hashable {
     var newLines: [ComebackLine] = []
     var fixLines: [ComebackLine] = []
     var withoutNotes = 0
+    /// bug-224: lines in notes the feed never sorted into new, fixed or balance (one "N changes" group). They are neither fixes nor a
+    /// reason to say there are none.
+    var unsortedCount = 0
+    /// Updates with any unsorted line, and every counted line (PC-only lines left out): the words for notes that are not sorted.
+    var unsortedUpdates = 0
+    var changeCount = 0
 
     /// bug-173: what each update in range brings, newest first: up to three updates, each with its PS5 headline and up to three
     /// key changes that are not the headline again. An update with neither is skipped (the groups below still count it).
     /// For a bug break, crash, freeze and save changes come first inside each update's list (Iris).
     func brings(lead: ComebackLead) -> [ComebackBrings] {
         Array(updates.lazy.compactMap { (r: Release) -> ComebackBrings? in
-            let head = r.ps5Headline.flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 }
+            var head = r.ps5Headline.flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 }
+            // The feed's count line ("20 new things, 15 balance changes and 129 other changes") counts items the app files as PC-only, so
+            // it would not add up with the rest of this page. Say the page's own counts instead (Jun's Leah, c689dd1a).
+            if let h = head, Self.isCountLine(h) { head = Self.countHeadline(r) }
             let headKey = head.map(FeedLine.key)
             var rest = r.ps5KeyChanges.filter { FeedLine.key($0) != headKey }
             if lead == .fixes { rest = Self.urgentFirst(rest.map { ComebackLine(text: $0, releaseID: r.id, caption: "") }).map(\.text) }
@@ -77,47 +118,155 @@ nonisolated struct ComebackSummary: Hashable {
         }.prefix(3))
     }
 
-    /// A finished game gets the page only when an update adds something (Nadia, 15 Dec).
-    var addsSomething: Bool { newCount > 0 }
+    /// The feed's count headline: digits first, then a kind word, nothing else (backend/src/digest.ts countLine).
+    static func isCountLine(_ s: String) -> Bool {
+        s.range(of: #"^\d+ (new things?|balance changes?|fix(es)?|other changes?|changes?)( |,|$)"#, options: .regularExpression) != nil
+            && s.range(of: #"^[\d ,a-z]+$"#, options: .regularExpression) != nil
+    }
 
-    /// The count under the name. A bug break leads with the fix count ("Lists 38 fixes since your break", Ezra, 18 Dec; a fix is only
-    /// ever "lists N fixes"); any other break, or no fixes listed, keeps the update count.
+    /// One update's own count line, over the same items as `changeCount`, in the feed's words and order: new things, balance changes,
+    /// fixes, other changes; "changes" when other is the only kind. nil with no counted items.
+    static func countHeadline(_ r: Release) -> String? {
+        var n = ["new": 0, "balance": 0, "fixed": 0, "other": 0]
+        for s in r.notes { for i in s.items where !i.isPCOnly { n[["new", "balance", "fixed"].contains(i.category ?? "") ? i.category! : "other", default: 0] += 1 } }
+        let kinds: [(String, String, String)] = [("new", "new thing", "new things"), ("balance", "balance change", "balance changes"),
+                                                  ("fixed", "fix", "fixes"), ("other", "other change", "other changes")]
+        let present = kinds.filter { (n[$0.0] ?? 0) > 0 }
+        guard !present.isEmpty else { return nil }
+        let parts = present.map { k -> String in
+            let c = n[k.0] ?? 0
+            let word = present.count == 1 && k.0 == "other" ? (c == 1 ? "change" : "changes") : (c == 1 ? k.1 : k.2)
+            return "\(c) \(word)"
+        }
+        return parts.count == 1 ? parts[0] : parts.dropLast().joined(separator: ", ") + " and " + parts[parts.count - 1]
+    }
+
+    /// How far back "A year or more" counts.
+    nonisolated static let yearOrMoreDays: TimeInterval = 365
+
+    /// A finished game gets the page only when an update adds something (Nadia, 15 Dec).
+    var addsSomething: Bool { newCount > 0 || !launches.isEmpty }
+
+    /// The count under the name, with a subject (bug-229, Ezra): "The 10 PS5 updates since your break list 38 fixes." for several updates
+    /// ("The 10 updates" when any is assumed, "since you finished" for a finished game), "Patch 2 lists 14 fixes." for one. The kind follows
+    /// the reason: fixes for a bug break, balance changes for stuck (bug-214), and, for notes the feed never sorted, changes, never "no
+    /// fixes" (bug-224). Any other break, or nothing of that kind listed, keeps the update count.
     func countLine(lead: ComebackLead) -> String {
-        let tail = finished ? "since you finished" : "since your break"
-        // bug-214 (Nadia): a player who got stuck sees the balance changes counted first; none, and the plain page.
-        if lead == .balance, balanceCount > 0 { return "\(Self.lists(balanceCount, "balance change", "balance changes")) \(tail)" }
-        guard lead == .fixes, fixedCount > 0 else { return stageLine }
-        return "\(Self.lists(fixedCount, "fix", "fixes")) \(tail)"
+        let counted: (Int, String, String)?
+        // Jun's Leah, c689dd1a: one set of counts for the whole page. Every count is over the update's non-PC-only items (the same set
+        // as `changeCount`), so "lists 161 changes", "20 new things, 15 balance changes and 126 other changes" and "Lists 20 new changes"
+        // add up; the lines under a count are the first of those, with "and N more" naming the rest (bug-233).
+        if lead == .balance, balanceCount > 0 { counted = (balanceCount, "balance change", "balance changes") }
+        else if lead == .fixes, fixedCount > 0 { counted = (fixedCount, "fix", "fixes") }
+        else if lead == .fixes, unsortedCount > 0 { counted = (changeCount, "change", "changes") }
+        else { counted = nil }
+        guard let (n, one, many) = counted else { return stageLine }
+        let what = "\(n) \(n == 1 ? one : many)"
+        if updates.count == 1, let r = updates.first { return "\(r.displayName) lists \(what)." }
+        let from = finished ? "you finished" : "your break"
+        return "The \(updates.count) \(likely == 0 ? "PS5 updates" : "updates") since \(from) list \(what)."
+    }
+
+    /// bug-229 (Ezra): for a stuck break, one line when the notes plainly name a difficulty or a mode: "Update 1.1 lists a Story mode." or
+    /// "Update 1.1 lists a new difficulty setting." The verb is "lists", never "added", and nothing says "easier". When the notes name
+    /// none there is no line. Spoiler lines and PC-only lines are never quoted.
+    func modeLine(lead: ComebackLead) -> String? {
+        guard lead == .balance else { return nil }
+        for r in updates {
+            for s in r.notes where s.title != Self.creatorGroup {
+                for i in s.items where !i.isPCOnly && i.spoiler != true {
+                    let text = i.text.lowercased()
+                    if text.contains("story mode") { return "\(r.displayName) lists a Story mode." }
+                    if text.contains("difficulty") { return "\(r.displayName) lists a new difficulty setting." }
+                }
+            }
+        }
+        return nil
     }
 
     /// The page's reason line under the stage. A bug break whose updates list no fixes says so (Iris), in the singular for one update.
     func reasonLine(_ base: String?, lead: ComebackLead) -> String? {
         guard let base else { return nil }
-        guard lead == .fixes, fixedCount == 0 else { return base }
-        return base + (updates.count == 1 ? " This update lists no fixes." : " These updates list no fixes.")
+        guard lead == .fixes else { return base }
+        let n = { (c: Int) in "\(c) \(c == 1 ? "change" : "changes")" }
+        if fixedCount == 0 {
+            // bug-224 (Ezra's count rule): "no fixes" only when every line is sorted and none is a fix. Unsorted notes say how many
+            // changes they list and that a fix may be among them.
+            if unsortedCount > 0 {
+                let list = updates.count == 1 ? "This update lists" : "These updates list"
+                return base + " \(list) \(n(changeCount)). The notes aren’t sorted, so a fix may be among them."
+            }
+            return base + (updates.count == 1 ? " This update lists no fixes." : " These updates list no fixes.")
+        }
+        // Mixed: the fixes counted are the sorted ones; the unsorted notes may hold more.
+        if unsortedCount > 0 {
+            return unsortedUpdates == 1
+                ? base + " The notes for one update aren’t sorted, so more fixes may be among its \(n(unsortedCount))."
+                : base + " The notes for \(unsortedUpdates) updates aren’t sorted, so more fixes may be among their \(n(unsortedCount))."
+        }
+        return base
     }
-    var isEmpty: Bool { updates.isEmpty }
+    /// Content launches since the break, newest first; they lead "New since your break".
+    var launches: [ContentLaunch] = []
+    var isEmpty: Bool { updates.isEmpty && launches.isEmpty }
 
-    init(releases: [Release], since: Date, finished: Bool = false, now: Date = .now) {
+    /// One row per content launch, newest first (Ezra's words): the name, then "<Kind> 11 Dec 2026"; VoiceOver "Sea of Sorrow, free
+    /// update, 11 December 2026". Nothing about PS5: the feed names the launch, not where the player can get it.
+    var launchRows: [ComebackLaunchRow] {
+        launches.compactMap { l in
+            guard let d = l.day else { return nil }
+            let f = DateFormatter()
+            f.locale = Locale(identifier: "en_GB"); f.timeZone = .gmt; f.dateFormat = "d MMMM yyyy"
+            return ComebackLaunchRow(id: l.id, name: l.name, line: "\(l.kind.label) \(Self.dayMonthYear(d))",
+                                     spoken: "\(l.name), \(l.kind.label.lowercased()), \(f.string(from: d))")
+        }
+    }
+
+    /// Updates in the window the page does not count because the game page files them under PC updates (30 days old, never confirmed on PS5).
+    private(set) var pcOnlyLeftOut = 0
+
+    /// "1 update seen on PC only isn’t in this count." The tile's own words ("Seen on PC only"), never a claim about the player's PS5.
+    var leftOutLine: String? {
+        guard pcOnlyLeftOut > 0, !updates.isEmpty else { return nil }
+        return pcOnlyLeftOut == 1 ? "1 update seen on PC only isn’t in this count."
+                                  : "\(pcOnlyLeftOut) updates seen on PC only aren’t in this count."
+    }
+
+    init(releases: [Release], since: Date, finished: Bool = false, now: Date = .now, launches: [ContentLaunch] = []) {
         self.since = since
+        // "A year or more" counts the last year here too (bug-214), never every launch the feed holds.
+        let launchesFrom = since == PlayStatus.openEnded ? now.addingTimeInterval(-Self.yearOrMoreDays * 86_400) : since
+        self.launches = launches
+            .filter { l in l.day.map { Self.day($0) >= Self.day(launchesFrom) } ?? false }
+            .sorted { ($0.day ?? .distantPast) > ($1.day ?? .distantPast) }
         self.finished = finished
         self.now = now
-        let sinceDay = Self.day(since)
-        updates = releases
-            .filter { r in
-                // bug-178 (Quinn on #1051): a press-only row shows quietly on the game page, never as a reason to return or as "out on PS5".
-                r.ps4 != true && r.launch != true && !r.isPressOnlyPS5 && Self.day(r.announcedAt) >= sinceDay
-                    && r.platforms.contains { $0.platform == .ps5 && $0.status == .live }
-            }
-            .sorted { $0.announcedAt > $1.announcedAt }
+        // "A year or more" has no date, but it is not "ever": an update older than a year, or one the game's page files under PC updates, is
+        // not something the player has had since they left (Marcus, Hogwarts Legacy, c689dd1a). It counts the last year.
+        let sinceDay = Self.day(since == PlayStatus.openEnded ? now.addingTimeInterval(-Self.yearOrMoreDays * 86_400) : since)
+        let inWindow = releases.filter { r in
+            // bug-178 (Quinn on #1051): a press-only row shows quietly on the game page, never as a reason to return or as "out on PS5".
+            r.ps4 != true && r.launch != true && !r.isPressOnlyPS5 && Self.day(r.announcedAt) >= sinceDay
+                && r.platforms.contains { $0.platform == .ps5 && $0.status == .live }
+        }
+        // The same rule as the game page's two lists: a likely update 30 days old is a PC update there, never a PS5 one.
+        updates = inWindow.filter { $0.staleLikely(now: now) == nil }.sorted { $0.announcedAt > $1.announcedAt }
+        // Jun's Silksong, final candidate: "The 2 updates since your break" left out a third, 287 days old and only assumed. The page says
+        // so rather than let the count read as the whole year.
+        pcOnlyLeftOut = inWindow.count - updates.count
         var seen = Set<String>()
         for r in updates {
             if r.isLikelyOnPS5 { likely += 1 } else { confirmed += 1 }   // pending joins assumed (bug-152, Iris)
             var lines = 0
+            var unsortedHere = 0
             for s in r.notes {
                 for i in s.items where !i.isPCOnly {
                     lines += 1
+                    changeCount += 1
                     let c = i.category ?? "other"
+                    // api.md: `other` is "the section title says nothing" and a missing category reads as `other`; both are unsorted notes.
+                    // (Quinn on 0454de88: Dawnwalker's real notes carry `other`, so counting only a missing category missed them.)
+                    if c == "other" { unsortedCount += 1; unsortedHere += 1 }
                     if c == "new" { newCount += 1 } else if c == "fixed" { fixedCount += 1 } else if c == "balance" { balanceCount += 1 }
                     guard c == "new" || c == "fixed" || c == "balance", i.spoiler != true, s.title != Self.creatorGroup else { continue }
                     let text = LinkedText.clean(i.text).trimmingCharacters(in: .whitespacesAndNewlines)
@@ -131,6 +280,7 @@ nonisolated struct ComebackSummary: Hashable {
                 }
             }
             if lines == 0 { withoutNotes += 1 }
+            if unsortedHere > 0 { unsortedUpdates += 1 }
         }
     }
 
@@ -140,10 +290,15 @@ nonisolated struct ComebackSummary: Hashable {
 
     /// "3 PS5 updates since 14 Aug 2026"; one update: "Patch 2 is out on PS5", or "Patch 2 is likely on PS5" when only assumed.
     var stageLine: String {
+        // A break whose only news is a content launch: no update count to give (mf-01).
+        if updates.isEmpty, !launches.isEmpty {
+            let tail = finished ? "since you finished" : "since your break"
+            return launches.count == 1 ? "1 piece of new content \(tail)" : "\(launches.count) pieces of new content \(tail)"
+        }
         if updates.count == 1, let r = updates.first {
             // bug-167: once a likely update is 30 days old, say what we know without PS5.
             if let s = r.staleLikely(now: now) {
-                if case .outOnPC = s { return "\(r.displayName) is out on PC" }
+                if case .outOnPC = s { return "\(r.displayName) is a PC update, not confirmed on PS5" }
                 return "\(r.displayName) was announced"
             }
             return likely == 1 ? "\(r.displayName) is likely on PS5" : "\(r.displayName) is out on PS5"
@@ -157,17 +312,18 @@ nonisolated struct ComebackSummary: Hashable {
     /// The groups in page order. Fixes lead only for a bug break; crash, freeze and save fixes come first in that case.
     func groups(lead: ComebackLead) -> [ComebackGroup] {
         let tail = finished ? "since you finished" : "since your break"
-        let fixes = ComebackGroup(heading: "Fixes \(tail)", countLine: Self.lists(fixedCount, "fix", "fixes"),
-                                  lines: Array((lead == .fixes ? Self.urgentFirst(fixLines) : fixLines).prefix(Self.shown)))
-        let new = ComebackGroup(heading: "New \(tail)", countLine: Self.lists(newCount, "new change", "new changes"),
-                                lines: Array(newLines.prefix(Self.shown)))
-        let balance = ComebackGroup(heading: "Balance \(tail)", countLine: Self.lists(balanceCount, "balance change", "balance changes"),
-                                    lines: Array(balanceLines.prefix(Self.shown)))
+        func group(_ heading: String, _ one: String, _ many: String, _ count: Int, _ all: [ComebackLine]) -> ComebackGroup {
+            ComebackGroup(heading: heading, countLine: Self.lists(count, one, many), lines: Array(all.prefix(Self.shown)),
+                          more: max(0, count - min(all.count, Self.shown)))
+        }
+        let fixes = group("Fixes \(tail)", "fix", "fixes", fixedCount, lead == .fixes ? Self.urgentFirst(fixLines) : fixLines)
+        let new = group("New \(tail)", "new change", "new changes", newCount, newLines)
+        let balance = group("Balance \(tail)", "balance change", "balance changes", balanceCount, balanceLines)
+        let fixesCountOnly = ComebackGroup(heading: fixes.heading, countLine: fixes.countLine, lines: [])
         switch lead {
         case .balance where balanceCount > 0:
             // Balance leads with its lines, New follows with its own, Fixed as a count line only.
-            return [balance] + (newCount > 0 ? [new] : [])
-                + (fixedCount > 0 ? [ComebackGroup(heading: fixes.heading, countLine: fixes.countLine, lines: [])] : [])
+            return [balance] + (newCount > 0 ? [new] : []) + (fixedCount > 0 ? [fixesCountOnly] : [])
         case .fixes:
             // Fixes lead with their lines, then New with its own.
             return (fixedCount > 0 ? [fixes] : []) + (newCount > 0 ? [new] : [])
@@ -175,7 +331,7 @@ nonisolated struct ComebackSummary: Hashable {
             // New leads with its lines; Fixed follows as a count line only.
             var out: [ComebackGroup] = []
             if newCount > 0 { out.append(new) }
-            if fixedCount > 0 { out.append(ComebackGroup(heading: fixes.heading, countLine: fixes.countLine, lines: [])) }
+            if fixedCount > 0 { out.append(fixesCountOnly) }
             return out
         }
     }
@@ -200,8 +356,7 @@ nonisolated struct ComebackSummary: Hashable {
     /// A line's caption: the update's name, then "likely on PS5" while that holds, or bug-167's "out on PC 14 Aug 2026" /
     /// "announced 14 Aug 2026" once it is 30 days old. Never a claim about the player's PS5.
     static func caption(_ r: Release, now: Date = .now) -> String {
-        // Only the first letter drops to lower case: "out on PC", never "out on pc".
-        if let s = r.staleLikely(now: now) { return "\(r.displayName), \(s.lead.prefix(1).lowercased() + s.lead.dropFirst()) \(dayMonthYear(s.day))" }
+        if let s = r.staleLikely(now: now) { return "\(r.displayName), \(s.lead) \(dayMonthYear(s.day))" }
         return r.isLikelyOnPS5 ? "\(r.displayName), likely on PS5" : r.displayName
     }
 

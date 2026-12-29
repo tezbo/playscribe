@@ -109,15 +109,17 @@ struct LowerHalfPanel: View {
     var duo: DuoContext
     var fold: CGRect
 
-    private var open: Bool { model.addSheetOpen || model.settingsOpen || model.linksSheetOpen || model.tagExplainer != nil || model.keepCurrentDetailsOpen }
+    private var open: Bool { model.lowerPanelUp }
 
     var body: some View {
         if open {
-            let height = max(0, duo.size.height - fold.maxY)
+            // bug-246: the panel is the whole lower half whatever keyboard frame the system still reports, so its height comes from
+            // the keyboard-free container and it is placed from the fold down, not from a bottom edge a keyboard can move.
+            let height = max(0, duo.fullHeight - fold.maxY)
             // Beside the rail, never under it (Mac at 86a4b104: Settings rows ran to x 649 under the rail at 619 to 663, so a tap
             // on the Video lab switch hit the rail's Library button). The rail stays visible and works while a panel is open.
             let width = max(0, duo.size.width - TabletopRail.width)
-            ZStack(alignment: .bottomLeading) {
+            ZStack(alignment: .topLeading) {
                 // The stage above stays view only: a dimmer that takes no touches.
                 Color.black.opacity(0.4).ignoresSafeArea().allowsHitTesting(false)
                 Group {
@@ -129,6 +131,11 @@ struct LowerHalfPanel: View {
                 }
                 .environment(\.panelClose, { model.addSheetOpen = false; model.settingsOpen = false; model.trailer = nil; model.linksSheetOpen = false; model.tagExplainer = nil; model.keepCurrentDetailsOpen = false })
                 .environment(\.railWidth, 0)
+                // bug-230 (Iris, runs 51996451327 and 52035671921, AX5 from Closed): Tabletop has no text field, yet after a fold
+                // with the keyboard up the system can keep a keyboard frame across the bottom of the screen (top about y 681 of 951).
+                // Honoured inside the panel, it lifted the Add bar to mid-panel and clipped the list there; ignored on the sheet's
+                // inner view only, the bar slid below the panel's clip. The whole lower-half panel ignores it instead.
+                .ignoresSafeArea(.keyboard)
                 .frame(width: width, height: height)
                 // Solid through the bottom safe area too: the Library's tiles used to show, and take
                 // taps, in the strip under the sheet.
@@ -137,11 +144,16 @@ struct LowerHalfPanel: View {
                 // Every touch inside the panel's frame is the panel's, never the page's beneath it.
                 .contentShape(Rectangle())
                 .accessibilityAddTraits(.isModal)
+                // The panel stops at the bottom safe area, so the Library's chips showed, and took taps,
+                // in the strip below it. A solid filler hangs below the panel's bottom edge (outside the
+                // clip) to cover it; the panel itself still starts exactly at the fold.
+                .overlay(alignment: .bottomLeading) { PlayscribeRole.bg.frame(width: width, height: 120).offset(y: 120) }
+                .position(x: width / 2, y: fold.maxY + height / 2)
             }
-            // The panel stops at the bottom safe area, so the Library's chips showed, and took taps,
-            // in the strip below it. A solid filler hangs below the panel's bottom edge (outside the
-            // clip) to cover it; the panel itself still starts exactly at the fold.
-            .overlay(alignment: .bottomLeading) { PlayscribeRole.bg.frame(width: width, height: 120).offset(y: 120) }
+            // Top-aligned in the space a keyboard leaves, so a taller keyboard-free frame runs on downward and never re-centres upward.
+            .frame(width: duo.size.width, height: duo.fullHeight, alignment: .topLeading)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .ignoresSafeArea(.keyboard)
             .slideTransition(.bottom)
             .zIndex(5)
         }
@@ -164,8 +176,18 @@ struct RootView: View {
     @State private var tourLane: CGRect?
 
     var body: some View {
-        DuoReader { duo in
-            let _ = { model.livePose = duo.pose; model.liveRightPage = duo.pose == .book || (duo.pose == .flat && duo.isLandscape) }()
+        DuoReader { liveDuo in
+            // bug-247 (Jun, AX5 tabadd on e738f38): with Add open in Tabletop after a fold from Closed with the keyboard up, the system
+            // can keep a keyboard frame, and the stage and the panel's pinned row were laid out in what it left (dh=473 of 835): the
+            // Library squeezed and Back and Close drawn above the panel's clip. While Add (not its custom form, whose fields still lift
+            // above a real keyboard) is open in Tabletop, the whole tree takes the keyboard-free size and ignores the keyboard.
+            // bug-257: not only while Add is open. After Close the system can keep a keyboard inset with no keyboard, so the rail and
+            // the splits sat in what it left; Tabletop keeps the keyboard-free size until a field that raises the keyboard is in use.
+            let addFree = DuoContext.tabletopKeyboardFree(pose: liveDuo.pose, addCustomOpen: model.addSheetOpen && model.addCustomOpen,
+                                                          fieldFocused: model.keyboardFieldFocused)
+            let duo = addFree ? liveDuo.keyboardFreeInTabletop() : liveDuo
+            let _ = { model.livePose = duo.pose; model.liveRightPage = duo.pose == .book || (duo.pose == .flat && duo.isLandscape)
+                      model.liveSizes = "live=\(Int(liveDuo.size.width))x\(Int(liveDuo.size.height)) full=\(Int(liveDuo.fullHeight)) root=\(Int(duo.size.width))x\(Int(duo.size.height)) free=\(addFree)" }()
             ZStack {
                 TabRoot(duo: duo)
                     .environment(\.railWidth, duo.pose == .tabletop ? TabletopRail.width : 0)
@@ -193,9 +215,28 @@ struct RootView: View {
                         .zIndex(10)
                 }
             }
+            // bug-247: always present, so the tree keeps its identity; outside Add in Tabletop they are the live size and no edges.
+            .environment(\.duo, duo)
+            .frame(width: duo.size.width, height: duo.size.height, alignment: .topLeading)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .ignoresSafeArea(.keyboard, edges: addFree ? .bottom : [])
             .animation(poseAnimation, value: duo.pose)
             // s-tour-b-04: Book and Tabletop each get one tip the first time; the Closed prompt goes on any tap or scroll elsewhere.
-            .onChange(of: duo.pose, initial: true) { _, pose in model.poseChanged(to: pose) }
+            .onChange(of: duo.pose, initial: true) { _, pose in model.poseChanged(to: pose); model.traceSizes("pose \(pose.rawValue)", settle: true) }
+            // bug-257 trace: the sizes when the lower-half panel opens or closes, and 0.8 s later.
+            .onChange(of: model.lowerPanelUp) { _, up in model.traceSizes(up ? "panel open" : "panel closed", settle: true) }
+            // bug-257 (Quinn, tabclose3 on cba0f9a): after a fold from Closed with Add open and typed in, Close left the system's
+            // keyboard inset behind (live 605 of 835) and the Library's split arranged side by side, controls above the fold. Once Add
+            // has closed in Tabletop, editing ends app-wide so the system can drop that keyboard. Only then: while Add is open the
+            // player may still be typing (#1122, #1133), and Tabletop's own Library has no field that a Close could leave focused.
+            .onChange(of: model.addSheetOpen) { was, open in
+                if AppModel.endsEditingAfterAdd(pose: model.livePose, addWasOpen: was, addOpen: open) {
+                    model.traceSizes("end editing")
+                    KeyboardState.endEditingEverywhere()
+                    model.traceSizes("ended editing", settle: true)
+                }
+            }
+            .onAppear { KeyboardState.startTracking(); KeyboardState.onEvent = { [weak model] e in model?.traceSizes(e) } }
             .simultaneousGesture(DragGesture(minimumDistance: 12).onChanged { _ in if model.poseTip == .bookPrompt { model.endPoseTip() } },
                                  including: model.poseTip == .bookPrompt ? .all : .none)
             .simultaneousGesture(TapGesture().onEnded { if model.poseTip == .bookPrompt { model.endPoseTip() } },
@@ -251,6 +292,11 @@ struct RootView: View {
                 Color.clear.frame(width: 1, height: 1)
                     .accessibilityElement().accessibilityLabel("qa-log")
                     .accessibilityIdentifier("qaLogFull \(NotificationService.shared.qaScheduleLog)")
+                    .allowsHitTesting(false)
+                // bug-257: pose changes, panel open and close, keyboard notifications, with sizes; the outline prints identifiers whole.
+                Color.clear.frame(width: 1, height: 1)
+                    .accessibilityElement().accessibilityLabel("qa-arrange")
+                    .accessibilityIdentifier("qaArrange \(model.arrangeTrail.joined(separator: " | "))")
                     .allowsHitTesting(false)
                 #endif
             }

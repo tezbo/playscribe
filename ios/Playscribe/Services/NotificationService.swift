@@ -348,7 +348,7 @@ final class NotificationService: NSObject {
     static func comebackBody(game: String, update: Release, summary: ComebackSummary, reason: BreakReason?) -> String {
         let own = ComebackSummary(releases: [update], since: .distantPast)
         return ComebackAlertWords.body(label: updateLabel(game: game, update: update.displayName), ownFixed: own.fixedCount,
-                                       ownNew: own.newCount, hasNotes: update.noteCount > 0, count: summary.updates.count,
+                                       ownNew: own.newCount, ownChanges: own.unsortedCount > 0 ? own.changeCount : 0, hasNotes: update.noteCount > 0, count: summary.updates.count,
                                        finished: summary.finished, reason: reason?.rawValue)
             ?? body(for: update, game: game)
     }

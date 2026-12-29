@@ -180,6 +180,132 @@ addpicked) # bug-121: Type it with a game picked and a second search typed, keyb
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 180 portrait; sleep 9; snap addpicked "3-open-portrait-$n"
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 90 portrait; sleep 9; snap addpicked "4-tabletop-$n"
   done ;;
+addbreak|addbreak2|addorder|addorder2) # bug-235 (Jun's Aiko item 4; Iris): Add with "Taking a break" chosen. All six poses at AX5, Closed and Book at std. After each step the
+  # outline gives the search field, the folded summary and the Add bar frames. Pass bar: the field is on the first screen with the
+  # questions open and after they fold; the folded row "Taking a break, after getting stuck, a year or more" shows whole; the Add bar's
+  # top is 8 pt or more below the summary's bottom. Iris's sign: Closed std and AX5 before and after the fold, one Book std.
+  ab_check() { # step
+    local ui fld sum bar h; ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2)
+    fld=$(echo "$ui" | grep -E '#addSearchField' | head -1 | grep -o '(-\{0,1\}[0-9.]*,-\{0,1\}[0-9.]* [0-9.]*x[0-9.]*)' | tail -1)
+    sum=$(echo "$ui" | grep -E '#playSummary ' | head -1 | grep -o '(-\{0,1\}[0-9.]*,-\{0,1\}[0-9.]* [0-9.]*x[0-9.]*)' | tail -1)
+    bar=$(echo "$ui" | grep -E '#addPicked' | head -1 | grep -o '(-\{0,1\}[0-9.]*,-\{0,1\}[0-9.]* [0-9.]*x[0-9.]*)' | tail -1)
+    echo "addbreak $1: screen h=$h field=$fld summary=$sum bar=$bar | $(echo "$ui" | grep -o '"Taking a break[^"]*"' | head -1)"
+    python3 - "$1" "$h" "$fld" "$sum" "$bar" <<'PY' || FAILED="$FAILED addbreak:$1"
+import re,sys
+step,h,fld,sum_,bar=sys.argv[1:]
+def f(s):
+    m=re.match(r'\((-?[\d.]+),(-?[\d.]+) ([\d.]+)x([\d.]+)\)',s); return tuple(map(float,m.groups())) if m else None
+F,S,B=f(fld),f(sum_),f(bar); bad=[]
+if ("start" in step or "typing" in step) and (F is None or (h and F[1]+F[3]>float(h))): bad.append("search field not on screen")
+import os
+if "folded" in step and S is None and os.environ.get("AB_NOFOLD") != "1": bad.append("no folded summary")
+# Only where they share columns: in Book the bar is on the right page and the summary on the left.
+if S and B and B[0] < S[0]+S[2] and S[0] < B[0]+B[2] and B[1] < S[1]+S[3]+8 and B[1]+B[3] > S[1]: bad.append(f"Add bar top {B[1]} within 8 pt of summary bottom {S[1]+S[3]}")
+print(f"addbreak {step}: {'PASS' if not bad else 'FAIL '+'; '.join(bad)}"); sys.exit(1 if bad else 0)
+PY
+  }
+  ab_sx() { # x of the sheet's column, from the field, a chip or the Type it heading (the sheet is a side panel in Open landscape)
+    local v; v=$(echo "$1" | grep -E '#addSearchField|#playchip-|#playSummary|"Type it"' | head -1 | grep -o '([0-9.]*,' | tr -d '(,'); echo "${v%.*}" | grep -E '^[0-9]+$' || echo 200; }
+  ab_tap() { # id: swipe the sheet up until the element is whole on screen (60 pt clear of the bottom), then tap its centre
+    local i ui l h x y w hh sx; for i in 1 2 3 4 5 6 7 8; do
+      ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2)
+      l=$(echo "$ui" | grep -F "#$1  (" | head -1)
+      x=""; y=""; read -r x y w hh <<<"$(echo "$l" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+      # sim-use's outline can drop a real chip (bug-129 lesson): "Taking a break" sits right of "Playing now" on its row.
+      if [ -z "$l" ] && [ "$1" = "playchip-Taking a break" ]; then
+        l=$(echo "$ui" | grep -F "#playchip-Playing now  (" | head -1)
+        read -r x y w hh <<<"$(echo "$l" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+        # At AX sizes the chips stack one per line: then it sits under "Playing now".
+        if [ -n "${x:-}" ]; then
+          if [ "${w%.*}" -lt 200 ]; then x=$(python3 -c "print($x+$w+8)"); else y=$(python3 -c "print($y+$hh+8)"); fi
+        else # both dropped: stacked, it sits right above "Finished" (tap a 40 pt strip ending 8 pt above Finished's top)
+          l=$(echo "$ui" | grep -F "#playchip-Finished  (" | head -1)
+          read -r x y w hh <<<"$(echo "$l" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+          if [ -n "${x:-}" ] && [ "${w%.*}" -ge 200 ]; then y=$(python3 -c "print($y-48)"); hh=40; else l=""; x=""; y=""; fi
+        fi
+      fi
+      if { [ -z "$l" ] && [ "$1" = addSearchField ]; } || { [ -n "${y:-}" ] && python3 -c "import sys; sys.exit(0 if $y < 100 else 1)"; }; then
+        sx=$(ab_sx "$ui")
+        sim-use swipe --from "$((sx+40)),$((h*4/10))" --to "$((sx+40)),$((h*7/10))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; y=""; continue
+      fi
+      if [ -n "${y:-}" ] && python3 -c "import sys; sys.exit(0 if $y+$hh <= $h-60 and $y >= 100 else 1)"; then
+        sim-use tap -x "$(python3 -c "print(int($x+$w/2))")" -y "$(python3 -c "print(int($y+$hh/2))")" --device "$UDID" >/dev/null 2>&1
+        echo "addbreak tap $1 at ($x,$y) after $((i-1)) swipes"; return 0
+      fi
+      sx=$(ab_sx "$ui")
+      # Short swipes (20% of the screen): 30% ones skipped past a chip row and down into Popular (run 52006921359).
+      sim-use swipe --from "$((sx+40)),$((h*65/100))" --to "$((sx+40)),$((h*45/100))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1
+    done; echo "addbreak tap $1: NOT FOUND"; FAILED="$FAILED addbreak-tap:$1"; }
+  ab_top() { # scroll the sheet back until the summary or the field shows; never swipe once either does (a swipe down at the top
+    # dismissed the Closed landscape sheet, run 51999662512). Short swipes from the middle.
+    local i ui h sx; for i in 1 2 3 4; do ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2)
+      echo "$ui" | grep -Eq '#playSummary |#addSearchField' && return 0
+      sx=$(ab_sx "$ui")
+      sim-use swipe --from "$((sx+40)),$((h*4/10))" --to "$((sx+40)),$((h*6/10))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done; }
+  ab_reach() { # step id: with a game picked (Add bar up), scroll until the chip sits whole above the bar, then tap it (Jun: the bar
+    # covered the stop dates). PASS only if it got clear of the bar; scrolls both ways.
+    local i ui h l x y w hh bt dir=up; for i in 1 2 3 4 5 6 7 8 9 10; do
+      ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2)
+      bt=$(echo "$ui" | grep -F '#addPicked' | head -1 | grep -o '([0-9.-]*,[0-9.-]* ' | tail -1 | cut -d, -f2 | tr -d ' ')
+      l=$(echo "$ui" | grep -F "#$2  (" | head -1); x=""; y=""
+      read -r x y w hh <<<"$(echo "$l" | grep -o '(-\{0,1\}[0-9.]*,-\{0,1\}[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+      if [ -n "${y:-}" ] && [ -n "${bt:-}" ] && python3 -c "import sys; sys.exit(0 if $y >= 100 and $y+$hh <= $bt-4 else 1)"; then
+        sim-use tap -x "$(python3 -c "print(int($x+$w/2))")" -y "$(python3 -c "print(int($y+$hh/2))")" --device "$UDID" >/dev/null 2>&1; sleep 2
+        snap addbreak "$1"; echo "addbreak $1: PASS $2 at y $y..$(python3 -c "print($y+$hh)") clear of the Add bar (top $bt) after $((i-1)) swipes"; return 0; fi
+      [ -n "${y:-}" ] && python3 -c "import sys; sys.exit(0 if $y < 100 else 1)" && dir=down
+      sx=$(ab_sx "$ui")
+      if [ $dir = up ]; then sim-use swipe --from "$((sx+40)),$((h*6/10))" --to "$((sx+40)),$((h*45/100))" --duration 0.6 --device "$UDID" >/dev/null 2>&1
+      else sim-use swipe --from "$((sx+40)),$((h*45/100))" --to "$((sx+40)),$((h*55/100))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; fi; sleep 1
+    done; snap addbreak "$1"; echo "addbreak $1: FAIL $2 never whole above the Add bar (bar top ${bt:-none}, chip ${y:-not listed})"; FAILED="$FAILED addbreak-reach:$1"; }
+  ab_run() { # name size fold-angle orientation (fold after launch)
+    launch -qaRoute add/type -UIPreferredContentSizeCategoryName $2; sleep 5
+    if [ "$3" != 0 ] || [ "$4" != portrait ]; then fold "$3" "$4"; sleep 6; fi
+    snap addbreak "$1-0-start"; ab_check "$1-0-start"
+    ab_tap "playchip-Taking a break"; sleep 2
+    ab_tap "playchip-Got stuck or found it too hard"; sleep 2
+    snap addbreak "$1-1-open"; ab_check "$1-1-open"
+    ab_tap "playchip-A year or more"; sleep 2
+    ab_top; snap addbreak "$1-2-folded"; ab_check "$1-2-folded"
+    ab_tap addRow; sleep 3
+    snap addbreak "$1-3-folded-picked"; ab_check "$1-3-folded-picked"
+    # Unfolded (addorder): every stop date reachable above the Add bar with a game picked; the last one is the hardest.
+    if [ "${AB_NOFOLD:-}" = 1 ] && [ "$3" != 90 ]; then ab_reach "$1-3b-reach-last" "playchip-A year or more"; fi
+    # Typing: the field leads with the keyboard up (bug-163 puts the questions aside while typing). Tabletop has no field.
+    if [ "$3" != 90 ]; then
+      ab_tap addSearchField; sleep 3; sim-use type "zelda" --device "$UDID" >/dev/null 2>&1; sleep 3
+      snap addbreak "$1-4-typing"; ab_check "$1-4-typing"
+    fi
+    # Sam (bug-223 fallback facts): with the keyboard down and text typed, one tap on the field brings it back and keeps the text.
+    # Tabletop puts the keyboard down by design (#973) and unfolding leaves it down; then one tap.
+    if [ "$1" = closed-std ]; then
+      fold 90 portrait; sleep 6; fold 0 portrait; sleep 8
+      echo "addbreak $1-5-down: $(sim-use ui --device "$UDID" 2>/dev/null | grep -o 'addstate [^"]*' | head -1)"
+      ab_tap addSearchField; sleep 4
+      local st; st=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o 'addstate [^"]*' | head -1)
+      snap addbreak "$1-6-one-tap"; echo "addbreak $1-6-one-tap: $st"
+      case "$st" in *"kb=0"*|"") echo "addbreak $1-6-one-tap: FAIL keyboard not back after one tap"; FAILED="$FAILED addbreak:one-tap";;
+        *"q=5"*) echo "addbreak $1-6-one-tap: PASS keyboard back, text kept";;
+        *) echo "addbreak $1-6-one-tap: FAIL text not kept"; FAILED="$FAILED addbreak:one-tap-text";; esac
+    fi
+    if [ "$3" != 0 ] || [ "$4" != portrait ]; then fold 0 portrait; fi
+  }
+  # Six poses at AX5 (Terry: a finding is fixed in all six or not fixed), std where the layout differs (Closed, Book). Two dispatches
+  # to stay inside the 60 min job limit: addbreak (Iris's sign set and the one-tap check) or addbreak2 (the other AX5 poses).
+  # addorder (bug-235 smaller step, Nadia): search leads, the answers stay unfolded; same steps, no folded-summary check.
+  case "$s" in addorder) export AB_NOFOLD=1; s=addbreak;; addorder2) export AB_NOFOLD=1; s=addbreak2;; esac
+  if [ "$s" = addbreak ]; then
+    # closed-std last: its one-tap check folds to Tabletop, and a failed Tabletop fold ends the run (twice: 51986240110, 52006921359).
+    ab_run book-std UICTContentSizeCategoryL 120 landscape-left
+    ab_run closed-ax5 $AX5 0 portrait
+    ab_run closed-std UICTContentSizeCategoryL 0 portrait
+  else
+    ab_run closedland-ax5 $AX5 0 landscape-right
+    ab_run book-ax5 $AX5 120 landscape-left
+    ab_run openland-ax5 $AX5 180 landscape-left
+    ab_run openport-ax5 $AX5 180 portrait
+    ab_run tabletop-ax5 $AX5 90 portrait
+  fi ;;
+
 tabax) # bug-tabletop-ax5-add-panel-no-results (Iris spec): Tabletop Add panel, L and AX5, one game picked (route add/picked/co: keyboard up). Pass bar (written first): (1) keyboard up at AX5: pinned Back and Close, then the first result's top shows (an addRow frame whose top is inside the sheet, above the sheet bottom) and its title is readable; (2) a swipe up dismisses the keyboard, then at least one addRow frame lies WHOLE between the pinned row and the Add bar; (3) after tapping letter C the results header leads; (4) swiping down shows the menu, Search and the strip whole. Frames of addRow, addPicked, back, close, letters printed per step.
   for sz in L:UICTContentSizeCategoryL AX5:$AX5; do
     n=${sz%%:*}; c=${sz#*:}
@@ -1221,16 +1347,25 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     else python3 "$(dirname "$0")/check_tour_step.py" "$u" "$name" "$pz" $req || FAILED="$FAILED tourgate-$name"; fi
     # SCROLLREQ: the controls that sit further down the page (the alerts card under the tip at the largest text, run 51797220258): one swipe
     # up in the page, a second still, and the same check on those ids. Never two ways to pass: a step whose card is missing fails here.
-    local need="" id; for id in ${SCROLLREQ:-}; do grep -q "#$id " "$u" 2>/dev/null || need=1; done
+    local need="" id; for id in ${SCROLLREQ:-}; do case "$id" in *"<"*) continue;; esac; grep -q "#$id " "$u" 2>/dev/null || need=1; done
     if [ -z "$need" ] && [ -n "${SCROLLREQ:-}" ]; then echo "PASS $name: ${SCROLLREQ// /, } on screen without a scroll"
     elif [ -n "${SCROLLREQ:-}" ]; then
       # A short scroll: the page's outline keeps what has scrolled under the stage, so a long one reads as controls above the fold (the
       # scrolled check does not apply the fold rule for that reason).
-      # Up to 5 swipes of 200 pt until the first id shows (run 51824163443, AX5: the card's words are 269 pt tall, so one swipe left its buttons below the edge).
-      local sw; for sw in 1 2 3 4 5; do
-        sim-use swipe --from "200,800" --to "200,600" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
-        sim-use ui --device "$UDID" 2>/dev/null | grep -q "#${SCROLLREQ%% *} " && break
+      # Up to 10 swipes of 200 pt until the first id shows (run 51824163443, AX5: the card's words are 269 pt tall, so one swipe left its buttons below the edge;
+      # run 51929064062, AX5 Closed portrait: the alerts card and the outer notice's last lines sit 500 pt and more down). The swipe stays inside the
+      # 678 pt cover display (y 620 to 420). An "A<B" token is an order rule for the checker, not an id to wait for.
+      # Every id has to show (run 51940988176: the loop stopped at "Turn on alerts" and "Not now" sat just below it). The swipe starts mid-screen
+      # (y 450 to 170): run 51940988176's ten swipes from y 620 left the outer notice exactly where it was, so the diagnostic below prints where
+      # its first lines sit before and after the swipes.
+      local sw all before after; before=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#outerNoticeLine0|#tourAlertsTurnOn|Heading' | head -2 | cut -c1-140 | tr '\n' '|')
+      for sw in 1 2 3 4 5 6 7 8 9 10; do
+        sim-use swipe --from "200,380" --to "200,150" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
+        all=1; local o; o=$(sim-use ui --device "$UDID" 2>/dev/null); for id in $SCROLLREQ; do case "$id" in *"<"*) continue;; esac; echo "$o" | grep -q "#$id " || all=""; done
+        [ -n "$all" ] && break
       done
+      after=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#outerNoticeLine0|#tourAlertsTurnOn|Heading' | head -2 | cut -c1-140 | tr '\n' '|')
+      echo "scroll diag $name: $sw swipes; before: $before after: $after"
       snap tourgate "$name-scrolled"
       u=$(ls "$OUT/$SHA-tourgate-$name-scrolled-"*-ui.txt 2>/dev/null | head -1)
       if [ -z "$u" ]; then echo "FAIL tourgate $name-scrolled: no outline was written"; FAILED="$FAILED tourgate-$name-scrolled"
@@ -1240,11 +1375,17 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     stepgate "$name-pick" tour/pick/selected "tourPickSearch tourPickAdd tourPickSkip tourPickSkipTour" "$@"
     SCROLLREQ="tourAlertsTurnOn tourAlertsNotNow" stepgate "$name-first" tour/first "tourTipGotIt tourSkipTour" "$@"
     case "$name" in
-      *-closed-*) stepgate "$name-posetip" tour/pose/prompt "poseTipButton" "$@" ;;
+      # bug-227: Not now is always inside the screen in Closed (a button at y 845 on a 678 pt screen cannot be tapped).
+      *-closed-*) TOUR_WITHIN=1 stepgate "$name-posetip" tour/pose/prompt "poseTipButton" "$@" ;;
       *-book) stepgate "$name-posetip" tour/pose/book "poseTipButton" "$@" ;;
       *-tabletop) stepgate "$name-posetip" tour/pose/tabletop "poseTipButton" "$@" ;;
     esac
-    stepgate "$name-outer" tour/outer "outerNoticeTurnOn outerNoticeNotNow" "$@"; }
+    # bug-226: all three warning lines are on the page, and from AX1 the last one sits above Turn on, so it is read before either button can be tapped.
+    # At AX5 the notice is one scroll, so only the top of it is in the first outline: the first lines there, the rest and the order in the scrolled one.
+    case "$name" in
+      ax5-*) SCROLLREQ="outerNoticeLine2 outerNoticeTurnOn outerNoticeNotNow outerNoticeLine2<outerNoticeTurnOn" stepgate "$name-outer" tour/outer "outerNoticeLine0" "$@" ;;
+      *) stepgate "$name-outer" tour/outer "outerNoticeLine0 outerNoticeLine1 outerNoticeLine2 outerNoticeTurnOn outerNoticeNotNow" "$@" ;;
+    esac; }
   tpose() { local name=$1; shift; [ -n "$CUT" ] && { CUT="$CUT $s:$name"; return 0; }; timeleft "${TOUR_POSE_S:-1020}" "$s:$name" || return 0
     gate2 "$name" "$@"; tourcheck "$name"; tourflow "$name" "$@"; echo "tourgate $name: done at $(( $(date +%s) - T0 )) s"; }
   tskip() { local name=$1; shift; [ -n "$CUT" ] && { CUT="$CUT $s:$name-skip"; return 0; }; timeleft "${TOUR_SKIP_S:-420}" "$s:$name-skip" || return 0

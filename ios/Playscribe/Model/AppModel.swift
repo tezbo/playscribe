@@ -315,6 +315,13 @@ final class AppModel {
     /// What the Add UI held when its form switched (sheet, right-page panel or Tabletop panel) while still open, so the typed
     /// query and the picks come back in the new form. Cleared whenever Add opens or closes.
     @ObservationIgnored var addDraft: AddDraft?
+    /// bug-247: the Add sheet is on its custom-game form (observed, unlike the draft), whose fields can raise a real keyboard in Tabletop.
+    var addCustomOpen = false
+    /// bug-257: a text field that raises the keyboard has focus (Library search, the tour's pick-screen search). Only then does the
+    /// Tabletop shell give way to the keyboard.
+    var keyboardFieldFocused = false
+    /// bug-257: the keyboard edges a Tabletop split ignores: none while a field is in use, else the bottom.
+    static func splitKeyboardEdges(fieldFocused: Bool) -> Edge.Set { fieldFocused ? [] : .bottom }
     /// bug-136: Add's draft kept across a close that a pill tap caused (see openPill).
     @ObservationIgnored var parkedAddDraft: AddDraft?
     /// bug-136 (Iris): while Add or Settings is up, the N-7 pill shows on that sheet (SheetPill), not on the page under it.
@@ -546,6 +553,33 @@ final class AppModel {
     }
     /// Book, or Open in landscape: two pages side by side, so the Add sheet is a right-page panel, not a system sheet.
     @ObservationIgnored var liveRightPage = false
+    /// Something the Tabletop lower-half panel shows (in other poses, a sheet) is open.
+    var lowerPanelUp: Bool { addSheetOpen || settingsOpen || linksSheetOpen || tagExplainer != nil || keepCurrentDetailsOpen }
+    /// bug-257: Add closing in Tabletop ends editing app-wide; never while Add is open (typing may go on) and never in another pose.
+    static func endsEditingAfterAdd(pose: Pose, addWasOpen: Bool, addOpen: Bool) -> Bool {
+        pose == .tabletop && addWasOpen && !addOpen
+    }
+    /// bug-257 trace: the sizes RootView laid out last (live, keyboard-free height, the tree's), written while rendering. Not observed.
+    @ObservationIgnored var liveSizes = ""
+    /// bug-257 trace (INTERNAL, #qaArrange): pose changes, panel open and close and keyboard notifications, each with liveSizes, the
+    /// system keyboard height and whether a text input is first responder. Last 20.
+    var arrangeTrail: [String] = []
+    static let arrangeLog = Logger(subsystem: "co.codeconnectors.playscribe", category: "arrange")
+    private let arrangeClock = ContinuousClock.now
+    func traceSizes(_ event: String, settle: Bool = false) {
+        let ms = Int((ContinuousClock.now - arrangeClock) / .milliseconds(1))
+        let line = "\(ms) \(event) pose=\(livePose.rawValue) \(liveSizes) kb=\(Int(KeyboardState.keyboardHeight)) fr=\(KeyboardState.firstResponderInput.map { String(describing: type(of: $0)) } ?? "none") \(KeyboardState.insetsTrace)"
+        Self.arrangeLog.notice("arrange \(line, privacy: .public)")
+        #if INTERNAL
+        arrangeTrail.append(line)
+        if arrangeTrail.count > 20 { arrangeTrail.removeFirst(arrangeTrail.count - 20) }
+        #endif
+        guard settle else { return }
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(800))
+            self?.traceSizes("\(event) +0.8s")
+        }
+    }
     /// Tabletop Reader: the section shown per game (TT-2). Transient.
     var readerIndex: [String: Int] = [:]
     var feedStatus: FeedStatus = .idle
@@ -632,6 +666,10 @@ final class AppModel {
     var gameIssues: [String: [KnownIssue]] = [:]
     /// Companion tips per game from games/<id>.json, as the feed sent them; CompanionTip.entries filters them for showing.
     var gameTips: [String: [CompanionTip]] = [:]
+    /// mf-01: content launches the feed names, per game (games/<id>.json `contentLaunches`); read by the break page.
+    var gameLaunches: [String: [ContentLaunch]] = [:] { didSet { refreshComebackPage() } }
+    /// QA (INTERNAL, `comeback/<game>/launch`): an invented launch, kept apart so a feed refresh can't drop it before the stills.
+    var qaGameLaunches: [String: [ContentLaunch]] = [:]
     /// QA (INTERNAL, `companion-tips/<game>`): the route's tips, kept apart from `gameTips` so a feed refresh that lands after
     /// the route (it rewrites `gameTips` from games/<id>.json) can't drop them before the stills.
     var qaGameTips: [String: [CompanionTip]] = [:]
@@ -767,7 +805,7 @@ final class AppModel {
         case let .finished(s): since = s; finished = true; lead = .new; reason = nil
         default: return nil
         }
-        let summary = ComebackSummary(releases: releases(gameID), since: since, finished: finished)
+        let summary = ComebackSummary(releases: releases(gameID), since: since, finished: finished, launches: (gameLaunches[gameID] ?? []) + (qaGameLaunches[gameID] ?? []))
         guard !summary.isEmpty, !finished || summary.addsSomething else { return nil }
         return ComebackContent(summary: summary, lead: lead, reasonLine: reason)
     }
@@ -851,8 +889,9 @@ final class AppModel {
     /// the play status, which "I’m playing again" may have changed); a page whose count is unchanged is left alone.
     func refreshComebackPage() {
         guard var c = comebackPage, nav.comebackOpen == true, let gameID = nav.gameID else { return }
-        let s = ComebackSummary(releases: releases(gameID), since: c.summary.since, finished: c.summary.finished)
-        guard s.updates != c.summary.updates, !s.isEmpty, !s.finished || s.addsSomething else { return }
+        let s = ComebackSummary(releases: releases(gameID), since: c.summary.since, finished: c.summary.finished,
+                                launches: (gameLaunches[gameID] ?? []) + (qaGameLaunches[gameID] ?? []))
+        guard s.updates != c.summary.updates || s.launches != c.summary.launches, !s.isEmpty, !s.finished || s.addsSomething else { return }
         c.summary = s
         comebackPage = c
     }
@@ -913,7 +952,7 @@ final class AppModel {
     /// days old (its own stale words). One story for the tile, the list and the game page. Launch markers are history, not updates.
     func newestPCStory(_ gameID: String) -> (lead: String, day: Date)? {
         let all = releases(gameID).filter { $0.launch != true }
-        let pc = all.filter { !$0.isPS5Listed }.map { (lead: "Out on PC", day: $0.latestDate) }
+        let pc = all.filter { !$0.isPS5Listed }.map { (lead: "PC update", day: $0.latestDate) }
         let stale = all.compactMap { r in r.staleLikely().map { (lead: $0.lead, day: $0.day) } }
         return (pc + stale).max { $0.day < $1.day }
     }
@@ -943,6 +982,13 @@ final class AppModel {
         ps5Releases(gameID).first { $0.ps5State == .onPS5 && $0.staleLikely() == nil }
     }
 
+    /// The game's newest press-reported PS5 update (not a PS4 one) when it is newer than `latest`, the date its page leads with.
+    func newestReportedPS5(_ gameID: String, after latest: Release?) -> Release? {
+        guard let r = ps5Releases(gameID).first(where: { $0.ps5State == .reported && $0.ps4 != true && $0.staleLikely() == nil }) else { return nil }
+        guard let latest else { return r }
+        return r.ps5Date > latest.ps5Date ? r : nil
+    }
+
     func notifyLevel(_ gameID: String) -> NotifyLevel { data.notify[gameID]?.level ?? notifyDefault }
     var notifyDefault: NotifyLevel { data.notifyDefault ?? .all }
     func hasOwnNotify(_ gameID: String) -> Bool { data.notify[gameID] != nil }
@@ -964,15 +1010,22 @@ final class AppModel {
         var addedAt: Date
         var unread: Int
         var latest: Release?
+        /// Marcus, c689dd1a: a press-reported PS5 update newer than `latest` (Gran Turismo 7's August update): the page leads with it,
+        /// so the tile and the sort read it too, as "Reported on PS5 <date>". Never unread, never an alert, never the hero.
+        var reported: Release?
         var id: String { game.id }
-        var updatedKey: UpdatedKey { UpdatedKey(latest: latest?.ps5Date, releaseDate: game.releaseDate?.isoDay, name: game.name) }
+        var updatedKey: UpdatedKey {
+            UpdatedKey(latest: [latest?.ps5Date, reported?.ps5Date].compactMap { $0 }.max(), releaseDate: game.releaseDate?.isoDay, name: game.name)
+        }
     }
 
     var libraryRows: [LibraryRow] {
         let all = games
         return data.collection.compactMap { c in
             guard let g = all[c.gameID] else { return nil }
-            return LibraryRow(game: g, status: c.status, addedAt: c.addedAt, unread: unreadCount(c.gameID), latest: latestOnPS5(c.gameID))
+            let latest = latestOnPS5(c.gameID)
+            return LibraryRow(game: g, status: c.status, addedAt: c.addedAt, unread: unreadCount(c.gameID), latest: latest,
+                              reported: newestReportedPS5(c.gameID, after: latest))
         }
     }
 
@@ -1842,9 +1895,20 @@ final class AppModel {
         case "comeback" where !parts.isEmpty:
             let gameID = parts[0]
             let extra = Array(parts.dropFirst())
-            if let sim = extra.compactMap(SimKind.init(rawValue:)).first {
+            // `/unsorted` (bug-224): a hotfix whose notes are one unsorted group of 7 changes, as Dawnwalker's Hotfix 1.2.1 in the feed.
+            let unsorted = extra.contains("unsorted")
+            // mf-01: `/launch` adds an invented free update 40 days back (Sea of Sorrow's shape), for the page's New content section.
+            if extra.contains("launch") {
+                let day = ISO8601DateFormatter.string(from: .now.addingTimeInterval(-40 * 86_400), timeZone: .gmt, formatOptions: [.withFullDate])
+                qaGameLaunches[gameID] = [ContentLaunch(id: "qa-\(gameID)@\(day)", name: "Sea of Sorrow (invented)", kind: .freeUpdate, date: day)]
+            }
+            if let sim = extra.compactMap(SimKind.init(rawValue:)).first ?? (unsorted ? .hotfix : nil) {
                 if entry(gameID) == nil, let g = fixtures.games.first(where: { $0.id == gameID }) { addGames([g], status: .owned) }
-                let r = simulatedRelease(gameID: gameID, kind: sim, arrives: .now.addingTimeInterval(-60))
+                var r = simulatedRelease(gameID: gameID, kind: sim, arrives: .now.addingTimeInterval(-60))
+                if unsorted {
+                    r.notes = [NoteSection(title: "Changes", items: (1...7).map {
+                        NoteItem(text: "Multiple optimization changes to reduce Out of Memory crashes across all platforms (\($0))", spoiler: nil) })]
+                }
                 data.simulated.removeAll { $0.gameID == gameID }
                 data.simulated.insert(r, at: 0)
             }
@@ -1860,7 +1924,7 @@ final class AppModel {
             let kind = extra.first { ["bug", "waiting", "stuck", "drifted", "other", "finished"].contains($0) } ?? ""
             func applyStatus(_ since: Date) {
                 setPlayStatus(gameID, kind == "finished" ? .finished(since: since)
-                              : .onBreak(reason: ([String: BreakReason](uniqueKeysWithValues: [("bug", .bug), ("waiting", .waitingForContent), ("stuck", .stuck), ("drifted", .drifted), ("other", .other)]))[kind], since: since))
+                              : .onBreak(reason: ([String: BreakReason](uniqueKeysWithValues: [("bug", .bug), ("waiting", .waitingForContent), ("stuck", .stuck), ("drifted", .drifted), ("other", .other)]))[kind], since: since), dated: true)
             }
             if entry(gameID) == nil, let g = fixtures.games.first(where: { $0.id == gameID }) { addGames([g], status: .owned) }
             setStatus(gameID, .owned)
@@ -2392,12 +2456,12 @@ final class AppModel {
             let aug = Date(timeIntervalSince1970: 1_786_000_000)
             switch parts[1] {
             case "playing": setPlayStatus(parts[0], .playing)
-            case "break": setPlayStatus(parts[0], .onBreak(reason: nil, since: aug))
-            case "reason": setPlayStatus(parts[0], .onBreak(reason: .bug, since: aug))
+            case "break": setPlayStatus(parts[0], .onBreak(reason: nil, since: aug), dated: true)
+            case "reason": setPlayStatus(parts[0], .onBreak(reason: .bug, since: aug), dated: true)
             // bug-164: the other two reasons, for the status line stills.
-            case "content": setPlayStatus(parts[0], .onBreak(reason: .waitingForContent, since: aug))
-            case "drifted": setPlayStatus(parts[0], .onBreak(reason: .drifted, since: aug))
-            case "finished": setPlayStatus(parts[0], .finished(since: aug))
+            case "content": setPlayStatus(parts[0], .onBreak(reason: .waitingForContent, since: aug), dated: true)
+            case "drifted": setPlayStatus(parts[0], .onBreak(reason: .drifted, since: aug), dated: true)
+            case "finished": setPlayStatus(parts[0], .finished(since: aug), dated: true)
             case "still": setPlayStatus(parts[0], .playing); qaForceStillPlaying = true
             default: break
             }
@@ -2560,7 +2624,8 @@ final class AppModel {
         for g in new { startSourceSearch(g) }
         for g in new where sourceSearches[g.id] == nil { startHistoryLoad(g) }
         let text = new.count == 1 ? "Added \(new[0].name)" : "Added \(new.count) games"
-        show(Toast(text: text, undo: { [weak self] in ids.forEach { self?.removeGame($0, toast: false) } }))
+        // bug-240 (Marcus): the tour's own "Add N games" already says what happened, and the toast sat over the first update's "Got it".
+        if !tourPicking { show(Toast(text: text, undo: { [weak self] in ids.forEach { self?.removeGame($0, toast: false) } })) }
         #if INTERNAL
         lap("toast")
         #endif
@@ -2588,7 +2653,10 @@ final class AppModel {
         if fixtures.games.first(where: { $0.id == game.id }) == nil, !data.customGames.contains(where: { $0.id == game.id }) {
             data.customGames.append(game)
         }
-        data.collection.insert(CollectionEntry(gameID: game.id, status: status, addedAt: .now, play: status == .owned && play != .unset ? play : nil), at: 0)
+        let owned = status == .owned && play != .unset
+        // bug-finish-date-never-given: dated only when the Add sheet's "When did you stop/finish?" was answered (the tap's own moment is not an answer).
+        data.collection.insert(CollectionEntry(gameID: game.id, status: status, addedAt: .now, play: owned ? play : nil,
+                                               playDated: owned ? play.datedAfterSet(from: .unset, wasDated: false) : nil), at: 0)
         // A-9: Owned follows all updates; Wishlist and Watching follow major ones.
         // New games follow the default; a per-game level is only set from the game's bell.
         if isFirst { data.notificationCardShows = max(data.notificationCardShows, 0) }
@@ -2625,10 +2693,15 @@ final class AppModel {
     /// s-09-play-status: the player's own word on playing a game. Owned games only; `.unset` clears it. No toast: the status line shows it.
     func playStatus(_ gameID: String) -> PlayStatus { entry(gameID)?.playStatus ?? .unset }
 
-    func setPlayStatus(_ gameID: String, _ play: PlayStatus) {
+    /// bug-finish-date-never-given: `dated` nil works out whether the player answered "When did you stop/finish?" (`PlayStatus.datedAfterSet`); QA routes
+    /// that stand for an answer pass true.
+    func setPlayStatus(_ gameID: String, _ play: PlayStatus, dated: Bool? = nil, now: Date = .now) {
         guard let i = data.collection.firstIndex(where: { $0.gameID == gameID }), data.collection[i].status == .owned else { return }
         let new: PlayStatus? = play == .unset ? nil : play
         guard data.collection[i].play != new else { return }
+        let old = data.collection[i].playStatus
+        let isDated = dated ?? play.datedAfterSet(from: old, wasDated: data.collection[i].playDated == true, now: now)
+        data.collection[i].playDated = new == nil ? nil : isDated
         data.collection[i].play = new
         Haptics.selection()
         publishComebackAlertSnapshot()

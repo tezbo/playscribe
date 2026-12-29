@@ -98,7 +98,9 @@ extension AppModel {
     /// Whether an added game needs its history fetched now: the feed follows it, but none is held yet (bug-093: a tracked game
     /// added from search showed "No patch notes yet" on the hero until the next refresh, while its page already had notes).
     func needsHistoryLoad(_ game: CatalogGame) -> Bool {
-        guard gameReleases[game.id] == nil, ps5Releases(game.id).isEmpty else { return false }
+        // Jun's Leah, c689dd1a: only the feed's history counts as held. Bundled releases (Dawnwalker's Update 1.1) are a starting point, not
+        // the newest update, so a bundled game added from search used to skip this and led its cover with a stale update until a restart.
+        guard gameReleases[game.id] == nil else { return false }
         if feedTracksGame(game.id) { return true }
         // bug-199 (Jun, beta 6): a game the feed lists with no notes source (Gran Turismo 7, Astro Bot) can still hold PS5 rows the press
         // reports. feedTracksGame reads "no" until such a history is held, so its history was never fetched on add and the tile, deck card
@@ -148,8 +150,14 @@ extension AppModel {
             try? await Task.sleep(for: after)
             guard let self, let now = self.sourceSearches[id], now.startedAt == started, now.isSearching else { return }
             self.sourceSearchTasks[id]?.cancel()
-            self.finishSourceSearch(id, .nothingFound(checkedAt: .now))
+            self.finishSourceSearch(id, self.deadlinePhase(id))
         }
+    }
+
+    /// The state a search ends in when its time is up. A game that holds bundled releases but no feed history asked for it and got no
+    /// answer: that is a failed look ("Couldn’t look for PS5 updates."), never "No PS5 updates found yet" under an update it shows.
+    func deadlinePhase(_ id: String, now: Date = .now) -> SourceSearch.Phase {
+        gameReleases[id] == nil && !ps5Releases(id).isEmpty ? .requestFailed : .nothingFound(checkedAt: now)
     }
 
     /// Refreshes the feed until the game's updates arrive or the timeout passes.
@@ -174,7 +182,8 @@ extension AppModel {
     func retrySourceSearch(_ id: String) {
         guard let g = game(id) else { return }
         sourceSearches[id] = nil
-        startSourceSearch(g)
+        // A tracked game whose history failed to load asks for that history again; any other asks the search again.
+        if needsHistoryLoad(g) { startHistoryLoad(g) } else { startSourceSearch(g) }
     }
 
     /// Whether this game's page, card or tile shows a source-on-add state right now.

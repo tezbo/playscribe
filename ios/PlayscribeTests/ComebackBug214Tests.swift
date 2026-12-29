@@ -54,7 +54,7 @@ struct ComebackBug214Tests {
         #expect(g[0].countLine == "Lists 1 balance change")
         #expect(g[0].lines.map(\.text) == ["Reduced the health of the second boss by ten percent"])
         #expect(g[2].lines.isEmpty, "Fixed follows as a count line only")
-        #expect(s.countLine(lead: .balance) == "Lists 1 balance change since your break", "the stage counts them, as a bug break counts fixes")
+        #expect(s.countLine(lead: .balance) == "Patch 2 lists 1 balance change.", "the stage counts them, with the update as its subject (bug-229)")
     }
 
     @Test func stuckWithNoBalanceLinesLeadsAsEveryOtherReason() {
@@ -67,14 +67,24 @@ struct ComebackBug214Tests {
 
     // 2. A year or more
 
-    @Test func aYearOrMoreCountsEveryUpdateHeld() {
-        let old = Self.rel("Patch 1", "2025-10-14", [Self.item("Added a bench beside the lake in the north", "new")])
+    @Test func aYearOrMoreCountsTheLastYearOnly() {
+        let old = Self.rel("Patch 0", "2025-10-14", [Self.item("Added a bench beside the lake in the north", "new")])
+        let inYear = Self.rel("Patch 1", "2026-01-14", [Self.item("Added a bench beside the river in the south", "new")])
         let newer = Self.rel("Patch 2", "2026-03-16", [Self.item("Added a new language option to the menu", "new")])
         let status = PlayStatus.onBreak(reason: nil, since: Self.at("2026-12-24")).choosing(.yearOrMore, now: Self.now)
         #expect(status.since == PlayStatus.openEnded)
-        let s = ComebackSummary(releases: [old, newer], since: status.since!, now: Self.now)
-        #expect(s.updates.map(\.id) == ["Patch 2", "Patch 1"], "the October 2025 update is not dropped")
+        let s = ComebackSummary(releases: [old, inYear, newer], since: status.since!, now: Self.now)
+        #expect(s.updates.map(\.id) == ["Patch 2", "Patch 1"], "an update older than a year is not something a player who left a year ago has had (Marcus, c689dd1a)")
         #expect(s.stageLine == "2 PS5 updates since your break", "no 1970 date is printed")
+        #expect(ComebackSummary(releases: [old], since: status.since!, now: Self.now).isEmpty, "nothing in the last year: no page, as with any break")
+    }
+
+    /// Marcus, Hogwarts Legacy: "8 updates since your break" and "Lists 496 fixes" for 2023 to Jan 2025 updates, three of them filed under PC updates.
+    @Test func anUpdateTheGamePageFilesUnderPCUpdatesIsNeverCounted() {
+        let pc = Self.rel("PC patch", "2026-09-01", [Self.item("Fixed the lighting in the harbour at night time", "fixed")], ver: .assumed)
+        let s = ComebackSummary(releases: [pc], since: Self.at("2026-08-01"), now: Self.now)
+        #expect(pc.staleLikely(now: Self.now) != nil, "30 days old and only assumed: a PC update on the page")
+        #expect(s.isEmpty && s.fixedCount == 0, "so the break page does not count it")
     }
 
     @Test func theYearChipStaysChosenAndSaysItInWords() {
@@ -92,11 +102,24 @@ struct ComebackBug214Tests {
         let week = Self.rel("Patch 1.1", "2026-12-10", [Self.item("Added a new boss fight in the sunken temple", "new")], ver: .assumed)
         let fresh = Self.rel("Patch 1.2", "2026-12-23", [Self.item("Added a new region to explore in the north", "new")], ver: .assumed)
         let s = ComebackSummary(releases: [old, week, fresh], since: Self.at("2026-01-01"), now: Self.now)
-        #expect(s.updates.count == 3)
-        #expect(ComebackSummary.caption(old, now: Self.now) == "Patch 1.0, out on PC 16 Mar 2026", "the 30-day flip, not 'likely on PS5'")
+        #expect(s.updates.count == 2, "the 30-day-old assumed update is a PC update on the page, so the break page does not count it")
+        #expect(ComebackSummary.caption(old, now: Self.now) == "Patch 1.0, PC update 16 Mar 2026", "the 30-day flip, not 'likely on PS5'")
         #expect(ComebackSummary.caption(week, now: Self.now) == "Patch 1.1, likely on PS5")
         #expect(PS5StatusLines.unconfirmedNote(week, now: Self.now) == "Not confirmed by the publisher.", "from day 7")
         #expect(PS5StatusLines.unconfirmedNote(fresh, now: Self.now) == nil)
         #expect(PS5StatusLines.unconfirmedNote(old, now: Self.now) == nil, "after day 30 the PC words stand alone")
+    }
+
+    /// Jun's Silksong, final candidate: three assumed updates in the last year, one of them 287 days old. The count says 2, so the page says
+    /// what it left out (R-7); a game with nothing left out says nothing.
+    @Test func theBreakPageSaysWhenItLeftOutAnOlderPCUpdate() {
+        let old = Self.rel("Patch 1.0.30000", "2026-03-16", [Self.item("Fixed a crash when loading a save file", "fixed")], ver: .assumed)
+        let a = Self.rel("Patch 1.1.33404", "2026-12-14", [Self.item("Fixed a crash when loading a save file", "fixed")], ver: .assumed)
+        let b = Self.rel("Patch 1.1.33502", "2026-12-23", [Self.item("Fixed a gap in the wall near the bench", "fixed")], ver: .assumed)
+        let s = ComebackSummary(releases: [old, a, b], since: PlayStatus.openEnded, now: Self.now)
+        #expect(s.updates.count == 2 && s.pcOnlyLeftOut == 1)
+        #expect(s.leftOutLine == "1 update seen on PC only isn’t in this count.")
+        let none = ComebackSummary(releases: [a, b], since: PlayStatus.openEnded, now: Self.now)
+        #expect(none.leftOutLine == nil)
     }
 }

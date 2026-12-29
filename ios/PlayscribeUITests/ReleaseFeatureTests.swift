@@ -398,6 +398,36 @@ final class ReleaseFeatureTests: XCTestCase {
         XCTAssertTrue(waitFocus(false), "a tap outside the field dismisses the keyboard")
     }
 
+    /// A-1 (Sam, 26 Dec): the keyboard asks for focus again when the sheet settles; it must never come back on its own after the
+    /// person put it away. Tap the field, then tap outside it, then leave the sheet alone for 20 s: focus stays off and the keyboard down.
+    func testAddSearchStaysDownAfterThePersonPutsItAway() throws {
+        launch("add/type")
+        if inTabletop { throw XCTSkip("Tabletop has no keyboard") }
+        let search = app.textFields.matching(NSPredicate(format: "placeholderValue BEGINSWITH 'Search'")).firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 20))
+        func focused() -> Bool { (search.value(forKey: "hasKeyboardFocus") as? Bool) == true }
+        func waitFocus(_ want: Bool) -> Bool {
+            let end = Date.now.addingTimeInterval(4)
+            while focused() != want && Date.now < end { usleep(200_000) }
+            return focused() == want
+        }
+        search.tap()
+        XCTAssertTrue(waitFocus(true), "a tap focuses the search")
+        app.navigationBars.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        if !waitFocus(false) {
+            let header = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'Popular on PS5'")).firstMatch
+            if header.exists { header.tap() }
+        }
+        XCTAssertTrue(waitFocus(false), "a tap outside the field puts the keyboard away")
+        let start = Date.now
+        var cameBack: Double?
+        while Date.now.timeIntervalSince(start) < 20 {
+            if focused() || app.keyboards.firstMatch.exists { cameBack = Date.now.timeIntervalSince(start); break }
+            usleep(500_000)
+        }
+        XCTAssertNil(cameBack, "the keyboard came back by itself \(cameBack ?? 0) s after the person put it away")
+    }
+
     /// A-1, v0.5.3 (Quinn, 9d41ce0 hand check): a tap on the field's row padding right after the keyboard was put away must bring it
     /// back, every time. Ten rounds of title tap, then padding tap; the focus state is read from UIKit each time.
     func testAddSearchPaddingTapAfterDismissAlwaysFocuses() throws {
