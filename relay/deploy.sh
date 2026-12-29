@@ -57,9 +57,21 @@ code="$(curl -s -o /dev/null -w '%{http_code}' "$url/admin/devices")"; echo "adm
 code="$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $ADMIN" "$url/admin/devices")"; echo "admin with token: $code"; [ "$code" = 200 ]
 
 # 5. Request logs are off. Read back, not assumed: the deploy fails if any of them is on, or if Cloudflare doesn't say.
+# The upload's own setting can read back as null (30 Dec 2026), so it is set again by name, and the Worker's own record is asked when the
+# script settings stay silent. Null alone never counts as off: Cloudflare turns logs on by default for new Workers.
+off='{"observability":{"enabled":false,"logs":{"enabled":false,"invocation_logs":false},"traces":{"enabled":false}},"logpush":false,"tail_consumers":[]}'
+again="$(cf -X PATCH "$API/workers/scripts/$NAME/script-settings" -H 'Content-Type: application/json' -d "$off")"
+echo "$again" | must "switch request logs off"
 settings="$(cf "$API/workers/scripts/$NAME/script-settings")"; echo "$settings" | must "read script settings"
-if echo "$settings" | jq -e '.result | (.observability | type == "object" and .enabled == false and .logs.enabled != true and .traces.enabled != true) and .logpush != true and ((.tail_consumers // []) | length == 0)' >/dev/null; then
+record="$(cf "$API/workers/workers/$NAME" || true)"
+show() { echo "$1" | jq -c '.result | {observability, logpush, tail_consumers}' 2>/dev/null || echo "no answer"; }
+echo "script settings: $(show "$settings")"
+echo "Worker record: $(show "$record") $(echo "$record" | jq -c '.errors // empty' 2>/dev/null || true)"
+quiet='(.enabled == false and .logs.enabled != true and .traces.enabled != true)'
+rest='.result | .logpush != true and ((.tail_consumers // []) | length == 0)'
+said="$(printf '%s\n%s\n' "$settings" "$record" | jq -c '.result.observability? | select(type == "object")' 2>/dev/null || true)"
+if [ -n "$said" ] && echo "$said" | jq -es "all(.[]; $quiet)" >/dev/null && echo "$settings" | jq -e "$rest" >/dev/null; then
   echo "request logs: off"
 else
-  echo "::error::request logs are not confirmed off: $(echo "$settings" | jq -c '.result | {observability, logpush, tail_consumers}')" >&2; exit 1
+  echo "::error::request logs are not confirmed off" >&2; exit 1
 fi
