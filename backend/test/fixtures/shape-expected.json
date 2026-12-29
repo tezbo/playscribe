@@ -1,0 +1,1320 @@
+{
+ "stamp": "2026-12-30T00:00:00.000Z",
+ "releases": [
+  {
+   "id": "ea-fc-24@15.1",
+   "gameId": "ea-fc-24",
+   "displayName": "Update 15.1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-06-10T17:38:06.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Title Update #15.1 is now available and addresses instances of a stability issue that could have occurred.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thanks to those who’ve provided and continue to provide feedback. Throughout the course of the EA SPORTS FC 24 season, we'll provide you with more information and updates if and when they become available. Be sure to follow @EASFCDIRECT on X and to check out the EA SPORTS FC Tracker for the latest news and updates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "2 changes",
+   "keyChanges": [
+    "Title Update #15.1 is now available and addresses instances of a stability issue that could have occurred"
+   ],
+   "sourceIds": [
+    "ea-fc-24-steam"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2195250/view/5746109972564121577"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-10T17:38:06.000Z",
+      "verification": "official",
+      "sourceId": "ea-fc-24-steam",
+      "checkedAt": "2026-12-25T12:46:54.260Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-10T17:38:06.000Z",
+      "verification": "assumed",
+      "sourceId": "ea-fc-24-steam",
+      "checkedAt": "2026-12-25T12:46:54.261Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-06-10T17:38:06.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-05T21:22:02.174Z"
+  },
+  {
+   "id": "killer-klowns-from-outer-space-the-game-214411@1.4.1",
+   "gameId": "killer-klowns-from-outer-space-the-game-214411",
+   "displayName": "Patch 1.4.1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-08-29T21:46:01.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Patch 1.4.1 (Hotfix) is now live, which addresses an issue that was causing servers to crash.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please restart your game to update to 1.4.1!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "2 changes",
+   "keyChanges": [
+    "Patch 1.4.1 (Hotfix) is now live, which addresses an issue that was causing servers to crash"
+   ],
+   "sourceIds": [
+    "steam-1556100"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1556100/view/6240387642455636661"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-08-29T21:46:01.000Z",
+      "verification": "official",
+      "sourceId": "steam-1556100",
+      "checkedAt": "2026-12-25T12:54:45.245Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-08-29T21:46:01.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1556100",
+      "checkedAt": "2026-12-25T12:54:45.245Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-08-29T21:46:01.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T15:17:38.346Z"
+  },
+  {
+   "id": "dawnwalker@1.2.1",
+   "gameId": "dawnwalker",
+   "displayName": "Hotfix 1.2.1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-15T12:00:54.000Z",
+   "notes": [
+    {
+     "title": "General",
+     "items": [
+      {
+       "text": "Multiple fixes and improvements to the Simplified Chinese localization.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Stability",
+     "items": [
+      {
+       "text": "Multiple optimization changes to reduce Out of Memory crashes across all platforms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Miscellaneous",
+     "items": [
+      {
+       "text": "Readables available via the Eclipse Edition can now be downloaded.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "2 fixes and 1 other change",
+   "keyChanges": [
+    "Multiple optimization changes to reduce Out of Memory crashes across all platforms",
+    "Readables available via the Eclipse Edition can now be downloaded",
+    "Multiple fixes and improvements to the Simplified Chinese localization"
+   ],
+   "sourceIds": [
+    "dawnwalker-steam"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3751260/view/1851729137133245"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-15T12:00:54.000Z",
+      "verification": "official",
+      "sourceId": "dawnwalker-steam",
+      "checkedAt": "2026-12-25T12:46:49.816Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-15T12:00:54.000Z",
+      "verification": "assumed",
+      "sourceId": "dawnwalker-steam",
+      "checkedAt": "2026-12-25T12:46:49.816Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-15T12:00:54.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T12:03:03.907Z"
+  },
+  {
+   "id": "dawnwalker@1.0.4",
+   "gameId": "dawnwalker",
+   "displayName": "Hotfix 1.0.4",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-09T09:22:04.000Z",
+   "notes": [
+    {
+     "title": "Highlights",
+     "items": [
+      {
+       "text": "Improved the game's stability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed several issues that blocked quest progression.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue that blocked players from saving the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Connecting controllers with the outdated GameInput software should no longer cause FPS drops.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Torches can no longer grow uncontrollably.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Stability",
+     "items": [
+      {
+       "text": "Multiple improvements to the game's stability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay",
+     "items": [
+      {
+       "text": "Fixed an issue that blocked the tutorial progress if Voracious Bite was used a bit too fast.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues that caused Coen to get stuck inside certain houses with no way of getting out.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Crake can now talk to Coen even during his training sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dead NPCs can no longer start dialogues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue that disabled blocking under certain circumstances.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that blocked players from saving the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Quests",
+     "items": [
+      {
+       "text": "Ocha will no longer attack Coen when attacked by guards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue that caused Coen to get stuck in a cave in the \"Deep Down\" quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that caused Murohn to not spawn under certain circumstances.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that caused one of the possible solutions for the \"Hive and Seek\" quest to end prematurely.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Progressing the \"On the Run\" quest no longer causes infinite loading.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "\"A Lone Wolf's Hunt\" now appropriately shows the difficulty level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue that caused a soft-lock after following Sara.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Investigating the rag is now optional in the \"Smoke and Ashes\" quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue that caused a blocker in \"The Heart Wants What It Wants\" quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Art",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Coen and Iorgu will now drink from their cups even on low graphical settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are no longer using that one red pipe asset we weren’t supposed to use.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Audio",
+     "items": [
+      {
+       "text": "Fixed issues that caused music to stop playing in the prologue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Miscellaneous",
+     "items": [
+      {
+       "text": "Connecting controllers with the outdated GameInput software should no longer cause FPS drops.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Torches can no longer grow uncontrollably.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue that prevented Quality preset mods from applying properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Plugin",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issues with VSync when using FSR Frame Generation.",
+       "ps5ProOnly": false,
+       "platforms": [
+        "pc"
+       ],
+       "pcOnly": true,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We will continue to make improvements so that you can enjoy The Blood of Dawnwalker more comfortably. Thank you for your support and patience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 12,
+    "balance": 0,
+    "other": 13,
+    "ps5": 0,
+    "topNew": [
+     "Improved the game's stability.",
+     "Fixed several issues that blocked quest progression.",
+     "Fixed an issue that blocked players from saving the game."
+    ]
+   },
+   "headline": "5 new things, 12 fixes and 13 other changes",
+   "keyChanges": [
+    "Improved the game's stability",
+    "Fixed several issues that blocked quest progression",
+    "Fixed an issue that blocked players from saving the game"
+   ],
+   "sourceIds": [
+    "dawnwalker-steam"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3751260/view/1843481262688496"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-09T09:22:04.000Z",
+      "verification": "official",
+      "sourceId": "dawnwalker-steam",
+      "checkedAt": "2026-12-25T12:46:49.805Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-09T09:22:04.000Z",
+      "verification": "assumed",
+      "sourceId": "dawnwalker-steam",
+      "checkedAt": "2026-12-25T12:46:49.805Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-09T09:22:04.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-10-26T19:53:23.528Z"
+  },
+  {
+   "id": "cyberpunk-2077@2.31",
+   "gameId": "cyberpunk-2077",
+   "displayName": "Patch 2.31",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-09-11T10:09:03.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "This update includes an AutoDrive upgrade and Photo Mode adjustments. It also addresses common issues encountered by players. For details, check the full list of changes below:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Vehicles",
+     "items": [
+      {
+       "text": "Updated AutoDrive. When driving to a selected point, the vehicle now drives smoothly, overtakes blocking vehicles and no longer stops at traffic lights. Free Roam mode has also been upgraded to follow traffic rules and navigate the city more reliably.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where Johnny always spawned in the passenger seat when using the Delamain Cab service.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where applying CrystalCoat to the Yaiba ARV-Q340 Semimaru caused its wheels to flash in different colors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Photo Mode",
+     "items": [
+      {
+       "text": "Most of the new poses introduced in Update 2.3 now work with any gender.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Disabled NPC collision, which will make it easier to position NPCs on top of other objects with collision (e.g. on car hoods).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where some of the poses didn't work for Royce.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Quests & Open World",
+     "items": [
+      {
+       "text": "Freedom - Fixed the journal entry that appears when the player chooses not to steal the Rayfield Caliburn \"Mordred.\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Motorbreath - Fixed an issue where, after V fails to pursue and stop Semimaru and receives a text from River saying he'll contact V soon, the follow-up message never arrives.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Motorbreath - Fixed an issue where the Yaiba Semimaru could flip over during the chase, preventing the player from entering it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Motorbreath - It's no longer possible to trigger the quest if River died during The Hunt.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Motorbreath - Players can now acquire the Yaiba ARV-Q340 Semimaru through AUTOFIXER even if they failed The Hunt, which normally unlocks the side quest where the vehicle is obtained.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Nitro (Youth Energy) - Fixed a game crash that could occur in certain circumstances after leaving the Yaiba showroom event.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Nitro (Youth Energy) - Fixed an issue where the proxy interface UI in the Yaiba showroom is cut off when the \"Larger HUD Elements\" setting is enabled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Miscellaneous",
+     "items": [
+      {
+       "text": "Fixed several localization and lipsync issues in various languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added a toggle to disable vignette. It can be found in Settings → Graphics → Basic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue on PC and Mac where Ray-Traced Reflections might not display correctly when enabled under certain conditions.",
+       "ps5ProOnly": false,
+       "platforms": [
+        "pc"
+       ],
+       "pcOnly": true,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several issues with displaying text messages from Delamain.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Various fixes for fluff vendors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "PC-specific",
+     "items": [
+      {
+       "text": "Fixed an issue where NVIDIA Reflex could be disabled while DLSS Frame Generation was enabled, causing the screen to turn pink.",
+       "ps5ProOnly": false,
+       "platforms": [
+        "pc"
+       ],
+       "pcOnly": true,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Path Tracing didn't activate properly in certain scenarios.",
+       "ps5ProOnly": false,
+       "platforms": [
+        "pc"
+       ],
+       "pcOnly": true,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Mac-specific",
+     "items": [
+      {
+       "text": "Fixed an issue where changing graphics presets on Mac set Screen Space Reflections to a higher setting compared to the equivalent presets on PC.",
+       "ps5ProOnly": false,
+       "platforms": [
+        "pc"
+       ],
+       "pcOnly": true,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing a permanent white screen when Frame Generation is enabled while entering the braindance in The Information.",
+       "ps5ProOnly": false,
+       "platforms": [
+        "pc"
+       ],
+       "pcOnly": true,
+       "category": "fixed"
+      },
+      {
+       "text": "Selecting \"Defaults\" in Video Settings no longer turns HDR Mode off.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where setting the MetalFX DRS Maximum Resolution above the value applied by the “For this Mac” preset could cause visual artifacts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the inverted behavior of the \"Mute Game in Background\" toggle in Settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed the outdated \"(Requires Game Restart)\" disclaimer from the mouseover description of the \"Disable Spatial Audio\" setting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue on the App Store version that caused the game to become stuck on the “Press Space to continue” breaching screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Various stability and performance optimizations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 14,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 14 fixes and 9 other changes",
+   "keyChanges": [
+    "Added a toggle to disable vignette. It can be found in Settings → Graphics → Basic",
+    "Fixed an issue where some of the poses didn't work for Royce",
+    "Fixed several issues with displaying text messages from Delamain"
+   ],
+   "sourceIds": [
+    "cyberpunk-2077-steam",
+    "pushsquare-patches"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1091500/view/1810503566412448"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-11T10:09:03.000Z",
+      "verification": "official",
+      "sourceId": "cyberpunk-2077-steam",
+      "checkedAt": "2026-12-25T12:46:47.061Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-11T10:30:00.000Z",
+      "verification": "reported",
+      "sourceId": "pushsquare-patches",
+      "checkedAt": "2026-11-06T10:14:04.668Z"
+     },
+     "bundles": [],
+     "verification": "reported",
+     "alert": {
+      "style": "standard",
+      "from": "2025-09-11T10:30:00.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-06T10:14:04.668Z"
+  },
+  {
+   "id": "bg3@35",
+   "gameId": "bg3",
+   "displayName": "Hotfix 35",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-20T13:24:05.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello folks,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’re dropping by to serve up a small hotfix today!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Focusing mainly on improving performance, this update should resolve some crashes on consoles and address certain issues on the Steam Deck. We’ve also gone ahead and bumped the default Upscaling Type from FSR 1 to FSR 2.2 on Steam Deck Native, which should result in sharper visuals overall.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope you’re all staying warm during sweater weather (or cool during sensible thin cardigan weather in the southern hemisphere).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Check out the hotfix notes below!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Crashes and Performance",
+     "items": [
+      {
+       "text": "Fixed a freeze on PS5 that could occur when pressing L2.",
+       "ps5ProOnly": false,
+       "platforms": [
+        "ps5"
+       ],
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash on Xbox on the host's end when a client leaves a multiplayer session.",
+       "ps5ProOnly": false,
+       "platforms": [
+        "xboxSeries"
+       ],
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash on Xbox on the client's end when suspending the game while loading into a multiplayer session.",
+       "ps5ProOnly": false,
+       "platforms": [
+        "xboxSeries"
+       ],
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash on Steam Deck Native Build and Mac that was sometimes caused when saving the game after crafting.",
+       "ps5ProOnly": false,
+       "platforms": [
+        "pc"
+       ],
+       "pcOnly": true,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a potential crash on Mac on the host's end during cross-play.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some potential crashes on Steam Deck during cross-play.",
+       "ps5ProOnly": false,
+       "platforms": [
+        "pc"
+       ],
+       "pcOnly": true,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Steam Deck",
+     "items": [
+      {
+       "text": "Bumped the default Upscaling Type from FSR 1 to FSR 2.2 to improve sharpness on Steam Deck Native.",
+       "ps5ProOnly": false,
+       "platforms": [
+        "pc"
+       ],
+       "pcOnly": true,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug causing external controllers to stop working on Steam Deck Native when you use the 'Switch to Desktop' or 'Return to Gaming Mode' functions.",
+       "ps5ProOnly": false,
+       "platforms": [
+        "pc"
+       ],
+       "pcOnly": true,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved loading times in some instances on the Steam Deck Native build.",
+       "ps5ProOnly": false,
+       "platforms": [
+        "pc"
+       ],
+       "pcOnly": true,
+       "category": "new"
+      },
+      {
+       "text": "Fixed a crash on startup when the EN locale is missing on Steam Deck.",
+       "ps5ProOnly": false,
+       "platforms": [
+        "pc"
+       ],
+       "pcOnly": true,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved VRAM consumption on Nvidia GPUs.",
+       "ps5ProOnly": false,
+       "platforms": [
+        "pc"
+       ],
+       "pcOnly": true,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 5,
+    "ps5": 1
+   },
+   "headline": "4 fixes and 5 other changes",
+   "keyChanges": [
+    "Fixed a freeze on PS5 that could occur when pressing L2",
+    "Fixed a crash on Xbox on the host's end when a client leaves a multiplayer session",
+    "Fixed a potential crash on Mac on the host's end during cross-play"
+   ],
+   "sourceIds": [
+    "bg3-steam"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1086940/view/1816849002010720"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-20T13:24:05.000Z",
+      "verification": "official",
+      "sourceId": "bg3-steam",
+      "checkedAt": "2026-12-25T12:46:45.711Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-20T13:24:05.000Z",
+      "verification": "official",
+      "sourceId": "bg3-steam",
+      "checkedAt": "2026-12-05T21:09:57.724Z"
+     },
+     "bundles": [],
+     "verification": "official",
+     "alert": {
+      "style": "standard",
+      "from": "2025-11-20T13:24:05.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-15T09:33:10.577Z"
+  },
+  {
+   "id": "elden-ring@1.16",
+   "gameId": "elden-ring",
+   "displayName": "Patch 1.16",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-10-17T07:40:57.000Z",
+   "notes": [
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue where temporary boosts to player stats would remain even after closing and restarting the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Several other bug fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Possible unstable performance fixes",
+     "items": [
+      {
+       "text": "In some PC versions, Ray Tracing may be unintentionally enabled and cause unstable performance. Please check the Ray Tracing setting in the \"System\" > \"Graphics \" > \"Ray Tracing Quality\" from the title screen or in-game menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "In the PC version, the message \"Inappropriate activity detected\" may appear without cheating. To fix this issue, please verify the integrity of the game's files before restarting the game.",
+       "ps5ProOnly": false,
+       "platforms": [
+        "pc"
+       ],
+       "pcOnly": true,
+       "category": "fixed"
+      },
+      {
+       "text": "In the PC version, unstable framerate may be caused by third party applications that control mouse behavior. Deactivating these third party applications may improve performance.",
+       "ps5ProOnly": false,
+       "platforms": [
+        "pc"
+       ],
+       "pcOnly": true,
+       "category": "fixed"
+      },
+      {
+       "text": "The version number of this update shown at the lower right corner of the Title Screen will be as follows:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "App Ver. 1.16",
+     "items": [
+      {
+       "text": "Regulation Ver. 1.16",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Online play requires the player to apply this update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Further updates will be distributed in the future for you to continue to enjoy ELDEN RING more comfortably.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "4 fixes and 3 other changes",
+   "keyChanges": [
+    "Several other bug fixes",
+    "Fixed an issue where temporary boosts to player stats would remain even after closing and restarting the game",
+    "Online play requires the player to apply this update"
+   ],
+   "sourceIds": [
+    "elden-ring-steam"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1245620/view/6212244583175036162"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-17T07:40:57.000Z",
+      "verification": "official",
+      "sourceId": "elden-ring-steam",
+      "checkedAt": "2026-12-25T12:46:54.483Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-17T07:40:57.000Z",
+      "verification": "assumed",
+      "sourceId": "elden-ring-steam",
+      "checkedAt": "2026-12-25T12:46:54.483Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-10-17T07:40:57.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-10-26T19:53:26.321Z"
+  },
+  {
+   "id": "subnautica-9254@major-2015-09-10",
+   "gameId": "subnautica-9254",
+   "displayName": "Seamoth Update Released!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2015-09-10T14:55:23.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "A brand-spanking new Subnautica update has been released: Seamoth! It is available right now on Steam, and will automatically download to your Steam Library if you have Subnautica installed. The best place to see what’s inside is the Seamoth Update page, where you find all sorts of juicy details! Hint: Torpedoes, electromagnetic pulses, armour plating…",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The Seamoth Update brings gobs of love to the Seamoth Submersible. Almost everything in the update is centered around making the Seamoth more useful, interesting, and fun to play with. At the heart of all the goodness is the Seamoth upgrade panel, which may be found on the port side of the hull.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This panel facilitates the installation of various new upgrades. For example, Vortex Torpedoes. The Seamoth may now be configured with up to four torpedo tubes, each of which can hold four torpedoes. The ordinance is non-lethal, and designed to trap a dangerous life-form in a vortex of swirling water long enough for our intrepid protagonist to escape, pass, or do whatever needs to be done in the area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Vortex Torpedoes are effective against lone or closely clustered lifeforms. They’re not much use if your Seamoth is surrounded by predators. Enter the electromagnetic perimeter defense module. Activating this module sends a non-lethal burst of electromagnetic radiation into the surrounding water, scaring off all but the largest ocean predators. Be cautious though, every activation drains the Seamoth battery to a significant degree.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "These defensive capabilities will come in handy when exploring deep-ocean cave systems. Finding such cave systems just got a whole lot easier, thanks to the Seamoth Sonar module. This module sends out a sonic pulse, and displays the returned echo as a three dimensional mesh on the Seamoth head-up-display.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Seamoth is good for getting a diver from place to place. It can now move a diver’s stuff from place to place too! Storage modules may be installed to facilitate the carriage of supplies, equipment, and material.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Also available are hull re-reinforcement, battery expansion, solar array, and armour plating modules. All these modules allow the Seamoth to be configured for a wide variety of different missions. Going cave exploring? Pack food in a storage compartment, sonar, electromagnetic defense, and an extended battery. Searching for resources in an area with lots of hostile creatures? Load torpedoes, and fit empty storage compartments to carry the loot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It gets better. Seamoths can now be customised using the new Upgrade Console. Install the console in a Moon Pool attachment point, and then use it to modify your Seamoth colour scheme and name.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A fancy, upgraded Seamoth will be a very useful companion for exploring the newly re-worked ‘Jellyshroom’ cave system. This striking network of caverns is teeming with life and exudes eeriness.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There’s so much more to the Seamoth Update than is contained in this post. Check out the Seamoth Update Site to see more goodies like birds, mountain ranges, and some really creepy new caves.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To receive a newsletter when the next Subnautica update is released, sign up to the development mailing list. Keep tabs on what the development team is up to by visiting the production tracker. See every little change we’ve made to Subnautica by visiting the checkin and changes list. Most of the development team is on Twitter, and we are always happy to chat. Find our @handles on the Subnautica dev-team list.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hugh",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "11 changes",
+   "keyChanges": [
+    "The Seamoth is good for getting a diver from place to place. It can now move a diver’s stuff from place to place too! Storage modules may…",
+    "It gets better. Seamoths can now be customised using the new Upgrade Console. Install the console in a Moon Pool attachment point, and then…",
+    "A fancy, upgraded Seamoth will be a very useful companion for exploring the newly re-worked ‘Jellyshroom’ cave system. This striking…"
+   ],
+   "sourceIds": [
+    "steam-264710"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/264710/view/405677533508080906"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2015-09-10T14:55:23.000Z",
+      "verification": "official",
+      "sourceId": "steam-264710",
+      "checkedAt": "2026-12-25T13:00:18.596Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T16:28:17.549Z"
+  }
+ ]
+}
