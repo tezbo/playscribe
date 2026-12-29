@@ -51,4 +51,14 @@ import Foundation
         #expect(cover.contains("if OuterCoverBuild.enabled, OuterCoverScope.scannerKinds"), "the scan-time cover")
         #expect(settings.contains("outerAvail.seen && OuterCoverBuild.enabled"), "the Outer display row")
     }
+
+    /// t-081: Video lab, Haptics check and Team alerts share `showsTeamAlerts`, Crash the app has `showsCrashTest`.
+    @Test func theOutsideBuildShowsNoTeamOnlySection() {
+        OuterCoverBuild.override = false
+        defer { OuterCoverBuild.override = nil }
+        #expect(!BuildChannel.showsTeamAlerts)
+        #expect(!BuildChannel.showsCrashTest)
+        OuterCoverBuild.override = true
+        #expect(BuildChannel.isOutside == false)
+    }
 }
