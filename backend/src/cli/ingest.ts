@@ -18,14 +18,14 @@ import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs
 import { join } from 'node:path'
 import { checkedFile, claimsCheck } from '../checked.ts'
 import { Igdb } from '../ingest/igdb.ts'
-import { runIngest, seedGames } from '../ingest/pipeline.ts'
+import { publicSummary, runIngest, seedGames } from '../ingest/pipeline.ts'
 import { checkOneGame } from '../ingest/checkOne.ts'
 import { deriveAutoRegistry, seedAutoGames } from '../ingest/autoRegistry.ts'
 import { fetchPlus, plusGamesToRegister, plusMissingCovers, plusNamesWithoutIgdbId, plusTitleKey, resolvePlusCovers } from '../plusAuto.ts'
 import { loadPlus } from '../plus.ts'
 import { Apns } from '../push/apns.ts'
 import { pushNewPs5, queueNewPs5 } from '../push/notify.ts'
-import { alertLags, lagStats, lagStatsSummary, lagSummary, recordLags } from '../alertLag.ts'
+import { alertLags, lagStats, lagStatsSummary, publicLagStats, lagSummary, recordLags } from '../alertLag.ts'
 
 const args = process.argv.slice(2)
 const exportDir = args.includes('--export') ? args[args.indexOf('--export') + 1] : undefined
@@ -50,7 +50,7 @@ if (args.includes('--igdb') && !(igdbArg > 0)) throw new Error('--igdb needs an 
 const checked = igdbArg ? await checkOneGame(deps, igdbArg) : null
 if (checked) console.log('source check:', JSON.stringify(checked))
 const summary = igdbArg ? { polled: [], errors: [], skipped: [] } as unknown as Awaited<ReturnType<typeof runIngest>> : await runIngest(deps, { force: args.includes('--force') || !!until, until, hot: args.includes('--hot'), noNewReleases: args.includes('--repair-only'), games: args.includes('--games') ? args[args.indexOf('--games') + 1]!.split(',').filter(Boolean) : undefined, autoSlice, autoBudgetMs: Number(process.env.AUTO_BUDGET_MS ?? 9 * 60_000) })
-console.log(JSON.stringify(summary, null, 2))
+console.log(JSON.stringify(publicSummary(summary), null, 2))
 if (!args.includes('--hot') && !igdbArg) await fetchPlus(db, fetch, console.log)
 // Hot runs too: the feed check fails on a lineup game with no cover, and the answers are cached, so this costs nothing once they are known.
 if (!igdbArg) {
@@ -83,14 +83,14 @@ else if (process.env.PUSH_QUEUE) {
   writeFileSync(process.env.PUSH_QUEUE, JSON.stringify(q.jobs), { mode: 0o600 })
   console.log(`push queued for after Publish: ${q.jobs.length} releases`)
 } else alerts = await pushNewPs5(db, apns, { maxAgeHours: config.pushMaxAgeHours })
-if (alerts.length) console.log('alerts:', JSON.stringify(alerts))
+if (alerts.length) console.log('alerts:', JSON.stringify(alerts.map((a) => ({ releaseId: a.releaseId, ...(a.skipped ? { skipped: a.skipped } : {}) }))))
 // core-ps5-alert-lag: the hours from each newly claimed PS5 update going live to its notes reaching the feed (this run).
 const lags = alertLags(db, alerts.filter((a) => a.skipped !== 'notLive').map((a) => a.releaseId))
-for (const l of lags) console.log(`alert lag: ${l.releaseId} ${l.hours.toFixed(1)} h${l.library ? ' (library)' : ''}`)
-const lagMd = lagSummary(lags, config.pushMaxAgeHours)
-// s-notes-alert-lag-headline: keep each update's notes lag, and report the rolling median, p90 and worst 5 (library, top 300, all).
+for (const l of lags) console.log(`alert lag: ${l.releaseId} ${l.hours.toFixed(1)} h`)
+const lagMd = lagSummary(lags, config.pushMaxAgeHours, true)
+// s-notes-alert-lag-headline: keep each update's notes lag, and report the rolling median, p90 and worst 5 (top 300, all). Files, log and summary are public: overall figures only (t-081).
 recordLags(db, lags, config.pushMaxAgeHours)
-const lagWeek = lagStats(db, 7)
+const lagWeek = publicLagStats(lagStats(db, 7))
 console.log('notes lag (7 days):', JSON.stringify(lagWeek))
 if (exportDir && existsSync(join(exportDir, 'state'))) writeFileSync(join(exportDir, 'state', 'notes-lag.json'), JSON.stringify({ updatedAt: new Date().toISOString(), days: 7, groups: lagWeek }, null, 2))
 apns?.close()
