@@ -157,6 +157,11 @@ nonisolated struct ComebackSummary: Hashable {
     /// The page's reason line under the stage. A bug break whose updates list no fixes says so (Iris), in the singular for one update.
     func reasonLine(_ base: String?, lead: ComebackLead) -> String? {
         guard let base else { return nil }
+        // mf-04: a break for being stuck says plainly when no update lists a balance change, as a bug break does for fixes.
+        if lead == .balance, balanceCount == 0, !updates.isEmpty {
+            if unsortedCount > 0 { return base + " The notes aren’t sorted, so a balance change may be among them." }
+            return base + (updates.count == 1 ? " This update lists no balance changes." : " These updates list no balance changes.")
+        }
         guard lead == .fixes else { return base }
         let n = { (c: Int) in "\(c) \(c == 1 ? "change" : "changes")" }
         if fixedCount == 0 {
@@ -227,7 +232,9 @@ nonisolated struct ComebackSummary: Hashable {
                     guard seen.insert(k).inserted else { continue }
                     let line = ComebackLine(text: text, releaseID: r.id,
                                             caption: Self.caption(r, now: now))
-                    switch c { case "new": newLines.append(line); case "balance": balanceLines.append(line); default: fixLines.append(line) }
+                    // mf-04 (Leah and Aiko, c689dd1a): only a line the feed typed "fixed" is quoted as a fix. A line typed "other" (the section title
+                    // says nothing) is counted in the unsorted caveat and never offered as an example fix.
+                    switch c { case "new": newLines.append(line); case "balance": balanceLines.append(line); case "fixed": fixLines.append(line); default: break }
                 }
             }
             if lines == 0 { withoutNotes += 1 }
