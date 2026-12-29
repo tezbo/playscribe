@@ -2001,6 +2001,23 @@ offercard|offercard-*) # Quinn (#1162, issue #1161): the alerts card AFTER THE T
     snap offercard "$v-card"; echo "$ui" | grep -E 'foldAudit|Know when|Turn on alerts|Not now' | cut -c1-170 | sed "s/^/offercard $v: /"
     [ "$ok" = yes ] && echo "offercard $v: VALID, card on screen after $k steps" || echo "offercard $v: VOID, both buttons never on screen together"
   done ;;
+tourreal) # Quinn (Nadia, #1143 with #1144): the REAL first run with no -qaRoute (QA launches hold the Book prompt back on the first-update path). Fresh install, Closed std: welcome, pick one game, Add, the tip, Got it, the alerts offer, Not now, then the Book prompt about 1 s later.
+  app=$(xcrun simctl get_app_container "$UDID" $B app); rm -rf /tmp/tourreal; mkdir -p /tmp/tourreal; cp -R "$app" /tmp/tourreal/App.app
+  xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; xcrun simctl uninstall "$UDID" $B; xcrun simctl install "$UDID" /tmp/tourreal/App.app || { echo "tourreal: REINSTALL FAILED"; continue; }
+  trtap() { # $1 = egrep on the outline line; taps its centre, waiting up to 30 s for it
+    local k ln fr x y w h; for k in $(seq 1 15); do ln=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1); [ -n "$ln" ] && break; sleep 2; done
+    echo "tourreal tap $1: ${ln:-NOT LISTED}"; [ -n "$ln" ] || return 1
+    fr=$(echo "$ln" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  '); read -r x y w h <<<"$fr"
+    sim-use tap -x "$(python3 -c "print(int($x+$w/2))")" -y "$(python3 -c "print(int($y+$h/2))")" --device "$UDID" >/dev/null 2>&1; }
+  trout() { sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading|StaticText' | cut -c1-150 | head -40 | sed "s/^/tourreal $1: /"; }
+  launch -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; snap tourreal 0-welcome
+  trtap '"Take the tour"' || { trout welcome; continue; }; sleep 5
+  trtap '#tourPick-dawnwalker' || trtap '#tourPick-[a-z0-9]' || { trout pick; snap tourreal 1-pick; continue; }
+  sleep 2; snap tourreal 1-picked; trtap '#tourPickAdd' || { trout pick; continue; }
+  for k in $(seq 1 15); do sim-use ui --device "$UDID" 2>/dev/null | grep -q '#tourTipGotIt' && break; sleep 2; done
+  snap tourreal 2-tip; trout tip; sleep 6
+  trtap '#tourTipGotIt' || continue; sleep 4; snap tourreal 3-offer; trout offer
+  trtap '#tourAlertsNotNow' || continue; echo "tourreal: Not now tapped $(date -u +%H:%M:%SZ)"; sleep 3; snap tourreal 4-after-not-now-3s; trout after; sleep 25; snap tourreal 5-later ;;
 tourprompt|tourprompt-first) # Quinn (Iris hold 8201180901, #1143): Closed std, the alerts offer left up for more than 60 s, then Not now, then a still about 3 s later: the Book prompt must show on its own (it hides itself after 20 s).
   launch -qaRoute tour/deadend/200611/done -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 8
   ln=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#outerNoticeNotNow' | head -1); echo "tourprompt notice Not now: ${ln:-NONE}"
