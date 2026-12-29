@@ -47,16 +47,16 @@ export const syncDevices = (db: DB, devices: RelayDevice[]) => {
   return { devices: devicesIn, hourly, follows, unknownFollows: unknown }
 }
 
-/** Removes every device and follow, then rewrites the file so no deleted page keeps a token. */
+/** Removes every device and follow (and the push log, which names device ids), then rewrites the file so no deleted page keeps a token. */
 export const scrubDevices = (db: DB) => {
   db.exec('PRAGMA secure_delete = ON')
-  db.exec('DELETE FROM follows; DELETE FROM devices; DELETE FROM dead_tokens')
+  db.exec('DELETE FROM follows; DELETE FROM devices; DELETE FROM dead_tokens; DELETE FROM push_log')
   db.exec('PRAGMA wal_checkpoint(TRUNCATE)')
   db.exec('VACUUM')
 }
 
 /** The number of device and dead-token rows left: the publish step refuses to go on when it is not zero. */
-export const deviceRows = (db: DB) => Number((db.prepare('SELECT (SELECT COUNT(*) FROM devices) + (SELECT COUNT(*) FROM dead_tokens) AS n').get() as { n: number }).n)
+export const deviceRows = (db: DB) => Number((db.prepare('SELECT (SELECT COUNT(*) FROM devices) + (SELECT COUNT(*) FROM dead_tokens) + (SELECT COUNT(*) FROM push_log) AS n').get() as { n: number }).n)
 
 export interface DeadReport { id: string; tokenSha: string }
 /** The dead tokens noted this run, as the relay's POST /admin/devices/dead takes them. */

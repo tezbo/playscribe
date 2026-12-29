@@ -125,3 +125,13 @@ test('relay dead tokens: a dead push is noted by token hash (never the token), r
   const bytes = readFileSync(path)
   for (const rep of reports) assert.ok(!bytes.includes(rep.tokenSha), 'no token hash survives the scrub')
 })
+
+test('s-081-delete-my-data: the push log names device ids, so scrubDevices empties it and deviceRows counts it', async () => {
+  const { openDb } = await import('../src/db.ts')
+  const db = openDb(':memory:')
+  db.prepare('INSERT INTO push_log (release_id, device_id, status, reason, sent_at) VALUES (?, ?, ?, ?, ?)').run('g@1', 'dev-1', 200, null, '2026-12-01T00:00:00Z')
+  assert.equal(deviceRows(db), 1)
+  scrubDevices(db)
+  assert.equal(deviceRows(db), 0)
+  assert.equal((db.prepare('SELECT COUNT(*) AS n FROM push_log').get() as { n: number }).n, 0)
+})
