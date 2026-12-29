@@ -13,8 +13,8 @@ test('mf-01: an official "out now" expansion headline is a launch, named without
 test('mf-01: a named add-on headed by the game name counts without a content word (Silksong, Sea of Sorrow)', () => {
   const l = contentLaunchesOf('silksong', 'Hollow Knight: Silksong', [off('Hollow Knight: Silksong - Sea of Sorrow, Available Now!', '2026-12-11')], T)
   assert.equal(l.length, 1)
-  assert.equal(l[0].name, 'Sea of Sorrow')
-  assert.equal(l[0].id, 'silksong@2026-12-11')
+  assert.equal(l[0]!.name, 'Sea of Sorrow')
+  assert.equal(l[0]!.id, 'silksong@2026-12-11')
 })
 
 test('mf-01: announcements, pre-orders, sales, patches and press headlines are not launches', () => {
