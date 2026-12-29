@@ -1763,6 +1763,30 @@ tourdead|tourdead-*) # Quinn (Max, #1143 mf-02): tour dead end, Dome Keeper (igd
       fi
     done
   done ;;
+swipeprobe|swipeprobe-*) # Quinn diagnostic (#1158): which sim-use swipe start pops the pushed game page? swipeprobe-<openp|open|book|tabletop>; default openp. For each start x: fresh launch demo, fold, push Control from the Library, swipe from x,y to ~85% of the width over 0.8 s, then print whether the Library tile is back (popped) or the page title is still there.
+  vs="openp"; case "$s" in swipeprobe-*) vs="${s#swipeprobe-}";; esac
+  for v in $vs; do
+    W=951; case "$v" in tabletop|openp) W=669 ;; esac
+    y=300; case "$v" in tabletop|openp) y=700 ;; esac
+    lim=640; case "$v" in tabletop|openp) lim=930;; esac
+    for x in 0 2 6 12 20; do
+      launch -qaRoute demo -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 8
+      case "$v" in openp) fold 180 portrait || { echo "swipeprobe $v: FOLD FAILED"; continue 2; }; sleep 12 ;; open) fold 180 landscape-left || { echo "swipeprobe $v: FOLD FAILED"; continue 2; }; sleep 12 ;; book) fold 120 landscape-left || { echo "swipeprobe $v: FOLD FAILED"; continue 2; }; sleep 12 ;; tabletop) fold 90 portrait || { echo "swipeprobe $v: FOLD FAILED"; continue 2; }; sleep 14 ;; esac
+      for k in 1 2 3 4 5; do
+        e=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#tile-control-resonant' | head -1)
+        ex=$(echo "$e" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $1+$3/2}'); ey=$(echo "$e" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $2+$4/2}')
+        if [ -n "$ex" ] && [ "$ey" -gt 60 ] && [ "$ey" -lt "$lim" ]; then sim-use tap -x $ex -y $ey --device "$UDID" >/dev/null 2>&1; break; fi
+        case "$v" in tabletop|openp) sim-use swipe --from 300,900 --to 300,600 --duration 0.5 --device "$UDID" >/dev/null 2>&1;; *) sim-use swipe --from 300,560 --to 300,200 --duration 0.5 --device "$UDID" >/dev/null 2>&1;; esac
+      done
+      sleep 8
+      pre=$(sim-use ui --device "$UDID" 2>/dev/null | grep -c 'CONTROL Resonant')
+      snap swipeprobe "$v-x$x-0-before"
+      sim-use swipe --from $x,$y --to $((W*85/100)),$y --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 4
+      tile=$(sim-use ui --device "$UDID" 2>/dev/null | grep -c '#tile-control-resonant'); rel=$(sim-use ui --device "$UDID" 2>/dev/null | grep -c 'CONTROL Resonant')
+      snap swipeprobe "$v-x$x-1-after"
+      echo "swipeprobe $v from x=$x y=$y: page lines before=$pre; after: tile-control-resonant lines=$tile, page lines=$rel (tile>0 and page=0 means popped)"
+    done
+  done ;;
 swipeback|swipeback-*) # Quinn (Theo, #1158 bug-261): swipe back from Control's game page, frames DURING the swipe. swipeback-<std|ax5>-<open|book|tabletop>; default std-open ax5-open. Parts: cancel (short drag, released early), slow (8 s edge drag, burst of stills while it moves), flick (0.15 s). A burst of screenshots runs while sim-use swipe runs in the background (its own overhead is seconds), frames are numbered in time order.
   vs="std-open ax5-open"; case "$s" in swipeback-*) vs="${s#swipeback-}";; esac
   for v in $vs; do
