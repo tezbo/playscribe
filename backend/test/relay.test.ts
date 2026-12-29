@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { openDb } from '../src/db.ts'
 import { seedGames, trackedGames } from '../src/ingest/pipeline.ts'
-import { deadTokens, deviceRows, reportDead, scrubDevices, syncDevices, type RelayDevice } from '../src/push/relay.ts'
+import { deadTokens, deviceRows, pushLogRows, reportDead, scrubDevices, syncDevices, type RelayDevice } from '../src/push/relay.ts'
 import { createHash } from 'node:crypto'
 import { confirmPlatform } from '../src/confirm.ts'
 import { runIngest } from '../src/ingest/pipeline.ts'
@@ -130,8 +130,7 @@ test('s-081-delete-my-data: the push log names device ids, so scrubDevices empti
   const { openDb } = await import('../src/db.ts')
   const db = openDb(':memory:')
   db.prepare('INSERT INTO push_log (release_id, device_id, status, reason, sent_at) VALUES (?, ?, ?, ?, ?)').run('g@1', 'dev-1', 200, null, '2026-12-01T00:00:00Z')
-  assert.equal(deviceRows(db), 1)
+  assert.equal(pushLogRows(db), 1)
   scrubDevices(db)
-  assert.equal(deviceRows(db), 0)
-  assert.equal((db.prepare('SELECT COUNT(*) AS n FROM push_log').get() as { n: number }).n, 0)
+  assert.equal(pushLogRows(db), 0)
 })

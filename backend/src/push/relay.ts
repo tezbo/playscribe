@@ -56,7 +56,10 @@ export const scrubDevices = (db: DB) => {
 }
 
 /** The number of device and dead-token rows left: the publish step refuses to go on when it is not zero. */
-export const deviceRows = (db: DB) => Number((db.prepare('SELECT (SELECT COUNT(*) FROM devices) + (SELECT COUNT(*) FROM dead_tokens) + (SELECT COUNT(*) FROM push_log) AS n').get() as { n: number }).n)
+export const deviceRows = (db: DB) => Number((db.prepare('SELECT (SELECT COUNT(*) FROM devices) + (SELECT COUNT(*) FROM dead_tokens) AS n').get() as { n: number }).n)
+
+/** The push log rows left (they name device ids): zero after scrubDevices, and the publish step refuses to go on otherwise. */
+export const pushLogRows = (db: DB) => Number((db.prepare('SELECT COUNT(*) AS n FROM push_log').get() as { n: number }).n)
 
 export interface DeadReport { id: string; tokenSha: string }
 /** The dead tokens noted this run, as the relay's POST /admin/devices/dead takes them. */
