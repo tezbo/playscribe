@@ -60,10 +60,10 @@ jobs:
           if [ "$POSE" != closed ]; then
             brew install lycorp-jp/tap/sim-use ffmpeg > sim-use.log 2>&1 || { tail -20 sim-use.log; exit 1; }
             for try in 1 2 3; do sim-use ios fold open --device "$UDID" && break; sleep 10; done
-            sleep 5; sim-use ios rotate landscape-left --device "$UDID"; sleep 5
+            sleep 5; sim-use ios rotate $([ "$POSE" = tabletop ] && echo portrait || echo landscape-left) --device "$UDID"; sleep 5
             xcrun devicectl device info displays --device "$UDID" 2>&1 | grep -E 'LCD|active|currentOrientation' | tee displays.txt
             disp=LCD-1
-            [ "$POSE" = book ] && export TEST_RUNNER_SWIPE_POSE=book
+            case "$POSE" in (book|tabletop) export TEST_RUNNER_SWIPE_POSE=$POSE;; esac
           else brew install ffmpeg > /dev/null 2>&1 || true; fi
           xcrun simctl io "$UDID" recordVideo --display=$disp --force swipe.mov > rec.log 2>&1 &
           sleep 3
@@ -76,7 +76,7 @@ jobs:
             grep -E 'error:|Test Case .* (passed|failed)|Executed|\*\* TEST' "one-$i.log" | tail -8 | tee -a "$GITHUB_STEP_SUMMARY"
           done
           pkill -INT -f recordVideo || true; sleep 4
-          c=$(xcrun simctl get_app_container "$UDID" co.codeconnectors.playscribe data 2>/dev/null) && cp "$c/Documents/qa-swipe.txt" . 2>/dev/null
+          c=$(xcrun simctl get_app_container "$UDID" co.codeconnectors.playscribe data 2>/dev/null) && cp "$c/Documents/qa-swipe.txt" . 2>/dev/null; cp "$c/Documents/qa-shelf.txt" . 2>/dev/null; cat qa-shelf.txt 2>/dev/null | tee -a "$GITHUB_STEP_SUMMARY"
           echo "### trace: $(wc -l < qa-swipe.txt 2>/dev/null || echo 0) lines; distinct left-page widths:" | tee -a "$GITHUB_STEP_SUMMARY"
           awk '{print $3}' qa-swipe.txt 2>/dev/null | sort | uniq -c | tee -a "$GITHUB_STEP_SUMMARY"
           grep EVIDENCE one-*.log | tee -a "$GITHUB_STEP_SUMMARY" || true
@@ -91,6 +91,7 @@ jobs:
             one-*.log
             build.log
             qa-swipe.txt
+            qa-shelf.txt
             swipe.mov
             frames/
             displays.txt

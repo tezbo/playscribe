@@ -10,7 +10,7 @@ final class SwipeBackEvidenceTests: XCTestCase {
         let ax5 = ProcessInfo.processInfo.environment["SWIPE_AX5"] == "1"
         let pose = ProcessInfo.processInfo.environment["SWIPE_POSE"] ?? ""
         let app = XCUIApplication()
-        app.launchArguments = ["-qaRoute", "demo", "-qaSwipeTrace", "YES"]
+        app.launchArguments = ["-qaRoute", "demo", "-qaSwipeTrace", "YES", "-qaShelfTrace", "YES"]
             + (pose.isEmpty ? [] : ["-qaPose", pose])
             + (ax5 ? ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"] : [])
         app.launch()
