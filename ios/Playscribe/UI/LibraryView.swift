@@ -1592,7 +1592,12 @@ struct TileCaption: View {
             Text(text).lineLimit(1).fixedSize(horizontal: true, vertical: true)
             wrapSafe(text, lines: 4)
             VStack(alignment: .leading, spacing: 0) {
-                ForEach(Array(words.enumerated()), id: \.offset) { Text($0.element).lineLimit(1).minimumScaleFactor(0.7) }
+                // ViewThatFits judges a candidate by its ideal width, and a scaled Text's ideal width is its unscaled one, so without
+                // idealWidth 0 this candidate never "fit" and the plain wrap below split "Updated" as "Update / d" (Quinn, #1145, AX5).
+                ForEach(Array(words.enumerated()), id: \.offset) {
+                    Text($0.element).lineLimit(1).minimumScaleFactor(0.7)
+                        .frame(minWidth: 0, idealWidth: 0, maxWidth: .infinity, alignment: .leading)
+                }
             }
             Text(text).fixedSize(horizontal: false, vertical: true)
         }
