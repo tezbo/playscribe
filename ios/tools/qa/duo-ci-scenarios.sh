@@ -1769,7 +1769,8 @@ swipeprobe|swipeprobe-*) # Quinn diagnostic (#1158): which sim-use swipe start p
     W=951; case "$v" in tabletop|openp) W=669 ;; esac
     y=300; case "$v" in tabletop|openp) y=700 ;; esac
     lim=640; case "$v" in tabletop|openp) lim=930;; esac
-    for x in 0 2 6 12 20; do
+    for xd in 0:0.8 5:0.8 5:3 12:3 0:3; do
+      x=${xd%%:*}; dur=${xd##*:}
       launch -qaRoute demo -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 8
       case "$v" in openp) fold 180 portrait || { echo "swipeprobe $v: FOLD FAILED"; continue 2; }; sleep 12 ;; open) fold 180 landscape-left || { echo "swipeprobe $v: FOLD FAILED"; continue 2; }; sleep 12 ;; book) fold 120 landscape-left || { echo "swipeprobe $v: FOLD FAILED"; continue 2; }; sleep 12 ;; tabletop) fold 90 portrait || { echo "swipeprobe $v: FOLD FAILED"; continue 2; }; sleep 14 ;; esac
       for k in 1 2 3 4 5; do
@@ -1780,11 +1781,11 @@ swipeprobe|swipeprobe-*) # Quinn diagnostic (#1158): which sim-use swipe start p
       done
       sleep 8
       pre=$(sim-use ui --device "$UDID" 2>/dev/null | grep -c 'CONTROL Resonant')
-      snap swipeprobe "$v-x$x-0-before"
-      sim-use swipe --from $x,$y --to $((W*85/100)),$y --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 4
+      snap swipeprobe "$v-x$x-d$dur-0-before"
+      sim-use swipe --from $x,$y --to $((W*85/100)),$y --duration $dur --device "$UDID" >/dev/null 2>&1; sleep 4
       tile=$(sim-use ui --device "$UDID" 2>/dev/null | grep -c '#tile-control-resonant'); rel=$(sim-use ui --device "$UDID" 2>/dev/null | grep -c 'CONTROL Resonant')
-      snap swipeprobe "$v-x$x-1-after"
-      echo "swipeprobe $v from x=$x y=$y: page lines before=$pre; after: tile-control-resonant lines=$tile, page lines=$rel (tile>0 and page=0 means popped)"
+      snap swipeprobe "$v-x$x-d$dur-1-after"
+      echo "swipeprobe $v from x=$x y=$y dur=$dur: page lines before=$pre; after: tile-control-resonant lines=$tile, page lines=$rel (tile>0 and page=0 means popped)"
     done
   done ;;
 swipeback|swipeback-*) # Quinn (Theo, #1158 bug-261): swipe back from Control's game page, frames DURING the swipe. swipeback-<std|ax5>-<open|book|tabletop>; default std-open ax5-open. Parts: cancel (short drag, released early), slow (8 s edge drag, burst of stills while it moves), flick (0.15 s). A burst of screenshots runs while sim-use swipe runs in the background (its own overhead is seconds), frames are numbered in time order.
