@@ -115,7 +115,7 @@ const writeGame = (db: DB, root: string, g: ReturnType<typeof gameFromRow>, auto
   const noSource = hasNoReadablePatchSource(g.id, releases.length) || unsourcedAuto
   // News headlines are kept for hand-registered games and for popular-list games (bug-195: 208 of the top 300 had no News section); thousands of other news files would swell the feed branch.
   if (!autoIds.has(g.id) || isPopular(g.igdbId) || isPlusLineup(db, g.igdbId)) {
-    const items = rankNews(newsOf(db, g.id, 40)).slice(0, 20)
+    const items = rankNews(newsOf(db, g.id, 40), 3, g.name).slice(0, 20)
     // newestAt: the date of the newest story in `items` (ranking can put real news above a newer deal, so items[0] is not always it), so the app can say how long the game has been quiet. Absent when there are no stories.
     const newestAt = items.reduce((m, n) => (n.date > m ? n.date : m), '')
     const series = seriesOf?.(g.id)
