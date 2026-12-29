@@ -630,7 +630,7 @@ export const stripListMark = (text: string) => text.replace(/^(?:[\s\u00b7\u2022
  * lines go under it, until the next such label. A label with nothing under it is dropped. Only these labels, so a table cell ("Price",
  * "Base Stats") or a one-word change is never taken for a heading. New posts are grouped as they are read; this repairs the stored ones.
  */
-const HEADING_LABEL = /^(?:general|miscellaneous|misc|others?|stability|performance|stability (?:&|and) performance|performance (?:&|and) stability|bug ?fix(?:es)?|fixed bugs|fixes|fixes (?:&|and) improvements|improvements|gameplay|ui|user interface|interface|audio|sound|graphics|visuals|localization|localisation|content|controls|multiplayer|balance|balancing|accessibility|quests|combat|new features|new content|new|known issues?|technical|optimization|optimisation|miscellaneous fixes|general fixes|other changes|other fixes)$/i
+const HEADING_LABEL = /^(?:general|miscellaneous|misc|others?|stability|performance|stability (?:&|and) performance|performance (?:&|and) stability|bug ?fix(?:es)?|fixed bugs|fixes|fixes (?:&|and) improvements|improvements|gameplay|ui|user interface|interface|audio|sound|graphics|visuals|localization|localisation|content|controls|multiplayer|balance|balancing|accessibility|quests|combat|new features|new content|technical|optimization|optimisation|miscellaneous fixes|general fixes|other changes|other fixes)$/i
 export const regroupBareHeadings = <T extends { title: string; items: NoteItem[] }>(sections: T[]): T[] => {
   const label = (i: NoteItem) => HEADING_LABEL.test(i.text.trim().replace(/[:.]+$/, ''))
   if (!sections.some((s) => s.items.some((i, k) => label(i) && !i.text.includes(' - ') && k < s.items.length))) return sections

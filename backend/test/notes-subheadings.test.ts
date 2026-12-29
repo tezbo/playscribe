@@ -120,3 +120,17 @@ test('notes stored with their headings as items are regrouped on read: labels fr
   assert.deepEqual(out.map((s) => [s.title, s.items.map((i) => i.text)]), [['Stability', ['Reduced memory crashes.']], ['Misc', ['Price', '10']]])
   assert.equal(regroupBareHeadings([{ title: 'Changes', items: ['Price', 'Base Stats'].map(it) }])[0]!.items.length, 2)
 })
+
+test('"New" alone is a table cell or a one-word change, never a heading (Trails in the Sky 1.07 terminology table)', () => {
+  const it = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const out = regroupBareHeadings([{ title: 'Adjusted English Terminology', items: ['Old', 'New', 'Hollow', 'New'].map(it) }])
+  assert.equal(out.length, 1)
+  assert.equal(out[0]!.items.length, 4)
+})
+
+test('"Known Issues" is not a heading label: a section of that name would publish its lines as followed known issues (issues.ts)', () => {
+  const it = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const out = regroupBareHeadings([{ title: 'Changes', items: ['Stability', 'Fixed a crash.', 'Known Issues', 'Rare freeze on load.'].map(it) }])
+  assert.deepEqual(out.map((s) => s.title), ['Stability'])
+  assert.equal(out[0]!.items.length, 3)
+})
