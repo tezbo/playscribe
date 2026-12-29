@@ -1763,6 +1763,31 @@ tourdead|tourdead-*) # Quinn (Max, #1143 mf-02): tour dead end, Dome Keeper (igd
       fi
     done
   done ;;
+tourfirst|tourfirst-*) # Quinn (Max, #1144 mf-05): tour/first/dawnwalker, alerts offer pinned. tourfirst-<std|ax3|ax5>-<closed|landscape|book|tabletop>; default six: std-closed ax5-closed std-landscape ax5-book ax3-tabletop ax5-tabletop. Stills before and after Not now; outline of the first screen.
+  vs="std-closed ax5-closed std-landscape ax5-book ax3-tabletop ax5-tabletop"; case "$s" in tourfirst-*) vs="${s#tourfirst-}";; esac
+  for v in $vs; do
+    sz=UICTContentSizeCategoryL; case "$v" in ax5*) sz=$AX5;; ax3*) sz=UICTContentSizeCategoryAccessibilityXL;; esac
+    ori=portrait; case "$v" in *landscape) ori=landscape;; esac
+    launch -qaRoute tour/first/dawnwalker -qaOrientation $ori -UIPreferredContentSizeCategoryName $sz; sleep 8
+    case "$v" in *book) fold 120 landscape-left || { echo "tourfirst $v: FOLD FAILED"; continue; }; sleep 12 ;; *tabletop) fold 90 portrait || { echo "tourfirst $v: FOLD FAILED"; continue; }; sleep 14 ;; esac
+    snap tourfirst "$v-1-first-screen"; ui=$(sim-use ui --device "$UDID" 2>/dev/null); echo "$ui" | grep -E 'Button|Heading|StaticText' | cut -c1-150 | head -30 | sed "s/^/tourfirst $v first: /"
+    nn=$(echo "$ui" | grep -E '"Not now"' | head -1); echo "tourfirst $v not-now: ${nn:-NONE}"
+    nx=$(echo "$nn" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $1+$3/2}'); ny=$(echo "$nn" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $2+$4/2}')
+    if [ -n "$nx" ]; then sim-use tap -x $nx -y $ny --device "$UDID" >/dev/null 2>&1; sleep 5; snap tourfirst "$v-2-after-not-now"; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading|StaticText' | cut -c1-150 | head -24 | sed "s/^/tourfirst $v after: /"; fi
+  done ;;
+decklikely|decklikely-*) # Quinn (Theo, #1150 mf-03): a likely row 30+ days old is not a deck card; the tile reads Out on PC. decklikely-<std|ax5>-<closed|book|tabletop|open>; default std-closed ax5-closed. Demo Library first (deck unchanged), then the ps5-state/dawnwalker/live-assumed/old route, then back to the Library.
+  vs="std-closed ax5-closed"; case "$s" in decklikely-*) vs="${s#decklikely-}";; esac
+  for v in $vs; do
+    sz=UICTContentSizeCategoryL; case "$v" in ax5*) sz=$AX5;; esac
+    pose() { case "$v" in *book) fold 120 landscape-left; sleep 12;; *tabletop) fold 90 portrait; sleep 14;; *open) fold 180 landscape-left; sleep 12;; esac; }
+    launch -qaRoute demo -UIPreferredContentSizeCategoryName $sz; sleep 6; pose; snap decklikely "$v-1-demo-library"; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading|StaticText' | cut -c1-150 | head -24 | sed "s/^/decklikely $v demo: /"
+    launch -qaRoute ps5-state/dawnwalker/live-assumed/old -UIPreferredContentSizeCategoryName $sz; sleep 6; pose; snap decklikely "$v-2-old-likely-update"
+    ui=$(sim-use ui --device "$UDID" 2>/dev/null); echo "$ui" | grep -E 'Button|Heading|StaticText' | cut -c1-150 | head -20 | sed "s/^/decklikely $v update: /"
+    bk=$(echo "$ui" | grep -E '#gameBack|#back|"Back' | head -1); echo "decklikely $v back: ${bk:-NONE}"
+    bx=$(echo "$bk" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $1+$3/2}'); by=$(echo "$bk" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $2+$4/2}')
+    if [ -n "$bx" ]; then sim-use tap -x $bx -y $by --device "$UDID" >/dev/null 2>&1; else sim-use swipe --from 2,400 --to 300,400 --duration 0.4 --device "$UDID" >/dev/null 2>&1; fi; sleep 5
+    snap decklikely "$v-3-library-after-back"; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading|StaticText' | cut -c1-150 | head -30 | sed "s/^/decklikely $v library: /"
+  done ;;
 tabpanel) # Quinn (Theo bug-257 #1140): Tabletop game page scrolled down, a panel (tag explainer) opened then closed: reading position unchanged and qa-arrange epoch stays 0.
   launch -qaRoute gamepage/dawnwalker -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 8
   fold 90 portrait || exit 0; sleep 14
