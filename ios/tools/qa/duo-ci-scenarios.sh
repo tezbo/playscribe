@@ -2001,9 +2001,13 @@ offercard|offercard-*) # Quinn (#1162, issue #1161): the alerts card AFTER THE T
     snap offercard "$v-card"; echo "$ui" | grep -E 'foldAudit|Know when|Turn on alerts|Not now' | cut -c1-170 | sed "s/^/offercard $v: /"
     [ "$ok" = yes ] && echo "offercard $v: VALID, card on screen after $k steps" || echo "offercard $v: VOID, both buttons never on screen together"
   done ;;
-tourprompt) # Quinn (Iris hold 8201180901, #1143): Closed std, the alerts offer left up for more than 60 s, then Not now, then a still about 3 s later: the Book prompt must show on its own (it hides itself after 20 s).
+tourprompt|tourprompt-first) # Quinn (Iris hold 8201180901, #1143): Closed std, the alerts offer left up for more than 60 s, then Not now, then a still about 3 s later: the Book prompt must show on its own (it hides itself after 20 s).
   launch -qaRoute tour/deadend/200611/done -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 8
   ln=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#outerNoticeNotNow' | head -1); echo "tourprompt notice Not now: ${ln:-NONE}"
+  # The /done route ends the tour after a fixed 2 s; on a slow first load the last tip is still up (run 52623000148), so tap its Done first.
+  dn=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button +"Done"' | head -1); echo "tourprompt tip Done: ${dn:-NONE}"
+  if [ -n "$dn" ]; then sim-use tap -x 299 -y 476 --device "$UDID" >/dev/null 2>&1; sleep 5; fi
+  snap tourprompt "0-before-notice-tap"; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading|StaticText' | cut -c1-150 | sed 's/^/tourprompt before-notice-tap: /'
   sim-use tap -x 191 -y 594 --device "$UDID" >/dev/null 2>&1; t0=$(date +%s); sleep 5; snap tourprompt "1-offer-up"
   sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading|StaticText' | cut -c1-150 | sed 's/^/tourprompt offer-up: /'
   while [ $(( $(date +%s) - t0 )) -lt 80 ]; do sleep 2; done
@@ -2011,6 +2015,7 @@ tourprompt) # Quinn (Iris hold 8201180901, #1143): Closed std, the alerts offer 
   sim-use tap -x 210 -y 604 --device "$UDID" >/dev/null 2>&1; echo "tourprompt: tap done $(date -u +%H:%M:%SZ)"; sleep 3; snap tourprompt "2-after-not-now-3s"
   sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading|StaticText' | cut -c1-150 | sed 's/^/tourprompt after: /'
   sleep 25; snap tourprompt "3-later"
+  [ "$s" = tourprompt-first ] && continue
   # second launch: Turn on alerts instead; the prompt must not show while iPhone's permission alert is up
   launch -qaRoute tour/deadend/200611/done -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 8
   sim-use tap -x 191 -y 594 --device "$UDID" >/dev/null 2>&1; sleep 6; snap tourprompt "4-second-offer-up"
