@@ -2137,7 +2137,7 @@ struct FlowLayout: Layout {
         var points: [CGPoint] = [], x: CGFloat = 0, y: CGFloat = 0, row: CGFloat = 0, maxX: CGFloat = 0
         for v in subviews {
             let s = v.sizeThatFits(Self.fit(width))
-            // mf-10 (Terry, build 33: trailer rows drawn over a third genre row): the width this layout reports is its widest row, and a
+            // bug-260 (Terry, build 33: trailer rows drawn over a third genre row): the width this layout reports is its widest row, and a
             // parent hands that same width back at placement, rounded to a pixel. A row that filled it exactly then wrapped at placement
             // (e.g. 227.0 pt against 226.7 pt), adding a row the height never counted. A point of slack makes both passes agree.
             if x > 0 && x + s.width > width + Self.slack { x = 0; y += row + spacing; row = 0 }

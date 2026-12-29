@@ -3,7 +3,7 @@ import Testing
 import UIKit
 @testable import Playscribe
 
-/// mf-10 (Terry, build 33, Dragon Ball: Xenoverse 2 with the Duo open): a parent hands a FlowLayout back the width it reported, rounded
+/// bug-260 (Terry, build 33, Dragon Ball: Xenoverse 2 with the Duo open): a parent hands a FlowLayout back the width it reported, rounded
 /// to a pixel; a row that filled it exactly wrapped at placement, and the next block was drawn over the extra row.
 @MainActor
 struct FlowLayoutSlackTests {

@@ -15,7 +15,7 @@ extension CatalogGame {
         switch releasePrecision ?? .day { case .day: 0; case .month: 1; case .quarter: 2; case .year: 3; case .tbd: 5 }
     }
 
-    /// Upcoming order: soonest first, then the narrower date ("Q4 2026" before "2026", mf-09), then by name, then by id, so games that share a date keep one order from launch to
+    /// Upcoming order: soonest first, then the narrower date ("Q4 2026" before "2026", bug-259), then by name, then by id, so games that share a date keep one order from launch to
     /// launch whatever order the library, the index or the feed shards hand them over in (bug-upcoming-same-date-order).
     static func upcomingOrder(_ a: CatalogGame, _ b: CatalogGame) -> Bool {
         // Early access reads "Early access" in place of a date, so it ranks with the undated ones, last (bug-259).

@@ -24,10 +24,10 @@ struct UpcomingOrderTests {
         }
     }
 
-    /// mf-09 (Terry, build 33): a year and a quarter are both stored as the period's last day, so every "Coming 2026" and "Coming Q4 2026"
+    /// bug-259 (Terry, build 33): a year and a quarter are both stored as the period's last day, so every "Coming 2026" and "Coming Q4 2026"
     /// game tied on 31 Dec and the list read A to Z. The narrower date goes first; a day or month before either.
     @Test func aNarrowerDateComesBeforeAVaguerOneOnTheSameDay() {
-        func vague(_ id: String, _ name: String, _ date: String, _ p: DatePrecision) -> CatalogGame {
+        func vague(_ id: String, _ name: String, _ date: String?, _ p: DatePrecision) -> CatalogGame {
             CatalogGame(id: id, name: name, platforms: [.ps5], releaseDate: date, releasePrecision: p, coverage: .none)
         }
         let list = [vague("y1", "AlterMage", "2026-12-31", .year), vague("q1", "Blue Bite", "2026-12-31", .quarter),
