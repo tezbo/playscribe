@@ -40,7 +40,7 @@ nonisolated final class StubRelay: URLProtocol, @unchecked Sendable {
 @MainActor @Suite(.serialized) struct PushRegistrarTests {
     private let follows = [PushRegistrar.Follow(gameId: "dawnwalker", igdbId: nil, notify: "major")]
 
-    private func setUp(key: String? = "key-1") {
+    func setUp(key: String? = "key-1") {
         let config = URLSessionConfiguration.ephemeral
         config.protocolClasses = [StubRelay.self]
         PushRegistrar.session = URLSession(configuration: config)

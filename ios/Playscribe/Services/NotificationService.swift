@@ -171,6 +171,8 @@ final class NotificationService: NSObject {
 
     func didRegister(token: Data) {
         deviceToken = token.map { String(format: "%02x", $0) }.joined()
+        // s-081-delete-my-data: after Delete my data nothing goes back to the relay until the player adds a game (AppModel's save).
+        if model?.data.relayHeldAfterDelete == true { return }
         if let model, PushRegistrar.appCallsEnabled { PushRegistrar.register(token: deviceToken!, follows: model.follows, quietHours: model.data.quietHours, hourly: model.data.keepCurrent == true) }
     }
 
@@ -845,6 +847,34 @@ enum PushRegistrar {
         return task
     }
     nonisolated(unsafe) private static var pendingStaleDelete: Task<Void, Never>?
+
+    /// s-081-delete-my-data: DELETE /v1/devices/me for every key this phone holds (this install's, and an earlier install's that
+    /// is still waiting for its delete), waiting for each answer. True only when the relay holds nothing for this phone any more:
+    /// each delete answered 2xx or 401 (already gone), or there was no key. Offline or any other answer keeps that key and is
+    /// false, so the caller deletes nothing on the phone and can try again: a phone that forgot its key could never ask again.
+    static func deleteEverything() async -> Bool {
+        if let pending = pendingStaleDelete { await pending.value }
+        var holdsNothing = true
+        for store in [keys, staleKeys] {
+            guard let key = store.read() else { continue }
+            guard let url = relayURL?.appending(path: "v1/devices/me") else { holdsNothing = false; continue }
+            var request = URLRequest(url: url)
+            request.httpMethod = "DELETE"
+            request.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization")
+            if let (_, response) = try? await session.data(for: request), let http = response as? HTTPURLResponse,
+               (200..<300).contains(http.statusCode) || http.statusCode == 401 {
+                if store.read() == key { store.write(nil) }
+            } else {
+                holdsNothing = false
+            }
+        }
+        if holdsNothing {
+            registration = nil; lastFollows = nil; lastQuiet = nil; lastHourly = nil; lastTeam = nil; keepCurrentFollows = nil
+            recordIsFollowsOnly = false
+            UserDefaults.standard.removeObject(forKey: lastSentKey)
+        }
+        return holdsNothing
+    }
 
     /// DELETE /v1/devices/me: asks the relay to forget this device (r052-device-delete), used when alerts go off. A 2xx means
     /// done (the relay also answers 204 when the key is already gone) and a 401 means it no longer knows the key, so either

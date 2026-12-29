@@ -108,6 +108,12 @@ nonisolated struct ComebackAlertSnapshot: Codable, Equatable, Sendable {
         return .empty
     }
 
+    /// s-081-delete-my-data: removes the keychain item itself (it outlives deleting the app). Returns the keychain status.
+    @discardableResult static func delete() -> OSStatus {
+        guard let q = query() else { return errSecParam }
+        return SecItemDelete(q as CFDictionary)
+    }
+
     /// Returns the keychain status, for the log.
     @discardableResult func save() -> OSStatus {
         guard let data = try? JSONEncoder().encode(self) else { return errSecParam }

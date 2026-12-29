@@ -205,6 +205,8 @@ struct PersistedState: Codable {
     var poseTipsSeen: [String]?
     /// s-tour-b-05: the outer cover's notice was accepted once, so the Settings switch never shows it a second time.
     var outerNoticeAccepted: Bool?
+    /// s-081-delete-my-data: set by Delete my data. The relay gets no new record (no token, no list) until the player adds a game.
+    var relayHeldAfterDelete: Bool?
 }
 
 struct Toast: Equatable {
@@ -700,6 +702,9 @@ final class AppModel {
             self?.saveNow()
             // Only the app's own model speaks for this device; a model on a scratch store (tests, previews) never does.
             if let self, self.storeURL == AppModel.defaultStoreURL, PushRegistrar.appCallsEnabled {
+                if self.releaseRelayHoldIfNeeded(), let token = NotificationService.shared.deviceToken {
+                    PushRegistrar.register(token: token, follows: self.follows, quietHours: self.data.quietHours, hourly: self.data.keepCurrent == true)
+                }
                 // With the keep-current switch on, the first follow also makes the relay record (ids only).
                 if self.data.keepCurrent == true { PushRegistrar.syncKeepCurrent(true, follows: self.follows) } else { PushRegistrar.syncFollows(self.follows, pushOnly: true) }
             }
