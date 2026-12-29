@@ -102,9 +102,9 @@ enum OuterCoverMotion: Equatable {
 
 extension AppModel {
     /// The outer cover's caption card for a game: its newest update live on PS5 (the plate the Closed cover shows), else the
-    /// game alone. A launch marker is history, not an update (bug-061).
+    /// game alone. A launch marker is history, not an update (bug-061), and nor is a likely row 30+ days old (mf-03, as the deck).
     func outerCoverCard(_ game: CatalogGame) -> DeckCard {
-        if let r = ps5Releases(game.id).first(where: { $0.ps5State == .onPS5 && $0.launch != true }) {
+        if let r = ps5Releases(game.id).first(where: { $0.ps5State == .onPS5 && $0.launch != true && $0.staleLikely() == nil }) {
             return DeckCard(game: game, release: r, unread: false, date: r.ps5Date)
         }
         return DeckCard(game: game, release: nil, unread: false, date: nil)
