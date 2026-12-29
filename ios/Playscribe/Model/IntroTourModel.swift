@@ -49,7 +49,44 @@ extension AppModel {
             offerTourAlerts(r.id)
             return
         }
-        if tourOpening { tourStep = .openGame }
+        if tourOpening { tourWithoutFirstUpdate(among: games) }
+    }
+
+    /// mf-02 (Jun as Aiko: Dome Keeper, a readable game with no PS5 update yet): the tour's two plain steps, never a dead end.
+    struct TourNoUpdatePlan: Equatable {
+        /// "Open a game" only where a picked game has a PS5 update to read; with none, its "Tap any game to read its latest update." is
+        /// false, so the tour goes to "Everything new".
+        var step: TourStep
+        /// The Library's own alerts offer ("Know when your games update on PS5") when any picked game is one Playscribe can read; a
+        /// game it can't get PS5 updates for would be promised alerts we can't send (bug-165).
+        var offersAlerts: Bool
+    }
+    static func tourNoUpdatePlan(hasPS5Update: Bool, anyReadable: Bool) -> TourNoUpdatePlan {
+        TourNoUpdatePlan(step: hasPS5Update ? .openGame : .updates, offersAlerts: anyReadable)
+    }
+
+    private func tourWithoutFirstUpdate(among games: [CatalogGame]) {
+        let plan = Self.tourNoUpdatePlan(hasPS5Update: games.contains { g in releases(g.id).contains(where: \.isPS5Listed) },
+                                         anyReadable: games.contains { !cantGetUpdates($0) })
+        if plan.offersAlerts, showsNotificationCard { alertsOfferPending = true }
+        tourDeadEnd = true
+        tourStep = plan.step
+    }
+
+    /// After a dead-end tour ends in Done: the Closed Book prompt, once per install, after the alerts offer and any toast have gone (one
+    /// at a time, as bug-240), then 1 s. Never after Skip tour, which declines the tour.
+    func offerBookPromptAfterDeadEnd() {
+        Task { [weak self] in
+            for _ in 0..<200 {
+                guard let self else { return }
+                if self.toast == nil && !self.showsEarlyAlertsOffer { break }
+                try? await Task.sleep(for: .milliseconds(300))
+            }
+            try? await Task.sleep(for: .seconds(1))
+            guard let self, self.toast == nil, !self.showsEarlyAlertsOffer, self.lastPose == .closed, !self.tourActive else { return }
+            if Self.isQALaunch && !self.qaTourDeadEnd { return }
+            self.showPoseTip(.bookPrompt, seconds: 20)
+        }
     }
 
     /// bug-228b: the tip says "newest" only while this release is still the newest of the game's history (a late history can move it).
@@ -71,7 +108,7 @@ extension AppModel {
     private func poseTipSeen(_ tip: PoseTip) -> Bool { (data.poseTipsSeen ?? []).contains(tip.rawValue) }
 
     /// Shows a tip once per install: it is marked seen when it appears, so it never returns by itself.
-    private func showPoseTip(_ tip: PoseTip, seconds: Double?) {
+    fileprivate func showPoseTip(_ tip: PoseTip, seconds: Double?) {
         guard !poseTipSeen(tip) else { return }
         data.poseTipsSeen = (data.poseTipsSeen ?? []) + [tip.rawValue]
         poseTip = tip
@@ -86,6 +123,7 @@ extension AppModel {
     /// The pose changed (DuoReader, never a screen check). Book and Tabletop each get one tip, the first time, in the tour or out of
     /// it; leaving the pose takes its tip away. Not over the welcome or the picker, and not in QA launches, whose stills show the screens.
     func poseChanged(to pose: Pose) {
+        lastPose = pose
         if let tip = poseTip {
             switch (tip, pose) {
             case (.bookPrompt, .closed), (.book, .book), (.tabletop, .tabletop): break
@@ -156,7 +194,9 @@ extension AppModel {
     func advanceTour() {
         guard let step = tourStep else { return }
         guard let next = step.next else {
+            let deadEnd = tourDeadEnd
             finishTour()
+            if deadEnd { offerBookPromptAfterDeadEnd() }
             // s-tour-b-05: the last step, only where the system offers the outer display; skipped silently elsewhere.
             if offersOuterCoverStep { outerNotice = .tour }
             return
@@ -172,6 +212,7 @@ extension AppModel {
         tourTipRelease = nil
         endTourAlerts()
         tourResumeUpdates = false
+        tourDeadEnd = false
         if poseTip == .bookPrompt { poseTip = nil }
         tourStep = nil
         data.tourDone = true

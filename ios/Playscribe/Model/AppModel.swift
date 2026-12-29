@@ -360,6 +360,11 @@ final class AppModel {
     var tourTipRelease: String?
     /// s-tour-b-02: the tour goes on once the person is back in the Library (Back from the page).
     var tourResumeUpdates = false
+    /// mf-02: "Add N games" found no first update to open, so the tour had no tip, alerts card or pose prompt to give. Set then; when the tour
+    /// is finished the Closed Book prompt follows (the alerts offer is the Library's own N-1 offer, `alertsOfferPending`).
+    var tourDeadEnd = false
+    /// The pose the container reads now (DuoReader, via `poseChanged`), for prompts the model offers on its own.
+    var lastPose: Pose = .closed
     /// s-tour-b-03: the release whose page carries the in-context alerts card (nil: none), and whether the person just turned alerts on.
     var tourAlertsRelease: String?
     var tourAlertsOn = false
@@ -370,6 +375,8 @@ final class AppModel {
     var qaPoseTipWanted: PoseTip?
     /// QA (INTERNAL, `tour/first`): the tour tip stays up past its 12 s, for a still shot a minute later.
     var qaHoldTourTip = false
+    /// QA (INTERNAL, mf-02): `tour/deadend/…` lets the dead-end tour's Book prompt show in a QA launch, which holds back every prompt otherwise.
+    var qaTourDeadEnd = false
     /// s-tour-b-05: the outer cover notice sheet, and where it was opened from (nil: closed).
     var outerNotice: OuterNoticeSource?
     /// s-tour-b-05: the camera was refused, so the notice reads Ezra's refused-camera words instead (the switch is off).
@@ -1786,6 +1793,22 @@ final class AppModel {
             case "first":
                 let id = parts.count > 1 ? parts[1] : (data.collection.first { Self.newestPS5HasNotes(releases($0.gameID)) }?.gameID ?? "")
                 if let r = Self.firstTourRelease(releases(id)) { qaHoldTourTip = true; openRelease(gameID: id, releaseID: r.id); tourTipRelease = r.id; tourResumeUpdates = true; offerTourAlerts(r.id) }
+            // mf-02: `tour/deadend/<igdbID>[/done]` is "Add 1 game" through the real path with that PS5-index game (the CI feed has none of its
+            // updates): the tour's dead end. `/done` finishes the tour at once, for the Library with the alerts offer and the Book prompt.
+            case "deadend":
+                resetDemo()
+                data = PersistedState(collection: [])
+                qaTourDeadEnd = true
+                startTour()
+                if let id = parts.dropFirst().first.flatMap({ Int($0) }), let e = PS5Index.shared.entry(igdb: id) {
+                    finishTourPicking(adding: [PS5Index.shared.game(e)])
+                    if parts.contains("done") {
+                        Task { @MainActor in
+                            try? await Task.sleep(for: .seconds(2))
+                            while tourStep != nil { advanceTour() }
+                        }
+                    }
+                }
             default: startTour(picking: false)
             }
         case "demo": resetDemo()
