@@ -28,7 +28,8 @@ for (const j of jobs) {
   dead.push(...d.dead)
 }
 apns.close()
-console.log('push-send: alerts', JSON.stringify(outcomes))
+// The job log is public: no count of who was sent what (t-081).
+console.log(`push-send: ${outcomes.length} releases done, ${outcomes.reduce((n, o) => n + o.failed, 0)} sends failed`)
 const base = process.env.RELAY_URL?.replace(/\/$/, '')
 const admin = process.env.RELAY_ADMIN_TOKEN
 if (dead.length && base && admin) {

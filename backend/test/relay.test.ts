@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { openDb } from '../src/db.ts'
 import { seedGames, trackedGames } from '../src/ingest/pipeline.ts'
-import { deadTokens, deviceRows, pushLogRows, reportDead, scrubDevices, syncDevices, type RelayDevice } from '../src/push/relay.ts'
+import { deadTokens, deviceRows, libraryMarks, pushLogRows, reportDead, scrubDevices, syncDevices, type RelayDevice } from '../src/push/relay.ts'
 import { createHash } from 'node:crypto'
 import { confirmPlatform } from '../src/confirm.ts'
 import { runIngest } from '../src/ingest/pipeline.ts'
@@ -133,4 +133,23 @@ test('s-081-delete-my-data: the push log names device ids, so scrubDevices empti
   assert.equal(pushLogRows(db), 1)
   scrubDevices(db)
   assert.equal(pushLogRows(db), 0)
+})
+
+test('t-081: what is published about alert timing holds overall figures only, and the scrub proves it', async () => {
+  const { openDb } = await import('../src/db.ts')
+  const { lagFileProblems, lagStats, lagStatsSummary, lagSummary, publicLagStats } = await import('../src/alertLag.ts')
+  const db = openDb(':memory:')
+  const ins = db.prepare('INSERT INTO alert_lags (release_id, game_id, hours, library, top300, measured_at) VALUES (?, ?, ?, ?, ?, ?)')
+  ins.run('followed@1', 'followed', 9, 1, 0, new Date().toISOString())
+  ins.run('other@1', 'other', 3, 0, 1, new Date().toISOString())
+  const stats = lagStats(db, 7)
+  assert.equal(lagFileProblems({ groups: stats }).length, 1)
+  assert.deepEqual(publicLagStats(stats).map((s) => s.group), ['top300', 'all'])
+  assert.deepEqual(lagFileProblems({ groups: publicLagStats(stats) }), [])
+  assert.doesNotMatch(lagStatsSummary(publicLagStats(stats)), /library/i)
+  assert.doesNotMatch(lagSummary([{ releaseId: 'followed@1', gameId: 'followed', hours: 9, library: true }], 72, true)!, /library/i)
+  assert.equal(libraryMarks(db), 1)
+  scrubDevices(db)
+  assert.equal(libraryMarks(db), 0)
+  assert.equal((db.prepare('SELECT COUNT(*) AS n FROM alert_lags').get() as { n: number }).n, 2)
 })
