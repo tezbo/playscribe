@@ -1583,19 +1583,37 @@ struct TileCaption: View {
         wholeWords(text).foregroundStyle(action ? PlayscribeRole.action : PlayscribeRole.textSecondary)
     }
 
-    /// One line if it fits; else one word per line; else the words scaled down a little on one line each; only then a plain wrap.
-    /// A word is never cut inside ("updat / e" under a narrow Book tile at AX5, bug-191).
+    /// One line if it fits; else wrapped by whole words onto up to four lines ("Seen on / PC only", "Likely / on PS5", never a word a line
+    /// while two words fit one); else the words scaled down a little on one line each; only then a plain wrap. A word is never cut inside
+    /// ("updat / e" under a narrow Book tile at AX5, bug-191). mf-08: the old second candidate set every word on its own line.
     private static func wholeWords(_ text: String) -> some View {
         let words = text.split(separator: " ").map(String.init)
         return ViewThatFits(in: .horizontal) {
             Text(text).lineLimit(1).fixedSize(horizontal: true, vertical: true)
+            wrapSafe(text, lines: 4)
             VStack(alignment: .leading, spacing: 0) {
-                ForEach(Array(words.enumerated()), id: \.offset) { Text($0.element).lineLimit(1).fixedSize(horizontal: true, vertical: true) }
-            }
-            VStack(alignment: .leading, spacing: 0) {
-                ForEach(Array(words.enumerated()), id: \.offset) { Text($0.element).lineLimit(1).minimumScaleFactor(0.7) }
+                // ViewThatFits judges a candidate by its ideal width, and a scaled Text's ideal width is its unscaled one, so without
+                // idealWidth 0 this candidate never "fit" and the plain wrap below split "Updated" as "Update / d" (Quinn, #1145, AX5).
+                ForEach(Array(words.enumerated()), id: \.offset) {
+                    Text($0.element).lineLimit(1).minimumScaleFactor(0.7)
+                        .frame(minWidth: 0, idealWidth: 0, maxWidth: .infinity, alignment: .leading)
+                }
             }
             Text(text).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    /// Wraps by words and asks, as its ideal width, only for its longest word, so ViewThatFits takes it only where no word would break by
+    /// character. The colour is the caller's.
+    private static func wrapSafe(_ text: String, lines: Int) -> some View {
+        let words = text.split(separator: " ").map(String.init)
+        return ZStack(alignment: .topLeading) {
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(words.enumerated()), id: \.offset) { Text($0.element).lineLimit(1).fixedSize() }
+            }
+            .frame(height: 0, alignment: .top).clipped().hidden().accessibilityHidden(true)
+            Text(text).lineLimit(lines).fixedSize(horizontal: false, vertical: true)
+                .frame(minWidth: 0, idealWidth: 0, maxWidth: .infinity, alignment: .leading)
         }
     }
 
@@ -1618,14 +1636,11 @@ struct TileCaption: View {
                     Text(lead).foregroundStyle(action ? PlayscribeRole.action : PlayscribeRole.textSecondary).lineLimit(1).fixedSize(horizontal: true, vertical: true)
                     Text(date).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(1).fixedSize(horizontal: true, vertical: true)
                 }
-                if action {
-                    // "New update" must show: let its two words wrap whole, then the date.
-                    VStack(alignment: .leading, spacing: 0) {
-                        Self.wholeWords(lead).foregroundStyle(PlayscribeRole.action)
-                        Self.wholeWords(date).foregroundStyle(PlayscribeRole.textSecondary)
-                    }
-                } else {
-                    Text(date).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(3).fixedSize(horizontal: false, vertical: true)
+                // mf-08: the lead is never dropped ("Released" lost, a bare "14 Dec" left, Jun as Aiko, AX5): its words wrap whole or scale a
+                // little, then the date. "New update" must show the same way.
+                VStack(alignment: .leading, spacing: 0) {
+                    Self.wholeWords(lead).foregroundStyle(action ? PlayscribeRole.action : PlayscribeRole.textSecondary)
+                    Self.wholeWords(date).foregroundStyle(PlayscribeRole.textSecondary)
                 }
             }
         } else if let lead {
