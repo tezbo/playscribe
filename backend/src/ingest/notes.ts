@@ -546,17 +546,20 @@ export const isSignOffLine = (text: string, atEnd = false): boolean => {
 const ANNOUNCEMENT = /\b(?:update|patch|hotfix|version|ver\.?|build)\b.*\d.*\b(?:is|are|has been|have been)\s+(?:now\s+|officially\s+)?(?:out|live|available|released|rolling out)\b|\b(?:is|are)\s+(?:now\s+)?(?:out|live|available)\b.*\b(?:update|patch|hotfix|version)\s*#?\d/i
 const CHANGE_IN_ANNOUNCEMENT = /\b(?:fix(?:ed|es)?|add(?:ed|s)|improv(?:ed|es)|remov(?:ed|es)|adjust(?:ed|s)|rework(?:ed|s)|introduc(?:ed|es)|new feature)\b/i
 /** Words that make a first line worth reading (bug-266): what it fixes, supports or brings. */
-const NAMES_CONTENT = /\b(?:bring(?:s|ing)?|includ(?:es|ing)(?! the updates below)|with|featur\w*|contain\w*|fix\w*|address\w*|resolv\w*|solv\w*|issues?|bugs?|crash\w*|support\w*|improvements?|sdk|driver|edition|content pack|dlc|release date|and the|as well|also|players?)\b/i
+const NAMES_CONTENT = /\b(?:bring(?:s|ing)?|includ(?:es?|ing)(?! the updates below)|with|featur\w*|contain\w*|fix\w*|address\w*|resolv\w*|solv\w*|issues?|bugs?|crash\w*|support\w*|improvements?|sdk|driver|edition|content pack|dlc|release date|and the|as well|also|players?)\b/i
 /** A test build, or one that reaches other platforms later: the player needs that line, whatever platforms it names (bug-266). */
 const NOT_OUT_YET = /\b(?:beta|demo|branch|test(?:ing|ers?)?|shortly|soon)\b/i
-/** Out on PC only, as far as the line says: hiding it would hide that PS5 is not named (bug-266). */
-const PC_NAMED = /\b(?:steam|pc|windows|mac(?:os)?|linux)\b/i
+/** A calendar date: when it is out, which can differ from the date on our row (bug-266, Quinn). */
+const MONTH = '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)'
+const DATED = new RegExp(`\\b${MONTH}\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?\\b|\\b\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?${MONTH}\\b`, 'i')
+/** Out on other platforms only, as far as the line says: hiding it would hide that PS5 is not named (bug-266). */
+const OTHER_PLATFORM_NAMED = /\b(?:steam|pc|windows|mac(?:os)?|linux|xbox|nintendo|switch)\b/i
 const CONSOLES_NAMED = /\bplaystation\b|\bconsoles?\b|\ball\b[^.!?]*\bplatforms\b/i
 export const isAnnouncementLine = (text: string): boolean => {
   const t = text.trim()
   if (t.length > 110 || !ANNOUNCEMENT.test(t) || /[.!?]\s+\S/.test(t.replace(/\d\.\d/g, ''))) return false
-  if (CHANGE_IN_ANNOUNCEMENT.test(t) || NAMES_CONTENT.test(t) || NOT_OUT_YET.test(t)) return false
-  if (PC_NAMED.test(t) && !PS5.test(t) && !CONSOLES_NAMED.test(t)) return false
+  if (CHANGE_IN_ANNOUNCEMENT.test(t) || NAMES_CONTENT.test(t) || NOT_OUT_YET.test(t) || DATED.test(t)) return false
+  if (OTHER_PLATFORM_NAMED.test(t) && !PS5.test(t) && !CONSOLES_NAMED.test(t)) return false
   return !/^(?:edit|update)\b[^:]{0,20}\d+\/\d+/i.test(t)
 }
 const withoutLeadAnnouncement = <T extends { items: NoteItem[] }>(sections: T[]): T[] => {

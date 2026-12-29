@@ -178,6 +178,11 @@ test('bug-266: a first line that says PC only, a test build or other platforms l
     'Update 2.5 of the Early Access of The Bus is now available as BETA for testing.',
     'Patch 0.2.6.1649 is now available on the Public Beta Branch.',
     "DIRT 5's Energy Content Pack and FREE Update 3.00 are rolling out now for all platforms!",
+    'Update 1.4 is now available on Xbox Series X|S!',
+    'Patch 1.4 is out now on Nintendo Switch!',
+    'The notes for Patch 5.21 are now available and include details on the updates to the Ishgardian',
+    'Update 2.2.0 is now available to download from January 28, 2025.',
+    'Patch 1 is live July 31st at 1am BST!',
   ]) assert.equal(isAnnouncementLine(kept), false, kept)
   for (const dropped of [
     'Update 1.1 is out now on PC, PlayStation 5, and Xbox Series X|S!',
