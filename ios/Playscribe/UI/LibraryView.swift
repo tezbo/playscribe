@@ -319,12 +319,19 @@ struct LibraryShelf: View {
     /// between the fold and the card at AX5 and a tile is 262 pt, so no tile ever showed whole. It sits in the page after the first
     /// row of tiles instead, before the chips (N-1). Std stays pinned; Closed, Open and Book are unchanged.
     static func earlyOfferInPage(pose: Pose, accessibilitySize: Bool) -> Bool { pose == .tabletop && accessibilitySize }
+    /// bug-264 (Iris, 29 Dec; Quinn's Book AX5 still, issue #1161): from AX3 the offer is not pinned in any other pose either. It is a full-size
+    /// card in the page, directly above the tile grid and under the switch and search, with the heading and the two buttons stacked and no body
+    /// line, so nothing overlaps and text is never capped. Std to AX2 keeps the pinned card and its fade.
+    static func earlyOfferAboveTiles(pose: Pose, typeSize: DynamicTypeSize) -> Bool { pose != .tabletop && typeSize >= .accessibility3 }
     /// How many tiles the adaptive Tabletop grid puts in a row (minimum tileSize, 10 pt spacing, between the 16 pt margins and the rail).
     private var tabletopColumnCount: Int {
         max(1, Int((max(0, duo.size.width - railWidth - 32) + 10) / (tileSize + 10)))
     }
     private var offerInPage: Bool {
         Self.earlyOfferInPage(pose: duo.pose, accessibilitySize: typeSize.isAccessibilitySize) && model.showsEarlyAlertsOffer
+    }
+    private var offerAboveTiles: Bool {
+        Self.earlyOfferAboveTiles(pose: duo.pose, typeSize: typeSize) && model.showsEarlyAlertsOffer
     }
     private var chipsAfterTiles: Bool { Self.chipsFollowTiles(pose: duo.pose, accessibilitySize: typeSize.isAccessibilitySize) }
     /// bug-120 (Iris): where the chips follow the tiles (B-12), the hold tip goes between them, right under the tiles it is about.
@@ -583,6 +590,7 @@ struct LibraryShelf: View {
                     }
                 }
                 if model.libraryTab == .upcoming {
+                    if offerAboveTiles && !heroOnRightPage { EarlyOfferCard(inPage: true) }
                     UpcomingSortLabel()
                     UpcomingView()
                 } else {
@@ -647,6 +655,8 @@ struct LibraryShelf: View {
                                 FilterBar().frame(maxWidth: .infinity, alignment: .leading).clipped().contentShape(Rectangle())
                             }
                             if all.count >= 2 && model.libraryTab == .playing { LibraryListControls() }
+                            // bug-264: from AX3 the offer is a full-size card on the left page, above the tiles, 24 pt clear of the hinge.
+                            if offerAboveTiles { EarlyOfferCard(inPage: true) }
                             if layout == .tiles { pageGrid(Array(rows.prefix(leftCount)), fit: left).namedFrame("libraryGames") }
                             // One order in every pose (Terry, 19 Nov: PS Plus moved above or below other sections between poses):
                             // the alerts, catch-up and PS Plus cards always follow the games. Here, under the left page's tiles.
@@ -736,6 +746,8 @@ struct LibraryShelf: View {
                 // The tiles' own header, directly above them in every pose but Tabletop (also where the chips follow the tiles at AX sizes).
                 if !heroOnRightPage && all.count >= 2 && model.libraryTab == .playing && !(filterRowMerged && layout == .tiles)
                     && !(Self.listControlsFollowTiles(pose: duo.pose) && layout == .tiles) { LibraryListControls() }
+                // bug-264: from AX3 the offer is a full-size card directly above the tiles (Book with a hero draws it on its left page below).
+                if offerAboveTiles && !heroOnRightPage { EarlyOfferCard(inPage: true) }
                 if layout == .list {
                     ForEach(rows) { row in GameRow(row: row).readingMark("lib-\(row.id)") }
                 } else if heroOnRightPage {
@@ -1998,7 +2010,7 @@ struct NotificationInviteCard: View {
                 // r060-alerts-headline-cap: at most 4 lines at accessibility sizes, whole words then "…" (the label below says it all).
                 Group {
                     let headline = denied ? "Alerts are off" : AlertsOfferCopy.headline
-                    if typeSize.isAccessibilitySize { WholeWordText(text: headline, font: PlayscribeFont.headline, lines: compact ? 3 : 4, color: nil) }
+                    if typeSize.isAccessibilitySize { WholeWordText(text: headline, font: PlayscribeFont.headline, lines: 4, color: nil) }
                     else { Text(headline).font(PlayscribeFont.headline).fixedSize(horizontal: false, vertical: true) }
                 }
                     // The body is dropped from view at AX sizes, never from VoiceOver (Iris): the heading reads it, and the body
@@ -2031,9 +2043,7 @@ struct NotificationInviteCard: View {
             Spacer(minLength: 0)
         }
         .padding(16)
-        // The early offer is a pinned inset, so it keeps to AX3 text: at AX5 the title and two stacked buttons were taller than
-        // Tabletop's lower half and ran off the bottom (#816). The in-list card scrolls and keeps AX5.
-        .dynamicTypeSize(...(compact ? DynamicTypeSize.accessibility3 : DynamicTypeSize.accessibility5))
+        // No text cap (Iris, bug-264): the card the largest-text players most need is never shrunk. From AX3 it is in the page, not pinned.
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(PlayscribeRole.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         // A sideways swipe dismisses it; a vertical drag that starts on the card scrolls the page (SideSwipe, #635).
@@ -2345,7 +2355,8 @@ private struct EarlyAlertsOffer: ViewModifier {
     func body(content: Content) -> some View {
         content.safeAreaInset(edge: .bottom, spacing: 0) {
             if model.showsEarlyAlertsOffer
-                && !LibraryShelf.earlyOfferInPage(pose: duo.pose, accessibilitySize: typeSize.isAccessibilitySize) {
+                && !LibraryShelf.earlyOfferInPage(pose: duo.pose, accessibilitySize: typeSize.isAccessibilitySize)
+                && !LibraryShelf.earlyOfferAboveTiles(pose: duo.pose, typeSize: typeSize) {
                 EarlyOfferCard(inPage: false)
             }
         }
@@ -2363,8 +2374,10 @@ struct EarlyOfferCard: View {
     var body: some View {
         let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - 24) } : nil
         if inPage {
+            // Book: the card stays on the left page, 24 pt clear of the hinge, even where the page is not split in two (Upcoming).
             NotificationInviteCard(gameName: nil, compact: true)
                 .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: duo.pose == .book ? duo.division.map { max(0, $0.minX - 24 - 16) } ?? .infinity : .infinity, alignment: .leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel("Alerts offer")

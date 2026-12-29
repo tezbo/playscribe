@@ -60,4 +60,20 @@ final class VoiceOverReachTests: XCTestCase {
         assertReachable(app, ["Turn on alerts", "Not now"])
         app.terminate()
     }
+
+    /// bug-264 (issue #1161): the Library's first alerts offer at AX3 and AX5: both buttons are whole, their frames do not intersect, and
+    /// both are hittable on the first screen.
+    func testLibraryOfferButtonsDoNotOverlapAtLargeText() throws {
+        for category in ["UICTContentSizeCategoryAccessibilityXL", "UICTContentSizeCategoryAccessibilityXXXL"] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-qaRoute", "alerts", "-UIPreferredContentSizeCategoryName", category]
+            app.launch()
+            let turnOn = element(app, "Turn on alerts"), notNow = element(app, "Not now")
+            XCTAssertTrue(turnOn.waitForExistence(timeout: 10), "Turn on alerts missing (\(category))")
+            XCTAssertTrue(notNow.exists, "Not now missing (\(category))")
+            XCTAssertFalse(turnOn.frame.intersects(notNow.frame), "buttons overlap (\(category)): \(turnOn.frame) \(notNow.frame)")
+            XCTAssertTrue(turnOn.isHittable && notNow.isHittable, "a button is not on the first screen (\(category))")
+            app.terminate()
+        }
+    }
 }
