@@ -270,4 +270,13 @@ struct ComebackTests {
                                           since: Self.at("2026-12-01"), now: Self.now)
         #expect(withBalance.reasonLine(reason, lead: .balance) == reason, "with a balance change listed the line stays as it was")
     }
+
+    /// Remy on #1156: the guard is only for none. A break with an update, and a launch beside it, keeps its reason sentences.
+    @Test func aBreakWithAnUpdateAndALaunchKeepsItsReasonSentences() {
+        let launch = ContentLaunch(id: "a", name: "A", kind: .expansion, date: "2026-12-05")
+        let s = ComebackSummary(releases: [Self.rel("Patch 2", "2026-12-09", [NoteSection(title: "Changes", items: [Self.item("Added a new region to explore in the north", "new")])])],
+                                since: Self.at("2026-12-01"), now: Self.now, launches: [launch])
+        #expect(s.reasonLine("x", lead: .fixes) == "x This update lists no fixes.")
+        #expect(s.reasonLine("x", lead: .balance) == "x This update lists no balance changes.")
+    }
 }
