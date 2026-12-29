@@ -3,12 +3,12 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { config } from '../src/config.ts'
 import { openDb } from '../src/db.ts'
-import { deviceRows, scrubDevices } from '../src/push/relay.ts'
+import { deviceRows, pushLogRows, scrubDevices } from '../src/push/relay.ts'
 
 const tokenFile = process.argv[2]
 const db = openDb(config.databasePath)
 scrubDevices(db)
-const rows = deviceRows(db)
+const rows = deviceRows(db) + pushLogRows(db)
 db.close()
 let leaked = 0
 if (tokenFile && existsSync(tokenFile)) {
