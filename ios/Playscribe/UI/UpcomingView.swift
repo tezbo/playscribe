@@ -12,6 +12,7 @@ extension CatalogGame {
     /// Where a vague date ranks on a day it shares with others: a year or quarter is stored as the period's last day, so "Q4 2026" and
     /// "2026" are both 31 Dec. The narrower promise comes first (day, month, quarter, year, early access, no date).
     private var datePrecisionRank: Int {
+        if releaseDate == nil { return 5 }   // undated: after every dated precision, whatever its precision field says
         switch releasePrecision ?? .day { case .day: 0; case .month: 1; case .quarter: 2; case .year: 3; case .tbd: 5 }
     }
 

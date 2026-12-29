@@ -7,7 +7,10 @@ import Testing
 /// The flow is tested on plain sizes (`FlowLayout.arrange`): hosting a Layout in UIKit did not return the wrapped height in CI.
 struct FlowLayoutSlackTests {
     private func height(_ widths: [CGFloat], in width: CGFloat) -> CGFloat {
-        FlowLayout.arrange(widths.map { CGSize(width: $0, height: 44) }, in: width, spacing: 8).size.height
+        let r = FlowLayout.arrange(widths.map { CGSize(width: $0, height: 44) }, in: width, spacing: 8)
+        // Diagnostic (blind-fix-limit): the points and size behind each failed height, in the log.
+        print("flow-diag widths \(widths) in \(width) slack \(FlowLayout.slack) -> points \(r.points) size \(r.size)")
+        return r.size.height
     }
 
     @Test func aRowThatFitsToWithinAPointStaysOneRow() {
