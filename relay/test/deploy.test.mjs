@@ -1,0 +1,55 @@
+// t-081: the deploy switches request logs off and stops if Cloudflare doesn't confirm it. Runs deploy.sh with a stand-in curl, so nothing is deployed.
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { chmodSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const script = join(dirname(fileURLToPath(import.meta.url)), '..', 'deploy.sh')
+
+function deploy(result) {
+  const dir = mkdtempSync(join(tmpdir(), 'relay-deploy-'))
+  writeFileSync(join(dir, 'settings.json'), JSON.stringify({ success: true, result }))
+  writeFileSync(join(dir, 'curl'), `#!/usr/bin/env bash
+all="$*"
+case "$all" in
+  *http_code*Bearer*) printf 200 ;;
+  *http_code*) printf 401 ;;
+  *script-settings*) cat "${dir}/settings.json" ;;
+  *namespaces*) echo '{"success":true,"result":[{"title":"playscribe-relay","id":"ns1"}]}' ;;
+  *metadata=*) for a in "$@"; do case "$a" in metadata=*) printf '%s' "$a" > "${dir}/meta" ;; esac; done; echo '{"success":true}' ;;
+  *) echo '{"success":true,"ok":true,"result":{}}' ;;
+esac
+`)
+  chmodSync(join(dir, 'curl'), 0o755)
+  const run = spawnSync('bash', [script], { encoding: 'utf8', env: { PATH: `${dir}:${process.env.PATH}`, CLOUDFLARE_API_TOKEN: 'test' } })
+  const meta = JSON.parse(readFileSync(join(dir, 'meta'), 'utf8').replace(/^metadata=/, '').replace(/;type=application\/json$/, ''))
+  return { run, meta }
+}
+
+const off = { observability: { enabled: false, logs: { enabled: false }, traces: { enabled: false } }, logpush: false, tail_consumers: null }
+
+test('the upload names logs, traces, Logpush and tail Workers as off, and keeps the bindings', () => {
+  const { run, meta } = deploy(off)
+  assert.equal(run.status, 0, run.stderr)
+  assert.match(run.stdout, /request logs: off/)
+  assert.deepEqual(meta.observability, { enabled: false, logs: { enabled: false, invocation_logs: false }, traces: { enabled: false } })
+  assert.equal(meta.logpush, false)
+  assert.deepEqual(meta.tail_consumers, [])
+  assert.deepEqual(meta.bindings.map((b) => b.name), ['KV', 'REGISTER_LIMIT', 'CHECK_LIMIT', 'ADMIN_TOKEN', 'ASC_WEBHOOK_SECRET'])
+})
+
+for (const [name, result] of Object.entries({
+  'logs on': { ...off, observability: { enabled: true } },
+  'logs on under logs.enabled': { ...off, observability: { enabled: false, logs: { enabled: true } } },
+  'traces on': { ...off, observability: { enabled: false, traces: { enabled: true } } },
+  'Logpush on': { ...off, logpush: true },
+  'a tail Worker': { ...off, tail_consumers: [{ service: 'x' }] },
+  'no answer about logs': { logpush: false },
+})) test(`the deploy fails with ${name}`, () => {
+  const { run } = deploy(result)
+  assert.notEqual(run.status, 0)
+  assert.match(run.stderr, /not confirmed off/)
+})

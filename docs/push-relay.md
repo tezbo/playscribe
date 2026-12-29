@@ -77,6 +77,12 @@ re-running this repository's workflows; no code or secrets access. Decision: doc
 ## Forgetting a device
 `DELETE /v1/devices/me` (device key as Bearer) deletes `d:`, `k:`, `t:` (only if it still points at this device) and `tm:`. It is idempotent: an unknown key is `204`, no key is `401`. It spends up to 4 KV deletes, which count against the 1,000 writes a day.
 
+## Request logs are off
+deploy.sh switches off Workers Logs, traces, Logpush and tail Workers by name, because Cloudflare turns logs on by default for new Workers.
+It then reads the live settings back and fails if any of them is on. So `console.log` lines are not kept: to debug, watch them live with
+`wrangler tail` and don't switch logs on without changing the privacy page first (t-081). This covers our Worker's own logs; it says nothing
+about what Cloudflare keeps for its own network.
+
 ## Deploy
 `Relay deploy` workflow (on a change to `relay/**` on main, or by hand): runs the Worker tests, creates the KV namespace and the
 workers.dev subdomain if missing, uploads the Worker with its binding, smoke-tests `/health` and the admin route's auth. The
