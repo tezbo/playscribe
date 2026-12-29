@@ -49,8 +49,9 @@ extension AppModel {
         var cards: [DeckCard] = []
         for c in data.collection {
             guard let g = game(c.gameID) else { continue }
-            // A launch marker is history, not an update (bug-061).
-            for r in ps5Releases(c.gameID) where r.ps5State == .onPS5 && r.launch != true && !qaNoReleases {
+            // A launch marker is history, not an update (bug-061). mf-03: nor is a likely row 30+ days old (bug-167), which the tile,
+            // the sort and the page read as "Out on PC" or "Announced" (bug-200); the card showed it as a PS5 update with a bare date.
+            for r in ps5Releases(c.gameID) where r.ps5State == .onPS5 && r.launch != true && r.staleLikely() == nil && !qaNoReleases {
                 let unread = isUnread(r)
                 if unread || r.ps5Date > cutoff { cards.append(DeckCard(game: g, release: r, unread: unread, date: r.ps5Date, freshLabel: freshLabel(r))) }
             }
