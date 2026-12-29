@@ -650,17 +650,21 @@ export const stripListMark = (text: string) => text.replace(/^(?:[\s\u00b7\u2022
  * "Base Stats") or a one-word change is never taken for a heading. New posts are grouped as they are read; this repairs the stored ones.
  */
 const HEADING_LABEL = /^(?:general|miscellaneous|misc|others?|stability|performance|stability (?:&|and) performance|performance (?:&|and) stability|bug ?fix(?:es)?|fixed bugs|fixes|fixes (?:&|and) improvements|improvements|gameplay|ui|user interface|interface|audio|sound|graphics|visuals|localization|localisation|content|controls|multiplayer|balance|balancing|accessibility|quests|combat|new features|new content|technical|optimization|optimisation|miscellaneous fixes|general fixes|other changes|other fixes)$/i
+/** bug-263: words that are a heading only when they stand alone between two long lines ("Highlights" in Dawnwalker 1.1); anywhere else they may be a table cell or a change. */
+const LONE_LABEL = /^(?:highlights|key features|what(?:'|’)?s new|overview|summary)$/i
 export const regroupBareHeadings = <T extends { title: string; items: NoteItem[] }>(sections: T[]): T[] => {
-  const label = (i: NoteItem) => HEADING_LABEL.test(i.text.trim().replace(/[:.]+$/, ''))
-  if (!sections.some((s) => s.items.some((i, k) => label(i) && !i.text.includes(' - ') && k < s.items.length))) return sections
+  const bare = (i: NoteItem) => i.text.trim().replace(/[:.]+$/, '')
+  const label = (i: NoteItem, k = -1, all: NoteItem[] = []) =>
+    HEADING_LABEL.test(bare(i)) || (k > 0 && k < all.length - 1 && LONE_LABEL.test(bare(i)) && all[k - 1]!.text.length >= 40 && all[k + 1]!.text.length >= 40)
+  if (!sections.some((s) => s.items.some((i, k) => label(i, k, s.items)))) return sections
   const out: T[] = []
   for (const s of sections) {
-    if (!s.items.some(label)) { out.push(s); continue }
+    if (!s.items.some((i, k) => label(i, k, s.items))) { out.push(s); continue }
     let cur: T | null = null
     const lead: NoteItem[] = []
     const groups: T[] = []
-    for (const i of s.items) {
-      if (label(i)) { cur = { ...s, title: i.text.trim().replace(/[:.]+$/, ''), items: [] }; groups.push(cur); continue }
+    for (const [k, i] of s.items.entries()) {
+      if (label(i, k, s.items)) { cur = { ...s, title: i.text.trim().replace(/[:.]+$/, ''), items: [] }; groups.push(cur); continue }
       if (cur) cur.items.push(i)
       else lead.push(i)
     }
