@@ -65,14 +65,32 @@ struct TappableOverlapTests {
         #expect(needNo <= no.height, "TEXT: Not now needs \(needNo) pt and its button is \(no.height)")
     }
 
-    /// The suspected cause, measured on the card alone: offered less height than it needs, does it give the height back by squeezing its buttons
-    /// (`hitTarget()` is a 44 pt minimum, so a squeezed button reports 44 while its text is drawn at full size)? A card that holds its height
-    /// answers the same to both offers.
-    @Test func theAlertsCardKeepsItsHeightWhenOfferedLess() {
-        let host = UIHostingController(rootView: NotificationInviteCard(gameName: "Hades II").font(PlayscribeFont.body).environment(FoldHost.demoModel())
-            .environment(\.dynamicTypeSize, .accessibility5))
-        let full = host.sizeThatFits(in: CGSize(width: 382, height: 5000)), squeezed = host.sizeThatFits(in: CGSize(width: 382, height: 300))
-        print("harness error: [info, t-081] card alone at 382 pt: full \(full) offered 300: \(squeezed)")
-        #expect(abs(full.height - squeezed.height) < 1, "SQUEEZE: the card needs \(full.height) pt and shrinks to \(squeezed.height)")
+    /// The tappable frames of `card` laid out in a box `height` tall at Book's left page width, at AX5.
+    static func buttonFrames<V: View>(_ card: V, height: CGFloat) async throws -> [CGRect] {
+        let box = FoldHost.Box()
+        let root = card.frame(width: 390, height: height, alignment: .top)
+            .font(PlayscribeFont.body).environment(FoldHost.demoModel()).environment(\.dynamicTypeSize, .accessibility5)
+            .onPreferenceChange(TappableFrameKey.self) { box.frames = $0 }
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        FoldAuditSwitch.enabled = true
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = UIHostingController(rootView: root)
+        window.isHidden = false
+        defer { window.isHidden = true; window.rootViewController = nil }
+        for _ in 0..<8 { window.layoutIfNeeded(); try await Task.sleep(for: .milliseconds(150)) }
+        return box.frames
+    }
+
+    /// The suspected cause, measured on the card alone: offered less height than it needs, does it squeeze its buttons (`hitTarget()` is a 44 pt
+    /// minimum, so a squeezed button reports 44 while its text draws at full size)? The same card with a fixed vertical size is the control.
+    @Test func theAlertsCardKeepsItsButtonsHeightWhenOfferedLess() async throws {
+        let card = NotificationInviteCard(gameName: "Hades II")
+        let full = try await Self.buttonFrames(card, height: 1200)
+        let squeezed = try await Self.buttonFrames(card, height: 300)
+        let fixed = try await Self.buttonFrames(card.fixedSize(horizontal: false, vertical: true), height: 300)
+        print("harness error: [info, t-081] card alone, offered 1200: \(full); offered 300: \(squeezed); offered 300 with fixedSize: \(fixed)")
+        try #require(full.count >= 2 && squeezed.count >= 2 && fixed.count >= 2, "SETUP: button frames missing")
+        #expect(zip(full, fixed).allSatisfy { abs($0.height - $1.height) < 1 }, "FIXED: a fixed vertical size does not restore the buttons")
+        #expect(zip(full, squeezed).allSatisfy { abs($0.height - $1.height) < 1 }, "SQUEEZE: button heights \(full.map(\.height)) shrink to \(squeezed.map(\.height))")
     }
 }
