@@ -8,7 +8,7 @@ import { seedGames, trackedGames } from '../src/ingest/pipeline.ts'
 import { deadTokens, deviceRows, libraryMarks, pushLogRows, reportDead, scrubDevices, syncDevices, type RelayDevice } from '../src/push/relay.ts'
 import { createHash } from 'node:crypto'
 import { confirmPlatform } from '../src/confirm.ts'
-import { runIngest } from '../src/ingest/pipeline.ts'
+import { publicSummary, runIngest } from '../src/ingest/pipeline.ts'
 import { pushPs5Release, tokenSha } from '../src/push/notify.ts'
 import type { Apns } from '../src/push/apns.ts'
 import { fakeFetch, rss } from './helpers.ts'
@@ -152,4 +152,12 @@ test('t-081: what is published about alert timing holds overall figures only, an
   scrubDevices(db)
   assert.equal(libraryMarks(db), 0)
   assert.equal((db.prepare('SELECT COUNT(*) AS n FROM alert_lags').get() as { n: number }).n, 2)
+})
+
+test('t-081: the run summary in the public log counts the sources read and names only those that failed', () => {
+  const out = publicSummary({ polled: ['quiet-game-steam', 'other-steam'], skipped: ['late-game-news'], errors: [{ sourceId: 'broken-steam', error: '404' }], created: [], revised: [], review: 0 })
+  assert.deepEqual([out.polled, out.skipped], [2, 1])
+  assert.doesNotMatch(JSON.stringify(out), /quiet-game|other-steam|late-game/)
+  assert.match(JSON.stringify(out), /broken-steam/)
+  assert.match(readFileSync(new URL('../src/cli/ingest.ts', import.meta.url), 'utf8'), /console\.log\(JSON\.stringify\(publicSummary\(summary\)/)
 })
