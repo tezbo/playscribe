@@ -130,7 +130,7 @@ struct TourAlertsCard: View {
 
     var body: some View {
         // Tabletop: buttons never sit on the view-only stage; the lower half draws the card (TabletopUpdateState).
-        if model.tourAlertsRelease == releaseID, !viewOnly, pinned == (duo.pose != .tabletop) { card }
+        if model.tourAlertsOfferVisible(for: releaseID), !viewOnly, pinned == (duo.pose != .tabletop) { card }
     }
 
     private var card: some View {
@@ -233,10 +233,12 @@ private struct TourAlertsPinned: ViewModifier {
 
     func body(content: Content) -> some View {
         content.safeAreaInset(edge: .bottom, spacing: 0) {
-            if let id = releaseID, duo.pose != .tabletop, !viewOnly, model.tourAlertsRelease == id {
+            if let id = releaseID, duo.pose != .tabletop, !viewOnly, model.tourAlertsOfferVisible(for: id) {
                 TourAlertsCard(releaseID: id, gameName: model.game(gameID)?.name ?? "this game", pinned: true)
                     .padding(.leading, duo.hingeInset(16, facingHinge: leadingFacesHinge))
                     .padding(.trailing, duo.hingeInset(16, facingHinge: trailingFacesHinge))
+                    // Held to AX2 so the card stays about a third of the screen at the largest text and clear of the update's name.
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                     .padding(.vertical, 8)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(PlayscribeRole.bg.ignoresSafeArea(edges: .bottom))
