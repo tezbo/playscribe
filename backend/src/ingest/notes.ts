@@ -538,6 +538,25 @@ export const isSignOffLine = (text: string, atEnd = false): boolean => {
   // A thank-you is a sign-off only at the very end of the notes, beside the other sign-offs; mid-list it may carry news ("Thanks to these changes…").
   return atEnd && /^(?:thanks|thank you)\b/i.test(t) && !/\b(?:hotfix|patch|version|here (?:is|are)|solv|fix|new|release|changes|effort)/i.test(t)
 }
+/**
+ * bug-263 (Dawnwalker 1.1): the post's first line "Update 1.1 is out now on PC, PlayStation 5, and Xbox Series X|S!" is an announcement, not a change.
+ * Dropped only as the very first line of the notes, only when it is short, names an update/patch/version number as out or live, carries no change verb,
+ * and other lines remain. Read time only: the stored notes keep the line, so PS5 evidence (which reads stored text) is untouched.
+ */
+const ANNOUNCEMENT = /\b(?:update|patch|hotfix|version|ver\.?|build)\b.*\d.*\b(?:is|are|has been|have been)\s+(?:now\s+|officially\s+)?(?:out|live|available|released|rolling out)\b|\b(?:is|are)\s+(?:now\s+)?(?:out|live|available)\b.*\b(?:update|patch|hotfix|version)\s*#?\d/i
+const CHANGE_IN_ANNOUNCEMENT = /\b(?:fix(?:ed|es)?|add(?:ed|s)|improv(?:ed|es)|remov(?:ed|es)|adjust(?:ed|s)|rework(?:ed|s)|introduc(?:ed|es)|new feature)\b/i
+export const isAnnouncementLine = (text: string): boolean => {
+  const t = text.trim()
+  return t.length <= 110 && ANNOUNCEMENT.test(t) && !/[.!?]\s+\S/.test(t.replace(/\d\.\d/g, '')) && !CHANGE_IN_ANNOUNCEMENT.test(t) && !/[.!?]\s+\S/.test(t.replace(/\d\.\d/g, '')) && !/\b(?:bring(?:s|ing)?|includ(?:es|ing)(?! the updates below)|with|featur\w*|contain\w*|fix\w*|dlc|release date|and the|as well|also|players?)\b/i.test(t) && !/^(?:edit|update)\b[^:]{0,20}\d+\/\d+/i.test(t)
+}
+const withoutLeadAnnouncement = <T extends { items: NoteItem[] }>(sections: T[]): T[] => {
+  const first = sections.findIndex((s) => s.items.length > 0)
+  if (first < 0) return sections
+  const total = sections.reduce((n, s) => n + s.items.length, 0)
+  const head = sections[first]!.items[0]!
+  if (total < 2 || !isAnnouncementLine(head.text)) return sections
+  return sections.map((s, k) => (k === first ? { ...s, items: s.items.slice(1) } : s)).filter((s) => s.items.length > 0)
+}
 /** Items of a release's notes without its sign-off: the trailing run of sign-off lines (thank-yous included), and signatures or survey invites anywhere. */
 const withoutSignOff = <T extends { items: NoteItem[] }>(sections: T[]): T[] => {
   let atEnd = true
@@ -631,17 +650,21 @@ export const stripListMark = (text: string) => text.replace(/^(?:[\s\u00b7\u2022
  * "Base Stats") or a one-word change is never taken for a heading. New posts are grouped as they are read; this repairs the stored ones.
  */
 const HEADING_LABEL = /^(?:general|miscellaneous|misc|others?|stability|performance|stability (?:&|and) performance|performance (?:&|and) stability|bug ?fix(?:es)?|fixed bugs|fixes|fixes (?:&|and) improvements|improvements|gameplay|ui|user interface|interface|audio|sound|graphics|visuals|localization|localisation|content|controls|multiplayer|balance|balancing|accessibility|quests|combat|new features|new content|technical|optimization|optimisation|miscellaneous fixes|general fixes|other changes|other fixes)$/i
+/** bug-263: words that are a heading only when they stand alone between two long lines ("Highlights" in Dawnwalker 1.1); anywhere else they may be a table cell or a change. */
+const LONE_LABEL = /^(?:highlights|key features|what(?:'|’)?s new|overview|summary)$/i
 export const regroupBareHeadings = <T extends { title: string; items: NoteItem[] }>(sections: T[]): T[] => {
-  const label = (i: NoteItem) => HEADING_LABEL.test(i.text.trim().replace(/[:.]+$/, ''))
-  if (!sections.some((s) => s.items.some((i, k) => label(i) && !i.text.includes(' - ') && k < s.items.length))) return sections
+  const bare = (i: NoteItem) => i.text.trim().replace(/[:.]+$/, '')
+  const label = (i: NoteItem, k = -1, all: NoteItem[] = []) =>
+    HEADING_LABEL.test(bare(i)) || (k > 0 && k < all.length - 1 && LONE_LABEL.test(bare(i)) && all[k - 1]!.text.length >= 40 && all[k + 1]!.text.length >= 40)
+  if (!sections.some((s) => s.items.some((i, k) => label(i, k, s.items)))) return sections
   const out: T[] = []
   for (const s of sections) {
-    if (!s.items.some(label)) { out.push(s); continue }
+    if (!s.items.some((i, k) => label(i, k, s.items))) { out.push(s); continue }
     let cur: T | null = null
     const lead: NoteItem[] = []
     const groups: T[] = []
-    for (const i of s.items) {
-      if (label(i)) { cur = { ...s, title: i.text.trim().replace(/[:.]+$/, ''), items: [] }; groups.push(cur); continue }
+    for (const [k, i] of s.items.entries()) {
+      if (label(i, k, s.items)) { cur = { ...s, title: i.text.trim().replace(/[:.]+$/, ''), items: [] }; groups.push(cur); continue }
       if (cur) cur.items.push(i)
       else lead.push(i)
     }
@@ -652,7 +675,7 @@ export const regroupBareHeadings = <T extends { title: string; items: NoteItem[]
 }
 
 export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLines = false): NoteSection[] =>
-  withoutSignOff(regroupBareHeadings(demoteSentenceTitles(sections))).map((s0) => {
+  withoutLeadAnnouncement(withoutSignOff(regroupBareHeadings(demoteSentenceTitles(sections)))).map((s0) => {
     const s = { ...s0, title: leadInTitle(cleanTitle(s0.title)), items: stripStray(s0.items, keepGapLines) }
     const section = sectionPlatforms(s.title)
     return {
