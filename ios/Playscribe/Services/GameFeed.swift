@@ -1,3 +1,13 @@
+    func cantGetUpdates(_ game: CatalogGame) -> Bool {
+        if hasNoPatchSource(game.id) { return true }
+        guard game.isAddedByYou != true, let igdb = game.igdbID, let entry = feedIndexGames?.first(where: { $0.igdbId == igdb }) else { return false }
+        // mf-07: the flag counts here too (God of War Ragnarök was warned on its tile and not in search), and a game whose feed serves
+        // releases is not one we can't get (Astro Bot was warned in search and showed its updates once added).
+        if ps5UpdatesUnreadable(game.id, entry: entry) { return true }
+        guard (gameReleases[game.id] ?? []).isEmpty else { return false }
+        return entry.patchSource == false && (entry.releaseCount ?? 0) == 0
+    }
+
 import Foundation
 
 /// Each library game's full history (docs/api.md `games/<id>.json`). `latest.json` only holds the
@@ -24,8 +34,11 @@ extension FeedClient {
             /// bug-221 (Priya, #1109): true when PS5 updates cannot be read for this game though its PC rows are served (God of War,
             /// The Last of Us Part I: only the PC port's posts). Only ever true; the feed drops it the day the game has a live PS5 row.
             var ps5Unreadable: Bool?
+            /// mf-07: how many releases the feed serves for the game. A `patchSource: false` game with some (Astro Bot's press-reported
+            /// PS5 versions) is not one Playscribe "can't get" updates for, so search, tile, card and page all read it the same way.
+            var releaseCount: Int?
 
-            enum CodingKeys: String, CodingKey { case id, igdbId, name, updatedAt, patchSource, lastSuccessfulCheck, notesReadable, notesLink, ps5Unreadable }
+            enum CodingKeys: String, CodingKey { case id, igdbId, name, updatedAt, patchSource, lastSuccessfulCheck, notesReadable, notesLink, ps5Unreadable, releaseCount }
             init(from decoder: Decoder) throws {
                 let c = try decoder.container(keyedBy: CodingKeys.self)
                 id = try c.decode(String.self, forKey: .id)
@@ -35,6 +48,7 @@ extension FeedClient {
                 patchSource = try c.decodeIfPresent(Bool.self, forKey: .patchSource)
                 notesReadable = try c.decodeIfPresent(Bool.self, forKey: .notesReadable)
                 ps5Unreadable = try c.decodeIfPresent(Bool.self, forKey: .ps5Unreadable)
+                releaseCount = try c.decodeIfPresent(Int.self, forKey: .releaseCount)
                 // https only; anything else is dropped rather than shown.
                 let link: URL? = (try? c.decodeIfPresent(URL.self, forKey: .notesLink)) ?? nil
                 notesLink = link?.scheme == "https" ? link : nil
@@ -43,8 +57,8 @@ extension FeedClient {
                     ? Unreachable(since: try? c.decodeIfPresent(Date.self, forKey: .lastSuccessfulCheck)) : nil
             }
             init(id: String, igdbId: Int? = nil, name: String? = nil, updatedAt: Date? = nil, patchSource: Bool? = nil, unreachable: Unreachable? = nil,
-                 notesReadable: Bool? = nil, ps5Unreadable: Bool? = nil) {
-                self.ps5Unreadable = ps5Unreadable
+                 notesReadable: Bool? = nil, ps5Unreadable: Bool? = nil, releaseCount: Int? = nil) {
+                self.ps5Unreadable = ps5Unreadable; self.releaseCount = releaseCount
                 self.id = id; self.igdbId = igdbId; self.name = name; self.updatedAt = updatedAt
                 self.patchSource = patchSource; self.unreachable = unreachable; self.notesReadable = notesReadable
             }
@@ -199,7 +213,7 @@ extension AppModel {
         let entry = feedIndexGames?.first { $0.id == gameID || (igdb != nil && $0.igdbId == igdb) }
         if ps5UpdatesUnreadable(gameID, entry: entry) { return true }
         guard (gameReleases[gameID] ?? []).isEmpty else { return false }
-        return entry?.patchSource == false
+        return entry?.patchSource == false && (entry?.releaseCount ?? 0) == 0
     }
 
     /// bug-221: the feed flags the game (`ps5Unreadable`) and serves no PS5 row for it. The flag goes by itself the day a PS5 row is live.
