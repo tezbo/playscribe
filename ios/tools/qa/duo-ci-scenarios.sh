@@ -1749,7 +1749,7 @@ tabclose|tabclose-*) # Quinn (Nadia/Sam 28 Dec): Library in Tabletop at std. (a)
   done ;;
 tourdead|tourdead-*) # Quinn (Max, #1143 mf-02): tour dead end, Dome Keeper (igdb 200611). tourdead-<std|ax5>-<closed|tabletop>; default all four. Stills: 1 step after Add, 2 Library with alerts offer after Done, 3 (Closed only) Book prompt after Not now.
   for v in std-closed ax5-closed std-tabletop ax5-tabletop; do
-    case "$1" in tourdead-*) [ "tourdead-$v" = "$1" ] || continue ;; esac
+    case "$s" in tourdead-*) [ "tourdead-$v" = "$s" ] || continue ;; esac
     sz=UICTContentSizeCategoryL; case "$v" in ax5*) sz=$AX5 ;; esac
     for part in step done; do
       rt=tour/deadend/200611; [ $part = done ] && rt=tour/deadend/200611/done
