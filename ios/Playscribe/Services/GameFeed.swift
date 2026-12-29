@@ -57,13 +57,16 @@ extension FeedClient {
         var issues: [KnownIssue]
         /// Companion tips (s-07-tips-app-wire); absent for most games.
         var tips: [CompanionTip]
-        enum CodingKeys: String, CodingKey { case releases, issues, tips }
+        /// 0.9: big content launches the feed names, filed as news or patch posts; absent for most games.
+        var contentLaunches: [ContentLaunch]
+        enum CodingKeys: String, CodingKey { case releases, issues, tips, contentLaunches }
         init(from decoder: Decoder) throws {
             let c = try decoder.container(keyedBy: CodingKeys.self)
             releases = try c.decode([Release].self, forKey: .releases)
             // Additive: a bad or missing issues or tips list never costs the history.
             issues = (try? c.decodeIfPresent([KnownIssue].self, forKey: .issues)) ?? []
             tips = (try? c.decodeIfPresent([CompanionTip].self, forKey: .tips)) ?? []
+            contentLaunches = (try? c.decodeIfPresent([ContentLaunch].self, forKey: .contentLaunches)) ?? []
         }
     }
 
@@ -128,6 +131,7 @@ extension AppModel {
                 out[c.gameID] = h.releases.map { $0.reassigned(to: c.gameID).shownFor(game: game(c.gameID)?.name) }
                 gameIssues[c.gameID] = h.issues
                 gameTips[c.gameID] = h.tips
+                gameLaunches[c.gameID] = h.contentLaunches
                 markPastAsRead(out[c.gameID] ?? [])
             }
         }
@@ -163,6 +167,7 @@ extension AppModel {
             gameReleases[gameID] = fresh
             gameIssues[gameID] = history.issues
             gameTips[gameID] = history.tips
+            gameLaunches[gameID] = history.contentLaunches
         }
         alertAddressedIssues()
         notifyNewlyOnPS5()
