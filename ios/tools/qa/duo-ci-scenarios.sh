@@ -1768,7 +1768,7 @@ swipeprobe|swipeprobe-*) # Quinn diagnostic (#1158): which sim-use swipe start p
   for v in $vs; do
     W=951; case "$v" in tabletop|openp) W=669 ;; esac
     y=300; case "$v" in tabletop|openp) y=700 ;; esac
-    lim=640; case "$v" in tabletop|openp) lim=930;; esac
+    lim=640; case "$v" in tabletop) lim=930;; openp) lim=840;; esac
     for xd in 0:0.8 5:0.8 5:3 12:3 0:3; do
       x=${xd%%:*}; dur=${xd##*:}
       launch -qaRoute demo -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 8
@@ -1797,7 +1797,7 @@ swipeback|swipeback-*) # Quinn (Theo, #1158 bug-261): swipe back from Control's 
       launch -qaRoute demo -UIPreferredContentSizeCategoryName $sz; sleep 8
       case "$v" in *openp) fold 180 portrait || { echo "swipeback $v: FOLD FAILED"; continue 2; }; sleep 12 ;; *open) fold 180 landscape-left || { echo "swipeback $v: FOLD FAILED"; continue 2; }; sleep 12 ;; *book) fold 120 landscape-left || { echo "swipeback $v: FOLD FAILED"; continue 2; }; sleep 12 ;; *tabletop) fold 90 portrait || { echo "swipeback $v: FOLD FAILED"; continue 2; }; sleep 14 ;; esac
       # the page must be PUSHED (a route straight to a game page has nothing to pop): tap Control's tile in the demo Library, scrolling if it is below the fold
-      lim=640; case "$v" in *tabletop|*openp) lim=930;; esac
+      lim=640; case "$v" in *tabletop) lim=930;; *openp) lim=840;; esac
       for k in 1 2 3 4 5; do
         e=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#tile-control-resonant' | head -1)
         ex=$(echo "$e" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $1+$3/2}'); ey=$(echo "$e" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $2+$4/2}')
