@@ -1980,6 +1980,27 @@ upcomingorder) # Quinn (Max, #1153 bug-259): library/upcoming (UpcomingView, liv
     sim-use ui --device "$UDID" 2>/dev/null | grep -E '"[^"]*(Coming|Early access|Q[1-4] 20|20[0-9][0-9]|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[^"]*"' | grep -vE 'Checked|Heading  "Library"|qa-' | cut -c1-170 | sed "s/^/upcomingorder $k: /"
     sim-use swipe --from 233,560 --to 233,220 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2
   done ;;
+offercard|offercard-*) # Quinn (#1162, issue #1161): the alerts card AFTER THE TILES (topCards) on the demo Library. offercard-<std|ax5>-<closed|book|tabletop>; default ax5-book ax5-closed ax5-tabletop std-book. Scrolls in short steps until Not now is listed whole on screen, then a still; VALID/VOID printed per variant.
+  vs="ax5-book ax5-closed ax5-tabletop std-book"; case "$s" in offercard-*) vs="${s#offercard-}";; esac
+  for v in $vs; do
+    sz=UICTContentSizeCategoryL; case "$v" in ax5*) sz=$AX5;; esac
+    launch -qaRoute demo -UIPreferredContentSizeCategoryName $sz; sleep 7
+    case "$v" in
+      *book) fold 120 landscape-left || { echo "offercard $v: VOID, FOLD FAILED"; continue; }; sleep 12; sx=230; sa=480; sb=360; lo=20; hi=640 ;;
+      *tabletop) fold 90 portrait || { echo "offercard $v: VOID, FOLD FAILED"; continue; }; sleep 14; sx=300; sa=880; sb=760; lo=500; hi=935 ;;
+      *) sx=190; sa=520; sb=400; lo=20; hi=660 ;;
+    esac
+    ok=no
+    for k in $(seq 1 24); do
+      ui=$(sim-use ui --device "$UDID" 2>/dev/null)
+      y=$(echo "$ui" | grep '"Not now"' | head -1 | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '(),x' '    ' | awk '{printf "%d %d", $2, $2+$4}')
+      t=$(echo "$ui" | grep 'Button  "Turn on alerts"' | head -1 | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '(),x' '    ' | awk '{printf "%d", $2}')
+      if [ -n "$y" ] && [ -n "$t" ] && [ "${y#* }" -le $((hi-50)) ] && [ "$t" -ge "$lo" ]; then ok=yes; break; fi
+      sim-use swipe --from $sx,$sa --to $sx,$sb --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1
+    done
+    snap offercard "$v-card"; echo "$ui" | grep -E 'foldAudit|Know when|Turn on alerts|Not now' | cut -c1-170 | sed "s/^/offercard $v: /"
+    [ "$ok" = yes ] && echo "offercard $v: VALID, card on screen after $k steps" || echo "offercard $v: VOID, both buttons never on screen together"
+  done ;;
 tourprompt) # Quinn (Iris hold 8201180901, #1143): Closed std, the alerts offer left up for more than 60 s, then Not now, then a still about 3 s later: the Book prompt must show on its own (it hides itself after 20 s).
   launch -qaRoute tour/deadend/200611/done -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 8
   ln=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#outerNoticeNotNow' | head -1); echo "tourprompt notice Not now: ${ln:-NONE}"
