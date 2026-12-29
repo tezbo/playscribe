@@ -131,6 +131,7 @@ extension AppModel {
                 out[c.gameID] = h.releases.map { $0.reassigned(to: c.gameID).shownFor(game: game(c.gameID)?.name) }
                 gameIssues[c.gameID] = h.issues
                 gameTips[c.gameID] = h.tips
+                gameLaunches[c.gameID] = h.contentLaunches
                 markPastAsRead(out[c.gameID] ?? [])
             }
         }
@@ -166,6 +167,7 @@ extension AppModel {
             gameReleases[gameID] = fresh
             gameIssues[gameID] = history.issues
             gameTips[gameID] = history.tips
+            gameLaunches[gameID] = history.contentLaunches
         }
         alertAddressedIssues()
         notifyNewlyOnPS5()

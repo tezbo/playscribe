@@ -29,4 +29,27 @@ struct ContentLaunchTests {
         let none = try JSONDecoder().decode(FeedClient.GameHistory.self, from: Data(#"{"releases":[]}"#.utf8))
         #expect(none.contentLaunches.isEmpty)
     }
+
+    // mf-01: the page's words
+
+    @Test func aLaunchRowNamesItAndItsKindWithTheDay() {
+        let s = ComebackSummary(releases: [], since: Self.since, launches: [Self.launch("Sea of Sorrow", "2026-11-12", .freeUpdate)])
+        #expect(s.launchRows.map(\.line) == ["Free update 12 Nov 2026"])
+        #expect(s.launchRows.first?.spoken == "Sea of Sorrow, free update, 12 November 2026")
+        #expect(ComebackSummary(releases: [], since: Self.since, launches: [Self.launch("x", "2026-07-01", .dlc)]).launchRows.first?.line == "DLC 1 Jul 2026")
+    }
+
+    @Test func aBreakWithOnlyALaunchCountsLaunchesNotUpdates() {
+        let one = ComebackSummary(releases: [], since: Self.since, launches: [Self.launch("a", "2026-07-01")])
+        #expect(one.stageLine == "1 new launch since your break" && one.addsSomething)
+        let two = ComebackSummary(releases: [], since: Self.since, finished: true, launches: [Self.launch("a", "2026-07-01"), Self.launch("b", "2026-08-01")])
+        #expect(two.stageLine == "2 new launches since you finished")
+    }
+
+    @Test func aYearOrMoreCountsOnlyTheLastYearOfLaunches() {
+        let now = ISO8601DateFormatter().date(from: "2026-12-28T00:00:00Z")!
+        let s = ComebackSummary(releases: [], since: PlayStatus.openEnded, now: now,
+                                launches: [Self.launch("old", "2024-05-20"), Self.launch("new", "2026-09-01")])
+        #expect(s.launches.map(\.id) == ["new"])
+    }
 }

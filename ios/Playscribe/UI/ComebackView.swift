@@ -42,13 +42,13 @@ struct ComebackView: View {
     var body: some View {
         Group {
             if duo.oneColumn {
-                scroll { stage; leadGroup; brings; changed; gallery; world; if pins { secondaryActions } else { actions } }
+                scroll { stage; launchSection; leadGroup; brings; changed; gallery; world; if pins { secondaryActions } else { actions } }
                     .safeAreaInset(edge: .bottom, spacing: 0) { if pins { pinnedActions } }
             } else if duo.pose == .book {
                 // bug-173 (Iris): the left page carries the case to return (stage, what it brings, what changed), so it is never half
                 // empty; the right page the gallery, the world and the actions, its primary action pinned in view at std.
                 SplitArrangement {
-                    scroll { stage; leadGroup; brings; changed }
+                    scroll { stage; launchSection; leadGroup; brings; changed }
                 } secondary: {
                     scroll { gallery; world; if pins { secondaryActions } else { actions } }
                         .safeAreaInset(edge: .bottom, spacing: 0) { if pins { pinnedActions } }
@@ -61,7 +61,7 @@ struct ComebackView: View {
                         .environment(\.viewOnlyStage, true)
                         .auditActive(false)
                 } secondary: {
-                    scroll { countAndReason; leadGroup; brings; changed; gallery; world; if pins { secondaryActions } else { actions } }
+                    scroll { countAndReason; launchSection; leadGroup; brings; changed; gallery; world; if pins { secondaryActions } else { actions } }
                         .safeAreaInset(edge: .bottom, spacing: 0) { if pins { pinnedActions } }
                         // The rail stands over the lower half's trailing edge (9ef6352 stills: lines and the bar ran under it).
                         .padding(.trailing, railWidth)
@@ -204,6 +204,29 @@ struct ComebackView: View {
 
     /// A bug break whose updates list no fixes says so (Iris): New leads, and the reason line stays honest.
     private var reasonText: String? { content.summary.reasonLine(content.reasonLine, lead: content.lead) }
+
+    // MARK: 1a. New content (mf-01)
+
+    /// A content launch the feed names (an expansion, DLC or free update) leads the page for a break of any reason. Only what the feed
+    /// holds shows; a game with none shows nothing here.
+    @ViewBuilder private var launchSection: some View {
+        let rows = content.summary.launchRows
+        if !rows.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                SectionHeader(title: "New content since your break")
+                ForEach(rows) { r in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(r.name).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Text(r.line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(r.spoken)
+                }
+            }
+            .accessibilityIdentifier("comebackLaunches")
+        }
+    }
 
     // MARK: 1b. What it brings (bug-173)
 
@@ -523,7 +546,7 @@ struct ComebackRow: View {
             let what = c.summary.likely == 0 ? "PS5 update" : "update"
             Button { model.openComeback(gameID) } label: {
                 HStack {
-                    Text("\(c.summary.eyebrow): \(n) \(what)\(n == 1 ? "" : "s")").font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.action)
+                    Text(n == 0 ? "\(c.summary.eyebrow): new content" : "\(c.summary.eyebrow): \(n) \(what)\(n == 1 ? "" : "s")").font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.action)
                         .multilineTextAlignment(.leading)
                     Spacer(minLength: 8)
                     Image(systemName: "chevron.forward").foregroundStyle(PlayscribeRole.textSecondary).accessibilityHidden(true)

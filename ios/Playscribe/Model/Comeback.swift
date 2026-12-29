@@ -45,8 +45,19 @@ nonisolated struct ComebackBrings: Hashable {
 /// 0.9 idea-content-launches-on-break-page: a big content launch (expansion, DLC, major free update) the feed names, even when the studio
 /// filed it as news and not as patch notes. Words for its label and alert are Ezra's; the field is agreed with Priya (games/<id>.json
 /// `contentLaunches`, absent when none).
+nonisolated struct ComebackLaunchRow: Hashable, Identifiable {
+    var id: String
+    var name: String
+    var line: String
+    var spoken: String
+}
+
 nonisolated struct ContentLaunch: Decodable, Hashable, Identifiable {
-    enum Kind: String, Decodable { case expansion, dlc, freeUpdate = "free-update" }
+    enum Kind: String, Decodable {
+        case expansion, dlc, freeUpdate = "free-update"
+        /// Ezra: "Expansion", "DLC", "Free update".
+        var label: String { switch self { case .expansion: "Expansion"; case .dlc: "DLC"; case .freeUpdate: "Free update" } }
+    }
     var id: String
     var name: String
     var kind: Kind
@@ -134,7 +145,7 @@ nonisolated struct ComebackSummary: Hashable {
     nonisolated static let yearOrMoreDays: TimeInterval = 365
 
     /// A finished game gets the page only when an update adds something (Nadia, 15 Dec).
-    var addsSomething: Bool { newCount > 0 }
+    var addsSomething: Bool { newCount > 0 || !launches.isEmpty }
 
     /// The count under the name, with a subject (bug-229, Ezra): "The 10 PS5 updates since your break list 38 fixes." for several updates
     /// ("The 10 updates" when any is assumed, "since you finished" for a finished game), "Patch 2 lists 14 fixes." for one. The kind follows
@@ -198,6 +209,18 @@ nonisolated struct ComebackSummary: Hashable {
     /// Content launches since the break, newest first; they lead "New since your break".
     var launches: [ContentLaunch] = []
     var isEmpty: Bool { updates.isEmpty && launches.isEmpty }
+
+    /// One row per content launch, newest first (Ezra's words): the name, then "<Kind> 11 Dec 2026"; VoiceOver "Sea of Sorrow, free
+    /// update, 11 December 2026". Nothing about PS5: the feed names the launch, not where the player can get it.
+    var launchRows: [ComebackLaunchRow] {
+        launches.compactMap { l in
+            guard let d = l.day else { return nil }
+            let f = DateFormatter()
+            f.locale = Locale(identifier: "en_GB"); f.timeZone = .gmt; f.dateFormat = "d MMMM yyyy"
+            return ComebackLaunchRow(id: l.id, name: l.name, line: "\(l.kind.label) \(Self.dayMonthYear(d))",
+                                     spoken: "\(l.name), \(l.kind.label.lowercased()), \(f.string(from: d))")
+        }
+    }
 
     /// Updates in the window the page does not count because the game page files them under PC updates (30 days old, never confirmed on PS5).
     private(set) var pcOnlyLeftOut = 0
@@ -267,6 +290,11 @@ nonisolated struct ComebackSummary: Hashable {
 
     /// "3 PS5 updates since 14 Aug 2026"; one update: "Patch 2 is out on PS5", or "Patch 2 is likely on PS5" when only assumed.
     var stageLine: String {
+        // A break whose only news is a content launch: no update count to give (mf-01).
+        if updates.isEmpty, !launches.isEmpty {
+            let tail = finished ? "since you finished" : "since your break"
+            return launches.count == 1 ? "1 new launch \(tail)" : "\(launches.count) new launches \(tail)"
+        }
         if updates.count == 1, let r = updates.first {
             // bug-167: once a likely update is 30 days old, say what we know without PS5.
             if let s = r.staleLikely(now: now) {
