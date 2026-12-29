@@ -9,15 +9,17 @@ import { fileURLToPath } from 'node:url'
 
 const script = join(dirname(fileURLToPath(import.meta.url)), '..', 'deploy.sh')
 
-function deploy(result) {
+function deploy(result, record = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'relay-deploy-'))
   writeFileSync(join(dir, 'settings.json'), JSON.stringify({ success: true, result }))
+  writeFileSync(join(dir, 'record.json'), JSON.stringify({ success: true, result: record }))
   writeFileSync(join(dir, 'curl'), `#!/usr/bin/env bash
 all="$*"
 case "$all" in
   *http_code*Bearer*) printf 200 ;;
   *http_code*) printf 401 ;;
   *script-settings*) cat "${dir}/settings.json" ;;
+  *workers/workers/*) cat "${dir}/record.json" ;;
   *namespaces*) echo '{"success":true,"result":[{"title":"playscribe-relay","id":"ns1"}]}' ;;
   *metadata=*) for a in "$@"; do case "$a" in metadata=*) printf '%s' "$a" > "${dir}/meta" ;; esac; done; echo '{"success":true}' ;;
   *) echo '{"success":true,"ok":true,"result":{}}' ;;
@@ -52,4 +54,13 @@ for (const [name, result] of Object.entries({
   const { run } = deploy(result)
   assert.notEqual(run.status, 0)
   assert.match(run.stderr, /not confirmed off/)
+})
+
+// What Cloudflare answered on 30 Dec 2026: the script settings said nothing about logs.
+const silent = { observability: null, logpush: false, tail_consumers: null }
+
+test('silent script settings: the Worker record decides', () => {
+  assert.match(deploy(silent, off).run.stdout, /request logs: off/)
+  for (const record of [{}, { observability: null }, { observability: { enabled: true } }]) assert.notEqual(deploy(silent, record).run.status, 0)
+  assert.notEqual(deploy(off, { observability: { enabled: true } }).run.status, 0, 'one yes is enough to fail')
 })
