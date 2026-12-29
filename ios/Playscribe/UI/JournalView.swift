@@ -319,7 +319,7 @@ struct ReleaseBody: View {
                     .accessibilityAddTraits(.isHeader)
                     .readingMark("mark-\(r.id)-\(g.kind.rawValue)")
                 ForEach(Array(g.sections.enumerated()), id: \.offset) { i, section in
-                    NoteSectionView(release: r, section: section, key: sectionKeys[gi][i]).readingMark("mark-\(r.id)-\(g.kind.rawValue)-\(i)")
+                    NoteSectionView(release: r, section: section, key: sectionKeys[gi][i], kindName: g.kind.rawValue).readingMark("mark-\(r.id)-\(g.kind.rawValue)-\(i)")
                 }
             }
             // Accessibility sizes: the Bookmark and Mark as read buttons stack, each the full width, so a label wraps on
@@ -486,6 +486,8 @@ struct NoteSectionView: View {
     var section: NoteSection
     /// The key for this group's open state and spoiler reveals; unique on the page (see `keys`).
     var key: String
+    /// The group's kind (New, Fixed, Balance, Other changes): VoiceOver says it after the name, so two groups called the same read apart.
+    var kindName: String
     @State private var showPC = false
 
     /// One key per group, in page order, for every group of every kind. The first group with a title keeps the key it always had
@@ -524,13 +526,13 @@ struct NoteSectionView: View {
         let ps5Items = release.isPS5Listed ? shown.filter { !$0.isPCOnly } : shown
         let pcOnly = release.isPS5Listed ? shown.filter(\.isPCOnly) : []
         let hidden = ps5Items.filter { $0.spoiler == true }.count
+        // A group whose every line is a spoiler hides its name too: a sub-heading can name a character or a reveal (R-5).
+        let titleHidden = !ps5Items.isEmpty && hidden == ps5Items.count && !model.isRevealed(key, gameID: release.gameID)
+        let title = titleHidden ? "Hidden for spoilers" : LinkedText.clean(section.title)
+        let count = Self.countWords(Self.countLine(total: ps5Items.count, hidden: hidden, spoilersShown: model.spoilersShown(release.gameID), titleHidden: titleHidden))
         VStack(alignment: .leading, spacing: 8) {
             // The same animation as Details and More (snappy, instant under Reduce Motion), not a bare state change.
             Button { withAnimation(Motion.moving(.snappy)) { model.setExpanded(key, !open) } } label: {
-                // A group whose every line is a spoiler hides its name too: a sub-heading can name a character or a reveal (R-5).
-                let titleHidden = !ps5Items.isEmpty && hidden == ps5Items.count && !model.isRevealed(key, gameID: release.gameID)
-                let title = titleHidden ? "Hidden for spoilers" : LinkedText.clean(section.title)
-                let count = Self.countWords(Self.countLine(total: ps5Items.count, hidden: hidden, spoilersShown: model.spoilersShown(release.gameID), titleHidden: titleHidden))
                 let chevron = Image(systemName: "chevron.down").rotationEffect(.degrees(open ? 180 : 0)).foregroundStyle(PlayscribeRole.textSecondary)
                 if typeSize.isAccessibilitySize {
                     // Stacked (Iris, r054 Closed AX5): the name on its own full-width lines in whole words, the count and the
@@ -558,6 +560,9 @@ struct NoteSectionView: View {
                 }
             }
             .buttonStyle(.plain)
+            // Name, kind, count: the displayed name (a spoiler group's name stays hidden) so two groups called the same read apart.
+            .accessibilityLabel("\(title), \(kindName), \(count)")
+            .accessibilityValue(open ? "Expanded" : "Collapsed")
             .tappableFrame()
             if open {
                 let visible = allShown ? ps5Items.count : min(5, ps5Items.count)

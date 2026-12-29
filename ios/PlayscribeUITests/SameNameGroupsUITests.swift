@@ -1,0 +1,42 @@
+import XCTest
+
+/// R-5a (bug-265, Terry, build 33): "Quality of life changes" stands under New and under Fixed; opening one must leave the other shut, and the two
+/// must read apart for VoiceOver. The locators are the groups' names only, so the first test also compiles against, and fails on, the old keying.
+@MainActor
+final class SameNameGroupsUITests: XCTestCase {
+    private func launch(ax5: Bool = false) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-qaRoute", "samename/dawnwalker"]
+            + (ax5 ? ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"] : [])
+        app.launch()
+        return app
+    }
+
+    private func any(_ app: XCUIApplication, beginning text: String) -> XCUIElementQuery {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", text))
+    }
+
+    func testOpeningTheFixedGroupLeavesTheNewGroupShut() throws {
+        for ax5 in [false, true] {
+            let app = launch(ax5: ax5)
+            let groups = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Quality of life changes"))
+            XCTAssertTrue(groups.element(boundBy: 1).waitForExistence(timeout: 15), "both same-named groups should be on the page (ax5 \(ax5))")
+            let fixed = groups.element(boundBy: 1)   // New comes first on the page, then Fixed
+            XCTAssertTrue(app.scrollUntilHittable(fixed), "Fixed's group not reachable (ax5 \(ax5))")
+            fixed.tap()
+            XCTAssertTrue(any(app, beginning: "Fixed the cursor jumping").firstMatch.waitForExistence(timeout: 5), "Fixed's own line should show (ax5 \(ax5))")
+            XCTAssertFalse(any(app, beginning: "Added a button to sort").firstMatch.exists, "New's group opened with Fixed's (ax5 \(ax5))")
+            app.terminate()
+        }
+    }
+
+    func testTwoGroupsWithOneNameReadApart() throws {
+        let app = launch()
+        let groups = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Quality of life changes"))
+        XCTAssertTrue(groups.element(boundBy: 1).waitForExistence(timeout: 15))
+        let labels = (0..<groups.count).map { groups.element(boundBy: $0).label }
+        XCTAssertEqual(Set(labels).count, labels.count, "two groups read the same: \(labels)")
+        XCTAssertTrue(labels.contains { $0.contains(", New,") } && labels.contains { $0.contains(", Fixed,") }, "kind missing: \(labels)")
+        app.terminate()
+    }
+}
