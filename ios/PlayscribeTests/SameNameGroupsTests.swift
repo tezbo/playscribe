@@ -42,4 +42,12 @@ struct SameNameGroupsTests {
         #expect(m.isExpanded(keys[1][0]))
         #expect(!m.isExpanded(keys[0][0]), "New's group stays shut while Fixed's opens")
     }
+
+    @Test @MainActor func aSpoilerRevealedInOneStaysHiddenInTheOther() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "samename-\(UUID().uuidString).json"))
+        let keys = NoteSectionView.keys(releaseID: "r1", titles: titles())
+        m.reveal("\(keys[1][0]):0")   // a line's key is its group's key and its place, as NoteSectionView builds it
+        #expect(m.isRevealed("\(keys[1][0]):0", gameID: "g"))
+        #expect(!m.isRevealed("\(keys[0][0]):0", gameID: "g"))
+    }
 }

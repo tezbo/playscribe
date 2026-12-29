@@ -23,9 +23,12 @@ final class SameNameGroupsUITests: XCTestCase {
             XCTAssertTrue(groups.element(boundBy: 1).waitForExistence(timeout: 15), "both same-named groups should be on the page (ax5 \(ax5))")
             let fixed = groups.element(boundBy: 1)   // New comes first on the page, then Fixed
             XCTAssertTrue(app.scrollUntilHittable(fixed), "Fixed's group not reachable (ax5 \(ax5))")
+            let before = fixed.frame.minY
             fixed.tap()
             XCTAssertTrue(any(app, beginning: "Fixed the cursor jumping").firstMatch.waitForExistence(timeout: 5), "Fixed's own line should show (ax5 \(ax5))")
             XCTAssertFalse(any(app, beginning: "Added a button to sort").firstMatch.exists, "New's group opened with Fixed's (ax5 \(ax5))")
+            // At rest only; the movement itself is read on a recording.
+            XCTAssertEqual(groups.element(boundBy: 1).frame.minY, before, accuracy: 1, "the tapped title moved (ax5 \(ax5))")
             app.terminate()
         }
     }

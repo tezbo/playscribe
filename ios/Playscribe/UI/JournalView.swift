@@ -531,8 +531,7 @@ struct NoteSectionView: View {
         let title = titleHidden ? "Hidden for spoilers" : LinkedText.clean(section.title)
         let count = Self.countWords(Self.countLine(total: ps5Items.count, hidden: hidden, spoilersShown: model.spoilersShown(release.gameID), titleHidden: titleHidden))
         VStack(alignment: .leading, spacing: 8) {
-            // The same animation as Details and More (snappy, instant under Reduce Motion), not a bare state change.
-            Button { withAnimation(Motion.moving(.snappy)) { model.setExpanded(key, !open) } } label: {
+            Button { model.setExpanded(key, !open) } label: {
                 let chevron = Image(systemName: "chevron.down").rotationEffect(.degrees(open ? 180 : 0)).foregroundStyle(PlayscribeRole.textSecondary)
                 if typeSize.isAccessibilitySize {
                     // Stacked (Iris, r054 Closed AX5): the name on its own full-width lines in whole words, the count and the
