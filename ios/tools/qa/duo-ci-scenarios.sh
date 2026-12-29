@@ -1888,6 +1888,7 @@ libtiles|libtiles-*) # Quinn (Max, #1145 mf-08): demo Library tile captions. lib
       sim-use swipe --from 233,560 --to 233,220 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
     done
     sim-use swipe --from 233,560 --to 233,300 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap libtiles "$v-tiles-more"; sim-use ui --device "$UDID" 2>/dev/null | grep '#tile-' | cut -c1-200 | sed "s/^/libtiles $v tile-more: /"
+    case "$v" in *book) for k in 1 2 3; do sim-use swipe --from 250,560 --to 250,120 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap libtiles "$v-left-scroll-$k"; sim-use ui --device "$UDID" 2>/dev/null | grep '#tile-' | cut -c1-200 | sed "s/^/libtiles $v left-$k: /"; done ;; esac
   done ;;
 idxgame|idxgame-*) # Quinn (Max, #1153 bug-260): index-game/19449 (Dragon Ball: Xenoverse 2) game page, frame dump of the genre badge block against the first trailer row. idxgame-<std|ax5>-<closed|closedl|book|tabletop|openl|openp>; default std-openl ax5-openl (Open landscape is Terry's failing pose). Prints every element line with its frame on the first screen and after each of three scrolls, plus a still each.
   vs="std-openl ax5-openl"; case "$s" in idxgame-*) vs="${s#idxgame-}";; esac
