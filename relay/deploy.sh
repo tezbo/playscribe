@@ -33,6 +33,20 @@ sub="${RELAY_SUBDOMAIN:-playscribe}"
 got="$(cf "$API/workers/subdomain" | jq -r '.result.subdomain // empty' 2>/dev/null || true)"
 [ -n "$got" ] && sub="$got"
 
+# bug-267: how many records without alerts still hold alert details (levels, quiet hours, environment, locale, team). Prints a count only,
+# never a record. Counted before the upload, while the old Worker answers, and at the end: reading a page cleans up to 5 of them.
+left_behind() {
+  local total=0 cursor="" page n
+  while :; do
+    page="$(curl -sS -H "Authorization: Bearer $ADMIN" "https://$NAME.$sub.workers.dev/admin/devices${cursor:+?cursor=$cursor}" || true)"
+    n="$(echo "$page" | jq '[.devices[] | select(.token == null) | select(.locale != null or .environment != null or .quiet != null or .team == true or any(.follows[]; has("notify")))] | length' 2>/dev/null)" || n=""
+    [ -n "$n" ] || { echo "not counted"; return 0; }
+    total=$((total + n)); cursor="$(echo "$page" | jq -r '.cursor // empty | @uri')"
+    [ -n "$cursor" ] || { echo "$total"; return 0; }
+  done
+}
+echo "records without alerts that still hold alert details, before: $(left_behind)"
+
 # 3. The script, with its KV binding, the admin secret and the register rate limit (5 new devices a minute per address).
 # FEED_DISPATCH_TOKEN (optional): lets the Worker's cron start the Feed workflow when GitHub's schedule does not (docs/push-relay.md "Feed cron").
 # RELAY_BLOCKLIST (optional): device ids and addresses to refuse, bound as the BLOCKLIST secret; the list lives only in the repository secret (docs/push-relay.md "Block list").
@@ -55,12 +69,6 @@ curl -fsS "$url/health" | jq -c .
 code="$(curl -s -o /dev/null -w '%{http_code}' "$url/admin/devices")"; echo "admin without token: $code"; [ "$code" = 401 ]
 code="$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $ADMIN" "$url/admin/devices")"; echo "admin with token: $code"; [ "$code" = 200 ]
 
-# 6. How many records without alerts still hold alert details (levels, quiet hours, environment, locale, team). Prints a count only, never a record.
-# Older ones are stripped the next time their app sends its list, so this should fall to 0.
-total=0; cursor=""
-while :; do
-  page="$(curl -sS -H "Authorization: Bearer $ADMIN" "$url/admin/devices${cursor:+?cursor=$cursor}")"
-  n="$(echo "$page" | jq '[.devices[] | select(.token == null) | select(.locale != null or .environment != null or .quiet != null or .team == true or any(.follows[]; has("notify")))] | length')" || { echo "records without alerts: not counted"; break; }
-  total=$((total + n)); cursor="$(echo "$page" | jq -r '.cursor // empty | @uri')"
-  [ -n "$cursor" ] || { echo "records without alerts that still hold alert details: $total"; break; }
-done
+# 6. The same count after the upload, reading again while the clean-up works through them.
+for i in 1 2 3 4 5 6; do left="$(left_behind)"; [ "$left" = 0 ] && break; sleep "${LEFT_WAIT:-10}"; done
+echo "records without alerts that still hold alert details, after: $left"

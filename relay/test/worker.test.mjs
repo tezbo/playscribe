@@ -378,6 +378,15 @@ test('alerts off with the hourly opt-in on: only the games and a code are left, 
   env.KV.raw.set(`d:${id}`, JSON.stringify({ ...before, token: null }))
   await call(env, 'PUT', '/v1/devices/me/follows', { follows: [{ gameId: 'dawnwalker' }, { igdbId: 7 }] }, deviceKey)
   onlyGames()
+  // One whose app never calls again: the Feed job's read strips it, writes nothing more on the next read, and leaves alert records alone.
+  const push = await (await call(env, 'POST', '/v1/devices', { apnsToken: token('c'), quietHours, follows: [{ gameId: 'dawnwalker', notify: 'major' }] })).json()
+  env.KV.raw.set(`d:${id}`, JSON.stringify({ ...before, token: null }))
+  await call(env, 'GET', '/admin/devices', undefined, ADMIN)
+  onlyGames()
+  const writes = env.KV.writes
+  await call(env, 'GET', '/admin/devices', undefined, ADMIN)
+  assert.equal(env.KV.writes, writes)
+  assert.deepEqual(JSON.parse(env.KV.raw.get(`d:${push.deviceId}`)).quiet, quietHours)
 })
 
 test('follows opt-in: PATCH on a record without a token takes hourly only, until the PATCH that adds a token', async () => {
