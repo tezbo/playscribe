@@ -134,3 +134,15 @@ test('"Known Issues" is not a heading label: a section of that name would publis
   assert.deepEqual(out.map((s) => s.title), ['Stability'])
   assert.equal(out[0]!.items.length, 3)
 })
+
+test('bug-263: a first line that only announces the update is not a change, a line with news stays', async () => {
+  const { tagNotes, isAnnouncementLine } = await import('../src/ingest/notes.ts')
+  const it = (text: string) => ({ text, category: 'other' as const, pcOnly: false, ps5ProOnly: false })
+  assert.equal(isAnnouncementLine('Update 1.1 is out now on PC, PlayStation 5, and Xbox Series X|S!'), true)
+  assert.equal(isAnnouncementLine('Patch 1.18 is now live, and the DLC final release date is now set for February 26th!'), false)
+  assert.equal(isAnnouncementLine('A small hotfix is live on every platform fixing a bug from update 1.6.'), false)
+  const out = tagNotes([{ title: 'Changes', items: [it('Update 1.1 is out now on PC, PlayStation 5, and Xbox Series X|S!')] }, { title: 'Miscellaneous', items: [it('Added controller deadzone settings in Options.')] }])
+  assert.deepEqual(out.map((s) => s.title), ['Miscellaneous'])
+  const alone = tagNotes([{ title: 'Changes', items: [it('Patch 1.0.4 is now live!')] }])
+  assert.equal(alone[0]?.items.length, 1)
+})

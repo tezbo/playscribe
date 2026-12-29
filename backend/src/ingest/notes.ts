@@ -538,6 +538,25 @@ export const isSignOffLine = (text: string, atEnd = false): boolean => {
   // A thank-you is a sign-off only at the very end of the notes, beside the other sign-offs; mid-list it may carry news ("Thanks to these changes…").
   return atEnd && /^(?:thanks|thank you)\b/i.test(t) && !/\b(?:hotfix|patch|version|here (?:is|are)|solv|fix|new|release|changes|effort)/i.test(t)
 }
+/**
+ * bug-263 (Dawnwalker 1.1): the post's first line "Update 1.1 is out now on PC, PlayStation 5, and Xbox Series X|S!" is an announcement, not a change.
+ * Dropped only as the very first line of the notes, only when it is short, names an update/patch/version number as out or live, carries no change verb,
+ * and other lines remain. Read time only: the stored notes keep the line, so PS5 evidence (which reads stored text) is untouched.
+ */
+const ANNOUNCEMENT = /\b(?:update|patch|hotfix|version|ver\.?|build)\b.*\d.*\b(?:is|are|has been|have been)\s+(?:now\s+|officially\s+)?(?:out|live|available|released|rolling out)\b|\b(?:is|are)\s+(?:now\s+)?(?:out|live|available)\b.*\b(?:update|patch|hotfix|version)\s*#?\d/i
+const CHANGE_IN_ANNOUNCEMENT = /\b(?:fix(?:ed|es)?|add(?:ed|s)|improv(?:ed|es)|remov(?:ed|es)|adjust(?:ed|s)|rework(?:ed|s)|introduc(?:ed|es)|new feature)\b/i
+export const isAnnouncementLine = (text: string): boolean => {
+  const t = text.trim()
+  return t.length <= 110 && ANNOUNCEMENT.test(t) && !/[.!?]\s+\S/.test(t.replace(/\d\.\d/g, '')) && !CHANGE_IN_ANNOUNCEMENT.test(t) && !/[.!?]\s+\S/.test(t.replace(/\d\.\d/g, '')) && !/\b(?:bring(?:s|ing)?|includ(?:es|ing)(?! the updates below)|with|featur\w*|contain\w*|fix\w*|dlc|release date|and the|as well|also|players?)\b/i.test(t) && !/^(?:edit|update)\b[^:]{0,20}\d+\/\d+/i.test(t)
+}
+const withoutLeadAnnouncement = <T extends { items: NoteItem[] }>(sections: T[]): T[] => {
+  const first = sections.findIndex((s) => s.items.length > 0)
+  if (first < 0) return sections
+  const total = sections.reduce((n, s) => n + s.items.length, 0)
+  const head = sections[first]!.items[0]!
+  if (total < 2 || !isAnnouncementLine(head.text)) return sections
+  return sections.map((s, k) => (k === first ? { ...s, items: s.items.slice(1) } : s)).filter((s) => s.items.length > 0)
+}
 /** Items of a release's notes without its sign-off: the trailing run of sign-off lines (thank-yous included), and signatures or survey invites anywhere. */
 const withoutSignOff = <T extends { items: NoteItem[] }>(sections: T[]): T[] => {
   let atEnd = true
@@ -652,7 +671,7 @@ export const regroupBareHeadings = <T extends { title: string; items: NoteItem[]
 }
 
 export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLines = false): NoteSection[] =>
-  withoutSignOff(regroupBareHeadings(demoteSentenceTitles(sections))).map((s0) => {
+  withoutLeadAnnouncement(withoutSignOff(regroupBareHeadings(demoteSentenceTitles(sections)))).map((s0) => {
     const s = { ...s0, title: leadInTitle(cleanTitle(s0.title)), items: stripStray(s0.items, keepGapLines) }
     const section = sectionPlatforms(s.title)
     return {
