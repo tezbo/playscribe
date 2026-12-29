@@ -13,7 +13,7 @@ extension CatalogGame {
     /// "2026" are both 31 Dec. The narrower promise comes first (day, month, quarter, year, early access, no date).
     private var datePrecisionRank: Int {
         if releaseDate == nil { return 5 }   // undated: after every dated precision, whatever its precision field says
-        switch releasePrecision ?? .day { case .day: 0; case .month: 1; case .quarter: 2; case .year: 3; case .tbd: 5 }
+        return switch releasePrecision ?? .day { case .day: 0; case .month: 1; case .quarter: 2; case .year: 3; case .tbd: 5 }
     }
 
     /// Upcoming order: soonest first, then the narrower date ("Q4 2026" before "2026", bug-259), then by name, then by id, so games that share a date keep one order from launch to
