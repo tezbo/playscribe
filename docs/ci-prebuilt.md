@@ -12,7 +12,7 @@ code again look for that name first (`.github/actions/prebuilt`):
 
 The key is the content of `ios/`, so a hit means the same sources and the same Xcode. A PR job checks out the merge with main:
 its tree equals the Precheck tree only while main's `ios/` has not moved since the branch was pushed; otherwise it is a miss and
-costs nothing extra. Duo builds the dispatched branch head (or `app_ref`), so it hits whenever Precheck ran on that head.
+costs nothing extra. Duo builds the dispatched branch head (or `app_ref`, since t-081), so it hits whenever Precheck ran on that head; the job log prints the app commit and ios/ tree it shot.
 Precheck itself always compiles; it never reads the cache. The tests that run are the same tests.
 
 Measured 24 Dec (run 51589148507): both schemes compile in 3 min 33 s; tar 5 s, upload 3 s, 43 MB (162 MB unpacked).
