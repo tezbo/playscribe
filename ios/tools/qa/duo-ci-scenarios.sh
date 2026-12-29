@@ -1763,6 +1763,32 @@ tourdead|tourdead-*) # Quinn (Max, #1143 mf-02): tour dead end, Dome Keeper (igd
       fi
     done
   done ;;
+swipeback|swipeback-*) # Quinn (Theo, #1158 bug-261): swipe back from Control's game page, frames DURING the swipe. swipeback-<std|ax5>-<open|book|tabletop>; default std-open ax5-open. Parts: cancel (short drag, released early), slow (8 s edge drag, burst of stills while it moves), flick (0.15 s). A burst of screenshots runs while sim-use swipe runs in the background (its own overhead is seconds), frames are numbered in time order.
+  vs="std-open ax5-open"; case "$s" in swipeback-*) vs="${s#swipeback-}";; esac
+  for v in $vs; do
+    sz=UICTContentSizeCategoryL; case "$v" in ax5*) sz=$AX5 ;; esac
+    W=951; case "$v" in *tabletop) W=669 ;; esac
+    for part in cancel slow flick; do
+      launch -qaRoute gamepage/control-resonant -UIPreferredContentSizeCategoryName $sz; sleep 8
+      case "$v" in *open) fold 180 landscape-left || { echo "swipeback $v: FOLD FAILED"; continue 2; }; sleep 12 ;; *book) fold 120 landscape-left || { echo "swipeback $v: FOLD FAILED"; continue 2; }; sleep 12 ;; *tabletop) fold 90 portrait || { echo "swipeback $v: FOLD FAILED"; continue 2; }; sleep 14 ;; esac
+      snap swipeback "$v-$part-0-rest"; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading|StaticText' | cut -c1-140 | head -24 | sed "s/^/swipeback $v $part rest: /"
+      y=300; case "$v" in *tabletop) y=700 ;; esac
+      case "$part" in
+        cancel) to=$((W*22/100)); dur=6 ;;
+        slow) to=$((W*92/100)); dur=8 ;;
+        flick) to=$((W*80/100)); dur=0.15 ;;
+      esac
+      d=$(did); [ "$d" = 3 ] && nm=inner || nm=outer
+      ( sim-use swipe --from 2,$y --to $to,$y --duration $dur --device "$UDID" >/dev/null 2>&1 ) &
+      sp=$!
+      for i in $(seq 1 24); do
+        xcrun simctl io "$UDID" screenshot --display=$d "$OUT/$SHA-swipeback-$v-$part-f$(printf %02d $i)-t$(( $(date +%s) - MARK ))s-$nm-shot.png" >/dev/null 2>&1
+        if ! kill -0 $sp 2>/dev/null && [ $i -gt 3 ]; then break; fi
+      done
+      wait $sp 2>/dev/null; sleep 4
+      snap swipeback "$v-$part-9-after"; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading|StaticText' | cut -c1-140 | head -16 | sed "s/^/swipeback $v $part after: /"
+    done
+  done ;;
 tourdead2|tourdead2-*) # Quinn (Iris hold, #1143): what tourdead could not reach. tourdead2-<std|ax5>-<closed|tabletop|open>; default ax5-closed ax5-tabletop std-closed std-open. Route tour/deadend/200611/done: scroll the outer notice to its Not now and tap it, still of the Library with the alerts offer, scroll once, still, tap the offer Not now, still of what follows (Book prompt is Closed only).
   vs="ax5-closed ax5-tabletop std-closed std-open"; case "$s" in tourdead2-*) vs="${s#tourdead2-}";; esac
   for v in $vs; do
