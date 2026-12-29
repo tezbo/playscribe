@@ -31,7 +31,8 @@ import { gameFromRow, getRelease, listReleases, newsOf, releaseFromRow, sourceCh
 // 24 Dec 2026 (bug-215): every release's headline and note lines change (count line for a post with no subtitle, list marks stripped), so every device re-reads each game once.
 // 30 Dec 2026 AEDT (bug-266): raised for three read-time changes that should each have raised it: line types (mf-04), source headings as
 // groups (bug-262) and announcement first lines (bug-263, corrected by bug-266). It also covers contentLaunches (mf-01). Without it an app left open keeps the old lines until it is relaunched.
-export const SHAPE_STAMP = '2026-12-29T23:00:00.000Z'
+// 30 Dec 2026 AEDT (bug-268): raised again, a picture address no longer comes out as a PS5 update page link.
+export const SHAPE_STAMP = '2026-12-30T00:00:00.000Z'
 const write = (path: string, data: unknown) => writeFileSync(path, JSON.stringify(data, null, 1) + '\n')
 
 /**
