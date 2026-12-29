@@ -358,6 +358,28 @@ test('follows opt-in on a push device: PATCH hourly sets the flag; a cleared tok
   assert.equal(env.KV.ttl.get(`d:${page.devices[0].id}`), FOLLOWS_TTL_SECONDS)
 })
 
+test('alerts off with the hourly opt-in on: only the games and a code are left, and an older record is cleaned on its next list', async () => {
+  const { env } = setup()
+  const quietHours = { from: 1320, until: 420, timeZone: 'Australia/Sydney' }
+  const { deviceKey, deviceId: id } = await (await call(env, 'POST', '/v1/devices', { apnsToken: token('a'), locale: 'en-AU', quietHours, team: true, follows: [{ gameId: 'dawnwalker', notify: 'major' }, { igdbId: 7, notify: 'all' }] })).json()
+  await call(env, 'PATCH', '/v1/devices/me', { hourly: true }, deviceKey)
+  const before = JSON.parse(env.KV.raw.get(`d:${id}`))
+  assert.equal(before.locale, 'en-AU')
+  const onlyGames = () => {
+    const rec = JSON.parse(env.KV.raw.get(`d:${id}`))
+    assert.deepEqual(Object.keys(rec).sort(), ['created', 'follows', 'hourly', 'id', 'key', 'token', 'updated'])
+    assert.deepEqual([rec.token, rec.hourly, rec.follows], [null, true, [{ gameId: 'dawnwalker' }, { igdbId: 7 }]])
+  }
+  await call(env, 'PATCH', '/v1/devices/me', { apnsToken: null }, deviceKey)
+  onlyGames()
+  assert.equal(env.KV.raw.has(`tm:${id}`), false)
+  assert.equal(env.KV.raw.has(`t:${token('a')}`), false)
+  // A record left by the old code: its next list, unchanged, strips it.
+  env.KV.raw.set(`d:${id}`, JSON.stringify({ ...before, token: null }))
+  await call(env, 'PUT', '/v1/devices/me/follows', { follows: [{ gameId: 'dawnwalker' }, { igdbId: 7 }] }, deviceKey)
+  onlyGames()
+})
+
 test('follows opt-in: PATCH on a record without a token takes hourly only, until the PATCH that adds a token', async () => {
   const { env } = setup()
   const { deviceKey } = await (await call(env, 'POST', '/v1/follows', { follows: [{ gameId: 'dawnwalker' }] })).json()
