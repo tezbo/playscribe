@@ -1808,7 +1808,8 @@ tourdead2|tourdead2-*) # Quinn (Iris hold, #1143): what tourdead could not reach
     done
     sleep 5; snap tourdead2 "$v-2-after-notice"; olines after-notice 30
     sim-use swipe --from $sx,$sa --to $sx,$sb --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap tourdead2 "$v-3-offer-scrolled"; olines offer-scrolled 30
-    if tapl '#alertsNotNow|"Not now"'; then sleep 5; snap tourdead2 "$v-4-after-offer-not-now"; olines after-offer 30; fi
+    if tapl '#alertsNotNow|"Not now"'; then sleep 5; snap tourdead2 "$v-4-after-offer-not-now"; olines after-offer 30
+    elif [ "$v" = std-closed ]; then echo "tourdead2 $v: offer Not now not listed, blind tap at 210,604 (beside Turn on alerts 32,582 131x44)"; sim-use tap -x 210 -y 604 --device "$UDID" >/dev/null 2>&1; sleep 5; snap tourdead2 "$v-4-after-offer-blind"; olines after-offer-blind 30; sleep 6; snap tourdead2 "$v-5-later"; fi
   done ;;
 tourfirst|tourfirst-*) # Quinn (Max, #1144 mf-05): tour/first/dawnwalker, alerts offer pinned. tourfirst-<std|ax3|ax5>-<closed|landscape|book|tabletop>; default six: std-closed ax5-closed std-landscape ax5-book ax3-tabletop ax5-tabletop. Stills before and after Not now; outline of the first screen.
   vs="std-closed ax5-closed ax5-book ax5-tabletop"; case "$s" in tourfirst-*) vs="${s#tourfirst-}";; esac
