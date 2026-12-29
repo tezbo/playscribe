@@ -1807,6 +1807,13 @@ alertsdump) # Quinn (Max, Iris on #1143): is the alerts offer's "Not now" in the
     sim-use swipe --from 233,560 --to 233,200 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap alertsdump "$v-2-scrolled"
     nn=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '"Not now"|"Turn on alerts"'); echo "alertsdump $v offer buttons scrolled: ${nn:-NONE}"
   done ;;
+upcomingorder) # Quinn (Max, #1153 bug-259): library/upcoming (UpcomingView, live feed), Closed std. Scrolls 14 steps; every step a still and the lines that carry a date or a Coming/Early access caption, so the order can be read top to bottom.
+  launch -qaRoute library/upcoming -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 25
+  for k in $(seq 0 13); do
+    snap upcomingorder "std-closed-$(printf %02d $k)"
+    sim-use ui --device "$UDID" 2>/dev/null | grep -E '"[^"]*(Coming|Early access|Q[1-4] 20|20[0-9][0-9]|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[^"]*"' | grep -vE 'Checked|Heading  "Library"|qa-' | cut -c1-170 | sed "s/^/upcomingorder $k: /"
+    sim-use swipe --from 233,560 --to 233,220 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2
+  done ;;
 tourdead2|tourdead2-*) # Quinn (Iris hold, #1143): what tourdead could not reach. tourdead2-<std|ax5>-<closed|tabletop|open>; default ax5-closed ax5-tabletop std-closed std-open. Route tour/deadend/200611/done: scroll the outer notice to its Not now and tap it, still of the Library with the alerts offer, scroll once, still, tap the offer Not now, still of what follows (Book prompt is Closed only).
   vs="ax5-closed ax5-tabletop std-closed std-open"; case "$s" in tourdead2-*) vs="${s#tourdead2-}";; esac
   for v in $vs; do
