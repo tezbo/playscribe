@@ -543,6 +543,8 @@ private struct GoingBackSection: View {
             }
         } header: {
             Text("Going back")
+        } footer: {
+            Text("How a game page closes when you go back.")
         }
     }
 }
