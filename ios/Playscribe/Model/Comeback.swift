@@ -211,8 +211,10 @@ nonisolated struct ComebackSummary: Hashable {
 
     init(releases: [Release], since: Date, finished: Bool = false, now: Date = .now, launches: [ContentLaunch] = []) {
         self.since = since
+        // "A year or more" counts the last year here too (bug-214), never every launch the feed holds.
+        let launchesFrom = since == PlayStatus.openEnded ? now.addingTimeInterval(-Self.yearOrMoreDays * 86_400) : since
         self.launches = launches
-            .filter { l in l.day.map { Self.day($0) >= Self.day(since) } ?? false }
+            .filter { l in l.day.map { Self.day($0) >= Self.day(launchesFrom) } ?? false }
             .sorted { ($0.day ?? .distantPast) > ($1.day ?? .distantPast) }
         self.finished = finished
         self.now = now
