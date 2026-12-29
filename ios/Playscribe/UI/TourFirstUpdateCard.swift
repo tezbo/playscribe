@@ -130,7 +130,9 @@ struct TourAlertsCard: View {
 
     private var denied: Bool { NotificationService.shared.authorization == .denied }
     /// The pinned card takes at most about a third of the reading height (Iris): no body line at accessibility sizes or on a short screen.
-    private var dropsBody: Bool { pinned && (typeSize.isAccessibilitySize || duo.size.height < 560) }
+    /// From AX3 it sits in the page flow at full size, so it drops the body line there too (Iris, #1144): the heading and both buttons are whole on
+    /// the first screen without a scroll, as the Library's N-1 offer is at those sizes.
+    private var dropsBody: Bool { typeSize.isAccessibilitySize || (pinned && duo.size.height < 560) }
 
     var body: some View {
         // Tabletop: buttons never sit on the view-only stage; the lower half draws the card (TabletopUpdateState).
