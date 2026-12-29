@@ -53,11 +53,17 @@ struct TourTipStaysTests {
         #expect(!m.tourAlertsOfferVisible(for: "r2"), "only on its own update's page")
     }
 
-    @Test func thePinnedOfferIsHeldToAX2SoItStaysClearOfTheUpdateName() throws {
-        let ui = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent("Playscribe/UI/TourFirstUpdateCard.swift")
-        let src = try String(contentsOf: ui, encoding: .utf8)
-        #expect(src.contains(".dynamicTypeSize(...DynamicTypeSize.accessibility2)"))
-        #expect(src.contains("model.tourAlertsOfferVisible(for: id)"), "the pinned inset waits for the tip")
+    /// Iris (#1144): pinned from std to AX2 outside Tabletop; from AX3 (and always in Tabletop) it takes the tip's place in the flow at full size.
+    @Test func theOfferPinsUpToAX2AndTakesTheTipsPlaceFromAX3() {
+        for size in [DynamicTypeSize.large, .accessibility1, .accessibility2] {
+            #expect(TourAlertsCard.pins(pose: .closed, typeSize: size))
+            #expect(TourAlertsCard.pins(pose: .book, typeSize: size))
+        }
+        for size in [DynamicTypeSize.accessibility3, .accessibility4, .accessibility5] {
+            #expect(!TourAlertsCard.pins(pose: .closed, typeSize: size))
+            #expect(!TourAlertsCard.pins(pose: .book, typeSize: size))
+        }
+        #expect(!TourAlertsCard.pins(pose: .tabletop, typeSize: .large), "Tabletop draws it in the lower half's flow")
+        #expect(!TourAlertsCard.pins(pose: .tabletop, typeSize: .accessibility5))
     }
 }
