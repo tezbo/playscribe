@@ -19,6 +19,20 @@ struct AlertsOfferWordingTests {
         #expect(KeepCurrentCopy.settingsCaption.hasPrefix("Sends the games you follow, and a random code"), "approved privacy words stay")
     }
 
+    @Test("bug-269: no hourly-check line claims 'only' or 'nothing is sent', which alerts make false")
+    func keepCurrentClaimsHoldWithAlertsOn() {
+        let lines = [KeepCurrentCopy.cardIntro, KeepCurrentCopy.cardVoiceOver, KeepCurrentCopy.neverBody, KeepCurrentCopy.connectionBody,
+                     KeepCurrentCopy.keptBody, KeepCurrentCopy.turnOnVoiceOver, KeepCurrentCopy.notNowVoiceOver, KeepCurrentCopy.settingsCaption,
+                     KeepCurrentCopy.settingsHint, KeepCurrentCopy.settingsOnVoiceOver, KeepCurrentCopy.shortLine]
+        for line in lines {
+            let words = line.lowercased()
+            for claim in ["only these", "only the games", "nothing is sent", "nothing else", "sends nothing"] {
+                #expect(!words.contains(claim), "\(claim): \(line)")
+            }
+        }
+        #expect(KeepCurrentCopy.settingsCaption.split(separator: " ").count <= 45, "five lines at the largest text")
+    }
+
     @Test("About drops 'upcoming' from its first sentence only, with the article fixed")
     func aboutUpcoming() {
         #expect(CatalogGame.withoutUpcoming("Silver Palace is an upcoming open-world RPG. It is upcoming in spirit.")

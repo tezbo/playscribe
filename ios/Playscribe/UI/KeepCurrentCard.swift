@@ -14,33 +14,32 @@ enum KeepCurrentCopy {
     static let sentItems = [
         "The games you follow.",
         "A random code that our server makes for your device. It is not linked to you, and it only lets you update or delete your own record.",
-        "Once a week, a short check-in, so we can remove records from devices that stopped using the app.",
+        "If alerts are off, a short check-in once a week, so we can remove records from devices that stopped using the app.",
     ]
     static let neverHeading = "What is never sent"
-    static let neverBody = "Your location, what you read or search, your Owned or Wishlist marks, photos, contacts or feedback you write."
+    static let neverBody = "This switch never sends your location, what you read, your play status or break reasons, your Owned or Wishlist marks, your notes, photos or contacts."
     // Ezra v2 (12 Nov, design/follow-list-copy-v2-before-after.md), from Quinn's capture: every request also carries these.
     static let connectionHeading = "What every connection carries"
-    static let connectionBody = "Like any app that connects to a server, the request also carries your IP address, the app and iOS version, and your language setting. We do not store them."
+    static let connectionBody = "Like any app that connects to a server, the request also carries your IP address, the app and iOS version, and your language setting. We do not store them, except an address we block for abuse. Cloudflare, which hosts our server, may keep request logs for up to 7 days."
     static let keptHeading = "How long it is kept"
     // Ezra v2 (12 Nov): no "reset the app", which only internal builds have. v3 (12 Nov): no "still here" (Terry did not follow it).
-    static let keptBody = "Until you turn this off. If you stop using the app, it is removed within 90 days. Deleting the app and installing it again also removes it. If you also have alerts on, the games you follow stay on our server for your alerts until you turn alerts off too."
+    static let keptBody = "Until you turn this off. Deleting the app and installing it again also removes it. If alerts are off, it is also removed within 90 days if you stop using the app. If alerts are on, the games you follow stay on our server until you turn alerts off too."
     static let turnOn = "Turn on"
     static let notNow = "Not now"
     static let cardVoiceOver = "Check your games every hour? \(cardGain) \(Brand.name) can send the games you follow, and a random code, to our server. Details follow."
     static let turnOnVoiceOver = "Turn on, sends the games you follow"
-    static let notNowVoiceOver = "Not now, sends nothing"
+    static let notNowVoiceOver = "Not now, keeps hourly checks off"
 
     // The Settings row.
     static let settingsTitle = "Help keep my games up to date"
-    // Trimmed by Iris (11 Nov) to 45 words so it fits five lines at the largest size; both facts kept.
-    // Ezra v2 (12 Nov): "Nothing else is sent" became "Only these are stored" (every request carries IP, app and iOS version
-    // and language); same word count. Terry approved the earlier wording; Ezra brings v2 to Terry before the tag.
-    static let settingsCaption = "Sends the games you follow, and a random code, to our server so it checks them every hour. Only these are stored. If not enabled, nothing is sent and updates can take up to 14 hours."
+    // Every line here must hold with alerts on or off, and with this switch on or off: alerts send and keep the games you follow
+    // too, so never "only these are stored" or "nothing is sent" (bug-269). Keep it within 45 words, five lines at AX5 (Iris).
+    static let settingsCaption = "Sends the games you follow, and a random code, to our server so it checks them every hour. Without this, updates can take up to 14 hours to show."
     static let settingsHint = "Turn off to stop hourly checks. Your record is deleted unless alerts are on"
     static let settingsOnVoiceOver = "Sends the games you follow to our server."
     static let whatIsSent = "What is sent"
     /// The store line and the Settings footer when on.
-    static let shortLine = "Only the games you follow and a random code. Not linked to you. Removed within 90 days if you stop using the app, or when you turn this and alerts off."
+    static let shortLine = "The games you follow and a random code. Not linked to you. Removed when you turn this and alerts off. With alerts off, also removed within 90 days if you stop using the app."
 
     /// "Last sent: today" or "Last sent: 3 days ago"; nil before anything was sent (the record is made at the first follow).
     static func lastSent(_ date: Date?, now: Date = .now) -> String? {
