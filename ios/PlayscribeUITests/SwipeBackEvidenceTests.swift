@@ -14,10 +14,14 @@ final class SwipeBackEvidenceTests: XCTestCase {
             + (pose.isEmpty ? [] : ["-qaPose", pose])
             + (ax5 ? ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"] : [])
         app.launch()
+        // Tiles below the cover are built only once scrolled to (lessons-qa, 11 Dec): wait for any tile, then scroll to Control's.
+        let tiles = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'tile-'"))
+        XCTAssertTrue(tiles.firstMatch.waitForExistence(timeout: 30), "no tiles at all")
         let tile = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "identifier BEGINSWITH 'tile-' AND label BEGINSWITH 'Control'")).firstMatch
-        XCTAssertTrue(tile.waitForExistence(timeout: 30), "no Control tile")
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'tile-' AND label CONTAINS[c] 'Control'")).firstMatch
         _ = app.scrollUntilHittable(tile)
+        print("EVIDENCE tiles " + tiles.allElementsBoundByIndex.map { $0.identifier }.joined(separator: " "))
+        XCTAssertTrue(tile.exists, "no Control tile")
         print("EVIDENCE window \(app.mainWindow.frame) tile \(tile.identifier)")
         let back = app.descendants(matching: .any)["gameBack"]
         for (name, to, hold) in [("cancel", 0.4, 0.2), ("held", 0.6, 4.0), ("complete", 0.85, 0.2)] {
