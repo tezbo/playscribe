@@ -448,6 +448,7 @@ struct SplitArrangement<Primary: View, Secondary: View>: View {
                 let x0 = SplitRest.next(rest, live: live, key: key).x
                 HStack(spacing: 0) {
                     primary().frame(width: max(0, d.minX - x0))
+                        .onGeometryChange(for: CGFloat.self, of: { $0.size.width }) { SwipeTrace.note("primary w=\($0) x0=\(x0)") }
                     Color.clear.frame(width: d.width).accessibilityHidden(true)
                     secondary().frame(width: max(0, proxy.size.width - (d.maxX - x0)))
                 }
@@ -506,5 +507,19 @@ extension EnvironmentValues {
     var viewOnlyStage: Bool {
         get { self[ViewOnlyStageKey.self] }
         set { self[ViewOnlyStageKey.self] = newValue }
+    }
+}
+
+/// EVIDENCE ONLY (bug-261, never merged): `-qaSwipeTrace YES` appends the Open split's left page width to Documents/qa-swipe.txt.
+enum SwipeTrace {
+    static func note(_ line: String) {
+        #if INTERNAL
+        guard UserDefaults.standard.bool(forKey: "qaSwipeTrace"),
+              let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return }
+        let url = dir.appendingPathComponent("qa-swipe.txt")
+        let text = "\(Date().timeIntervalSince1970) \(line)\n"
+        if let h = try? FileHandle(forWritingTo: url) { h.seekToEndOfFile(); h.write(Data(text.utf8)); try? h.close() }
+        else { try? text.write(to: url, atomically: true, encoding: .utf8) }
+        #endif
     }
 }
