@@ -1,0 +1,57 @@
+import Foundation
+import Testing
+@testable import Playscribe
+
+/// s-081 (Terry, 29 Dec; Iris's spec): going back is a setting. Shelf (default) shrinks the page back into its Library tile, only when
+/// it was opened from that tile and never in Tabletop; everything else slides. Every choice keeps bug-261's no-reflow rule.
+@MainActor
+struct GoingBackTests {
+    private func model() -> AppModel {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "goingback-\(UUID().uuidString).json"))
+        m.resetDemo()
+        return m
+    }
+
+    @Test("Shelf zooms only from a tapped tile and never in Tabletop; Slide never zooms")
+    func zoomRules() {
+        for pose in [Pose.closed, .book, .flat] {
+            #expect(GoingBack.zooms(setting: .shelf, pose: pose, openedFromTile: true))
+            #expect(!GoingBack.zooms(setting: .shelf, pose: pose, openedFromTile: false), "no tile to return to: slide")
+            #expect(!GoingBack.zooms(setting: .slide, pose: pose, openedFromTile: true))
+        }
+        #expect(!GoingBack.zooms(setting: .shelf, pose: .tabletop, openedFromTile: true), "Tabletop slides")
+    }
+
+    @Test("Shelf is the default, the choice is kept in the state file, and Slide is stored as itself")
+    func settingDefaultsAndPersists() {
+        let m = model()
+        #expect(m.goingBack == .shelf)
+        #expect(m.data.goingBack == nil)
+        m.goingBack = .slide
+        #expect(m.data.goingBack == .slide)
+        m.goingBack = .shelf
+        #expect(m.data.goingBack == nil)
+    }
+
+    @Test("A tile tap opens the game with its tile; any other way in forgets it; moving within the game keeps it")
+    func tileIsRemembered() throws {
+        let m = model()
+        let ids = m.data.collection.map(\.gameID)
+        let a = try #require(ids.first), b = try #require(ids.dropFirst().first)
+        m.livePose = .closed
+        m.openFromTile(a)
+        #expect(m.shelfZooms(a))
+        m.openGame(a, chapter: .updates)
+        #expect(m.shelfZooms(a), "a section change inside the open game keeps the tile")
+        m.livePose = .tabletop
+        #expect(!m.shelfZooms(a), "Tabletop slides")
+        m.livePose = .closed
+        m.goingBack = .slide
+        #expect(!m.shelfZooms(a))
+        m.goingBack = .shelf
+        m.closeGame()
+        m.openGame(b)
+        #expect(!m.shelfZooms(b), "opened from somewhere else (search, an alert, the deck): slide")
+        #expect(!m.shelfZooms(a))
+    }
+}

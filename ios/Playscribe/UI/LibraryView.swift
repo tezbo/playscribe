@@ -1416,7 +1416,7 @@ struct GameRow: View {
     var body: some View {
         let stacked = typeSize.isAccessibilitySize
         HStack(spacing: 0) {
-            Button { Haptics.tileTap(); model.openGame(row.id); model.openComebackIfDue(row.id) } label: {
+            Button { Haptics.tileTap(); model.openFromTile(row.id); model.openComebackIfDue(row.id) } label: {
                 let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
                 layout {
                     CoverView(game: row.game, cornerRadius: 6).frame(width: 44)
@@ -1485,6 +1485,7 @@ struct GameMenuButton: View {
 /// Long-press opens the game's actions.
 struct GameTile: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.shelfNamespace) private var shelfNamespace
     @Environment(\.dynamicTypeSize) private var typeSize
     var row: AppModel.LibraryRow
     /// nil: fill the column (Closed, 3 across).
@@ -1528,6 +1529,7 @@ struct GameTile: View {
             }
         }
         .buttonStyle(.plain)
+        .shelfSource(row.id, in: shelfNamespace)
         .squeezePop(id: row.id, isNew: model.highlightSet.contains(row.id))
         .accessibilityElement(children: .ignore)
         // One id per game, so a UI test can address one tile. The cover's own width, which the frame tests measure (the

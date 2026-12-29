@@ -458,6 +458,8 @@ extension View {
 struct LibraryRoot: View {
     @Environment(AppModel.self) private var model
     var duo: DuoContext
+    /// s-081 Shelf: tiles and game pages share it, so a page can shrink back into its tile.
+    @Namespace private var shelf
 
     var body: some View {
         NavigationStack(path: Binding(
@@ -483,6 +485,7 @@ struct LibraryRoot: View {
             }
         )) {
             LibraryView()
+                .environment(\.shelfNamespace, shelf)
                 .auditActive(model.nav.gameID == nil)
                 .tabletopChrome(duo)
                 .navigationDestination(for: String.self) { id in
@@ -500,6 +503,7 @@ struct LibraryRoot: View {
                         // page) kept the old page's scroll state, so the new, shorter page opened scrolled past its end,
                         // blank until scrolled. A new identity gives it its own scroll, from its top or its saved place.
                         GameBookView(gameID: id).tabletopChrome(duo).auditActive(model.nav.detailReleaseID == nil).id(id)
+                            .shelfDestination(id, in: shelf, zooms: model.shelfZooms(id))
                     }
                 }
         }
