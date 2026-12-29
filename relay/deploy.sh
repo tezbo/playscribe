@@ -33,6 +33,20 @@ sub="${RELAY_SUBDOMAIN:-playscribe}"
 got="$(cf "$API/workers/subdomain" | jq -r '.result.subdomain // empty' 2>/dev/null || true)"
 [ -n "$got" ] && sub="$got"
 
+# bug-267: whether any record without alerts still holds alert details (levels, quiet hours, environment, locale, team). This log is public, so it
+# says "some" or "none", never a count or a record. Read before the upload, while the old Worker answers, and at the end: reading a page cleans up to 5 of them.
+left_behind() {
+  local total=0 cursor="" page n
+  while :; do
+    page="$(curl -sS -H "Authorization: Bearer $ADMIN" "https://$NAME.$sub.workers.dev/admin/devices${cursor:+?cursor=$cursor}" || true)"
+    n="$(echo "$page" | jq '[.devices[] | select(.token == null) | select(.locale != null or .environment != null or .quiet != null or .team == true or any(.follows[]; has("notify")))] | length' 2>/dev/null)" || n=""
+    [ -n "$n" ] || { echo "not read"; return 0; }
+    total=$((total + n)); cursor="$(echo "$page" | jq -r '.cursor // empty | @uri')"
+    [ -n "$cursor" ] || { [ "$total" = 0 ] && echo none || echo some; return 0; }
+  done
+}
+echo "records without alerts that still hold alert details, before: $(left_behind)"
+
 # 3. The script, with its KV binding, the admin secret and the register rate limit (5 new devices a minute per address).
 # FEED_DISPATCH_TOKEN (optional): lets the Worker's cron start the Feed workflow when GitHub's schedule does not (docs/push-relay.md "Feed cron").
 # RELAY_BLOCKLIST (optional): device ids and addresses to refuse, bound as the BLOCKLIST secret; the list lives only in the repository secret (docs/push-relay.md "Block list").
@@ -75,3 +89,7 @@ if [ -n "$said" ] && echo "$said" | jq -es "all(.[]; $quiet)" >/dev/null && echo
 else
   echo "::error::request logs are not confirmed off" >&2; exit 1
 fi
+
+# 6. The same question after the upload, reading again while the clean-up works through them.
+for i in 1 2 3 4 5 6; do left="$(left_behind)"; [ "$left" = some ] || break; sleep "${LEFT_WAIT:-10}"; done
+echo "records without alerts that still hold alert details, after: $left"
