@@ -2002,7 +2002,8 @@ tourdead2|tourdead2-*) # Quinn (Iris hold, #1143): what tourdead could not reach
     if tapl '#alertsNotNow|"Not now"'; then sleep 5; snap tourdead2 "$v-4-after-offer-not-now"; olines after-offer 30
     elif [ "$v" = std-closed ]; then echo "tourdead2 $v: offer Not now not listed, blind tap at 210,604 (beside Turn on alerts 32,582 131x44)"; sim-use tap -x 210 -y 604 --device "$UDID" >/dev/null 2>&1; sleep 5; snap tourdead2 "$v-4-after-offer-blind"; olines after-offer-blind 30; sleep 6; snap tourdead2 "$v-5-later"; fi
     # one more step: the tour's own last tip (2 of 2) has Done; the Book prompt (Closed) comes after it
-    if tapl '"Done"'; then sleep 5; snap tourdead2 "$v-6-after-tip-done"; olines after-tip-done 30; sleep 6; snap tourdead2 "$v-7-later"; fi
+    if tapl '"Done"'; then sleep 5; snap tourdead2 "$v-6-after-tip-done"; olines after-tip-done 30; sleep 6; snap tourdead2 "$v-7-later"
+    elif [ "$v" = std-closed ]; then echo "tourdead2 $v: Done not listed, blind tap at 299,476 (Done as listed in run 52472272425: 264,454 71x44)"; sim-use tap -x 299 -y 476 --device "$UDID" >/dev/null 2>&1; sleep 5; snap tourdead2 "$v-6-after-blind-done"; olines after-blind-done 30; sleep 6; snap tourdead2 "$v-7-later"; olines later 30; fi
   done ;;
 tourfirst|tourfirst-*) # Quinn (Max, #1144 mf-05): tour/first/dawnwalker, alerts offer pinned. tourfirst-<std|ax3|ax5>-<closed|landscape|book|tabletop>; default six: std-closed ax5-closed std-landscape ax5-book ax3-tabletop ax5-tabletop. Stills before and after Not now; outline of the first screen.
   vs="std-closed ax5-closed ax5-book ax5-tabletop"; case "$s" in tourfirst-*) vs="${s#tourfirst-}";; esac
@@ -2019,6 +2020,8 @@ tourfirst|tourfirst-*) # Quinn (Max, #1144 mf-05): tour/first/dawnwalker, alerts
     echo "tourfirst $v got-it: ${gi:-NONE}"
     gx=$(echo "$gi" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $1+$3/2}'); gy=$(echo "$gi" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $2+$4/2}')
     if [ -n "$gx" ]; then sim-use tap -x $gx -y $gy --device "$UDID" >/dev/null 2>&1; sleep 5; snap tourfirst "$v-1b-after-got-it"; ui=$(sim-use ui --device "$UDID" 2>/dev/null); echo "$ui" | grep -E 'Button|Heading|StaticText' | cut -c1-150 | head -30 | sed "s/^/tourfirst $v after-got-it: /"; fi
+    # #1144: in Tabletop AX5 the outline drops Not now though its words show at 306,927; tap it there, with no scroll first
+    if [ "$v" = ax5-tabletop ] && ! echo "$ui" | grep -q '"Not now"'; then echo "tourfirst $v blind tap on Not now at 306,927"; sim-use tap -x 306 -y 927 --device "$UDID" >/dev/null 2>&1; sleep 5; snap tourfirst "$v-1d-after-blind-not-now"; sim-use ui --device "$UDID" 2>/dev/null | cut -c1-150 | head -30 | sed "s/^/tourfirst $v after-blind-not-now: /"; continue; fi
     if ! echo "$ui" | grep -q '"Not now"'; then
       sx=233; sa=560; sb=200; case "$v" in *book) sx=700; sa=500; sb=150;; *tabletop) sx=333; sa=900; sb=600;; esac
       for k in 1 2 3 4; do
