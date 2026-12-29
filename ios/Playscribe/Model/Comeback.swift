@@ -63,13 +63,13 @@ nonisolated struct ContentLaunch: Decodable, Hashable, Identifiable {
     var kind: Kind
     /// "YYYY-MM-DD", a UTC day.
     var date: String
-    var day: Date? { Self.dayFormat.date(from: date) }
-    private static let dayFormat: ISO8601DateFormatter = {
+    /// A formatter per call: `ISO8601DateFormatter` is not Sendable, so it cannot be a static in this nonisolated type (Precheck, dae66890).
+    var day: Date? {
         let f = ISO8601DateFormatter()
         f.formatOptions = [.withFullDate]
         f.timeZone = .gmt
-        return f
-    }()
+        return f.date(from: date)
+    }
 }
 
 nonisolated struct ComebackSummary: Hashable {
