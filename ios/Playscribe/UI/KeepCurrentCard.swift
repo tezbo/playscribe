@@ -20,7 +20,7 @@ enum KeepCurrentCopy {
     static let neverBody = "This switch never sends your location, what you read, your play status or break reasons, your Owned or Wishlist marks, your notes, photos or contacts."
     // Ezra v2 (12 Nov, design/follow-list-copy-v2-before-after.md), from Quinn's capture: every request also carries these.
     static let connectionHeading = "What every connection carries"
-    static let connectionBody = "Like any app that connects to a server, the request also carries your IP address, the app and iOS version, and your language setting. We do not store them, except an address we block for abuse."
+    static let connectionBody = "Like any app that connects to a server, the request also carries your IP address, the app and iOS version, and your language setting. Our server’s request logs are turned off. We save an address only if we block it for abuse."
     static let keptHeading = "How long it is kept"
     // Ezra v2 (12 Nov): no "reset the app", which only internal builds have. v3 (12 Nov): no "still here" (Terry did not follow it).
     static let keptBody = "Until you turn this off. Deleting the app and installing it again also removes it. If alerts are off, it is also removed within 90 days if you stop using the app. If alerts are on, the games you follow stay on our server until you turn alerts off too."
