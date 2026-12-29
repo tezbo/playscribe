@@ -1361,6 +1361,9 @@ final class AppModel {
 
     /// s-081 Shelf: the game whose Library tile was tapped to open it; openGame clears it, openFromTile sets it after. Not saved.
     var shelfTileGameID: String?
+    /// s-081 Shelf: that tile is at least half on screen. A refresh or a scroll that takes it away turns the way back into a slide, so
+    /// the page never zooms into an empty spot.
+    var shelfTileOnScreen = false
 
     func openGame(_ gameID: String, chapter: Chapter? = nil, releaseID: String? = nil) {
         // A game the catalogue does not hold yet (a feed id from a route, an alert or a search hit) opens as the game the

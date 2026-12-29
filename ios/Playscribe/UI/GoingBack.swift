@@ -58,10 +58,11 @@ extension AppModel {
     func openFromTile(_ gameID: String) {
         openGame(gameID)
         shelfTileGameID = gameID
+        shelfTileOnScreen = true   // it was just tapped
     }
 
     /// Whether this game page's push gets the Shelf zoom now.
     func shelfZooms(_ gameID: String) -> Bool {
-        GoingBack.zooms(setting: goingBack, pose: livePose, openedFromTile: shelfTileGameID == gameID)
+        GoingBack.zooms(setting: goingBack, pose: livePose, openedFromTile: shelfTileGameID == gameID && shelfTileOnScreen)
     }
 }
