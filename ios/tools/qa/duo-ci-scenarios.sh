@@ -1788,6 +1788,19 @@ decklikely|decklikely-*) # Quinn (Theo, #1150 mf-03): a likely row 30+ days old 
     if [ -n "$bx" ]; then sim-use tap -x $bx -y $by --device "$UDID" >/dev/null 2>&1; else sim-use swipe --from 2,400 --to 300,400 --duration 0.4 --device "$UDID" >/dev/null 2>&1; fi; sleep 5
     snap decklikely "$v-3-library-after-back"; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading|StaticText' | cut -c1-150 | head -30 | sed "s/^/decklikely $v library: /"
   done ;;
+libtiles|libtiles-*) # Quinn (Max, #1145 mf-08): demo Library tile captions. libtiles-<std|ax3|ax5>-<closed|book|open|tabletop>; default std-closed ax5-closed. Scrolls until a #tile- is listed, then a still and every tile line (caption words) so main and the PR can be compared line by line.
+  vs="std-closed ax5-closed"; case "$s" in libtiles-*) vs="${s#libtiles-}";; esac
+  for v in $vs; do
+    sz=UICTContentSizeCategoryL; case "$v" in ax5*) sz=$AX5;; ax3*) sz=UICTContentSizeCategoryAccessibilityXL;; esac
+    launch -qaRoute demo -UIPreferredContentSizeCategoryName $sz; sleep 7
+    case "$v" in *book) fold 120 landscape-left || { echo "libtiles $v: FOLD FAILED"; continue; }; sleep 12 ;; *open) fold 180 portrait || { echo "libtiles $v: FOLD FAILED"; continue; }; sleep 12 ;; *tabletop) fold 90 portrait || { echo "libtiles $v: FOLD FAILED"; continue; }; sleep 14 ;; esac
+    for k in 0 1 2 3 4 5 6; do
+      ui=$(sim-use ui --device "$UDID" 2>/dev/null); tl=$(echo "$ui" | grep -c '#tile-'); echo "libtiles $v step $k: tiles listed $tl"
+      if [ "$tl" -gt 0 ]; then snap libtiles "$v-tiles-$k"; echo "$ui" | grep '#tile-' | cut -c1-200 | sed "s/^/libtiles $v tile: /"; break; fi
+      sim-use swipe --from 233,560 --to 233,220 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
+    done
+    sim-use swipe --from 233,560 --to 233,300 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap libtiles "$v-tiles-more"; sim-use ui --device "$UDID" 2>/dev/null | grep '#tile-' | cut -c1-200 | sed "s/^/libtiles $v tile-more: /"
+  done ;;
 tabpanel) # Quinn (Theo bug-257 #1140): Tabletop game page scrolled down, a panel (tag explainer) opened then closed: reading position unchanged and qa-arrange epoch stays 0.
   launch -qaRoute gamepage/dawnwalker -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 8
   fold 90 portrait || exit 0; sleep 14
