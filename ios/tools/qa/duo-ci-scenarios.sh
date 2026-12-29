@@ -1798,6 +1798,15 @@ swipeback|swipeback-*) # Quinn (Theo, #1158 bug-261): swipe back from Control's 
       snap swipeback "$v-$part-9-after"; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading|StaticText' | cut -c1-140 | head -16 | sed "s/^/swipeback $v $part after: /"
     done
   done ;;
+alertsdump) # Quinn (Max, Iris on #1143): is the alerts offer's "Not now" in the outline at Closed std? Route alerts (N-1 card), full outline lines for the offer, still, and a scrolled still.
+  for v in std ax5; do
+    sz=UICTContentSizeCategoryL; [ $v = ax5 ] && sz=$AX5
+    launch -qaRoute alerts -UIPreferredContentSizeCategoryName $sz; sleep 8
+    snap alertsdump "$v-1"; sim-use ui --device "$UDID" 2>/dev/null | cut -c1-170 | head -70 | sed "s/^/alertsdump $v full: /"
+    nn=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '"Not now"|"Turn on alerts"'); echo "alertsdump $v offer buttons: ${nn:-NONE}"
+    sim-use swipe --from 233,560 --to 233,200 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap alertsdump "$v-2-scrolled"
+    nn=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '"Not now"|"Turn on alerts"'); echo "alertsdump $v offer buttons scrolled: ${nn:-NONE}"
+  done ;;
 tourdead2|tourdead2-*) # Quinn (Iris hold, #1143): what tourdead could not reach. tourdead2-<std|ax5>-<closed|tabletop|open>; default ax5-closed ax5-tabletop std-closed std-open. Route tour/deadend/200611/done: scroll the outer notice to its Not now and tap it, still of the Library with the alerts offer, scroll once, still, tap the offer Not now, still of what follows (Book prompt is Closed only).
   vs="ax5-closed ax5-tabletop std-closed std-open"; case "$s" in tourdead2-*) vs="${s#tourdead2-}";; esac
   for v in $vs; do
