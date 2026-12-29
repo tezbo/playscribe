@@ -205,6 +205,8 @@ struct PersistedState: Codable {
     var poseTipsSeen: [String]?
     /// s-tour-b-05: the outer cover's notice was accepted once, so the Settings switch never shows it a second time.
     var outerNoticeAccepted: Bool?
+    /// s-081: how a page goes back (Settings, Going back). Nil is the default, Shelf. In the state file, so Delete my data removes it.
+    var goingBack: GoingBack?
 }
 
 struct Toast: Equatable {
@@ -1315,11 +1317,16 @@ final class AppModel {
 
     // MARK: - Navigation
 
+    /// s-081 Shelf: the game whose Library tile was tapped to open it; openGame clears it, openFromTile sets it after. Not saved.
+    var shelfTileGameID: String?
+
     func openGame(_ gameID: String, chapter: Chapter? = nil, releaseID: String? = nil) {
         // A game the catalogue does not hold yet (a feed id from a route, an alert or a search hit) opens as the game the
         // app already keeps for it, or the PS5 index game browsed (never added), so its page has a title, basics and the
         // Add to library control instead of opening blank (Quinn, #442: gamepage/alan-wake-2 in Closed).
         let gameID = game(gameID) == nil ? (canonicalGameID(gameID) ?? gameID) : gameID
+        // s-081 Shelf: another way into a game forgets the tile; moving between the open game's own sections keeps it.
+        if nav.gameID != gameID { shelfTileGameID = nil }
         var n = nav
         let sameGame = n.gameID == gameID
         // D-1 (0.5.6, Card D): Back from the game goes to where it was opened from. Sections are siblings, so switching one

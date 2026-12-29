@@ -258,6 +258,8 @@ struct SettingsView: View {
                         Text("Trailers and update videos start as soon as they open. Reflection mode mirrors the playing video under the controls when the Duo stands folded like a laptop. With Reduce Motion on, videos never start on their own and there’s no mirror.")
                     }
 
+                    GoingBackSection()
+
                     if !outerAvail.leadsSettings { outerCoverSection }
 
                     #if INTERNAL
@@ -460,6 +462,38 @@ struct SettingsSignature: View {
 /// r070 check for beta 7 (Nadia, 29 Nov): crashes the app on purpose, after a confirmation, so a tester can see whether Apple
 /// delivers the crash report (a day later, on a later launch) with "Share with App Developers" off. TestFlight and development
 /// builds only (BuildChannel.showsCrashTest); the code is not compiled into a build without INTERNAL.
+/// s-081 (Iris's spec, design/motion/page-turn-back.md "Setting"): how going back looks. A single choice with checkmarks, each row at
+/// least 52 pt with its one-line description; only the choices this build has. It changes at once.
+private struct GoingBackSection: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        Section {
+            ForEach(GoingBack.allCases) { choice in
+                Button { model.goingBack = choice } label: {
+                    HStack(alignment: .firstTextBaseline) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(choice.title).foregroundStyle(PlayscribeRole.textPrimary)
+                            Text(choice.detail).font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary)
+                        }
+                        Spacer(minLength: 8)
+                        if model.goingBack == choice { Image(systemName: "checkmark").foregroundStyle(PlayscribeRole.action) }
+                    }
+                    .frame(minHeight: 52)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(choice.title), \(choice.detail)")
+                .accessibilityAddTraits(model.goingBack == choice ? [.isButton, .isSelected] : .isButton)
+                .accessibilityIdentifier("goingBack-\(choice.rawValue)")
+            }
+        } header: {
+            Text("Going back")
+        }
+    }
+}
+
 private struct CrashTestSection: View {
     @State private var confirming = false
 
