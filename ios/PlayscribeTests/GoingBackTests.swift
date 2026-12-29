@@ -43,6 +43,9 @@ struct GoingBackTests {
         #expect(m.shelfZooms(a))
         m.openGame(a, chapter: .updates)
         #expect(m.shelfZooms(a), "a section change inside the open game keeps the tile")
+        m.shelfTileOnScreen = false
+        #expect(!m.shelfZooms(a), "the tile scrolled away or moved off screen after a refresh: slide, never a zoom to an empty spot")
+        m.shelfTileOnScreen = true
         m.livePose = .tabletop
         #expect(!m.shelfZooms(a), "Tabletop slides")
         m.livePose = .closed
