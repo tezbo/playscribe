@@ -216,7 +216,7 @@ struct ComebackView: View {
                 SectionHeader(title: "New content since your break")
                 ForEach(rows) { r in
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(r.name).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
+                        Text(r.name.gluingTrailingNumeral).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
                             .fixedSize(horizontal: false, vertical: true)
                         Text(r.line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     }
