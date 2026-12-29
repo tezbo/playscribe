@@ -1,13 +1,3 @@
-    func cantGetUpdates(_ game: CatalogGame) -> Bool {
-        if hasNoPatchSource(game.id) { return true }
-        guard game.isAddedByYou != true, let igdb = game.igdbID, let entry = feedIndexGames?.first(where: { $0.igdbId == igdb }) else { return false }
-        // mf-07: the flag counts here too (God of War Ragnarök was warned on its tile and not in search), and a game whose feed serves
-        // releases is not one we can't get (Astro Bot was warned in search and showed its updates once added).
-        if ps5UpdatesUnreadable(game.id, entry: entry) { return true }
-        guard (gameReleases[game.id] ?? []).isEmpty else { return false }
-        return entry.patchSource == false && (entry.releaseCount ?? 0) == 0
-    }
-
 import Foundation
 
 /// Each library game's full history (docs/api.md `games/<id>.json`). `latest.json` only holds the
@@ -245,8 +235,12 @@ extension AppModel {
     /// an id-only match missed Call of Duty: Modern Warfare 4's index entry (honestfix still at 54a3e49 read "Released 23 Oct 2026").
     func cantGetUpdates(_ game: CatalogGame) -> Bool {
         if hasNoPatchSource(game.id) { return true }
-        guard game.isAddedByYou != true, (gameReleases[game.id] ?? []).isEmpty, let igdb = game.igdbID else { return false }
-        return feedIndexGames?.first { $0.igdbId == igdb }?.patchSource == false
+        guard game.isAddedByYou != true, let igdb = game.igdbID, let entry = feedIndexGames?.first(where: { $0.igdbId == igdb }) else { return false }
+        // mf-07: the flag counts here too (God of War Ragnarök was warned on its tile and not in search), and a game whose feed serves
+        // releases is not one we can't get (Astro Bot was warned in search and showed its updates once added).
+        if ps5UpdatesUnreadable(game.id, entry: entry) { return true }
+        guard (gameReleases[game.id] ?? []).isEmpty else { return false }
+        return entry.patchSource == false && (entry.releaseCount ?? 0) == 0
     }
 
     /// Honest-miss state 3: the feed says one of this game's sources could not be read last time, so what shows may be behind.
