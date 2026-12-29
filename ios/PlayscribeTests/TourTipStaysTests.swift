@@ -2,33 +2,17 @@ import Testing
 import Foundation
 @testable import Playscribe
 
-/// mf-05 (Jun as Leah): the first tip used to leave by itself after about 12 s; it now stays until the player acts.
+/// mf-05 (Jun as Leah): the first tip used to leave by itself after about 12 s; it now stays until the player acts (Got it, Skip tour, leaving the page).
 struct TourTipStaysTests {
     private func model() -> AppModel { AppModel(storeURL: URL.temporaryDirectory.appending(path: "tipStays-\(UUID().uuidString).json")) }
 
-    @Test func aSmallScrollKeepsTheTipAndA44PointScrollEndsIt() {
-        let m = model()
-        m.tourTipRelease = "r1"
-        m.tourPageScrolled(to: 43, releaseID: "r1")
-        #expect(m.tourTipRelease == "r1")
-        m.tourPageScrolled(to: 44, releaseID: "r1")
-        #expect(m.tourTipRelease == nil)
-    }
-
-    @Test func aScrollOnAnotherPageOrWithNoTipChangesNothing() {
-        let m = model()
-        m.tourTipRelease = "r1"
-        m.tourPageScrolled(to: 300, releaseID: "r2")
-        m.tourPageScrolled(to: 300, releaseID: nil)
-        #expect(m.tourTipRelease == "r1")
-    }
-
-    @Test func theStillRouteKeepsTheTipThroughAScroll() {
-        let m = model()
-        m.tourTipRelease = "r1"
-        m.qaHoldTourTip = true
-        m.tourPageScrolled(to: 500, releaseID: "r1")
-        #expect(m.tourTipRelease == "r1")
+    /// Nadia: scrolling is not acting. A player who scrolls down to read the tip must not have it taken away.
+    @Test func scrollingNeverEndsTheTip() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Playscribe")
+        for f in ["Model/IntroTourModel.swift", "UI/GameBookParts.swift", "UI/GamePageColumn.swift"] {
+            let src = try String(contentsOf: root.appendingPathComponent(f), encoding: .utf8)
+            #expect(!src.contains("tourPageScrolled"), "\(f) must not end the tip on a scroll")
+        }
     }
 
     @Test func theTipHasNoTimerAnyMore() throws {

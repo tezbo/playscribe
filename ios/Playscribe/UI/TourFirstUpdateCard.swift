@@ -1,8 +1,8 @@
 import SwiftUI
 
 /// s-tour-b-02: the intro tour's one tip on the update page "Add N games" opens. An inline card, never a popover: it sits under
-/// the status block and above "What changed", on the update the tour opened only. It ends on Got it, on a scroll of 44 pt, after
-/// 12 s, or when the person leaves the page; the update is already read (R-6a).
+/// the status block and above "What changed", on the update the tour opened only. It ends on Got it, on Skip tour or on leaving the page (a scroll never ends it,
+/// and it never closes by itself); the update is already read (R-6a).
 enum TourFirstUpdateCopy {
     /// bug-240 (Marcus): the tip says "PS5" only of an update that is live and official on PS5. A likely or reported one is "the newest update", so
     /// the tip never says more than the status block above it ("Likely on PS5. Not confirmed by the publisher.").
@@ -37,7 +37,7 @@ struct TourFirstUpdateCard: View {
         }
         // s-tour-b-04: seen for 3 s, the Closed pose prompt follows (the tour's own step, so only while it runs).
         // bug-240 (Marcus): the prompt used to arrive 3 s after the tip and the "Added N games" toast, and the three piled up over "Got it". It now
-        // waits until the tip is no longer on screen (Got it, a 44 pt scroll, Skip tour, or leaving the page), any toast has gone and the alerts
+        // waits until the tip is no longer on screen (Got it, Skip tour, or leaving the page), any toast has gone and the alerts
         // offer is answered, then 1 s, so a slow reader or VoiceOver user is never met by the prompt while the tip or the offer is open.
         .task(id: releaseID) {
             guard model.tourResumeUpdates, model.tourTipRelease == releaseID else { return }
@@ -94,7 +94,7 @@ struct TourFirstUpdateCard: View {
         .accessibilityIdentifier("tourFirstUpdateTip")
         .onAppear { AccessibilityNotification.Announcement(TourFirstUpdateCopy.announcement(onPS5: onPS5)).post() }
         // mf-05 (Jun as Leah): the tip used to close by itself after 12 s, before a player at the largest text had read down to it. It now stays
-        // until the player acts: Got it, Skip tour, a 44 pt scroll, or leaving the page.
+        // until the player acts: Got it, Skip tour, or leaving the page. A scroll never ends it (Nadia): a player scrolling down to read it keeps it.
     }
 }
 

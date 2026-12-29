@@ -77,7 +77,7 @@ struct GamePageColumn: View {
         }
         // D-2, T-5: the reading position is model state, one per section; rotating, unfolding or switching back comes back to it.
         // Persisted only when scrolling settles: writing every frame re-rendered the page (Terry, 0.2.0).
-        .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in liveOffset = y; model.tourPageScrolled(to: y, releaseID: model.selectedRelease(gameID)?.id) }
+        .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in liveOffset = y }
         #if INTERNAL
         .onScrollGeometryChange(for: [CGFloat].self) { [$0.contentSize.height, $0.visibleRect.height] } action: { _, g in
             if AppModel.isQALaunch { qaGeometry = g }

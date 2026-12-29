@@ -97,7 +97,6 @@ struct PageView: View {
         // state every frame re-rendered the whole page and made long notes lag (Terry, 0.2.0).
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in
             liveOffset = y
-            model.tourPageScrolled(to: y, releaseID: model.section(gameID) == .updates ? model.selectedRelease(gameID)?.id : nil)
         }
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
         // Saved only when the reader scrolled: a restore's own scroll in a new layout settled at the top and saved that,
@@ -1569,7 +1568,6 @@ struct ReleaseDetailView: View {
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in
             liveOffset = y
-            model.tourPageScrolled(to: y, releaseID: releaseID)
             // Any move of the page keeps the place, not only a finger's or an animated one: a scroll with no phase change
             // (a jump) left none, and unfolding to Tabletop landed on the overview (bug-156, run 49876390994: saved none). Saved a
             // moment after the last move, because the section tops (a plain box) catch up with the offset a frame later: saved

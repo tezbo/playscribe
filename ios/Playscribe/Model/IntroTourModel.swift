@@ -112,15 +112,8 @@ extension AppModel {
     /// The in-flow tips collapse and the content moves back up: the standard ease, a fade under Reduce Motion (its transition is `.opacity`).
     private func collapsePoseTip() { withAnimation(.easeOut(duration: 0.25)) { poseTip = nil } }
 
-    /// The tip ends: on Got it, on a scroll of 44 pt, after 12 s, or when the person leaves the page.
+    /// The tip ends: on Got it, on Skip tour, or when the person leaves the page. Scrolling never ends it (mf-05, Nadia), and it never closes by itself.
     func endTourTip() { tourTipRelease = nil }
-
-    /// mf-05: the tip stays until the player acts (it used to close by itself after 12 s). Scrolling the update's page 44 pt or more is acting.
-    /// The QA route that holds the tip for a still keeps it.
-    func tourPageScrolled(to offset: CGFloat, releaseID: String?) {
-        guard offset >= 44, !qaHoldTourTip, let releaseID, tourTipRelease == releaseID else { return }
-        endTourTip()
-    }
 
     /// The tip is on its page now: this is the newest update and the player has not acted on the tip yet.
     func tourTipShowing(for releaseID: String) -> Bool { tourTipRelease == releaseID && tourTipStillNewest(releaseID) }
