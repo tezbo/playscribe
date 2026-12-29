@@ -80,6 +80,8 @@ struct PageView: View {
         // D-2, T-5, D-10: the reading position is model state. Closing, opening, rotating or
         // swapping sides rebuilds this view; it comes back where the reader was.
         .scrollPosition($position)
+        .tourAlertsPinned(gameID: gameID, releaseID: model.section(gameID) == .updates ? model.selectedRelease(gameID)?.id : nil,
+                          leadingFacesHinge: !pageOnLeft, trailingFacesHinge: pageOnLeft)
         .accessibilityIdentifier("pageScroll")
         // A stacked Page ends at the Contents' edge: dissolve the last lines instead of cutting
         // them mid-letter under the game title.
@@ -95,6 +97,7 @@ struct PageView: View {
         // state every frame re-rendered the whole page and made long notes lag (Terry, 0.2.0).
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in
             liveOffset = y
+            model.tourPageScrolled(to: y, releaseID: model.section(gameID) == .updates ? model.selectedRelease(gameID)?.id : nil)
         }
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
         // Saved only when the reader scrolled: a restore's own scroll in a new layout settled at the top and saved that,
@@ -1562,9 +1565,11 @@ struct ReleaseDetailView: View {
             .environment(\.readingMarks, marks)
         }
         .scrollPosition($position)
+        .tourAlertsPinned(gameID: gameID, releaseID: releaseID)
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in
             liveOffset = y
+            model.tourPageScrolled(to: y, releaseID: releaseID)
             // Any move of the page keeps the place, not only a finger's or an animated one: a scroll with no phase change
             // (a jump) left none, and unfolding to Tabletop landed on the overview (bug-156, run 49876390994: saved none). Saved a
             // moment after the last move, because the section tops (a plain box) catch up with the offset a frame later: saved

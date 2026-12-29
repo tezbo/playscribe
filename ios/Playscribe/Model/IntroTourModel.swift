@@ -115,6 +115,13 @@ extension AppModel {
     /// The tip ends: on Got it, on a scroll of 44 pt, after 12 s, or when the person leaves the page.
     func endTourTip() { tourTipRelease = nil }
 
+    /// mf-05: the tip stays until the player acts (it used to close by itself after 12 s). Scrolling the update's page 44 pt or more is acting.
+    /// The QA route that holds the tip for a still keeps it.
+    func tourPageScrolled(to offset: CGFloat, releaseID: String?) {
+        guard offset >= 44, !qaHoldTourTip, let releaseID, tourTipRelease == releaseID else { return }
+        endTourTip()
+    }
+
     /// s-tour-b-03: the alerts card goes with the tip, only while the system has not been asked yet; already on or denied, no card.
     func offerTourAlerts(_ releaseID: String) {
         tourAlertsOn = false

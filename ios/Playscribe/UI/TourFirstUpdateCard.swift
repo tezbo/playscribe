@@ -21,7 +21,6 @@ enum TourFirstUpdateCopy {
     static let tabletopLine = "The newest PS5 update is above. What changed is below."
     static let gotIt = "Got it"
     static let announcement = "Tour. This is the newest PS5 update. What changed is below."
-    static let seconds: Double = 12
 }
 
 struct TourFirstUpdateCard: View {
@@ -29,6 +28,7 @@ struct TourFirstUpdateCard: View {
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
     @Environment(\.viewOnlyStage) private var viewOnly
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         Group {
@@ -37,13 +37,14 @@ struct TourFirstUpdateCard: View {
         }
         // s-tour-b-04: seen for 3 s, the Closed pose prompt follows (the tour's own step, so only while it runs).
         // bug-240 (Marcus): the prompt used to arrive 3 s after the tip and the "Added N games" toast, and the three piled up over "Got it". It now
-        // waits until the tip is no longer on screen (Got it, a scroll, its 12 s, or leaving the page) and any toast has gone, then 1 s. The tip
-        // closes itself at 12 s, so a slow reader or VoiceOver user is never met by the prompt while it is open; 40 s is only a safety stop.
+        // waits until the tip is no longer on screen (Got it, a 44 pt scroll, Skip tour, or leaving the page), any toast has gone and the alerts
+        // offer is answered, then 1 s, so a slow reader or VoiceOver user is never met by the prompt while the tip or the offer is open.
         .task(id: releaseID) {
             guard model.tourResumeUpdates, model.tourTipRelease == releaseID else { return }
-            for _ in 0..<135 {
+            // No auto-close any more (mf-05), so the wait ends only when the tip does (or the page goes: the task is cancelled).
+            while !Task.isCancelled {
                 let tipShown = model.tourTipRelease == releaseID && model.tourTipStillNewest(releaseID)
-                if Task.isCancelled || (!tipShown && model.toast == nil) { break }
+                if Task.isCancelled || (!tipShown && model.toast == nil && model.tourAlertsRelease != releaseID) { break }
                 try? await Task.sleep(for: .milliseconds(300))
             }
             try? await Task.sleep(for: .seconds(1))
@@ -66,9 +67,12 @@ struct TourFirstUpdateCard: View {
                 Text(TourFirstUpdateCopy.title(onPS5: onPS5))
                     .font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
-                Text(TourFirstUpdateCopy.line)
-                    .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
+                // From AX3 the second line goes, so the tip and the alerts card come within about 1.3 screens (Iris, mf-05).
+                if typeSize < .accessibility3 {
+                    Text(TourFirstUpdateCopy.line)
+                        .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
             // A bordered capsule with its 44 pt hit area inside the label, as the pose tips' Got it (a frame outside the Button left only the words tappable).
             Button { model.endTourTip() } label: {
@@ -89,11 +93,8 @@ struct TourFirstUpdateCard: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("tourFirstUpdateTip")
         .onAppear { AccessibilityNotification.Announcement(TourFirstUpdateCopy.announcement(onPS5: onPS5)).post() }
-        .task(id: releaseID) {
-            guard !model.qaHoldTourTip else { return }
-            try? await Task.sleep(for: .seconds(TourFirstUpdateCopy.seconds))
-            if model.tourTipRelease == releaseID { model.endTourTip() }
-        }
+        // mf-05 (Jun as Leah): the tip used to close by itself after 12 s, before a player at the largest text had read down to it. It now stays
+        // until the player acts: Got it, Skip tour, a 44 pt scroll, or leaving the page.
     }
 }
 
@@ -113,16 +114,23 @@ enum TourAlertsCopy {
 struct TourAlertsCard: View {
     let releaseID: String
     let gameName: String
+    /// mf-05: outside Tabletop the card is pinned to the bottom of the page (`tourAlertsPinned`), in view at any scroll position and any text
+    /// size, as the Library's first alerts offer is. In Tabletop it stays in the lower half's flow under the tip (the half can't spare a
+    /// third of its height), and an in-flow instance elsewhere draws nothing, so the card never shows twice.
+    var pinned = false
     @Environment(AppModel.self) private var model
+    @Environment(\.duo) private var duo
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.viewOnlyStage) private var viewOnly
 
     private var denied: Bool { NotificationService.shared.authorization == .denied }
+    /// The pinned card takes at most about a third of the reading height (Iris): no body line at accessibility sizes or on a short screen.
+    private var dropsBody: Bool { pinned && (typeSize.isAccessibilitySize || duo.size.height < 560) }
 
     var body: some View {
         // Tabletop: buttons never sit on the view-only stage; the lower half draws the card (TabletopUpdateState).
-        if model.tourAlertsRelease == releaseID, !viewOnly { card }
+        if model.tourAlertsRelease == releaseID, !viewOnly, pinned == (duo.pose != .tabletop) { card }
     }
 
     private var card: some View {
@@ -134,10 +142,12 @@ struct TourAlertsCard: View {
             } else {
                 Text(TourAlertsCopy.headline).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
                     .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
-                Text(denied ? TourAlertsCopy.denied : TourAlertsCopy.line(gameName.gluingTrailingNumeral))
-                    .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                if typeSize.isAccessibilitySize {
+                if !dropsBody || denied {
+                    Text(denied ? TourAlertsCopy.denied : TourAlertsCopy.line(gameName.gluingTrailingNumeral))
+                        .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if typeSize.isAccessibilitySize && !pinned {
                     VStack(alignment: .leading, spacing: 12) { buttons }.padding(.top, 6)
                 } else {
                     ViewThatFits(in: .horizontal) {
@@ -198,5 +208,44 @@ struct TourSkipButton: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("tourSkipTour")
+    }
+}
+
+
+// MARK: - mf-05: the pinned alerts offer
+
+extension View {
+    /// The intro tour's alerts offer as a bottom inset of the page that shows `releaseID` (mf-05, Jun as Leah: at the largest text it sat more than
+    /// two screens down). `hingeFacing`: Book's page side that faces the hinge, so the card keeps 24 pt clear of it like the page's text.
+    func tourAlertsPinned(gameID: String, releaseID: String?, leadingFacesHinge: Bool = false, trailingFacesHinge: Bool = false) -> some View {
+        modifier(TourAlertsPinned(gameID: gameID, releaseID: releaseID, leadingFacesHinge: leadingFacesHinge, trailingFacesHinge: trailingFacesHinge))
+    }
+}
+
+private struct TourAlertsPinned: ViewModifier {
+    @Environment(AppModel.self) private var model
+    @Environment(\.duo) private var duo
+    @Environment(\.viewOnlyStage) private var viewOnly
+    var gameID: String
+    var releaseID: String?
+    var leadingFacesHinge: Bool
+    var trailingFacesHinge: Bool
+
+    func body(content: Content) -> some View {
+        content.safeAreaInset(edge: .bottom, spacing: 0) {
+            if let id = releaseID, duo.pose != .tabletop, !viewOnly, model.tourAlertsRelease == id {
+                TourAlertsCard(releaseID: id, gameName: model.game(gameID)?.name ?? "this game", pinned: true)
+                    .padding(.leading, duo.hingeInset(16, facingHinge: leadingFacesHinge))
+                    .padding(.trailing, duo.hingeInset(16, facingHinge: trailingFacesHinge))
+                    .padding(.vertical, 8)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(PlayscribeRole.bg.ignoresSafeArea(edges: .bottom))
+                    // A line the card cuts off above it fades out instead of being sliced.
+                    .overlay(alignment: .top) {
+                        LinearGradient(colors: [PlayscribeRole.bg.opacity(0), PlayscribeRole.bg], startPoint: .top, endPoint: .bottom)
+                            .frame(height: 20).offset(y: -20).allowsHitTesting(false)
+                    }
+            }
+        }
     }
 }
