@@ -1764,13 +1764,16 @@ tourdead|tourdead-*) # Quinn (Max, #1143 mf-02): tour dead end, Dome Keeper (igd
     done
   done ;;
 tourfirst|tourfirst-*) # Quinn (Max, #1144 mf-05): tour/first/dawnwalker, alerts offer pinned. tourfirst-<std|ax3|ax5>-<closed|landscape|book|tabletop>; default six: std-closed ax5-closed std-landscape ax5-book ax3-tabletop ax5-tabletop. Stills before and after Not now; outline of the first screen.
-  vs="std-closed ax5-closed std-landscape ax5-book ax3-tabletop ax5-tabletop"; case "$s" in tourfirst-*) vs="${s#tourfirst-}";; esac
+  vs="std-closed ax5-closed ax5-book ax5-tabletop"; case "$s" in tourfirst-*) vs="${s#tourfirst-}";; esac
   for v in $vs; do
     sz=UICTContentSizeCategoryL; case "$v" in ax5*) sz=$AX5;; ax3*) sz=UICTContentSizeCategoryAccessibilityXL;; esac
     ori=portrait; case "$v" in *landscape) ori=landscape;; esac
     launch -qaRoute tour/first/dawnwalker -qaOrientation $ori -UIPreferredContentSizeCategoryName $sz; sleep 8
     case "$v" in *book) fold 120 landscape-left || { echo "tourfirst $v: FOLD FAILED"; continue; }; sleep 12 ;; *tabletop) fold 90 portrait || { echo "tourfirst $v: FOLD FAILED"; continue; }; sleep 14 ;; esac
     snap tourfirst "$v-1-first-screen"; ui=$(sim-use ui --device "$UDID" 2>/dev/null); echo "$ui" | grep -E 'Button|Heading|StaticText' | cut -c1-150 | head -30 | sed "s/^/tourfirst $v first: /"
+    gi=$(echo "$ui" | grep -E '#tourTipGotIt' | head -1); echo "tourfirst $v got-it: ${gi:-NONE}"
+    gx=$(echo "$gi" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $1+$3/2}'); gy=$(echo "$gi" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $2+$4/2}')
+    if [ -n "$gx" ]; then sim-use tap -x $gx -y $gy --device "$UDID" >/dev/null 2>&1; sleep 5; snap tourfirst "$v-1b-after-got-it"; ui=$(sim-use ui --device "$UDID" 2>/dev/null); echo "$ui" | grep -E 'Button|Heading|StaticText' | cut -c1-150 | head -30 | sed "s/^/tourfirst $v after-got-it: /"; fi
     nn=$(echo "$ui" | grep -E '"Not now"' | head -1); echo "tourfirst $v not-now: ${nn:-NONE}"
     nx=$(echo "$nn" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $1+$3/2}'); ny=$(echo "$nn" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $2+$4/2}')
     if [ -n "$nx" ]; then sim-use tap -x $nx -y $ny --device "$UDID" >/dev/null 2>&1; sleep 5; snap tourfirst "$v-2-after-not-now"; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading|StaticText' | cut -c1-150 | head -24 | sed "s/^/tourfirst $v after: /"; fi
