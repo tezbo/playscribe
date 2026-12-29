@@ -22,7 +22,7 @@ extension CatalogGame {
         let da = a.earlyAccess == true ? Date.distantFuture : (a.releaseDate?.isoDay ?? Date.distantFuture)
         let db = b.earlyAccess == true ? Date.distantFuture : (b.releaseDate?.isoDay ?? Date.distantFuture)
         if da != db { return da < db }
-        let (ra, rb) = (a.earlyAccess == true ? 4 : a.datePrecisionRank, b.earlyAccess == true ? 4 : b.datePrecisionRank   // early access, then undated)
+        let (ra, rb) = (a.earlyAccess == true ? 4 : a.datePrecisionRank, b.earlyAccess == true ? 4 : b.datePrecisionRank)   // early access (4), then undated (5)
         if ra != rb { return ra < rb }
         switch a.name.localizedStandardCompare(b.name) {
         case .orderedAscending: return true
