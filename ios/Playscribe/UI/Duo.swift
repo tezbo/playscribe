@@ -432,18 +432,26 @@ struct SplitArrangement<Primary: View, Secondary: View>: View {
     /// less for the side rail). Harness-only calibration; re-measure if the Mac still moves.
     private static var railReserveTrim: CGFloat { 9 }
 
+    /// Where this view rests in the container, held while a navigation swipe moves it (SplitRest).
+    @State private var rest: SplitRest?
+
     var body: some View {
         if openTwoPage, let d = duo.division {
             // bug-125: Open held upright has no division for ArrangementView to split on, so the pages meet the stand-in hinge
             // band (DuoContext.openHinge) exactly as Book's meet the real one.
-            // The band is in the container's space; this view may start right of its edge, so it is measured from here.
+            // The band is in the container's space; this view may start right of its edge, so it is measured from here, at rest:
+            // a swipe back slides the whole page right, and reading the live edge narrowed the left page (Terry's Duo, build 33:
+            // "Contr / ol") and pushed the right column off screen while the finger moved.
             GeometryReader { proxy in
-                let x0 = proxy.frame(in: .named(DuoContext.space)).minX
+                let live = proxy.frame(in: .named(DuoContext.space)).minX
+                let key = SplitRest.Key(width: proxy.size.width, height: proxy.size.height, division: d)
+                let x0 = SplitRest.next(rest, live: live, key: key).x
                 HStack(spacing: 0) {
                     primary().frame(width: max(0, d.minX - x0))
                     Color.clear.frame(width: d.width).accessibilityHidden(true)
                     secondary().frame(width: max(0, proxy.size.width - (d.maxX - x0)))
                 }
+                .onChange(of: live, initial: true) { _, v in rest = SplitRest.next(rest, live: v, key: key) }
             }
         } else if standIn, let d = injected?.division {
             GeometryReader { proxy in
@@ -465,6 +473,20 @@ struct SplitArrangement<Primary: View, Secondary: View>: View {
             ArrangementView { primary() } secondary: { secondary() }
                 .arrangementViewStyle(.split)
         }
+    }
+}
+
+/// Terry's Duo (0.8.0 build 33): the two-page split's resting edge. A navigation push slides the page in from the trailing edge and a
+/// swipe back slides it toward the trailing edge, so in left-to-right layouts the resting edge is the leftmost one seen for a size
+/// and a hinge; a new size or hinge (a pose change) measures afresh. Pages never re-lay out while they move.
+struct SplitRest: Equatable {
+    struct Key: Equatable { var width: CGFloat; var height: CGFloat; var division: CGRect }
+    var key: Key
+    var x: CGFloat
+
+    static func next(_ previous: SplitRest?, live: CGFloat, key: Key) -> SplitRest {
+        guard let previous, previous.key == key else { return SplitRest(key: key, x: live) }
+        return SplitRest(key: key, x: min(previous.x, live))
     }
 }
 
