@@ -54,3 +54,13 @@ for i in 1 2 3 4 5 6; do curl -fsS "$url/health" >/dev/null 2>&1 && break || sle
 curl -fsS "$url/health" | jq -c .
 code="$(curl -s -o /dev/null -w '%{http_code}' "$url/admin/devices")"; echo "admin without token: $code"; [ "$code" = 401 ]
 code="$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $ADMIN" "$url/admin/devices")"; echo "admin with token: $code"; [ "$code" = 200 ]
+
+# 6. How many records without alerts still hold alert details (levels, quiet hours, environment, locale, team). Prints a count only, never a record.
+# Older ones are stripped the next time their app sends its list, so this should fall to 0.
+total=0; cursor=""
+while :; do
+  page="$(curl -sS -H "Authorization: Bearer $ADMIN" "$url/admin/devices${cursor:+?cursor=$cursor}")"
+  n="$(echo "$page" | jq '[.devices[] | select(.token == null) | select(.locale != null or .environment != null or .quiet != null or .team == true or any(.follows[]; has("notify")))] | length')" || { echo "records without alerts: not counted"; break; }
+  total=$((total + n)); cursor="$(echo "$page" | jq -r '.cursor // empty | @uri')"
+  [ -n "$cursor" ] || { echo "records without alerts that still hold alert details: $total"; break; }
+done
