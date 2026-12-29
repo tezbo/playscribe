@@ -1763,6 +1763,27 @@ tourdead|tourdead-*) # Quinn (Max, #1143 mf-02): tour dead end, Dome Keeper (igd
       fi
     done
   done ;;
+tourdead2|tourdead2-*) # Quinn (Iris hold, #1143): what tourdead could not reach. tourdead2-<std|ax5>-<closed|tabletop|open>; default ax5-closed ax5-tabletop std-closed std-open. Route tour/deadend/200611/done: scroll the outer notice to its Not now and tap it, still of the Library with the alerts offer, scroll once, still, tap the offer Not now, still of what follows (Book prompt is Closed only).
+  vs="ax5-closed ax5-tabletop std-closed std-open"; case "$s" in tourdead2-*) vs="${s#tourdead2-}";; esac
+  for v in $vs; do
+    sz=UICTContentSizeCategoryL; case "$v" in ax5*) sz=$AX5 ;; esac
+    case "$v" in *tabletop) sx=333; sa=900; sb=600 ;; *open) sx=333; sa=800; sb=400 ;; *) sx=233; sa=560; sb=200 ;; esac
+    tapl() { # tapl <label regex> : tap the first element whose line matches; prints NONE when absent
+      e=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1); echo "tourdead2 $v tap '$1': ${e:-NONE}"
+      ex=$(echo "$e" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $1+$3/2}'); ey=$(echo "$e" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $2+$4/2}')
+      [ -n "$ex" ] && sim-use tap -x $ex -y $ey --device "$UDID" >/dev/null 2>&1 && return 0; return 1; }
+    olines() { sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading|StaticText' | cut -c1-150 | head -${2:-30} | sed "s/^/tourdead2 $v $1: /"; }
+    launch -qaRoute tour/deadend/200611/done -UIPreferredContentSizeCategoryName $sz; sleep 8
+    case "$v" in *tabletop) fold 90 portrait || { echo "tourdead2 $v: FOLD FAILED"; continue; }; sleep 14 ;; *open) fold 180 portrait || { echo "tourdead2 $v: FOLD FAILED"; continue; }; sleep 12 ;; esac
+    snap tourdead2 "$v-1-outer-notice"; olines notice 20
+    for k in 0 1 2 3 4 5; do
+      tapl '"Not now"' && break
+      sim-use swipe --from $sx,$sa --to $sx,$sb --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
+    done
+    sleep 5; snap tourdead2 "$v-2-after-notice"; olines after-notice 30
+    sim-use swipe --from $sx,$sa --to $sx,$sb --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap tourdead2 "$v-3-offer-scrolled"; olines offer-scrolled 30
+    if tapl '#alertsNotNow|"Not now"'; then sleep 5; snap tourdead2 "$v-4-after-offer-not-now"; olines after-offer 30; fi
+  done ;;
 tourfirst|tourfirst-*) # Quinn (Max, #1144 mf-05): tour/first/dawnwalker, alerts offer pinned. tourfirst-<std|ax3|ax5>-<closed|landscape|book|tabletop>; default six: std-closed ax5-closed std-landscape ax5-book ax3-tabletop ax5-tabletop. Stills before and after Not now; outline of the first screen.
   vs="std-closed ax5-closed ax5-book ax5-tabletop"; case "$s" in tourfirst-*) vs="${s#tourfirst-}";; esac
   for v in $vs; do
