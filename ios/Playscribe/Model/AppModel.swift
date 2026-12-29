@@ -363,6 +363,8 @@ final class AppModel {
     /// mf-02: "Add N games" found no first update to open, so the tour had no tip, alerts card or pose prompt to give. Set then; when the tour
     /// is finished the Closed Book prompt follows (the alerts offer is the Library's own N-1 offer, `alertsOfferPending`).
     var tourDeadEnd = false
+    /// mf-02: a dead-end tour was finished with Done and its Closed Book prompt has not had its turn yet (see `bookPromptReady`).
+    var bookPromptAfterTour = false
     /// The pose the container reads now (DuoReader, via `poseChanged`), for prompts the model offers on its own.
     var lastPose: Pose = .closed
     /// s-tour-b-03: the release whose page carries the in-context alerts card (nil: none), and whether the person just turned alerts on.
@@ -2878,6 +2880,8 @@ final class AppModel {
 
     /// Set when the alerts card is answered in this launch (Turn on or Not now), so the follow-list card waits for the next one.
     var alertsAnsweredThisSession = false
+    /// The Library's Turn on alerts was tapped and iPhone's own prompt has not been answered yet.
+    var alertsPromptUp = false
 
     /// The switch (Settings) and the card's Turn on. The relay call is made only by the app's own model (never a scratch store).
     func setKeepCurrent(_ on: Bool) {

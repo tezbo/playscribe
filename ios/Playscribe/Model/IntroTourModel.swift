@@ -73,20 +73,26 @@ extension AppModel {
         tourStep = plan.step
     }
 
-    /// After a dead-end tour ends in Done: the Closed Book prompt, once per install, after the alerts offer and any toast have gone (one
-    /// at a time, as bug-240), then 1 s. Never after Skip tour, which declines the tour.
+    /// After a dead-end tour ends in Done: the Closed Book prompt is owed, once per install. `BookPromptAfterTour` shows it 1 s after
+    /// everything ahead of it has gone. Never after Skip tour, which declines the tour. QA launches hold back every prompt but their own.
     func offerBookPromptAfterDeadEnd() {
-        Task { [weak self] in
-            for _ in 0..<200 {
-                guard let self else { return }
-                if self.toast == nil && !self.showsEarlyAlertsOffer { break }
-                try? await Task.sleep(for: .milliseconds(300))
-            }
-            try? await Task.sleep(for: .seconds(1))
-            guard let self, self.toast == nil, !self.showsEarlyAlertsOffer, self.lastPose == .closed, !self.tourActive else { return }
-            if Self.isQALaunch && !self.qaTourDeadEnd { return }
-            self.showPoseTip(.bookPrompt, seconds: 20)
-        }
+        guard !Self.isQALaunch || qaTourDeadEnd else { return }
+        bookPromptAfterTour = true
+    }
+
+    /// The owed prompt's turn: the alerts offer answered (however long it was up), iPhone's own alerts prompt closed, and no toast or
+    /// outer cover notice left (one at a time, as bug-240). The Add sheet hides the offer without answering it, so it does not count.
+    var bookPromptReady: Bool {
+        let offerUnanswered = alertsOfferPending && showsNotificationCard && !alertsAnsweredThisSession
+        return bookPromptAfterTour && !offerUnanswered && !alertsPromptUp && toast == nil && outerNotice == nil && !tourActive
+    }
+
+    /// 1 s after its turn came (Iris on #1143): shown only on the Library in Closed; anywhere else it is dropped, not kept for later.
+    func showBookPromptAfterTour() {
+        guard bookPromptReady else { return }
+        bookPromptAfterTour = false
+        guard lastPose == .closed, nav.tab == .library, nav.gameID == nil, !addSheetOpen, !settingsOpen else { return }
+        showPoseTip(.bookPrompt, seconds: 20)
     }
 
     /// bug-228b: the tip says "newest" only while this release is still the newest of the game's history (a late history can move it).
@@ -213,6 +219,7 @@ extension AppModel {
         endTourAlerts()
         tourResumeUpdates = false
         tourDeadEnd = false
+        bookPromptAfterTour = false
         if poseTip == .bookPrompt { poseTip = nil }
         tourStep = nil
         data.tourDone = true

@@ -2049,7 +2049,11 @@ struct NotificationInviteCard: View {
                 if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
             } else {
                 model.alertsAnsweredThisSession = true
-                Task { if !(await NotificationService.shared.requestAuthorization()) { snooze() } }
+                model.alertsPromptUp = true
+                Task {
+                    if !(await NotificationService.shared.requestAuthorization()) { snooze() }
+                    model.alertsPromptUp = false
+                }
             }
         } label: {
             Text(denied ? "Open Settings" : "Turn on alerts").multilineTextAlignment(.center)
