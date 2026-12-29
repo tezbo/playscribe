@@ -102,19 +102,38 @@ export const categoryOf = (title: string): NoteCategory =>
         ? 'new'
         : 'other'
 
+// mf-04: words that make a "reduced"/"increased" line a setting or presentation change, not a change to how the game plays.
+const PRESENTATION = /\b(volumes?|sound|audio|music|voice[- ]?over|subtitles?|captions?|fonts?|text size|menus?|hud|ui|cursor|icons?|tooltips?|camera|resolution|frame ?rate|fps|textures?|lighting|shadows?|brightness|colou?rs?|cutscenes?|loading screens?|animations?)\b/i
+// A line that says a fault is gone: a fix verb, a "bug fixes" label, or "no longer / now correctly" beside a fault word.
+const FIX_VERB = /^(?:(?:minor|small|various|several|some|many|other|general|more)\s+)?(?:(?:bug|stability|crash|localization|localisation|text)\s+)?(?:fix(?:ed|es|ing)?|resolved|resolves|corrected|corrects|addressed|addresses|prevented|prevents|patched)\b(?!\s+(?:price|rate|camera|position|cost|amount|damage|time|point))/i
+const FIXED_WORD = /\bfixed\b(?!\s+(?:price|rate|camera|position|cost|amount|damage|time|point))|\bfix(?:es)?\s+(?:an?|the|for|issues?|some|where|many|several)\b/i
+const FAULT_GONE = /\bno longer\b[^.]{0,70}\b(?:crash\w*|freez\w*|hang\w*|stuck|softlock\w*|overlap\w*|clip\w*|disappear\w*|flicker\w*|falls? through|appears? (?:black|wrong|broken)|leads? to a crash)\b|\b(?:crash\w*|freez\w*|stuck|softlock\w*)\b[^.]{0,70}\bno longer\b/i
+
+/** The first words of a line, with a list mark ("2.", "・", "(Spoiler)"), and a short "Label:" or "Label -" in front, taken off. */
+const stripLead = (text: string): string[] => {
+  const bare = text.replace(/^[\s·•・*\-–—]+/, '').replace(/^(?:\d{1,3}[.)]|\([^)]{1,12}\)|\[[^\]]{1,12}\])\s*/, '')
+  return [bare, bare.replace(/^[^:.!?]{1,40}:\s+(?=\S)/, ''), bare.replace(/^[^:.!?]{1,40}\s[-–—]\s+(?=\S)/, '')]
+}
+
 /** A section titled "Changes" or "Patch Notes" says nothing about its items, so an item whose own first words name the kind of change decides for itself. */
 export const itemCategoryOf = (text: string, section: NoteCategory): NoteCategory => {
+  // mf-04: a volume, menu or camera change is never a change to how the game plays, whatever its verb or its heading.
+  if ((section === 'balance' || section === 'other') && PRESENTATION.test(text) && /^[\s·•・*\-–—\d.)]*(?:adjusted|increased|decreased|reduced|reworked|tuned|lowered|raised|changed)\b/i.test(text) && !/\b(damage|health|cost|cooldown|drop rate|spawn|speed|range|recoil)\b/i.test(text)) return 'other'
   if (section !== 'other') return section
   // The line's own first words decide first ("Fixed: crash", "Increased Damage: 10 => 14"). Only when they name no kind do a bullet mark
   // or a short "Label:" before the verb get stripped ("· Dream Dives: Fixed …", "PS5: Fixed …", "Pebble Beach: Fix for …").
   const kind = (t: string): NoteCategory => {
-    if (/^(fix(ed|es)?|resolved|corrected|addressed|prevented)\b/i.test(t)) return 'fixed'
+    if (FIX_VERB.test(t)) return 'fixed'
     if (/^(added|adds|new|introduced|implemented|improved|enhanced|now (supports?|includes?|has))\b/i.test(t)) return 'new'
-    if (/^(adjusted|increased|decreased|reduced|reworked|tuned|nerfed|buffed|rebalanced|lowered|raised)\b/i.test(t)) return 'balance'
+    if (/^(adjusted|increased|decreased|reduced|reworked|tuned|nerfed|buffed|rebalanced|lowered|raised)\b/i.test(t)) return PRESENTATION.test(t) && !/\b(damage|health|cost|cooldown|drop rate|spawn|speed|range|recoil)\b/i.test(t) ? 'other' : 'balance'
     return 'other'
   }
-  const bare = text.replace(/^[\s·•*\-–—]+/, '')
-  return kind(bare) !== 'other' ? kind(bare) : kind(bare.replace(/^[^:.!?]{1,40}:\s+(?=\S)/, ''))
+  const [bare = text, labelled = text, dashed = text] = stripLead(text)
+  for (const t of [bare, labelled, dashed]) if (kind(t) !== 'other') return kind(t)
+  // Only after the opening words name nothing: the line says plainly that something was fixed, or that a fault is gone.
+  // Prose (an intro paragraph, a long sentence, a "we …" opener) is not a change line: only a short one counts.
+  if (bare.length > 200 || /^(?:we|today|as|this|these|the most|season|while|our|here|i|hey|edit|a quick|a small|thanks|thank)\b/i.test(bare)) return 'other'
+  return FIXED_WORD.test(bare) || FAULT_GONE.test(bare) ? 'fixed' : 'other'
 }
 
 const sectionPlatforms = (title: string): Platform[] | undefined => {

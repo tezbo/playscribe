@@ -197,3 +197,21 @@ test('isPs5Unreadable: a listed game with PC rows only is flagged; a live PS5 ro
   assert.equal(isPs5Unreadable('god-of-war-19560', [row('pc', 'live'), row('ps5', 'live')]), false)
   assert.equal(isPs5Unreadable('inscryption-139090', [row('pc', 'live')]), false)
 })
+
+test('mf-01: games/<id>.json carries contentLaunches only from an official "out now" headline, absent otherwise', async () => {
+  const { addNews } = await import('../src/store.ts')
+  const db = openDb(':memory:')
+  await seedGames({ db, fetchFn: fakeFetch({}), igdb: null })
+  const id = 'wukong'
+  const out = mkdtempSync(join(tmpdir(), 'feed-'))
+  exportStatic(db, out)
+  assert.equal('contentLaunches' in JSON.parse(readFileSync(join(out, 'v1', 'games', `${id}.json`), 'utf8')), false)
+  const today = new Date().toISOString().slice(0, 10)
+  addNews(db, id, { url: 'https://e.test/launch', title: 'The Frozen Expansion Out Now', publishedAt: `${today}T01:00:00Z`, sourceId: 'pushsquare-news' })
+  exportStatic(db, out)
+  assert.equal('contentLaunches' in JSON.parse(readFileSync(join(out, 'v1', 'games', `${id}.json`), 'utf8')), false, 'a press headline is not a launch')
+  addNews(db, id, { url: 'https://e.test/launch2', title: 'The Frozen Expansion Out Now', publishedAt: `${today}T01:00:00Z`, sourceId: 'studio-test' })
+  exportStatic(db, out)
+  const l = JSON.parse(readFileSync(join(out, 'v1', 'games', `${id}.json`), 'utf8')).contentLaunches
+  assert.deepEqual(l, [{ id: `${id}@${today}`, name: 'The Frozen Expansion', kind: 'expansion', date: today }])
+})
