@@ -2118,6 +2118,8 @@ struct ContinueTile: View {
 /// Lays children left to right, wrapping, each at its own size.
 struct FlowLayout: Layout {
     var spacing: CGFloat = 14
+    /// Points of slack when deciding whether an item still fits the row (see `place`).
+    static let slack: CGFloat = 1
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         place(proposal.width ?? .infinity, subviews).size
     }
@@ -2132,10 +2134,17 @@ struct FlowLayout: Layout {
     private static func fit(_ width: CGFloat) -> ProposedViewSize { ProposedViewSize(width: width.isFinite ? width : nil, height: nil) }
 
     private func place(_ width: CGFloat, _ subviews: Subviews) -> (points: [CGPoint], size: CGSize) {
+        Self.arrange(subviews.map { $0.sizeThatFits(Self.fit(width)) }, in: width, spacing: spacing)
+    }
+
+    /// The flow itself, on plain sizes, so it can be tested without a view (FlowLayoutSlackTests).
+    static func arrange(_ sizes: [CGSize], in width: CGFloat, spacing: CGFloat) -> (points: [CGPoint], size: CGSize) {
         var points: [CGPoint] = [], x: CGFloat = 0, y: CGFloat = 0, row: CGFloat = 0, maxX: CGFloat = 0
-        for v in subviews {
-            let s = v.sizeThatFits(Self.fit(width))
-            if x > 0 && x + s.width > width { x = 0; y += row + spacing; row = 0 }
+        for s in sizes {
+            // bug-260 (Terry, build 33: trailer rows drawn over a third genre row): the width this layout reports is its widest row, and a
+            // parent hands that same width back at placement, rounded to a pixel. A row that filled it exactly then wrapped at placement
+            // (e.g. 227.0 pt against 226.7 pt), adding a row the height never counted. A point of slack makes both passes agree.
+            if x > 0 && x + s.width > width + slack { x = 0; y += row + spacing; row = 0 }
             points.append(CGPoint(x: x, y: y))
             x += s.width + spacing; row = max(row, s.height); maxX = max(maxX, x - spacing)
         }
