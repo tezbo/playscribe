@@ -359,9 +359,6 @@ struct LibraryShelf: View {
             if model.showsNotificationCard, !all.isEmpty, !model.earlyAlertsOfferDue, !model.poseTipInFlow {
                 // Named only after a game the feed tracks: an alert is never promised for one it doesn't (Astro Bot, beta 3).
                 NotificationInviteCard(gameName: all.first(where: { model.feedTracksGame($0.game.id) })?.game.name)
-                    // bug-264: the card takes the height its words need. Offered less, `hitTarget()` let each button shrink to 44 pt while
-                    // its label drew at full size, over the heading and the other button (Book, largest text).
-                    .fixedSize(horizontal: false, vertical: true)
                     .readingMark("card-notify")   // inside the `if`: no gap when absent
             }
             // N-9: one ask per screen. Shows only once the alerts card has been answered, on a later Library appearance (Iris).
@@ -2034,6 +2031,9 @@ struct NotificationInviteCard: View {
             Spacer(minLength: 0)
         }
         .padding(16)
+        // bug-264: the card always takes the height its words need. Offered less, `hitTarget()` (a 44 pt minimum) let both buttons shrink to
+        // 44 pt while their labels drew at full size, over the heading and each other (Book, largest text; measured in TappableOverlapTests).
+        .fixedSize(horizontal: false, vertical: true)
         // The early offer is a pinned inset, so it keeps to AX3 text: at AX5 the title and two stacked buttons were taller than
         // Tabletop's lower half and ran off the bottom (#816). The in-list card scrolls and keeps AX5.
         .dynamicTypeSize(...(compact ? DynamicTypeSize.accessibility3 : DynamicTypeSize.accessibility5))
