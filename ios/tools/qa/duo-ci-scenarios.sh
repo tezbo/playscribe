@@ -1801,6 +1801,18 @@ libtiles|libtiles-*) # Quinn (Max, #1145 mf-08): demo Library tile captions. lib
     done
     sim-use swipe --from 233,560 --to 233,300 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap libtiles "$v-tiles-more"; sim-use ui --device "$UDID" 2>/dev/null | grep '#tile-' | cut -c1-200 | sed "s/^/libtiles $v tile-more: /"
   done ;;
+idxgame|idxgame-*) # Quinn (Max, #1153 bug-260): index-game/19449 (Dragon Ball: Xenoverse 2) game page, frame dump of the genre badge block against the first trailer row. idxgame-<std|ax5>-<closed|closedl|book|tabletop|openl|openp>; default std-openl ax5-openl (Open landscape is Terry's failing pose). Prints every element line with its frame on the first screen and after each of three scrolls, plus a still each.
+  vs="std-openl ax5-openl"; case "$s" in idxgame-*) vs="${s#idxgame-}";; esac
+  for v in $vs; do
+    sz=UICTContentSizeCategoryL; case "$v" in ax5*) sz=$AX5;; esac
+    ori=portrait; case "$v" in *closedl) ori=landscape;; esac
+    launch -qaRoute index-game/19449 -qaOrientation $ori -UIPreferredContentSizeCategoryName $sz; sleep 8
+    case "$v" in *book) fold 120 landscape-left || { echo "idxgame $v: FOLD FAILED"; continue; }; sleep 12 ;; *tabletop) fold 90 portrait || { echo "idxgame $v: FOLD FAILED"; continue; }; sleep 14 ;; *openl) fold 180 landscape-left || { echo "idxgame $v: FOLD FAILED"; continue; }; sleep 12 ;; *openp) fold 180 portrait || { echo "idxgame $v: FOLD FAILED"; continue; }; sleep 12 ;; esac
+    for k in 0 1 2 3; do
+      snap idxgame "$v-$k"; sim-use ui --device "$UDID" 2>/dev/null | cut -c1-170 | head -60 | sed "s/^/idxgame $v $k: /"
+      sim-use swipe --from 300,640 --to 300,300 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
+    done
+  done ;;
 tabpanel) # Quinn (Theo bug-257 #1140): Tabletop game page scrolled down, a panel (tag explainer) opened then closed: reading position unchanged and qa-arrange epoch stays 0.
   launch -qaRoute gamepage/dawnwalker -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 8
   fold 90 portrait || exit 0; sleep 14
