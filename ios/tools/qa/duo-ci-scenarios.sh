@@ -1767,21 +1767,21 @@ swipeback|swipeback-*) # Quinn (Theo, #1158 bug-261): swipe back from Control's 
   vs="std-open ax5-open"; case "$s" in swipeback-*) vs="${s#swipeback-}";; esac
   for v in $vs; do
     sz=UICTContentSizeCategoryL; case "$v" in ax5*) sz=$AX5 ;; esac
-    W=951; case "$v" in *tabletop) W=669 ;; esac
+    W=951; case "$v" in *tabletop|*openp) W=669 ;; esac
     for part in cancel slow flick; do
       launch -qaRoute demo -UIPreferredContentSizeCategoryName $sz; sleep 8
-      case "$v" in *open) fold 180 landscape-left || { echo "swipeback $v: FOLD FAILED"; continue 2; }; sleep 12 ;; *book) fold 120 landscape-left || { echo "swipeback $v: FOLD FAILED"; continue 2; }; sleep 12 ;; *tabletop) fold 90 portrait || { echo "swipeback $v: FOLD FAILED"; continue 2; }; sleep 14 ;; esac
+      case "$v" in *openp) fold 180 portrait || { echo "swipeback $v: FOLD FAILED"; continue 2; }; sleep 12 ;; *open) fold 180 landscape-left || { echo "swipeback $v: FOLD FAILED"; continue 2; }; sleep 12 ;; *book) fold 120 landscape-left || { echo "swipeback $v: FOLD FAILED"; continue 2; }; sleep 12 ;; *tabletop) fold 90 portrait || { echo "swipeback $v: FOLD FAILED"; continue 2; }; sleep 14 ;; esac
       # the page must be PUSHED (a route straight to a game page has nothing to pop): tap Control's tile in the demo Library, scrolling if it is below the fold
-      lim=640; case "$v" in *tabletop) lim=930;; esac
+      lim=640; case "$v" in *tabletop|*openp) lim=930;; esac
       for k in 1 2 3 4 5; do
         e=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#tile-control-resonant' | head -1)
         ex=$(echo "$e" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $1+$3/2}'); ey=$(echo "$e" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $2+$4/2}')
         if [ -n "$ex" ] && [ "$ey" -gt 60 ] && [ "$ey" -lt "$lim" ]; then echo "swipeback $v $part tile at $ex,$ey"; sim-use tap -x $ex -y $ey --device "$UDID" >/dev/null 2>&1; break; fi
-        case "$v" in *tabletop) sim-use swipe --from 300,900 --to 300,600 --duration 0.5 --device "$UDID" >/dev/null 2>&1;; *) sim-use swipe --from 300,560 --to 300,200 --duration 0.5 --device "$UDID" >/dev/null 2>&1;; esac; sleep 2
+        case "$v" in *tabletop|*openp) sim-use swipe --from 300,900 --to 300,600 --duration 0.5 --device "$UDID" >/dev/null 2>&1;; *) sim-use swipe --from 300,560 --to 300,200 --duration 0.5 --device "$UDID" >/dev/null 2>&1;; esac; sleep 2
       done
       sleep 8
       snap swipeback "$v-$part-0-rest"; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading|StaticText' | cut -c1-140 | head -24 | sed "s/^/swipeback $v $part rest: /"
-      y=300; case "$v" in *tabletop) y=700 ;; esac
+      y=300; case "$v" in *tabletop|*openp) y=700 ;; esac
       case "$part" in
         cancel) to=$((W*22/100)); dur=6 ;;
         slow) to=$((W*92/100)); dur=8 ;;
