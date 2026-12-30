@@ -9,10 +9,9 @@ import UIKit
 struct PoseTipCardHeightTests {
     /// The card at the Closed prompt's width, with room to spare, at AX5: its height and its button's frame in the card.
     private static func measure(cap: CGFloat?) async throws -> (height: CGFloat, button: CGRect) {
-        var height: CGFloat = 0
         let box = FoldHost.Box()
         let root = PoseTipCard(tip: .bookPrompt, floating: true, maxHeight: cap, cardWidth: 350)
-            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { box.named["card"] = $0 }
             .frame(width: 350).frame(height: 1400, alignment: .top)
             .font(PlayscribeFont.body).environment(FoldHost.demoModel()).environment(\.dynamicTypeSize, .accessibility5)
             .onPreferenceChange(TappableFrameKey.self) { box.frames = $0 }
@@ -23,7 +22,7 @@ struct PoseTipCardHeightTests {
         window.isHidden = false
         defer { window.isHidden = true; window.rootViewController = nil }
         for _ in 0..<8 { window.layoutIfNeeded(); try await Task.sleep(for: .milliseconds(150)) }
-        return (height, try #require(box.frames.first, "SETUP: no button frame"))
+        return (box.named["card"]?.height ?? 0, try #require(box.frames.first, "SETUP: no button frame"))
     }
 
     /// Room for the words under the cap: the card is exactly as tall as with no cap at all.
