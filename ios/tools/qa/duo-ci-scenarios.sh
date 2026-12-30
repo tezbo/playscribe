@@ -2163,6 +2163,29 @@ posecards|posecards-*) # Quinn (#1182 bug-275): the pose tip card hugs its words
   pc std-prompt $L tour/pose/prompt -; pc ax5-prompt $AX5 tour/pose/prompt -; pc ax5-prompt-land $AX5 tour/pose/prompt land
   pc std-tabletop $L tour/pose/tabletop tt; pc ax5-tabletop $AX5 tour/pose/tabletop tt
   pc std-welcome $L tour/welcome -; pc std-tourcard $L tour/2 -; pc std-toast $L quick/undo/hold -; pc ax5-toast $AX5 quick/undo/hold - ;;
+sortpick|sortpick-*) # Quinn, #1184 bug-277: Library Sort and Genre at AX5 in Book open in the page, whole on the left page; picking one closes the list and sticks. Then Book std (menu), and AX5 in the other poses. sortpick-<pose>.
+  vs="ax5-book std-book ax5-tabletop ax5-closed ax5-landscape ax5-openl ax5-openp"; case "$s" in sortpick-*) vs="${s#sortpick-}";; esac
+  spf() { sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1 | grep -oE '\(-?[0-9.]+,-?[0-9.]+ [0-9.]+x[0-9.]+\)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d %d %d", $1+$3/2, $2+$4/2, $2, $2+$4}'; }
+  splist() { sim-use ui --device "$UDID" 2>/dev/null | grep -E 'library(Sort|Genre)(Item|Menu)|Button +"(Recently|Date added|Release date|Name|All genres|Role|Simulator|Adventure|Hack|Shooter)' | cut -c1-170 | sed "s/^/sortpick $v $k $1: /"; }
+  for v in $vs; do for k in Sort Genre; do
+    sz=$AX5; case $v in std*) sz=UICTContentSizeCategoryL;; esac; ori=portrait; case $v in *landscape) ori=landscape;; esac
+    launch -qaRoute demo -qaOrientation $ori -UIPreferredContentSizeCategoryName $sz; sleep 5; lo=20; hi=600; sa=500
+    case $v in *book) fold 120 landscape-left;; *tabletop) fold 90 portrait; lo=496; hi=900; sa=820;; *openl) fold 180 landscape-left;; *openp) fold 180 portrait; lo=110; hi=820; sa=700;; *landscape) hi=430; sa=360;; esac || { echo "sortpick $v: FOLD FAILED"; continue; }
+    sleep 8; ok=no; for q in $(seq 0 25); do read -r x y a b <<<"$(spf "#library${k}Menu")"; [ -n "${a:-}" ] && [ "$a" -ge $lo ] && [ "$b" -le $hi ] && { ok=yes; break; }
+      if [ -n "${a:-}" ] && [ "$a" -lt $lo ]; then sim-use swipe --from 8,$((sa-80)) --to 8,$((sa-20)) --duration 1.5 --device "$UDID" >/dev/null 2>&1; else sim-use swipe --from 8,$sa --to 8,$((sa-70)) --duration 1.5 --device "$UDID" >/dev/null 2>&1; fi; sleep 1; done
+    echo "sortpick $v $k: button whole: $ok after $q swipes at ${x:-?},${y:-?}"; [ $ok = yes ] || { snap sortpick "$v-$k-0-notfound"; continue; }
+    sim-use tap -x $x -y $y --device "$UDID" >/dev/null 2>&1; sleep 3; snap sortpick "$v-$k-1-open"; splist open
+    case $k in Sort) pat='"(Name|Date added)';; *) pat='"(Role-playing|Simulator|Adventure)';; esac
+    read -r x y a b <<<"$(spf "Button +$pat|Item-(name|added|Role|Simulator|Adventure)")"; echo "sortpick $v $k: choice at ${x:-NONE},${y:-} (${a:-}..${b:-})"; [ -n "${x:-}" ] || continue
+    sim-use tap -x $x -y $y --device "$UDID" >/dev/null 2>&1; sleep 3; snap sortpick "$v-$k-2-picked"; splist picked
+  done; done ;;
+pillgame) # Quinn, #1183 bug-280: a game page in Closed with the pill showing ends above it; std and AX5. The pill route shows the Library; a tile tap opens the game.
+  for z in UICTContentSizeCategoryL $AX5; do n=std; [ $z = $AX5 ] && n=ax5; launch -qaRoute pill -UIPreferredContentSizeCategoryName $z; sleep 6
+    for q in $(seq 1 25); do read -r x y a b <<<"$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#tile-(control-resonant|wukong|dawnwalker)' | head -1 | grep -oE '\(-?[0-9.]+,-?[0-9.]+ [0-9.]+x[0-9.]+\)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d %d %d", $1+$3/2, $2+60, $2, $2+$4}')"
+      [ -n "${a:-}" ] && [ "$a" -ge 60 ] && [ "$a" -le 380 ] && break; sim-use swipe --from 8,500 --to 8,420 --duration 1 --device "$UDID" >/dev/null 2>&1; sleep 1; done
+    sim-use tap -x ${x:-100} -y ${y:-300} --device "$UDID" >/dev/null 2>&1; sleep 4; snap pillgame "$n-1-top"
+    for q in $(seq 1 30); do sim-use swipe --from 200,480 --to 200,120 --duration 0.2 --device "$UDID" >/dev/null 2>&1; done; sleep 3; snap pillgame "$n-2-end"
+    sim-use ui --device "$UDID" 2>/dev/null | grep -E 'newOnPS5Pill|Button|StaticText' | tail -14 | cut -c1-150 | sed "s/^/pillgame $n: /"; done ;;
 offerhang2) # Quinn, bug-280: how wide is the freeze (offerhang: AX5, pinned offer and pill, Closed to Tabletop, main thread at 100 % for good)? Smallest accessibility size, other poses, and back to Closed.
   for v in ax1-tabletop ax5-book ax5-openp ax5-openl ax5-tabletop; do z=$AX5; case $v in ax1*) z=UICTContentSizeCategoryAccessibilityM;; esac
     launch -qaRoute add-game-offer/dawnwalker/pill -UIPreferredContentSizeCategoryName $z; sleep 5
