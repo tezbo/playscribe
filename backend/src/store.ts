@@ -7,7 +7,7 @@ import { summaryFor } from './summaries.ts'
 import { digestOf, handWrittenHeadlines, headlinesOf } from './digest.ts'
 import { PS5_LAUNCH } from './ps5-dates.ts'
 import { registry } from './registry.ts'
-import { cleanText, decodeAll, dayMonthDates, alignSkewedTitleDate, hasWordGap, LEAD_IN, mergeSameTitledGroups, tagNotes, unflagTechnical } from './ingest/notes.ts'
+import { cleanText, decodeAll, dayMonthDates, alignSkewedTitleDate, hasWordGap, isPictureUrl, LEAD_IN, mergeSameTitledGroups, tagNotes, unflagTechnical } from './ingest/notes.ts'
 import { foldCreatorGroups } from './ingest/creator-groups.ts'
 import type { Field, Game, KindBasis, NoteSection, Platform, PlatformRelease, PlatformStatus, Release, ReleaseKind, ReleaseLinks, Verification } from './types.ts'
 
@@ -114,6 +114,9 @@ export const markAutoPolled = (db: DB, id: string) => db.prepare('UPDATE games S
 export const getGameRow = (db: DB, id: string) => db.prepare('SELECT * FROM games WHERE id = ?').get(id) as Row | undefined
 export const getGameByIgdb = (db: DB, igdbId: number) => db.prepare('SELECT * FROM games WHERE igdb_id = ?').get(igdbId) as Row | undefined
 
+/** Links stored before bug-268 may name a picture as the PS5 update page: such a link is dropped when read. */
+const pageLinks = ({ ps5Page, ...rest }: ReleaseLinks): ReleaseLinks => (ps5Page && !isPictureUrl(ps5Page) ? { ...rest, ps5Page } : rest)
+
 const platformFromRow = (r: Row, links: ReleaseLinks): PlatformRelease => ({
   platform: r.platform,
   status: r.status,
@@ -137,6 +140,7 @@ const STATUS_SOURCES = new Set(Object.values(registry.games).flatMap((g) => g.so
 export const releaseFromRow = (db: DB, r: Row): Release => {
   // Tagged on read, so stored notes follow the current platform rules.
   const sourceIds = json<string[]>(r.source_ids, [])
+  const links = pageLinks(json<ReleaseLinks>(r.links, {}))
   const platformRows = db.prepare('SELECT * FROM platform_releases WHERE release_id = ? ORDER BY platform').all(r.id) as Row[]
   // Only a Steam-only release with no PS5 row: where a PS5 row exists the Steam post is about PS5 too (Quinn, #380).
   const storedNotes = sourceIds.length > 0 && sourceIds.every((id) => STATUS_SOURCES.has(id)) ? [] : json<NoteSection[]>(r.notes, [])
@@ -159,8 +163,8 @@ export const releaseFromRow = (db: DB, r: Row): Release => {
     ...(summaryFor(r.id, notes.some((sec) => sec.items.length)) ?? {}),
     ...(handWrittenHeadlines().has(r.id) ? {} : withoutGaps(headlinesOf(notes, displayName))),
     sourceIds,
-    links: json(r.links, {}),
-    platforms: platformRows.map((p) => platformFromRow(p, json(r.links, {}))),
+    links,
+    platforms: platformRows.map((p) => platformFromRow(p, links)),
     revision: r.revision,
     updatedAt: r.updated_at,
   }
@@ -310,9 +314,9 @@ export const addSource = (db: DB, releaseId: string, sourceId: string) => {
 export const addLinks = (db: DB, releaseId: string, links: ReleaseLinks) => {
   const r = db.prepare('SELECT links FROM releases WHERE id = ?').get(releaseId) as Row | undefined
   if (!r) return
-  const old = json<ReleaseLinks>(r.links, {})
+  const old = pageLinks(json<ReleaseLinks>(r.links, {}))
   const next = { ...links, ...old }
-  if (JSON.stringify(next) !== JSON.stringify(old)) db.prepare('UPDATE releases SET links = ?, updated_at = ? WHERE id = ?').run(JSON.stringify(next), now(), releaseId)
+  if (JSON.stringify(next) !== JSON.stringify(json(r.links, {}))) db.prepare('UPDATE releases SET links = ?, updated_at = ? WHERE id = ?').run(JSON.stringify(next), now(), releaseId)
 }
 
 export const getPlatformRow = (db: DB, releaseId: string, platform: Platform) =>

@@ -274,6 +274,9 @@ platform :ios do
     build = latest_testflight_build_number(api_key: key, app_identifier: bundle_id, initial_build_number: 0) + 1
     settings = ["CURRENT_PROJECT_VERSION=#{build}"]
     settings << "MARKETING_VERSION=#{options[:marketing_version]}" unless options[:marketing_version].to_s.empty?
+    # t-081: the build outside players get has no outer cover (tour step, Settings rows, cover registration). Default: on.
+    settings << 'PLAYSCRIBE_OUTER_COVER=NO' if options[:outer_cover].to_s.downcase == 'off'
+    UI.message("Build kind: #{options[:outer_cover].to_s.downcase == 'off' ? 'outside (outer cover off)' : 'internal (outer cover on)'}")
 
     archive_release(key_path, team, settings)
 

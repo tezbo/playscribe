@@ -21,6 +21,23 @@ struct PoseTipOverlay: View {
     }
 }
 
+/// mf-02: the Closed Book prompt a finished dead-end tour still owes. The 1 s starts when its turn comes, with no limit on how long the
+/// alerts offer was up; anything that takes the turn back within that second (a toast, the app leaving the front) starts it again.
+struct BookPromptAfterTour: ViewModifier {
+    @Environment(AppModel.self) private var model
+    @Environment(\.scenePhase) private var scenePhase
+
+    func body(content: Content) -> some View {
+        let ready = model.bookPromptReady && scenePhase == .active
+        content.task(id: ready) {
+            guard ready else { return }
+            try? await Task.sleep(for: .seconds(1))
+            guard !Task.isCancelled else { return }
+            model.showBookPromptAfterTour()
+        }
+    }
+}
+
 /// The Book tip (left page, under the Library title and Checked line, above Playing/Upcoming) and the Tabletop tip (lower half, 12 pt
 /// under Previous/Next, above Playing/Upcoming), placed in the Library's own flow. It collapses on Got it or the time-out
 /// (a fade under Reduce Motion). A stale tip (the device changed pose) draws nothing while the model catches up.
@@ -47,6 +64,24 @@ struct InFlowPoseTip: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .slideTransition(.top, fading: true)
         }
+    }
+}
+
+/// Offers its one child at most `cap` of height and takes the height the child wants, so the child hugs its content below the cap.
+struct HeightCap: Layout {
+    var cap: CGFloat
+
+    private func offer(_ proposal: ProposedViewSize) -> ProposedViewSize {
+        ProposedViewSize(width: proposal.width, height: min(proposal.height ?? .infinity, cap))
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        subviews.first?.sizeThatFits(offer(proposal)) ?? .zero
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        // The same offer as when it was measured, so the child makes the same choice.
+        subviews.first?.place(at: bounds.origin, anchor: .topLeading, proposal: offer(proposal))
     }
 }
 
@@ -96,16 +131,18 @@ struct PoseTipCard: View {
             if let maxHeight, floating, typeSize.isAccessibilitySize {
                 // Only at accessibility sizes can the words outrun the card (at standard sizes they fit, and ViewThatFits left the card at its full
                 // cap with the words centred in it: Closed portrait std still, run 51950100402). The words first in full; when they and the button do not fit the cap, the words scroll above a button that stays put.
-                ViewThatFits(in: .vertical) {
-                    VStack(alignment: .leading, spacing: 6) { words; button }
-                    VStack(alignment: .leading, spacing: 6) {
-                        // The words run on past the card's cap: their bottom edge fades so it is clear there is more (Iris).
-                        ScrollView { words }.scrollIndicators(.hidden)
-                            .mask(LinearGradient(stops: [.init(color: .black, location: 0), .init(color: .black, location: 0.85), .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom))
-                        button
+                // The cap is a layout, not `.frame(maxHeight:)`: that frame always grew to the cap and left empty bands (bug-275).
+                HeightCap(cap: maxHeight) {
+                    ViewThatFits(in: .vertical) {
+                        VStack(alignment: .leading, spacing: 6) { words; button }
+                        VStack(alignment: .leading, spacing: 6) {
+                            // The words run on past the card's cap: their bottom edge fades so it is clear there is more (Iris).
+                            ScrollView { words }.scrollIndicators(.hidden)
+                                .mask(LinearGradient(stops: [.init(color: .black, location: 0), .init(color: .black, location: 0.85), .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom))
+                            button
+                        }
                     }
                 }
-                .frame(maxHeight: maxHeight)
             } else {
                 VStack(alignment: .leading, spacing: 6) { words; button }
             }
@@ -114,9 +151,12 @@ struct PoseTipCard: View {
         .padding(16)
         // Cards keep to AX3 text, so a card never fills a page.
         .dynamicTypeSize(...DynamicTypeSize.accessibility3)
-        .background(PlayscribeRole.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        // The shadow is the card shape's own: on the whole view every word cast one too, a smudge behind the text (bug-275).
+        .background {
+            RoundedRectangle(cornerRadius: 16, style: .continuous).fill(PlayscribeRole.card)
+                .shadow(color: .black.opacity(floating ? 0.25 : 0), radius: floating ? 12 : 0, y: floating ? 4 : 0)
+        }
         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(PlayscribeColor.vellum300.opacity(0.25), lineWidth: 1))
-        .shadow(color: .black.opacity(floating ? 0.25 : 0), radius: floating ? 12 : 0, y: floating ? 4 : 0)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("poseTip-\(tip.rawValue)")
     }

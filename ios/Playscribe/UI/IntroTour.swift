@@ -373,9 +373,12 @@ struct TourOverlay: View {
         // (Quinn, a7abda6), so the card's type stops at AX2 there, as the stage plate's does.
         .dynamicTypeSize(...(large || duo.pose == .tabletop ? DynamicTypeSize.accessibility2 : DynamicTypeSize.accessibility5))
         .padding(16)
-        .background(PlayscribeRole.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        // The shape's own shadow, so the words cast none (bug-275).
+        .background {
+            RoundedRectangle(cornerRadius: 16, style: .continuous).fill(PlayscribeRole.card)
+                .shadow(color: .black.opacity(0.25), radius: 12, y: 4)
+        }
         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(PlayscribeColor.vellum300.opacity(0.25), lineWidth: 1))
-        .shadow(color: .black.opacity(0.25), radius: 12, y: 4)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(step == nil ? "tourWelcome" : "tourCard")
         .onAppear { if model.tourWelcome { focused = true } }

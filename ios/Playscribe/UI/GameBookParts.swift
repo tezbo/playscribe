@@ -80,6 +80,8 @@ struct PageView: View {
         // D-2, T-5, D-10: the reading position is model state. Closing, opening, rotating or
         // swapping sides rebuilds this view; it comes back where the reader was.
         .scrollPosition($position)
+        .tourAlertsPinned(gameID: gameID, releaseID: model.section(gameID) == .updates ? model.selectedRelease(gameID)?.id : nil,
+                          leadingFacesHinge: !pageOnLeft, trailingFacesHinge: pageOnLeft)
         .accessibilityIdentifier("pageScroll")
         // A stacked Page ends at the Contents' edge: dissolve the last lines instead of cutting
         // them mid-letter under the game title.
@@ -335,7 +337,7 @@ struct ReleasePage: View {
         let ps5Page = r.isPS5Listed
         let status = PS5StatusLines.page(r, inPlace: inPlace)
         VStack(alignment: .leading, spacing: 12) {
-            if tourCardsLead { TourFirstUpdateCard(releaseID: r.id) }
+            if tourCardsLead { TourFirstUpdateCard(releaseID: r.id); TourAlertsCard(releaseID: r.id, gameName: model.game(r.gameID)?.name ?? "this game") }
             // Tabletop only: the header is capped at AX3 when the setting is AX4 or AX5, so the lower half is not all header; the notes
             // below keep the reader's full size (Iris, #529: AX5 still gates).
             VStack(alignment: .leading, spacing: 12) {
@@ -435,7 +437,7 @@ struct ReleasePage: View {
             // s-tour-b-02: the intro tour's one tip, under the status block and above what changed, only on the update it opened.
             // bug-228a: from AX1 the status block is so tall the first screen ends before it, so the tip leads the page (the update's name and headline next, then the alerts card); Closed landscape is only 466 pt tall, so it leads there at every size (run 51940991959).
             if !tourCardsLead { TourFirstUpdateCard(releaseID: r.id) }
-            TourAlertsCard(releaseID: r.id, gameName: model.game(r.gameID)?.name ?? "this game")
+            if !tourCardsLead { TourAlertsCard(releaseID: r.id, gameName: model.game(r.gameID)?.name ?? "this game") }
             ForYouCard(release: r)
             if r.notes.contains(where: { $0.items.contains { $0.spoiler == true } }) {
                 SpoilerLine(gameID: r.gameID)
@@ -444,6 +446,7 @@ struct ReleasePage: View {
             // The link row ends the notes (V-3: it names its destination by brand).
             SourceLinks(release: r)
         }
+        .modifier(TourBookPromptWait(releaseID: r.id))
         .id(r.id)
     }
 }
@@ -1562,6 +1565,7 @@ struct ReleaseDetailView: View {
             .environment(\.readingMarks, marks)
         }
         .scrollPosition($position)
+        .tourAlertsPinned(gameID: gameID, releaseID: releaseID)
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in
             liveOffset = y

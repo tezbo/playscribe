@@ -5,10 +5,10 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { openDb } from '../src/db.ts'
 import { seedGames, trackedGames } from '../src/ingest/pipeline.ts'
-import { deadTokens, deviceRows, reportDead, scrubDevices, syncDevices, type RelayDevice } from '../src/push/relay.ts'
+import { deadTokens, deviceRows, libraryMarks, pushLogRows, reportDead, scrubDevices, syncDevices, type RelayDevice } from '../src/push/relay.ts'
 import { createHash } from 'node:crypto'
 import { confirmPlatform } from '../src/confirm.ts'
-import { runIngest } from '../src/ingest/pipeline.ts'
+import { publicSummary, runIngest } from '../src/ingest/pipeline.ts'
 import { pushPs5Release, tokenSha } from '../src/push/notify.ts'
 import type { Apns } from '../src/push/apns.ts'
 import { fakeFetch, rss } from './helpers.ts'
@@ -124,4 +124,40 @@ test('relay dead tokens: a dead push is noted by token hash (never the token), r
   db.close()
   const bytes = readFileSync(path)
   for (const rep of reports) assert.ok(!bytes.includes(rep.tokenSha), 'no token hash survives the scrub')
+})
+
+test('s-081-delete-my-data: the push log names device ids, so scrubDevices empties it and deviceRows counts it', async () => {
+  const { openDb } = await import('../src/db.ts')
+  const db = openDb(':memory:')
+  db.prepare('INSERT INTO push_log (release_id, device_id, status, reason, sent_at) VALUES (?, ?, ?, ?, ?)').run('g@1', 'dev-1', 200, null, '2026-12-01T00:00:00Z')
+  assert.equal(pushLogRows(db), 1)
+  scrubDevices(db)
+  assert.equal(pushLogRows(db), 0)
+})
+
+test('t-081: what is published about alert timing holds overall figures only, and the scrub proves it', async () => {
+  const { openDb } = await import('../src/db.ts')
+  const { lagFileProblems, lagStats, lagStatsSummary, lagSummary, publicLagStats } = await import('../src/alertLag.ts')
+  const db = openDb(':memory:')
+  const ins = db.prepare('INSERT INTO alert_lags (release_id, game_id, hours, library, top300, measured_at) VALUES (?, ?, ?, ?, ?, ?)')
+  ins.run('followed@1', 'followed', 9, 1, 0, new Date().toISOString())
+  ins.run('other@1', 'other', 3, 0, 1, new Date().toISOString())
+  const stats = lagStats(db, 7)
+  assert.equal(lagFileProblems({ groups: stats }).length, 1)
+  assert.deepEqual(publicLagStats(stats).map((s) => s.group), ['top300', 'all'])
+  assert.deepEqual(lagFileProblems({ groups: publicLagStats(stats) }), [])
+  assert.doesNotMatch(lagStatsSummary(publicLagStats(stats)), /library/i)
+  assert.doesNotMatch(lagSummary([{ releaseId: 'followed@1', gameId: 'followed', hours: 9, library: true }], 72, true)!, /library/i)
+  assert.equal(libraryMarks(db), 1)
+  scrubDevices(db)
+  assert.equal(libraryMarks(db), 0)
+  assert.equal((db.prepare('SELECT COUNT(*) AS n FROM alert_lags').get() as { n: number }).n, 2)
+})
+
+test('t-081: the run summary in the public log counts the sources read and names only those that failed', () => {
+  const out = publicSummary({ polled: ['quiet-game-steam', 'other-steam'], skipped: ['late-game-news'], errors: [{ sourceId: 'broken-steam', error: '404' }], created: [], revised: [], review: 0 })
+  assert.deepEqual([out.polled, out.skipped], [2, 1])
+  assert.doesNotMatch(JSON.stringify(out), /quiet-game|other-steam|late-game/)
+  assert.match(JSON.stringify(out), /broken-steam/)
+  assert.match(readFileSync(new URL('../src/cli/ingest.ts', import.meta.url), 'utf8'), /console\.log\(JSON\.stringify\(publicSummary\(summary\)/)
 })

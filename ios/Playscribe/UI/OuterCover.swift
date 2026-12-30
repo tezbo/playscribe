@@ -102,9 +102,9 @@ enum OuterCoverMotion: Equatable {
 
 extension AppModel {
     /// The outer cover's caption card for a game: its newest update live on PS5 (the plate the Closed cover shows), else the
-    /// game alone. A launch marker is history, not an update (bug-061).
+    /// game alone. A launch marker is history, not an update (bug-061), and nor is a likely row 30+ days old (mf-03, as the deck).
     func outerCoverCard(_ game: CatalogGame) -> DeckCard {
-        if let r = ps5Releases(game.id).first(where: { $0.ps5State == .onPS5 && $0.launch != true }) {
+        if let r = ps5Releases(game.id).first(where: { $0.ps5State == .onPS5 && $0.launch != true && $0.staleLikely() == nil }) {
             return DeckCard(game: game, release: r, unread: false, date: r.ps5Date)
         }
         return DeckCard(game: game, release: nil, unread: false, date: nil)
@@ -230,8 +230,11 @@ private struct OuterCoverModifier: ViewModifier {
 
     @ViewBuilder func body(content: Content) -> some View {
         let on = Binding.constant(modeRaw != OuterCoverMode.off.rawValue)
+        // t-081: the build outside players get has no cover at all.
+        if !OuterCoverBuild.enabled {
+            content
         // Constant for the launch (OuterCoverScope.scannerScoped), so only one branch is ever built.
-        if OuterCoverScope.rootKinds(scannerScoped: OuterCoverScope.scannerScoped).contains(.camera) {
+        } else if OuterCoverScope.rootKinds(scannerScoped: OuterCoverScope.scannerScoped).contains(.camera) {
             content.sceneAccessory {
                 ExternalNonInteractiveAccessory(isEnabled: on) { OuterCoverView().environment(model) }
                     .onAvailabilityChange { OuterCoverAvailability.shared.report(.external, $0) }
@@ -272,7 +275,8 @@ enum OuterCoverScope {
 
     /// The beta's "Outer cover test" Settings section: where the reading camera can run, and on the simulator too so CI stills can
     /// show it for design review (there the switch does nothing: the simulator is never scoped and has no camera).
-    static let showsReadingSection: Bool = {
+    static var showsReadingSection: Bool { OuterCoverBuild.enabled && showsReadingSectionBase }
+    private static let showsReadingSectionBase: Bool = {
         #if targetEnvironment(simulator)
         true
         #else
@@ -302,7 +306,7 @@ struct ScannerCoverAccessory: ViewModifier {
     @AppStorage(ReadingCamera.key) private var readingCamera = false
 
     @ViewBuilder func body(content: Content) -> some View {
-        if OuterCoverScope.scannerKinds(scannerScoped: OuterCoverScope.scannerScoped, genuineScanner: true,
+        if OuterCoverBuild.enabled, OuterCoverScope.scannerKinds(scannerScoped: OuterCoverScope.scannerScoped, genuineScanner: true,
                                         readingCamera: readingCamera).contains(.camera) {
             let on = Binding.constant(modeRaw != OuterCoverMode.off.rawValue)
             content.sceneAccessory {

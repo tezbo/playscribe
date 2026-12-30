@@ -17,9 +17,9 @@ const db = openDb(config.databasePath)
 const reports = deadTokens(db)
 db.close()
 if (!reports.length) {
-  console.log('relay-dead: no dead tokens this run')
+  console.log('relay-dead: done, 0 batches refused')
   process.exit(0)
 }
 const r = await reportDead(reports, base, admin)
-console.log(`relay-dead: ${reports.length} dead tokens reported: ${r.removed} devices removed, ${r.cleared} follow-list records kept without a token, ${r.skipped} already changed, ${r.failedBatches} batches refused`)
+console.log(`relay-dead: done, ${r.failedBatches} batches refused`) // the job log is public: no totals (t-081)
 if (r.failedBatches) process.exit(1)

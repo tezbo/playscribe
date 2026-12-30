@@ -89,3 +89,7 @@ The release manager keeps the release's card on the sprint board (https://claude
 current at each gate. Update the card's `note` (the current SHA, which sign-offs are in, and what blocks), and add
 one `activity` entry for each build, QA result and blocker, including Leo's steps since he cannot write to the board.
 Use small writes and don't re-read the whole board.
+
+## Outside-player build (t-081)
+
+`release.yml` takes `outside_build` (default false). True builds with `PLAYSCRIBE_OUTER_COVER=NO`: no outer cover step in the tour, no Outer display, Outer cover test or Outer display check rows in Settings, no cover registration (root or scan-time) and no reading camera. Scan with camera keeps its own camera prompt. The default build, Terry's and Jun's, is unchanged. The run summary and the testflight job both print "Build kind: outside (outer cover off)" or "Build kind: internal (outer cover on)". In the app the switch is `OuterCoverBuild.enabled` (Info.plist `PlayscribeOuterCover`).
