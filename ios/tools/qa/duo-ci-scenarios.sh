@@ -2039,7 +2039,8 @@ offerview|offerview-*) # Quinn (#1162 bug-264): demo Library, scroll in small st
     case "$v" in *landscape) sa=360; sb=280; hi=430 ;;
       *book) fold 120 landscape-left || { echo "offerview $v: FOLD FAILED"; continue; }; sleep 10; sx=200; sa=520; sb=440; lo=20; hi=630 ;;
       *openl) fold 180 landscape-left || { echo "offerview $v: FOLD FAILED"; continue; }; sleep 10; sx=300; sa=520; sb=440; lo=20; hi=630 ;;
-      *tabletop) fold 90 portrait || { echo "offerview $v: FOLD FAILED"; continue; }; sleep 12; sx=300; sa=860; sb=780; lo=496; hi=930 ;; esac
+      *tabletop) fold 90 portrait || { echo "offerview $v: FOLD FAILED"; continue; }; sleep 12; sx=12; sa=860; sb=780; lo=496; hi=930 ;; esac
+    case "$v" in ax5-closed) sx=12;; esac # the margin: a swipe that starts on the Sort chip opens its menu (run 52670754473)
     ok=no; for k in $(seq 0 40); do
       ui=$(sim-use ui --device "$UDID" 2>/dev/null)
       ok=$(echo "$ui" | grep -E 'Button +"(Turn on alerts|Not now)"' | python3 -c "
@@ -2047,7 +2048,10 @@ import re,sys
 r=[tuple(map(float,m)) for l in sys.stdin for m in re.findall(r'\((-?[\d.]+),(-?[\d.]+) ([\d.]+)x([\d.]+)\)',l)[-1:]]
 print('yes' if len(r)>=2 and all(y>=$lo and y+h<=$hi for x,y,w,h in r) else 'no')")
       [ "$ok" = yes ] && break
-      sim-use swipe --from $sx,$sa --to $sx,$sb --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1.5; done
+      ty=$(echo "$ui" | grep -E 'Button +"Turn on alerts"' | grep -o '([0-9.-]*,[0-9.-]*' | tail -1 | cut -d, -f2); echo "offerview $v step $k: turn-on y=${ty:-none}"
+      # Gone past the card (its button is above the visible part): come back in smaller steps.
+      if [ -n "$ty" ] && [ "${ty%.*}" -lt $lo ]; then sim-use swipe --from $sx,$sb --to $sx,$((sb+50)) --duration 0.8 --device "$UDID" >/dev/null 2>&1
+      else sim-use swipe --from $sx,$sa --to $sx,$sb --duration 0.5 --device "$UDID" >/dev/null 2>&1; fi; sleep 1.5; done
     echo "offerview $v: both buttons whole: $ok after $k swipes"; echo "$ui" | grep -E 'Know when|Turn on alerts|Not now' | cut -c1-170 | sed "s/^/offerview $v: /"; snap offerview "$v"
   done ;;
 samename|samename-*) # Quinn (Remy, #1164 bug-265): samename/dawnwalker opens with every change group shut; scroll to Fixed's "Quality of life changes", still, tap it, still, tap again, still. samename-<std|ax5>-<closed|openp|book>; default std-closed std-openp ax5-closed ax5-book.
