@@ -440,7 +440,7 @@ struct SplitArrangement<Primary: View, Secondary: View>: View {
             // bug-125: Open held upright has no division for ArrangementView to split on, so the pages meet the stand-in hinge
             // band (DuoContext.openHinge) exactly as Book's meet the real one.
             // The band is in the container's space; this view may start right of its edge, so it is measured from here, at rest:
-            // a swipe back slides the whole page right, and reading the live edge narrowed the left page (Terry's Duo, build 33:
+            // a swipe back slides the whole page right, and reading the live edge narrowed the left page (0.8.0 build 33:
             // "Contr / ol") and pushed the right column off screen while the finger moved.
             GeometryReader { proxy in
                 let live = proxy.frame(in: .named(DuoContext.space)).minX
@@ -476,7 +476,7 @@ struct SplitArrangement<Primary: View, Secondary: View>: View {
     }
 }
 
-/// Terry's Duo (0.8.0 build 33): the two-page split's resting edge. A navigation push slides the page in from the trailing edge and a
+/// The product owner's Duo (0.8.0 build 33): the two-page split's resting edge. A navigation push slides the page in from the trailing edge and a
 /// swipe back slides it toward the trailing edge, so in left-to-right layouts the resting edge is the leftmost one seen for a size
 /// and a hinge; a new size or hinge (a pose change) measures afresh. Pages never re-lay out while they move.
 struct SplitRest: Equatable {

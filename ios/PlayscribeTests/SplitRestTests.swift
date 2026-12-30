@@ -2,7 +2,7 @@ import CoreGraphics
 import Testing
 @testable import Playscribe
 
-/// Terry's Duo (0.8.0 build 33, Open, Control's page): swiping back slid the right column off screen and re-wrapped the left
+/// The product owner's Duo (0.8.0 build 33, Open, Control's page): swiping back slid the right column off screen and re-wrapped the left
 /// header ("Contr / ol"), because the two-page split measured its live edge while the page moved. SplitRest holds the resting edge.
 struct SplitRestTests {
     private let open = SplitRest.Key(width: 900, height: 640, division: CGRect(x: 440, y: 0, width: 20, height: 640))
