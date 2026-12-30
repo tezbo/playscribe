@@ -740,6 +740,13 @@ final class AppModel {
         }
     }
 
+    /// Delete my data failed: whatever changed while its hold was on goes now, a switch turned off included. The app's own model only.
+    func tellRelayAfterFailedDelete() {
+        guard storeURL == AppModel.defaultStoreURL, PushRegistrar.appCallsEnabled else { return }
+        if data.keepCurrent != true { PushRegistrar.syncKeepCurrent(false, follows: follows) }
+        tellRelay(token: nil)
+    }
+
     func saveNow() {
         guard let raw = try? JSONCoding.encoder.encode(data) else { return }
         try? raw.write(to: storeURL, options: .atomic)
