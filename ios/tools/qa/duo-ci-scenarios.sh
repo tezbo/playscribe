@@ -2118,6 +2118,39 @@ deldata|deldata-*) # Quinn (#1159 s-081-delete-my-data): the Settings row, the c
       xcrun simctl terminate "$UDID" $B; sleep 2; xcrun simctl launch "$UDID" $B >/dev/null; sleep 10; snap deldata done-4-relaunch; ddlist relaunch
     else read -r cx cy a b <<<"$(ddbtn 'Button +"Close"' tail)"; [ -n "${cx:-}" ] && sim-use tap -x $cx -y $cy --device "$UDID" >/dev/null 2>&1; sleep 2; ddlist after-close 40 | grep -iE 'delete my data|couldn'; fi
   done ;;
+offerpin|offerpin-*) # Quinn (#1180 bug-276): the PINNED alerts offer at AX5 (it stops at AX3 itself): its three lines must hold the whole heading. Closed portrait and Tabletop.
+  for v in closed tabletop; do launch -qaRoute add-game-offer/dawnwalker/pill -UIPreferredContentSizeCategoryName $AX5; sleep 5
+    [ $v = tabletop ] && { fold 90 portrait || { echo "offerpin $v: FOLD FAILED"; continue; }; sleep 8; }
+    snap offerpin "ax5-$v"; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Know when|Turn on alerts|Not now' | cut -c1-170 | sed "s/^/offerpin $v: /"; done ;;
+clockset|clockset-*) # Quinn (#1179 bug-270, bug-273, Iris's list): the clock and Wi-Fi on every kind of page, light unless named. Each step prints the app's last tone line. clockset-<step> for one.
+  L=UICTContentSizeCategoryL
+  csshot() { snap clockset "$1"; xcrun simctl spawn "$UDID" log show --last 3m --info --style compact --predicate 'subsystem == "co.codeconnectors.playscribe" AND category == "tone"' 2>/dev/null | grep 'tone:' | tail -2 | sed "s/.*tone:/clockset $1 tone:/" | cut -c1-420; }
+  cs() { # name size route [pose|-] [extra launch args]
+    local n=$1 z=$2 r=$3 po=${4:--}; shift 4; [ "$s" = clockset ] || [ "$s" = "clockset-$n" ] || return 0
+    case "$po" in land) launch -qaToneLog YES -qaRoute $r -qaOrientation landscape -UIPreferredContentSizeCategoryName $z "$@";; *) launch -qaToneLog YES -qaRoute $r -UIPreferredContentSizeCategoryName $z "$@";; esac; sleep 5
+    case "$po" in tt) fold 90 portrait || { echo "clockset $n: FOLD FAILED"; return; }; sleep 10;; openp) fold 180 portrait || { echo "clockset $n: FOLD FAILED"; return; }; sleep 10;; book) fold 120 landscape-left || { echo "clockset $n: FOLD FAILED"; return; }; sleep 10;; esac
+    csshot "$n"; }
+  csscroll() { [ "$s" = clockset ] || [ "$s" = "clockset-$1" ] || return 0; local k; for k in $(seq 1 $4); do sim-use swipe --from "$2" --to "$3" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done; sleep 2; csshot "$1-scrolled"; }
+  cs ax5-wukong-game $AX5 gamepage/wukong - -qaAppearance light
+  cs ax5-wukong-break $AX5 comeback/wukong/bug - -qaAppearance light
+  cs ax5-dawnwalker-game $AX5 gamepage/dawnwalker - -qaAppearance light
+  cs ax5-wukong-game-dark $AX5 gamepage/wukong - -qaAppearance dark
+  cs lib-domekeeper $L hero-art/200611 - -qaAppearance light
+  cs lib-bright1 $L hero-art/135400 - -qaAppearance light
+  cs lib-bright2 $L hero-art/381248 - -qaAppearance light
+  cs welcome $L first-run - -qaAppearance light
+  cs pick $L tour/pick - -qaAppearance light
+  cs empty $L first-run/skipped - -qaAppearance light
+  cs game $L gamepage/dawnwalker - -qaAppearance light; csscroll game 200,560 200,200 2
+  cs game-bright $L gamepage/minecraft - -qaAppearance light
+  cs land-lib $L library/playing land -qaAppearance light
+  cs land-game $L gamepage/dawnwalker land -qaAppearance light
+  cs land-lib-ax5 $AX5 library/playing land -qaAppearance light
+  cs land-game-ax5 $AX5 gamepage/dawnwalker land -qaAppearance light
+  cs tt-wukong-break-ax5 $AX5 comeback/wukong/bug tt -qaAppearance light
+  cs openp-update $L release/dawnwalker/dawnwalker@1.1 openp -qaAppearance light; csscroll openp-update 300,760 300,300 2
+  cs lib-dark $L library/playing - -qaAppearance dark
+  cs lib-book $L library/playing book -qaAppearance light ;;
 offerview|offerview-*) # Quinn (#1162 bug-264): demo Library, scroll in small steps until BOTH alerts-offer buttons are whole on screen, then a still. offerview-<std|ax5>-<closed|landscape|book|tabletop|openl>; default all ten.
   vs="ax5-book ax5-closed ax5-landscape ax5-tabletop ax5-openl std-book std-closed std-landscape std-tabletop std-openl"; case "$s" in offerview-*) vs="${s#offerview-}";; esac
   for v in $vs; do
@@ -2127,6 +2160,7 @@ offerview|offerview-*) # Quinn (#1162 bug-264): demo Library, scroll in small st
     case "$v" in *landscape) sa=360; sb=280; hi=430 ;;
       *book) fold 120 landscape-left || { echo "offerview $v: FOLD FAILED"; continue; }; sleep 10; sx=200; sa=520; sb=440; lo=20; hi=630 ;;
       *openl) fold 180 landscape-left || { echo "offerview $v: FOLD FAILED"; continue; }; sleep 10; sx=300; sa=520; sb=440; lo=20; hi=630 ;;
+      *openp) fold 180 portrait || { echo "offerview $v: FOLD FAILED"; continue; }; sleep 10; sx=8; sa=700; sb=600; lo=110; hi=840 ;;
       *tabletop) fold 90 portrait || { echo "offerview $v: FOLD FAILED"; continue; }; sleep 12; sx=12; sa=860; sb=780; lo=496; hi=930 ;; esac
     case "$v" in ax5-closed|ax5-book) sx=8;; esac # the margin: a swipe that starts on the Sort chip opens its menu (run 52670754473)
     ok=no; for k in $(seq 0 40); do
