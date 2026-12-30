@@ -325,7 +325,7 @@ struct NewsChapter: View {
                 }
                 Text(item.title).font(PlayscribeFont.headline).multilineTextAlignment(.leading)
                 HStack(spacing: 8) {
-                    if let d = item.date { Text(d.shortDay) }
+                    if let d = item.date { DateText(d.shortDay) }
                     Tag(text: item.tagText)
                 }
                 .font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
@@ -533,7 +533,7 @@ struct NewsRow: View {
     }
 
     @ViewBuilder private var meta: some View {
-        if let d = item.date { Text(d.shortDay) }
+        if let d = item.date { DateText(d.shortDay) }
         Tag(text: item.tagText)
     }
 }

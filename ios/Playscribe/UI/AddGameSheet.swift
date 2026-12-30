@@ -772,7 +772,7 @@ struct AddGameSheet: View {
                             .accessibilityAddTraits(.isHeader)
                             .accessibilityIdentifier("didYouMean")
                     } footer: {
-                        Text(g.ps5AvailabilityLine + ".")
+                        DateText(g.ps5AvailabilityLine + ".")
                     }
                 } else {
                     Section {
@@ -872,7 +872,7 @@ struct AddRow: View {
                     HStack(spacing: 8) { CoverView(game: game, cornerRadius: 4).frame(width: 40); Spacer(minLength: 8); mark }
                     Text(game.name.gluingTrailingNumeral).font(PlayscribeFont.subheadline.weight(.semibold))
                         .lineLimit(8).minimumScaleFactor(0.6).fixedSize(horizontal: false, vertical: true)
-                    Text(added ? "In library" : subtitle).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
+                    DateText(added ? "In library" : subtitle).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
@@ -882,7 +882,7 @@ struct AddRow: View {
                 CoverView(game: game, cornerRadius: 4).frame(width: 40)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(game.name.gluingTrailingNumeral).font(PlayscribeFont.subheadline.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
-                    Text(added ? "In library" : subtitle).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
+                    DateText(added ? "In library" : subtitle).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
                 }
                 Spacer(minLength: 8)
                 mark

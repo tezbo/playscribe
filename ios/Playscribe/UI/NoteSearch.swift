@@ -113,7 +113,7 @@ struct NoteSearchResults: View {
                         Text(versionsTogether: r.displayName)
                         Text(model.game(r.gameID)?.name ?? "").foregroundStyle(PlayscribeRole.textSecondary)
                         // The year on every hit, as on every update row: a hit must read on its own (Ezra, copy-update-list-year-and-reported).
-                        Text((r.isPS5Listed ? r.ps5Date : r.latestDate).shortDay).foregroundStyle(PlayscribeRole.textSecondary)
+                        DateText((r.isPS5Listed ? r.ps5Date : r.latestDate).shortDay).foregroundStyle(PlayscribeRole.textSecondary)
                         ReleaseTag(release: r)
                     }
                 }
