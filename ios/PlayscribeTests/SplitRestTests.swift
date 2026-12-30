@@ -29,6 +29,20 @@ struct SplitRestTests {
         #expect(rest.x == 0)
     }
 
+    @Test("A page pushed on top slides this one left and back: the edge stays at rest, and never sticks at the negative one")
+    func coveredPageKeepsItsEdge() {
+        var rest = SplitRest.next(nil, live: 0, key: open)
+        for x in [-60, -200, -280, -200, 0] {
+            rest = SplitRest.next(rest, live: CGFloat(x), key: open)
+            #expect(rest.x == 0, "live \(x)")
+        }
+    }
+
+    @Test("A first layout left of the container (measured -475.5 while a page opens) counts as the container's edge")
+    func firstLayoutOffTheLeft() {
+        #expect(SplitRest.next(nil, live: -475.5, key: open).x == 0)
+    }
+
     @Test("A pose change (new size or hinge) measures afresh, even to the right of the old edge")
     func poseChangeMeasuresAgain() {
         let rest = SplitRest.next(nil, live: 0, key: open)

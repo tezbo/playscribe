@@ -485,8 +485,11 @@ struct SplitRest: Equatable {
     var x: CGFloat
 
     static func next(_ previous: SplitRest?, live: CGFloat, key: Key) -> SplitRest {
-        guard let previous, previous.key == key else { return SplitRest(key: key, x: live) }
-        return SplitRest(key: key, x: min(previous.x, live))
+        // A page never rests left of its container. It reads negative only on the way: before its first layout, and while a page
+        // pushed on top slides this one left. Kept, that would leave the left page too wide after coming back (Quinn, #1158).
+        let edge = max(0, live)
+        guard let previous, previous.key == key else { return SplitRest(key: key, x: edge) }
+        return SplitRest(key: key, x: min(previous.x, edge))
     }
 }
 
