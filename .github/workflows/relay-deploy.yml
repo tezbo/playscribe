@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test relay/test/worker.test.mjs
+      - run: node --test relay/test/worker.test.mjs relay/test/deploy.test.mjs
   deploy:
     needs: test
     if: github.ref == 'refs/heads/main'

@@ -3,8 +3,10 @@
 
 GitHub cancels a queued macOS job with the annotation "The job was not acquired by Runner of type hosted even after multiple
 attempts" (24 Dec: runs 51583052059, 51587525546, 51577720772, 51589028721). Such a job never started a step, so re-running it
-repeats nothing. This script re-runs those jobs, one by one (never rerun-failed-jobs, which would also repeat a job that ran and
-failed), when ALL of these hold:
+repeats nothing. When several jobs of a run were dropped and nothing else in it went wrong, it re-runs them together
+(rerun-failed-jobs): re-running one job sets the run going, and GitHub then refuses the next one with a 403, so the others waited
+for a whole extra attempt (runs 52616703200, 52389866514). When another job ran and failed it re-runs one dropped job, so the
+failed job is never repeated; the next finish picks up the next. It acts only when ALL of these hold:
   - the run is finished with a cancelled or failure conclusion, on this repository (not a fork);
   - the run has been attempted at most 12 times (so a job gets the original plus at most 12 re-runs; only a job that never got a runner can be re-run, so the cap bounds waiting, not cost);
   - the commit is still the latest on its branch, for push and pull_request runs (a newer push makes the run stale, and its own concurrency rule cancels it);
@@ -55,6 +57,12 @@ def decide(run, repo, branch_sha, jobs, annotations_of):
     return ids, ("re-running dropped jobs" if ids else "no job was dropped before a runner")
 
 
+def together(jobs, ids):
+    """True when every job that isn't green or skipped is a dropped one, so rerun-failed-jobs repeats nothing that ran."""
+    bad = {j["id"] for j in jobs if j.get("conclusion") not in ("success", "skipped", "neutral")}
+    return len(ids) > 1 and bad == set(ids)
+
+
 def gh(*args, method="GET"):
     r = subprocess.run(["gh", "api", "-X", method, *args], capture_output=True, text=True)
     if r.returncode != 0:
@@ -85,7 +93,14 @@ def main():
 
         ids, reason = decide(run, repo, branch_sha, jobs, annotations_of)
         lines.append(f"run {run_id} ({run.get('name')}, attempt {run.get('run_attempt')}): {reason}")
-        for i in ids:
+        if together(jobs, ids):
+            if dry:
+                lines.append(f"  dry run: would re-run jobs {ids} together")
+            else:
+                gh(f"repos/{repo}/actions/runs/{run_id}/rerun-failed-jobs", method="POST")
+                lines.append(f"  re-ran jobs {ids} together")
+            ids = []
+        for i in ids[:1]:
             if dry:
                 lines.append(f"  dry run: would re-run job {i}")
                 continue

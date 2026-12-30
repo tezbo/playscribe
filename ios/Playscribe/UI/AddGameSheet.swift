@@ -895,7 +895,7 @@ struct AddRow: View {
         .buttonStyle(.plain)
         .disabled(added)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(added ? "\(game.name), in your library" : "\(game.name), \(subtitle)")
+        .accessibilityLabel(added ? "\(game.name), in your library" : "\(game.name), \(model.cantGetUpdates(game) ? AppModel.cantGetSearchLine : subtitle)")
         .accessibilityIdentifier("addRow")
         .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
         .tappableFrame()
@@ -903,7 +903,7 @@ struct AddRow: View {
 
     private var subtitle: String {
         // bug-165 (Iris): said before adding, so nobody adds a game expecting updates or alerts that never come. Still pickable.
-        if model.cantGetUpdates(game) { return AppModel.cantGetSearchLine }
+        if model.cantGetUpdates(game) { return AppModel.cantGetCaption }   // mf-07 (Ezra): one label everywhere; VoiceOver adds "for this game"
         return switch game.coverage {
         case .full: "Full PS5 update coverage"
         case .partial: "Latest official posts"
