@@ -2189,7 +2189,7 @@ pillgame) # Quinn, #1183 bug-280: a game page in Closed with the pill showing en
 dateset|dateset-*) # Quinn, #1185 bug-271 + bug-274: the no-updates heading and whole dates at AX5. dateset-<step>.
   ds() { local n=$1 z=$2 r=$3 po=$4 sw=$5; [ "$s" = dateset ] || [ "$s" = "dateset-$n" ] || return 0
     launch -qaRoute $r -qaAppearance light -UIPreferredContentSizeCategoryName $z; sleep 5; [ "$po" = book ] && { fold 120 landscape-left || { echo "dateset $n: FOLD FAILED"; return; }; sleep 8; }
-    snap dateset "$n"; local q; for q in $(seq 1 $sw); do sim-use swipe --from 8,540 --to 8,240 --duration 2 --device "$UDID" >/dev/null 2>&1; sleep 2; snap dateset "$n-s$q"; done
+    snap dateset "$n"; local q; for ((q=1; q<=sw; q++)); do sim-use swipe --from 8,540 --to 8,240 --duration 2 --device "$UDID" >/dev/null 2>&1; sleep 2; snap dateset "$n-s$q"; done
     sim-use ui --device "$UDID" 2>/dev/null | grep -E 'since|20[0-9][0-9]|claim|get PS5' | cut -c1-170 | sed "s/^/dateset $n: /"; }
   L=UICTContentSizeCategoryL
   ds date-closed $AX5 no-notes-page/dawnwalker - 0; ds nosource-closed $AX5 no-notes-page/dawnwalker/nosource - 0
@@ -2207,6 +2207,12 @@ offerback) # Quinn, bug-280 / #1183: with the offer and the pill showing, fold i
     fold 0 portrait || { echo "offerback $v: FOLD BACK FAILED"; continue; }; sleep 12; ob 2-back
     fold $a $o || { echo "offerback $v: FOLD FAILED"; continue; }; sleep 12; ob 3-in-again
     sim-use tap --id newOnPS5Pill --device "$UDID" 2>&1 | tail -1; sleep 5; ob 4-pill-opened; done ;;
+toastpage) # Quinn, bug-280's loop with a toast? Run 52852809621: no-notes-page at AX5 in Closed kept its "Added ... Undo" toast for 35 s with an empty screen list and dead swipes. CPU, stack and stills by size and pose.
+  for v in ax5-closed ax5-landscape ax1-closed std-closed; do z=$AX5; case $v in ax1*) z=UICTContentSizeCategoryAccessibilityM;; std*) z=UICTContentSizeCategoryL;; esac; o=portrait; case $v in *landscape) o=landscape;; esac
+    launch -qaRoute no-notes-page/dawnwalker -qaAppearance light -qaOrientation $o -UIPreferredContentSizeCategoryName $z; sleep 3; snap toastpage "$v-0"
+    for k in 1 2 3; do sleep 10; pid=$(pgrep -x Playscribe | head -1); echo "toastpage $v t=$k: outline $(sim-use ui --device "$UDID" 2>/dev/null | grep -c '@') lines; cpu $(ps -o %cpu=,time= -p "${pid:-1}")"
+      [ $k = 1 ] && [ -n "$pid" ] && sample "$pid" 2 -file "$OUT/toastpage-$v-sample.txt" >/dev/null 2>&1; done
+    snap toastpage "$v-1"; done ;;
 offerhang2) # Quinn, bug-280: how wide is the freeze (offerhang: AX5, pinned offer and pill, Closed to Tabletop, main thread at 100 % for good)? Smallest accessibility size, other poses, and back to Closed.
   for v in ax1-tabletop ax5-book ax5-openp ax5-openl ax5-tabletop; do z=$AX5; case $v in ax1*) z=UICTContentSizeCategoryAccessibilityM;; esac
     launch -qaRoute add-game-offer/dawnwalker/pill -UIPreferredContentSizeCategoryName $z; sleep 5
