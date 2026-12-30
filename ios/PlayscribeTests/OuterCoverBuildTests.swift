@@ -51,4 +51,33 @@ import Foundation
         #expect(cover.contains("if OuterCoverBuild.enabled, OuterCoverScope.scannerKinds"), "the scan-time cover")
         #expect(settings.contains("outerAvail.seen && OuterCoverBuild.enabled"), "the Outer display row")
     }
+
+    /// t-081: Video lab, Haptics check and Team alerts share `showsTeamAlerts`, Crash the app has `showsCrashTest`.
+    @Test func theOutsideBuildShowsNoTeamOnlySection() {
+        OuterCoverBuild.override = false
+        defer { OuterCoverBuild.override = nil }
+        #expect(!BuildChannel.showsTeamAlerts)
+        #expect(!BuildChannel.showsCrashTest)
+        OuterCoverBuild.override = true
+        #expect(BuildChannel.isOutside == false)
+    }
+
+    /// Each team section sits inside its gate, and the alert service hears about team alerts through the same one. What a gate that is off
+    /// sends (team=false once, then nothing, even if Team alerts was on before) is `PushRegistrarTests`.
+    @Test func everyTeamSectionAndTheTeamFlagReadTheGate() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Playscribe")
+        let settings = try String(contentsOf: root.appendingPathComponent("UI/SettingsView.swift"), encoding: .utf8)
+        for title in ["Video lab (", "Haptics check (", "Team alerts ("] {
+            let header = try #require(settings.range(of: "Text(\"\(title)"), "\(title) is gone or renamed")
+            let before = settings[..<header.lowerBound]
+            let gate = try #require(before.range(of: "if BuildChannel.showsTeamAlerts {", options: .backwards), "\(title) has no gate")
+            // One section between the gate and its header: a second one would mean this header sits outside.
+            #expect(before[gate.upperBound...].components(separatedBy: "Section {").count == 2, "\(title)")
+        }
+        #expect(settings.contains("if BuildChannel.showsCrashTest { CrashTestSection() }"))
+        #expect(settings.components(separatedBy: "CrashTestSection()").count == 2, "shown in one place only")
+        let service = try String(contentsOf: root.appendingPathComponent("Services/NotificationService.swift"), encoding: .utf8)
+        #expect(service.contains("showsTeamForTests ?? BuildChannel.showsTeamAlerts }"))
+        #expect(service.contains("private static var showsTeam: Bool { BuildChannel.showsTeamAlerts }"))
+    }
 }

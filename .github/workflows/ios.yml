@@ -81,12 +81,17 @@ jobs:
           # A dispatched UI test (bug-063 red-first probe) needs the scheme that holds PlayscribeUITests.
           scheme="${SCHEME:-Playscribe}"
           case "$ONLY" in PlayscribeUITests/*) scheme=PlayscribeUI ;; esac
+          # A test that stalls says why: load, CPU time and the main thread's stack whenever the log goes quiet.
+          : > build.log
+          tools/ci/stall_sampler.sh watch build.log build/stalls & sampler=$!
           xcodebuild "$verb" \
             -project ios/Playscribe.xcodeproj -scheme "$scheme" \
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -resultBundlePath build/TestResults.xcresult \
             "${extra[@]}" \
             CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || status=$?
+          kill "$sampler" 2>/dev/null || true
+          echo "::group::Stalls"; tools/ci/stall_sampler.sh report build/stalls || true; echo "::endgroup::"
           grep -E 'error:|\*\* (BUILD|TEST)|Test run with|Test .* failed|Executed|MirrorPixelTests ' build.log || true
           if [ "${ITER:-1}" -gt 1 ] 2>/dev/null; then
             # Loop evidence (bug-065): how many test passes and failures the iterations produced, and the xcresult's own count.
@@ -125,3 +130,4 @@ jobs:
             build/TestResults.xcresult
             build.log
             build-ui.log
+            build/stalls

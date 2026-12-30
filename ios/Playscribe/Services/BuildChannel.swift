@@ -25,9 +25,15 @@ enum BuildChannel {
     }
     static var showsInternalTools: Bool { !isDistribution }
 
+    /// t-081: the build outside players get (release.yml `outside_build`, the same switch as the outer cover). It is a TestFlight build, so a
+    /// receipt cannot tell it from the team's; it shows no team-only section: Video lab, Haptics check, Team alerts, Crash the app. A phone that
+    /// had Team alerts on says `team=false` at its next registration, as an App Store build does (PushRegistrar.register).
+    static var isOutside: Bool { !OuterCoverBuild.enabled }
+
     /// The Team alerts toggle only (Terry's call, 6 Nov): shown on development builds and TestFlight (receipt "sandboxReceipt"),
     /// hidden on the App Store ("receipt"). Every other internal tool stays behind the full `showsInternalTools` guard.
     static var showsTeamAlerts: Bool {
+        if isOutside { return false }
         if let forced = overrideIsDistribution { return !forced }
         #if targetEnvironment(simulator)
         return true
@@ -41,6 +47,7 @@ enum BuildChannel {
     /// r070 check for beta 7 (Nadia, 29 Nov): the "Crash the app" test, so a tester with "Share with App Developers" off can see
     /// whether MetricKit still delivers a report. TestFlight and development builds only, never the App Store, like Team alerts.
     static var showsCrashTest: Bool {
+        if isOutside { return false }
         if let forced = overrideIsDistribution { return !forced }
         #if targetEnvironment(simulator)
         return true
