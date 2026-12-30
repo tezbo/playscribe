@@ -1,10 +1,12 @@
 #!/bin/bash
 # Boots the test simulator and turns off iOS background services that starve the tests. Usage: quiet_simulator.sh <udid>
 #
-# Seen in run 52813118453: about eight minutes into the job's tests, iOS started PosterBoard and its wallpaper extensions together. The
-# machine crawled for about two minutes (18:58:30 to 19:00:52 UTC): a 5 s timer took 85 s and the app got 3.7 s of CPU.
-# Likely, not proven, to be the cause of the harness renders that took over 120 s (runs 52779662623 and 52779667517): same length, same
-# point in the job. The tests read nothing from these services. No test or limit changes here.
+# Without it (run 52813118453), about eight minutes into the tests iOS started PosterBoard and its wallpaper extensions together, and the
+# machine crawled for about two minutes: a 5 s timer took 85 s and the app got 3.7 s of CPU. With it (run 52819408185) no timer gap was
+# over 21 s, no test stalled, and the tests took 343 s, against 444 to 636 s in five runs of the same day. That is one run, so the link
+# to the harness renders that took over 120 s (runs 52779662623 and 52779667517) is likely, not proven.
+# The tests read nothing from these services. No test or limit changes here. The step takes about 4.5 minutes, most of it the boot that
+# the test step used to wait for.
 #
 # It never fails the job: a service it can't turn off is named in the log and the tests run as before.
 UDID="$1"
