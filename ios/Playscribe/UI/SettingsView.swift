@@ -478,7 +478,7 @@ private struct DeleteMyDataSection: View {
             .disabled(deleting)
             .accessibilityIdentifier("deleteMyData")
             .confirmationDialog(Self.confirmTitle, isPresented: $confirming, titleVisibility: .visible) {
-                Button("Delete my data", role: .destructive) { run() }
+                Button("Delete", role: .destructive) { run() }
                     .accessibilityLabel("Delete my data, can’t be undone")
                 Button("Cancel", role: .cancel) {}
             }
@@ -504,8 +504,9 @@ private struct DeleteMyDataSection: View {
     // Words: Ezra, 29 Dec (drafts/outside-players/delete-my-data-words-ezra.md), matched to the card's data list.
     static let footerLine = "Removes your library, play status, break answers, read marks, notes and settings from this device, and your alerts and game list from Playscribe’s alert service.\n\nIt doesn’t remove Safari’s own data from links opened in the app, permissions in Settings, or anything already sent to Playscribe or Apple, such as a mailed crash report or TestFlight feedback."
     /// The whole confirm is its title: the system draws a message under it in a grey that measures 3.2:1 on glass (Iris, #1159).
-    static let confirmTitle = "Delete all your Playscribe data? This can’t be undone."
-    static let failedLine = "Couldn’t reach Playscribe’s alert service, so nothing was deleted. Check your connection and try again."
+    /// Kept short, with a one-word button: iOS sets the box size, and at the largest text longer words hid "can’t be undone" (Quinn).
+    static let confirmTitle = "Delete all data? This can’t be undone."
+    static let failedLine = "Couldn’t reach Playscribe’s alert service, so nothing was deleted."
 }
 
 #if INTERNAL
