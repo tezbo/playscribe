@@ -162,6 +162,13 @@ final class StatusBarTone {
     /// only once it was gone (about a second late) because the test looked at the 2 pt bar.
     nonisolated static let closedClockBand: ClosedRange<CGFloat> = 90...140
 
+    /// The tail under the pocket's shade: smoothstep from full to clear, so neither end shows an edge.
+    nonisolated static let pocketFadeHeight: CGFloat = 64
+    nonisolated static let pocketFade: [Gradient.Stop] = (0...16).map { i in
+        let t = Double(i) / 16
+        return Gradient.Stop(color: .black.opacity(1 - t * t * (3 - 2 * t)), location: t)
+    }
+
     nonisolated static func isLight(current: Bool, barBottom bar: CGFloat, art: [CGRect], coverUp: Bool, pageLight: Bool = true,
                                     tour: Bool = false, sheetUp: Bool = false, clockMinX: CGFloat = -.infinity,
                                     clockBand: ClosedRange<CGFloat>? = nil) -> Bool {
@@ -221,6 +228,9 @@ private struct StatusBarArt: ViewModifier {
     let label: String
     /// False for art drawn on another display: its frame is in that window's coordinates and says nothing about this clock.
     let reports: Bool
+    /// False where the art inside carries its own shade (the Library's front cover): this view then only reports. A second shade
+    /// here sat in the cover's layout frame, 16 pt short of the art on each side, and showed as a dark box with a hard edge.
+    let shades: Bool
     @Environment(\.colorScheme) private var scheme
     @State private var id = UUID()
     @State private var scrim: CGFloat = 0
@@ -236,7 +246,7 @@ private struct StatusBarArt: ViewModifier {
     func body(content: Content) -> some View {
         content
             .overlay(alignment: .top) {
-                if scrim > 0 && scheme == .light {
+                if shades && scrim > 0 && scheme == .light {
                     LinearGradient(stops: [.init(color: .black.opacity(0.55), location: 0),
                                            .init(color: .black.opacity(0.45), location: 0.6),
                                            .init(color: .black.opacity(0), location: 1)],
@@ -247,9 +257,20 @@ private struct StatusBarArt: ViewModifier {
                 }
             }
             .overlay(alignment: .topTrailing) {
-                if pocketScrim > 0 && scheme == .light {
+                if shades && pocketScrim > 0 && scheme == .light {
                     LinearGradient(colors: [.black.opacity(0.5), .black.opacity(0)], startPoint: .trailing, endPoint: .leading)
-                        .frame(width: StatusBarTone.clockZone + 40, height: pocketScrim)
+                        // Full strength past the clock and Wi-Fi, then eased out: cut square, its bottom drew a line across bright art.
+                        .mask {
+                            VStack(spacing: 0) {
+                                Color.black
+                                LinearGradient(stops: StatusBarTone.pocketFade, startPoint: .top, endPoint: .bottom)
+                                    .frame(height: StatusBarTone.pocketFadeHeight)
+                            }
+                        }
+                        .frame(width: StatusBarTone.clockZone + 40, height: pocketScrim + StatusBarTone.pocketFadeHeight)
+                        // Never past the art: a game header can end right under the Wi-Fi, with the pale page below it.
+                        .frame(minHeight: 0, maxHeight: .infinity, alignment: .top)
+                        .clipped()
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)
                 }
@@ -286,7 +307,9 @@ extension View {
     }
 
     /// Marks art that can sit under the status bar (bug-064). The scrim draws in light mode only.
-    func statusBarArt(_ label: String = "art", reports: Bool = true) -> some View { modifier(StatusBarArt(label: label, reports: reports)) }
+    func statusBarArt(_ label: String = "art", reports: Bool = true, shades: Bool = true) -> some View {
+        modifier(StatusBarArt(label: label, reports: reports, shades: shades))
+    }
 }
 
 /// Puts the tone window on this view's scene and tells it the app window's scheme, now and on every change. Used once, at the root.

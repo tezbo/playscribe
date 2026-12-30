@@ -1,4 +1,5 @@
 import CoreGraphics
+import SwiftUI
 import UIKit
 import Testing
 @testable import Playscribe
@@ -137,6 +138,15 @@ struct StatusBarToneWindowTests {
         #expect(!StatusBarTone.isLight(current: true, barBottom: bar, art: [sliver], coverUp: false, tour: true))
         let hero = CGRect(x: 0, y: 0, width: 400, height: 300)
         #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [hero], coverUp: false, tour: true))
+    }
+
+    /// The clock's side shade starts its tail at full strength, ends clear and never steps by more than a tenth, so no line shows on
+    /// bright art.
+    @Test func pocketShadeEasesOutWithNoEdge() {
+        let alphas = StatusBarTone.pocketFade.map { Double(UIColor($0.color).cgColor.alpha) }
+        #expect(alphas.first == 1)
+        #expect(alphas.last == 0)
+        #expect(zip(alphas, alphas.dropFirst()).allSatisfy { $0 >= $1 && $0 - $1 < 0.1 })
     }
 
     /// bug-147: on the Closed cover the clock sits 90 to 140 pt down, so a game page's header (41 to 171 pt) is under it, and the Library cover
