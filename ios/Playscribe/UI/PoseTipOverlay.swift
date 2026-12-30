@@ -21,6 +21,23 @@ struct PoseTipOverlay: View {
     }
 }
 
+/// mf-02: the Closed Book prompt a finished dead-end tour still owes. The 1 s starts when its turn comes, with no limit on how long the
+/// alerts offer was up; anything that takes the turn back within that second (a toast, the app leaving the front) starts it again.
+struct BookPromptAfterTour: ViewModifier {
+    @Environment(AppModel.self) private var model
+    @Environment(\.scenePhase) private var scenePhase
+
+    func body(content: Content) -> some View {
+        let ready = model.bookPromptReady && scenePhase == .active
+        content.task(id: ready) {
+            guard ready else { return }
+            try? await Task.sleep(for: .seconds(1))
+            guard !Task.isCancelled else { return }
+            model.showBookPromptAfterTour()
+        }
+    }
+}
+
 /// The Book tip (left page, under the Library title and Checked line, above Playing/Upcoming) and the Tabletop tip (lower half, 12 pt
 /// under Previous/Next, above Playing/Upcoming), placed in the Library's own flow. It collapses on Got it or the time-out
 /// (a fade under Reduce Motion). A stale tip (the device changed pose) draws nothing while the model catches up.
