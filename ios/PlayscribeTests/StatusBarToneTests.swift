@@ -180,6 +180,21 @@ struct StatusBarToneWindowTests {
         #expect(zip(alphas, alphas.dropFirst()).allSatisfy { $0 >= $1 && $0 - $1 < 0.1 })
     }
 
+    /// The shade is level behind the glyphs and strong enough there for the clock (4.5:1) on pure white art, then clears with no edge.
+    @Test func pocketShadeHoldsTheClockOnWhiteArt() {
+        let stops = StatusBarTone.pocketShade
+        let alphas = stops.map { Double(UIColor($0.color).cgColor.alpha) }
+        #expect(StatusBarTone.pocketLevelWidth >= 76, "the glyphs end 76 pt from the trailing edge")
+        let level = zip(stops, alphas).filter { $0.0.location <= StatusBarTone.pocketLevelWidth / StatusBarTone.pocketShadeWidth + 0.001 }
+        #expect(level.count == 2)
+        for (_, alpha) in level {
+            let linear = pow((1 - alpha + 0.055) / 1.055, 2.4)   // white art under black at `alpha`
+            #expect(1.05 / (linear + 0.05) >= 4.5)
+        }
+        #expect(alphas.last == 0)
+        #expect(zip(alphas, alphas.dropFirst()).allSatisfy { $0 >= $1 && $0 - $1 < 0.06 })
+    }
+
     /// bug-147: on the Closed cover the clock sits 90 to 140 pt down, so a game page's header (41 to 171 pt) is under it, and the Library cover
     /// stops holding the glyphs light once its bottom passes the Wi-Fi, not once it has left the screen.
     @Test func closedClockBandFollowsTheGlyphsNotTheBar() {

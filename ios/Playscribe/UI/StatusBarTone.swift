@@ -135,9 +135,8 @@ final class StatusBarTone {
         }
     }
 
-    /// Where the clock and Wi-Fi start: they sit in the status bar's trailing 110 pt (the Duo's pocket on the cover display, the
-    /// trailing corner on the inner display). The pocket's shade is sized from it.
-    nonisolated static let clockZone: CGFloat = 110
+    /// Where the clock and Wi-Fi are: the trailing 110 pt of the status bar (the Duo's pocket on the cover display, the trailing corner on
+    /// the inner display).
     /// Art is under the glyphs only when it reaches past their middle, 48 pt from the trailing edge in the Closed pocket and in Book
     /// (71 pt in Tabletop and Open portrait). bug-273: with the whole 110 pt zone, the empty Library's card, which ends 100 pt from the
     /// edge, held the clock white over cream on the first two screens of a fresh install.
@@ -171,9 +170,22 @@ final class StatusBarTone {
 
     /// The tail under the pocket's shade: smoothstep from full to clear, so neither end shows an edge.
     nonisolated static let pocketFadeHeight: CGFloat = 64
-    nonisolated static let pocketFade: [Gradient.Stop] = (0...16).map { i in
-        let t = Double(i) / 16
-        return Gradient.Stop(color: .black.opacity(1 - t * t * (3 - 2 * t)), location: t)
+    nonisolated static let pocketFade: [Gradient.Stop] = easeOut(from: 1, startingAt: 0)
+
+    /// The shade across the pocket, from the trailing edge: level behind the glyphs (they end 76 pt in), then eased to clear. A straight
+    /// ramp from 0.5 was down to a third under the clock, 3:1 on near-white art (Quinn on #1179). 0.55 holds 4.5:1 on pure white.
+    nonisolated static let pocketStrength = 0.55
+    nonisolated static let pocketLevelWidth: CGFloat = 80
+    nonisolated static let pocketShadeWidth: CGFloat = 210
+    nonisolated static let pocketShade: [Gradient.Stop] = [Gradient.Stop(color: .black.opacity(pocketStrength), location: 0)]
+        + easeOut(from: pocketStrength, startingAt: Double(pocketLevelWidth / pocketShadeWidth))
+
+    /// Smoothstep from `opacity` at `start` to clear at 1.
+    nonisolated private static func easeOut(from opacity: Double, startingAt start: Double) -> [Gradient.Stop] {
+        (0...16).map { i in
+            let t = Double(i) / 16
+            return Gradient.Stop(color: .black.opacity(opacity * (1 - t * t * (3 - 2 * t))), location: start + (1 - start) * t)
+        }
     }
 
     nonisolated static func isLight(current: Bool, barBottom bar: CGFloat, art: [CGRect], coverUp: Bool, pageLight: Bool = true,
@@ -266,7 +278,7 @@ private struct StatusBarArt: ViewModifier {
             }
             .overlay(alignment: .topTrailing) {
                 if shades && pocketScrim > 0 && scheme == .light {
-                    LinearGradient(colors: [.black.opacity(0.5), .black.opacity(0)], startPoint: .trailing, endPoint: .leading)
+                    LinearGradient(stops: StatusBarTone.pocketShade, startPoint: .trailing, endPoint: .leading)
                         // Full strength past the clock and Wi-Fi, then eased out: cut square, its bottom drew a line across bright art.
                         .mask {
                             VStack(spacing: 0) {
@@ -275,7 +287,7 @@ private struct StatusBarArt: ViewModifier {
                                     .frame(height: StatusBarTone.pocketFadeHeight)
                             }
                         }
-                        .frame(width: StatusBarTone.clockZone + 40, height: pocketScrim + StatusBarTone.pocketFadeHeight)
+                        .frame(width: StatusBarTone.pocketShadeWidth, height: pocketScrim + StatusBarTone.pocketFadeHeight)
                         // Never past the art: a game header can end right under the Wi-Fi, with the pale page below it.
                         .frame(minHeight: 0, maxHeight: .infinity, alignment: .top)
                         .clipped()
