@@ -2163,6 +2163,12 @@ posecards|posecards-*) # Quinn (#1182 bug-275): the pose tip card hugs its words
   pc std-prompt $L tour/pose/prompt -; pc ax5-prompt $AX5 tour/pose/prompt -; pc ax5-prompt-land $AX5 tour/pose/prompt land
   pc std-tabletop $L tour/pose/tabletop tt; pc ax5-tabletop $AX5 tour/pose/tabletop tt
   pc std-welcome $L tour/welcome -; pc std-tourcard $L tour/2 -; pc std-toast $L quick/undo/hold -; pc ax5-toast $AX5 quick/undo/hold - ;;
+offerhang2) # Quinn, bug-280: how wide is the freeze (offerhang: AX5, pinned offer and pill, Closed to Tabletop, main thread at 100 % for good)? Smallest accessibility size, other poses, and back to Closed.
+  for v in ax1-tabletop ax5-book ax5-openp ax5-openl ax5-tabletop; do z=$AX5; case $v in ax1*) z=UICTContentSizeCategoryAccessibilityM;; esac
+    launch -qaRoute add-game-offer/dawnwalker/pill -UIPreferredContentSizeCategoryName $z; sleep 5
+    case $v in *tabletop) fold 90 portrait;; *book) fold 120 landscape-left;; *openp) fold 180 portrait;; *openl) fold 180 landscape-left;; esac || { echo "offerhang2 $v: FOLD FAILED"; continue; }
+    for k in 1 2 3; do sleep 12; pid=$(pgrep -x Playscribe | head -1); echo "offerhang2 $v t=$k: outline $(sim-use ui --device "$UDID" 2>/dev/null | grep -c '@') lines; cpu $(ps -o %cpu=,time= -p "${pid:-1}")"; done
+    snap offerhang2 "$v"; done ;;
 offerhang) # Quinn: the pinned alerts offer at AX5 folded to Tabletop gave an EMPTY outline 20 s after the fold in 2 of 2 runs (52763318131, 52779894726). Is the app stuck? Outline lines, CPU and a stack sample over 60 s, with and without the pill, AX5 and std.
   for v in ax5-pill ax5-nopill std-pill; do z=$AX5; r=add-game-offer/dawnwalker/pill; case $v in std*) z=UICTContentSizeCategoryL;; esac; case $v in *nopill) r=add-game-offer/dawnwalker;; esac
     launch -qaRoute $r -UIPreferredContentSizeCategoryName $z; sleep 5; fold 90 portrait || echo "offerhang $v: FOLD FAILED"
