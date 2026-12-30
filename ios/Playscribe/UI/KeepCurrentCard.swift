@@ -107,6 +107,9 @@ struct KeepCurrentCard: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
+        // As bug-264: offered less height than it needs, the card let both buttons shrink to `hitTarget()`'s 44 pt while their labels drew
+        // at full size, "Not now" over "Turn on" (Book, largest text). It always takes the height its words need.
+        .fixedSize(horizontal: false, vertical: true)
         .background(PlayscribeRole.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         // A sideways swipe dismisses it; a vertical drag that starts on the card scrolls the page (SideSwipe, #635).
         .gesture(SideSwipe { answer(false) })
