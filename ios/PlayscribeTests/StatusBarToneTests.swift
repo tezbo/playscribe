@@ -1,4 +1,5 @@
 import CoreGraphics
+import SwiftUI
 import UIKit
 import Testing
 @testable import Playscribe
@@ -137,6 +138,61 @@ struct StatusBarToneWindowTests {
         #expect(!StatusBarTone.isLight(current: true, barBottom: bar, art: [sliver], coverUp: false, tour: true))
         let hero = CGRect(x: 0, y: 0, width: 400, height: 300)
         #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [hero], coverUp: false, tour: true))
+    }
+
+    /// bug-273: the first two screens of a fresh install, Closed, light. The empty Library's dark card ends 100 pt from the edge, clear of the
+    /// clock, and full-width art still counts.
+    @Test @MainActor func artThatStopsShortOfTheGlyphsDoesNotWhitenThem() {
+        let band = StatusBarTone.closedClockBand, minX = 466 - StatusBarTone.clockReach
+        let emptyLibraryCard = CGRect(x: 16, y: 24, width: 350, height: 220)
+        #expect(!StatusBarTone.isLight(current: true, barBottom: 2, art: [emptyLibraryCard], coverUp: false, clockMinX: minX, clockBand: band))
+        #expect(!StatusBarTone.isLight(current: true, barBottom: 2, art: [emptyLibraryCard], coverUp: false, tour: true, clockMinX: minX, clockBand: band))
+        let cover = CGRect(x: 0, y: 0, width: 466, height: 506)
+        #expect(StatusBarTone.isLight(current: false, barBottom: 2, art: [cover], coverUp: false, clockMinX: minX, clockBand: band))
+        #expect(!StatusBarTone.isLight(current: true, barBottom: 2, art: [cover], coverUp: false, sheetUp: true, clockMinX: minX, clockBand: band),
+                "the picker's page over a full Library (Replay tour)")
+    }
+
+    /// bug-273: in Open portrait the bar is solid cream, so art scrolled behind it never counts. No other pose has one.
+    @Test @MainActor func onlyOpenPortraitHasASolidBar() {
+        #expect(StatusBarTone.hasSolidBar(pose: .flat, landscape: false))
+        #expect(!StatusBarTone.hasSolidBar(pose: .flat, landscape: true))
+        for pose in [Pose.closed, .book, .tabletop] { #expect(!StatusBarTone.hasSolidBar(pose: pose, landscape: false)) }
+    }
+
+    /// bug-273: a Closed portrait band that runs under the rail must cover the clock and the Wi-Fi ring, or stop at the rail.
+    @Test @MainActor func aHeaderBandNeverEndsBetweenTheClockAndTheRing() {
+        let top: CGFloat = 24   // CI cover: the band starts at 24
+        for ax in [false, true] where PageArtBand.runsUnderRail(pose: .closed, landscape: false, ax: ax) {
+            #expect(top + PageArtBand.height(pose: .closed, landscape: false, ax: ax) >= StatusBarTone.closedClockBand.upperBound + StatusBarTone.hysteresis)
+        }
+        #expect(!PageArtBand.runsUnderRail(pose: .closed, landscape: false, ax: true))
+        #expect(PageArtBand.runsUnderRail(pose: .closed, landscape: false, ax: false))
+        #expect(PageArtBand.runsUnderRail(pose: .closed, landscape: true, ax: true), "Closed landscape draws no clock")
+    }
+
+    /// The clock's side shade starts its tail at full strength, ends clear and never steps by more than a tenth, so no line shows on
+    /// bright art.
+    @Test func pocketShadeEasesOutWithNoEdge() {
+        let alphas = StatusBarTone.pocketFade.map { Double(UIColor($0.color).cgColor.alpha) }
+        #expect(alphas.first == 1)
+        #expect(alphas.last == 0)
+        #expect(zip(alphas, alphas.dropFirst()).allSatisfy { $0 >= $1 && $0 - $1 < 0.1 })
+    }
+
+    /// The shade is level behind the glyphs and strong enough there for the clock (4.5:1) on pure white art, then clears with no edge.
+    @Test func pocketShadeHoldsTheClockOnWhiteArt() {
+        let stops = StatusBarTone.pocketShade
+        let alphas = stops.map { Double(UIColor($0.color).cgColor.alpha) }
+        #expect(StatusBarTone.pocketLevelWidth >= 76, "the glyphs end 76 pt from the trailing edge")
+        let level = zip(stops, alphas).filter { $0.0.location <= StatusBarTone.pocketLevelWidth / StatusBarTone.pocketShadeWidth + 0.001 }
+        #expect(level.count == 2)
+        for (_, alpha) in level {
+            let linear = pow((1 - alpha + 0.055) / 1.055, 2.4)   // white art under black at `alpha`
+            #expect(1.05 / (linear + 0.05) >= 4.5)
+        }
+        #expect(alphas.last == 0)
+        #expect(zip(alphas, alphas.dropFirst()).allSatisfy { $0 >= $1 && $0 - $1 < 0.06 })
     }
 
     /// bug-147: on the Closed cover the clock sits 90 to 140 pt down, so a game page's header (41 to 171 pt) is under it, and the Library cover

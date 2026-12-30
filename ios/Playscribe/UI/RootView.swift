@@ -275,7 +275,7 @@ struct RootView: View {
             .overlayPreferenceValue(TourAnchorKey.self) { anchors in
                 if !splashVisible {
                     // s-tour-b-01: the tour's first screen covers the app until a button leads on to step 1.
-                    if model.tourPicking { TourPickGames(duo: duo) }
+                    if model.tourPicking { TourPickGames(duo: duo).coversStatusBar() }   // its page is under the clock, not the Library's art (bug-273)
                     TourOverlay(duo: duo, anchors: anchors, lane: tourLane)
                 }
             }
@@ -440,7 +440,7 @@ extension View {
     func underLowerPanel(_ duo: DuoContext) -> some View { modifier(UnderLowerPanel(duo: duo)) }
 
     func tabletopChrome(_ duo: DuoContext) -> some View {
-        let solid = duo.pose == .flat && !duo.isLandscape
+        let solid = StatusBarTone.hasSolidBar(pose: duo.pose, landscape: duo.isLandscape)
         return toolbarVisibility(duo.pose == .tabletop ? .hidden : .automatic, for: .navigationBar, .tabBar)
             .toolbarBackground(PlayscribeRole.bg, for: .navigationBar, .tabBar)
             .toolbarBackgroundVisibility(solid ? .visible : .automatic, for: .navigationBar, .tabBar)
