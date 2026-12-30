@@ -52,4 +52,23 @@ struct ContentLaunchTests {
                                 launches: [Self.launch("old", "2024-05-20"), Self.launch("new", "2026-09-01")])
         #expect(s.launches.map(\.id) == ["new"])
     }
+
+    /// Remy on #1156 and #1157, Iris's pass bar (e): a break whose only news is a launch has no counted update, so for every reason the
+    /// count line is the new-content line and the reason line stands alone. No sentence about fixes, balance changes, unsorted notes or
+    /// "These updates". (Before the guard in `reasonLine` a bug break read "These updates list no fixes." with no update behind it.)
+    @Test func aLaunchOnlyBreakSaysNothingAboutUpdatesForAnyReason() {
+        let s = ComebackSummary(releases: [], since: Self.since, launches: [Self.launch("a", "2026-07-01")])
+        #expect(s.updates.isEmpty && !s.isEmpty)
+        let bug = "You took a break because of a bug or crash."
+        let stuck = "You took a break because you got stuck."
+        let other = "You took a break to wait for new content."
+        #expect(s.reasonLine(bug, lead: .fixes) == bug, "a bug break: no \"no fixes\"")
+        #expect(s.reasonLine(stuck, lead: .balance) == stuck, "a stuck break: no \"no balance changes\"")
+        #expect(s.reasonLine(other, lead: .new) == other)
+        #expect(s.reasonLine(nil, lead: .fixes) == nil)
+        for lead in [ComebackLead.fixes, .balance, .new] {
+            #expect(s.countLine(lead: lead) == "1 piece of new content since your break", "the count line never counts updates for none")
+            #expect(s.groups(lead: lead).isEmpty, "no fix, balance or new group for none")
+        }
+    }
 }

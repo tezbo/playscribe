@@ -2,9 +2,9 @@
 """Turn TestFlight beta feedback (screenshot and crash submissions) into GitHub issues.
 
 One issue per submission, labelled testflight-feedback, deduplicated by a hidden marker with the submission id.
-The repo is public, so an issue carries only: type, build, device, OS, locale, date and the tester's comment
-(switch off with INCLUDE_COMMENT=0). Never the tester's email or name, never a screenshot or crash-log URL
-(they expire and are tied to the key). Runs every 5 minutes. Logs print counts and ids only. Needs ASC_KEY_ID, ASC_ISSUER_ID and
+The repo is public and testers did not choose to post here, so an issue carries only the kind (screenshot or crash), the build
+and the submission id. Never the comment, device, OS version, locale, time sent, screenshots, email or name. A teammate reads
+those privately with asc_feedback_item.py (docs/testflight-feedback.md). Runs every 5 minutes. Logs print counts and ids only. Needs ASC_KEY_ID, ASC_ISSUER_ID and
 ASC_KEY_P8 or ASC_KEY_P8_BASE64, GITHUB_TOKEN and GITHUB_REPOSITORY, plus pyjwt, cryptography and requests.
 
 Exit code: 0 for everything except the first refused run. When App Store Connect answers 401 or 403 (the key is dead,
@@ -29,7 +29,6 @@ ASSIGNEE = os.environ.get("FEEDBACK_ASSIGNEE", "tezbo")  # assigning him is what
 BUNDLE_ID = os.environ.get("BUNDLE_ID", "tezbo.Playscribe")
 MIN_BUILD = int(os.environ.get("MIN_BUILD", "8"))  # backfill from 0.5.2 (8)
 MAX_NEW = int(os.environ.get("MAX_NEW", "30"))
-INCLUDE_COMMENT = os.environ.get("INCLUDE_COMMENT", "1") != "0"
 DRY_RUN = os.environ.get("DRY_RUN", "0") == "1"
 KINDS = [("betaFeedbackScreenshotSubmissions", "Screenshot feedback"), ("betaFeedbackCrashSubmissions", "Crash report")]
 REFUSED = (401, 403)
@@ -67,11 +66,16 @@ def pages(s, url, params=None):
         url, params = (j.get("links") or {}).get("next"), None
 
 
-def clean(text, limit=1500):
-    text = re.sub(r"[\w.+-]+@[\w-]+(\.[\w-]+)+", "[email removed]", text or "")
-    text = text.replace("@", "@​")  # never ping anyone from tester text
-    text = text.replace("<!--", "").replace("-->", "")
-    return text[:limit] + ("…" if len(text) > limit else "")
+def issue_for(path, title, item, num):
+    """The public issue for one submission: kind, build and id only, whoever sent it (t-081)."""
+    build = f"build {num}" if num else "unknown build"
+    crash = path == "betaFeedbackCrashSubmissions"
+    lines = [f"**{title}** on {build}", "",
+             "What the tester sent is not posted here. To read it, see docs/testflight-feedback.md.", "",
+             f"- Kind: `{'crash' if crash else 'screenshot'}`",
+             f"- Submission id: `{item['id']}`", "",
+             f"<!-- asc-feedback:{item['id']} -->"]
+    return {"title": f"TestFlight: {title} ({build})", "body": "\n".join(lines), "labels": [LABEL], "assignees": [ASSIGNEE]}
 
 
 def existing_ids(gh):
@@ -146,22 +150,7 @@ def main():
     if not (DRY_RUN or not todo):
         ensure_label(gh)
         for path, title, item, num in todo[:MAX_NEW]:
-            a = item["attributes"]
-            build = f"build {num}" if num else "unknown build"
-            comment = clean(a.get("comment")) if INCLUDE_COMMENT else ""
-            head = (comment.splitlines()[0][:70] if comment else title)
-            lines = [f"**{title}** on {build}", "",
-                     f"- Device: {a.get('deviceModel', '?')}, iOS {a.get('osVersion', '?')}, locale {a.get('locale', '?')}",
-                     f"- Sent: {a.get('createdDate', '?')}"]
-            if path == "betaFeedbackScreenshotSubmissions":
-                lines.append(f"- Screenshots: {len(a.get('screenshots') or [])} (open in App Store Connect › TestFlight › Feedback)")
-            else:
-                lines.append("- Crash log: open in App Store Connect › TestFlight › Crashes")
-            if comment:
-                lines += ["", "Tester comment:", "", "> " + comment.replace("\n", "\n> ")]
-            lines += ["", f"<!-- asc-feedback:{item['id']} -->"]
-            r = gh.post(f"{GH}/repos/{os.environ['GITHUB_REPOSITORY']}/issues", timeout=60,
-                        json={"title": f"TestFlight: {head} ({build})", "body": "\n".join(lines), "labels": [LABEL], "assignees": [ASSIGNEE]})
+            r = gh.post(f"{GH}/repos/{os.environ['GITHUB_REPOSITORY']}/issues", timeout=60, json=issue_for(path, title, item, num))
             r.raise_for_status()
             print("created issue", r.json()["number"], "for", item["id"])
         if len(todo) > MAX_NEW:

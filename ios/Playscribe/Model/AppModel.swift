@@ -2136,6 +2136,31 @@ final class AppModel {
             data.simulated.removeAll { $0.id == release.id }
             data.simulated.insert(release, at: 0)
             openRelease(gameID: gameID, releaseID: release.id)
+        // QA (INTERNAL, bug-265): "samename/<game>" opens an update shaped like Stardew Valley 1.6.15: two sections whose lines are typed both new and
+        // fixed, so each title stands under New and under Fixed (R-5a). Opening one group must leave the other shut.
+        case "samename" where parts.count == 1:
+            let gameID = parts[0]
+            let now = Date.now
+            let item = { (t: String, c: String) -> NoteItem in var i = NoteItem(text: t); i.category = c; return i }
+            let release = Release(
+                id: "qa-samename-\(gameID)", gameID: gameID,
+                displayName: "Same Names Update", kind: .major, kindBasis: .studio, announcedAt: now,
+                notes: [
+                    NoteSection(title: "Quality of life changes", items: [item("Added a button to sort the chest by name.", "new"), item("Fixed the cursor jumping in the shop menu.", "fixed")]),
+                    NoteSection(title: "Changes for modded players", items: [item("Added a setting for mods to list their own tabs.", "new"), item("Fixed a mod that failed to load its textures.", "fixed")]),
+                ],
+                sourceIDs: [],
+                platforms: [PlatformRelease(platform: .ps5, status: .live,
+                                            version: Field(value: "9.9", verification: .official, sourceID: "simulated", checkedAt: now),
+                                            liveAt: Field(value: now, verification: .official, sourceID: "simulated", checkedAt: now),
+                                            bundles: [], verification: .official)],
+                headline: "Quality of life changes", summary: "QA fixture. Not a real release.", keyChanges: [],
+                simulated: true, arrivesAt: now.addingTimeInterval(-60))
+            nav.expanded = nav.expanded.filter { !$0.key.hasPrefix("cat:\(release.id):") }   // every group shut: open ones are saved between launches
+            data.simulated.removeAll { $0.id == release.id }
+            data.simulated.insert(release, at: 0)
+            tick()
+            openRelease(gameID: gameID, releaseID: release.id)
         // QA (INTERNAL, bug-notes-alert-structure-spoilers): "notes-structure/<game>" opens an update whose notes have the post's own
         // sub-headings as groups (a name with a dash, a fixes group) and one group that is all spoiler lines, which reads "Hidden for spoilers".
         case "notes-structure" where parts.count == 1 || (parts.count == 2 && parts[1] == "scrolled"):

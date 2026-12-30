@@ -187,6 +187,14 @@ nonisolated struct ComebackSummary: Hashable {
     /// The page's reason line under the stage. A bug break whose updates list no fixes says so (Iris), in the singular for one update.
     func reasonLine(_ base: String?, lead: ComebackLead) -> String? {
         guard let base else { return nil }
+        // Remy on #1156: a break whose only news is a content launch has no counted update, so no sentence about fixes, balance changes or
+        // unsorted notes ("These updates list no fixes." would have nothing behind it).
+        guard !updates.isEmpty else { return base }
+        // mf-04: a break for being stuck says plainly when no update lists a balance change, as a bug break does for fixes.
+        if lead == .balance, balanceCount == 0 {
+            if unsortedCount > 0 { return base + " The notes aren’t sorted, so a balance change may be among them." }
+            return base + (updates.count == 1 ? " This update lists no balance changes." : " These updates list no balance changes.")
+        }
         guard lead == .fixes else { return base }
         let n = { (c: Int) in "\(c) \(c == 1 ? "change" : "changes")" }
         if fixedCount == 0 {
