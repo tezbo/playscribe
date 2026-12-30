@@ -2198,6 +2198,15 @@ dateset|dateset-*) # Quinn, #1185 bug-271 + bug-274: the no-updates heading and 
   ds game $AX5 gamepage/dawnwalker - 3; ds break $AX5 comeback/wukong/drifted - 4; ds game-book $AX5 gamepage/dawnwalker book 1; ds plus $AX5 plus/plate - 2; ds plus-std $L plus/plate - 0; ds upcoming $AX5 library/upcoming - 2
   [ "$s" = dateset ] || [ "$s" = dateset-news ] && { launch -qaRoute demo -qaAppearance light -UIPreferredContentSizeCategoryName $AX5; sleep 5
     sim-use tap -x 418 -y 573 --device "$UDID" >/dev/null 2>&1; sleep 8; snap dateset news; for q in 1 2 3; do sim-use swipe --from 8,540 --to 8,240 --duration 2 --device "$UDID" >/dev/null 2>&1; sleep 2; snap dateset "news-s$q"; done; } ;;
+offerback) # Quinn, bug-280 / #1183: with the offer and the pill showing, fold in, back to Closed, in again, then open the pill. Every step must list the screen and answer.
+  ob() { local pid=$(pgrep -x Playscribe | head -1); echo "offerback $v $1: outline $(sim-use ui --device "$UDID" 2>/dev/null | grep -c '@') lines; cpu $(ps -o %cpu=,time= -p "${pid:-1}")"; snap offerback "$v-$1"; }
+  for v in ax5-tabletop ax5-book ax1-tabletop std-book; do z=$AX5; case $v in ax1*) z=UICTContentSizeCategoryAccessibilityM;; std*) z=UICTContentSizeCategoryL;; esac
+    a=90; o=portrait; case $v in *book) a=120; o=landscape-left;; esac
+    launch -qaRoute add-game-offer/dawnwalker/pill -UIPreferredContentSizeCategoryName $z; sleep 5; ob 0-closed
+    fold $a $o || { echo "offerback $v: FOLD FAILED"; continue; }; sleep 12; ob 1-in
+    fold 0 portrait || { echo "offerback $v: FOLD BACK FAILED"; continue; }; sleep 12; ob 2-back
+    fold $a $o || { echo "offerback $v: FOLD FAILED"; continue; }; sleep 12; ob 3-in-again
+    sim-use tap --id newOnPS5Pill --device "$UDID" 2>&1 | tail -1; sleep 5; ob 4-pill-opened; done ;;
 offerhang2) # Quinn, bug-280: how wide is the freeze (offerhang: AX5, pinned offer and pill, Closed to Tabletop, main thread at 100 % for good)? Smallest accessibility size, other poses, and back to Closed.
   for v in ax1-tabletop ax5-book ax5-openp ax5-openl ax5-tabletop; do z=$AX5; case $v in ax1*) z=UICTContentSizeCategoryAccessibilityM;; esac
     launch -qaRoute add-game-offer/dawnwalker/pill -UIPreferredContentSizeCategoryName $z; sleep 5
