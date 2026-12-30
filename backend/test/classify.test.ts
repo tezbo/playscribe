@@ -108,6 +108,14 @@ test('ps5PageOf finds the studio page about the PS5 update, never Steam or a sto
   assert.equal(ps5PageOf('[url=https://store.playstation.com/x]Buy on PS5[/url] [url=https://example.com/blog]Dev blog[/url]'), null)
 })
 
+test('bug-268: a picture is never the PS5 update page; the next real page is taken', () => {
+  for (const u of ['https://i.example.com/PS5.png', 'https://example.com/v0/b/x/o/devlogs%2F40%2FConsoles.png?alt=media', 'http://example.com/2015/SeamothUpdate_Console-618x348.jpg', 'https://img1.example.com/ip/CI_PS5_cover%20Final.png/:/rs=w:719,h:539', 'https://example.com/ps5-trailer.mp4']) {
+    assert.equal(ps5PageOf(`PS5 patch notes: ${u}`), null, u)
+    assert.equal(ps5PageOf(`<a href="${u}">PS5</a> <a href="https://example.com/ps5-notes">notes</a>`), 'https://example.com/ps5-notes', u)
+  }
+  assert.equal(ps5PageOf('PS5 patch notes: https://example.com/news/new.png-support-on-ps5'), 'https://example.com/news/new.png-support-on-ps5')
+})
+
 test('roadmap 4: a PC build number is never a PS5 version; PC-only lines carry pcOnly, a line grouping flag and not a status', () => {
   assert.equal(consoleVersionOf('Build 1.004.000 is out on PC with new DLSS options.'), null)
   assert.equal(consoleVersionOf('PC build 1.004.000. PS5 is version 01.005.002.'), '01.005.002')

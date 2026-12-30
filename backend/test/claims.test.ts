@@ -338,7 +338,7 @@ test('backfill applies a post\'s stated time even when a second post of the same
   const noonYesterday = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate() - 1, 12, 0, 0))
   const first = noonYesterday.toISOString(), second = new Date(noonYesterday.getTime() + 36e3).toISOString()
   const { db, deps } = await setup([
-    { gid: '1', title: 'Season of Scares Update Patch Notes', date: first, contents: `Our Season of Scares free update arrives on ${monthDay(when)}, 2026. Details below.`, tags: ['patchnotes'] },
+    { gid: '1', title: 'Season of Scares Update Patch Notes', date: first, contents: `Our Season of Scares free update arrives on ${monthDay(when)}, ${when.getUTCFullYear()}. Details below.`, tags: ['patchnotes'] },
     { gid: '2', title: 'Season of Scares Update Patch Notes', date: second, contents: 'Hotfix notes. More details soon.', tags: ['patchnotes'] },
   ])
   const id = [...(db.prepare('SELECT DISTINCT release_id AS id FROM seen_posts WHERE release_id IS NOT NULL').all() as { id: string }[])][0]!.id

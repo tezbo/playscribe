@@ -28,6 +28,7 @@ private struct GameBookPages: View {
                 // R-7 (0.5.6, Card C; bug-125): Closed and Open portrait: one column, art and title scrolling
                 // away, the section bar pinned, an update pushed as its own page.
                 GamePageColumn(gameID: gameID)
+                    .tourAlertsPinned(gameID: gameID, releaseID: model.selectedRelease(gameID)?.id)
             } else if duo.pose == .book {
                 // Book: the left page is the game (art, title, the sections as a table of contents, the updates), the right
                 // page the open update (spec, poses-g1). Swap sides flips them (D-10). Layout direction doesn't move

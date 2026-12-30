@@ -1,5 +1,5 @@
 // Feed job, before the poll: load the relay's devices into the database for this run. Writes the tokens to a file
-// OUTSIDE the published folder (argv[2]) only so relay-scrub can prove they are gone. Logs counts, never a token.
+// OUTSIDE the published folder (argv[2]) only so relay-scrub can prove they are gone. Logs no totals, never a token.
 import { writeFileSync } from 'node:fs'
 import { config } from '../src/config.ts'
 import { openDb } from '../src/db.ts'
@@ -29,4 +29,9 @@ const db = openDb(config.databasePath)
 const counts = syncDevices(db, devices)
 db.close()
 writeFileSync(tokenFile, devices.flatMap((d) => (d.token ? [d.token.toLowerCase()] : [])).join('\n') + '\n', { mode: 0o600 })
-console.log(`relay-sync: ${counts.devices} devices (${counts.hourly} opted in to hourly), ${counts.follows} follows, ${counts.unknownFollows} follows for games we do not track`)
+// The job log is public: no totals of devices or follows there (t-081). The end-to-end test asks for them with RELAY_SYNC_TOTALS=1.
+console.log(process.env.RELAY_SYNC_TOTALS === '1'
+  ? `relay-sync: ${counts.devices} devices (${counts.hourly} opted in to hourly), ${counts.follows} follows, ${counts.unknownFollows} follows for games we do not track`
+  : 'relay-sync: loaded')
+// Said without a number: with no alert device at all, every alert this run would go to nobody and still look fine.
+if (!devices.some((d) => d.token)) console.log('::warning::relay-sync: no device with alerts on was loaded')

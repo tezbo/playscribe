@@ -42,6 +42,36 @@ nonisolated struct ComebackBrings: Hashable {
     var note: String? = nil
 }
 
+/// 0.9 idea-content-launches-on-break-page: a big content launch (expansion, DLC, major free update) the feed names, even when the studio
+/// filed it as news and not as patch notes. Words for its label and alert are Ezra's; the field is agreed with Priya (games/<id>.json
+/// `contentLaunches`, absent when none).
+nonisolated struct ComebackLaunchRow: Hashable, Identifiable {
+    var id: String
+    var name: String
+    var line: String
+    var spoken: String
+}
+
+nonisolated struct ContentLaunch: Decodable, Hashable, Identifiable {
+    enum Kind: String, Decodable {
+        case expansion, dlc, freeUpdate = "free-update"
+        /// Ezra: "Expansion", "DLC", "Free update".
+        var label: String { switch self { case .expansion: "Expansion"; case .dlc: "DLC"; case .freeUpdate: "Free update" } }
+    }
+    var id: String
+    var name: String
+    var kind: Kind
+    /// "YYYY-MM-DD", a UTC day.
+    var date: String
+    /// A formatter per call: `ISO8601DateFormatter` is not Sendable, so it cannot be a static in this nonisolated type (Precheck, dae66890).
+    var day: Date? {
+        let f = ISO8601DateFormatter()
+        f.formatOptions = [.withFullDate]
+        f.timeZone = .gmt
+        return f.date(from: date)
+    }
+}
+
 nonisolated struct ComebackSummary: Hashable {
     static let shown = 5
     /// The creator group the feed folds add-on and mod lines into (backend/src/sources/creator-groups.json `title`).
@@ -115,7 +145,7 @@ nonisolated struct ComebackSummary: Hashable {
     nonisolated static let yearOrMoreDays: TimeInterval = 365
 
     /// A finished game gets the page only when an update adds something (Nadia, 15 Dec).
-    var addsSomething: Bool { newCount > 0 }
+    var addsSomething: Bool { newCount > 0 || !launches.isEmpty }
 
     /// The count under the name, with a subject (bug-229, Ezra): "The 10 PS5 updates since your break list 38 fixes." for several updates
     /// ("The 10 updates" when any is assumed, "since you finished" for a finished game), "Patch 2 lists 14 fixes." for one. The kind follows
@@ -157,6 +187,14 @@ nonisolated struct ComebackSummary: Hashable {
     /// The page's reason line under the stage. A bug break whose updates list no fixes says so (Iris), in the singular for one update.
     func reasonLine(_ base: String?, lead: ComebackLead) -> String? {
         guard let base else { return nil }
+        // Remy on #1156: a break whose only news is a content launch has no counted update, so no sentence about fixes, balance changes or
+        // unsorted notes ("These updates list no fixes." would have nothing behind it).
+        guard !updates.isEmpty else { return base }
+        // mf-04: a break for being stuck says plainly when no update lists a balance change, as a bug break does for fixes.
+        if lead == .balance, balanceCount == 0 {
+            if unsortedCount > 0 { return base + " The notes aren’t sorted, so a balance change may be among them." }
+            return base + (updates.count == 1 ? " This update lists no balance changes." : " These updates list no balance changes.")
+        }
         guard lead == .fixes else { return base }
         let n = { (c: Int) in "\(c) \(c == 1 ? "change" : "changes")" }
         if fixedCount == 0 {
@@ -176,7 +214,21 @@ nonisolated struct ComebackSummary: Hashable {
         }
         return base
     }
-    var isEmpty: Bool { updates.isEmpty }
+    /// Content launches since the break, newest first; they lead "New since your break".
+    var launches: [ContentLaunch] = []
+    var isEmpty: Bool { updates.isEmpty && launches.isEmpty }
+
+    /// One row per content launch, newest first (Ezra's words): the name, then "<Kind> 11 Dec 2026"; VoiceOver "Sea of Sorrow, free
+    /// update, 11 December 2026". Nothing about PS5: the feed names the launch, not where the player can get it.
+    var launchRows: [ComebackLaunchRow] {
+        launches.compactMap { l in
+            guard let d = l.day else { return nil }
+            let f = DateFormatter()
+            f.locale = Locale(identifier: "en_GB"); f.timeZone = .gmt; f.dateFormat = "d MMMM yyyy"
+            return ComebackLaunchRow(id: l.id, name: l.name, line: "\(l.kind.label) \(Self.dayMonthYear(d))",
+                                     spoken: "\(l.name), \(l.kind.label.lowercased()), \(f.string(from: d))")
+        }
+    }
 
     /// Updates in the window the page does not count because the game page files them under PC updates (30 days old, never confirmed on PS5).
     private(set) var pcOnlyLeftOut = 0
@@ -188,8 +240,13 @@ nonisolated struct ComebackSummary: Hashable {
                                   : "\(pcOnlyLeftOut) updates seen on PC only aren’t in this count."
     }
 
-    init(releases: [Release], since: Date, finished: Bool = false, now: Date = .now) {
+    init(releases: [Release], since: Date, finished: Bool = false, now: Date = .now, launches: [ContentLaunch] = []) {
         self.since = since
+        // "A year or more" counts the last year here too (bug-214), never every launch the feed holds.
+        let launchesFrom = since == PlayStatus.openEnded ? now.addingTimeInterval(-Self.yearOrMoreDays * 86_400) : since
+        self.launches = launches
+            .filter { l in l.day.map { Self.day($0) >= Self.day(launchesFrom) } ?? false }
+            .sorted { ($0.day ?? .distantPast) > ($1.day ?? .distantPast) }
         self.finished = finished
         self.now = now
         // "A year or more" has no date, but it is not "ever": an update older than a year, or one the game's page files under PC updates, is
@@ -241,6 +298,11 @@ nonisolated struct ComebackSummary: Hashable {
 
     /// "3 PS5 updates since 14 Aug 2026"; one update: "Patch 2 is out on PS5", or "Patch 2 is likely on PS5" when only assumed.
     var stageLine: String {
+        // A break whose only news is a content launch: no update count to give (mf-01).
+        if updates.isEmpty, !launches.isEmpty {
+            let tail = finished ? "since you finished" : "since your break"
+            return launches.count == 1 ? "1 piece of new content \(tail)" : "\(launches.count) pieces of new content \(tail)"
+        }
         if updates.count == 1, let r = updates.first {
             // bug-167: once a likely update is 30 days old, say what we know without PS5.
             if let s = r.staleLikely(now: now) {
