@@ -446,6 +446,7 @@ struct ReleasePage: View {
             // The link row ends the notes (V-3: it names its destination by brand).
             SourceLinks(release: r)
         }
+        .modifier(TourBookPromptWait(releaseID: r.id))
         .id(r.id)
     }
 }
