@@ -9,7 +9,9 @@ struct TourBookPromptWaitTests {
     @MainActor @Observable final class Probe {
         var tipUp = true
         var started = false
+        var ended = false
         var cancelled = false
+        var disappeared = false
     }
 
     /// The shape the wait used to have: a `.task` on a `Group` whose only child is the tip.
@@ -21,7 +23,9 @@ struct TourBookPromptWaitTests {
                     probe.started = true
                     try? await Task.sleep(for: .seconds(30))
                     probe.cancelled = Task.isCancelled
+                    probe.ended = true
                 }
+                .onDisappear { probe.disappeared = true }
         }
     }
 
@@ -39,17 +43,18 @@ struct TourBookPromptWaitTests {
         while !done(), ContinuousClock.now < end { try? await Task.sleep(for: .milliseconds(50)) }
     }
 
-    /// The cause: taking the tip away cancels a wait that hangs on it.
+    /// The cause: taking the tip away cancels a wait that hangs on it. The shape sits in a stack beside other rows, as `ReleasePage` has it:
+    /// there the task should belong to the tip itself. Alone at the root of a window it was not cancelled (CI on 29813563).
     @Test func removingTheTipCancelsATaskThatHangsOnIt() async throws {
         let probe = Probe()
-        let window = try host(OldShape(probe: probe))
+        let window = try host(VStack { Text("Name"); OldShape(probe: probe); Text("Notes") })
         defer { window.isHidden = true }
         await wait { probe.started }
         try #require(probe.started)
         #expect(!probe.cancelled)
         probe.tipUp = false
-        await wait { probe.cancelled }
-        #expect(probe.cancelled)
+        await wait { probe.ended }
+        #expect(probe.cancelled, "ended \(probe.ended), disappeared \(probe.disappeared)")
     }
 
     /// The real page, with the tip and the alerts offer up as the tour opens it.
