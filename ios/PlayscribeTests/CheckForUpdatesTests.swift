@@ -23,6 +23,6 @@ struct CheckForUpdatesTests {
         let root = try String(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("Playscribe/UI/RootView.swift"), encoding: .utf8)
         #expect(root.contains("Text(toast.text).font(PlayscribeFont.subheadline).lineLimit(4)"), "the toast wraps at AX5, never truncates")
-        #expect(root.contains("PlayscribeRole.chipFill, in: RoundedRectangle(cornerRadius: 22"), "wrapped text stays off the curved ends")
+        #expect(root.contains("RoundedRectangle(cornerRadius: 22, style: .continuous).fill(PlayscribeRole.chipFill)"), "wrapped text stays off the curved ends")
     }
 }
