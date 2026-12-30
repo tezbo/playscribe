@@ -526,7 +526,7 @@ struct LibraryShelf: View {
                         .padding(.leading, -(16 + duo.safeArea.leading))
                         .padding(.trailing, -(16 + duo.safeArea.trailing))
                         .padding(.top, -12)   // the page's own 12 pt top padding
-                        .statusBarArt("cover")
+                        .statusBarArt("cover", shades: false)   // the art inside draws the clock's shade, full bleed
                         .id("library-cover")
                 }
                 // Honest-miss state 4: when it last checked, directly under the "Library" title in every pose (Iris, #718). Tabletop's
@@ -2008,12 +2008,14 @@ struct NotificationInviteCard: View {
 
     private var fullBody: some View {
         HStack(alignment: .top, spacing: 12) {
-            if !compact { Image(systemName: "bell.badge").font(PlayscribeFont.title2).foregroundStyle(PlayscribeRole.action) }
+            // bug-276 (Iris): at accessibility sizes the bell goes, as on the hourly-checks card, so the words get the whole width.
+            if !compact && !typeSize.isAccessibilitySize { Image(systemName: "bell.badge").font(PlayscribeFont.title2).foregroundStyle(PlayscribeRole.action) }
             VStack(alignment: .leading, spacing: 8) {
-                // r060-alerts-headline-cap: at most 4 lines at accessibility sizes, whole words then "…" (the label below says it all).
+                // The in-list card scrolls, so its heading takes every line it needs (bug-276; r060's cap of 4 cut it to "…your games…").
+                // The pinned offer keeps 3 lines, which hold the whole heading at its AX3 limit.
                 Group {
                     let headline = denied ? "Alerts are off" : AlertsOfferCopy.headline
-                    if typeSize.isAccessibilitySize { WholeWordText(text: headline, font: PlayscribeFont.headline, lines: compact ? 3 : 4, color: nil) }
+                    if typeSize.isAccessibilitySize { WholeWordText(text: headline, font: PlayscribeFont.headline, lines: compact ? 3 : 12, color: nil) }
                     else { Text(headline).font(PlayscribeFont.headline).fixedSize(horizontal: false, vertical: true) }
                 }
                     // The body is dropped from view at AX sizes, never from VoiceOver (Iris): the heading reads it, and the body
