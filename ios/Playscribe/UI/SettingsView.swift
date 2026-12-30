@@ -481,8 +481,6 @@ private struct DeleteMyDataSection: View {
                 Button("Delete my data", role: .destructive) { run() }
                     .accessibilityLabel("Delete my data, can’t be undone")
                 Button("Cancel", role: .cancel) {}
-            } message: {
-                Text(Self.confirmMessage)
             }
             .alert(Self.failedLine, isPresented: $failed) {
                 Button("Try again") { run() }
@@ -504,9 +502,9 @@ private struct DeleteMyDataSection: View {
     }
 
     // Words: Ezra, 29 Dec (drafts/outside-players/delete-my-data-words-ezra.md), matched to the card's data list.
-    static let footerLine = "Removes your library, play status, break answers, read marks, notes and settings from this device, and your alerts and game list from Playscribe’s alert service."
-    static let confirmTitle = "Delete all your Playscribe data?"
-    static let confirmMessage = "This removes your library, play status, break answers, read marks, notes and settings from this device, and your alerts and game list from Playscribe’s alert service. It can’t be undone.\n\nIt doesn’t remove Safari’s own data from links opened in the app, permissions in Settings, or anything already sent to Playscribe or Apple, such as a mailed crash report or TestFlight feedback."
+    static let footerLine = "Removes your library, play status, break answers, read marks, notes and settings from this device, and your alerts and game list from Playscribe’s alert service.\n\nIt doesn’t remove Safari’s own data from links opened in the app, permissions in Settings, or anything already sent to Playscribe or Apple, such as a mailed crash report or TestFlight feedback."
+    /// The whole confirm is its title: the system draws a message under it in a grey that measures 3.2:1 on glass (Iris, #1159).
+    static let confirmTitle = "Delete all your Playscribe data? This can’t be undone."
     static let failedLine = "Couldn’t reach Playscribe’s alert service, so nothing was deleted. Check your connection and try again."
 }
 
