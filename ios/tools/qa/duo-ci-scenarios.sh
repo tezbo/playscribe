@@ -2140,6 +2140,7 @@ clockset|clockset-*) # Quinn (#1179 bug-270, bug-273, Iris's list): the clock an
   cs lib-domekeeper $L hero-art/200611 - -qaAppearance light
   cs lib-bright1 $L hero-art/135400 - -qaAppearance light
   cs lib-bright2 $L hero-art/381248 - -qaAppearance light
+  cs lib-darkart $L demo - -qaAppearance light
   cs welcome $L first-run - -qaAppearance light
   cs pick $L tour/pick - -qaAppearance light
   cs empty $L first-run/skipped - -qaAppearance light
