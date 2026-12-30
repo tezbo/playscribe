@@ -14,4 +14,13 @@ struct ToastSizeTests {
                 "whole words, wrapping, never shrunk or cut mid-word (bug-218)")
         #expect(s.contains("Button(\"Dismiss\") { model.toastClear() }"), "VoiceOver keeps Dismiss and the action")
     }
+
+    /// bug-236 pass bar (Iris): the art runs unbroken behind the toast. The clearance may not shorten the page.
+    @Test func theClearanceInsetsTheContentAndDoesNotShortenThePage() throws {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Playscribe/UI/RootView.swift")
+        let s = try String(contentsOf: url, encoding: .utf8)
+        #expect(s.contains(".safeAreaPadding(.bottom, pad)"), "the pad insets the scroll content")
+        #expect(!s.contains(".padding(.bottom, pad)"), "a padded scroll view ends above the toast and shows page colour")
+    }
 }

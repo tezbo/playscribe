@@ -658,7 +658,11 @@ private struct MessageClearance: ViewModifier {
         content
             // No `.mask` soft edge: a masked scroll view is no longer the one the navigation bar tracks, and from #246 the Open
             // portrait large "Library" title vanished (354d15c, 9914a80). The soft edge returns once a Mac still shows it safe.
-            .padding(.bottom, pad)
+            // bug-236 (Quinn, Iris): a toast at the largest text is tall, and padding the scroll view shortened the page to
+            // its top, so page colour showed where the art should be, with a block edge. The pad is a bottom safe-area
+            // inset instead: the page keeps its full frame, the art runs behind the toast, and the last row still scrolls
+            // clear above it. The measured frame is the same, so `update()` needs no change.
+            .safeAreaPadding(.bottom, pad)
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0; update() }
             .onChange(of: model.messageFrame) { _, _ in update() }
             .onChange(of: duo) { _, _ in update() }
