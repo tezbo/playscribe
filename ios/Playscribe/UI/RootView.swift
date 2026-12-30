@@ -632,18 +632,24 @@ extension View {
 /// (Book's right page gets none while the pill is on the left). The pad is worked out from measured edges (this view's frame
 /// without the pad, the pill's frame), not from heights and offsets, so it cannot leave a dead band or run under the pill in
 /// any pose (ae0a608, Open portrait).
-private struct MessageClearance: ViewModifier {
+struct MessageClearance: ViewModifier {
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
     @State private var pad: CGFloat = 0
     /// This view's frame in global coordinates. The pad sits inside it, so its bottom edge does not move with the pad.
     @State private var frame: CGRect = .zero
 
+    /// The page never gives up all of its height: a pill at or above its top leaves this much, and floats over it.
+    static let leastPage: CGFloat = 44
+
+    /// The pad that ends a page at `frame` 12 pt above the messages, 0 where they don't overlap it sideways.
+    static func pad(page frame: CGRect, message: CGRect?) -> CGFloat {
+        guard let m = message, frame.minX < m.maxX, frame.maxX > m.minX else { return 0 }
+        return min(max(0, frame.maxY - (m.minY - 12)), max(0, frame.height - leastPage))
+    }
+
     private func update() {
-        var next: CGFloat = 0
-        if let m = model.messageFrame, frame.minX < m.maxX, frame.maxX > m.minX {
-            next = max(0, frame.maxY - (m.minY - 12))
-        }
+        var next = Self.pad(page: frame, message: model.messageFrame)
         // Open portrait: the tab bar floats over the page and gives it no bottom inset, so the last row ended under it
         // (r053-open-portrait-tabbar-covers-last-row). Measured, not assumed: only what still reaches into the band the bar
         // occupies is padded, so a screen the system already insets gets nothing. The band is the one the pill sits above.
@@ -658,13 +664,23 @@ private struct MessageClearance: ViewModifier {
         content
             // No `.mask` soft edge: a masked scroll view is no longer the one the navigation bar tracks, and from #246 the Open
             // portrait large "Library" title vanished (354d15c, 9914a80). The soft edge returns once a Mac still shows it safe.
-            .padding(.bottom, pad)
+            .modifier(BottomRoom(pad: pad))
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0; update() }
             .onChange(of: model.messageFrame) { _, _ in update() }
             .onChange(of: duo) { _, _ in update() }
             // The pad changes the moment the pill shows. It must not ride a running pose animation, or the old arrangement
             // lingers faintly under the new one (Book, ad54f44 stills).
             .transaction(value: pad) { $0.animation = nil }
+    }
+}
+
+/// Bottom padding that is taken from the page's own height and never adds to it. Plain padding taller than the page made the page taller,
+/// which moved the bottom edge the pad is worked out from, which made the pad taller: in Tabletop, with the pill held 8 pt under the
+/// fold, that went round for ever inside one render and froze the app (bug-280).
+struct BottomRoom: ViewModifier {
+    var pad: CGFloat
+    func body(content: Content) -> some View {
+        content.padding(.bottom, pad).frame(minHeight: 0, maxHeight: .infinity, alignment: .top)
     }
 }
 
