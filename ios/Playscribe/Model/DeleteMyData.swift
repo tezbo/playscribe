@@ -47,7 +47,14 @@ struct PhoneDataEraser {
 extension AppModel {
     /// Settings' Delete my data, after its one confirm. Relay first, then the phone, then first run.
     func deleteMyData(eraser: PhoneDataEraser = PhoneDataEraser(), crashReports: CrashReportStore? = .shared) async -> DeleteMyDataResult {
-        guard await PushRegistrar.deleteEverything() else { return .relayNotConfirmed }
+        guard await PushRegistrar.deleteEverything() else {
+            // Whatever changed while the calls were held goes now, a switch turned off included.
+            if storeURL == AppModel.defaultStoreURL, PushRegistrar.appCallsEnabled {
+                if data.keepCurrent != true { PushRegistrar.syncKeepCurrent(false, follows: follows) }
+                tellRelay(token: nil)
+            }
+            return .relayNotConfirmed
+        }
         await eraser.erase(crashReports: crashReports)
         // The keep-current record went with the relay delete above; switch it off first so the reset sends nothing more.
         data.keepCurrent = nil
@@ -65,6 +72,7 @@ extension AppModel {
     func releaseRelayHoldIfNeeded() -> Bool {
         guard data.relayHeldAfterDelete == true, !data.collection.isEmpty else { return false }
         data.relayHeldAfterDelete = nil
+        PushRegistrar.held = false
         return true
     }
 }

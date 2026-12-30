@@ -458,10 +458,6 @@ struct SettingsSignature: View {
     }
 }
 
-#if INTERNAL
-/// r070 check for beta 7 (Nadia, 29 Nov): crashes the app on purpose, after a confirmation, so a tester can see whether Apple
-/// delivers the crash report (a day later, on a later launch) with "Share with App Developers" off. TestFlight and development
-/// builds only (BuildChannel.showsCrashTest); the code is not compiled into a build without INTERNAL.
 /// s-081-delete-my-data: one row, one confirm. The relay goes first; with no answer from it nothing is removed and the row says so,
 /// and it can be tried again. Done closes Settings onto first run. Words: Ezra (drafted from the card's data list).
 private struct DeleteMyDataSection: View {
@@ -510,10 +506,14 @@ private struct DeleteMyDataSection: View {
     // Words: Ezra, 29 Dec (drafts/outside-players/delete-my-data-words-ezra.md), matched to the card's data list.
     static let footerLine = "Removes your library, play status, break answers, read marks, notes and settings from this device, and your alerts and game list from Playscribe’s alert service."
     static let confirmTitle = "Delete all your Playscribe data?"
-    static let confirmMessage = "This removes everything above from this device and from Playscribe’s alert service. It can’t be undone.\n\nIt doesn’t remove Safari’s own data from links opened in the app, permissions in Settings, or anything already sent to Playscribe or Apple, such as a mailed crash report or TestFlight feedback."
+    static let confirmMessage = "This removes your library, play status, break answers, read marks, notes and settings from this device, and your alerts and game list from Playscribe’s alert service. It can’t be undone.\n\nIt doesn’t remove Safari’s own data from links opened in the app, permissions in Settings, or anything already sent to Playscribe or Apple, such as a mailed crash report or TestFlight feedback."
     static let failedLine = "Couldn’t reach Playscribe’s alert service, so nothing was deleted. Check your connection and try again."
 }
 
+#if INTERNAL
+/// r070 check for beta 7 (Nadia, 29 Nov): crashes the app on purpose, after a confirmation, so a tester can see whether Apple
+/// delivers the crash report (a day later, on a later launch) with "Share with App Developers" off. TestFlight and development
+/// builds only (BuildChannel.showsCrashTest); the code is not compiled into a build without INTERNAL.
 private struct CrashTestSection: View {
     @State private var confirming = false
 

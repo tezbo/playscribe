@@ -61,6 +61,7 @@ extension PushRegistrarTests {
         #expect(files(s.folder) == ["feed-cache.json"])
         #expect(s.defaults.string(forKey: "coverMotion") == "animated")
         #expect(s.model.data.relayHeldAfterDelete == nil)
+        #expect(!PushRegistrar.held, "a failed delete lets calls out again")
 
         StubRelay.handler = { _ in (204, Data()) }
         #expect(await s.model.deleteMyData(eraser: s.eraser, crashReports: nil) == .done, "tried again online, it finishes")
@@ -110,5 +111,111 @@ extension PushRegistrarTests {
         #expect(s.model.releaseRelayHoldIfNeeded())
         #expect(s.model.data.relayHeldAfterDelete == nil)
         #expect(!s.model.releaseRelayHoldIfNeeded(), "only once")
+    }
+
+    // MARK: Quinn's hold on #1159: one record per phone, and none left behind by a call already out.
+
+    private var dawnwalker: [PushRegistrar.Follow] { [PushRegistrar.Follow(gameId: "dawnwalker", igdbId: nil, notify: "all")] }
+    private func posts() -> [String] { StubRelay.seen.filter { $0.httpMethod == "POST" }.map { $0.url!.path } }
+    private func deletedKeys() -> [String] { StubRelay.seen.filter { $0.httpMethod == "DELETE" }.compactMap { $0.value(forHTTPHeaderField: "Authorization") } }
+    /// Waits for the stub to have a request of this kind, so the delete starts while it is still unanswered.
+    private func waitUntilOut(_ method: String) async throws {
+        for _ in 0..<200 where !StubRelay.seen.contains(where: { $0.httpMethod == method }) { try await Task.sleep(for: .milliseconds(10)) }
+        try #require(StubRelay.seen.contains(where: { $0.httpMethod == method }), "SETUP: no \(method) went out")
+    }
+
+    @Test("After a delete, alerts and Help keep my games up to date both on: the first game makes one record, never two")
+    func firstGameAfterADeleteMakesOneRecord() async throws {
+        setUp(key: nil)
+        StubRelay.handler = { r in
+            if r.httpMethod == "POST" { usleep(200_000); return (201, Data(#"{"deviceKey":"k-one"}"#.utf8)) }
+            return (200, Data())
+        }
+        let s = scratch()
+        let games = s.model.data.collection
+        try #require(games.count > 1)
+        #expect(await s.model.deleteMyData(eraser: s.eraser, crashReports: nil) == .done)
+        s.model.data.keepCurrent = true
+        await s.model.tellRelay(token: "abc")?.value
+        #expect(StubRelay.seen.isEmpty, "an empty Library sends nothing")
+        s.model.data.collection = [games[0]]
+        let first = s.model.tellRelay(token: "abc")
+        // A second game, saved before the first answer is back.
+        s.model.data.collection = Array(games.prefix(2))
+        let second = s.model.tellRelay(token: "abc")
+        await first?.value; await second?.value
+        #expect(posts() == ["/v1/devices"], "one POST, one record: \(posts())")
+        #expect(PushRegistrar.keys.read() == "k-one")
+        let put = try #require(StubRelay.seen.last(where: { $0.httpMethod == "PUT" }), "the second game reaches the record")
+        let body = try JSONSerialization.jsonObject(with: put.httpBody ?? Data()) as? [String: Any]
+        #expect((body?["follows"] as? [Any])?.count == 2)
+    }
+
+    @Test("A first registration still out when the delete starts: its record is deleted too, and nothing is sent afterwards")
+    func aSlowFirstRegistrationIsDeletedToo() async throws {
+        for route in ["/v1/devices", "/v1/follows"] {
+            setUp(key: nil)
+            StubRelay.handler = { r in
+                if r.httpMethod == "POST" { usleep(400_000); return (201, Data(#"{"deviceKey":"k-late"}"#.utf8)) }
+                return (r.httpMethod == "DELETE" ? 204 : 200, Data())
+            }
+            let s = scratch()
+            let out = route == "/v1/devices" ? PushRegistrar.register(token: "abc", follows: dawnwalker, hourly: true) : PushRegistrar.syncKeepCurrent(true, follows: dawnwalker)
+            try await waitUntilOut("POST")
+            #expect(await s.model.deleteMyData(eraser: s.eraser, crashReports: nil) == .done)
+            await out?.value
+            #expect(posts() == [route])
+            #expect(deletedKeys() == ["Bearer k-late"], "the record the late answer made is deleted")
+            #expect(StubRelay.seen.last?.httpMethod == "DELETE", "nothing follows the delete")
+            #expect(PushRegistrar.keys.read() == nil)
+            // The app becoming active registers again with whatever it has: held, so nothing goes.
+            let sent = StubRelay.seen.count
+            await PushRegistrar.register(token: "abc", follows: dawnwalker)?.value
+            await PushRegistrar.syncKeepCurrent(true, follows: dawnwalker)?.value
+            #expect(StubRelay.seen.count == sent)
+        }
+    }
+
+    @Test("A list update that gets its 401 during the delete does not register the phone again")
+    func a401DuringTheDeleteMakesNoNewRecord() async throws {
+        setUp()
+        StubRelay.handler = { r in
+            if r.httpMethod == "POST" { return (200, Data(#"{"deviceKey":"key-1"}"#.utf8)) }
+            if r.httpMethod == "PUT" { usleep(400_000); return (401, Data()) }
+            return (r.httpMethod == "DELETE" ? 204 : 200, Data())
+        }
+        let s = scratch()
+        await PushRegistrar.register(token: "abc", follows: dawnwalker)?.value
+        let before = posts().count
+        let update = PushRegistrar.syncFollows(dawnwalker)
+        try await waitUntilOut("PUT")
+        #expect(await s.model.deleteMyData(eraser: s.eraser, crashReports: nil) == .done)
+        await update?.value
+        #expect(posts().count == before, "no new record: \(posts())")
+        #expect(PushRegistrar.keys.read() == nil)
+    }
+
+    @Test("Alerts turned on while the relay can’t answer: the keep-current record keeps its key, so it can still be deleted")
+    func anUnansweredTokenKeepsTheRecordsKey() async {
+        setUp(key: nil)
+        StubRelay.handler = { r in
+            if r.httpMethod == "POST" { return (201, Data(#"{"deviceKey":"k-follows"}"#.utf8)) }
+            return (503, Data())
+        }
+        await PushRegistrar.syncKeepCurrent(true, follows: dawnwalker)?.value
+        await PushRegistrar.register(token: "abc", follows: dawnwalker)?.value
+        #expect(PushRegistrar.keys.read() == "k-follows")
+        #expect(posts() == ["/v1/follows"], "no second record: \(posts())")
+    }
+
+    @Test("Alerts and Help keep my games up to date both on: a game added later still reaches the relay")
+    func aPushDeviceWithHourlyChecksSendsItsList() async throws {
+        setUp()
+        let s = scratch()
+        s.model.data.keepCurrent = true
+        await s.model.tellRelay(token: nil)?.value
+        let put = try #require(StubRelay.seen.last)
+        #expect(put.httpMethod == "PUT" && put.url?.path == "/v1/devices/me/follows")
+        #expect(StubRelay.seen.first?.httpMethod == "PATCH", "the hourly flag goes first, on its own")
     }
 }
