@@ -205,6 +205,8 @@ struct PersistedState: Codable {
     var poseTipsSeen: [String]?
     /// s-tour-b-05: the outer cover's notice was accepted once, so the Settings switch never shows it a second time.
     var outerNoticeAccepted: Bool?
+    /// s-081-delete-my-data: set by Delete my data. The relay gets no new record (no token, no list) until the player adds a game.
+    var relayHeldAfterDelete: Bool?
 }
 
 struct Toast: Equatable {
@@ -618,6 +620,8 @@ final class AppModel {
             // bug-072: a cold launch never resumes on a section from an earlier session; an open game shows its newest update.
             data.nav.chapter = .updates
             data.nav.chapters = nil
+            // s-081-delete-my-data: after Delete my data the relay hears nothing until a game is added, across launches too.
+            if storeURL == AppModel.defaultStoreURL { PushRegistrar.held = data.relayHeldAfterDelete == true }
         } else {
             // A real first launch starts empty, on onboarding: demo games never appear in a
             // player's library. QA launches (-qaRoute, other than first-run) still seed the demo set;
@@ -713,10 +717,34 @@ final class AppModel {
             self?.saveNow()
             // Only the app's own model speaks for this device; a model on a scratch store (tests, previews) never does.
             if let self, self.storeURL == AppModel.defaultStoreURL, PushRegistrar.appCallsEnabled {
-                // With the keep-current switch on, the first follow also makes the relay record (ids only).
-                if self.data.keepCurrent == true { PushRegistrar.syncKeepCurrent(true, follows: self.follows) } else { PushRegistrar.syncFollows(self.follows, pushOnly: true) }
+                self.tellRelay(token: NotificationService.shared.deviceToken)
             }
         }
+    }
+
+    /// What a save tells the relay about this phone. Returns the work, for tests.
+    @discardableResult
+    func tellRelay(token: String?) -> Task<Void, Never>? {
+        // The first game after Delete my data: a phone with alerts registers with its list and the hourly choice in one record, and
+        // nothing else is sent beside it (the keep-current call would make a second record, Quinn on #1159).
+        if releaseRelayHoldIfNeeded(), let token {
+            return PushRegistrar.register(token: token, follows: follows, quietHours: data.quietHours, hourly: data.keepCurrent == true)
+        }
+        guard data.keepCurrent == true else { return PushRegistrar.syncFollows(follows, pushOnly: true) }
+        // With the keep-current switch on, the first follow also makes the relay record (ids only). A push device gets only its hourly flag
+        // from that, so its list goes after it (one at a time: the relay rewrites the whole record on each).
+        let first = PushRegistrar.syncKeepCurrent(true, follows: follows)
+        return Task {
+            await first?.value
+            await PushRegistrar.syncFollows(self.follows, pushOnly: true)?.value
+        }
+    }
+
+    /// Delete my data failed: whatever changed while its hold was on goes now, a switch turned off included. The app's own model only.
+    func tellRelayAfterFailedDelete() {
+        guard storeURL == AppModel.defaultStoreURL, PushRegistrar.appCallsEnabled else { return }
+        if data.keepCurrent != true { PushRegistrar.syncKeepCurrent(false, follows: follows) }
+        tellRelay(token: nil)
     }
 
     func saveNow() {
@@ -2944,7 +2972,9 @@ final class AppModel {
     func resetToFirstRun() {
         // The follow-list record is deleted with the reset (its promise: gone at once when you reset the app).
         if data.keepCurrent == true { setKeepCurrent(false) }
+        let held = data.relayHeldAfterDelete
         data = PersistedState(collection: [])
+        data.relayHeldAfterDelete = held   // still nothing on the relay until a game is added
         UserDefaults.standard.set(false, forKey: "didOnboard")
         tourStep = nil
         tourPicking = false
@@ -2967,7 +2997,9 @@ final class AppModel {
         qaFreshCache = nil
         qaFreshGame = nil
         qaReads = []
+        let held = data.relayHeldAfterDelete
         data = PersistedState(collection: fixtures.seedCollection)
+        data.relayHeldAfterDelete = held
         UserDefaults.standard.set(true, forKey: "didOnboard")
         NotificationService.shared.updateBadge(badgeCount)
     }
