@@ -27,7 +27,7 @@ enum OuterNoticeSource: Equatable { case tour, settings }
 extension AppModel {
     /// The tour's last step offers the outer cover only where the system offers the outer display (the Settings row's condition)
     /// and the build has the camera switch. Otherwise the step is skipped silently and the tour ends before it.
-    var offersOuterCoverStep: Bool { OuterCoverAvailability.shared.seen && OuterCoverScope.showsReadingSection }
+    var offersOuterCoverStep: Bool { OuterCoverBuild.enabled && OuterCoverAvailability.shared.seen && OuterCoverScope.showsReadingSection }
 
     var outerNoticeAccepted: Bool { data.outerNoticeAccepted == true }
 
