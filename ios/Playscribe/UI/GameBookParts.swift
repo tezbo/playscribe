@@ -218,6 +218,8 @@ struct PageArtBand: View {
         // bug-273: at accessibility sizes the Closed portrait band is so short it ends between the clock and the Wi-Fi ring, and no one glyph
         // colour reads on both, so there it stops at the rail and the clock stands on the page.
         .ignoresSafeArea(.container, edges: Self.runsUnderRail(pose: duo.pose, landscape: duo.isLandscape, ax: typeSize.isAccessibilitySize) ? .trailing : [])
+        // Stopped there, its edge lines up with the text and cards under it (Iris): the page's own 20 pt inset.
+        .padding(.trailing, duo.pose == .closed && !Self.runsUnderRail(pose: duo.pose, landscape: duo.isLandscape, ax: typeSize.isAccessibilitySize) ? 20 : 0)
         .accessibilityHidden(true)
     }
 }
