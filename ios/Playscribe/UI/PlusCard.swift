@@ -141,8 +141,10 @@ struct PlusCard: View {
     private func compactHeading(lastChance: Bool, claimBy: String) -> some View {
         // The same tokens as the standard card (Iris, #683): ink heading, secondary date. The ember heading measured 1.65:1 on the
         // light card at AX5.
-        (Text(lastChance ? "Last chance" : "This month").foregroundStyle(PlayscribeRole.textPrimary)
-            + Text(", claim by \(DateText.binding(claimBy))").foregroundStyle(PlayscribeRole.textSecondary))
+        let lead = lastChance ? "Last chance" : "This month"
+        return DateText("\(lead), claim by \(claimBy)") { line in
+            Text(lead).foregroundStyle(PlayscribeRole.textPrimary) + Text(line.dropFirst(lead.count)).foregroundStyle(PlayscribeRole.textSecondary)
+        }
             .font(PlayscribeFont.subheadline.weight(.semibold))
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityLabel(lastChance ? "PS Plus, last chance, claim by \(claimBy)" : "PS Plus, this month, claim by \(claimBy)")

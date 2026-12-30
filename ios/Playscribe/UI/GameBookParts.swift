@@ -645,7 +645,7 @@ struct GameBasicsView: View {
         let videos = Self.trailers(game)
         VStack(alignment: .leading, spacing: 14) {
             if let move = fallback?.move?.line {
-                Text(move).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.action)
+                DateText(move).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.action)
             }
             if !genres.isEmpty {
                 // s-08: each genre is a link to the Library filtered to it (status chip on All). Bordered, not filled: only "New update"

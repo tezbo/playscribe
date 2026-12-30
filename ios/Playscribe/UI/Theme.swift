@@ -89,7 +89,7 @@ extension Text {
 extension Date {
     /// Playscribe writes dates day-first ("19 Nov 2026") in every locale, so copy reads the same
     /// everywhere and tests don't depend on the runner's region.
-    private static let dayFirst = Locale(identifier: "en_GB")
+    static let dayFirst = Locale(identifier: "en_GB")
     private static let utc: Calendar = { var c = Calendar(identifier: .gregorian); c.timeZone = .gmt; return c }()
     /// Patch and release dates are facts about the patch, not the reader: the UTC calendar day, whatever the device's zone
     /// (Nadia, 7 Nov 2026; docs/decisions/release-date-timezone.md). The same patch reads the same on every phone, shared card and runner.

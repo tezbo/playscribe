@@ -5,17 +5,19 @@ import SwiftUI
 /// break inside a word. VoiceOver and UI tests read the plain line.
 struct DateText: View {
     var text: String
-    init(_ text: String) { self.text = text }
+    /// Draws the line, for one in two colours. It must keep the words and their order.
+    var styled: (String) -> Text
+    init(_ text: String, styled: @escaping (String) -> Text = { Text($0) }) { self.text = text; self.styled = styled }
 
     var body: some View {
         let dates = Self.dates(in: text)
         if dates.isEmpty {
-            Text(text)
+            styled(text)
         } else {
             // Each child can shrink to nothing, so the ones not shown collapse in place (as WholeWordText's do).
             WholeDates {
-                Text(Self.binding(text)).frame(minWidth: 0, minHeight: 0, alignment: .topLeading).clipped()
-                Text(text).frame(minWidth: 0, minHeight: 0, alignment: .topLeading).clipped()
+                styled(Self.binding(text)).frame(minWidth: 0, minHeight: 0, alignment: .topLeading).clipped()
+                styled(text).frame(minWidth: 0, minHeight: 0, alignment: .topLeading).clipped()
                 ForEach(Array(dates.enumerated()), id: \.offset) { _, d in
                     Text(Self.binding(d)).fixedSize().frame(minWidth: 0, minHeight: 0, alignment: .topLeading).clipped()
                 }
