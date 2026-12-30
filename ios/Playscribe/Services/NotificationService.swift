@@ -488,12 +488,13 @@ nonisolated struct DeviceKeyStore {
     }
 
     private static func writeKeychain(_ value: String?, _ account: String) -> Bool {
-        SecItemDelete(base(account) as CFDictionary)
-        guard let value else { return true }
-        var a = base(account)
-        a[kSecValueData as String] = Data(value.utf8)
-        a[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
-        return SecItemAdd(a as CFDictionary, nil) == errSecSuccess
+        guard let value else { SecItemDelete(base(account) as CFDictionary); return true }
+        let new: [String: Any] = [kSecValueData as String: Data(value.utf8),
+                                  kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly]
+        // In place, never delete then add: an add that failed would lose the only key to a record (bug-281).
+        let updated = SecItemUpdate(base(account) as CFDictionary, new as CFDictionary)
+        guard updated == errSecItemNotFound else { return updated == errSecSuccess }
+        return SecItemAdd(base(account).merging(new) { _, n in n } as CFDictionary, nil) == errSecSuccess
     }
 
     /// A store that lives and dies with the process, for tests.
@@ -572,7 +573,8 @@ enum PushRegistrar {
     /// The sign-up was answered with a key (the relay's word is final, even when it isn't the one sent). The sign-up key goes only once
     /// that one is saved.
     private static func signedUp(_ key: String) {
-        guard keys.write(key) else { return }
+        // Each launch is answered with the key this phone already has: nothing to write then.
+        guard keys.read() == key || keys.write(key) else { return }
         signUpKeys.write(nil)
         UserDefaults.standard.removeObject(forKey: signUpHasAlertsKey)
     }
@@ -721,6 +723,7 @@ enum PushRegistrar {
 
     /// POST /v1/follows: ids only, under the key this phone made. True when the relay answered 2xx with a key, which is then stored.
     private static func registerFollowsOnly(_ body: Data) async -> Bool {
+        await pendingDelete?.value
         guard let url = relayURL?.appending(path: "v1/follows"), let signUp = signUpKey(alerts: false) else { return false }
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
@@ -785,7 +788,7 @@ enum PushRegistrar {
 
     /// Forgets what the client remembers between calls (tests start each case clean).
     static func resetForTests() { registration = nil; lastQuiet = nil; lastFollows = nil; lastTeam = nil; lastHourly = nil; keepCurrentFollows = nil
-        pendingFollowsOnly = nil; pendingStaleDelete = nil; pendingRegister = nil; followsWhileRegistering = nil; held = false
+        pendingFollowsOnly = nil; pendingStaleDelete = nil; pendingDelete = nil; pendingRegister = nil; followsWhileRegistering = nil; held = false
         UserDefaults.standard.removeObject(forKey: recordKindKey); UserDefaults.standard.removeObject(forKey: lastSentKey)
         UserDefaults.standard.removeObject(forKey: signUpHasAlertsKey)
         #if DEBUG
@@ -907,6 +910,7 @@ enum PushRegistrar {
 
     /// POST /v1/devices. True when the relay answered 2xx with a key, which is then stored.
     private static func registerNow(token: String, follows: [Follow]) async -> Bool {
+        await pendingDelete?.value
         guard let url = relayURL?.appending(path: "v1/devices") else { return false }
         registration = Registration(token: token, follows: follows)
         guard let signUp = signUpKey(alerts: true) else { return false }
@@ -1056,13 +1060,15 @@ enum PushRegistrar {
                 if keys.read() == key { recordIsFollowsOnly = true; registration = nil; lastFollows = nil; lastQuiet = nil }
             }
         }
-        return Task {
+        let before = pendingDelete
+        let task = Task {
+            await before?.value
             var request = URLRequest(url: url)
             request.httpMethod = "DELETE"
             request.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization")
             guard let (_, http) = await send(request) else { return }
             if (200..<300).contains(http.statusCode) || http.statusCode == 401 {
-                // Only if the key is still the one just deleted (a new registration may have stored another meanwhile).
+                // Only if the key is still the one just deleted.
                 if keys.read() == key {
                     keys.write(nil); registration = nil; lastFollows = nil; lastQuiet = nil; lastHourly = nil
                     recordIsFollowsOnly = false
@@ -1070,7 +1076,12 @@ enum PushRegistrar {
                 }
             }
         }
+        pendingDelete = task
+        return task
     }
+    /// The last delete of this phone's own record. A sign-up waits for its answer: sent with the same key while the delete is out, it
+    /// would make the record again, and that answer would then drop the only key to it.
+    nonisolated(unsafe) private static var pendingDelete: Task<Void, Never>?
 
     /// The last follows list sent, so an unchanged list costs no request (the relay's free plan allows 1,000 writes a day).
     nonisolated(unsafe) private static var lastFollows: String?

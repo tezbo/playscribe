@@ -18,6 +18,8 @@ nonisolated final class StubRelay: URLProtocol, @unchecked Sendable {
 
     override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    /// Seconds the answer takes to reach the phone, after the relay has done its part.
+    nonisolated(unsafe) static var answerDelay: (@Sendable (URLRequest) -> Double)?
     override func startLoading() {
         var r = request
         // The body of a streamed request arrives as a stream; keep it readable for the assertions.
@@ -31,6 +33,11 @@ nonisolated final class StubRelay: URLProtocol, @unchecked Sendable {
         let (code, data) = Self.handler?(r) ?? (200, Data())
         // 0: the relay did its part but the answer never arrived.
         guard code != 0 else { client?.urlProtocol(self, didFailWithError: URLError(.networkConnectionLost)); return }
+        let wait = Self.answerDelay?(r) ?? 0
+        guard wait > 0 else { answer(code, data); return }
+        DispatchQueue.global().asyncAfter(deadline: .now() + wait) { self.answer(code, data) }
+    }
+    private func answer(_ code: Int, _ data: Data) {
         let resp = HTTPURLResponse(url: request.url!, statusCode: code, httpVersion: nil, headerFields: nil)!
         client?.urlProtocol(self, didReceive: resp, cacheStoragePolicy: .notAllowed)
         client?.urlProtocol(self, didLoad: data)
@@ -52,6 +59,7 @@ nonisolated final class StubRelay: URLProtocol, @unchecked Sendable {
         PushRegistrar.signUpKeys = .memory()
         StubRelay.seen = []
         StubRelay.handler = nil
+        StubRelay.answerDelay = nil
         PushRegistrar.appCallsEnabled = false
         PushRegistrar.resetForTests()
     }

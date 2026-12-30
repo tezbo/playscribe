@@ -177,6 +177,33 @@ extension PushRegistrarTests {
         #expect(relay.records.count == 1)
     }
 
+    @Test("The switch off and on again before the delete is answered: the new record is one the phone holds the key to")
+    func aSignUpWaitsForADeleteThatIsOut() async throws {
+        let relay = start()
+        await PushRegistrar.syncKeepCurrent(true, follows: list)?.value
+        let key = PushRegistrar.keys.read()
+        StubRelay.answerDelay = { $0.httpMethod == "DELETE" ? 0.5 : 0 }
+        let off = PushRegistrar.syncKeepCurrent(false, follows: list)
+        for _ in 0..<200 where !relay.records.isEmpty { try await Task.sleep(for: .milliseconds(5)) }
+        #expect(relay.records.isEmpty, "the relay has deleted the record, its answer is still on the way")
+        let more = list + [PushRegistrar.Follow(gameId: "kcd2", igdbId: nil, notify: "all")]
+        await PushRegistrar.syncKeepCurrent(true, follows: more)?.value
+        await off?.value
+        #expect(relay.records.count == 1)
+        #expect(PushRegistrar.keys.read() != nil && relay.records.keys.first == PushRegistrar.keys.read())
+        #expect(PushRegistrar.keys.read() != key)
+    }
+
+    @Test("A launch that is answered with the key this phone has writes nothing to the Keychain")
+    func anUnchangedKeyIsNotWrittenAgain() async {
+        _ = start()
+        await PushRegistrar.register(token: "abc", follows: list)?.value
+        let key = PushRegistrar.keys.read()
+        PushRegistrar.keys = DeviceKeyStore(read: { key }, store: { _ in Issue.record("wrote an unchanged key"); return true })
+        await PushRegistrar.register(token: "abc", follows: list)?.value
+        #expect(posts.count == 2 && key != nil)
+    }
+
     @Test("After a delete that worked, the next sign-up has a new key")
     func aNewKeyAfterADelete() async {
         let relay = start()
