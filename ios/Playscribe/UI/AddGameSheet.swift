@@ -570,12 +570,12 @@ struct AddGameSheet: View {
 
     // MARK: Book at AX sizes: both pages (imp-book-add-sheet-ax-width)
 
-    /// The container is the whole inner display. The right page is the sheet as it always was (24 pt clear of the division band, 16 pt
+    /// The container is the whole inner display. The right page is the sheet as it always was (`DuoContext.hingeGap` clear of the division band, 16 pt
     /// from the trailing rail); the left page mirrors it clear of the band on the other side. Nothing crosses the band.
     private var bookAXLayout: some View {
         let d = duo.division ?? .zero
-        let rightW = max(0, duo.size.width - 16 - (d.maxX + 16))
-        let leftW = max(0, d.minX - 24 - 16)
+        let rightW = max(0, duo.size.width - 16 - (d.maxX + DuoContext.hingeGap))
+        let leftW = max(0, d.minX - DuoContext.hingeGap - 16)
         return ZStack {
             if twoPage { PlayscribeRole.bg.ignoresSafeArea() }
             HStack(spacing: 0) {
@@ -925,7 +925,7 @@ struct OnboardingView: View {
     /// Content width of the left page in Book (clear of the fold), nil in other poses.
     private var pageWidth: CGFloat? {
         guard duo.pose == .book, let fold = duo.division else { return nil }
-        return max(0, fold.minX - 24 - 32)
+        return max(0, fold.minX - DuoContext.hingeGap - 16)
     }
 
     /// The page scrolls to its foot when a toast shows: the inset alone only shrinks the viewport, so a page that fits would leave the
@@ -966,7 +966,7 @@ struct OnboardingView: View {
                         // VoiceOver reads the headline first, then the cover strip and actions (r054-first-run-voiceover-order).
                         OnboardingStage().frame(height: (duo.pose == .closed ? 220 : 280) + (typeSize.isAccessibilitySize ? 120 : 0))   // four AX headline lines fit
                             .accessibilitySortPriority(2)
-                        OnboardingActions(pageWidth: pageWidth, bookLeft: pageWidth != nil).padding(.horizontal, 16)
+                        OnboardingActions(pageWidth: pageWidth, bookLeft: pageWidth != nil).padding(.leading, 16).padding(.trailing, pageWidth == nil ? 16 : 0)
                             .accessibilitySortPriority(1)
                     }
                     .padding(.bottom, 24)
@@ -978,15 +978,15 @@ struct OnboardingView: View {
                 .safeAreaInset(edge: .bottom, spacing: 0) { toastRoom }
                 .onChange(of: model.toast != nil) { _, now in toastShown(now) }
                 // Book: one page wide, so nothing crosses the fold (0.2.0 gate, first-run Library).
-                .frame(width: pageWidth.map { $0 + 32 })
+                .frame(width: pageWidth.map { $0 + 16 })
                 if let fold = duo.division, duo.pose == .book {
                     // The right page is never blank (Iris, book-first-run): Popular on PS5 as a grid,
-                    // 24 pt clear of the hinge.
-                    let start = fold.maxX + 24
+                    // clear of the hinge by the page gap.
+                    let start = fold.maxX + DuoContext.hingeGap
                     let width = max(0, duo.size.width - railWidth - start - 16)
                     OnboardingRightPage(width: width)
                         .frame(width: width)
-                        .padding(.leading, max(0, start - (fold.minX - 24 - 32 + 32)))
+                        .padding(.leading, max(0, start - (fold.minX - DuoContext.hingeGap)))
                     Spacer(minLength: 0)
                 } else {
                     Spacer(minLength: 0)

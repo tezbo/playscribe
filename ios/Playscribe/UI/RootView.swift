@@ -54,19 +54,20 @@ struct BookPagePanel: View {
     }
 }
 
-/// Open (landscape) and Book: the Add sheet is a panel on the right page, one page's column wide less 24 pt clear of
+/// Open (landscape) and Book: the Add sheet is a panel on the right page, one page's column wide, clear of
 /// the hinge, never a system sheet that runs across it. The left page is dimmed and takes no touches.
 struct RightPagePanel: View {
     @Environment(AppModel.self) private var model
     var duo: DuoContext
 
     /// The container the pose is read from (`duo.size`) stops at the trailing rail; the window runs on 84 pt or so past it.
-    /// Both edges below are in container coordinates. Leading edge: 24 pt right of the division in Book; in Open, which has
-    /// none, 24 pt right of the hinge, the centre of the whole window (container plus rail), not of the container.
+    /// Both edges below are in container coordinates. Leading edge: `hingeGap` right of the division in Book. Open has
+    /// none, so it is 24 pt right of the centre of the whole window (container plus rail), not of the container: half the 40 pt band plus
+    /// the same 4 pt gap, so the panel opens at the same place in both.
     /// Trailing edge: 16 pt clear of the rail. Container-based throughout, no device checks (Iris, #306).
     private var trailingInset: CGFloat { duo.safeArea.trailing + 16 }
     private var leadingEdge: CGFloat {
-        if let d = duo.division { return d.maxX + 24 }
+        if let d = duo.division { return d.maxX + DuoContext.hingeGap }
         return (duo.size.width + duo.safeArea.leading + duo.safeArea.trailing) / 2 + 24
     }
     private var panelWidth: CGFloat { duo.size.width - 16 - leadingEdge }
@@ -751,7 +752,7 @@ struct LowerMessages: View {
 
     private var currentLift: CGFloat {
         let trailing = duo.pose == .tabletop ? TabletopRail.width : 0
-        let right = duo.pose == .book ? min(area.maxX, area.minX + max(0, (duo.division?.minX ?? 0) - 8)) : area.maxX - trailing - 16
+        let right = duo.pose == .book ? min(area.maxX, area.minX + max(0, (duo.division?.minX ?? 0) - DuoContext.hingeGap)) : area.maxX - trailing - 16
         let column = (area.minX + 16)...max(area.minX + 16, right)
         // On a game page the Library, and any offer pinned to it, is under the page: the offer appears there as the "Added" toast goes,
         // and the toast must not rise above a card nobody can see (bug-284).
@@ -823,9 +824,9 @@ struct LowerMessages: View {
         // Tabletop: 12 pt above the bottom, left of the rail (0.5.1 spec 2).
         .padding(.bottom, Self.bottomPadding(duo) + currentLift)
         .padding(.trailing, duo.pose == .tabletop ? TabletopRail.width : 0)
-        .padding(.horizontal, 16)
+        .padding(.leading, 16).padding(.trailing, duo.pose == .book ? 0 : 16)
         // Book: the pill and toasts stay on the left page; they never straddle the fold.
-        .frame(maxWidth: duo.pose == .book ? max(0, (duo.division?.minX ?? 0) - 8) : .infinity)
+        .frame(maxWidth: duo.pose == .book ? max(0, (duo.division?.minX ?? 0) - DuoContext.hingeGap) : .infinity)
         .modifier(MessageLayer())
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
             area = frame

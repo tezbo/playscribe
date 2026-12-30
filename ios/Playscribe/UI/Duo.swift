@@ -104,17 +104,18 @@ struct DuoContext: Equatable {
         return max(0, bottom - (d.minY - gap))
     }
 
-    /// Book: how far a page's text and controls stay clear of the division band: the 24 pt keep-out used everywhere else, plus 1 pt
-    /// because the band starts at a half point (455.5 on the Duo) and a pane's frame is reported rounded up (456), so 24 from the
-    /// pane edge read as 432 against a limit of 431 (Mac frame dump on 12f0b47).
-    static let hingeGap: CGFloat = 25
+    /// How far everything on a page (text, cards, fields, buttons, header art) stays clear of a vertical fold band: 4 pt a side, so the
+    /// two pages are 48 pt apart (Terry, 30 Dec: "close it by about 50%"; it was 25 a side, 90 in all). The band itself is reserved in
+    /// Book and nothing may sit in it. 4 is the smallest whole value that stays clear: the band starts at a half point (455.5 on the
+    /// Duo) and a pane's frame is reported rounded up (456). The one value for every two-page screen, in Book and in Open.
+    static let hingeGap: CGFloat = 4
 
-    /// The inset for the edge of a page that faces the hinge in Book: the page's own inset, or the keep-out if that is more.
-    /// The two panes meet the band exactly (the left one ends where it starts, the right one starts where it ends), so the
-    /// band's width is not part of the inset. Every other pose, and the edges that face the screen, keep `base`.
+    /// The inset for one edge of a page in Book: `hingeGap` for the edge that faces the hinge, in place of the page's own margin, and
+    /// `base` for the edge that faces the screen. The two panes meet the band exactly (the left one ends where it starts, the right
+    /// one starts where it ends), so the band's width is not part of the inset. Every other pose keeps `base`.
     func hingeInset(_ base: CGFloat, facingHinge: Bool) -> CGFloat {
         guard pose == .book, division != nil, facingHinge else { return base }
-        return max(base, Self.hingeGap)
+        return Self.hingeGap
     }
 }
 

@@ -128,8 +128,8 @@ struct OuterCoverNoticePanel: View {
     var duo: DuoContext
 
     private var trailingInset: CGFloat { duo.safeArea.trailing + 16 }
-    /// Book: 24 pt right of the division, the right page only. Open: centred, or the trailing pane if a division is active.
-    private var pageLeading: CGFloat? { duo.division.map { $0.maxX + 24 } }
+    /// Book: the page gap right of the division, the right page only. Open: centred, or the trailing pane if a division is active.
+    private var pageLeading: CGFloat? { duo.division.map { $0.maxX + DuoContext.hingeGap } }
 
     var body: some View {
         if model.outerNotice != nil {

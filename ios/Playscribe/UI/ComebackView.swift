@@ -48,9 +48,9 @@ struct ComebackView: View {
                 // bug-173 (Iris): the left page carries the case to return (stage, what it brings, what changed), so it is never half
                 // empty; the right page the gallery, the world and the actions, its primary action pinned in view at std.
                 SplitArrangement {
-                    scroll { stage; launchSection; leadGroup; brings; changed }
+                    scroll(hinge: .trailing) { stage; launchSection; leadGroup; brings; changed }
                 } secondary: {
-                    scroll { gallery; world; if pins { secondaryActions } else { actions } }
+                    scroll(hinge: .leading) { gallery; world; if pins { secondaryActions } else { actions } }
                         .safeAreaInset(edge: .bottom, spacing: 0) { if pins { pinnedActions } }
                 }
             } else {
@@ -102,10 +102,12 @@ struct ComebackView: View {
     /// The page sits on the game's own page, so Back returns there.
     private var backLabel: String { "Back to \(model.game(gameID)?.name ?? "game")" }
 
-    private func scroll<C: View>(@ViewBuilder _ c: () -> C) -> some View {
+    /// `hinge`: the edge that faces the fold in Book, which keeps the page gap instead of the 20 pt margin.
+    private func scroll<C: View>(hinge: HorizontalEdge? = nil, @ViewBuilder _ c: () -> C) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) { c() }
-                .padding(.horizontal, 20)
+                .padding(.leading, duo.hingeInset(20, facingHinge: hinge == .leading))
+                .padding(.trailing, duo.hingeInset(20, facingHinge: hinge == .trailing))
                 .padding(.bottom, 16)
                 .frame(maxWidth: GamePageColumn.readingWidth + 40, alignment: .leading)
                 .frame(maxWidth: .infinity)
@@ -406,7 +408,8 @@ struct ComebackView: View {
     /// the scroll, as at AX sizes.
     private var pinnedActions: some View {
         decisionButtons
-            .padding(.horizontal, 20)
+            // Book: this bar is on the right page, so its leading edge faces the fold.
+            .padding(.leading, duo.hingeInset(20, facingHinge: true)).padding(.trailing, 20)
             .padding(.vertical, 8)
             .frame(maxWidth: GamePageColumn.readingWidth + 40)
             .frame(maxWidth: .infinity)

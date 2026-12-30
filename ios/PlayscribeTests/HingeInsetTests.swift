@@ -3,8 +3,8 @@ import Testing
 import SwiftUI
 @testable import Playscribe
 
-/// Book: no text or control within 24 pt of the division band (CLAUDE.md, r054-book-gamepage-hinge-inset).
-/// Frame dump on c70ca4d: the left page's rows ended 15 pt short of the band and the right page's text began 20 pt past it.
+/// The gap between the two pages is 48 pt (Terry, 30 Dec: "close it by about 50%"; it was 90): the 40 pt band plus 4 pt a side
+/// (s-082-halve-gap-between-the-two-pages, G-4, R-7).
 struct HingeInsetTests {
     private func ctx(_ pose: String) -> DuoContext {
         let size = CGSize(width: 951, height: 670)
@@ -12,15 +12,14 @@ struct HingeInsetTests {
         return DuoReader<EmptyView>.context(size: size, compact: false, division: fold, occlusions: [])
     }
 
-    @Test("Book: the edge facing the hinge keeps 25 pt (24 plus 1 for the half-point band), the edge facing the screen keeps its own inset")
+    @Test("Book: the edge facing the hinge keeps 4 pt whatever the page's own inset, the edge facing the screen keeps its own")
     func bookFacingHinge() {
         let book = ctx("book")
         #expect(book.pose == .book)
-        #expect(book.hingeInset(16, facingHinge: true) == 25)
-        #expect(book.hingeInset(20, facingHinge: true) == 25)
-        #expect(book.hingeInset(16, facingHinge: false) == 16)
-        // A page that already insets more than 24 pt keeps it.
-        #expect(book.hingeInset(32, facingHinge: true) == 32)
+        for base: CGFloat in [0, 16, 20, 32] {
+            #expect(book.hingeInset(base, facingHinge: true) == 4)
+            #expect(book.hingeInset(base, facingHinge: false) == base)
+        }
     }
 
     @Test("Every other pose keeps the page's own inset")
@@ -30,12 +29,28 @@ struct HingeInsetTests {
         #expect(flat.hingeInset(20, facingHinge: true) == 20)
     }
 
-    @Test("Left page ends 24 pt clear of the band, right page starts 24 pt past it")
-    func clearOfBand() throws {
+    @Test("The pages are 48 pt apart and both stay clear of the band")
+    func pagesAre48Apart() throws {
         let book = ctx("book")
         let band = try #require(book.division)
         // The panes meet the band exactly; the page's own padding sits inside them.
-        #expect(band.minX - book.hingeInset(16, facingHinge: true) <= band.minX - 24)
-        #expect(band.maxX + book.hingeInset(20, facingHinge: true) >= band.maxX + 24)
+        let left = band.minX - book.hingeInset(16, facingHinge: true), right = band.maxX + book.hingeInset(20, facingHinge: true)
+        #expect(left == 451.5)
+        #expect(right == 499.5)
+        #expect(left < band.minX && right > band.maxX)
+    }
+
+    @Test("Open's right-page panel starts where Book's does, measured from the window's centre")
+    func openPanelStartsWhereBooksDoes() throws {
+        let band = try #require(ctx("book").division)
+        #expect(951 / 2 + 24 == band.maxX + DuoContext.hingeGap)
+    }
+
+    @Test("Iris's stop rule: the wider pages fit the same number of Library tiles in a row")
+    func sameTilesInARow() {
+        // Left and right page widths between their margins, before (25 or 24 a side) and now, with no rail inset.
+        for (before, now) in [(415.5, 435.5), (331.5, 351.5)] as [(CGFloat, CGFloat)] {
+            #expect(LibraryShelf.pageFit(width: now).count == LibraryShelf.pageFit(width: before).count)
+        }
     }
 }

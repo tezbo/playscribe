@@ -908,7 +908,12 @@ struct ContentsView: View {
                 // (Card C: the sections never scroll away). Tabletop pins the bar above this scroll instead.
                 LazyVStack(alignment: .leading, spacing: 14, pinnedViews: duo.pose == .book ? .sectionHeaders : []) {
                     // Book: the left page opens with the game's art, as the one-column page does.
-                    if duo.pose == .book { PageArtBand(gameID: gameID) }
+                    // It ends on the same line as the text under it (Iris, hinge-gap spec 3).
+                    if duo.pose == .book {
+                        PageArtBand(gameID: gameID)
+                            .padding(.leading, duo.hingeInset(0, facingHinge: pageOnLeft))
+                            .padding(.trailing, duo.hingeInset(0, facingHinge: !pageOnLeft))
+                    }
                     if duo.pose == .tabletop, model.section(gameID) == .updates {
                         TabletopUpdateState(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing)
                     }
@@ -926,7 +931,7 @@ struct ContentsView: View {
                     if duo.pose == .tabletop { CompanionWorldRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
                     if duo.pose == .tabletop { CompanionLinkRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
                     if duo.pose == .tabletop { CompanionSourcesRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
-                    // Book: the edge that faces the hinge keeps 24 pt clear of the division band (r054-book-gamepage-hinge-inset).
+                    // Book: the edge that faces the hinge keeps `hingeGap` clear of the division band (r054-book-gamepage-hinge-inset).
                     ContentsHead(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing)
                         .background(alignment: .bottom) {
                             Color.clear.frame(height: 0)
