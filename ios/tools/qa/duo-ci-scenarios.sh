@@ -2098,6 +2098,26 @@ shelfqa|shelfqa-*) # Quinn (s-081 Shelf trial, points 2, 4, 6): run on the Shelf
     sqat "$step done"; ffmpeg -loglevel error -y -i $f -vf "mpdecimate,scale=233:-1,tile=8x3" -frames:v 1 "$OUT/$SHA-shelfqa-reduce-$step-frames-shot.png" || echo "shelfqa reduce $step: no frames"
   done; sqtrace reduce
   xcrun simctl spawn "$UDID" defaults write com.apple.Accessibility ReduceMotionEnabled -bool false ;;
+deldata|deldata-*) # Quinn (#1159 s-081-delete-my-data): the Settings row, the confirm and the failure alert (-qaDeleteFails YES), Closed and Book, std and AX5; then a real delete in Closed std (no key on a simulator, so nothing is sent): first run with the done line, what is left on disk, and a relaunch.
+  vs="std-closed ax5-closed std-book ax5-book done"; case "$s" in deldata-*) vs="${s#deldata-}";; esac
+  ddbtn() { sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | grep -oE '\(-?[0-9.]+,-?[0-9.]+ [0-9.]+x[0-9.]+\)' | "${2:-tail}" -1 | tr '()x,' '    ' | awk '{printf "%d %d %d %d", $1+$3/2, $2+$4/2, $2, $2+$4}'; }
+  ddlist() { sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading|StaticText|Alert|Sheet' | grep -vE 'qa-|probe|fold-cross' | cut -c1-190 | head -${2:-25} | sed "s/^/deldata $v $1: /"; }
+  for v in $vs; do
+    sz=UICTContentSizeCategoryL; case "$v" in ax5*) sz=$AX5;; esac; fl="-qaDeleteFails YES"; rt="settings"; [ "$v" = done ] && fl=""
+    launch -qaRoute $rt $fl -UIPreferredContentSizeCategoryName $sz; sleep 4
+    lo=60; hi=600; sx=20; case "$v" in *book) fold 120 landscape-left || { echo "deldata $v: FOLD FAILED"; continue; }; sleep 8; hi=590 ;; esac
+    ok=no; for k in $(seq 0 60); do read -r x y a b <<<"$(ddbtn '#deleteMyData ')"; [ -n "${a:-}" ] && [ "$a" -ge $lo ] && [ "$b" -le $hi ] && { ok=yes; break; }
+      if [ -n "${a:-}" ] && [ "$a" -lt $lo ]; then sim-use swipe --from $sx,300 --to $sx,380 --duration 0.6 --device "$UDID" >/dev/null 2>&1; else sim-use swipe --from $sx,520 --to $sx,360 --duration 0.5 --device "$UDID" >/dev/null 2>&1; fi; sleep 1; done
+    echo "deldata $v: row whole: $ok after $k swipes, tap at ${x:-?},${y:-?}"; sleep 2; snap deldata "$v-1-row"; ddlist row 40 | grep -iE 'delete|remove|version'; [ $ok = yes ] || continue
+    sim-use tap -x $x -y $y --device "$UDID" >/dev/null 2>&1; sleep 3; snap deldata "$v-2-confirm"; ddlist confirm
+    read -r cx cy a b <<<"$(ddbtn "Button +\"Delete my data, can" tail)"; echo "deldata $v: confirm button at ${cx:-NONE},${cy:-}"; [ -n "${cx:-}" ] || continue
+    sim-use tap -x $cx -y $cy --device "$UDID" >/dev/null 2>&1; sleep 4; snap deldata "$v-3-after"; ddlist after
+    if [ "$v" = done ]; then
+      c=$(xcrun simctl get_app_container "$UDID" $B data); echo "deldata files left: $(cd "$c" && find Documents "Library/Application Support" Library/Caches tmp -type f 2>/dev/null | head -40 | tr '\n' ';')"
+      echo "deldata state: $(python3 -c "import json,sys;d=json.load(open(sys.argv[1]));print({k:(len(v) if isinstance(v,(list,dict)) else v) for k,v in d.items()})" "$c/Library/Application Support/playscribe-state.json" 2>&1 | cut -c1-600)"
+      xcrun simctl terminate "$UDID" $B; sleep 2; xcrun simctl launch "$UDID" $B >/dev/null; sleep 10; snap deldata done-4-relaunch; ddlist relaunch
+    else read -r cx cy a b <<<"$(ddbtn 'Button +"Close"' tail)"; [ -n "${cx:-}" ] && sim-use tap -x $cx -y $cy --device "$UDID" >/dev/null 2>&1; sleep 2; ddlist after-close 40 | grep -iE 'delete my data|couldn'; fi
+  done ;;
 offerview|offerview-*) # Quinn (#1162 bug-264): demo Library, scroll in small steps until BOTH alerts-offer buttons are whole on screen, then a still. offerview-<std|ax5>-<closed|landscape|book|tabletop|openl>; default all ten.
   vs="ax5-book ax5-closed ax5-landscape ax5-tabletop ax5-openl std-book std-closed std-landscape std-tabletop std-openl"; case "$s" in offerview-*) vs="${s#offerview-}";; esac
   for v in $vs; do
