@@ -757,6 +757,15 @@ export const mentionsXbox = (text: string) => XBOX.test(text)
 // Hosts that are never a studio's PS5 update page: Steam itself, stores, video and social sites, image CDNs.
 const NOT_A_PS5_PAGE = /(^|\.)(steampowered\.com|steamcommunity\.com|steamstatic\.com|akamaihd\.net|store\.playstation\.com|youtube\.com|youtu\.be|twitter\.com|x\.com|discord\.gg|discord\.com|reddit\.com|facebook\.com|instagram\.com|tiktok\.com|twitch\.tv|bsky\.app)$/i
 
+/** A picture or video file, not a page a reader can open for the notes (bug-268). An image service may add its sizes after "/:/". */
+export const isPictureUrl = (url: string): boolean => {
+  try {
+    return /\.(?:png|jpe?g|gif|webp|avif|svg|bmp|mp4|webm|mov)(?=$|\/:)/i.test(new URL(url).pathname)
+  } catch {
+    return false
+  }
+}
+
 /** The first link in a post to a studio page about this update on PS5 or consoles, judged by its address or link text. */
 export const ps5PageOf = (body: string): string | null => {
   const links: { url: string; text: string }[] = []
@@ -771,7 +780,7 @@ export const ps5PageOf = (body: string): string | null => {
     } catch {
       continue
     }
-    if (NOT_A_PS5_PAGE.test(host)) continue
+    if (NOT_A_PS5_PAGE.test(host) || isPictureUrl(url)) continue
     if (/ps5|playstation|console/i.test(`${url} ${text.replace(/<[^>]+>/g, ' ')}`)) return url
   }
   return null
