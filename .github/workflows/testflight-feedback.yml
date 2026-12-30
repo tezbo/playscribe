@@ -1,8 +1,8 @@
 name: TestFlight feedback
 
 # Turns TestFlight beta feedback (screenshots and crashes) into labelled GitHub issues. Free: a script on a
-# Linux runner with the existing App Store Connect key. Public repo: issues carry no tester email (see
-# ios/tools/asc_feedback.py). Runs every 5 minutes and stays quiet when nothing is new. Missing secrets and network
+# Linux runner with the existing App Store Connect key. Public repo: an issue says only the kind, the build and the
+# item's id. A teammate reads the rest encrypted (docs/testflight-feedback.md). Runs every 5 minutes and stays quiet when nothing is new. Missing secrets and network
 # errors are warnings. The run goes red only when App Store Connect refuses the key (401 or 403), so a dead key shows.
 
 on:
@@ -12,6 +12,9 @@ on:
     inputs:
       dry_run: {description: "Count new items without creating issues", type: boolean, default: true}
       min_build: {description: "Oldest build number to include", default: "8"}
+      feedback_id: {description: "Fetch this feedback item, encrypted (docs/testflight-feedback.md)", default: ""}
+      feedback_kind: {description: "Kind of feedback_id: screenshot or crash", type: choice, options: [screenshot, crash], default: screenshot}
+      feedback_pubkey: {description: "Requester's RSA public key (PEM) for the feedback item", default: ""}
       crash_id: {description: "Fetch this crash submission's log, encrypted (asc_crashlog.py)", default: ""}
       crash_pubkey: {description: "Requester's RSA public key (PEM) for the crash log", default: ""}
 
@@ -35,8 +38,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install pyjwt cryptography requests
-      - if: ${{ !inputs.crash_id }}
+      - run: python3 ios/tools/test_asc_feedback.py  # never open an issue with code that could post a tester's words
+      - if: ${{ !inputs.crash_id && !inputs.feedback_id }}
         run: python3 ios/tools/asc_feedback.py
+      # One feedback item, encrypted to the requester's key: nothing the tester sent reaches the job log or the repo.
+      - if: ${{ inputs.feedback_id }}
+        env:
+          FEEDBACK_ID: ${{ inputs.feedback_id }}
+          FEEDBACK_KIND: ${{ inputs.feedback_kind }}
+          FEEDBACK_PUBKEY: ${{ inputs.feedback_pubkey }}
+        run: python3 ios/tools/asc_feedback_item.py
+      - if: ${{ inputs.feedback_id }}
+        uses: actions/upload-artifact@v4
+        with: {name: feedback-encrypted, path: "feedback.*", retention-days: 1}
       # One crash log, encrypted to the requester's key: the log text never reaches the job log or the repo.
       - if: ${{ inputs.crash_id }}
         env:

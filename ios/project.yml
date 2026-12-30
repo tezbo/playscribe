@@ -32,9 +32,18 @@ targets:
         script: |
           sha=$(git -C "$SRCROOT" rev-parse --short HEAD 2>/dev/null || echo dev)
           /usr/libexec/PlistBuddy -c "Set :PlayscribeGitSHA $sha" "$TARGET_BUILD_DIR/$INFOPLIST_PATH"
+      - name: Outside build camera words
+        basedOnDependencyAnalysis: false
+        script: |
+          # t-081: the outside-player build (PLAYSCRIBE_OUTER_COVER=NO) uses the camera only to scan, so its permission text says so.
+          if [ "$PLAYSCRIBE_OUTER_COVER" = "NO" ]; then
+            /usr/libexec/PlistBuddy -c "Set :NSCameraUsageDescription $PLAYSCRIBE_CAMERA_PURPOSE_OUTSIDE" "$TARGET_BUILD_DIR/$INFOPLIST_PATH"
+          fi
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(PLAYSCRIBE_BUNDLE_ID)
+        PLAYSCRIBE_CAMERA_PURPOSE_OUTSIDE: "Playscribe uses the camera to read game titles on cases and shelves. Nothing is recorded or uploaded."
+        PLAYSCRIBE_OUTER_COVER: "YES"   # release.yml outside_build passes NO (t-081); Info.plist PlayscribeOuterCover
         INFOPLIST_FILE: Playscribe/Info.plist
         CODE_SIGN_ENTITLEMENTS: Playscribe/Playscribe.entitlements
         CODE_SIGN_STYLE: Automatic

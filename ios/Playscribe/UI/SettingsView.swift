@@ -64,7 +64,7 @@ struct SettingsView: View {
     }
 
     @ViewBuilder private var outerCoverSection: some View {
-        if outerAvail.seen {
+        if outerAvail.seen && OuterCoverBuild.enabled {
             Section {
                 Picker("Outer display", selection: $outerCover) {
                     ForEach(OuterCoverMode.allCases) { Text($0.title).tag($0.rawValue) }
