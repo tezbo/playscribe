@@ -2107,7 +2107,7 @@ deldata|deldata-*) # Quinn (#1159 s-081-delete-my-data): the Settings row, the c
     launch -qaRoute $rt $fl -UIPreferredContentSizeCategoryName $sz; sleep 4
     lo=60; hi=600; sx=20; case "$v" in *book) fold 120 landscape-left || { echo "deldata $v: FOLD FAILED"; continue; }; sleep 8; hi=590 ;; esac
     ok=no; for k in $(seq 0 60); do read -r x y a b <<<"$(ddbtn '#deleteMyData ')"; [ -n "${a:-}" ] && [ "$a" -ge $lo ] && [ "$b" -le $hi ] && { ok=yes; break; }
-      if [ -n "${a:-}" ] && [ "$a" -lt $lo ]; then sim-use swipe --from $sx,300 --to $sx,380 --duration 0.6 --device "$UDID" >/dev/null 2>&1; else sim-use swipe --from $sx,520 --to $sx,360 --duration 0.5 --device "$UDID" >/dev/null 2>&1; fi; sleep 1; done
+      if [ -n "${a:-}" ] && [ "$a" -lt $lo ]; then sim-use swipe --from $sx,300 --to $sx,380 --duration 0.6 --device "$UDID" >/dev/null 2>&1; elif [ -z "${a:-}" ]; then sim-use swipe --from $sx,570 --to $sx,130 --duration 0.25 --device "$UDID" >/dev/null 2>&1; else sim-use swipe --from $sx,520 --to $sx,360 --duration 0.5 --device "$UDID" >/dev/null 2>&1; fi; sleep 1; done
     echo "deldata $v: row whole: $ok after $k swipes, tap at ${x:-?},${y:-?}"; sleep 2; snap deldata "$v-1-row"; ddlist row 40 | grep -iE 'delete|remove|version'; [ $ok = yes ] || continue
     sim-use tap -x $x -y $y --device "$UDID" >/dev/null 2>&1; sleep 3; snap deldata "$v-2-confirm"; ddlist confirm
     read -r cx cy a b <<<"$(ddbtn "Button +\"Delete my data, can" tail)"; echo "deldata $v: confirm button at ${cx:-NONE},${cy:-}"; [ -n "${cx:-}" ] || continue
