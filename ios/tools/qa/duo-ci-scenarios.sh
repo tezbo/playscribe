@@ -2019,6 +2019,17 @@ tourreal|tourreal-ax5) # Quinn (Nadia, #1143 with #1144): the REAL first run wit
   snap "$s" 2-tip; trout tip; sleep 6
   trtap '#tourTipGotIt' || continue; sleep 4; snap "$s" 3-offer; trout offer
   trtap '#tourAlertsNotNow' || continue; echo "tourreal: Not now tapped $(date -u +%H:%M:%SZ)"; sleep 3; snap "$s" 4-after-not-now-3s; trout after; sleep 25; snap "$s" 5-later ;;
+splitrest) # Quinn (#1158 bug-261): does the Open two-page split survive a page pushed ON TOP of the game page? The break page is pushed over it, and iOS slides the page underneath left. Open landscape std: break page, Back (game page), tap the "Since your break" row (break page again), Back, then once more with an edge swipe. The two columns must sit where they sat the first time.
+  launch -qaRoute comeback/dawnwalker -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 6
+  fold 180 landscape-left || { echo "splitrest: FOLD FAILED"; continue; }; sleep 12; snap splitrest 0-break-page
+  srtap() { local k ln x y; for k in 1 2 3 4 5; do ln=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1); [ -n "$ln" ] && break; sleep 2; done; echo "splitrest tap $1: ${ln:-NOT LISTED}"; [ -n "$ln" ] || return 1
+    read -r x y <<<"$(echo "$ln" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}')"; sim-use tap -x "$x" -y "$y" --device "$UDID" >/dev/null 2>&1; }
+  srcols() { sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Heading|Button|TextField' | cut -c1-150 | head -40 | sed "s/^/splitrest $1: /"; }
+  srtap '#comebackBack' || { srcols no-back; continue; }; sleep 4; snap splitrest 1-game-page-after-back; srcols first
+  srtap '#comebackRow' || { srcols no-row; continue; }; sleep 4; snap splitrest 2-break-page-again
+  srtap '#comebackBack' || continue; sleep 4; snap splitrest 3-game-page-after-second-back; srcols second
+  srtap '#comebackRow' || continue; sleep 4
+  sim-use swipe --from 1,330 --to 800,330 --duration 1.0 --device "$UDID" >/dev/null 2>&1; sleep 4; snap splitrest 4-after-edge-swipe; srcols swipe ;;
 samename|samename-*) # Quinn (Remy, #1164 bug-265): samename/dawnwalker opens with every change group shut; scroll to Fixed's "Quality of life changes", still, tap it, still, tap again, still. samename-<std|ax5>-<closed|openp|book>; default std-closed std-openp ax5-closed ax5-book.
   vs="std-closed std-openp ax5-closed ax5-book"; case "$s" in samename-*) vs="${s#samename-}";; esac
   for v in $vs; do
