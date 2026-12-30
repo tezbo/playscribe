@@ -76,3 +76,11 @@ test('bug-267: the public log says whether alert details are left behind, never 
   assert.match(some.stdout, /before: some\n[^]*after: some\n/)
   assert.doesNotMatch(some.stdout, /(before|after): \d/)
 })
+
+test('bug-279: the public log says whether old lists are left, never how many', () => {
+  const list = { id: 'a', token: null, environment: null, locale: null, quiet: null, team: false, follows: [{ gameId: 'x' }] }
+  assert.match(deploy(off, {}, [list]).run.stdout, /old records without alerts, before: none\n[^]*old records without alerts, after: none\n/)
+  const some = deploy(off, {}, [list, { ...list, old: true }]).run
+  assert.equal(some.status, 0, some.stderr)
+  assert.match(some.stdout, /old records without alerts, before: some\n[^]*old records without alerts, after: some\n/)
+})

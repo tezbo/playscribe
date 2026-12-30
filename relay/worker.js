@@ -365,24 +365,36 @@ const putFollows = async (env, request) => {
   return json({ follows: f.follows, unknown: [] })
 }
 
-const CLEAN_PER_PAGE = 5
+/** bug-279: before 0.8.1 a phone could lose the key of its record without alerts, so "Delete my data" could never reach that record. From this
+ *  moment (Sat 2 Jan 2027, 12 AM AEDT, before the first build with that row) every record without alerts made earlier is deleted once. They can't
+ *  be told apart, and needn't be: a phone still using its own gets a 401 on its next call and makes a new one with a key it holds. */
+export const OLD_LISTS_BEFORE = '2027-01-01T13:00:00.000Z'
+const isOldList = (d) => !d.token && Date.now() >= Date.parse(OLD_LISTS_BEFORE) && !(Date.parse(d.created) >= Date.parse(OLD_LISTS_BEFORE))
+/** KV operations a page may spend on tidying: 40 reads, a list and these stay under the 50 a request allows. */
+const TIDY_OPS_PER_PAGE = 8
 const adminDevices = async (env, request) => {
   if (!(await isAdmin(env, request))) return bad('not allowed', 401)
   const cursor = new URL(request.url).searchParams.get('cursor') || undefined
   const page = await env.KV.list({ prefix: 'd:', limit: PAGE, cursor })
   const devices = []
-  let cleaned = 0
+  let ops = TIDY_OPS_PER_PAGE
   for (const k of page.keys) {
     let d = await getJson(env.KV, k.name)
     if (d && blockedId(env, d.id)) continue
     // bug-267: records left by the old code are stripped here, because the Feed job reads every page each run and their app may never call again.
-    // A few a page (40 reads, a list and these stay under the 50 operations a request allows), and the expiry stays as it was.
-    if (d && holdsAlertDetails(d) && cleaned < CLEAN_PER_PAGE) {
+    // The expiry stays as it was; KV refuses one under 60 seconds away, so a record about to go is left to go.
+    if (d && isOldList(d) && ops >= 2) {
+      await env.KV.delete(k.name)
+      await env.KV.delete(`k:${await sha(d.key)}`)
+      ops -= 2
+      continue
+    }
+    if (d && holdsAlertDetails(d) && ops >= 1 && !(k.expiration && k.expiration * 1000 - Date.now() < 120_000)) {
       d = withoutAlerts(d)
       await env.KV.put(k.name, JSON.stringify(d), k.expiration ? { expiration: k.expiration } : { expirationTtl: FOLLOWS_TTL_SECONDS })
-      cleaned++
+      ops--
     }
-    if (d) devices.push({ id: d.id, token: d.token ?? null, environment: d.environment ?? null, locale: d.locale ?? null, quiet: d.quiet ?? null, team: d.team === true, hourly: d.hourly === true, follows: d.follows, updated: d.updated })
+    if (d) devices.push({ id: d.id, token: d.token ?? null, environment: d.environment ?? null, locale: d.locale ?? null, quiet: d.quiet ?? null, team: d.team === true, hourly: d.hourly === true, follows: d.follows, updated: d.updated, ...(isOldList(d) ? { old: true } : {}) })
   }
   return json({ devices, cursor: page.list_complete ? null : page.cursor })
 }

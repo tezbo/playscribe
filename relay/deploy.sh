@@ -35,17 +35,21 @@ got="$(cf "$API/workers/subdomain" | jq -r '.result.subdomain // empty' 2>/dev/n
 
 # bug-267: whether any record without alerts still holds alert details (levels, quiet hours, environment, locale, team). This log is public, so it
 # says "some" or "none", never a count or a record. Read before the upload, while the old Worker answers, and at the end: reading a page cleans up to 5 of them.
+HOLDS_ALERTS='.locale != null or .environment != null or .quiet != null or .team == true or any(.follows[]; has("notify"))'
+# bug-279: records without alerts from before the date in worker.js (OLD_LISTS_BEFORE), which the relay deletes; the same some or none.
+IS_OLD='.old == true'
 left_behind() {
   local total=0 cursor="" page n
   while :; do
     page="$(curl -sS -H "Authorization: Bearer $ADMIN" "https://$NAME.$sub.workers.dev/admin/devices${cursor:+?cursor=$cursor}" || true)"
-    n="$(echo "$page" | jq '[.devices[] | select(.token == null) | select(.locale != null or .environment != null or .quiet != null or .team == true or any(.follows[]; has("notify")))] | length' 2>/dev/null)" || n=""
+    n="$(echo "$page" | jq "[.devices[] | select(.token == null) | select($1)] | length" 2>/dev/null)" || n=""
     [ -n "$n" ] || { echo "not read"; return 0; }
     total=$((total + n)); cursor="$(echo "$page" | jq -r '.cursor // empty | @uri')"
     [ -n "$cursor" ] || { [ "$total" = 0 ] && echo none || echo some; return 0; }
   done
 }
-echo "records without alerts that still hold alert details, before: $(left_behind)"
+echo "records without alerts that still hold alert details, before: $(left_behind "$HOLDS_ALERTS")"
+echo "old records without alerts, before: $(left_behind "$IS_OLD")"
 
 # 3. The script, with its KV binding, the admin secret and the register rate limit (5 new devices a minute per address).
 # FEED_DISPATCH_TOKEN (optional): lets the Worker's cron start the Feed workflow when GitHub's schedule does not (docs/push-relay.md "Feed cron").
@@ -91,5 +95,6 @@ else
 fi
 
 # 6. The same question after the upload, reading again while the clean-up works through them.
-for i in 1 2 3 4 5 6; do left="$(left_behind)"; [ "$left" = some ] || break; sleep "${LEFT_WAIT:-10}"; done
+for i in 1 2 3 4 5 6; do left="$(left_behind "$HOLDS_ALERTS")"; old="$(left_behind "$IS_OLD")"; [ "$left" = some ] || [ "$old" = some ] || break; sleep "${LEFT_WAIT:-10}"; done
 echo "records without alerts that still hold alert details, after: $left"
+echo "old records without alerts, after: $old"

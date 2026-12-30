@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import worker, { MAX_CHECKS_PER_DAY, CHECK_COOLDOWN_SECONDS, FOLLOWS_TTL_SECONDS, MAX_NEW_PER_DAY, dispatchFeed, FEED_HOT_CRON, FEED_FULL_CRON, parseBlocklist, limrunLeakCheck, LIMRUN_LEAK_MS } from '../worker.js'
+import worker, { MAX_CHECKS_PER_DAY, CHECK_COOLDOWN_SECONDS, FOLLOWS_TTL_SECONDS, OLD_LISTS_BEFORE, MAX_NEW_PER_DAY, dispatchFeed, FEED_HOT_CRON, FEED_FULL_CRON, parseBlocklist, limrunLeakCheck, LIMRUN_LEAK_MS } from '../worker.js'
 
 // A KV that counts writes, because the free plan allows 1,000 a day and a relaunch must not spend any.
 const fakeKv = () => {
@@ -710,4 +710,53 @@ test('source check: a blocked address gets 403 like every /v1 route', async () =
   env.BLOCKLIST = '6.6.6.6'
   assert.equal((await check(env, { igdbId: 5 }, '6.6.6.6')).status, 403)
   assert.equal(calls.length, 0)
+})
+
+test('bug-279: from the date, records without alerts made before it are deleted; alerts and newer lists stay', async (t) => {
+  const { env } = setup()
+  const at = Date.parse(OLD_LISTS_BEFORE)
+  t.mock.timers.enable({ apis: ['Date'], now: at - 3600_000 })
+  const list = async (id) => (await (await call(env, 'POST', '/v1/follows', { follows: [{ gameId: id }] })).json()).deviceKey
+  const oldKeys = []
+  for (let i = 0; i < 6; i++) oldKeys.push(await list(`old-${i}`))
+  const push = await (await call(env, 'POST', '/v1/devices', { apnsToken: token('a'), environment: 'production', follows: [{ gameId: 'alerts' }] })).json()
+  const read = async () => (await (await call(env, 'GET', '/admin/devices', undefined, ADMIN)).json()).devices
+
+  assert.equal((await read()).length, 7, 'nothing goes before the date')
+  assert.ok((await read()).every((d) => !('old' in d)))
+
+  t.mock.timers.setTime(at)
+  const newKey = await list('new')
+  const first = await read()
+  assert.equal(first.filter((d) => d.old).length, 2, 'four go in one read, to stay under the operations a request allows')
+  const after = await read()
+  assert.deepEqual(after.map((d) => d.follows[0].gameId).sort(), ['alerts', 'new'])
+  assert.equal([...env.KV.raw.keys()].filter((k) => k.startsWith('k:')).length, 2, 'their key entries go too')
+  for (const key of oldKeys) assert.equal((await call(env, 'PUT', '/v1/devices/me/follows', { follows: [] }, key)).status, 401, 'the app makes a new record on this')
+  assert.equal((await call(env, 'PUT', '/v1/devices/me/follows', { follows: [{ gameId: 'new' }] }, newKey)).status, 200)
+  assert.equal((await call(env, 'PATCH', '/v1/devices/me', { quietHours: null }, push.deviceKey)).status, 200)
+  assert.equal((await read()).length, 2)
+})
+
+test('bug-279: a page of old records stays under 50 KV operations', async (t) => {
+  const { env } = setup()
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse(OLD_LISTS_BEFORE) })
+  for (let i = 0; i < 45; i++) await env.KV.put(`d:${String(i).padStart(3, '0')}`, JSON.stringify({ id: `${i}`, key: `k${i}`, token: null, environment: 'production', follows: [], hourly: true, created: '2026-12-10T00:00:00.000Z', updated: '2026-12-10T00:00:00.000Z' }))
+  let ops = 0
+  for (const name of ['get', 'put', 'delete', 'list']) {
+    const real = env.KV[name]
+    env.KV[name] = (...a) => { ops++; return real(...a) }
+  }
+  assert.equal((await call(env, 'GET', '/admin/devices', undefined, ADMIN)).status, 200)
+  assert.ok(ops <= 50, `${ops} operations`)
+})
+
+test('a record that expires within two minutes is left to go: KV refuses to write one that close', async () => {
+  const { env } = setup()
+  const soon = Math.floor(Date.now() / 1000) + 30
+  await env.KV.put('d:x', JSON.stringify({ id: 'x', key: 'kx', token: null, environment: 'production', follows: [], hourly: true, created: new Date().toISOString(), updated: new Date().toISOString() }))
+  const list = env.KV.list
+  env.KV.list = async (o) => { const p = await list(o); return { ...p, keys: p.keys.map((k) => ({ ...k, expiration: soon })) } }
+  env.KV.put = async () => { throw new Error('Invalid expiration') }
+  assert.equal((await call(env, 'GET', '/admin/devices', undefined, ADMIN)).status, 200)
 })
