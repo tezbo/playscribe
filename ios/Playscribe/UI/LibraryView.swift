@@ -2046,6 +2046,9 @@ struct NotificationInviteCard: View {
             Spacer(minLength: 0)
         }
         .padding(16)
+        // bug-264: the card always takes the height its words need. Offered less, `hitTarget()` (a 44 pt minimum) let both buttons shrink to
+        // 44 pt while their labels drew at full size, over the heading and each other (Book, largest text; measured in TappableOverlapTests).
+        .fixedSize(horizontal: false, vertical: true)
         // The early offer is a pinned inset, so it keeps to AX3 text: at AX5 the title and two stacked buttons were taller than
         // Tabletop's lower half and ran off the bottom (#816). The in-list card scrolls and keeps AX5.
         .dynamicTypeSize(...(compact ? DynamicTypeSize.accessibility3 : DynamicTypeSize.accessibility5))
