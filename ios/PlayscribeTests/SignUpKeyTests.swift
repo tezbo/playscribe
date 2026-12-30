@@ -110,6 +110,17 @@ extension PushRegistrarTests {
         #expect(PushRegistrar.signUpKeys.read() == nil && PushRegistrar.staleKeys.read() == nil)
     }
 
+    @Test("The switch off while the sign-up is out, and its answer then lost: the record is deleted")
+    func switchOffDuringASignUpThatIsLost() async {
+        let relay = start()
+        relay.losesSignUps = true
+        let on = PushRegistrar.syncKeepCurrent(true, follows: list)
+        let off = PushRegistrar.syncKeepCurrent(false, follows: list)
+        await on?.value; await off?.value
+        #expect(posts.count == 1 && relay.records.isEmpty)
+        #expect(PushRegistrar.signUpKeys.read() == nil)
+    }
+
     @Test("Alerts off after a lost answer deletes the alert record; a follow-list sign-up is left alone while its switch is on")
     func alertsOffReachesALostSignUp() async {
         let relay = start()

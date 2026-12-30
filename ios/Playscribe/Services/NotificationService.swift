@@ -686,10 +686,12 @@ enum PushRegistrar {
             return Task { await sendHourly(true, retry: true) }
         }
         keepCurrentFollows = nil
-        // Off while the first POST is out: wait for its key, then delete that record, so none is left behind.
+        // Off while the first POST is out: wait for its answer, then delete that record, so none is left behind, answered or not (unless
+        // it is on again).
         if let pending = pendingFollowsOnly {
             return Task {
-                guard await pending.value else { return }
+                _ = await pending.value
+                guard keepCurrentFollows == nil else { return }
                 await syncKeepCurrent(false, follows: follows)?.value
             }
         }
