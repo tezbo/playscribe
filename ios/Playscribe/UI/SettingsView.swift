@@ -511,10 +511,6 @@ private struct DeleteMyDataSection: View {
     static let failedLine = "Couldn’t reach Playscribe’s alert service, so nothing was deleted."
 }
 
-#if INTERNAL
-/// r070 check for beta 7 (Nadia, 29 Nov): crashes the app on purpose, after a confirmation, so a tester can see whether Apple
-/// delivers the crash report (a day later, on a later launch) with "Share with App Developers" off. TestFlight and development
-/// builds only (BuildChannel.showsCrashTest); the code is not compiled into a build without INTERNAL.
 /// s-081 (Iris's spec, design/motion/page-turn-back.md "Setting"): how going back looks. A single choice with checkmarks, each row at
 /// least 52 pt with its one-line description; only the choices this build has. It changes at once.
 private struct GoingBackSection: View {
@@ -549,6 +545,10 @@ private struct GoingBackSection: View {
     }
 }
 
+#if INTERNAL
+/// r070 check for beta 7 (Nadia, 29 Nov): crashes the app on purpose, after a confirmation, so a tester can see whether Apple
+/// delivers the crash report (a day later, on a later launch) with "Share with App Developers" off. TestFlight and development
+/// builds only (BuildChannel.showsCrashTest); the code is not compiled into a build without INTERNAL.
 private struct CrashTestSection: View {
     @State private var confirming = false
 

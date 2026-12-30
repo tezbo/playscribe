@@ -57,4 +57,16 @@ struct GoingBackTests {
         #expect(!m.shelfZooms(b), "opened from somewhere else (search, an alert, the deck): slide")
         #expect(!m.shelfZooms(a))
     }
+
+    /// A zoom needs its source: the grid tile is one and opens as one; the list row isn't, so its page slides.
+    @Test("The grid tile is the zoom's source and opens as one; the list row slides")
+    func onlyTheTileZooms() throws {
+        let url = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../Playscribe/UI/LibraryView.swift")
+        let s = try String(contentsOf: url, encoding: .utf8)
+        let row = try #require(s.range(of: "struct GameRow: View")), tile = try #require(s.range(of: "struct GameTile: View"))
+        let end = try #require(s.range(of: "struct TileCaption: View"))
+        let rowText = s[row.lowerBound..<tile.lowerBound], tileText = s[tile.lowerBound..<end.lowerBound]
+        #expect(tileText.contains("model.openFromTile(row.id)") && tileText.contains(".shelfSource(row.id"))
+        #expect(!rowText.contains("openFromTile") && !rowText.contains("shelfSource"))
+    }
 }
