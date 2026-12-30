@@ -243,4 +243,40 @@ struct ComebackTests {
         r.headline = "Update 1.8.0: Ravensthorpe"
         #expect(ComebackSummary(releases: [r], since: Self.at("2026-12-01"), now: Self.now).brings(lead: .fixes).first?.headline == "Update 1.8.0: Ravensthorpe")
     }
+
+    /// mf-04 (Remy on #1157): the weapon-animation line Leah saw was typed "fixed" by the feed, so the page cannot tell; backend #1148 fixes
+    /// that typing. The page's own part: it quotes exactly the lines typed "fixed" and counts the unsorted ones in the caveat, never as
+    /// example fixes. This passes on main too: it pins the rule and is not the change.
+    @Test func aBugBreakQuotesOnlyLinesTypedFixed() {
+        let rs = [Self.rel("Hotfix 1.2.1", "2026-12-10", [NoteSection(title: "Changes", items: [Self.item("Adjusted the speed of the weapon animations a little", "other")])]),
+                  Self.rel("Patch 2", "2026-12-09", [NoteSection(title: "Fixes", items: [Self.item("Fixed the lighting in the harbour at night time", "fixed")])])]
+        let s = ComebackSummary(releases: rs, since: Self.at("2026-12-01"), now: Self.now)
+        let fixes = s.groups(lead: .fixes).first
+        #expect(fixes?.lines.map(\.text) == ["Fixed the lighting in the harbour at night time"])
+        #expect(fixes?.more == 0, "the count and the lines are the same set")
+        #expect(s.unsortedCount == 1)
+    }
+
+    /// mf-04: a break for being stuck says so when no update lists a balance change, as a bug break does for fixes.
+    @Test func aStuckBreakSaysWhenNoUpdateListsABalanceChange() {
+        let reason = "You took a break because you got stuck."
+        let fixOnly = ComebackSummary(releases: [Self.rel("Patch 2", "2026-12-09", [NoteSection(title: "Fixes", items: [Self.item("Fixed the lighting in the harbour at night time", "fixed")])])],
+                                      since: Self.at("2026-12-01"), now: Self.now)
+        #expect(fixOnly.reasonLine(reason, lead: .balance) == reason + " This update lists no balance changes.")
+        let unsorted = ComebackSummary(releases: [Self.rel("Hotfix", "2026-12-09", [NoteSection(title: "Changes", items: [Self.item("Adjusted the speed of the weapon animations a little", "other")])])],
+                                       since: Self.at("2026-12-01"), now: Self.now)
+        #expect(unsorted.reasonLine(reason, lead: .balance) == reason + " The notes aren’t sorted, so a balance change may be among them.")
+        let withBalance = ComebackSummary(releases: [Self.rel("Patch 3", "2026-12-09", [NoteSection(title: "Balance", items: [Self.item("Reduced the health of the second boss by ten percent", "balance")])])],
+                                          since: Self.at("2026-12-01"), now: Self.now)
+        #expect(withBalance.reasonLine(reason, lead: .balance) == reason, "with a balance change listed the line stays as it was")
+    }
+
+    /// Remy on #1156: the guard is only for none. A break with an update, and a launch beside it, keeps its reason sentences.
+    @Test func aBreakWithAnUpdateAndALaunchKeepsItsReasonSentences() {
+        let launch = ContentLaunch(id: "a", name: "A", kind: .expansion, date: "2026-12-05")
+        let s = ComebackSummary(releases: [Self.rel("Patch 2", "2026-12-09", [NoteSection(title: "Changes", items: [Self.item("Added a new region to explore in the north", "new")])])],
+                                since: Self.at("2026-12-01"), now: Self.now, launches: [launch])
+        #expect(s.reasonLine("x", lead: .fixes) == "x This update lists no fixes.")
+        #expect(s.reasonLine("x", lead: .balance) == "x This update lists no balance changes.")
+    }
 }
