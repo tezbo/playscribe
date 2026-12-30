@@ -2195,7 +2195,7 @@ dateset|dateset-*) # Quinn, #1185 bug-271 + bug-274: the no-updates heading and 
   ds date-closed $AX5 no-notes-page/dawnwalker - 0; ds nosource-closed $AX5 no-notes-page/dawnwalker/nosource - 0
   ds date-book $AX5 no-notes-page/dawnwalker book 0; ds nosource-book $AX5 no-notes-page/dawnwalker/nosource book 0
   ds date-std $L no-notes-page/dawnwalker - 0; ds nosource-std $L no-notes-page/dawnwalker/nosource - 0
-  ds game $AX5 gamepage/dawnwalker - 3; ds break $AX5 comeback/wukong/drifted - 4; ds game-book $AX5 gamepage/dawnwalker book 1; ds plus $AX5 plus/plate - 2; ds plus-std $L plus/plate - 0
+  ds game $AX5 gamepage/dawnwalker - 3; ds break $AX5 comeback/wukong/drifted - 4; ds game-book $AX5 gamepage/dawnwalker book 1; ds plus $AX5 plus/plate - 2; ds plus-std $L plus/plate - 0; ds upcoming $AX5 library/upcoming - 2
   [ "$s" = dateset ] || [ "$s" = dateset-news ] && { launch -qaRoute demo -qaAppearance light -UIPreferredContentSizeCategoryName $AX5; sleep 5
     sim-use tap -x 418 -y 573 --device "$UDID" >/dev/null 2>&1; sleep 8; snap dateset news; for q in 1 2 3; do sim-use swipe --from 8,540 --to 8,240 --duration 2 --device "$UDID" >/dev/null 2>&1; sleep 2; snap dateset "news-s$q"; done; } ;;
 offerhang2) # Quinn, bug-280: how wide is the freeze (offerhang: AX5, pinned offer and pill, Closed to Tabletop, main thread at 100 % for good)? Smallest accessibility size, other poses, and back to Closed.
