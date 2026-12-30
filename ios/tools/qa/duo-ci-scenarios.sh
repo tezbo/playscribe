@@ -2030,6 +2030,16 @@ splitrest) # Quinn (#1158 bug-261): does the Open two-page split survive a page 
   srtap '#comebackBack' || continue; sleep 4; snap splitrest 3-game-page-after-second-back; srcols second
   srtap '#comebackRow' || continue; sleep 4
   sim-use swipe --from 1,330 --to 800,330 --duration 1.0 --device "$UDID" >/dev/null 2>&1; sleep 4; snap splitrest 4-after-edge-swipe; srcols swipe ;;
+outsideproof) # Quinn (#1151 t-081): what a build made with PLAYSCRIBE_OUTER_COVER=NO says and shows: its Info.plist, every Settings row top to bottom, and the tour's outer cover step. Run on a ref with NO, and on main for comparison.
+  app=$(xcrun simctl get_app_container "$UDID" $B app)
+  for k in PlayscribeOuterCover NSCameraUsageDescription; do echo "outsideproof plist $k: $(/usr/libexec/PlistBuddy -c "Print :$k" "$app/Info.plist" 2>&1)"; done
+  launch -qaRoute settings/outer; sleep 3; snap outsideproof 1-settings-outer-route
+  launch -qaRoute settings; sleep 3; : > /tmp/op.txt
+  for i in $(seq 1 24); do sim-use ui --device "$UDID" 2>/dev/null | grep -oE '(Button|Switch|Toggle|StaticText|Heading|CheckBox|Link) +"[^"]*"' >> /tmp/op.txt; sim-use swipe --from 20,560 --to 20,260 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; done
+  snap outsideproof 2-settings-end; awk '!s[$0]++' /tmp/op.txt | sed 's/^/outsideproof row: /'
+  echo "outsideproof rows naming the outer display, cover or camera: $(awk '!s[$0]++' /tmp/op.txt | grep -ciE 'outer|cover|camera')"
+  launch -qaRoute tour/outer; sleep 6; snap outsideproof 3-tour-outer-route
+  sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading' | cut -c1-140 | sed 's/^/outsideproof tour: /' ;;
 offerview|offerview-*) # Quinn (#1162 bug-264): demo Library, scroll in small steps until BOTH alerts-offer buttons are whole on screen, then a still. offerview-<std|ax5>-<closed|landscape|book|tabletop|openl>; default all ten.
   vs="ax5-book ax5-closed ax5-landscape ax5-tabletop ax5-openl std-book std-closed std-landscape std-tabletop std-openl"; case "$s" in offerview-*) vs="${s#offerview-}";; esac
   for v in $vs; do
