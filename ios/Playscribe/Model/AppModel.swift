@@ -1680,7 +1680,7 @@ final class AppModel {
     var plusCardForced = false
     /// bug-079: set by a PS Plus notification tap; the Library scrolls the PS Plus card to its top, then clears it.
     var plusCardFocus = false
-    /// Tabletop's Sort and Genre lists open inline; each opening bumps this and the Library scrolls the controls to the top so the
+    /// Tabletop's Sort and Genre lists (and Book's at accessibility sizes) open inline; each opening bumps this and the Library scrolls the controls to the top so the
     /// list shows whole (AX5: the lower half is shorter than the controls and the list together).
     var libraryListOpenTick = 0
 
