@@ -4,8 +4,9 @@ Nothing ships to TestFlight by itself. Merging to main never uploads a build; on
 
 1. **Scope.** The release manager lists what is in `## x.y.z` of CHANGELOG.md, adds connected feature
    recommendations, and asks Terry whether anything else should go in. Every `## x.y.z` section ends with this
-   standing line (Terry, 2026-11-06, while TestFlight feedback becomes public issues): "Feedback you send through
-   TestFlight, including its comment, may appear in our public issue tracker, so leave out personal details."
+   standing line (from the first build after #1166, 30 Dec 2026): "Feedback you send through TestFlight adds an entry to
+   Playscribe’s public issue tracker. The entry shows whether it was a screenshot or a crash, the build number and an ID.
+   Your comment, screenshots and device details aren’t posted there. Please still leave out personal details."
    What to Test is written for any tester, in a neutral voice: it says what to do and what to see, and never names
    or speaks to a particular person or team member (no "what you found", no playtester or teammate names). Terry,
    2026-11-30, before adding more testers.
