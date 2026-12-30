@@ -33,3 +33,5 @@ writeFileSync(tokenFile, devices.flatMap((d) => (d.token ? [d.token.toLowerCase(
 console.log(process.env.RELAY_SYNC_TOTALS === '1'
   ? `relay-sync: ${counts.devices} devices (${counts.hourly} opted in to hourly), ${counts.follows} follows, ${counts.unknownFollows} follows for games we do not track`
   : 'relay-sync: loaded')
+// Said without a number: with no alert device at all, every alert this run would go to nobody and still look fine.
+if (!devices.some((d) => d.token)) console.log('::warning::relay-sync: no device with alerts on was loaded')
