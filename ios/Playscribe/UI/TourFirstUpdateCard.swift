@@ -35,21 +35,6 @@ struct TourFirstUpdateCard: View {
             // Tabletop: the stage is view only and has the fold, so the tip is drawn in the lower half (TabletopUpdateState) instead.
             if model.tourTipRelease == releaseID, !viewOnly, model.tourTipStillNewest(releaseID) { card }
         }
-        // s-tour-b-04: seen for 3 s, the Closed pose prompt follows (the tour's own step, so only while it runs).
-        // bug-240 (Marcus): the prompt used to arrive 3 s after the tip and the "Added N games" toast, and the three piled up over "Got it". It now
-        // waits until the tip is no longer on screen (Got it, Skip tour, or leaving the page), any toast has gone and the alerts
-        // offer is answered, then 1 s, so a slow reader or VoiceOver user is never met by the prompt while the tip or the offer is open.
-        .task(id: releaseID) {
-            guard model.tourResumeUpdates, model.tourTipRelease == releaseID else { return }
-            // No auto-close any more (mf-05), so the wait ends only when the tip does (or the page goes: the task is cancelled).
-            while !Task.isCancelled {
-                let tipShown = model.tourTipRelease == releaseID && model.tourTipStillNewest(releaseID)
-                if Task.isCancelled || (!tipShown && model.toast == nil && model.tourAlertsRelease != releaseID) { break }
-                try? await Task.sleep(for: .milliseconds(300))
-            }
-            try? await Task.sleep(for: .seconds(1))
-            if !Task.isCancelled, model.tourResumeUpdates { model.offerBookPrompt(pose: duo.pose) }
-        }
     }
 
     /// Live and official on PS5, as the status block says it (bug-240).
@@ -95,6 +80,32 @@ struct TourFirstUpdateCard: View {
         .onAppear { AccessibilityNotification.Announcement(TourFirstUpdateCopy.announcement(onPS5: onPS5)).post() }
         // mf-05 (Jun as Leah): the tip used to close by itself after 12 s, before a player at the largest text had read down to it. It now stays
         // until the player acts: Got it, Skip tour, or leaving the page. A scroll never ends it (Nadia): a player scrolling down to read it keeps it.
+    }
+}
+
+/// s-tour-b-04: the Closed pose prompt follows the tip on the tour's first update. It waits until the tip is gone (Got it), any toast has
+/// gone and the alerts offer is answered, then 1 s, so a slow reader or VoiceOver user is never met by it while something else is open
+/// (bug-240). Leaving the page drops it. It hangs on the page, not on the tip's card: Got it removes the card, which cancelled the
+/// card's own `.task` before the prompt's turn came, so it never showed (bug-272).
+struct TourBookPromptWait: ViewModifier {
+    let releaseID: String
+    @Environment(AppModel.self) private var model
+    @Environment(\.duo) private var duo
+    /// The tip has been up on this page and the prompt has not had its turn yet.
+    @State private var owed = false
+
+    func body(content: Content) -> some View {
+        let tipUp = model.tourResumeUpdates && model.tourTipShowing(for: releaseID)
+        let ready = owed && model.tourResumeUpdates && !tipUp && model.toast == nil && model.tourAlertsRelease != releaseID
+        content
+            .onChange(of: tipUp, initial: true) { _, up in if up { owed = true } }
+            .task(id: ready) {
+                guard ready else { return }
+                try? await Task.sleep(for: .seconds(1))
+                guard !Task.isCancelled else { return }
+                owed = false
+                model.offerBookPrompt(pose: duo.pose)
+            }
     }
 }
 
