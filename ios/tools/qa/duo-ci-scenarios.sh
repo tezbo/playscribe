@@ -2040,6 +2040,30 @@ outsideproof) # Quinn (#1151 t-081): what a build made with PLAYSCRIBE_OUTER_COV
   echo "outsideproof rows naming the outer display, cover or camera: $(awk '!s[$0]++' /tmp/op.txt | grep -ciE 'outer|cover|camera')"
   launch -qaRoute tour/outer; sleep 6; snap outsideproof 3-tour-outer-route
   sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading' | cut -c1-140 | sed 's/^/outsideproof tour: /' ;;
+keepview|keepview-*) # Quinn (#1177, Iris hold): the hourly-checks card (keep-current route), scroll in small steps until BOTH card buttons are whole on screen, then a still. keepview-<std|ax5>-<closed|landscape|book|tabletop|openl>; default ax5-book.
+  vs="ax5-book"; case "$s" in keepview-*) vs="${s#keepview-}";; esac
+  for v in $vs; do
+    sz=UICTContentSizeCategoryL; case "$v" in ax5*) sz=$AX5;; esac; ori=portrait; case "$v" in *landscape) ori=landscape;; esac
+    launch -qaRoute keep-current -qaOrientation $ori -UIPreferredContentSizeCategoryName $sz; sleep 6
+    sx=200; sa=500; sb=420; lo=40; hi=640
+    case "$v" in *landscape) sa=360; sb=280; hi=430 ;;
+      *book) fold 120 landscape-left || { echo "keepview $v: FOLD FAILED"; continue; }; sleep 10; sx=200; sa=520; sb=440; lo=20; hi=630 ;;
+      *openl) fold 180 landscape-left || { echo "keepview $v: FOLD FAILED"; continue; }; sleep 10; sx=300; sa=520; sb=440; lo=20; hi=630 ;;
+      *tabletop) fold 90 portrait || { echo "keepview $v: FOLD FAILED"; continue; }; sleep 12; sx=12; sa=860; sb=780; lo=496; hi=930 ;; esac
+    case "$v" in ax5-closed) sx=12;; esac # the margin: a swipe that starts on the Sort chip opens its menu (run 52670754473)
+    ok=no; for k in $(seq 0 40); do
+      ui=$(sim-use ui --device "$UDID" 2>/dev/null)
+      ok=$(echo "$ui" | grep -E 'Button +"(Turn on, sends|Not now, )[^"]*"' | python3 -c "
+import re,sys
+r=[tuple(map(float,m)) for l in sys.stdin for m in re.findall(r'\((-?[\d.]+),(-?[\d.]+) ([\d.]+)x([\d.]+)\)',l)[-1:]]
+print('yes' if len(r)>=2 and all(y>=$lo and y+h<=$hi for x,y,w,h in r) else 'no')")
+      [ "$ok" = yes ] && break
+      ty=$(echo "$ui" | grep -E 'Button +"Turn on, sends' | grep -o '([0-9.-]*,[0-9.-]*' | tail -1 | cut -d, -f2); echo "keepview $v step $k: turn-on y=${ty:-none}"
+      # Gone past the card (its button is above the visible part): come back in smaller steps.
+      if [ -n "$ty" ] && [ "${ty%.*}" -lt $lo ]; then sim-use swipe --from $sx,$sb --to $sx,$((sb+50)) --duration 0.8 --device "$UDID" >/dev/null 2>&1
+      else sim-use swipe --from $sx,$sa --to $sx,$sb --duration 0.5 --device "$UDID" >/dev/null 2>&1; fi; sleep 1.5; done
+    echo "keepview $v: both buttons whole: $ok after $k swipes"; echo "$ui" | grep -E 'Check your games|Turn on|Not now|take up to|random code' | cut -c1-170 | sed "s/^/keepview $v: /"; snap keepview "$v"
+  done ;;
 offerview|offerview-*) # Quinn (#1162 bug-264): demo Library, scroll in small steps until BOTH alerts-offer buttons are whole on screen, then a still. offerview-<std|ax5>-<closed|landscape|book|tabletop|openl>; default all ten.
   vs="ax5-book ax5-closed ax5-landscape ax5-tabletop ax5-openl std-book std-closed std-landscape std-tabletop std-openl"; case "$s" in offerview-*) vs="${s#offerview-}";; esac
   for v in $vs; do
