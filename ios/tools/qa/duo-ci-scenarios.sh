@@ -2120,7 +2120,7 @@ deldata|deldata-*) # Quinn (#1159 s-081-delete-my-data): the Settings row, the c
   done ;;
 offerpin|offerpin-*) # Quinn (#1180 bug-276): the PINNED alerts offer at AX5 (it stops at AX3 itself): its three lines must hold the whole heading. Closed portrait and Tabletop.
   for v in closed tabletop; do launch -qaRoute add-game-offer/dawnwalker/pill -UIPreferredContentSizeCategoryName $AX5; sleep 5
-    [ $v = tabletop ] && { fold 90 portrait || { echo "offerpin $v: FOLD FAILED"; continue; }; sleep 8; }
+    [ $v = tabletop ] && { fold 90 portrait || { echo "offerpin $v: FOLD FAILED"; continue; }; sleep 20; }
     snap offerpin "ax5-$v"; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Know when|Turn on alerts|Not now' | cut -c1-170 | sed "s/^/offerpin $v: /"; done ;;
 clockset|clockset-*) # Quinn (#1179 bug-270, bug-273, Iris's list): the clock and Wi-Fi on every kind of page, light unless named. Each step prints the app's last tone line. clockset-<step> for one.
   L=UICTContentSizeCategoryL
@@ -2151,6 +2151,15 @@ clockset|clockset-*) # Quinn (#1179 bug-270, bug-273, Iris's list): the clock an
   cs openp-update $L release/dawnwalker/dawnwalker@1.1 openp -qaAppearance light; csscroll openp-update 300,760 300,300 2
   cs lib-dark $L library/playing - -qaAppearance dark
   cs lib-book $L library/playing book -qaAppearance light ;;
+posecards|posecards-*) # Quinn (#1182 bug-275): the pose tip card hugs its words and casts no shadow behind them; the tour card and a toast the same way. Light.
+  pc() { local n=$1 z=$2 r=$3 po=$4; [ "$s" = posecards ] || [ "$s" = "posecards-$n" ] || return 0
+    case "$po" in land) launch -qaRoute $r -qaOrientation landscape -qaAppearance light -UIPreferredContentSizeCategoryName $z;; *) launch -qaRoute $r -qaAppearance light -UIPreferredContentSizeCategoryName $z;; esac
+    [ "$po" = tt ] && { fold 90 portrait || { echo "posecards $n: FOLD FAILED"; return; }; sleep 14; }
+    sleep 3; snap posecards "$n"; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'poseTip|tourCard|tourWelcome|Open your Duo|Button|Undo|Heading' | cut -c1-160 | head -14 | sed "s/^/posecards $n: /"; }
+  L=UICTContentSizeCategoryL
+  pc std-prompt $L tour/pose/prompt -; pc ax5-prompt $AX5 tour/pose/prompt -; pc ax5-prompt-land $AX5 tour/pose/prompt land
+  pc std-tabletop $L tour/pose/tabletop tt; pc ax5-tabletop $AX5 tour/pose/tabletop tt
+  pc std-welcome $L tour/welcome -; pc std-tourcard $L tour/2 -; pc std-toast $L quick/undo/hold -; pc ax5-toast $AX5 quick/undo/hold - ;;
 offerview|offerview-*) # Quinn (#1162 bug-264): demo Library, scroll in small steps until BOTH alerts-offer buttons are whole on screen, then a still. offerview-<std|ax5>-<closed|landscape|book|tabletop|openl>; default all ten.
   vs="ax5-book ax5-closed ax5-landscape ax5-tabletop ax5-openl std-book std-closed std-landscape std-tabletop std-openl"; case "$s" in offerview-*) vs="${s#offerview-}";; esac
   for v in $vs; do
@@ -2162,13 +2171,13 @@ offerview|offerview-*) # Quinn (#1162 bug-264): demo Library, scroll in small st
       *openl) fold 180 landscape-left || { echo "offerview $v: FOLD FAILED"; continue; }; sleep 10; sx=300; sa=520; sb=440; lo=20; hi=630 ;;
       *openp) fold 180 portrait || { echo "offerview $v: FOLD FAILED"; continue; }; sleep 10; sx=8; sa=700; sb=600; lo=110; hi=840 ;;
       *tabletop) fold 90 portrait || { echo "offerview $v: FOLD FAILED"; continue; }; sleep 12; sx=12; sa=860; sb=780; lo=496; hi=930 ;; esac
-    case "$v" in ax5-closed|ax5-book) sx=8;; esac # the margin: a swipe that starts on the Sort chip opens its menu (run 52670754473)
+    case "$v" in ax5*) sx=8;; esac # the margin: a swipe that starts on the Sort chip opens its menu (run 52670754473)
     ok=no; for k in $(seq 0 40); do
       ui=$(sim-use ui --device "$UDID" 2>/dev/null)
-      ok=$(echo "$ui" | grep -E 'Button +"(Turn on alerts|Not now)"' | python3 -c "
+      ok=$(echo "$ui" | grep -E 'Button +"(Turn on alerts|Not now)"|Heading +"(Know when|Alerts are off)' | python3 -c "
 import re,sys
 r=[tuple(map(float,m)) for l in sys.stdin for m in re.findall(r'\((-?[\d.]+),(-?[\d.]+) ([\d.]+)x([\d.]+)\)',l)[-1:]]
-print('yes' if len(r)>=2 and all(y>=$lo and y+h<=$hi for x,y,w,h in r) else 'no')")
+print('yes' if len(r)>=3 and all(y>=$lo and y+h<=$hi for x,y,w,h in r) else 'no')")
       [ "$ok" = yes ] && break
       ty=$(echo "$ui" | grep -E 'Button +"Turn on alerts"' | grep -o '([0-9.-]*,[0-9.-]*' | tail -1 | cut -d, -f2); echo "offerview $v step $k: turn-on y=${ty:-none}"
       # Gone past the card (its button is above the visible part): come back in smaller steps.
