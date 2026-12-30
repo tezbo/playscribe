@@ -14,13 +14,18 @@ extension PushRegistrarTests {
         private var _records: [String: String?] = [:]   // key -> alert token, nil without alerts
         private var _losesSignUps = false
         private var _offline = false
+        private var _refusesOnce = false
         var records: [String: String?] { lock.withLock { _records } }
         var losesSignUps: Bool { get { lock.withLock { _losesSignUps } } set { lock.withLock { _losesSignUps = newValue } } }
         var offline: Bool { get { lock.withLock { _offline } } set { lock.withLock { _offline = newValue } } }
 
+        /// The next call with a key gets a 401 although its record is there.
+        var refusesOnce: Bool { get { lock.withLock { _refusesOnce } } set { lock.withLock { _refusesOnce = newValue } } }
+
         func handle(_ r: URLRequest) -> (Int, Data) {
             lock.withLock {
                 if _offline { return (0, Data()) }
+                if _refusesOnce, r.httpMethod != "POST" { _refusesOnce = false; return (401, Data()) }
                 let key = (r.value(forHTTPHeaderField: "Authorization") ?? "").replacingOccurrences(of: "Bearer ", with: "")
                 let body = (try? JSONSerialization.jsonObject(with: r.httpBody ?? Data())) as? [String: Any] ?? [:]
                 switch (r.httpMethod ?? "", r.url!.path) {
@@ -145,6 +150,42 @@ extension PushRegistrarTests {
         #expect(relay.records.count == 1)
         #expect(relay.records.keys.first == PushRegistrar.keys.read())
         #expect(PushRegistrar.staleKeys.read() == nil)
+    }
+
+    @Test("Every launch registers with the key this phone has, so the record keeps it")
+    func eachLaunchKeepsTheKey() async {
+        let relay = start()
+        await PushRegistrar.register(token: "abc", follows: list)?.value
+        let key = PushRegistrar.keys.read()
+        await PushRegistrar.register(token: "abc", follows: list)?.value
+        #expect(key != nil && PushRegistrar.keys.read() == key)
+        #expect(Set(posts.compactMap { $0.value(forHTTPHeaderField: "Authorization") }) == ["Bearer \(key ?? "")"])
+        #expect(relay.records.count == 1)
+    }
+
+    @Test("A 401 just after signing up (the relay can't see the new record yet) signs up again with the same key", arguments: [false, true])
+    func a401KeepsTheKey(alerts: Bool) async {
+        let relay = start()
+        if alerts { await PushRegistrar.register(token: "abc", follows: list)?.value }
+        else { await PushRegistrar.syncKeepCurrent(true, follows: list)?.value }
+        let key = PushRegistrar.keys.read()
+        let more = list + [PushRegistrar.Follow(gameId: "kcd2", igdbId: nil, notify: "all")]
+        relay.refusesOnce = true
+        if alerts { await PushRegistrar.syncFollows(more)?.value } else { await PushRegistrar.syncKeepCurrent(true, follows: more)?.value }
+        #expect(posts.count == 2 && key != nil && PushRegistrar.keys.read() == key)
+        #expect(Set(posts.compactMap { $0.value(forHTTPHeaderField: "Authorization") }).count == 1)
+        #expect(relay.records.count == 1)
+    }
+
+    @Test("After a delete that worked, the next sign-up has a new key")
+    func aNewKeyAfterADelete() async {
+        let relay = start()
+        await PushRegistrar.syncKeepCurrent(true, follows: list)?.value
+        let key = PushRegistrar.keys.read()
+        await PushRegistrar.syncKeepCurrent(false, follows: list)?.value
+        await PushRegistrar.syncKeepCurrent(true, follows: list)?.value
+        #expect(key != nil && PushRegistrar.keys.read() != nil && PushRegistrar.keys.read() != key)
+        #expect(relay.records.count == 1)
     }
 
     @Test("No sign-up without a saved key: a Keychain that refuses it means no request")

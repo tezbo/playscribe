@@ -506,7 +506,7 @@ nonisolated struct DeviceKeyStore {
 
 /// Registers the device with the push relay (docs/push-relay.md): POST /v1/devices takes a key this phone made and returns the
 /// deviceKey used as the Bearer token for later calls. Does nothing until PlayscribeRelayURL is set. A request the relay answers with anything but 2xx counts as
-/// failed; a 401 (the relay no longer knows the key) forgets the key, registers again and retries once.
+/// failed; a 401 (the relay doesn't know the key) registers again with that key and retries once.
 enum PushRegistrar {
     // MARK: One way out to the relay (s-081-delete-my-data)
 
@@ -548,10 +548,13 @@ enum PushRegistrar {
     /// UserDefaults: true while the sign-up key was last sent to `POST /v1/devices` (alerts) and not `POST /v1/follows`.
     static let signUpHasAlertsKey = "relaySignUpHasAlerts"
 
-    /// The key to sign up with: the one an unanswered sign-up of the same kind was sent with, else a new one, saved first. Nil when the
-    /// Keychain can't save it: a sign-up without a saved key could leave a record this phone can never delete.
+    /// The key to sign up with: this phone's own if it has one (each launch registers again, and a 401 can be a record too new for the
+    /// relay to see yet, so a new key there would leave that record behind), else the one an unanswered sign-up of the same kind was sent
+    /// with, else a new one, saved first. A deleted record's key is gone by then, so it is never used again. Nil when the Keychain can't
+    /// save it: a sign-up without a saved key could leave a record this phone can never delete.
     private static func signUpKey(alerts: Bool) -> String? {
         guard !held else { return nil }
+        if let key = keys.read() { return key }
         if let key = signUpKeys.read() {
             if UserDefaults.standard.bool(forKey: signUpHasAlertsKey) == alerts { return key }
             // The other kind of record may exist under this key: that one is deleted, and this sign-up gets a key of its own.
@@ -845,14 +848,15 @@ enum PushRegistrar {
                 if let team = lastTeam { await sendTeam(team, retry: true) }
                 return
             }
-            // Offline or refused, with the record still there: the next activation tries again. A new one would orphan it.
-            if keys.read() != nil { return }
+            // Offline or refused, with the record still there: the next activation tries again.
+            if recordIsFollowsOnly { return }
+        } else if keys.read() != nil {
+            // bug-relay-optin-cleared-token: the record this key names may have lost its token (the Feed job reports dead
+            // tokens and the relay clears them; a follow-list record keeps only its ids). Put this launch's token back on the
+            // same record first, so the registration below finds it and no second record is made. Token and environment only;
+            // unchanged, it costs the relay no write. A failure (401: the record is gone) falls through to registering afresh.
+            await sendToken(token)
         }
-        // bug-relay-optin-cleared-token: the record this key names may have lost its token (the Feed job reports dead
-        // tokens and the relay clears them; a follow-list record keeps only its ids). Put this launch's token back on the
-        // same record first, so the registration below finds it and no second record is made. Token and environment only;
-        // unchanged, it costs the relay no write. A failure (401: the record is gone) falls through to registering afresh.
-        if keys.read() != nil { await sendToken(token) }
         if await registerNow(token: token, follows: follows) {
             await sendQuiet(lastQuiet, retry: true)
             if let team = lastTeam { await sendTeam(team, retry: true) }
@@ -885,16 +889,12 @@ enum PushRegistrar {
     }
 
     /// PATCH /v1/devices/me { apnsToken, environment } on a record that had no alerts: it becomes this device's push record and
-    /// then takes the list with its levels. False when it didn't: the key is dropped (so the caller registers afresh) only on a 401.
+    /// then takes the list with its levels. False when it didn't. On a 401 the record is gone (or too new to see), so the caller registers, with the same key.
     private static func addToken(_ token: String, follows: [Follow]) async -> Bool {
         guard let request = tokenRequest(token) else { return false }
         guard let (_, http) = await send(request) else { return false }
         guard (200..<300).contains(http.statusCode) else {
-            // Only a 401 means the record is gone. Any other answer keeps the key: without it that record could never be deleted.
-            if http.statusCode == 401 {
-                keys.write(nil)
-                recordIsFollowsOnly = false
-            }
+            if http.statusCode == 401 { recordIsFollowsOnly = false }
             return false
         }
         recordIsFollowsOnly = false
@@ -927,13 +927,12 @@ enum PushRegistrar {
     }
 
     /// Sends a request with the device's Bearer key. False when there is no key, the request fails, or the relay answers
-    /// anything but 2xx. On a 401 the key is forgotten, the device registers again and the request is retried once.
+    /// anything but 2xx. On a 401 the device registers again with the same key (see `signUpKey`) and the request is retried once.
     private static func authed(retry: Bool, _ make: (String) -> URLRequest?) async -> Bool {
         guard let key = keys.read(), let request = make(key) else { return false }
         guard let (_, http) = await send(request) else { return false }
         if (200..<300).contains(http.statusCode) { return true }
         if http.statusCode == 401, retry, let r = registration {
-            keys.write(nil)
             guard await registerNow(token: r.token, follows: r.follows) else { return false }
             await sendQuiet(lastQuiet, retry: false)
             if let team = lastTeam { await sendTeam(team, retry: false) }
@@ -941,7 +940,6 @@ enum PushRegistrar {
         }
         // A record without alerts the relay no longer knows (expired after 90 days, say): make it again, ids only.
         if http.statusCode == 401, retry, recordIsFollowsOnly, let follows = keepCurrentFollows, !follows.isEmpty, let body = keepCurrentBody(follows) {
-            keys.write(nil)
             guard await registerFollowsOnly(body) else { return false }
             return await authed(retry: false, make)
         }
