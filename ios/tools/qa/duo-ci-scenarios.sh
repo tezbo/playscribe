@@ -2116,7 +2116,9 @@ deldata|deldata-*) # Quinn (#1159 s-081-delete-my-data): the Settings row, the c
       c=$(xcrun simctl get_app_container "$UDID" $B data); echo "deldata files left: $(cd "$c" && find Documents "Library/Application Support" Library/Caches tmp -type f 2>/dev/null | head -40 | tr '\n' ';')"
       echo "deldata state: $(python3 -c "import json,sys;d=json.load(open(sys.argv[1]));print({k:(len(v) if isinstance(v,(list,dict)) else v) for k,v in d.items()})" "$c/Library/Application Support/playscribe-state.json" 2>&1 | cut -c1-600)"
       xcrun simctl terminate "$UDID" $B; sleep 2; xcrun simctl launch "$UDID" $B >/dev/null; sleep 10; snap deldata done-4-relaunch; ddlist relaunch
-    else read -r cx cy a b <<<"$(ddbtn 'Button +"Close"' tail)"; [ -n "${cx:-}" ] && sim-use tap -x $cx -y $cy --device "$UDID" >/dev/null 2>&1; sleep 2; ddlist after-close 40 | grep -iE 'delete my data|couldn'; fi
+    else read -r cx cy a b <<<"$(ddbtn 'Button +"Close"' tail)"; [ -n "${cx:-}" ] && sim-use tap -x $cx -y $cy --device "$UDID" >/dev/null 2>&1; sleep 2; ddlist after-close 40 | grep -iE 'delete my data|couldn';
+      # The footer is two paragraphs (ceac8c15): at the largest text it needs its own stills.
+      case "$v" in ax5*) for q in 1 2 3; do sim-use swipe --from $sx,480 --to $sx,200 --duration 2 --device "$UDID" >/dev/null 2>&1; sleep 2; snap deldata "$v-4-footer$q"; done;; esac; fi
   done ;;
 offerpin|offerpin-*) # Quinn (#1180 bug-276): the PINNED alerts offer at AX5 (it stops at AX3 itself): its three lines must hold the whole heading. Closed portrait and Tabletop.
   for v in closed tabletop; do launch -qaRoute add-game-offer/dawnwalker/pill -UIPreferredContentSizeCategoryName $AX5; sleep 5
