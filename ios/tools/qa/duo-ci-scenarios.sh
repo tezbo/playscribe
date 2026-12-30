@@ -2160,13 +2160,22 @@ posecards|posecards-*) # Quinn (#1182 bug-275): the pose tip card hugs its words
   pc std-prompt $L tour/pose/prompt -; pc ax5-prompt $AX5 tour/pose/prompt -; pc ax5-prompt-land $AX5 tour/pose/prompt land
   pc std-tabletop $L tour/pose/tabletop tt; pc ax5-tabletop $AX5 tour/pose/tabletop tt
   pc std-welcome $L tour/welcome -; pc std-tourcard $L tour/2 -; pc std-toast $L quick/undo/hold -; pc ax5-toast $AX5 quick/undo/hold - ;;
+offerhang) # Quinn: the pinned alerts offer at AX5 folded to Tabletop gave an EMPTY outline 20 s after the fold in 2 of 2 runs (52763318131, 52779894726). Is the app stuck? Outline lines, CPU and a stack sample over 60 s, with and without the pill, AX5 and std.
+  for v in ax5-pill ax5-nopill std-pill; do z=$AX5; r=add-game-offer/dawnwalker/pill; case $v in std*) z=UICTContentSizeCategoryL;; esac; case $v in *nopill) r=add-game-offer/dawnwalker;; esac
+    launch -qaRoute $r -UIPreferredContentSizeCategoryName $z; sleep 5; fold 90 portrait || echo "offerhang $v: FOLD FAILED"
+    for k in 1 2 3 4; do sleep 12; pid=$(pgrep -x Playscribe | head -1)
+      echo "offerhang $v t=$k: outline $(sim-use ui --device "$UDID" 2>/dev/null | grep -c '@') lines; cpu $(ps -o %cpu=,time= -p "${pid:-1}")"
+      [ $k = 2 ] && [ -n "$pid" ] && sample "$pid" 2 -file "$OUT/offerhang-$v-sample.txt" >/dev/null 2>&1; done
+    snap offerhang "$v"; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Know when|Turn on alerts|Not now' | cut -c1-170 | sed "s/^/offerhang $v: /"
+    sed -n '/main-thread/,/^ *[0-9]* Thread_/p' "$OUT/offerhang-$v-sample.txt" 2>/dev/null | head -70 | cut -c1-190 | sed "s/^/offerhang $v: /"
+  done ;;
 offerview|offerview-*) # Quinn (#1162 bug-264): demo Library, scroll in small steps until BOTH alerts-offer buttons are whole on screen, then a still. offerview-<std|ax5>-<closed|landscape|book|tabletop|openl>; default all ten.
   vs="ax5-book ax5-closed ax5-landscape ax5-tabletop ax5-openl std-book std-closed std-landscape std-tabletop std-openl"; case "$s" in offerview-*) vs="${s#offerview-}";; esac
   for v in $vs; do
     sz=UICTContentSizeCategoryL; case "$v" in ax5*) sz=$AX5;; esac; ori=portrait; case "$v" in *landscape) ori=landscape;; esac
     launch -qaRoute demo -qaOrientation $ori -UIPreferredContentSizeCategoryName $sz; sleep 6
     sx=200; sa=500; sb=420; lo=40; hi=640
-    case "$v" in *landscape) sa=360; sb=280; hi=430 ;;
+    case "$v" in *landscape) sa=360; sb=280; lo=6; hi=440 ;;
       *book) fold 120 landscape-left || { echo "offerview $v: FOLD FAILED"; continue; }; sleep 10; sx=200; sa=520; sb=440; lo=20; hi=630 ;;
       *openl) fold 180 landscape-left || { echo "offerview $v: FOLD FAILED"; continue; }; sleep 10; sx=300; sa=520; sb=440; lo=20; hi=630 ;;
       *openp) fold 180 portrait || { echo "offerview $v: FOLD FAILED"; continue; }; sleep 10; sx=8; sa=700; sb=600; lo=110; hi=840 ;;
@@ -2181,7 +2190,10 @@ print('yes' if len(r)>=3 and all(y>=$lo and y+h<=$hi for x,y,w,h in r) else 'no'
       [ "$ok" = yes ] && break
       ty=$(echo "$ui" | grep -E 'Button +"Turn on alerts"' | grep -o '([0-9.-]*,[0-9.-]*' | tail -1 | cut -d, -f2); echo "offerview $v step $k: turn-on y=${ty:-none}"
       # Gone past the card (its button is above the visible part): come back in smaller steps.
-      if [ -n "$ty" ] && [ "${ty%.*}" -lt $lo ]; then sim-use swipe --from $sx,$sb --to $sx,$((sb+50)) --duration 0.8 --device "$UDID" >/dev/null 2>&1
+      hy=$(echo "$ui" | grep -E 'Heading +"(Know when|Alerts are off)' | grep -o '([0-9.-]*,[0-9.-]*' | tail -1 | cut -d, -f2)
+      # Seen but not whole: creep, with no flick (run 52779894726: a flick of 80 pt moved the card 215 to 264).
+      if [ -n "$ty" ] && [ -n "$hy" ] && [ "${hy%.*}" -ge $lo ]; then sim-use swipe --from $sx,$sa --to $sx,$((sa-45)) --duration 2 --device "$UDID" >/dev/null 2>&1
+      elif [ -n "$ty" ]; then sim-use swipe --from $sx,$sb --to $sx,$((sb+50)) --duration 0.8 --device "$UDID" >/dev/null 2>&1
       else sim-use swipe --from $sx,$sa --to $sx,$sb --duration 0.5 --device "$UDID" >/dev/null 2>&1; fi; sleep 1.5; done
     echo "offerview $v: both buttons whole: $ok after $k swipes"; echo "$ui" | grep -E 'Know when|Turn on alerts|Not now' | cut -c1-170 | sed "s/^/offerview $v: /"; snap offerview "$v"
   done ;;
