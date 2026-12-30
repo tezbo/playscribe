@@ -2064,6 +2064,40 @@ print('yes' if len(r)>=2 and all(y>=$lo and y+h<=$hi for x,y,w,h in r) else 'no'
       else sim-use swipe --from $sx,$sa --to $sx,$sb --duration 0.5 --device "$UDID" >/dev/null 2>&1; fi; sleep 1.5; done
     echo "keepview $v: both buttons whole: $ok after $k swipes"; echo "$ui" | grep -E 'Check your games|Turn on|Not now|take up to|random code' | cut -c1-170 | sed "s/^/keepview $v: /"; snap keepview "$v"
   done ;;
+shelfqa|shelfqa-*) # Quinn (s-081 Shelf trial, points 2, 4, 6): run on the Shelf trial build. 2: no scroll, pull down or sideways swipe on the page may start going back. 6: a tile scrolled away, or a game opened from the deck, slides (zooms=false in the trace). 4: with the system's Reduce Motion on, open and Back are filmed as frames.
+  vs="closed openl"; case "$s" in shelfqa-*) vs="${s#shelfqa-}";; esac
+  sqtap() { local k ln x y; for k in 1 2 3 4 5; do ln=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1); [ -n "$ln" ] && break; sleep 2; done; echo "shelfqa $v tap $1: ${ln:-NOT LISTED}" | cut -c1-170; [ -n "$ln" ] || return 1
+    read -r x y <<<"$(echo "$ln" | grep -oE '\(-?[0-9.]+,-?[0-9.]+ [0-9.]+x[0-9.]+\)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}')"; sim-use tap -x "$x" -y "$y" --device "$UDID" >/dev/null 2>&1; }
+  sqat() { local u; u=$(sim-use ui --device "$UDID" 2>/dev/null); if echo "$u" | grep -q '#gameBack'; then echo "shelfqa $v $1: GAME PAGE"; elif echo "$u" | grep -q '#tile-'; then echo "shelfqa $v $1: LIBRARY"; else echo "shelfqa $v $1: other: $(echo "$u" | grep -E 'Heading' | head -2 | cut -c1-90 | tr '\n' ';')"; fi; }
+  sqtrace() { local c; c=$(xcrun simctl get_app_container "$UDID" $B data 2>/dev/null); sed "s/^/shelfqa $v trace $1: /" "$c/Documents/qa-shelf.txt" 2>/dev/null | tail -12; rm -f "$c/Documents/qa-shelf.txt"; }
+  sqtile() { local k; for k in 1 2 3 4 5 6; do sim-use ui --device "$UDID" 2>/dev/null | grep '#tile-control-resonant' | grep -oE '\(-?[0-9]+,-?[0-9]+' | tr -d '(' | awk -F, -v lo=$ty0 -v hi=$ty1 '{exit !($2>=lo && $2<=hi)}' && return 0; sim-use swipe --from $mx,$((ym+40)) --to $mx,$((ym-60)) --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; done; }
+  for v in $vs; do
+    mx=200; ym=430; ty0=40; ty1=420; hx0=80; hx1=360; hy=180
+    launch -qaRoute demo -qaShelfTrace YES; sleep 6
+    case "$v" in openl) fold 180 landscape-left || { echo "shelfqa $v: FOLD FAILED"; continue; }; sleep 12; hx1=420; ym=400; ty1=440;; esac
+    sqtrace start >/dev/null; sqtile; sqtap '#tile-control-resonant' || continue; sleep 4; sqat opened; sqtrace opened; snap shelfqa "$v-1-page"
+    # Point 2, each from the middle of the page, never the edge.
+    sim-use swipe --from $mx,$((ym-150)) --to $mx,$((ym+120)) --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 3; sqat "after a pull down at the top"; snap shelfqa "$v-2-after-pull-down"
+    sqat x >/dev/null; sim-use swipe --from $mx,$((ym+100)) --to $mx,$((ym-150)) --duration 0.4 --device "$UDID" >/dev/null 2>&1; sleep 3; sqat "after a scroll down the page"
+    sim-use swipe --from $mx,$((ym-120)) --to $mx,$((ym+150)) --duration 0.15 --device "$UDID" >/dev/null 2>&1; sleep 3; sqat "after a fast flick back up"
+    sim-use swipe --from $hx0,$hy --to $hx1,$hy --duration 0.4 --device "$UDID" >/dev/null 2>&1; sleep 3; sqat "after a sideways swipe on the hero"; snap shelfqa "$v-3-after-sideways"
+    sqtrace gestures
+    # Point 6a: opened from the deck, not a tile.
+    launch -qaRoute demo -qaShelfTrace YES; sleep 4; [ "$v" = openl ] && { fold 180 landscape-left; sleep 10; }
+    sqtrace start >/dev/null; sqtap '#deckCard|#heroCard|, version 1\.2\.1' ; sleep 4; sqat "opened from the deck"; sqtrace deck
+    # Point 6b: opened from the Updates tab.
+    launch -qaRoute demo -qaShelfTrace YES; sleep 4; [ "$v" = openl ] && { fold 180 landscape-left; sleep 10; }
+    sqtap '#arrow.down.circle'; sleep 3; sqtrace start >/dev/null; sqtap 'Button +"CONTROL Resonant|Button .*CONTROL Resonant'; sleep 4; sqat "opened from Updates"; sqtrace updates
+  done
+  # Point 4: Reduce Motion, the system's own setting, read by the app at launch.
+  v=reduce; xcrun simctl spawn "$UDID" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true; mx=200; ym=430; ty0=40; ty1=420
+  launch -qaRoute demo -qaShelfTrace YES; sleep 6; sqtile
+  for step in open back; do
+    f=/tmp/shelfqa-$step.mov; rm -f $f; xcrun simctl io "$UDID" recordVideo --display=$(did) --codec h264 --force $f >/dev/null 2>&1 & rp=$!; sleep 3
+    if [ $step = open ]; then sqtap '#tile-control-resonant'; else sqtap '#gameBack'; fi; sleep 3; kill -INT $rp; wait $rp 2>/dev/null
+    sqat "$step done"; ffmpeg -loglevel error -y -i $f -vf "mpdecimate,scale=233:-1,tile=8x3" -frames:v 1 "$OUT/$SHA-shelfqa-reduce-$step-frames-shot.png" || echo "shelfqa reduce $step: no frames"
+  done; sqtrace reduce
+  xcrun simctl spawn "$UDID" defaults write com.apple.Accessibility ReduceMotionEnabled -bool false ;;
 offerview|offerview-*) # Quinn (#1162 bug-264): demo Library, scroll in small steps until BOTH alerts-offer buttons are whole on screen, then a still. offerview-<std|ax5>-<closed|landscape|book|tabletop|openl>; default all ten.
   vs="ax5-book ax5-closed ax5-landscape ax5-tabletop ax5-openl std-book std-closed std-landscape std-tabletop std-openl"; case "$s" in offerview-*) vs="${s#offerview-}";; esac
   for v in $vs; do
