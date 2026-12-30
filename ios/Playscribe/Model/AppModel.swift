@@ -2156,6 +2156,7 @@ final class AppModel {
                                             bundles: [], verification: .official)],
                 headline: "Quality of life changes", summary: "QA fixture. Not a real release.", keyChanges: [],
                 simulated: true, arrivesAt: now.addingTimeInterval(-60))
+            nav.expanded = nav.expanded.filter { !$0.key.hasPrefix("cat:\(release.id):") }   // every group shut: open ones are saved between launches
             data.simulated.removeAll { $0.id == release.id }
             data.simulated.insert(release, at: 0)
             tick()
