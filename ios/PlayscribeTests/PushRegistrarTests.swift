@@ -29,6 +29,8 @@ nonisolated final class StubRelay: URLProtocol, @unchecked Sendable {
         }
         Self.record(r)
         let (code, data) = Self.handler?(r) ?? (200, Data())
+        // 0: the relay did its part but the answer never arrived.
+        guard code != 0 else { client?.urlProtocol(self, didFailWithError: URLError(.networkConnectionLost)); return }
         let resp = HTTPURLResponse(url: request.url!, statusCode: code, httpVersion: nil, headerFields: nil)!
         client?.urlProtocol(self, didReceive: resp, cacheStoragePolicy: .notAllowed)
         client?.urlProtocol(self, didLoad: data)
@@ -47,6 +49,7 @@ nonisolated final class StubRelay: URLProtocol, @unchecked Sendable {
         PushRegistrar.relayOverride = URL(string: "https://relay.test")
         PushRegistrar.keys = .memory(key)
         PushRegistrar.staleKeys = .memory()
+        PushRegistrar.signUpKeys = .memory()
         StubRelay.seen = []
         StubRelay.handler = nil
         PushRegistrar.appCallsEnabled = false
@@ -92,7 +95,9 @@ nonisolated final class StubRelay: URLProtocol, @unchecked Sendable {
         await PushRegistrar.syncKeepCurrent(true, follows: follows)?.value
         let post = try #require(StubRelay.seen.first)
         #expect(paths() == ["POST /v1/follows"])
-        #expect(post.value(forHTTPHeaderField: "Authorization") == nil, "no key exists yet, so none is sent")
+        let sent = try #require(post.value(forHTTPHeaderField: "Authorization"))
+        #expect(sent.range(of: "^Bearer [A-Za-z0-9_-]{43}$", options: .regularExpression) != nil, "the key this phone made for the sign-up, in the relay's form (bug-281)")
+        #expect(PushRegistrar.signUpKeys.read() == nil, "answered, so only the relay's key is kept")
         #expect(Array(json(post).keys) == ["follows"])
         #expect(PushRegistrar.keys.read() == "k-follows")
         #expect(PushRegistrar.keepCurrentLastSent != nil)
