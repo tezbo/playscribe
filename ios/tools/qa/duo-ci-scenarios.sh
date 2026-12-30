@@ -2019,6 +2019,23 @@ tourreal|tourreal-ax5) # Quinn (Nadia, #1143 with #1144): the REAL first run wit
   snap "$s" 2-tip; trout tip; sleep 6
   trtap '#tourTipGotIt' || continue; sleep 4; snap "$s" 3-offer; trout offer
   trtap '#tourAlertsNotNow' || continue; echo "tourreal: Not now tapped $(date -u +%H:%M:%SZ)"; sleep 3; snap "$s" 4-after-not-now-3s; trout after; sleep 25; snap "$s" 5-later ;;
+samename|samename-*) # Quinn (Remy, #1164 bug-265): samename/dawnwalker opens with every change group shut; scroll to Fixed's "Quality of life changes", still, tap it, still, tap again, still. samename-<std|ax5>-<closed|openp|book>; default std-closed std-openp ax5-closed ax5-book.
+  vs="std-closed std-openp ax5-closed ax5-book"; case "$s" in samename-*) vs="${s#samename-}";; esac
+  for v in $vs; do
+    sz=UICTContentSizeCategoryL; case "$v" in ax5*) sz=$AX5;; esac
+    launch -qaRoute samename/dawnwalker -UIPreferredContentSizeCategoryName $sz; sleep 8
+    sx=233; sa=520; sb=320; lo=150; hi=560
+    case "$v" in *openp) fold 180 portrait || { echo "samename $v: FOLD FAILED"; continue; }; sleep 12; sx=333; sa=700; sb=450; hi=800 ;; *book) fold 120 landscape-left || { echo "samename $v: FOLD FAILED"; continue; }; sleep 12; sx=680; sa=460; sb=260; lo=80; hi=520 ;; esac
+    smline() { sim-use ui --device "$UDID" 2>/dev/null | grep -E '"Quality of life changes, Fixed' | head -1; }
+    smxy() { echo "$1" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}'; }
+    smlist() { sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Quality of life|Added a button|Fixed the cursor|Heading' | cut -c1-170 | sed "s/^/samename $v $1: /"; }
+    smy=""; for k in $(seq 0 24); do ln=$(smline); read -r smx smy <<<"$(smxy "$ln")"; [ -n "$smy" ] && [ "$smy" -gt $lo ] && [ "$smy" -lt $hi ] && break; smy=""
+      sim-use swipe --from $sx,$sa --to $sx,$sb --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; done
+    if [ -z "$smy" ]; then echo "samename $v: Fixed group NOT REACHED"; snap samename "$v-0-not-reached"; smlist not-reached; continue; fi
+    snap samename "$v-1-shut"; smlist shut
+    sim-use tap -x $smx -y $smy --device "$UDID" >/dev/null 2>&1; echo "samename $v: tapped Fixed at $smx,$smy"; sleep 3; snap samename "$v-2-fixed-open"; smlist open
+    sim-use tap -x $smx -y $smy --device "$UDID" >/dev/null 2>&1; sleep 3; snap samename "$v-3-shut-again"; smlist shut-again
+  done ;;
 tourprompt|tourprompt-first) # Quinn (Iris hold 8201180901, #1143): Closed std, the alerts offer left up for more than 60 s, then Not now, then a still about 3 s later: the Book prompt must show on its own (it hides itself after 20 s).
   launch -qaRoute tour/deadend/200611/done -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 8
   ln=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#outerNoticeNotNow' | head -1); echo "tourprompt notice Not now: ${ln:-NONE}"
