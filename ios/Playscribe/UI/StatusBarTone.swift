@@ -136,9 +136,13 @@ final class StatusBarTone {
     }
 
     /// Where the clock and Wi-Fi start: they sit in the status bar's trailing 110 pt (the Duo's pocket on the cover display, the
-    /// trailing corner on the inner display). Art that ends before this x is not under them.
+    /// trailing corner on the inner display). The pocket's shade is sized from it.
     nonisolated static let clockZone: CGFloat = 110
-    var clockMinX: CGFloat { width > 0 ? width - Self.clockZone : -.infinity }
+    /// Art is under the glyphs only when it reaches past their middle, 48 pt from the trailing edge in the Closed pocket and in Book
+    /// (71 pt in Tabletop and Open portrait). bug-273: with the whole 110 pt zone, the empty Library's card, which ends 100 pt from the
+    /// edge, held the clock white over cream on the first two screens of a fresh install.
+    nonisolated static let clockReach: CGFloat = 48
+    var clockMinX: CGFloat { width > 0 ? width - Self.clockReach : -.infinity }
 
     /// The clock's band on the Closed cover display (a portrait window under 500 pt wide); nil everywhere else, where the status bar frame is the clock's.
     var clockBand: ClosedRange<CGFloat>? {
@@ -161,6 +165,9 @@ final class StatusBarTone {
     /// the bar but covers them (a game page's header, 41 to 171 pt) is. The Library's cover leaving the screen turned the glyphs dark
     /// only once it was gone (about a second late) because the test looked at the 2 pt bar.
     nonisolated static let closedClockBand: ClosedRange<CGFloat> = 90...140
+
+    /// Open portrait keeps a solid navigation bar under the clock.
+    static func hasSolidBar(pose: Pose, landscape: Bool) -> Bool { pose == .flat && !landscape }
 
     /// The tail under the pocket's shade: smoothstep from full to clear, so neither end shows an edge.
     nonisolated static let pocketFadeHeight: CGFloat = 64
@@ -232,6 +239,7 @@ private struct StatusBarArt: ViewModifier {
     /// here sat in the cover's layout frame, 16 pt short of the art on each side, and showed as a dark box with a hard edge.
     let shades: Bool
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.duo) private var duo
     @State private var id = UUID()
     @State private var scrim: CGFloat = 0
     /// The height of the Closed pocket's trailing scrim, from the art's top edge down past the clock and Wi-Fi.
@@ -279,14 +287,24 @@ private struct StatusBarArt: ViewModifier {
                 frame = new
                 publish()
             }
+            .onChange(of: underSolidBar) { publish() }
             .onAppear { onScreen = true; publish() }
             .onDisappear { onScreen = false; if reports { StatusBarTone.shared.report(id, frame: nil) } }
     }
 
+    /// Open portrait: the navigation bar is always the solid page colour (`tabletopChrome`), so art that scrolls up goes behind it and is
+    /// never under the clock (bug-273: the clock stayed white on that cream bar).
+    private var underSolidBar: Bool { StatusBarTone.hasSolidBar(pose: duo.pose, landscape: duo.isLandscape) }
+
     private func publish() {
         let tone = StatusBarTone.shared
         guard reports else { return }
-        guard onScreen else { tone.report(id, frame: nil); return }
+        guard onScreen, !underSolidBar else {
+            tone.report(id, frame: nil)
+            if scrim != 0 { scrim = 0 }
+            if pocketScrim != 0 { pocketScrim = 0 }
+            return
+        }
         // Only art that spans most of the bar counts: a tile or thumbnail scrolled under it does not.
         let wide = tone.width > 0 && frame.width >= tone.width * 0.6
         tone.report(id, frame: wide ? frame : nil, label: label)
@@ -295,7 +313,7 @@ private struct StatusBarArt: ViewModifier {
         if abs(next - scrim) > 0.5 { scrim = next }
         // bug-147: art under the Closed pocket gets a soft trailing scrim so the light glyphs hold over bright art too.
         let band = tone.clockBand
-        let pocket = wide && band != nil && frame.minY < band!.lowerBound && frame.maxY > band!.upperBound ? band!.upperBound + 24 - frame.minY : 0
+        let pocket = wide && frame.maxX > tone.clockMinX && band != nil && frame.minY < band!.lowerBound && frame.maxY > band!.upperBound ? band!.upperBound + 24 - frame.minY : 0
         if abs(pocket - pocketScrim) > 0.5 { pocketScrim = pocket }
     }
 }

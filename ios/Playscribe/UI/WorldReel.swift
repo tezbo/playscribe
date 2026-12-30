@@ -90,6 +90,7 @@ struct WorldReelStage: View {
             }
         }
         .clipped()
+        .statusBarArt("world reel")   // it runs under the clock, as the one backdrop it replaces does (bug-273: black clock on dark art)
         .allowsHitTesting(false)
         .accessibilityHidden(true)
         .onAppear {

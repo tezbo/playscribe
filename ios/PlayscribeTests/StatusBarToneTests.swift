@@ -140,6 +140,37 @@ struct StatusBarToneWindowTests {
         #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [hero], coverUp: false, tour: true))
     }
 
+    /// bug-273: the first two screens of a fresh install, Closed, light. The empty Library's dark card ends 100 pt from the edge, clear of the
+    /// clock, and full-width art still counts.
+    @Test @MainActor func artThatStopsShortOfTheGlyphsDoesNotWhitenThem() {
+        let band = StatusBarTone.closedClockBand, minX = 466 - StatusBarTone.clockReach
+        let emptyLibraryCard = CGRect(x: 16, y: 24, width: 350, height: 220)
+        #expect(!StatusBarTone.isLight(current: true, barBottom: 2, art: [emptyLibraryCard], coverUp: false, clockMinX: minX, clockBand: band))
+        #expect(!StatusBarTone.isLight(current: true, barBottom: 2, art: [emptyLibraryCard], coverUp: false, tour: true, clockMinX: minX, clockBand: band))
+        let cover = CGRect(x: 0, y: 0, width: 466, height: 506)
+        #expect(StatusBarTone.isLight(current: false, barBottom: 2, art: [cover], coverUp: false, clockMinX: minX, clockBand: band))
+        #expect(!StatusBarTone.isLight(current: true, barBottom: 2, art: [cover], coverUp: false, sheetUp: true, clockMinX: minX, clockBand: band),
+                "the picker's page over a full Library (Replay tour)")
+    }
+
+    /// bug-273: in Open portrait the bar is solid cream, so art scrolled behind it never counts. No other pose has one.
+    @Test @MainActor func onlyOpenPortraitHasASolidBar() {
+        #expect(StatusBarTone.hasSolidBar(pose: .flat, landscape: false))
+        #expect(!StatusBarTone.hasSolidBar(pose: .flat, landscape: true))
+        for pose in [Pose.closed, .book, .tabletop] { #expect(!StatusBarTone.hasSolidBar(pose: pose, landscape: false)) }
+    }
+
+    /// bug-273: a Closed portrait band that runs under the rail must cover the clock and the Wi-Fi ring, or stop at the rail.
+    @Test @MainActor func aHeaderBandNeverEndsBetweenTheClockAndTheRing() {
+        let top: CGFloat = 24   // CI cover: the band starts at 24
+        for ax in [false, true] where PageArtBand.runsUnderRail(pose: .closed, landscape: false, ax: ax) {
+            #expect(top + PageArtBand.height(pose: .closed, landscape: false, ax: ax) >= StatusBarTone.closedClockBand.upperBound + StatusBarTone.hysteresis)
+        }
+        #expect(!PageArtBand.runsUnderRail(pose: .closed, landscape: false, ax: true))
+        #expect(PageArtBand.runsUnderRail(pose: .closed, landscape: false, ax: false))
+        #expect(PageArtBand.runsUnderRail(pose: .closed, landscape: true, ax: true), "Closed landscape draws no clock")
+    }
+
     /// The clock's side shade starts its tail at full strength, ends clear and never steps by more than a tenth, so no line shows on
     /// bright art.
     @Test func pocketShadeEasesOutWithNoEdge() {

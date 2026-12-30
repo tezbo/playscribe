@@ -175,6 +175,7 @@ struct PageArtBand: View {
         default: ax ? 110 : 170
         }
     }
+    static func runsUnderRail(pose: Pose, landscape: Bool, ax: Bool) -> Bool { pose == .closed && (landscape || !ax) }
     /// Iris on #1057: 0.3 in a band 130 pt or taller; 0.15 in the shorter ones (Closed landscape 88, the AX bands), where faces
     /// sat on the top edge at 0.3. Index games such as GTA VI have no per-game value, so the band's height decides.
     static func defaultFocusY(bandHeight: CGFloat) -> Double { bandHeight >= 130 ? 0.3 : 0.15 }
@@ -214,7 +215,9 @@ struct PageArtBand: View {
         .modifier(ExtensionUnlessSlim(slim: slim || !extendsUnderRail))
         // bug-076 (Iris, Closed): the art runs to the trailing screen edge, behind the rail column, as the update page's does in
         // portrait. The rail's controls keep their own glass; nothing else moves. Other poses keep their band as it was.
-        .ignoresSafeArea(.container, edges: duo.pose == .closed ? .trailing : [])
+        // bug-273: at accessibility sizes the Closed portrait band is so short it ends between the clock and the Wi-Fi ring, and no one glyph
+        // colour reads on both, so there it stops at the rail and the clock stands on the page.
+        .ignoresSafeArea(.container, edges: Self.runsUnderRail(pose: duo.pose, landscape: duo.isLandscape, ax: typeSize.isAccessibilitySize) ? .trailing : [])
         .accessibilityHidden(true)
     }
 }
