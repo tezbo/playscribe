@@ -37,8 +37,10 @@ final class SameNameGroupsUITests: XCTestCase {
             // And shut again, so the run's recording shows both directions.
             groups.element(boundBy: 1).tap()
             XCTAssertTrue(any(app, beginning: "Fixed the cursor jumping").firstMatch.waitForNonExistence(timeout: 5), "Fixed's group should shut again (ax5 \(ax5))")
+            Thread.sleep(forTimeInterval: 1)
             app.terminate()
         }
+        XCTFail("RECORDING ONLY: reached the end with every check above passed; failing keeps the run's screen video. Never merge.")
     }
 
     func testTwoGroupsWithOneNameReadApart() throws {
