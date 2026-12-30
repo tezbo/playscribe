@@ -23,7 +23,8 @@
 // (fine-grained GitHub token, this repository only, Actions read and write); without it the handler does nothing.
 // Decision: docs/decisions/feed-cron-worker.md.
 //
-// KV keys: d:<id> device record, t:<apnsToken> -> id, k:<sha256 deviceKey> -> id, n:<UTC date> new devices that day.
+// KV keys: d:<id> device record, t:<apnsToken> -> id, k:<sha256 deviceKey> -> id, n:<UTC date> new devices that day,
+// md:<UTC date> deletes that found no record that day.
 // A record with no APNs token (the follow-list opt-in, or a push device whose token was cleared) expires 90 days after
 // its last write; the app's weekly "still here" is the same PUT of its list, which is rewritten once a week even when
 // unchanged. A record with a token is kept until the device deletes it, as before.
@@ -44,6 +45,9 @@ const STILL_HERE_MS = 7 * 86400 * 1000
 // is about 600 of the free plan's 1,000 writes, leaving the rest for changes by existing devices, so a flood of fake
 // registrations cannot starve real users. Existing devices are never refused.
 export const MAX_NEW_PER_DAY = 150
+// Deletes with a key no record answers to: two KV deletes and a counter each. 100 a day leaves most of the free plan's 1,000 deletes to real ones,
+// which find their record and never count here.
+export const MAX_MISSED_DELETES_PER_DAY = 100
 
 const enc = new TextEncoder()
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('')
@@ -294,6 +298,9 @@ const register = async (env, request) => {
     if (had && blockedId(env, had.id)) return BLOCKED()
     const base = had ?? existing
     if (base) {
+      // Moving a token's record to a key with no record of its own makes a new record, so it passes the same limits.
+      const limited = had ? null : await newDeviceLimit(env, request)
+      if (limited) return limited
       const rec = {
         ...base,
         id: had?.id ?? (await idOf(mine)),
@@ -394,6 +401,14 @@ const deleteMe = async (env, request) => {
     // address, because a made-up key costs two deletes here; a 429 makes the app keep its key and say nothing was deleted.
     const limited = await addressLimit(env, request)
     if (limited) return limited
+    const dayKey = `md:${now().slice(0, 10)}`
+    const todays = Number((await kv.get(dayKey)) ?? 0)
+    if (todays >= MAX_MISSED_DELETES_PER_DAY) {
+      const r = bad('too many deletes today, try again tomorrow', 429)
+      r.headers.set('retry-after', '3600')
+      return r
+    }
+    await kv.put(dayKey, String(todays + 1), { expirationTtl: 172800 })
     await kv.delete(`d:${await idOf(key)}`)
     await kv.delete(`k:${await sha(key)}`)
   }

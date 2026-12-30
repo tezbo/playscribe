@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import worker, { MAX_CHECKS_PER_DAY, CHECK_COOLDOWN_SECONDS, FOLLOWS_TTL_SECONDS, MAX_NEW_PER_DAY, dispatchFeed, FEED_HOT_CRON, FEED_FULL_CRON, parseBlocklist, limrunLeakCheck, LIMRUN_LEAK_MS } from '../worker.js'
+import worker, { MAX_CHECKS_PER_DAY, CHECK_COOLDOWN_SECONDS, FOLLOWS_TTL_SECONDS, MAX_NEW_PER_DAY, MAX_MISSED_DELETES_PER_DAY, dispatchFeed, FEED_HOT_CRON, FEED_FULL_CRON, parseBlocklist, limrunLeakCheck, LIMRUN_LEAK_MS } from '../worker.js'
 
 // A KV that counts writes, because the free plan allows 1,000 a day and a relaunch must not spend any.
 const fakeKv = () => {
@@ -162,6 +162,35 @@ test('bug-281: a late delete with the key a record moved away from leaves the li
   assert.equal((await call(env, 'DELETE', '/v1/devices/me', undefined, phoneKeys[0])).status, 204)
   assert.deepEqual((await listed(env)).map((d) => d.token), [token('a')])
   assert.equal((await call(env, 'GET', '/v1/devices/me/follows', undefined, phoneKeys[1])).status, 200)
+})
+
+test('bug-281: made-up deletes stop at a daily cap, and a real record is still deleted after it', async () => {
+  const { env } = setup()
+  await call(env, 'POST', '/v1/follows', { follows: [{ gameId: 'x' }] }, phoneKeys[0])
+  const madeUp = (i) => String(i).padStart(43, 'z')
+  for (let i = 0; i < MAX_MISSED_DELETES_PER_DAY; i++) assert.equal((await call(env, 'DELETE', '/v1/devices/me', undefined, madeUp(i))).status, 204)
+  const writes = env.KV.writes
+  assert.equal((await call(env, 'DELETE', '/v1/devices/me', undefined, madeUp(999))).status, 429)
+  assert.equal(env.KV.writes, writes, 'past the cap nothing is spent')
+  assert.equal((await call(env, 'DELETE', '/v1/devices/me', undefined, phoneKeys[0])).status, 204)
+  assert.equal(records(env, 'd:').length, 0)
+})
+
+test('bug-281: one token under a new key each time passes the new-device limits; its own key never does', async () => {
+  const { env } = setup()
+  const body = { apnsToken: token('a'), follows: [{ gameId: 'x' }] }
+  await call(env, 'POST', '/v1/devices', body, phoneKeys[0])
+  env.REGISTER_LIMIT = { limit: async () => ({ success: false }) }
+  let writes = env.KV.writes
+  assert.equal((await call(env, 'POST', '/v1/devices', body, phoneKeys[1])).status, 429)
+  assert.equal(env.KV.writes, writes)
+  assert.equal((await call(env, 'POST', '/v1/devices', body, phoneKeys[0])).status, 200)
+  delete env.REGISTER_LIMIT
+  await env.KV.put(`n:${new Date().toISOString().slice(0, 10)}`, String(MAX_NEW_PER_DAY))
+  writes = env.KV.writes
+  assert.equal((await call(env, 'POST', '/v1/devices', body, phoneKeys[1])).status, 429)
+  assert.equal(env.KV.writes, writes)
+  assert.deepEqual((await listed(env)).map((d) => d.token), [token('a')], 'the record stays under its key')
 })
 
 test('patch: quiet hours set and cleared, needs the device key', async () => {
