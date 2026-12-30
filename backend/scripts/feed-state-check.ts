@@ -10,7 +10,7 @@
 // 4. Compares the top-300 PS5 coverage, games, releases and note lines, and the note words of a fixed sample (every release of
 //    the top-300 index games).
 //
-// Guards (exit 1): top-300 covered drops, the release count drops, or the sample loses words without --accept-word-loss. The
+// Guards (exit 1): releases written differently without SHAPE_STAMP raised, top-300 covered drops, the release count drops, or the sample loses words without --accept-word-loss. The
 // word guard is lesson s1-parser-silent-deletion (bug-092): a parser change deleted studios' bracketed words for days because
 // nothing counted words, only lines. When words go on purpose (a cleanup that drops broken lines), read the listed lines and
 // pass --accept-word-loss.
@@ -22,8 +22,9 @@ import { tmpdir } from 'node:os'
 import { join, resolve, sep } from 'node:path'
 import { gunzipSync } from 'node:zlib'
 import { openDb } from '../src/db.ts'
-import { exportStatic } from '../src/export.ts'
+import { exportStatic, SHAPE_STAMP } from '../src/export.ts'
 import { runIngest, seedGames } from '../src/ingest/pipeline.ts'
+import { goneLines, liveStamp, reshaped } from '../src/shape.ts'
 import { ps5Coverage } from './ps5-coverage.ts'
 import { feedProblems, plusGameProblems } from '../src/quality.ts'
 
@@ -131,7 +132,20 @@ const noFile = covA.rows.filter((r) => r.state === 'no feed file')
 for (const r of noFile) console.log(`  popular game with no feed file: ${r.name} (${r.igdbId})`)
 console.log(`Feed guards: data quality ${dataQuality.length}, popular games with no feed file ${noFile.length}`)
 
+// Every line that would leave the app, not a sample of them (#1154 went out on a sample), and the stamp that makes an open app re-read (src/shape.ts).
+const gone = goneLines(B as never, A as never)
+const goneCount = gone.reduce((n, g) => n + g.lines.length, 0)
+const goneFile = join(work, 'gone-lines.md')
+writeFileSync(goneFile, gone.map((g) => `## ${g.id}\n${g.lines.map((l) => `- ${l}`).join('\n')}\n`).join('\n'))
+console.log(`Lines leaving: ${goneCount.toLocaleString('en')} in ${gone.length.toLocaleString('en')} releases${goneCount ? `; read all of them in ${goneFile}` : ''}`)
+const changed = reshaped(B as never, A as never)
+const floor = liveStamp(JSON.parse(readFileSync(join(before, 'v1', 'index.json'), 'utf8')).games)
+const stampRaised = SHAPE_STAMP > floor
+console.log(`Releases written differently with the same data: ${changed.length.toLocaleString('en')}; SHAPE_STAMP ${stampRaised ? 'raised' : 'not raised'} (live ${floor}, here ${SHAPE_STAMP})`)
+for (const id of changed.slice(0, 5)) console.log(`  ${id}`)
+
 const failures = [
+  changed.length > 0 && !stampRaised && 'releases are written differently but SHAPE_STAMP (src/export.ts) is not raised, so an app left open keeps the old lines',
   dataQuality.length > 0 && `the Feed's data-quality guard fails (${dataQuality.length})`,
   noFile.length > 0 && 'a popular-list game has no feed file',
   (covA.ok < covB.ok || coveredOnly(covA) < coveredOnly(covB)) && 'top-300 covered dropped',

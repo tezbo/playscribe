@@ -49,7 +49,7 @@ const h = (x: number) => `${x < 10 ? x.toFixed(1) : Math.round(x)} h`
 
 /** The run summary section. Updates first seen more than `maxAgeHours` after going live (a game added late, a backfill) are
  * counted apart, so they do not pass for lag. Null when nothing new went live this run. */
-export const lagSummary = (rows: LagRow[], maxAgeHours: number): string | null => {
+export const lagSummary = (rows: LagRow[], maxAgeHours: number, isPublic = false): string | null => {
   if (!rows.length) return null
   const fresh = rows.filter((r) => r.hours <= maxAgeHours)
   const late = rows.length - fresh.length
@@ -63,7 +63,7 @@ export const lagSummary = (rows: LagRow[], maxAgeHours: number): string | null =
     '',
     'Hours from an update going live on PS5 to its notes first reaching the feed.',
     '',
-    line('Library games', fresh.filter((r) => r.library)),
+    isPublic ? '' : line('Library games', fresh.filter((r) => r.library)),
     line('All games', fresh),
     late ? `- ${late} first seen more than ${maxAgeHours} h after going live (added late or backfilled), not counted` : '',
   ].filter((l) => l !== '').join('\n') + '\n'
@@ -92,6 +92,13 @@ export const percentile = (xs: number[], p: number) => {
   const s = [...xs].sort((a, b) => a - b)
   return s[Math.min(s.length - 1, Math.ceil((p / 100) * s.length) - 1)]!
 }
+
+/** What may leave the run (t-081): the state file, the job log and the run summary are public, so they carry the overall groups only. */
+export const publicLagStats = (stats: LagStats[]) => stats.filter((s) => s.group !== 'library')
+
+/** Anything in a published lag file beyond the overall groups; the publish step refuses to go on when there is some. */
+export const lagFileProblems = (file: { groups?: { group?: unknown }[] }): string[] =>
+  (file.groups ?? []).filter((g) => g.group !== 'top300' && g.group !== 'all').map((g) => `notes-lag.json: unexpected group ${String(g.group)}`)
 
 export interface LagStats { group: 'library' | 'top300' | 'all'; n: number; median: number | null; p90: number | null; worst: { releaseId: string; hours: number }[] }
 

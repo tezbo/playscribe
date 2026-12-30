@@ -161,8 +161,18 @@ struct NoUpdatesLine: View {
             }
             .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
         } else {
-            Text(model.hasNoPatchSource(gameID) ? Self.addedByYouLine : "\(Brand.name) isn’t tracking this game’s updates yet.")
+            if model.hasNoPatchSource(gameID) {
+                // mf-07 (Ezra): the same label as search, tile and card, then the explanation under it.
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(AppModel.cantGetCaption).fontWeight(.semibold)
+                    Text(Self.addedByYouLine)
+                }
                 .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                .accessibilityElement(children: .combine)
+            } else {
+                Text("\(Brand.name) isn’t tracking this game’s updates yet.")
+                    .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+            }
         }
     }
 }

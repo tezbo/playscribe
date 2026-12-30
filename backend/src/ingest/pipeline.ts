@@ -53,6 +53,9 @@ export interface IngestSummary {
   backfill?: { dropped: number; kept: number }
 }
 
+/** What the job log may print: it is public, so the sources read and left for later are counts, and only a source that failed is named (t-081). */
+export const publicSummary = (s: IngestSummary) => ({ ...s, polled: s.polled.length, skipped: s.skipped.length })
+
 const MIN_POLL_MS = 55 * 60_000
 
 const norm = (s: string) => {

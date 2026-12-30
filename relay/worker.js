@@ -115,9 +115,13 @@ const readJson = async (request) => {
 const validToken = (t) => typeof t === 'string' && /^[0-9a-f]{64,200}$/i.test(t)
 const putJson = (kv, key, value) => kv.put(key, JSON.stringify(value))
 /** Writes a device record; one with no token also gets its expiry, and its key entry is renewed with it. */
+/** All a record without a token may hold: the games and a code, as the app promises. Alerts turned off with "Help keep my games up to date"
+ *  still on used to leave the locale, quiet hours, environment, team flag and alert levels behind. */
+const withoutAlerts = (d) => ({ id: d.id, key: d.key, token: null, follows: d.follows.map((f) => (f.gameId ? { gameId: f.gameId } : { igdbId: f.igdbId })), hourly: d.hourly === true, created: d.created, updated: d.updated })
+const holdsAlertDetails = (d) => !d.token && JSON.stringify(withoutAlerts(d)) !== JSON.stringify(d)
 const putDevice = async (kv, d) => {
   if (d.token) return putJson(kv, `d:${d.id}`, d)
-  await kv.put(`d:${d.id}`, JSON.stringify(d), { expirationTtl: FOLLOWS_TTL_SECONDS })
+  await kv.put(`d:${d.id}`, JSON.stringify(withoutAlerts(d)), { expirationTtl: FOLLOWS_TTL_SECONDS })
   await kv.put(`k:${await sha(d.key)}`, d.id, { expirationTtl: FOLLOWS_TTL_SECONDS })
 }
 const getJson = async (kv, key) => {
@@ -318,7 +322,8 @@ const patchMe = async (env, request) => {
   // A record without a token had a key entry with the 90-day expiry. Once it holds a token it is kept until deleted, so its
   // key entry is written again without one; otherwise the app would get 401 after 90 days and make a second record.
   if (!d.token && next.token) await kv.put(`k:${await sha(d.key)}`, d.id)
-  if (typeof body.team === 'boolean') await syncTeamIndex(kv, d.id, body.team)
+  if (!next.token) await syncTeamIndex(kv, d.id, false)
+  else if (typeof body.team === 'boolean') await syncTeamIndex(kv, d.id, body.team)
   return json({ deviceId: d.id })
 }
 
@@ -360,14 +365,23 @@ const putFollows = async (env, request) => {
   return json({ follows: f.follows, unknown: [] })
 }
 
+const CLEAN_PER_PAGE = 5
 const adminDevices = async (env, request) => {
   if (!(await isAdmin(env, request))) return bad('not allowed', 401)
   const cursor = new URL(request.url).searchParams.get('cursor') || undefined
   const page = await env.KV.list({ prefix: 'd:', limit: PAGE, cursor })
   const devices = []
+  let cleaned = 0
   for (const k of page.keys) {
-    const d = await getJson(env.KV, k.name)
+    let d = await getJson(env.KV, k.name)
     if (d && blockedId(env, d.id)) continue
+    // bug-267: records left by the old code are stripped here, because the Feed job reads every page each run and their app may never call again.
+    // A few a page (40 reads, a list and these stay under the 50 operations a request allows), and the expiry stays as it was.
+    if (d && holdsAlertDetails(d) && cleaned < CLEAN_PER_PAGE) {
+      d = withoutAlerts(d)
+      await env.KV.put(k.name, JSON.stringify(d), k.expiration ? { expiration: k.expiration } : { expirationTtl: FOLLOWS_TTL_SECONDS })
+      cleaned++
+    }
     if (d) devices.push({ id: d.id, token: d.token ?? null, environment: d.environment ?? null, locale: d.locale ?? null, quiet: d.quiet ?? null, team: d.team === true, hourly: d.hourly === true, follows: d.follows, updated: d.updated })
   }
   return json({ devices, cursor: page.list_complete ? null : page.cursor })
@@ -399,8 +413,7 @@ const adminDead = async (env, request) => {
     if ((await kv.get(`t:${d.token}`)) === d.id) await kv.delete(`t:${d.token}`)
     if ((await kv.get(`tm:${d.id}`)) !== null) await kv.delete(`tm:${d.id}`)
     if (d.hourly === true) {
-      const follows = d.follows.map((f) => (f.gameId ? { gameId: f.gameId } : { igdbId: f.igdbId }))
-      await putDevice(kv, { id: d.id, key: d.key, token: null, follows, hourly: true, created: d.created, updated: now() })
+      await putDevice(kv, { ...d, token: null, updated: now() })
       out.cleared++
     } else {
       await kv.delete(`d:${d.id}`)

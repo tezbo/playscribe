@@ -10,6 +10,9 @@ name: iOS UI main watch
 #           repository is public.
 #   Why hourly and not workflow_run: a run dispatched with GITHUB_TOKEN fires no workflow_run when it completes (GitHub's rule
 #   against recursive runs), so the first watched run, 47660561507, went red and nobody was told.
+#   requeue: for the same reason rerun-dropped.yml never sees the bot's own run, so jobs GitHub dropped before they got a Mac
+#           stayed dropped (52618247237: rails and inner). This job hands the newest iOS UI run on main to the same script, before
+#           report reads it. A re-queued run is no longer finished, so report waits for the real result instead of saying RED.
 on:
   schedule:
     - cron: '40 * * * *'
@@ -19,6 +22,7 @@ permissions:
   contents: read
   actions: write
   issues: write
+  checks: read
 
 concurrency:
   group: ios-ui-main-watch-${{ github.event_name }}
@@ -48,7 +52,23 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ios-ui.yml/dispatches" -X POST -f ref=main
           echo "Dispatched iOS UI on main at ${head:0:7} (last run on main: ${last:0:7})." | tee -a "$GITHUB_STEP_SUMMARY"
 
+  requeue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          RUN_ID=$(gh api "repos/$REPO/actions/workflows/ios-ui.yml/runs?branch=main&per_page=1" --jq '.workflow_runs[0].id // empty')
+          if [ -z "$RUN_ID" ]; then echo "No iOS UI run on main."; exit 0; fi
+          RUN_ID="$RUN_ID" python3 tools/ci/rerun_dropped.py
+
   report:
+    needs: requeue
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

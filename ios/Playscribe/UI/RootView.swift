@@ -223,6 +223,7 @@ struct RootView: View {
             .animation(poseAnimation, value: duo.pose)
             // s-tour-b-04: Book and Tabletop each get one tip the first time; the Closed prompt goes on any tap or scroll elsewhere.
             .onChange(of: duo.pose, initial: true) { _, pose in model.poseChanged(to: pose); model.traceSizes("pose \(pose.rawValue)", settle: true) }
+            .modifier(BookPromptAfterTour())
             // bug-257 trace: the sizes when the lower-half panel opens or closes, and 0.8 s later.
             .onChange(of: model.lowerPanelUp) { _, up in model.traceSizes(up ? "panel open" : "panel closed", settle: true) }
             // bug-257 (Quinn, tabclose3 on cba0f9a): after a fold from Closed with Add open and typed in, Close left the system's

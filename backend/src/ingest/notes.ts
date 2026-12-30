@@ -32,7 +32,7 @@ export const toLines = (body: string) =>
       .replace(/\[h\d\]([\s\S]*?)\[\/h\d\]/gi, '\n## $1\n')
       // A line that is only bold ("[b]Multiplayer Balance – Nik Skandaro [/b]", with or without a colon) is the post's own sub-heading: Steam
       // and feed posts use bold lines where other posts use heading tags. A bold lead-in to a sentence on the same line stays text.
-      .replace(/^[ \t]*\[b\]([^\[\]\n]{2,70}?)\s*:?\s*\[\/b\]\s*:?[ \t]*$/gim, '\n## $1\n')
+      .replace(/^[ \t]*(?:\[p\])?[ \t]*\[b\]([^\[\]\n]{2,70}?)\s*:?\s*\[\/b\][ \t]*:?[ \t]*(?:\[\/p\])?[ \t]*$/gim, '\n## $1\n')
       .replace(/<p[^>]*>\s*<(b|strong)>([^<]{2,70}?)\s*:?\s*<\/\1>\s*:?\s*<\/p>/gi, '\n## $2\n')
       // A studio's own [spoiler] span: the lines inside it are marked, so they stay behind the player's spoiler switch (R-5).
       .replace(/\[spoiler\]([\s\S]*?)\[\/spoiler\]/gi, (_, inner: string) => (inner.includes('\n') ? `\n${SPOILER_MARK}\n${inner}\n${SPOILER_END}\n` : `${SPOILER_INLINE}${inner}`))
@@ -105,7 +105,7 @@ export const categoryOf = (title: string): NoteCategory =>
 // mf-04: words that make a "reduced"/"increased" line a setting or presentation change, not a change to how the game plays.
 const PRESENTATION = /\b(volumes?|sound|audio|music|voice[- ]?over|subtitles?|captions?|fonts?|text size|menus?|hud|ui|cursor|icons?|tooltips?|camera|resolution|frame ?rate|fps|textures?|lighting|shadows?|brightness|colou?rs?|cutscenes?|loading screens?|animations?)\b/i
 // A line that says a fault is gone: a fix verb, a "bug fixes" label, or "no longer / now correctly" beside a fault word.
-const FIX_VERB = /^(?:(?:minor|small|various|several|some|many|other|general|more)\s+)?(?:(?:bug|stability|crash|localization|localisation|text)\s+)?(?:fix(?:ed|es|ing)?|resolved|resolves|corrected|corrects|addressed|addresses|prevented|prevents|patched)\b(?!\s+(?:price|rate|camera|position|cost|amount|damage|time|point))/i
+const FIX_VERB = /^(?:(?:minor|small|various|several|multiple|some|many|other|general|more)\s+)?(?:(?:bug|stability|crash|localization|localisation|text)\s+)?(?:fix(?:ed|es|ing)?|resolved|resolves|corrected|corrects|addressed|addresses|prevented|prevents|patched)\b(?!\s+(?:price|rate|camera|position|cost|amount|damage|time|point))/i
 const FIXED_WORD = /\bfixed\b(?!\s+(?:price|rate|camera|position|cost|amount|damage|time|point))|\bfix(?:es)?\s+(?:an?|the|for|issues?|some|where|many|several)\b/i
 const FAULT_GONE = /\bno longer\b[^.]{0,70}\b(?:crash\w*|freez\w*|hang\w*|stuck|softlock\w*|overlap\w*|clip\w*|disappear\w*|flicker\w*|falls? through|appears? (?:black|wrong|broken)|leads? to a crash)\b|\b(?:crash\w*|freez\w*|stuck|softlock\w*)\b[^.]{0,70}\bno longer\b/i
 
@@ -527,6 +527,8 @@ export const isSocialLine = (text: string) => withoutSocialCalls(text) === ''
  */
 export const isSignOffLine = (text: string, atEnd = false): boolean => {
   const t = text.trim()
+  // mf-regroup: "We will continue to make improvements so that you can enjoy X more comfortably. Thank you for your support and patience." is a promise and a thank-you, not a change.
+  if (atEnd && t.length <= 220 && /^we(?:'|’|\s+wi)ll\s+(?:continue|keep)\b/i.test(t) && /\b(?:thank(?:s| you)?|appreciate|patience)\b/i.test(t)) return true
   if (OPENS_WITH_CHANGE.test(t) || CHANGE_VERB.test(t)) return false
   const words = t.split(/\s+/).length
   // A signature: names only (each word capitalised), so "Customize your Deviation team" is not one.
@@ -535,6 +537,38 @@ export const isSignOffLine = (text: string, atEnd = false): boolean => {
   if (/^and let us know\b/i.test(t)) return true
   // A thank-you is a sign-off only at the very end of the notes, beside the other sign-offs; mid-list it may carry news ("Thanks to these changes…").
   return atEnd && /^(?:thanks|thank you)\b/i.test(t) && !/\b(?:hotfix|patch|version|here (?:is|are)|solv|fix|new|release|changes|effort)/i.test(t)
+}
+/**
+ * bug-263 (Dawnwalker 1.1): the post's first line "Update 1.1 is out now on PC, PlayStation 5, and Xbox Series X|S!" is an announcement, not a change.
+ * Dropped only as the very first line of the notes, only when it is short, names an update/patch/version number as out or live, carries no change verb,
+ * and other lines remain. Read time only: the stored notes keep the line, so PS5 evidence (which reads stored text) is untouched.
+ */
+const ANNOUNCEMENT = /\b(?:update|patch|hotfix|version|ver\.?|build)\b.*\d.*\b(?:is|are|has been|have been)\s+(?:now\s+|officially\s+)?(?:out|live|available|released|rolling out)\b|\b(?:is|are)\s+(?:now\s+)?(?:out|live|available)\b.*\b(?:update|patch|hotfix|version)\s*#?\d/i
+const CHANGE_IN_ANNOUNCEMENT = /\b(?:fix(?:ed|es)?|add(?:ed|s)|improv(?:ed|es)|remov(?:ed|es)|adjust(?:ed|s)|rework(?:ed|s)|introduc(?:ed|es)|new feature)\b/i
+/** Words that make a first line worth reading (bug-266): what it fixes, supports or brings. */
+const NAMES_CONTENT = /\b(?:bring(?:s|ing)?|includ(?:es?|ing)(?! the updates below)|with|featur\w*|contain\w*|fix\w*|address\w*|resolv\w*|solv\w*|issues?|bugs?|crash\w*|support\w*|improvements?|sdk|driver|edition|content pack|dlc|release date|and the|as well|also|players?)\b/i
+/** A test build, or one that reaches other platforms later: the player needs that line, whatever platforms it names (bug-266). */
+const NOT_OUT_YET = /\b(?:beta|demo|branch|test(?:ing|ers?)?|shortly|soon)\b/i
+/** A calendar date: when it is out, which can differ from the date on our row (bug-266, Quinn). */
+const MONTH = '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)'
+const DATED = new RegExp(`\\b${MONTH}\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?\\b|\\b\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?${MONTH}\\b`, 'i')
+/** Out on other platforms only, as far as the line says: hiding it would hide that PS5 is not named (bug-266). */
+const OTHER_PLATFORM_NAMED = /\b(?:steam|pc|windows|mac(?:os)?|linux|xbox|nintendo|switch)\b/i
+const CONSOLES_NAMED = /\bplaystation\b|\bconsoles?\b|\ball\b[^.!?]*\bplatforms\b/i
+export const isAnnouncementLine = (text: string): boolean => {
+  const t = text.trim()
+  if (t.length > 110 || !ANNOUNCEMENT.test(t) || /[.!?]\s+\S/.test(t.replace(/\d\.\d/g, ''))) return false
+  if (CHANGE_IN_ANNOUNCEMENT.test(t) || NAMES_CONTENT.test(t) || NOT_OUT_YET.test(t) || DATED.test(t)) return false
+  if (OTHER_PLATFORM_NAMED.test(t) && !PS5.test(t) && !CONSOLES_NAMED.test(t)) return false
+  return !/^(?:edit|update)\b[^:]{0,20}\d+\/\d+/i.test(t)
+}
+const withoutLeadAnnouncement = <T extends { items: NoteItem[] }>(sections: T[]): T[] => {
+  const first = sections.findIndex((s) => s.items.length > 0)
+  if (first < 0) return sections
+  const total = sections.reduce((n, s) => n + s.items.length, 0)
+  const head = sections[first]!.items[0]!
+  if (total < 2 || !isAnnouncementLine(head.text)) return sections
+  return sections.map((s, k) => (k === first ? { ...s, items: s.items.slice(1) } : s)).filter((s) => s.items.length > 0)
 }
 /** Items of a release's notes without its sign-off: the trailing run of sign-off lines (thank-yous included), and signatures or survey invites anywhere. */
 const withoutSignOff = <T extends { items: NoteItem[] }>(sections: T[]): T[] => {
@@ -622,8 +656,39 @@ const demoteSentenceTitles = (sections: NoteSection[]): NoteSection[] =>
  */
 export const stripListMark = (text: string) => text.replace(/^(?:[\s\u00b7\u2022\u2219\u25cf\u25e6\u25aa\u2023\u2043\u25ba\u25b6\u27a4\u27a2\u2794]|[*+\-\u2013\u2014>]+(?=\s))+/, '')
 
+/**
+ * A source heading that was stored as a change ("General", "Stability", "Miscellaneous" in Blood of Dawnwalker 1.2.1; 3,200 updates in
+ * 928 games on the 29 Dec feed): a bare label from this list, with another line after it, opens a group named by it and its following
+ * lines go under it, until the next such label. A label with nothing under it is dropped. Only these labels, so a table cell ("Price",
+ * "Base Stats") or a one-word change is never taken for a heading. New posts are grouped as they are read; this repairs the stored ones.
+ */
+const HEADING_LABEL = /^(?:general|miscellaneous|misc|others?|stability|performance|stability (?:&|and) performance|performance (?:&|and) stability|bug ?fix(?:es)?|fixed bugs|fixes|fixes (?:&|and) improvements|improvements|gameplay|ui|user interface|interface|audio|sound|graphics|visuals|localization|localisation|content|controls|multiplayer|balance|balancing|accessibility|quests|combat|new features|new content|technical|optimization|optimisation|miscellaneous fixes|general fixes|other changes|other fixes)$/i
+/** bug-263: words that are a heading only when they stand alone between two long lines ("Highlights" in Dawnwalker 1.1); anywhere else they may be a table cell or a change. */
+const LONE_LABEL = /^(?:highlights|key features|what(?:'|’)?s new|overview|summary)$/i
+export const regroupBareHeadings = <T extends { title: string; items: NoteItem[] }>(sections: T[]): T[] => {
+  const bare = (i: NoteItem) => i.text.trim().replace(/[:.]+$/, '')
+  const label = (i: NoteItem, k = -1, all: NoteItem[] = []) =>
+    HEADING_LABEL.test(bare(i)) || (k > 0 && k < all.length - 1 && LONE_LABEL.test(bare(i)) && all[k - 1]!.text.length >= 40 && all[k + 1]!.text.length >= 40)
+  if (!sections.some((s) => s.items.some((i, k) => label(i, k, s.items)))) return sections
+  const out: T[] = []
+  for (const s of sections) {
+    if (!s.items.some((i, k) => label(i, k, s.items))) { out.push(s); continue }
+    let cur: T | null = null
+    const lead: NoteItem[] = []
+    const groups: T[] = []
+    for (const [k, i] of s.items.entries()) {
+      if (label(i, k, s.items)) { cur = { ...s, title: i.text.trim().replace(/[:.]+$/, ''), items: [] }; groups.push(cur); continue }
+      if (cur) cur.items.push(i)
+      else lead.push(i)
+    }
+    if (lead.length) out.push({ ...s, items: lead })
+    for (const g of groups) if (g.items.length) out.push(g)
+  }
+  return out
+}
+
 export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLines = false): NoteSection[] =>
-  withoutSignOff(demoteSentenceTitles(sections)).map((s0) => {
+  withoutLeadAnnouncement(withoutSignOff(regroupBareHeadings(demoteSentenceTitles(sections)))).map((s0) => {
     const s = { ...s0, title: leadInTitle(cleanTitle(s0.title)), items: stripStray(s0.items, keepGapLines) }
     const section = sectionPlatforms(s.title)
     return {
@@ -692,6 +757,15 @@ export const mentionsXbox = (text: string) => XBOX.test(text)
 // Hosts that are never a studio's PS5 update page: Steam itself, stores, video and social sites, image CDNs.
 const NOT_A_PS5_PAGE = /(^|\.)(steampowered\.com|steamcommunity\.com|steamstatic\.com|akamaihd\.net|store\.playstation\.com|youtube\.com|youtu\.be|twitter\.com|x\.com|discord\.gg|discord\.com|reddit\.com|facebook\.com|instagram\.com|tiktok\.com|twitch\.tv|bsky\.app)$/i
 
+/** A picture or video file, not a page a reader can open for the notes (bug-268). An image service may add its sizes after "/:/". */
+export const isPictureUrl = (url: string): boolean => {
+  try {
+    return /\.(?:png|jpe?g|gif|webp|avif|svg|bmp|mp4|webm|mov)(?=$|\/:)/i.test(new URL(url).pathname)
+  } catch {
+    return false
+  }
+}
+
 /** The first link in a post to a studio page about this update on PS5 or consoles, judged by its address or link text. */
 export const ps5PageOf = (body: string): string | null => {
   const links: { url: string; text: string }[] = []
@@ -706,7 +780,7 @@ export const ps5PageOf = (body: string): string | null => {
     } catch {
       continue
     }
-    if (NOT_A_PS5_PAGE.test(host)) continue
+    if (NOT_A_PS5_PAGE.test(host) || isPictureUrl(url)) continue
     if (/ps5|playstation|console/i.test(`${url} ${text.replace(/<[^>]+>/g, ' ')}`)) return url
   }
   return null

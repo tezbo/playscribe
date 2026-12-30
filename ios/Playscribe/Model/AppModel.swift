@@ -360,6 +360,13 @@ final class AppModel {
     var tourTipRelease: String?
     /// s-tour-b-02: the tour goes on once the person is back in the Library (Back from the page).
     var tourResumeUpdates = false
+    /// mf-02: "Add N games" found no first update to open, so the tour had no tip, alerts card or pose prompt to give. Set then; when the tour
+    /// is finished the Closed Book prompt follows (the alerts offer is the Library's own N-1 offer, `alertsOfferPending`).
+    var tourDeadEnd = false
+    /// mf-02: a dead-end tour was finished with Done and its Closed Book prompt has not had its turn yet (see `bookPromptReady`).
+    var bookPromptAfterTour = false
+    /// The pose the container reads now (DuoReader, via `poseChanged`), for prompts the model offers on its own.
+    var lastPose: Pose = .closed
     /// s-tour-b-03: the release whose page carries the in-context alerts card (nil: none), and whether the person just turned alerts on.
     var tourAlertsRelease: String?
     var tourAlertsOn = false
@@ -370,6 +377,8 @@ final class AppModel {
     var qaPoseTipWanted: PoseTip?
     /// QA (INTERNAL, `tour/first`): the tour tip stays up past its 12 s, for a still shot a minute later.
     var qaHoldTourTip = false
+    /// QA (INTERNAL, mf-02): `tour/deadend/…` lets the dead-end tour's Book prompt show in a QA launch, which holds back every prompt otherwise.
+    var qaTourDeadEnd = false
     /// s-tour-b-05: the outer cover notice sheet, and where it was opened from (nil: closed).
     var outerNotice: OuterNoticeSource?
     /// s-tour-b-05: the camera was refused, so the notice reads Ezra's refused-camera words instead (the switch is off).
@@ -666,6 +675,10 @@ final class AppModel {
     var gameIssues: [String: [KnownIssue]] = [:]
     /// Companion tips per game from games/<id>.json, as the feed sent them; CompanionTip.entries filters them for showing.
     var gameTips: [String: [CompanionTip]] = [:]
+    /// mf-01: content launches the feed names, per game (games/<id>.json `contentLaunches`); read by the break page.
+    var gameLaunches: [String: [ContentLaunch]] = [:] { didSet { refreshComebackPage() } }
+    /// QA (INTERNAL, `comeback/<game>/launch`): an invented launch, kept apart so a feed refresh can't drop it before the stills.
+    var qaGameLaunches: [String: [ContentLaunch]] = [:]
     /// QA (INTERNAL, `companion-tips/<game>`): the route's tips, kept apart from `gameTips` so a feed refresh that lands after
     /// the route (it rewrites `gameTips` from games/<id>.json) can't drop them before the stills.
     var qaGameTips: [String: [CompanionTip]] = [:]
@@ -801,7 +814,7 @@ final class AppModel {
         case let .finished(s): since = s; finished = true; lead = .new; reason = nil
         default: return nil
         }
-        let summary = ComebackSummary(releases: releases(gameID), since: since, finished: finished)
+        let summary = ComebackSummary(releases: releases(gameID), since: since, finished: finished, launches: (gameLaunches[gameID] ?? []) + (qaGameLaunches[gameID] ?? []))
         guard !summary.isEmpty, !finished || summary.addsSomething else { return nil }
         return ComebackContent(summary: summary, lead: lead, reasonLine: reason)
     }
@@ -885,8 +898,9 @@ final class AppModel {
     /// the play status, which "I’m playing again" may have changed); a page whose count is unchanged is left alone.
     func refreshComebackPage() {
         guard var c = comebackPage, nav.comebackOpen == true, let gameID = nav.gameID else { return }
-        let s = ComebackSummary(releases: releases(gameID), since: c.summary.since, finished: c.summary.finished)
-        guard s.updates != c.summary.updates, !s.isEmpty, !s.finished || s.addsSomething else { return }
+        let s = ComebackSummary(releases: releases(gameID), since: c.summary.since, finished: c.summary.finished,
+                                launches: (gameLaunches[gameID] ?? []) + (qaGameLaunches[gameID] ?? []))
+        guard s.updates != c.summary.updates || s.launches != c.summary.launches, !s.isEmpty, !s.finished || s.addsSomething else { return }
         c.summary = s
         comebackPage = c
     }
@@ -1786,6 +1800,22 @@ final class AppModel {
             case "first":
                 let id = parts.count > 1 ? parts[1] : (data.collection.first { Self.newestPS5HasNotes(releases($0.gameID)) }?.gameID ?? "")
                 if let r = Self.firstTourRelease(releases(id)) { qaHoldTourTip = true; openRelease(gameID: id, releaseID: r.id); tourTipRelease = r.id; tourResumeUpdates = true; offerTourAlerts(r.id) }
+            // mf-02: `tour/deadend/<igdbID>[/done]` is "Add 1 game" through the real path with that PS5-index game (the CI feed has none of its
+            // updates): the tour's dead end. `/done` finishes the tour at once, for the Library with the alerts offer and the Book prompt.
+            case "deadend":
+                resetDemo()
+                data = PersistedState(collection: [])
+                qaTourDeadEnd = true
+                startTour()
+                if let id = parts.dropFirst().first.flatMap({ Int($0) }), let e = PS5Index.shared.entry(igdb: id) {
+                    finishTourPicking(adding: [PS5Index.shared.game(e)])
+                    if parts.contains("done") {
+                        Task { @MainActor in
+                            try? await Task.sleep(for: .seconds(2))
+                            while tourStep != nil { advanceTour() }
+                        }
+                    }
+                }
             default: startTour(picking: false)
             }
         case "demo": resetDemo()
@@ -1892,6 +1922,11 @@ final class AppModel {
             let extra = Array(parts.dropFirst())
             // `/unsorted` (bug-224): a hotfix whose notes are one unsorted group of 7 changes, as Dawnwalker's Hotfix 1.2.1 in the feed.
             let unsorted = extra.contains("unsorted")
+            // mf-01: `/launch` adds an invented free update 40 days back (Sea of Sorrow's shape), for the page's New content section.
+            if extra.contains("launch") {
+                let day = ISO8601DateFormatter.string(from: .now.addingTimeInterval(-40 * 86_400), timeZone: .gmt, formatOptions: [.withFullDate])
+                qaGameLaunches[gameID] = [ContentLaunch(id: "qa-\(gameID)@\(day)", name: "Sea of Sorrow (invented)", kind: .freeUpdate, date: day)]
+            }
             if let sim = extra.compactMap(SimKind.init(rawValue:)).first ?? (unsorted ? .hotfix : nil) {
                 if entry(gameID) == nil, let g = fixtures.games.first(where: { $0.id == gameID }) { addGames([g], status: .owned) }
                 var r = simulatedRelease(gameID: gameID, kind: sim, arrives: .now.addingTimeInterval(-60))
@@ -2855,6 +2890,8 @@ final class AppModel {
 
     /// Set when the alerts card is answered in this launch (Turn on or Not now), so the follow-list card waits for the next one.
     var alertsAnsweredThisSession = false
+    /// The Library's Turn on alerts was tapped and iPhone's own prompt has not been answered yet.
+    var alertsPromptUp = false
 
     /// The switch (Settings) and the card's Turn on. The relay call is made only by the app's own model (never a scratch store).
     func setKeepCurrent(_ on: Bool) {
