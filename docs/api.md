@@ -103,7 +103,8 @@ works without notification permission and sends **ids only**; the full list of w
    list changes, and otherwise at most once a week as the "still here": the relay rewrites an unchanged list only when the
    record is seven days old, which renews its expiry, so an unchanged weekly call costs the free plan two writes a week.
 3. **Expiry.** A record with no token is deleted by the store 90 days after its last write. A push device's record (one with a
-   token) is kept as before; clearing its token (`PATCH { apnsToken: null }`) puts it on the same 90-day clock.
+   token) is kept as before; clearing its token (`PATCH { apnsToken: null }`) puts it on the same 90-day clock
+   and strips the locale, environment, quiet hours, team flag and alert levels, so only the ids, the key, the flag and the two times are left.
 4. `DELETE /v1/devices/me` deletes it at once (the Settings switch off, alerts off for good, reset). Same answers as above.
 5. A device that also has alerts keeps one record: `PATCH /v1/devices/me { hourly: true | false }` sets the flag on it, and its
    follows (which carry the alert level) join or leave the hourly tier. `POST /v1/follows` is for devices without a registration.

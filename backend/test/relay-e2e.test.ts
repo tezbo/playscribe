@@ -64,7 +64,12 @@ test('relay end to end: register, load into the run, scrub, and no token left in
     assert.equal((check.prepare('SELECT COUNT(*) AS n FROM devices').get() as { n: number }).n, 0)
     check.close()
 
-    const sync = await run(process.execPath, [...node, 'scripts/relay-sync.ts', tokenFile], opts('test-admin'))
+    // t-081: the line the public job log gets says only that it loaded.
+    const plain = await run(process.execPath, [...node, 'scripts/relay-sync.ts', tokenFile], opts('test-admin'))
+    assert.equal(plain.stdout.trim(), 'relay-sync: loaded')
+
+    const totals = opts('test-admin')
+    const sync = await run(process.execPath, [...node, 'scripts/relay-sync.ts', tokenFile], { ...totals, env: { ...totals.env, RELAY_SYNC_TOTALS: '1' } })
     console.log(sync.stdout.trim())
     assert.match(sync.stdout, /1 devices \(0 opted in to hourly\), 1 follows, 0 follows for games we do not track/)
     const loaded = openDb(dbPath)
