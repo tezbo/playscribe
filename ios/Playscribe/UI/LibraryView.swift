@@ -850,7 +850,7 @@ struct LibraryShelf: View {
             }
             model.plusCardFocus = false
         }
-        // s-08: an inline Sort or Genre list opened (Tabletop): bring the buttons and their list to the top of the page, so the list is
+        // s-08: an inline Sort or Genre list opened (Tabletop, and Book at accessibility sizes): bring the buttons and their list to the top of the page, so the list is
         // on screen and the page's edge fade is not the only hint that it goes on (Quinn, AX5 Tabletop).
         .onChange(of: model.libraryListOpenTick) { _, _ in
             Task { @MainActor in
@@ -1014,12 +1014,13 @@ struct LibraryListControls: View {
     @Environment(\.duo) private var duo
 
     private enum Kind { case sort, genre }
-    /// Tabletop only: which list is open under the buttons (one at a time).
+    /// Where the choices open in the page: which list is open under the buttons (one at a time).
     @State private var openList: Kind?
 
     /// Tabletop, every size (Iris, genre pass): the lower half is about 537 pt and the sort items need more than that as a system menu at
     /// AX5 (Name started at y 944 of 951, bug-096), so one way to open in this pose: the choices as a list in the page, below the buttons.
-    static func opensInline(pose: Pose, size: DynamicTypeSize) -> Bool { pose == .tabletop }
+    /// Book at accessibility sizes too (bug-277): the system menu ran off the screen's left edge and across the fold there.
+    static func opensInline(pose: Pose, size: DynamicTypeSize) -> Bool { pose == .tabletop || (pose == .book && size.isAccessibilitySize) }
     private var inline: Bool { Self.opensInline(pose: duo.pose, size: typeSize) }
 
     private func label(_ lead: String, _ value: String, selected: Bool = false, oneLine: Bool) -> some View {
