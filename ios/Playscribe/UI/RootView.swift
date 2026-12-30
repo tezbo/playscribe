@@ -730,9 +730,12 @@ struct LowerMessages: View {
                 .padding(.vertical, 10)
                 .frame(minHeight: 44)
                 // 22 pt corners: a capsule on one line, and wrapped text at AX5 stays off the curved ends (Iris).
-                .background(PlayscribeRole.chipFill, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                // The shape's own shadow, so the words cast none (bug-275).
+                .background {
+                    RoundedRectangle(cornerRadius: 22, style: .continuous).fill(PlayscribeRole.chipFill)
+                        .shadow(color: .black.opacity(0.5), radius: 12, y: 4)
+                }
                 .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(PlayscribeColor.vellum300.opacity(0.2)))
-                .shadow(color: .black.opacity(0.5), radius: 12, y: 4)
                 // Clear of the rows' trailing menu buttons.
                 .padding(.trailing, duo.pose == .closed ? 56 : 0)
                 .frame(maxWidth: .infinity, alignment: .leading)
