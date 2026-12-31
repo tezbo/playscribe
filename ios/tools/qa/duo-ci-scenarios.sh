@@ -2280,6 +2280,12 @@ breaklines) # Quinn, bug-295 and bug-296: the lines under the name on a break pa
   one elden-waiting igdb-119133/waiting/yearormore $L 2; one elden-stuck igdb-119133/stuck/yearormore $L 1
   launch -qaRoute add-via-search/1905 -UIPreferredContentSizeCategoryName $L; sleep 25; snap breaklines fortnite-added
   one fortnite-bug igdb-1905/bug $L 1; one fortnite-stuck igdb-1905/stuck $L 0; one fortnite-bug-ax5 igdb-1905/bug $AX5 1 ;;
+faint2) # Quinn, #1196: the two pieces of text "faint" never reached. The Announced tag is drawn in the Updates list, not on the update page; the Genre button needs the Library scrolled from mid-screen (margin swipes moved nothing). Closed, standard, light then dark.
+  for a in light dark; do
+    launch -qaRoute ps5-state/dawnwalker/announced -qaAppearance $a -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 5
+    sim-use tap -x 418 -y 523 --device "$UDID" >/dev/null 2>&1; sleep 3; snap faint2 "tag-$a"
+    launch -qaRoute "genre/Role-playing+(RPG)" -qaAppearance $a -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 5
+    for q in 1 2; do sim-use swipe --from 233,560 --to 233,300 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap faint2 "genre-$a-$q"; done; done ;;
 faint) # Quinn, #1196 (bug-290, bug-292): small text too faint in light. Closed, standard, light then dark: the day-one line, the Announced tag, the Genre button with a genre chosen. Contrast is measured from these stills.
   for a in light dark; do
     for r in dayone/dawnwalker/open ps5-state/dawnwalker/announced; do n=${r%%/*}
