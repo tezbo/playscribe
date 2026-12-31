@@ -188,6 +188,14 @@ final class StatusBarTone {
         }
     }
 
+    /// `frame` (in the window) cut sideways to `pager`, the visible part of the pager it sits in, given in the art's own coordinates;
+    /// all of it with no pager. Zero width when the pager shows none of it. The height is never cut.
+    nonisolated static func shown(_ frame: CGRect, pager: CGRect?) -> CGRect {
+        guard let pager else { return frame }
+        let minX = max(frame.minX, frame.minX + pager.minX), maxX = min(frame.maxX, frame.minX + pager.maxX)
+        return CGRect(x: minX, y: frame.minY, width: max(0, maxX - minX), height: frame.height)
+    }
+
     nonisolated static func isLight(current: Bool, barBottom bar: CGFloat, art: [CGRect], coverUp: Bool, pageLight: Bool = true,
                                     tour: Bool = false, sheetUp: Bool = false, clockMinX: CGFloat = -.infinity,
                                     clockBand: ClosedRange<CGFloat>? = nil) -> Bool {
@@ -261,6 +269,9 @@ private struct StatusBarArt: ViewModifier {
     /// page. Art counts only while its view is on screen.
     @State private var onScreen = false
     @State private var frame: CGRect = .zero
+    /// bug-286: the part of `frame` a sideways pager shows. The Library's next update card waits past the pager's trailing edge, still reporting
+    /// its frame there; where one card fills the pager (Open at the largest text) that frame reached the clock and held it white on cream.
+    @State private var shown: CGRect = .zero
 
     // Frames are reported in both schemes, so a switch to light finds the art already known; the scrim draws in light only.
     func body(content: Content) -> some View {
@@ -295,8 +306,12 @@ private struct StatusBarArt: ViewModifier {
                         .accessibilityHidden(true)
                 }
             }
-            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { new in
-                frame = new
+            .onGeometryChange(for: [CGRect].self) { g in
+                let frame = g.frame(in: .global)
+                return [frame, StatusBarTone.shown(frame, pager: g.bounds(of: .scrollView(axis: .horizontal)))]
+            } action: { new in
+                frame = new[0]
+                shown = new[1]
                 publish()
             }
             .onChange(of: underSolidBar) { publish() }
@@ -319,7 +334,7 @@ private struct StatusBarArt: ViewModifier {
         }
         // Only art that spans most of the bar counts: a tile or thumbnail scrolled under it does not.
         let wide = tone.width > 0 && frame.width >= tone.width * 0.6
-        tone.report(id, frame: wide ? frame : nil, label: label)
+        tone.report(id, frame: wide && shown.width > 0 ? shown : nil, label: label)
         let bar = tone.barBottom
         let next = wide && frame.minY < bar && frame.maxY > bar ? max(0, bar - frame.minY + 24) : 0
         if abs(next - scrim) > 0.5 { scrim = next }
