@@ -1024,17 +1024,24 @@ struct LibraryListControls: View {
     private var inline: Bool { Self.opensInline(pose: duo.pose, size: typeSize) }
 
     private func label(_ lead: String, _ value: String, selected: Bool = false, oneLine: Bool) -> some View {
-        // Whole words at every size: wraps, never truncates.
-        Text("\(Text(lead).foregroundStyle(PlayscribeRole.textSecondary))\(Text(value).fontWeight(.semibold).foregroundStyle(PlayscribeRole.action)) \(Image(systemName: "chevron.up.chevron.down"))")
-            .font(PlayscribeFont.subheadline)
-            .foregroundStyle(PlayscribeRole.action)
-            .multilineTextAlignment(.leading)
-            // `oneLine`: the side-by-side try, which asks for the whole line so ViewThatFits can tell when it does not fit.
-            .fixedSize(horizontal: oneLine, vertical: true)
-            .padding(.horizontal, 14)
-            .padding(.vertical, typeSize.isAccessibilitySize ? 8 : 0)
-            .frame(maxWidth: oneLine ? nil : .infinity, minHeight: 44, alignment: .leading)
-            .modifier(SelectableChipGround(on: selected))
+        // The arrows have their own place beside the words: as the last character of the text they dropped to a line of their own at the
+        // largest sizes (bug-283). 3 pt is the space they had in the text, so usual sizes measure the same as before.
+        HStack(spacing: typeSize.isAccessibilitySize ? 6 : 3) {
+            // Whole words at every size: wraps, never truncates.
+            Text("\(Text(lead).foregroundStyle(PlayscribeRole.textSecondary))\(Text(value).fontWeight(.semibold).foregroundStyle(PlayscribeRole.action))")
+                .multilineTextAlignment(.leading)
+                // `oneLine`: the side-by-side try, which asks for the whole line so ViewThatFits can tell when it does not fit.
+                .fixedSize(horizontal: oneLine, vertical: true)
+            // A button that fills the column has them at its trailing edge, so Sort's and Genre's line up (Iris).
+            if typeSize.isAccessibilitySize && !oneLine { Spacer(minLength: 0) }
+            Image(systemName: "chevron.up.chevron.down").fixedSize()
+        }
+        .font(PlayscribeFont.subheadline)
+        .foregroundStyle(PlayscribeRole.action)
+        .padding(.horizontal, typeSize.isAccessibilitySize ? 18 : 14)
+        .padding(.vertical, typeSize.isAccessibilitySize ? 8 : 0)
+        .frame(maxWidth: oneLine ? nil : .infinity, minHeight: 44, alignment: .leading)
+        .modifier(SelectableChipGround(on: selected, wraps: typeSize.isAccessibilitySize))
     }
 
     private var genres: [(genre: String, count: Int)] { model.genreCountsInView() }
@@ -1073,12 +1080,11 @@ struct LibraryListControls: View {
                     .accessibilityHint(openList == .genre ? "Closes the list" : "Opens the list")
             } else {
                 Menu {
-                    Button { model.nav.genre = nil } label: {
-                        if active == nil { Label("All genres", systemImage: "checkmark") } else { Text("All genres") }
-                    }
+                    // The system's own tick: a menu drops item icons at accessibility sizes, so a checkmark icon showed nothing (bug-282).
+                    Toggle("All genres", isOn: Binding(get: { active == nil }, set: { _ in model.nav.genre = nil }))
                     ForEach(genres, id: \.genre) { g in
-                        Button { model.nav.genre = g.genre } label: {
-                            if active == g.genre { Label(g.genre, systemImage: "checkmark") } else { Text(g.genre) }
+                        Toggle(isOn: Binding(get: { active == g.genre }, set: { _ in model.nav.genre = g.genre })) {
+                            Text(g.genre)
                             Text(Self.gamesWord(g.count))
                         }
                     }
@@ -2344,10 +2350,19 @@ private struct FeedStatusLine: View {
 /// 1.5 pt action-colour outline on the selected one, so selection never rests on a 1.14:1 fill difference (Iris, #645).
 struct SelectableChipGround: ViewModifier {
     var on: Bool
-    func body(content: Content) -> some View {
+    /// The words can take several lines: the ends stay as round as one line's, so they never crowd the first and last words (bug-283).
+    var wraps = false
+    /// About half the height of one line at the largest size; a shorter button is a capsule as before.
+    static let wrappedRadius: CGFloat = 38
+
+    @ViewBuilder func body(content: Content) -> some View {
+        if wraps { ground(content, RoundedRectangle(cornerRadius: Self.wrappedRadius, style: .continuous)) } else { ground(content, Capsule()) }
+    }
+
+    private func ground(_ content: Content, _ shape: some InsettableShape) -> some View {
         content
-            .background(on ? PlayscribeRole.selectedChipFill : PlayscribeRole.chipFill, in: Capsule())
-            .overlay { if on { Capsule().strokeBorder(PlayscribeRole.action, lineWidth: 1.5) } }
+            .background(on ? PlayscribeRole.selectedChipFill : PlayscribeRole.chipFill, in: shape)
+            .overlay { if on { shape.strokeBorder(PlayscribeRole.action, lineWidth: 1.5) } }
     }
 }
 
