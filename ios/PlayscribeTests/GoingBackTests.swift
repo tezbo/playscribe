@@ -33,7 +33,7 @@ struct GoingBackTests {
         #expect(m.data.goingBack == nil)
     }
 
-    @Test("A tile tap opens the game with its tile; any other way in forgets it; moving within the game keeps it")
+    @Test("A tile tap opens the game with its tile; any other way in slides")
     func tileIsRemembered() throws {
         let m = model()
         let ids = m.data.collection.map(\.gameID)
@@ -41,21 +41,46 @@ struct GoingBackTests {
         m.livePose = .closed
         m.openFromTile(a)
         #expect(m.shelfZooms(a))
-        m.openGame(a, chapter: .updates)
-        #expect(m.shelfZooms(a), "a section change inside the open game keeps the tile")
-        m.shelfTileOnScreen = false
-        #expect(!m.shelfZooms(a), "the tile scrolled away or moved off screen after a refresh: slide, never a zoom to an empty spot")
-        m.shelfTileOnScreen = true
-        m.livePose = .tabletop
-        #expect(!m.shelfZooms(a), "Tabletop slides")
-        m.livePose = .closed
-        m.goingBack = .slide
-        #expect(!m.shelfZooms(a))
-        m.goingBack = .shelf
         m.closeGame()
         m.openGame(b)
-        #expect(!m.shelfZooms(b), "opened from somewhere else (search, an alert, the deck): slide")
+        #expect(!m.shelfZooms(b) && !m.shelfZooms(a), "opened from somewhere else (search, an alert, the deck): slide")
+        m.closeGame()
+        m.openFromTile(a)
+        m.closeGame()
+        m.openGame(a)
+        #expect(!m.shelfZooms(a), "the same game, this time from somewhere else")
+        m.closeGame()
+        m.livePose = .tabletop
+        m.openFromTile(a)
+        #expect(!m.shelfZooms(a), "Tabletop slides")
+        m.closeGame()
+        m.livePose = .closed
+        m.goingBack = .slide
+        m.openFromTile(a)
         #expect(!m.shelfZooms(a))
+    }
+
+    /// The motion is a modifier inside an `if`: if the answer changed while the page was open, the page would be rebuilt and lose its place.
+    @Test("An open page keeps its motion through sections, folds, a second game and a changed setting")
+    func motionNeverChangesWhileThePageIsOpen() throws {
+        let m = model()
+        let ids = m.data.collection.map(\.gameID)
+        let a = try #require(ids.first), b = try #require(ids.dropFirst().first)
+        m.livePose = .closed
+        m.openFromTile(a)
+        m.openGame(a, chapter: .updates)
+        #expect(m.shelfZooms(a), "a section of the open game")
+        m.livePose = .tabletop
+        #expect(m.shelfZooms(a), "a fold")
+        m.goingBack = .slide
+        #expect(m.shelfZooms(a), "the setting counts from the next game opened")
+        m.openGame(b)
+        #expect(m.shelfZooms(a) && !m.shelfZooms(b), "a second game slides over the first, which stays as it was")
+        m.closeGame()
+        #expect(m.nav.gameID == a && m.shelfZooms(a), "back on the first game")
+        m.openGame(b)
+        m.openGame(a)
+        #expect(!m.shelfZooms(a), "the same game again, over the second: its way back is that game, not the tile")
     }
 
     /// A zoom needs its source: the grid tile is one and opens as one; the list row isn't, so its page slides.

@@ -54,15 +54,12 @@ extension AppModel {
     }
 
     /// A Library tile's tap: the game opens with its tile as the place Shelf returns to. Any other way in (search, an alert, the deck,
-    /// a link inside another game) goes through openGame alone, which forgets the tile, so that page slides.
+    /// a link inside another game) goes through openGame alone, so that page slides.
     func openFromTile(_ gameID: String) {
         openGame(gameID)
-        shelfTileGameID = gameID
-        shelfTileOnScreen = true   // it was just tapped
+        shelfGameID = GoingBack.zooms(setting: goingBack, pose: livePose, openedFromTile: true) ? nav.gameID : nil
     }
 
-    /// Whether this game page's push gets the Shelf zoom now.
-    func shelfZooms(_ gameID: String) -> Bool {
-        GoingBack.zooms(setting: goingBack, pose: livePose, openedFromTile: shelfTileGameID == gameID && shelfTileOnScreen)
-    }
+    /// Whether this game page moves with the Shelf zoom.
+    func shelfZooms(_ gameID: String) -> Bool { shelfGameID == gameID }
 }

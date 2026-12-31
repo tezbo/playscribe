@@ -1722,6 +1722,19 @@ sectionmenu) # bug-282: the game page's section menu open at AX5 in Closed: one 
   SLTOP=20; launch -qaRoute gamepage/dawnwalker -UIPreferredContentSizeCategoryName $AX5; sl_tap "section picker" sections; snap sectionmenu "1-whatsnew"
   sl_tap '"Companion"' pick; sleep 2; sl_tap "section picker" again; snap sectionmenu "2-companion"
   sim-use ui --device "$UDID" 2>/dev/null | grep -E ' Button ' | cut -c1-150 ;;
+shelf) # s-081 trial: Shelf grows from and shrinks back into the tapped tile. Per pose: open by tile, scroll the page, a slow swipe back filmed, a cancelled swipe first; Tabletop slides; then Slide chosen.
+  shtile() { sim-use ui --device "$UDID" 2>/dev/null | grep 'The Blood of Dawnwalker' | grep -F '#tile-' | head -1 | grep -o '([0-9.,]* [0-9.x]*)' | tail -1 | tr '(),x' '    '; }
+  shtap() { set -- $(shtile); [ $# = 4 ] || { echo "shelf: no Dawnwalker tile"; FAILED="$FAILED shelf:tile"; return 1; }; sim-use tap -x $((${1%.*}+${3%.*}/2)) -y $((${2%.*}+${4%.*}/2)) --device "$UDID" >/dev/null 2>&1; }
+  shfilm() { # name, then the command to film
+    local n=$1 d; shift; d=$(did); xcrun simctl io "$UDID" recordVideo --display=$d --force "$OUT/$SHA-shelf-$n.mov" >/dev/null 2>&1 & local p=$!; sleep 3; "$@" >/dev/null 2>&1; sleep 3; kill -INT $p; wait $p 2>/dev/null; }
+  shback() { sim-use swipe --from 2,"$1" --to "$2","$1" --duration "$3" --device "$UDID"; }
+  for v in closed:0:portrait:330:400 openl:180:landscape-left:400:760 book:120:landscape-left:400:760 openp:180:portrait:600:520 tabletop:120:portrait:760:520; do IFS=: read -r n d o y far <<<"$v"
+    launch -qaRoute library/playing -qaAppearance light; sleep 4
+    [ "$d" = 0 ] || fold "$d" "$o" || { echo "shelf $n: FOLD FAILED"; FAILED="$FAILED shelf:$n"; continue; }
+    sleep 4; [ "$n" = closed ] && { sim-use swipe --from 233,560 --to 233,260 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; }
+    snap shelf "$n-1-library"; shfilm "$n-open" shtap || continue; sleep 1; snap shelf "$n-2-game"
+    shfilm "$n-cancel" shback "$y" $((far/6)) 1.5; snap shelf "$n-3-cancelled"
+    shfilm "$n-back" shback "$y" "$far" 3; snap shelf "$n-4-back"; done ;;
 libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Closed, Book, Open landscape, Tabletop, Closed
   # AX5: the page is tall enough to scroll past the first cards and tiles (at standard size the fixture's page ends before any mark is above the top)
   launch -qaRoute plus-demo -UIPreferredContentSizeCategoryName $AX5
