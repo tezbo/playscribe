@@ -2270,6 +2270,16 @@ final081) # Quinn, 0.8.1 final check on main: the break page's words for a stuck
   launch -qaRoute demo -UIPreferredContentSizeCategoryName $AX5; sleep 7
   if fold 180 portrait; then sleep 12; snap final081 openp-0; for q in 1 2 3 4; do sim-use swipe --from 6,760 --to 6,460 --duration 1 --device "$UDID" >/dev/null 2>&1; sleep 2; snap final081 "openp-$q"; done
   else echo "final081 openp: FOLD FAILED"; fi ;;
+faint) # Quinn, #1196 (bug-290, bug-292): small text too faint in light. Closed, standard, light then dark: the day-one line, the Announced tag, the Genre button with a genre chosen. Contrast is measured from these stills.
+  for a in light dark; do
+    for r in dayone/dawnwalker/open ps5-state/dawnwalker/announced; do n=${r%%/*}
+      launch -qaRoute $r -qaAppearance $a -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 6; snap faint "$n-$a"
+      sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Install this|Announced' | cut -c1-200 | sed "s/^/faint $n-$a: /"
+      sim-use swipe --from 6,520 --to 6,340 --duration 1 --device "$UDID" >/dev/null 2>&1; sleep 2; snap faint "$n-$a-s1"; done
+    launch -qaRoute "genre/Role-playing+(RPG)" -qaAppearance $a -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 6
+    for q in 1 2 3 4 5 6 7 8; do y=$(sim-use ui --device "$UDID" 2>/dev/null | grep '#libraryGenreMenu' | head -1 | grep -o '([0-9-]*,[0-9-]* [0-9]*x[0-9]*)' | tail -1 | tr '(),x' '    ' | awk '{print $2}')
+      [ -n "$y" ] && [ "$y" -gt 60 ] && [ "$y" -lt 520 ] && break; sim-use swipe --from 6,520 --to 6,360 --duration 1 --device "$UDID" >/dev/null 2>&1; sleep 2; done
+    snap faint "genre-$a"; done ;;
 clockpair) # Quinn, bug-286 (Iris): the white clock seen or not seen, on main and on the fix. Open landscape, light, largest text, a genre chosen (as in sortgenre, where it showed twice). A still at EVERY swipe, with the tone log read before and after it, so a still can never be claimed for a moment it does not show.
   t0=$(date '+%Y-%m-%d %H:%M:%S'); launch -qaRoute "genre/Role-playing+(RPG)" -qaAppearance light -qaToneLog YES -UIPreferredContentSizeCategoryName $AX5; sleep 4
   tone() { xcrun simctl spawn "$UDID" log show --info --start "$t0" --style compact --predicate 'category == "tone"' 2>/dev/null | tail -1 | sed 's/.*tone: //' | cut -c1-600; }
