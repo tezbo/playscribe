@@ -308,7 +308,7 @@ struct GalleryVideoRow: View {
                             .accessibilityHidden(true)
                     }
                 }
-            Text(item.title).font(PlayscribeFont.subheadline.weight(.semibold))
+            WordFitText(text: item.title, font: PlayscribeFont.subheadline.weight(.semibold))
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .contentShape(Rectangle())

@@ -320,10 +320,9 @@ struct NewsChapter: View {
             NewsRowPicture(gameID: pictureGame, item: item)
             VStack(alignment: .leading, spacing: 4) {
                 if let game {
-                    Text(game).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                    WordFitText(text: game.gluingTrailingNumeral, font: PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.textSecondary)
                 }
-                Text(item.title).font(PlayscribeFont.headline).multilineTextAlignment(.leading)
+                WordFitText(text: item.title, font: PlayscribeFont.headline).multilineTextAlignment(.leading)
                 HStack(spacing: 8) {
                     if let d = item.date { Text(d.shortDay) }
                     Tag(text: item.tagText)

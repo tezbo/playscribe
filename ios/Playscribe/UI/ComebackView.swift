@@ -242,8 +242,7 @@ struct ComebackView: View {
                         Text(b.caption).font(PlayscribeFont.caption.weight(.semibold)).foregroundStyle(PlayscribeRole.textSecondary)
                         if let n = b.note { Text(n).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary) }
                         if let h = b.headline {
-                            Text(h).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
-                                .fixedSize(horizontal: false, vertical: true)
+                            WordFitText(text: h, font: PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
                         }
                         ForEach(b.changes, id: \.self) { c in
                             HStack(alignment: .firstTextBaseline, spacing: 8) {
