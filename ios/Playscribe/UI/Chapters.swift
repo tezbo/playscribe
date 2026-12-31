@@ -323,14 +323,18 @@ struct GalleryPicture: View {
                 .clipShape(RoundedRectangle(cornerRadius: 10))
                 .overlay(alignment: .bottomLeading) {
                     ViewThatFits(in: .horizontal) {
-                        name.fixedSize().padding(6).background(.ultraThinMaterial, in: Capsule())
+                        plate(name.fixedSize(), in: Capsule())
                         // Two lines: the picture's own corners, so the ends never crowd the letters (Iris).
-                        name.fixedSize(horizontal: false, vertical: true).padding(6)
-                            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        plate(name.fixedSize(horizontal: false, vertical: true), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                     }
                     .padding(6)
                 }
         }
+    }
+
+    /// The one ground a name on the picture gets, whatever its shape (MaterialLintTests).
+    private func plate(_ label: some View, in shape: some Shape) -> some View {
+        label.padding(6).background(.ultraThinMaterial, in: shape)
     }
 
     private var name: some View {
