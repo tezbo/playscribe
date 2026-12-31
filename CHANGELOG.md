@@ -5,35 +5,42 @@ so write it for testers. Release steps are in docs/release.md.
 
 ## 0.8.1 candidate
 
-Playscribe 0.8.1 is a closed beta. It shows what changed in your PS5 games and whether each update is out on PS5. Checks marked Duo need an iPhone Duo; skip those on another phone. Reply with the numbers that failed, or "all good".
+Playscribe 0.8.1 is a closed beta. It shows what changed in your PS5 games and whether each update is out on PS5. Checks marked Duo need an iPhone Duo; skip those on any other iPhone. Reply with the numbers that failed, or "all good".
 
-What's new
-- Set a game to Taking a break and Playscribe asks what stopped you. The break page uses your answer and leads with new content, when there is any since your break.
-- "Delete my data" in Settings removes your data from this device and from Playscribe's alert service.
-- The introduction no longer hits a dead end when your games have no PS5 update yet, and its first tip stays until you tap Got it.
-- Search, the Library and the game page now agree when Playscribe can't get a game's PS5 updates.
-- Upcoming is in release-date order.
+What’s new
+- The break page, for games you set to Taking a break, now leads with any new content since your break. It still uses your answer to "What stopped you?".
+- "Delete my data" in Settings removes your data from this device and from Playscribe’s alert service.
+- The introduction no longer hits a dead end when your games have no PS5 update yet.
+- Search, Library and game page now agree when Playscribe can’t get a game’s PS5 updates.
+- Upcoming runs from the soonest date to the latest.
 - Largest text: fewer cut words, and fixes for two freezes.
 
 Checks
-1. Add The Blood of Dawnwalker as Owned, then open it. Tap the game controller button and choose "Taking a break", then "Got stuck or found it too hard". Open the same menu again and, under "When did you stop?", choose "A year or more". Go back to the Library and tap the game. A page headed "Since your break" counts the updates and leads with balance changes.
-2. Duo: with that page still open, fold to Tabletop. The upper half shows a slow reel of the game's pictures.
+1. Add The Blood of Dawnwalker as Owned, then open it. Tap the game controller button and choose "Taking a break", then scroll the menu down and choose "Got stuck or found it too hard". Open the menu again, scroll down to "When did you stop?" and choose "A year or more". Go back to the Library and tap the game. A page headed "Since your break" counts the updates and leads with "Balance since your break".
+2. Duo: with that page still open, fold to Tabletop. The upper half shows a slow reel of the game’s pictures.
 3. Do check 1 again with Elden Ring, but choose "Waiting for new content". The page leads with "New content since your break" and names the Tarnished Pack DLC.
-4. Tap +, choose "Type it" and type "god of war". God of War and God of War Ragnarök say "Can't get PS5 updates".
+4. Tap +, choose "Type it" and type "god of war". God of War and God of War Ragnarök (scroll if one is hidden) say "Can’t get PS5 updates".
 5. In the Library, tap Upcoming. Games under "Coming to PS5" run from the soonest date to the latest.
-6. Duo, opened flat: open a game, then swipe back slowly from the left edge. Both pages move together and no text moves to a new line.
+6. Duo, opened flat: open a game, then swipe back slowly from the left edge. Both pages move together and no text jumps to a new line.
 7. Open Stardew Valley, Patch 1.6.15. Under Fixed, open "Quality of life changes". The group with the same name under New stays shut.
-8. Set the largest text size. Repeat 4 and 5, then open The Blood of Dawnwalker and tap its "Since your break" row. Words wrap whole, and the app keeps responding.
-9. Do 9 and 10 last, because this erases your library. In Settings, tap "Delete my data", then "Delete". The Library is empty and a message says your data is deleted.
-10. Close and reopen the app. Tap "Take the tour", pick 7 Days to Die and tap "Add 1 game". The first tip stays until you tap "Got it". If you have never answered the alerts question on this phone, an alerts card comes next: tap "Not now". On a closed Duo, "Open your Duo like a book" then appears.
+8. Set the largest text size. Repeat 4 and 5, then open The Blood of Dawnwalker and tap "Since your break". Apart from the largest-text faults listed below, words wrap whole, and the app keeps responding.
+9. Do 9 and 10 last. This erases your library and can’t be undone, so skip both if you want to keep it. In Settings, tap "Delete my data", then "Delete". The Library is empty and a message says your data is deleted.
+10. Close and reopen the app. Tap "Take the tour", pick 7 Days to Die and tap "Add 1 game". The first tip stays until you tap "Got it". If this device has never been asked about alerts, an alerts card comes next: tap "Not now". On a closed Duo, "Open your Duo like a book" follows.
 
 Known in this beta, to be fixed in 0.8.2
 - Largest text: a message such as "Removed" can show a pale block over a dark cover.
 - Largest text: a long word in a change on the break page can break in two.
 - Largest text, half-open like a book: "+7 more updates" under the update cards is cut short.
 - Light appearance: the small tags in the Library list can be faint.
-- Light appearance, with the phone closed and sideways or half-folded on a table: "Remove from library" in the game page's status menu can be faint.
+- Light appearance, with the Duo closed and sideways or half-folded on a table: "Remove from library" in the game page’s status menu can be faint.
 - On the break page, some videos under Gallery have a bolder name and a smaller picture than the others.
+
+Also known, from 0.8.0
+- The keyboard can close when you fold while searching in Add. Your words stay.
+- Large text: the outer cover card needs scrolling to reach its buttons.
+- The tour’s Tabletop tip may not show.
+- Largest text, Tabletop: in Add, results sit below the play questions.
+- A stray item, seen once on Companion, hasn’t been seen since. Cause unknown.
 
 Feedback you send through TestFlight adds an entry to Playscribe’s public issue tracker. The entry shows whether it was a screenshot or a crash, the build number and an ID. Your comment, screenshots and device details aren’t posted there. Please still leave out personal details.
 
