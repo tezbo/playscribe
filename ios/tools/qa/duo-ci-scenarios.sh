@@ -2285,8 +2285,8 @@ wtt1) # Quinn (Mara, #1203): What to Test check 1 whole, by real taps. Run 52995
   wl() { sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1; }
   wxy() { echo "$1" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}'; }
   # wt <pattern> [x]: taps the row only when its middle is on screen (y 60 to 625); with x, scrolls up to 8 times at that x first
-  wt() { local ln x y k; for k in 0 1 2 3 4 5 6 7 8; do ln=$(wl "$1"); read -r x y <<<"$(wxy "$ln")"; [ -n "$y" ] && [ "$y" -gt 60 ] && [ "$y" -lt 625 ] && break; y=""; [ -n "$2" ] || break; sim-use swipe --from $2,560 --to $2,430 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 1.5; done
-    echo "wtt1 tap $1: ${ln:-NOT LISTED} at ${y:-NOT TAPPED}" | cut -c1-200; [ -n "$y" ] || return 1; [ -n "$3" ] && snap wtt1 "$3"; sim-use tap -x "$x" -y "$y" --device "$UDID" >/dev/null 2>&1; sleep 3; }
+  wt() { local ln x y k; for k in 0 1 2 3 4 5 6 7 8; do ln=$(wl "$1"); read -r x y <<<"$(wxy "$ln")"; [ -n "$y" ] && [ "$y" -gt 60 ] && [ "$y" -lt 625 ] && break; y=""; [ -n "${2:-}" ] || break; sim-use swipe --from $2,560 --to $2,430 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 1.5; done
+    echo "wtt1 tap $1: ${ln:-NOT LISTED} at ${y:-NOT TAPPED}" | cut -c1-200; [ -n "$y" ] || return 1; [ -n "${3:-}" ] && snap wtt1 "$3"; sim-use tap -x "$x" -y "$y" --device "$UDID" >/dev/null 2>&1; sleep 3; }
   launch -qaRoute library/playing -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 8
   wt '#tile-dawnwalker' 233; sleep 3; wt '#rail.status'; wt '"Taking a break'; wt '"Got stuck' 340 1-got-stuck; snap wtt1 2-after-reason
   echo "wtt1 menu still open after the reason: $(wl '"What stopped you|"Playing now' | cut -c1-80)"
