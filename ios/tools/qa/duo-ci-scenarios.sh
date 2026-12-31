@@ -147,6 +147,12 @@ banner() {
 # that abandoned the whole scenario loop while the job still passed (tourgate-std, run 48852964388: Book only, line 699).
 appsize() { local l; l=$(grep -m1 -E 'App: .* [0-9]+x[0-9]+' <<<"$1")
   if [ -n "$l" ]; then sed -E 's/.* ([0-9]+)x([0-9]+).*/\1 \2/' <<<"$l"; else echo "${2:-400} ${3:-669}"; fi; }
+# s-081 trial helpers: find and tap Dawnwalker's tile, film a command, swipe back from the edge.
+shtile() { sim-use ui --device "$UDID" 2>/dev/null | grep 'The Blood of Dawnwalker' | grep -F '#tile-' | head -1 | grep -o '([0-9.,]* [0-9.x]*)' | tail -1 | tr '(),x' '    '; }
+shtap() { set -- $(shtile); [ $# = 4 ] || { echo "shelf: no Dawnwalker tile"; FAILED="$FAILED shelf:tile"; return 1; }; sim-use tap -x $((${1%.*}+${3%.*}/2)) -y $((${2%.*}+${4%.*}/2)) --device "$UDID" >/dev/null 2>&1; }
+shfilm() { # name, then the command to film
+  local n=$1 d; shift; d=$(did); xcrun simctl io "$UDID" recordVideo --display=$d --force "$OUT/$SHA-shelf-$n.mov" >/dev/null 2>&1 & local p=$!; sleep 3; "$@" >/dev/null 2>&1; sleep 3; kill -INT $p; wait $p 2>/dev/null; return 0; }
+shback() { sim-use swipe --from 2,"$1" --to "$2","$1" --duration "$3" --device "$UDID"; }
 sl_tap() { # what label (what: part of the button's outline line, e.g. #librarySortMenu): scroll the page until the button sits whole on screen, then tap it. Swipes run down the margin: one that starts on a menu button opens it
   local i ui h x y w hh; for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
     ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2); x=""; y=""
@@ -1723,11 +1729,6 @@ sectionmenu) # bug-282: the game page's section menu open at AX5 in Closed: one 
   sl_tap '"Companion"' pick; sleep 2; sl_tap "section picker" again; snap sectionmenu "2-companion"
   sim-use ui --device "$UDID" 2>/dev/null | grep -E ' Button ' | cut -c1-150 ;;
 shelf) # s-081 trial: Shelf grows from and shrinks back into the tapped tile. Per pose: open by tile, scroll the page, a slow swipe back filmed, a cancelled swipe first; Tabletop slides; then Slide chosen.
-  shtile() { sim-use ui --device "$UDID" 2>/dev/null | grep 'The Blood of Dawnwalker' | grep -F '#tile-' | head -1 | grep -o '([0-9.,]* [0-9.x]*)' | tail -1 | tr '(),x' '    '; }
-  shtap() { set -- $(shtile); [ $# = 4 ] || { echo "shelf: no Dawnwalker tile"; FAILED="$FAILED shelf:tile"; return 1; }; sim-use tap -x $((${1%.*}+${3%.*}/2)) -y $((${2%.*}+${4%.*}/2)) --device "$UDID" >/dev/null 2>&1; }
-  shfilm() { # name, then the command to film
-    local n=$1 d; shift; d=$(did); xcrun simctl io "$UDID" recordVideo --display=$d --force "$OUT/$SHA-shelf-$n.mov" >/dev/null 2>&1 & local p=$!; sleep 3; "$@" >/dev/null 2>&1; sleep 3; kill -INT $p; wait $p 2>/dev/null; return 0; }
-  shback() { sim-use swipe --from 2,"$1" --to "$2","$1" --duration "$3" --device "$UDID"; }
   for v in closed:0:portrait:330:400 openl:180:landscape-left:400:760 book:120:landscape-left:400:760 openp:180:portrait:600:520 tabletop:120:portrait:760:520; do IFS=: read -r n d o y far <<<"$v"
     launch -qaRoute library/playing -qaAppearance light; sleep 4
     [ "$d" = 0 ] || fold "$d" "$o" || { echo "shelf $n: FOLD FAILED"; FAILED="$FAILED shelf:$n"; continue; }
@@ -1735,6 +1736,18 @@ shelf) # s-081 trial: Shelf grows from and shrinks back into the tapped tile. Pe
     snap shelf "$n-1-library"; shfilm "$n-open" shtap; sleep 1; snap shelf "$n-2-game"
     shfilm "$n-cancel" shback "$y" $((far/6)) 1.5; snap shelf "$n-3-cancelled"
     shfilm "$n-back" shback "$y" "$far" 3; snap shelf "$n-4-back"; done ;;
+shelffold) # s-081 trial, part 2 (Iris): open by tile in Closed, fold, go back: into the game's own tile, wherever the grid put it. Then a hard pull down at the top of a page, and a drag on the Tabletop stage: neither should close the page.
+  for v in tabletop:120:portrait book:120:landscape-left openl:180:landscape-left; do IFS=: read -r n d o <<<"$v"
+    launch -qaRoute library/playing -qaAppearance light; sleep 5; shtap; sleep 3
+    fold "$d" "$o" || { echo "shelffold $n: FOLD FAILED"; FAILED="$FAILED shelffold:$n"; continue; }
+    sleep 5; snap shelffold "$n-1-page"; [ "$n" = tabletop ] && { shfilm "$n-stage-drag" sim-use swipe --from 300,120 --to 300,440 --duration 0.4 --device "$UDID"; snap shelffold "$n-2-after-drag"; }
+    shfilm "$n-back" sim-use tap --label "Back to Library" --device "$UDID"; snap shelffold "$n-3-back"; done
+  fold 0 portrait; launch -qaRoute library/playing -qaAppearance light; sleep 5; shtap; sleep 3
+  shfilm closed-pull sim-use swipe --from 180,140 --to 180,600 --duration 0.3 --device "$UDID"; snap shelffold closed-after-pull
+  # The system's own Reduce Motion, which the zoom reads; -qaReduceMotion reaches only the app's views.
+  xcrun simctl spawn "$UDID" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true; launch -qaRoute library/playing -qaAppearance light; sleep 5
+  shfilm reducemotion-open shtap; shfilm reducemotion-back sim-use tap --label "Back to Library" --device "$UDID"
+  xcrun simctl spawn "$UDID" defaults delete com.apple.Accessibility ReduceMotionEnabled >/dev/null 2>&1 || true ;;
 libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Closed, Book, Open landscape, Tabletop, Closed
   # AX5: the page is tall enough to scroll past the first cards and tiles (at standard size the fixture's page ends before any mark is above the top)
   launch -qaRoute plus-demo -UIPreferredContentSizeCategoryName $AX5
