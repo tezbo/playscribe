@@ -1689,6 +1689,12 @@ sortgenre) # bug-282, bug-283: the Sort and Genre buttons with a genre chosen in
     if [ "$pn" = book ] || [ "$pn" = tabletop ]; then sl_tap "#libraryGenreMenu" "$pn"; else sim-use tap -x 6 -y 200 --device "$UDID" >/dev/null 2>&1; sleep 2; fi
     snap sortgenre "$pn-buttons"
   done ;;
+genrepick) # bug-282: no genre chosen, open the Genre menu (tick on All genres), choose Role-playing (RPG), open it again (tick on that), at AX5 in Closed.
+  SLTOP=20; launch -qaRoute sort/updated -UIPreferredContentSizeCategoryName $AX5; sleep 4
+  sl_tap "#libraryGenreMenu" first; snap genrepick "1-all"
+  sl_tap "Role-playing (RPG)" pick; snap genrepick "2-chosen"
+  sl_tap "#libraryGenreMenu" again; snap genrepick "3-again"
+  sim-use ui --device "$UDID" 2>/dev/null | grep -E 'genres|games|1 game|libraryGenreMenu' | cut -c1-170 ;;
 sectionmenu) # bug-282: the game page's section menu open at AX5 in Closed: one tick, on the section in use.
   SLTOP=20; launch -qaRoute gamepage/dawnwalker -UIPreferredContentSizeCategoryName $AX5; sl_tap "section picker" sections; snap sectionmenu "closed" ;;
 libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Closed, Book, Open landscape, Tabletop, Closed
