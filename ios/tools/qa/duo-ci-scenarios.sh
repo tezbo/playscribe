@@ -2112,7 +2112,7 @@ deldata|deldata-*) # Quinn (#1159 s-081-delete-my-data): the Settings row, the c
       if [ -n "${a:-}" ] && [ "$a" -lt $lo ]; then sim-use swipe --from $sx,300 --to $sx,380 --duration 0.6 --device "$UDID" >/dev/null 2>&1; elif [ -z "${a:-}" ]; then sim-use swipe --from $sx,570 --to $sx,130 --duration 0.25 --device "$UDID" >/dev/null 2>&1; else sim-use swipe --from $sx,520 --to $sx,360 --duration 0.5 --device "$UDID" >/dev/null 2>&1; fi; sleep 1; done
     echo "deldata $v: row whole: $ok after $k swipes, tap at ${x:-?},${y:-?}"; sleep 2; snap deldata "$v-1-row"; ddlist row 40 | grep -iE 'delete|remove|version'; [ $ok = yes ] || continue
     sim-use tap -x $x -y $y --device "$UDID" >/dev/null 2>&1; sleep 3; snap deldata "$v-2-confirm"; ddlist confirm
-    read -r cx cy a b <<<"$(ddbtn "Button +\"Delete my data, can" tail)"; echo "deldata $v: confirm button at ${cx:-NONE},${cy:-}"; [ -n "${cx:-}" ] || continue
+    read -r cx cy a b <<<"$(ddbtn "Button +\"Delete\"" tail)"; echo "deldata $v: confirm button at ${cx:-NONE},${cy:-}"; [ -n "${cx:-}" ] || continue
     sim-use tap -x $cx -y $cy --device "$UDID" >/dev/null 2>&1; sleep 4; snap deldata "$v-3-after"; ddlist after
     if [ "$v" = done ]; then
       c=$(xcrun simctl get_app_container "$UDID" $B data); echo "deldata files left: $(cd "$c" && find Documents "Library/Application Support" Library/Caches tmp -type f 2>/dev/null | head -40 | tr '\n' ';')"
@@ -2281,6 +2281,32 @@ breaklines) # Quinn, bug-295 and bug-296: the lines under the name on a break pa
   launch -qaRoute add-via-search/1905 -UIPreferredContentSizeCategoryName $L; sleep 25; snap breaklines fortnite-added
   sim-use tap --label "Companion" --device "$UDID" >/dev/null 2>&1; sleep 4; snap breaklines fortnite-companion; echo "breaklines fortnite-companion: $(sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'time to beat|at a glance|Modes' | cut -c1-160 | tr '\n' ';')" # bug-300: no Time to beat row, no gap
   one fortnite-bug igdb-1905/bug $L 1; one fortnite-stuck igdb-1905/stuck $L 0; one fortnite-bug-ax5 igdb-1905/bug $AX5 1 ;;
+wttrest-4|wttrest-5|wttrest-10) # Quinn (Nadia, Fri 1 Jan): What to Test checks at the usual size on the freeze commit, by real taps, Closed. 4: +, Type it, "god of war". 5: the Upcoming half of the switch, then the list in steps. 10: run right after deldata-done (check 9), which leaves the app at first run: Take the tour, 7 Days to Die, Add 1 game, tip, alerts card, prompt. Check 6 is swipeback-std-open.
+  wl() { sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1; }
+  wxy() { echo "$1" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}'; }
+  wt() { # wt <pattern> [x] [still]: taps a row whose middle is on screen; with x, scrolls towards it at that x
+    local ln x y k f t; y=""
+    for k in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do ln=$(wl "$1"); x=""; y=""; read -r x y <<<"$(wxy "$ln")"
+      [ -n "$y" ] && [ "$y" -gt 60 ] && [ "$y" -lt 625 ] && break
+      [ -n "${2:-}" ] || { [ "$k" -ge 4 ] && { y=""; break; }; sleep 3; continue; }
+      if [ -z "$y" ] && [ "$k" -le 4 ]; then sleep 4; continue; fi
+      f=560; t=300; [ "$2" = 340 ] && { f=520; t=400; }; [ -n "$y" ] && [ "$y" -le 60 ] && { f=300; t=420; }
+      sim-use swipe --from "$2,$f" --to "$2,$t" --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; y=""; done
+    echo "wttrest tap $1: ${ln:-NOT LISTED} at ${y:-NOT TAPPED}" | cut -c1-200; [ -n "$y" ] || return 1
+    [ -n "${3:-}" ] && snap wttrest "$3"; sim-use tap -x "$x" -y "$y" --device "$UDID" >/dev/null 2>&1; sleep 3; }
+  L=UICTContentSizeCategoryL; ws() { sim-use ui --device "$UDID" 2>/dev/null | grep -E "$2" | cut -c1-190 | head -${3:-14} | sed "s/^/wttrest $1: /"; }
+  case "$s" in
+  *-4) launch -qaRoute library/playing -UIPreferredContentSizeCategoryName $L; sleep 5; wt 'Button +"Add game'; sleep 3; snap wttrest 4-1-add; wt 'Button +"Type it'; sleep 3; snap wttrest 4-2-type-it
+    wl '#addSearchField' | grep -q . && wt '#addSearchField'; sim-use type "god of war" --device "$UDID" >/dev/null 2>&1; sleep 6; snap wttrest 4-3-typed; ws typed 'addRow|addSearchField'
+    sim-use swipe --from 180,330 --to 180,190 --duration 1 --device "$UDID" >/dev/null 2>&1; sleep 3; snap wttrest 4-4-scrolled; ws scrolled 'addRow' ;;
+  *-5) launch -qaRoute library/playing -UIPreferredContentSizeCategoryName $L; sleep 5; sim-use tap -x 278 -y 620 --device "$UDID" >/dev/null 2>&1; sleep 25
+    for q in 0 1 2 3 4 5 6 7; do snap wttrest "5-upcoming-$q"; ws "upcoming $q" '"[^"]*(Coming to PS5|Coming|Early access|Q[1-4] 20|20[0-9][0-9])[^"]*"' 14 | grep -v 'qa-\|Checked'; sim-use swipe --from 233,560 --to 233,240 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; done ;;
+  *-10) launch -UIPreferredContentSizeCategoryName $L; sleep 5; snap wttrest 10-0-first-run; wt 'Button +"Take the tour'; sleep 4; snap wttrest 10-1-pick; ws pick '7 Days|tourPick'
+    if ! wl 'Button.*"7 Days to Die' | grep -q .; then wt '#tourPickSearch'; sim-use type "7 days to die" --device "$UDID" >/dev/null 2>&1; sleep 6; fi
+    wt 'Button.*"7 Days to Die'; snap wttrest 10-2-picked; wt '#tourPickAdd'; sleep 3; snap wttrest 10-3-tip; ws tip 'Got it|ps5Status|newest|Not now'; sleep 25; snap wttrest 10-4-tip-later
+    wt '"Got it'; sleep 4; snap wttrest 10-5-after-got-it; ws after-got-it 'Not now|Turn on|Know when|like a book|Get alerts'
+    wt '"Not now'; sleep 5; snap wttrest 10-6-after-not-now; ws after-not-now 'like a book|Not now|Know when' ;;
+  esac ;;
 wtt3) # Quinn: What to Test check 1 to its end. Run 53038290081 proved the menu steps; its last part swiped 120 pt, and the Library settles back to the cover from there (CoverSettle), so this one swipes 260 pt to the tiles.
   wl() { sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1; }
   wxy() { echo "$1" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}'; }
