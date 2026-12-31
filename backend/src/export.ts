@@ -33,7 +33,8 @@ import { gameFromRow, getRelease, listReleases, newsOf, releaseFromRow, sourceCh
 // groups (bug-262) and announcement first lines (bug-263, corrected by bug-266). It also covers contentLaunches (mf-01). Without it an app left open keeps the old lines until it is relaunched.
 // 30 Dec 2026 AEDT (bug-268): raised again, a picture address no longer comes out as a PS5 update page link.
 // 31 Dec 2026 AEDT (bug-297): raised so an open app drops a content launch that belonged to another game of the series.
-export const SHAPE_STAMP = '2026-12-31T12:00:00.000Z'
+// 1 Jan 2027 AEDT (bug-298): raised, a line that opens with a plain fix word counts as a fix under any heading, so counts, headlines and key changes move.
+export const SHAPE_STAMP = '2026-12-31T12:15:00.000Z'
 /** Names of every game in the database, so a sibling's launch is known for what it is (bug-297). */
 const knownNames = (db: DB) => gameNamesOf((db.prepare('SELECT name FROM games').all() as { name: string }[]).map((r) => r.name))
 const write = (path: string, data: unknown) => writeFileSync(path, JSON.stringify(data, null, 1) + '\n')
