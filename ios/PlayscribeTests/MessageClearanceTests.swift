@@ -34,4 +34,46 @@ struct MessageClearanceTests {
         #expect(MessageClearance.pad(page: CGRect(x: 495, y: 0, width: 456, height: 669), message: pill) == 0)
         #expect(MessageClearance.pad(page: closed, message: nil) == 0)
     }
+
+    /// bug-284: messages taller than the screen never grow their layer.
+    @Test func theMessageLayerIsTheSizeItIsGiven() {
+        let tall = UIHostingController(rootView: Color.clear.frame(height: 900).modifier(MessageLayer()))
+        #expect(tall.sizeThatFits(in: CGSize(width: 300, height: 300)).height == 300)
+        let before = UIHostingController(rootView: Color.clear.frame(height: 900).frame(maxWidth: .infinity, maxHeight: .infinity))
+        #expect(before.sizeThatFits(in: CGSize(width: 300, height: 300)).height > 300, "SETUP: a maximum alone does grow the layer")
+    }
+
+    /// The frozen case as the app builds it: the toast at the largest text, with an offer whose top leaves it no room. Before the fix
+    /// this never came back. On a game page the offer under it is not counted, so the toast stays at the bottom edge.
+    @Test func aToastWithNoRoomAboveTheOfferSettles() async throws {
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let model = AppModel(storeURL: URL.temporaryDirectory.appending(path: "bug284-\(UUID().uuidString).json"))
+        let size = CGSize(width: 466, height: 644)
+        let window = UIWindow(windowScene: scene)
+        window.frame = CGRect(origin: .zero, size: size)
+        window.rootViewController = UIHostingController(rootView: LowerMessages(duo: DuoContext(pose: .closed, size: size))
+            .frame(width: size.width, height: size.height).ignoresSafeArea()
+            .environment(model).environment(\.dynamicTypeSize, .accessibility5))
+        window.isHidden = false
+        defer { window.isHidden = true }
+        model.pinnedCard = (UUID(), CGRect(x: 0, y: 60, width: 466, height: 584))
+        model.toast = Toast(text: "Added The Blood of Dawnwalker", undo: {})
+        window.layoutIfNeeded()
+        try await Task.sleep(for: .milliseconds(600))
+        let lifted = try #require(model.messageFrame)
+        #expect(lifted.height > 100, "SETUP: the toast is at the largest text")
+        #expect(lifted.minY >= -0.5 && lifted.maxY <= size.height + 0.5, "\(lifted)")
+        model.nav.gameID = "dawnwalker"
+        try await Task.sleep(for: .milliseconds(600))
+        let onPage = try #require(model.messageFrame)
+        #expect(abs(onPage.maxY - (size.height - 16)) < 1, "\(onPage)")
+    }
+
+    /// The log line a freeze leaves behind: silent for an animation, then six lines, then silent again.
+    @Test func theLoopWatchSpeaksOnlyForALoop() {
+        let watch = LayoutLoopWatch("test")
+        let logged = (1...1000).map { _ in watch.note("x") }
+        #expect(!logged.prefix(400).contains(true))
+        #expect(logged.filter { $0 }.count == 6)
+    }
 }

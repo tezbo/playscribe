@@ -657,7 +657,12 @@ struct MessageClearance: ViewModifier {
             let windowBottom = duo.size.height + duo.safeArea.top + duo.safeArea.bottom
             next = max(next, frame.maxY - (windowBottom - LowerMessages.bottomPadding(duo)))
         }
-        if abs(next - pad) > 0.5 { pad = next }
+        if abs(next - pad) > 0.5 {
+            #if INTERNAL
+            LayoutLoopWatch.page.note("frame \(frame) message \(String(describing: model.messageFrame)) pad \(pad) next \(next) pose \(duo.pose) size \(duo.size)")
+            #endif
+            pad = next
+        }
     }
 
     func body(content: Content) -> some View {
@@ -684,6 +689,39 @@ struct BottomRoom: ViewModifier {
     }
 }
 
+/// The messages' layer is exactly the size it is given. With only a maximum height, messages lifted above a card grew the layer past
+/// the screen; the lift is worked out from the layer's bottom edge, so it grew too, for ever inside one render, and froze the app
+/// (bug-284: the "Added" toast on a game page at accessibility sizes).
+struct MessageLayer: ViewModifier {
+    func body(content: Content) -> some View {
+        content.frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .bottomLeading)
+    }
+}
+
+#if INTERNAL
+/// QA: names a layout that never settles. A measured frame that changes more than 400 times in a second is a loop (an animation is at
+/// most 120), and the next six values go to the log, so a freeze says which numbers feed it (bug-280, bug-284).
+@MainActor
+final class LayoutLoopWatch {
+    static let messages = LayoutLoopWatch("messages")
+    static let page = LayoutLoopWatch("page")
+    private let name: String
+    private var count = 0
+    private var since = ContinuousClock.now
+    init(_ name: String) { self.name = name }
+
+    /// True when this change was logged.
+    @discardableResult func note(_ values: @autoclosure () -> String) -> Bool {
+        let now = ContinuousClock.now
+        if now - since > .seconds(1) { count = 0; since = now }
+        count += 1
+        guard count > 400, count <= 406 else { return false }
+        NSLog("qa-layout-loop: %@ %@", name, values())
+        return true
+    }
+}
+#endif
+
 /// The "New on PS5" pill (N-7) and toasts with Undo (B-8), above the tab bar or in the lower half.
 struct LowerMessages: View {
     @Environment(AppModel.self) private var model
@@ -700,24 +738,24 @@ struct LowerMessages: View {
     /// bug-158 (Iris, A): how far the pill and toasts rise so they sit 8 pt above a card pinned at the bottom (the first alerts
     /// offer) instead of over its buttons. Only where the card and the messages' column overlap sideways. In Tabletop the
     /// lift stops where the messages would reach the fold, so they never go above it (G-4). 0 with no card: they drop back
-    /// to the bottom edge as soon as the card goes.
+    /// to the bottom edge as soon as the card goes. With no room above the card in any pose, the lift stops with the messages' top at
+    /// the layer's top (bug-284).
     static func lift(card: CGRect?, area: CGRect, column: ClosedRange<CGFloat>, bottomPadding: CGFloat,
                      messagesHeight: CGFloat, foldMaxY: CGFloat?) -> CGFloat {
         guard let card, area.height > 0, card.minX < column.upperBound, card.maxX > column.lowerBound else { return 0 }
-        var lift = max(0, (area.maxY - bottomPadding) - (card.minY - 8))
-        if let foldMaxY {
-            // The messages' top stays at least 8 pt under the fold; with no room above the card they sit over the tiles.
-            let room = (area.maxY - bottomPadding) - messagesHeight - (area.minY + foldMaxY + 8)
-            lift = min(lift, max(0, room))
-        }
-        return lift
+        let lift = max(0, (area.maxY - bottomPadding) - (card.minY - 8))
+        // Tabletop: the messages' top stays at least 8 pt under the fold; with no room above the card they sit over the tiles.
+        let top = area.minY + (foldMaxY.map { $0 + 8 } ?? 0)
+        return min(lift, max(0, (area.maxY - bottomPadding) - messagesHeight - top))
     }
 
     private var currentLift: CGFloat {
         let trailing = duo.pose == .tabletop ? TabletopRail.width : 0
         let right = duo.pose == .book ? min(area.maxX, area.minX + max(0, (duo.division?.minX ?? 0) - 8)) : area.maxX - trailing - 16
         let column = (area.minX + 16)...max(area.minX + 16, right)
-        return Self.lift(card: model.pinnedCardFrame, area: area, column: column, bottomPadding: Self.bottomPadding(duo),
+        // On a game page the Library, and any offer pinned to it, is under the page: the offer appears there as the "Added" toast goes,
+        // and the toast must not rise above a card nobody can see (bug-284).
+        return Self.lift(card: model.nav.gameID == nil ? model.pinnedCardFrame : nil, area: area, column: column, bottomPadding: Self.bottomPadding(duo),
                          messagesHeight: model.messageFrame?.height ?? 0, foldMaxY: duo.pose == .tabletop ? duo.division?.maxY : nil)
     }
 
@@ -785,8 +823,13 @@ struct LowerMessages: View {
         .padding(.horizontal, 16)
         // Book: the pill and toasts stay on the left page; they never straddle the fold.
         .frame(maxWidth: duo.pose == .book ? max(0, (duo.division?.minX ?? 0) - 8) : .infinity)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { area = $0 }
+        .modifier(MessageLayer())
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+            area = frame
+            #if INTERNAL
+            LayoutLoopWatch.messages.note("area \(frame) card \(String(describing: model.pinnedCardFrame)) messages \(String(describing: model.messageFrame)) lift \(currentLift) pose \(duo.pose) size \(duo.size)")
+            #endif
+        }
         // Under Reduce Motion the pill and toast cross-fade (slideTransition), on a plain ease.
         .animation(Motion.reduced ? .easeInOut(duration: 0.2) : .snappy, value: model.toast)
         .animation(Motion.reduced ? .easeInOut(duration: 0.2) : .snappy, value: model.pill?.releaseID)
