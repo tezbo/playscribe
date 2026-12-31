@@ -2263,13 +2263,14 @@ clockdark) # Iris on #1193 (bug-286): the clock must not turn black over dark ar
   t0=$(date '+%Y-%m-%d %H:%M:%S'); launch -qaRoute ${CLOCK_ROUTE:-many-updates} -qaAppearance light -qaToneLog YES -UIPreferredContentSizeCategoryName $AX5; sleep 4
   if fold 120 portrait; then sleep 6; snap clockdark tabletop-0; echo "clockdark tabletop-0: $(tone)"; else echo "clockdark tabletop: FOLD FAILED"; fi ;;
 clockcut) # Quinn, bug-286 (Max, Nadia): Open landscape, light, two cards. Scroll down the margin until the card on screen is cut by the top edge, then until it is gone, at the largest text, AX2 and standard. The tone log says why the clock has its colour. Run on main (white) and on the fix (black).
-  for v in ax5 ax2 std; do z=$AX5; case $v in std) z=UICTContentSizeCategoryL;; ax2) z=UICTContentSizeCategoryAccessibilityL;; esac; t0=$(date '+%Y-%m-%d %H:%M:%S'); cut=0
+  for v in ${CLOCK_SIZES:-ax5 ax2 std}; do z=$AX5; case $v in std) z=UICTContentSizeCategoryL;; ax2) z=UICTContentSizeCategoryAccessibilityL;; esac; t0=$(date '+%Y-%m-%d %H:%M:%S'); cut=0
     launch -qaRoute sort/updated -qaAppearance light -qaToneLog YES -UIPreferredContentSizeCategoryName $z; sleep 4; fold 180 landscape-left || { echo "clockcut $v: FOLD FAILED"; continue; }; sleep 6; snap clockcut "$v-0-top"
     tone() { xcrun simctl spawn "$UDID" log show --info --start "$t0" --style compact --predicate 'category == "tone"' 2>/dev/null | tail -1 | sed 's/.*tone: //' | cut -c1-600; }
     for q in 1 2 3 4 5 6 7 8 9 10 11 12; do sim-use swipe --from 6,520 --to 6,440 --duration 1 --device "$UDID" >/dev/null 2>&1; sleep 2; l=$(tone); echo "clockcut $v-$q: $l"
       if [ $v = std ]; then case $q in 2|3|4) snap clockcut "$v-$q";; 5) break;; esac; continue; fi
       read -r top bot <<<"$(grep -oE 'hero:x-?[0-9]+\.\.[0-9]+ y-?[0-9]+\.\.-?[0-9]+' <<<"$l" | head -1 | sed -E 's/.* y(-?[0-9]+)\.\.(-?[0-9]+)/\1 \2/')"
-      if [ -z "${bot:-}" ] || [ "$bot" -le 0 ]; then snap clockcut "$v-gone"; break; fi
+      [ -n "${bot:-}" ] || continue # an empty log read is not "the card has gone" (run 52923597402 stopped after one swipe)
+      if [ "$bot" -le 0 ]; then snap clockcut "$v-gone"; break; fi
       if [ "$top" -lt 0 ] && [ "$bot" -gt 40 ] && [ $cut = 0 ]; then snap clockcut "$v-cut"; cut=1; fi; done; [ $v = std ] || echo "clockcut $v: cut position reached: $cut"
   done ;;
 clockopenl) # Quinn, bug-286: light, two update cards, Library scrolled until the top card is cut by the top edge: the clock was white on cream in Open landscape at AX5. Open and Closed landscape, standard and AX5, a still per small swipe, with the app's own reason for the colour (tone log: two "hero" frames if the next card, off screen, is counted).
