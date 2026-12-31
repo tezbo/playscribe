@@ -12,19 +12,19 @@ What’s new
 - "Delete my data" in Settings removes your data from this device and from Playscribe’s alert service.
 - The introduction no longer hits a dead end when your games have no PS5 update yet.
 - Search, Library and game page now agree when Playscribe can’t get a game’s PS5 updates.
-- Upcoming runs from the soonest date to the latest.
+- Upcoming is in date order, soonest first.
 - Largest text: fewer cut words, and fixes for two freezes.
 
 Checks
-1. Add The Blood of Dawnwalker as Owned, then open it. Tap the game controller button and choose "Taking a break", then scroll the menu down and choose "Got stuck or found it too hard". Open the menu again, scroll down to "When did you stop?" and choose "A year or more". Go back to the Library and tap the game. A page headed "Since your break" counts the updates and leads with "Balance since your break".
+1. Add The Blood of Dawnwalker as Owned, then open it. Tap the game controller button and choose "Taking a break", then scroll the menu down and choose "Got stuck or found it too hard". Open the menu again, scroll down to "When did you stop?" and choose "A year or more". Go back to the Library and tap the game. If its game page opens, tap "Since your break". A page headed "Since your break" counts the updates and leads with "Balance since your break".
 2. Duo: with that page still open, fold to Tabletop. The upper half shows a slow reel of the game’s pictures.
 3. Do check 1 again with Elden Ring, but choose "Waiting for new content". The page leads with "New content since your break" and names the Tarnished Pack DLC.
 4. Tap +, choose "Type it" and type "god of war". God of War and God of War Ragnarök (scroll if one is hidden) say "Can’t get PS5 updates".
 5. In the Library, tap Upcoming. Games under "Coming to PS5" run from the soonest date to the latest.
-6. Duo, opened flat: open a game, then swipe back slowly from the left edge. Both pages move together and no text jumps to a new line.
+6. Duo, opened flat: open a game, then swipe back slowly from the left edge. Both pages move together and no words change line.
 7. Open Stardew Valley, Patch 1.6.15. Under Fixed, open "Quality of life changes". The group with the same name under New stays shut.
 8. Set the largest text size. Repeat 4 and 5, then open The Blood of Dawnwalker and tap "Since your break". Apart from the largest-text faults listed below, words wrap whole, and the app keeps responding.
-9. Do 9 and 10 last. This erases your library and can’t be undone, so skip both if you want to keep it. In Settings, tap "Delete my data", then "Delete". The Library is empty and a message says your data is deleted.
+9. Do 9 and 10 last. This erases your library and can’t be undone, so skip both if you want to keep it. In Settings, tap "Delete my data", then "Delete". A message says your data is deleted.
 10. Close and reopen the app. Tap "Take the tour", pick 7 Days to Die and tap "Add 1 game". The first tip stays until you tap "Got it". If this device has never been asked about alerts, an alerts card comes next: tap "Not now". On a closed Duo, "Open your Duo like a book" follows.
 
 Known in this beta, to be fixed in 0.8.2
