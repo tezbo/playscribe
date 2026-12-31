@@ -32,3 +32,16 @@ test('mf-04: a volume, menu or camera change is never balance, under any heading
 test('mf-04: a fix heading still decides for its lines', () => {
   assert.equal(of('Adjusted the camera', 'fixed'), 'fixed')
 })
+
+test('bug-298: a line that opens with a plain fix word is a fix under any heading', () => {
+  // Vampire Survivors 1.15, under "For the list of new content, please see here".
+  for (const t of ['Fixed uppercut a Red Reaper secret doesn\'t function in online', '- Fix an issue with loading the latest save', 'Bugfix: projectiles should now despawn correctly', 'Bug fix for game hanging', '[PS5] Fixed a crash', 'Resolved an issue where the timer stopped', 'Corrected some text.', 'Fixes a bug where a card stayed locked'])
+    for (const heading of ['new', 'balance'] as const) assert.equal(of(t, heading), 'fixed', `${heading}: ${t}`)
+})
+
+test('bug-298: any other line keeps its heading\'s kind', () => {
+  for (const t of [
+    'Added a fixed camera', 'Improved startup speed when having many DLCs', 'Stopped errors from occurring when closing merchant pages', 'Prevents rulers from starting with ascension traits', 'Prevented hiring during battle', 'Addressed lighting issues.',
+    'Bug Fixes and Balance Adjustments', 'Fixes/Other', 'Fixed-rate loans', 'Fixed 60 fps mode', 'Fixed camera mode', 'Fixed Assets: Your Black Site will now count as fixed assets', 'Fixed Range Increase', 'Fixed Seed Mode', 'Fixed damage 10 to 14', 'Fixer outfit', 'New armour. Fixed a crash too',
+  ]) for (const heading of ['new', 'balance'] as const) assert.equal(of(t, heading), heading, `${heading}: ${t}`)
+})

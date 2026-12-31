@@ -75,7 +75,7 @@ extension AppModel {
 
     private static let qaLongBody = "A long overview for checking the Tabletop stage. The first sentence is short. The second sentence runs on a little further so the cap has something to cut. The third sentence adds a good deal more detail about balance changes, performance work, new options and fixes across every mode. The fourth sentence keeps going to be sure the whole text is far longer than four lines on the stage, so that the Full text row appears in the lower half."
 
-    /// Overview, each key change, Fixes, then PS5 facts and video.
+    /// Overview, each key change, Changes, then PS5 facts and video.
     func readerSections(_ r: Release) -> [ReaderSection] {
         // The patch name leads in the largest type and the headline sits under it, as on the update page (Iris, 0.5.6: the
         // Dawnwalker stage led with its headline, not "Update 1.1"). A blank name gives way to the headline.
@@ -101,10 +101,11 @@ extension AppModel {
             let shown = spoilersShown(r.gameID)
             let first = changes.filter { shown || $0.spoiler != true }.prefix(3).map { LinkedText.clean($0.text) }
             let hidden = changes.filter { $0.spoiler == true }.count
-            var body = "\(changes.count) listed changes"
+            var body = changes.count == 1 ? "1 listed change" : "\(changes.count) listed changes"
             if !first.isEmpty { body += ", including: " + first.joined(separator: " ") }
             if hidden > 0 && !shown { body += ". \(hidden) hidden for spoilers." }
-            out.append(ReaderSection(id: "fixes", title: "Fixes", body: body))
+            // bug-299: every change of every kind, so never titled by one kind. The id stays: reading places use it (bug-099).
+            out.append(ReaderSection(id: "fixes", title: "Changes", body: body))
         }
         var facts = ["Status: Released",
                      "PS5 version: " + (r.ps5Version.map { PS5StatusLines.isReportedBuild(r) ? "reported as \($0)" : $0 } ?? "not published yet")]
