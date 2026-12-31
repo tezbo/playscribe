@@ -2281,6 +2281,31 @@ breaklines) # Quinn, bug-295 and bug-296: the lines under the name on a break pa
   launch -qaRoute add-via-search/1905 -UIPreferredContentSizeCategoryName $L; sleep 25; snap breaklines fortnite-added
   sim-use tap --label "Companion" --device "$UDID" >/dev/null 2>&1; sleep 4; snap breaklines fortnite-companion; echo "breaklines fortnite-companion: $(sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'time to beat|at a glance|Modes' | cut -c1-160 | tr '\n' ';')" # bug-300: no Time to beat row, no gap
   one fortnite-bug igdb-1905/bug $L 1; one fortnite-stuck igdb-1905/stuck $L 0; one fortnite-bug-ax5 igdb-1905/bug $AX5 1 ;;
+wtt2) # Quinn: run 53029245249 sat on the std Closed Library (library/playing) 38 min: each outline read took about 22 s and no swipe moved the page. Is the app busy or is it the runner? Times every read and swipe, CPU, load and a stack sample on the Library and on a game page. Then check 1 by real taps from the game page.
+  wl() { sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1; }
+  wxy() { echo "$1" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}'; }
+  wt() { # wt <pattern> [x] [still]: taps a row whose middle is on screen; with x, scrolls towards it at that x
+    local ln x y k f t; y=""
+    for k in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do ln=$(wl "$1"); x=""; y=""; read -r x y <<<"$(wxy "$ln")"
+      [ -n "$y" ] && [ "$y" -gt 60 ] && [ "$y" -lt 625 ] && break
+      [ -n "${2:-}" ] || { [ "$k" -ge 4 ] && { y=""; break; }; sleep 3; continue; }
+      if [ -z "$y" ] && [ "$k" -le 4 ]; then sleep 4; continue; fi
+      f=520; t=400; [ -n "$y" ] && [ "$y" -le 60 ] && { f=300; t=420; }
+      sim-use swipe --from "$2,$f" --to "$2,$t" --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; y=""; done
+    echo "wtt1 tap $1: ${ln:-NOT LISTED} at ${y:-NOT TAPPED}" | cut -c1-200; [ -n "$y" ] || return 1
+    [ -n "${3:-}" ] && snap wtt1 "$3"; sim-use tap -x "$x" -y "$y" --device "$UDID" >/dev/null 2>&1; sleep 3; }
+  ld() { local a b n; a=$(date +%s); n=$(sim-use ui --device "$UDID" 2>&1 | wc -l | tr -d ' '); b=$(date +%s); echo "wtt2 $1: outline $n lines in $((b-a)) s, app cpu $(ps -o %cpu= -p "${pid:-0}" 2>/dev/null | tr -d ' ')%, load $(sysctl -n vm.loadavg), scroll $(sim-use ui --device "$UDID" 2>/dev/null | grep -o 'frames[^…]*' | head -1 | cut -c1-40)"; }
+  for v in library/playing gamepage/dawnwalker library/playing; do n=$(echo $v | tr '/' '-'); launch -qaRoute $v -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL
+    pid=$(pgrep -f 'Playscribe.app/Playscribe' | head -1); echo "wtt2 $v pid ${pid:-none}"; ld "$n at start"; [ -n "$pid" ] && sample "$pid" 3 -file "$OUT/wtt2-$n-sample.txt" >/dev/null 2>&1
+    a=$(date +%s); r=$(sim-use swipe --from 233,560 --to 233,300 --duration 0.8 --device "$UDID" 2>&1 | tail -1 | cut -c1-160); echo "wtt2 $n swipe took $(( $(date +%s)-a )) s: $r"; sleep 2; ld "$n after swipe"; done
+  snap wtt2 0-library; ps -Ao %cpu,comm -r | head -8 | sed 's/^/wtt2 top: /'
+  launch -qaRoute gamepage/dawnwalker -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 5; snap wtt1 0-game
+  wt '#rail.status'; wt '"Taking a break'; snap wtt1 1-break-chosen; wt '"Got stuck' 340 1-got-stuck; snap wtt1 2-after-reason
+  echo "wtt1 menu still open after the reason: $(wl '"What stopped you|"Playing now' | cut -c1-80)"
+  wl '"Playing now' | grep -q . || wt '#rail.status'; wt '"A year or more' 340 3-year-or-more; snap wtt1 4-after-year
+  echo "wtt1 menu still open after the year: $(wl '"Playing now' | cut -c1-80)"
+  wt '#gameBack'; snap wtt1 5-library; wt '#tile-dawnwalker' 233; sleep 3; snap wtt1 6-break-page
+  sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Since your break|comebackCount|Heading' | cut -c1-200 | sed 's/^/wtt1 break page: /' ;;
 wtt1) # Quinn (Mara, #1203): What to Test check 1 whole, by real taps. In Closed the menu is longer than the screen and scrolls. Run 53016328347 read an empty first list and swiped past the tile, so this one waits while the row isn't listed and scrolls towards it once it is.
   wl() { sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1; }
   wxy() { echo "$1" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}'; }
