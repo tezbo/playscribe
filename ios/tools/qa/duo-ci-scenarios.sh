@@ -2242,10 +2242,12 @@ newsfit) # Quinn, #1192 (bug-285): no word split in the News lead, rows, a break
   [ $# = 4 ] && sim-use tap -x $(($1+$3/2)) -y $(($2+$4/2)) --device "$UDID" >/dev/null 2>&1; sleep 3; sim-use type "dawnwalker" --device "$UDID" >/dev/null 2>&1; sleep 5; snap newsfit search-1
   for v in book:120:landscape-left openl:180:landscape-left openp:180:portrait tabletop:90:portrait; do IFS=: read -r n d o <<<"$v"
     launch -qaRoute news -qaAppearance light -UIPreferredContentSizeCategoryName $AX5; sleep 5; fold "$d" "$o" || { echo "newsfit $n: FOLD FAILED"; continue; }; sleep 8; snap newsfit "$n"; nf "$n"; done ;;
-clockopenl) # Quinn, bug-286: Open landscape, light, Library scrolled until the top card is cut by the top edge: the clock was white on cream at AX5. Standard first, then AX5, a still per small swipe, with the app's own reason for the colour (tone log).
-  for v in std ax5; do z=$AX5; [ $v = std ] && z=UICTContentSizeCategoryL; t0=$(date '+%Y-%m-%d %H:%M:%S')
-    launch -qaRoute sort/updated -qaAppearance light -qaToneLog YES -UIPreferredContentSizeCategoryName $z; sleep 4; fold 180 landscape-left || { echo "clockopenl $v: FOLD FAILED"; continue; }; sleep 6; snap clockopenl "$v-0"
-    for q in 1 2 3 4; do sim-use swipe --from 300,560 --to 300,460 --duration 1 --device "$UDID" >/dev/null 2>&1; sleep 2; snap clockopenl "$v-$q"; echo "clockopenl $v-$q: $(xcrun simctl spawn "$UDID" log show --info --start "$t0" --style compact --predicate 'category == "tone"' 2>/dev/null | tail -1 | sed 's/.*tone: //' | cut -c1-600)"; done
+clockopenl) # Quinn, bug-286: light, two update cards, Library scrolled until the top card is cut by the top edge: the clock was white on cream in Open landscape at AX5. Open and Closed landscape, standard and AX5, a still per small swipe, with the app's own reason for the colour (tone log: two "hero" frames if the next card, off screen, is counted).
+  for v in openl-std openl-ax5 closedl-std closedl-ax5; do z=$AX5; case $v in *std) z=UICTContentSizeCategoryL;; esac; t0=$(date '+%Y-%m-%d %H:%M:%S'); y1=560; y2=460; o=portrait
+    case $v in closedl*) y1=360; y2=280; o=landscape;; esac
+    launch -qaRoute sort/updated -qaAppearance light -qaToneLog YES -qaOrientation $o -UIPreferredContentSizeCategoryName $z; sleep 4
+    case $v in openl*) fold 180 landscape-left || { echo "clockopenl $v: FOLD FAILED"; continue; }; sleep 6;; esac; snap clockopenl "$v-0"
+    for q in 1 2 3 4; do sim-use swipe --from 300,$y1 --to 300,$y2 --duration 1 --device "$UDID" >/dev/null 2>&1; sleep 2; snap clockopenl "$v-$q"; echo "clockopenl $v-$q: $(xcrun simctl spawn "$UDID" log show --info --start "$t0" --style compact --predicate 'category == "tone"' 2>/dev/null | tail -1 | sed 's/.*tone: //' | cut -c1-600)"; done
   done ;;
 plusclaim) # Quinn, #1185: the PS Plus card's claim date, whole on its line, day first. Closed, largest text then standard.
   for v in ax5 std; do z=$AX5; [ $v = std ] && z=UICTContentSizeCategoryL
