@@ -2207,6 +2207,12 @@ offerback) # Quinn, bug-280 / #1183: with the offer and the pill showing, fold i
     fold 0 portrait || { echo "offerback $v: FOLD BACK FAILED"; continue; }; sleep 12; ob 2-back
     fold $a $o || { echo "offerback $v: FOLD FAILED"; continue; }; sleep 12; ob 3-in-again
     sim-use tap --id newOnPS5Pill --device "$UDID" 2>&1 | tail -1; sleep 5; ob 4-pill-opened; done ;;
+offerstack) # Quinn, #1183: run 52850985723 froze on the SECOND fold into Tabletop at AX5 (offer and pill showing). Three tries, with a stack whenever the screen list is empty.
+  for n in 1 2 3; do launch -qaRoute add-game-offer/dawnwalker/pill -UIPreferredContentSizeCategoryName $AX5; sleep 5
+    for k in 1 2; do fold 90 portrait || { echo "offerstack $n: FOLD FAILED"; continue 2; }; sleep 12; pid=$(pgrep -x Playscribe | head -1)
+      lines=$(sim-use ui --device "$UDID" 2>/dev/null | grep -c '@'); echo "offerstack $n in-$k: outline $lines lines; cpu $(ps -o %cpu=,time= -p "${pid:-1}")"
+      if [ "$lines" -lt 5 ]; then sample "$pid" 3 -file "$OUT/offerstack-$n-in-$k-sample.txt" >/dev/null 2>&1; snap offerstack "$n-in-$k"; continue 2; fi
+      [ $k = 1 ] && { fold 0 portrait || { echo "offerstack $n: FOLD BACK FAILED"; continue 2; }; sleep 12; }; done; done ;;
 toastpage) # Quinn, bug-280's loop with a toast? Run 52852809621: no-notes-page at AX5 in Closed kept its "Added ... Undo" toast for 35 s with an empty screen list and dead swipes. CPU, stack and stills by size and pose.
   rm -rf /tmp/toastapp; cp -R "$(xcrun simctl get_app_container "$UDID" $B app)" /tmp/toastapp
   for v in ax5-closed-fresh1 ax5-closed-fresh2 ax5-closed-fresh3 ax5-closed ax5-landscape ax1-closed std-closed std-closed-fresh1; do z=$AX5
