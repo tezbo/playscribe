@@ -842,7 +842,8 @@ final class AppModel {
         case let .finished(s): since = s; finished = true; lead = .new; reason = nil
         default: return nil
         }
-        let summary = ComebackSummary(releases: releases(gameID), since: since, finished: finished, launches: (gameLaunches[gameID] ?? []) + (qaGameLaunches[gameID] ?? []))
+        var summary = ComebackSummary(releases: releases(gameID), since: since, finished: finished, launches: (gameLaunches[gameID] ?? []) + (qaGameLaunches[gameID] ?? []))
+        summary.notesUnreadable = notesUnreadable(gameID)
         guard !summary.isEmpty, !finished || summary.addsSomething else { return nil }
         return ComebackContent(summary: summary, lead: lead, reasonLine: reason)
     }
@@ -926,9 +927,10 @@ final class AppModel {
     /// the play status, which "I’m playing again" may have changed); a page whose count is unchanged is left alone.
     func refreshComebackPage() {
         guard var c = comebackPage, nav.comebackOpen == true, let gameID = nav.gameID else { return }
-        let s = ComebackSummary(releases: releases(gameID), since: c.summary.since, finished: c.summary.finished,
+        var s = ComebackSummary(releases: releases(gameID), since: c.summary.since, finished: c.summary.finished,
                                 launches: (gameLaunches[gameID] ?? []) + (qaGameLaunches[gameID] ?? []))
-        guard s.updates != c.summary.updates || s.launches != c.summary.launches, !s.isEmpty, !s.finished || s.addsSomething else { return }
+        s.notesUnreadable = notesUnreadable(gameID)
+        guard s.updates != c.summary.updates || s.launches != c.summary.launches || s.notesUnreadable != c.summary.notesUnreadable, !s.isEmpty, !s.finished || s.addsSomething else { return }
         c.summary = s
         comebackPage = c
     }

@@ -4,7 +4,7 @@ import Foundation
 /// words. Plain facts, no promises, no source names. Builds on GR-1, E-3, E-6 and V-2 (a PC patch is never shown as PS5).
 enum HonestMiss {
     /// State 1: a PS5 patch is known (live, announced or reported) but no notes text was found for it.
-    static func hasNoNotes(_ r: Release) -> Bool {
+    nonisolated static func hasNoNotes(_ r: Release) -> Bool {
         guard r.isPS5Listed else { return false }
         let summary = (r.ps5Summary ?? r.summary)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         return r.noteCount == 0 && summary.isEmpty && r.ps5KeyChanges.isEmpty
@@ -23,8 +23,9 @@ enum HonestMiss {
     /// swipes straight to a row may never hear this line). "Yet", as N-12: Playscribe keeps looking. Nil for a shorter run.
     static func noNotesRunLine(_ newestFirst: [Release]) -> String? {
         let n = noNotesRun(newestFirst).count
-        return n >= noNotesRunMinimum ? "No patch notes found yet for the last \(n) PS5 updates." : nil
+        return n >= noNotesRunMinimum ? noNotesRunWords(n) : nil
     }
+    nonisolated static func noNotesRunWords(_ n: Int) -> String { "No patch notes found yet for the last \(n) PS5 updates." }
 
     /// bug-169 (Ezra, approved by Nadia): a game whose notes no allowed source carries (notesReadable false). The run line says it
     /// from one update up, never "yet"; the update page says two plain lines in place of the "found yet" one.
@@ -34,7 +35,7 @@ enum HonestMiss {
         return n == 1 ? "\(Brand.name) can’t show what changed in the latest PS5 update."
             : "\(Brand.name) can’t show what changed in the last \(n) PS5 updates."
     }
-    static let pageUnreadable = "Patch notes aren’t available for this game."
+    nonisolated static let pageUnreadable = "Patch notes aren’t available for this game."
     static let pageUnreadableDetail = "\(Brand.name) shows that a new version is out, but not what changed."
     /// VoiceOver, after a Library tile's New update chip (Iris: no new visible text on the tile).
     static let spokenUnreadable = "patch notes not available"
@@ -44,7 +45,7 @@ enum HonestMiss {
     static let notesLinkCaption = "Opens the game’s own site. It may not list this update."
 
     /// The update page, where the notes would be.
-    static let pageNoNotes = "No patch notes found for this update yet."
+    nonisolated static let pageNoNotes = "No patch notes found for this update yet."
 
     /// s-notes-alert-app-copy: the first 72 hours after a PS5 update goes live (the window the "patch notes added" alert uses), the
     /// page says what the app does, present tense, no promise (Ezra). After that it is `pageNoNotes`.

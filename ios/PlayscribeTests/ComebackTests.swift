@@ -167,13 +167,13 @@ struct ComebackTests {
         #expect(body(["new": 0, "fixed": 0])?.contains("no fixes") == false)
     }
 
-    @Test func aBugBreakWithNoFixesSaysSoInTheRightNumber() {
+    @Test func aBugBreakWithNoFixCountedGivesTheChangesInTheRightNumber() {
         let reason = "You took a break because of a bug or crash."
         let one = ComebackSummary(releases: [Self.releases[1]], since: Self.at("2026-12-01"), now: Self.now)
-        #expect(one.reasonLine(reason, lead: .fixes) == reason + " This update lists no fixes.")
+        #expect(one.reasonLine(reason, lead: .fixes) == reason + " This update lists 1 change.")
         let two = ComebackSummary(releases: Self.releases.filter { ["Patch 2", "Mods"].contains($0.id) }, since: Self.at("2026-12-01"), now: Self.now)
         #expect(two.updates.count == 2 && two.fixedCount == 0)
-        #expect(two.reasonLine(reason, lead: .fixes) == reason + " These updates list no fixes.")
+        #expect(two.reasonLine(reason, lead: .fixes) == reason + " These updates list 2 changes.")
         #expect(two.reasonLine(reason, lead: .new) == reason, "only a bug break adds the sentence")
         let withFixes = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"), now: Self.now)
         #expect(withFixes.reasonLine(reason, lead: .fixes) == reason)
@@ -262,12 +262,12 @@ struct ComebackTests {
         #expect(s.unsortedCount == 1)
     }
 
-    /// mf-04: a break for being stuck says so when no update lists a balance change, as a bug break does for fixes.
-    @Test func aStuckBreakSaysWhenNoUpdateListsABalanceChange() {
+    /// bug-296 (was mf-04): a break for being stuck gives the count of changes when none is typed "balance", never "no balance changes".
+    @Test func aStuckBreakWithNoBalanceChangeCountedGivesTheChanges() {
         let reason = "You took a break because you got stuck."
         let fixOnly = ComebackSummary(releases: [Self.rel("Patch 2", "2026-12-09", [NoteSection(title: "Fixes", items: [Self.item("Fixed the lighting in the harbour at night time", "fixed")])])],
                                       since: Self.at("2026-12-01"), now: Self.now)
-        #expect(fixOnly.reasonLine(reason, lead: .balance) == reason + " This update lists no balance changes.")
+        #expect(fixOnly.reasonLine(reason, lead: .balance) == reason + " This update lists 1 change.")
         let unsorted = ComebackSummary(releases: [Self.rel("Hotfix", "2026-12-09", [NoteSection(title: "Changes", items: [Self.item("Adjusted the speed of the weapon animations a little", "other")])])],
                                        since: Self.at("2026-12-01"), now: Self.now)
         #expect(unsorted.reasonLine(reason, lead: .balance) == reason + " The notes aren’t sorted, so a balance change may be among them.")
@@ -276,12 +276,59 @@ struct ComebackTests {
         #expect(withBalance.reasonLine(reason, lead: .balance) == reason, "with a balance change listed the line stays as it was")
     }
 
+    /// bug-296 (Quinn, on the live feed; Nadia's rule): the page never says "no fixes" or "no balance changes". Fortnite's updates have no
+    /// notes at all, and the page said "These updates list no fixes."
+    @Test func updatesWithNoNotesSayThereAreNoNotes() {
+        let rs = [Self.rel("Update 44.10", "2026-12-10", []), Self.rel("Update 44.00", "2026-12-06", [])]
+        var s = ComebackSummary(releases: rs, since: Self.at("2026-12-01"), now: Self.now)
+        #expect(s.updates.count == 2 && s.noNotesUpdates == 2, "SETUP: both are counted and neither has notes")
+        for lead in [ComebackLead.fixes, .balance] {
+            #expect(s.reasonLine("x", lead: lead) == "x No patch notes found yet for the last 2 PS5 updates.")
+        }
+        #expect(s.reasonLine("x", lead: .new) == "x")
+        s.notesUnreadable = true   // the feed can never read Fortnite's notes (bug-169), so never "yet"
+        #expect(s.reasonLine("x", lead: .fixes) == "x Patch notes aren’t available for this game.")
+        let one = ComebackSummary(releases: [rs[0]], since: Self.at("2026-12-01"), now: Self.now)
+        #expect(one.reasonLine("x", lead: .fixes) == "x No patch notes found for this update yet.")
+        // One update with notes and one without: the count of changes, no claim about the other. An assumed update is never called a PS5 update.
+        let mixed = ComebackSummary(releases: rs + [Self.releases[6]], since: Self.at("2026-12-01"), now: Self.now)
+        #expect(mixed.reasonLine("x", lead: .fixes) == "x These updates list 1 change.")
+        let assumed = ComebackSummary(releases: [rs[0], Self.releases[5]], since: Self.at("2026-12-01"), now: Self.now)
+        #expect(assumed.likely == 1 && assumed.reasonLine("x", lead: .fixes) == "x")
+    }
+
+    /// bug-296: Dawnwalker on a stuck break said "1 balance change" with the unsorted notes of Update 1.1 beside it, which hold more.
+    @Test func aStuckBreakSaysMoreBalanceChangesMayBeAmongUnsortedNotes() {
+        let sorted = Self.rel("Update 1.2", "2026-12-09", [NoteSection(title: "Balance", items: [Self.item("Adjusted how often enemies use their abilities during combat.", "balance")])])
+        let plain = Self.rel("Update 1.1", "2026-12-04", [NoteSection(title: "Changes", items: [
+            NoteItem(text: "Rebalanced the cost of upgrading items, especially on higher levels.", spoiler: nil),
+            NoteItem(text: "Reduced the health of boars and wolves on higher levels.", spoiler: nil)])])
+        let s = ComebackSummary(releases: [sorted, plain], since: Self.at("2026-12-01"), now: Self.now)
+        #expect(s.balanceCount == 1 && s.unsortedCount == 2)
+        #expect(s.reasonLine("x", lead: .balance) == "x The notes for one update aren’t sorted, so more balance changes may be among its 2 changes.")
+    }
+
+    /// bug-296: PC-only lines are left out of the counts, and a fix can be filed under a "new" heading (Vampire Survivors 1.15). Neither
+    /// lets the page say that there are none, and an update whose notes are all PC lines does have notes.
+    @Test func leftOutOrMisfiledFixesNeverReadAsNone() {
+        let pcFix = Self.item("Fixed not being able to interact with scrollbar on secrets page with the mouse", "new", pcOnly: true)
+        let misfiled = Self.item("Fixed Arch Angle not being able to crit by default", "new")
+        let both = ComebackSummary(releases: [Self.rel("Update 1.15", "2026-12-09", [NoteSection(title: "New", items: [pcFix, misfiled])])],
+                                   since: Self.at("2026-12-01"), now: Self.now)
+        #expect(both.reasonLine("x", lead: .fixes) == "x This update lists 1 change.")
+        #expect(both.reasonLine("x", lead: .balance) == "x This update lists 1 change.")
+        let pcOnly = ComebackSummary(releases: [Self.rel("Update 1.16", "2026-12-09", [NoteSection(title: "New", items: [pcFix])])],
+                                     since: Self.at("2026-12-01"), now: Self.now)
+        #expect(pcOnly.updates.count == 1 && pcOnly.changeCount == 0 && pcOnly.noNotesUpdates == 0)
+        #expect(pcOnly.reasonLine("x", lead: .fixes) == "x", "notes with PC lines only: no claim, and not \"no patch notes\"")
+    }
+
     /// Remy on #1156: the guard is only for none. A break with an update, and a launch beside it, keeps its reason sentences.
     @Test func aBreakWithAnUpdateAndALaunchKeepsItsReasonSentences() {
         let launch = ContentLaunch(id: "a", name: "A", kind: .expansion, date: "2026-12-05")
         let s = ComebackSummary(releases: [Self.rel("Patch 2", "2026-12-09", [NoteSection(title: "Changes", items: [Self.item("Added a new region to explore in the north", "new")])])],
                                 since: Self.at("2026-12-01"), now: Self.now, launches: [launch])
-        #expect(s.reasonLine("x", lead: .fixes) == "x This update lists no fixes.")
-        #expect(s.reasonLine("x", lead: .balance) == "x This update lists no balance changes.")
+        #expect(s.reasonLine("x", lead: .fixes) == "x This update lists 1 change.")
+        #expect(s.reasonLine("x", lead: .balance) == "x This update lists 1 change.")
     }
 }

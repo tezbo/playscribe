@@ -98,6 +98,10 @@ nonisolated struct ComebackSummary: Hashable {
     /// Updates with any unsorted line, and every counted line (PC-only lines left out): the words for notes that are not sorted.
     var unsortedUpdates = 0
     var changeCount = 0
+    /// bug-296: counted updates we hold no patch notes for at all (one with only PC lines has notes), and whether the feed says it can never
+    /// read this game's notes (bug-169), which `AppModel` sets.
+    var noNotesUpdates = 0
+    var notesUnreadable = false
 
     /// bug-173: what each update in range brings, newest first: up to three updates, each with its PS5 headline and up to three
     /// key changes that are not the headline again. An update with neither is skipped (the groups below still count it).
@@ -172,35 +176,40 @@ nonisolated struct ComebackSummary: Hashable {
     /// difficulty option. A line comes back only with a rule proven on the real feed (s-082-break-page-names-a-new-difficulty-only-when-the-notes-say-so).
     func modeLine(lead: ComebackLead) -> String? { nil }
 
-    /// The page's reason line under the stage. A bug break whose updates list no fixes says so (Iris), in the singular for one update.
+    /// The page's reason line under the stage. bug-296 (Nadia): it never says that updates list "no fixes" or "no balance changes". A fix can
+    /// be filed under a "new" heading, left out as PC-only, or sit in notes we don't hold, so none counted is not none. It gives the count of
+    /// changes instead, or says that there are no notes.
     func reasonLine(_ base: String?, lead: ComebackLead) -> String? {
         guard let base else { return nil }
-        // Remy on #1156: a break whose only news is a content launch has no counted update, so no sentence about fixes, balance changes or
-        // unsorted notes ("These updates list no fixes." would have nothing behind it).
-        guard !updates.isEmpty else { return base }
-        // mf-04: a break for being stuck says plainly when no update lists a balance change, as a bug break does for fixes.
-        if lead == .balance, balanceCount == 0 {
-            if unsortedCount > 0 { return base + " The notes aren’t sorted, so a balance change may be among them." }
-            return base + (updates.count == 1 ? " This update lists no balance changes." : " These updates list no balance changes.")
+        // Remy on #1156: a break whose only news is a content launch has no counted update, so nothing is said about updates.
+        guard !updates.isEmpty, lead != .new else { return base }
+        if (lead == .fixes ? fixedCount : balanceCount) > 0 { return base + moreAmongUnsorted(lead == .fixes ? "fixes" : "balance changes") }
+        if lead == .balance, unsortedCount > 0 { return base + " The notes aren’t sorted, so a balance change may be among them." }
+        if changeCount > 0 {
+            let list = updates.count == 1 ? "This update lists" : "These updates list"
+            // bug-224 (Ezra's count rule): unsorted notes say how many changes they list and that a fix may be among them.
+            return base + " \(list) \(changeCount) \(changeCount == 1 ? "change" : "changes")."
+                + (unsortedCount > 0 ? " The notes aren’t sorted, so a fix may be among them." : "")
         }
-        guard lead == .fixes else { return base }
-        let n = { (c: Int) in "\(c) \(c == 1 ? "change" : "changes")" }
-        if fixedCount == 0 {
-            // bug-224 (Ezra's count rule): "no fixes" only when every line is sorted and none is a fix. Unsorted notes say how many
-            // changes they list and that a fix may be among them.
-            if unsortedCount > 0 {
-                let list = updates.count == 1 ? "This update lists" : "These updates list"
-                return base + " \(list) \(n(changeCount)). The notes aren’t sorted, so a fix may be among them."
-            }
-            return base + (updates.count == 1 ? " This update lists no fixes." : " These updates list no fixes.")
-        }
-        // Mixed: the fixes counted are the sorted ones; the unsorted notes may hold more.
-        if unsortedCount > 0 {
-            return unsortedUpdates == 1
-                ? base + " The notes for one update aren’t sorted, so more fixes may be among its \(n(unsortedCount))."
-                : base + " The notes for \(unsortedUpdates) updates aren’t sorted, so more fixes may be among their \(n(unsortedCount))."
-        }
-        return base
+        return noNotesLine.map { base + " " + $0 } ?? base
+    }
+
+    /// The app's own words for updates with no patch notes, only when that is true of every counted update. Several updates with an assumed one
+    /// among them get no line: the only words for several say "PS5 updates".
+    private var noNotesLine: String? {
+        guard noNotesUpdates == updates.count else { return nil }
+        if notesUnreadable { return HonestMiss.pageUnreadable }
+        if updates.count == 1 { return HonestMiss.pageNoNotes }
+        return likely == 0 ? HonestMiss.noNotesRunWords(updates.count) : nil
+    }
+
+    /// Mixed notes: what is counted is the sorted lines; the unsorted ones may hold more. Empty when every line is sorted.
+    private func moreAmongUnsorted(_ what: String) -> String {
+        guard unsortedCount > 0 else { return "" }
+        let n = "\(unsortedCount) \(unsortedCount == 1 ? "change" : "changes")"
+        return unsortedUpdates == 1
+            ? " The notes for one update aren’t sorted, so more \(what) may be among its \(n)."
+            : " The notes for \(unsortedUpdates) updates aren’t sorted, so more \(what) may be among their \(n)."
     }
     /// Content launches since the break, newest first; they lead "New since your break".
     var launches: [ContentLaunch] = []
@@ -276,6 +285,7 @@ nonisolated struct ComebackSummary: Hashable {
                 }
             }
             if lines == 0 { withoutNotes += 1 }
+            if HonestMiss.hasNoNotes(r) { noNotesUpdates += 1 }
             if unsortedHere > 0 { unsortedUpdates += 1 }
         }
     }
