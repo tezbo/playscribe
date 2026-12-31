@@ -2225,6 +2225,13 @@ toastshot) # Iris, #1183: a game page with the "Added ... Undo" toast UP. It las
   launch -qaRoute quick/undo/hold -UIPreferredContentSizeCategoryName $AX5; snap toastshot undo-1-before
   echo "toastshot undo: before $(sim-use ui --device "$UDID" 2>/dev/null | grep -c Undo) ; tap $(sim-use tap --label Undo --device "$UDID" 2>&1 | tail -1 | cut -c1-140)"; sleep 5
   echo "toastshot undo: after $(sim-use ui --device "$UDID" 2>/dev/null | grep -c Undo)"; snap toastshot undo-2-after ;;
+fitrows) # Quinn, #1192 (bug-285): the two rows newsfit never reached: a Gallery video title and a break page headline, at the largest text in Closed; the video rows at standard too.
+  down() { sim-use swipe --from 8,560 --to 8,160 --duration 1 --device "$UDID" >/dev/null 2>&1; sleep 2; }
+  for v in ax5 std; do z=$AX5; [ $v = std ] && z=UICTContentSizeCategoryL
+    launch -qaRoute gamepage/gta-vi/gallery -qaAppearance light -UIPreferredContentSizeCategoryName $z; sleep 10; snap fitrows "gtavi-$v-0"; down; snap fitrows "gtavi-$v-1"; done
+  launch -qaRoute gamepage/dawnwalker/gallery -qaAppearance light -UIPreferredContentSizeCategoryName $AX5; sleep 6; for q in 1 2 3 4 5 6; do down; done; snap fitrows dawnwalker-end
+  launch -qaRoute comeback/dawnwalker/other/mixed -qaAppearance light -UIPreferredContentSizeCategoryName $AX5; sleep 5
+  for q in 1 2 3 4 5; do sim-use ui --device "$UDID" 2>/dev/null | grep -i 'bring\|likely on PS5' | cut -c1-200 | sed "s/^/fitrows break-$q: /"; down; snap fitrows "break-$q"; done ;;
 newsfit) # Quinn, #1192 (bug-285): no word split in the News lead, rows, a break headline, a video title and a search result, at the largest text. The lead's label is logged: it needs a long word.
   nf() { sim-use ui --device "$UDID" 2>/dev/null | grep -E 'newsLead' | cut -c1-200 | sed "s/^/newsfit $1: /"; }
   AX3=UICTContentSizeCategoryAccessibilityXL
