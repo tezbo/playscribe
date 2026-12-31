@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import worker, { MAX_CHECKS_PER_DAY, CHECK_COOLDOWN_SECONDS, FOLLOWS_TTL_SECONDS, OLD_LISTS_BEFORE, MAX_NEW_PER_DAY, MAX_MISSED_DELETES_PER_DAY, dispatchFeed, FEED_HOT_CRON, FEED_FULL_CRON, parseBlocklist, limrunLeakCheck, LIMRUN_LEAK_MS } from '../worker.js'
@@ -842,45 +841,6 @@ test('source check: a blocked address gets 403 like every /v1 route', async () =
   assert.equal(calls.length, 0)
 })
 
-test('bug-279: from the date, records without alerts last written before it are deleted; alerts and newer lists stay', async (t) => {
-  const { env } = setup()
-  const at = Date.parse(OLD_LISTS_BEFORE)
-  t.mock.timers.enable({ apis: ['Date'], now: at - 3600_000 })
-  const list = async (id) => (await (await call(env, 'POST', '/v1/follows', { follows: [{ gameId: id }] })).json()).deviceKey
-  const oldKeys = []
-  for (let i = 0; i < 6; i++) oldKeys.push(await list(`old-${i}`))
-  const push = await (await call(env, 'POST', '/v1/devices', { apnsToken: token('a'), environment: 'production', follows: [{ gameId: 'alerts' }] })).json()
-  const read = async () => (await (await call(env, 'GET', '/admin/devices', undefined, ADMIN)).json()).devices
-
-  assert.equal((await read()).length, 7, 'nothing goes before the date')
-  assert.ok((await read()).every((d) => !('old' in d)))
-
-  t.mock.timers.setTime(at)
-  const newKey = await list('new')
-  const first = await read()
-  assert.equal(first.filter((d) => d.old).length, 2, 'four go in one read, to stay under the operations a request allows')
-  const after = await read()
-  assert.deepEqual(after.map((d) => d.follows[0].gameId).sort(), ['alerts', 'new'])
-  assert.equal([...env.KV.raw.keys()].filter((k) => k.startsWith('k:')).length, 2, 'their key entries go too')
-  for (const key of oldKeys) assert.equal((await call(env, 'PUT', '/v1/devices/me/follows', { follows: [] }, key)).status, 401, 'the app makes a new record on this')
-  assert.equal((await call(env, 'PUT', '/v1/devices/me/follows', { follows: [{ gameId: 'new' }] }, newKey)).status, 200)
-  assert.equal((await call(env, 'PATCH', '/v1/devices/me', { quietHours: null }, push.deviceKey)).status, 200)
-  assert.equal((await read()).length, 2)
-})
-
-test('bug-279: a page of old records stays under 50 KV operations', async (t) => {
-  const { env } = setup()
-  t.mock.timers.enable({ apis: ['Date'], now: Date.parse(OLD_LISTS_BEFORE) })
-  for (let i = 0; i < 45; i++) await env.KV.put(`d:${String(i).padStart(3, '0')}`, JSON.stringify({ id: `${i}`, key: `k${i}`, token: null, environment: 'production', follows: [], hourly: true, created: '2026-12-10T00:00:00.000Z', updated: '2026-12-10T00:00:00.000Z' }))
-  let ops = 0
-  for (const name of ['get', 'put', 'delete', 'list']) {
-    const real = env.KV[name]
-    env.KV[name] = (...a) => { ops++; return real(...a) }
-  }
-  assert.equal((await call(env, 'GET', '/admin/devices', undefined, ADMIN)).status, 200)
-  assert.ok(ops <= 50, `${ops} operations`)
-})
-
 test('a record that expires within two minutes is left to go: KV refuses to write one that close', async () => {
   const { env } = setup()
   const soon = Math.floor(Date.now() / 1000) + 30
@@ -891,39 +851,101 @@ test('a record that expires within two minutes is left to go: KV refuses to writ
   assert.equal((await call(env, 'GET', '/admin/devices', undefined, ADMIN)).status, 200)
 })
 
-test('bug-279: alerts turned off after the date, or a list sent after it, keeps a record made before it', async (t) => {
+test('a refused write while tidying never stops the list', async () => {
   const { env } = setup()
-  const at = Date.parse(OLD_LISTS_BEFORE)
-  t.mock.timers.enable({ apis: ['Date'], now: at - 86400_000 })
-  const off = await (await call(env, 'POST', '/v1/devices', { apnsToken: token('a'), environment: 'production', follows: [{ gameId: 'off' }] })).json()
-  await call(env, 'PATCH', '/v1/devices/me', { hourly: true }, off.deviceKey)
-  const dead = await (await call(env, 'POST', '/v1/devices', { apnsToken: token('b'), environment: 'production', follows: [{ gameId: 'dead' }] })).json()
-  await call(env, 'PATCH', '/v1/devices/me', { hourly: true }, dead.deviceKey)
-  const { deviceKey: weekly } = await (await call(env, 'POST', '/v1/follows', { follows: [{ gameId: 'weekly' }] })).json()
-
-  t.mock.timers.setTime(at + 7 * 86400_000)
-  assert.equal((await call(env, 'PATCH', '/v1/devices/me', { apnsToken: null }, off.deviceKey)).status, 200)
-  assert.equal((await call(env, 'PUT', '/v1/devices/me/follows', { follows: [{ gameId: 'weekly' }] }, weekly)).status, 200)
-  const tokenSha = createHash('sha256').update(token('b')).digest('hex')
-  assert.equal((await call(env, 'POST', '/admin/devices/dead', { devices: [{ id: dead.deviceId, tokenSha }] }, ADMIN)).status, 200)
-  for (let i = 0; i < 2; i++) {
-    const page = await (await call(env, 'GET', '/admin/devices', undefined, ADMIN)).json()
-    assert.deepEqual(page.devices.map((d) => [d.follows[0].gameId, d.token]).sort(), [['dead', null], ['off', null], ['weekly', null]])
-  }
-})
-
-for (const op of ['put', 'delete']) test(`a refused ${op} while tidying never stops the list`, async (t) => {
-  const { env } = setup()
-  t.mock.timers.enable({ apis: ['Date'], now: Date.parse(OLD_LISTS_BEFORE) })
-  const written = op === 'delete' ? '2026-12-10T00:00:00.000Z' : new Date().toISOString()
+  const written = new Date().toISOString()
   for (const id of ['a', 'b']) await env.KV.put(`d:${id}`, JSON.stringify({ id, key: `k${id}`, token: null, environment: 'production', follows: [{ gameId: id }], hourly: true, created: written, updated: written }))
-  const real = env.KV[op]
-  env.KV[op] = async () => { throw new Error('daily limit') }
+  const put = env.KV.put
+  env.KV.put = async () => { throw new Error('daily limit') }
   const r = await call(env, 'GET', '/admin/devices', undefined, ADMIN)
   assert.equal(r.status, 200)
   assert.deepEqual((await r.json()).devices.map((d) => d.id), ['a', 'b'])
-  env.KV[op] = real
+  env.KV.put = put
   const next = (await (await call(env, 'GET', '/admin/devices', undefined, ADMIN)).json()).devices
-  if (op === 'delete') assert.equal(next.length, 0, 'the next read clears them')
-  else assert.ok(next.every((d) => d.environment === null), 'the next read cleans them')
+  assert.ok(next.every((d) => d.environment === null), 'the next read cleans them')
+})
+
+// bug-279: the one-time clear-out Terry approved: at most five, hourly checks on, alerts off, last written before the date.
+const oldLists = async (env, body, key = ADMIN) => {
+  const r = await call(env, 'POST', '/admin/devices/old', body, key)
+  return [r.status, await r.json()]
+}
+const cutoff = Date.parse(OLD_LISTS_BEFORE)
+const follow = async (env, id) => (await (await call(env, 'POST', '/v1/follows', { follows: [{ gameId: id }] })).json()).deviceKey
+
+test('bug-279: counts at any time, deletes nothing before the date, needs the admin token, and never acts on a plain read', async (t) => {
+  const { env } = setup()
+  t.mock.timers.enable({ apis: ['Date'], now: cutoff - 1 })
+  for (let i = 0; i < 3; i++) await follow(env, `g${i}`)
+  assert.equal((await oldLists(env, { delete: true }, 'wrong'))[0], 401)
+  const writes = env.KV.writes
+  assert.deepEqual(await oldLists(env, {}), [200, { matched: 3, removed: 0 }])
+  assert.equal((await oldLists(env, { delete: true }))[0], 409)
+  t.mock.timers.setTime(cutoff + 1)
+  for (const body of [{}, { delete: 'true' }, { delete: 1 }]) assert.deepEqual(await oldLists(env, body), [200, { matched: 3, removed: 0 }])
+  assert.equal((await listed(env)).length, 3, 'the Feed job reading the list deletes nothing')
+  assert.equal(env.KV.writes, writes)
+})
+
+test('bug-279: deletes exactly the approved kind, with its key entry', async (t) => {
+  const { env } = setup()
+  t.mock.timers.enable({ apis: ['Date'], now: cutoff - 86400_000 })
+  const gone = [await follow(env, 'old-1'), await follow(env, 'old-2')]
+  const weekly = await follow(env, 'weekly')
+  const off = await follow(env, 'hourly-off')
+  await call(env, 'PATCH', '/v1/devices/me', { hourly: false }, off)
+  const push = async (c, id) => {
+    const { deviceKey } = await (await call(env, 'POST', '/v1/devices', { apnsToken: token(c), environment: 'production', follows: [{ gameId: id }] })).json()
+    await call(env, 'PATCH', '/v1/devices/me', { hourly: true }, deviceKey)
+    return deviceKey
+  }
+  await push('a', 'alerts-on')
+  const later = await push('b', 'alerts-off-later')
+
+  t.mock.timers.setTime(cutoff + 7 * 86400_000)
+  await call(env, 'PUT', '/v1/devices/me/follows', { follows: [{ gameId: 'weekly' }] }, weekly)
+  await call(env, 'PATCH', '/v1/devices/me', { apnsToken: null }, later)
+  await follow(env, 'new')
+  assert.deepEqual(await oldLists(env, { delete: true }), [200, { matched: 2, removed: 2 }])
+  assert.deepEqual((await listed(env)).map((d) => d.follows[0].gameId).sort(), ['alerts-off-later', 'alerts-on', 'hourly-off', 'new', 'weekly'])
+  assert.equal(records(env, 'k:').length, 5)
+  for (const key of gone) assert.equal((await call(env, 'PUT', '/v1/devices/me/follows', { follows: [] }, key)).status, 401, 'the app makes a new record on this')
+  assert.deepEqual(await oldLists(env, { delete: true }), [200, { matched: 0, removed: 0 }])
+})
+
+test('bug-279: five go, six stop it, and so does a list too long to see in one request', async (t) => {
+  const { env } = setup()
+  t.mock.timers.enable({ apis: ['Date'], now: cutoff - 86400_000 })
+  for (let i = 0; i < 6; i++) await follow(env, `g${i}`)
+  t.mock.timers.setTime(cutoff)
+  const writes = env.KV.writes
+  assert.deepEqual(await oldLists(env, { delete: true }), [409, { error: 'more than approved', matched: 6, removed: 0 }])
+  assert.equal(env.KV.writes, writes)
+  await env.KV.delete(records(env, 'd:')[0])
+  for (let i = 0; i < 25; i++) await follow(env, `new-${i}`)
+  let ops = 0
+  for (const name of ['get', 'put', 'delete', 'list']) {
+    const real = env.KV[name]
+    env.KV[name] = (...a) => { ops++; return real(...a) }
+  }
+  assert.deepEqual(await oldLists(env, { delete: true }), [200, { matched: 5, removed: 5 }])
+  assert.ok(ops <= 50, `${ops} operations`)
+  for (let i = 0; i < 6; i++) await follow(env, `more-${i}`)
+  assert.equal((await oldLists(env, {}))[0], 409)
+})
+
+test('bug-279: a record that gains alerts between the count and its delete is left alone', async (t) => {
+  const { env } = setup()
+  t.mock.timers.enable({ apis: ['Date'], now: cutoff - 86400_000 })
+  await follow(env, 'x')
+  t.mock.timers.setTime(cutoff)
+  const [name] = records(env, 'd:')
+  const get = env.KV.get
+  let reads = 0
+  env.KV.get = async (k) => {
+    const v = await get(k)
+    return k === name && ++reads === 2 ? JSON.stringify({ ...JSON.parse(v), token: token('a') }) : v
+  }
+  assert.deepEqual(await oldLists(env, { delete: true }), [200, { matched: 1, removed: 0 }])
+  assert.equal(records(env, 'd:').length, 1)
 })

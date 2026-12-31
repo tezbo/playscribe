@@ -108,8 +108,6 @@ works without notification permission and sends **ids only**; the full list of w
 3. **Expiry.** A record with no token is deleted by the store 90 days after its last write. A push device's record (one with a
    token) is kept as before; clearing its token (`PATCH { apnsToken: null }`) puts it on the same 90-day clock
    and strips the locale, environment, quiet hours, team flag and alert levels, so only the ids, the key, the flag and the two times are left.
-   From Sat 2 Jan 2027 12 AM AEDT the relay deletes every record without a token last written before then (bug-279): some phones
-   had lost the key to theirs. A phone still using its record gets a 401 on its next call and makes a new one.
 4. `DELETE /v1/devices/me` deletes it at once (the Settings switch off, alerts off for good, reset). Same answers as above.
 5. A device that also has alerts keeps one record: `PATCH /v1/devices/me { hourly: true | false }` sets the flag on it, and its
    follows (which carry the alert level) join or leave the hourly tier. `POST /v1/follows` is for devices without a registration.
