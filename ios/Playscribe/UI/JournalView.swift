@@ -230,7 +230,7 @@ struct ReleaseBody: View {
                 else { Text(h).font(PlayscribeFont.title3) }
             }   // No headline in the feed: no subtitle, never a filler (bug-078)
             if let note = dayOneNote {
-                Text(note).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeColor.accent)
+                Text(note).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.newText)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("dayOneNote")
             }

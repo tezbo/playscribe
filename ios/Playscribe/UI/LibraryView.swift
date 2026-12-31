@@ -1003,7 +1003,7 @@ struct UpcomingSortLabel: View {
 
 /// s-07-library-sorts: the tiles' own header. One pull-down button that always says the active sort in words, never only an icon.
 /// Not a chip (a chip picks with one tap): the label in secondary ink, the value semibold in the action colour, the chevron in the
-/// action colour, on the chip fill in a capsule, at least 44 pt tall. No menu title (HIG pull-down buttons: the button says it).
+/// action colour (both in the chosen chip's text colour once a genre is chosen, bug-290), on the chip fill in a capsule, at least 44 pt tall. No menu title (HIG pull-down buttons: the button says it).
 struct LibraryListControls: View {
     /// Gap between the Sort and Genre buttons when they share a line.
     var spacing: CGFloat = 12
@@ -1023,12 +1023,18 @@ struct LibraryListControls: View {
     static func opensInline(pose: Pose, size: DynamicTypeSize) -> Bool { pose == .tabletop || (pose == .book && size.isAccessibilitySize) }
     private var inline: Bool { Self.opensInline(pose: duo.pose, size: typeSize) }
 
+    /// The value and arrows of a Sort or Genre button.
+    nonisolated static func valueSpec(selected: Bool) -> PlayscribeRole.Spec { selected ? PlayscribeRole.selectedChipTextSpec : PlayscribeRole.actionSpec }
+
     private func label(_ lead: String, _ value: String, selected: Bool = false, oneLine: Bool) -> some View {
+        // On the selected fill the words and arrows are the chosen chip's text colour, as "All 4" beside it: the action brown is 3.9:1
+        // there in light, and small text needs 4.5:1 (bug-290, Iris). The brown outline stays.
+        let ink = Self.valueSpec(selected: selected)
         // The arrows have their own place beside the words: as the last character of the text they dropped to a line of their own at the
         // largest sizes (bug-283). 3 pt is the space they had in the text, so usual sizes measure the same as before.
         HStack(spacing: typeSize.isAccessibilitySize ? 6 : 3) {
             // Whole words at every size: wraps, never truncates.
-            Text("\(Text(lead).foregroundStyle(PlayscribeRole.textSecondary))\(Text(value).fontWeight(.semibold).foregroundStyle(PlayscribeRole.action))")
+            Text("\(Text(lead).foregroundStyle(PlayscribeRole.textSecondary))\(Text(value).fontWeight(.semibold).foregroundStyle(PlayscribeRole.color(ink)))")
                 .multilineTextAlignment(.leading)
                 // `oneLine`: the side-by-side try, which asks for the whole line so ViewThatFits can tell when it does not fit.
                 .fixedSize(horizontal: oneLine, vertical: true)
@@ -1037,7 +1043,7 @@ struct LibraryListControls: View {
             Image(systemName: "chevron.up.chevron.down").fixedSize()
         }
         .font(PlayscribeFont.subheadline)
-        .foregroundStyle(PlayscribeRole.action)
+        .foregroundStyle(PlayscribeRole.color(ink))
         .padding(.horizontal, typeSize.isAccessibilitySize ? 18 : 14)
         .padding(.vertical, typeSize.isAccessibilitySize ? 8 : 0)
         .frame(maxWidth: oneLine ? nil : .infinity, minHeight: 44, alignment: .leading)
