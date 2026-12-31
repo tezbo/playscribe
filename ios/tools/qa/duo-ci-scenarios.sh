@@ -2225,10 +2225,10 @@ toastshot) # Iris, #1183: a game page with the "Added ... Undo" toast UP. It las
   launch -qaRoute quick/undo/hold -UIPreferredContentSizeCategoryName $AX5; snap toastshot undo-1-before
   echo "toastshot undo: before $(sim-use ui --device "$UDID" 2>/dev/null | grep -c Undo) ; tap $(sim-use tap --label Undo --device "$UDID" 2>&1 | tail -1 | cut -c1-140)"; sleep 5
   echo "toastshot undo: after $(sim-use ui --device "$UDID" 2>/dev/null | grep -c Undo)"; snap toastshot undo-2-after ;;
-undotap) # Quinn, #1183: does Undo on the held Removed toast answer at the largest text? The button's whole label is "Removed <game>, Undo", so tap by its words, not "Undo".
+undotap) # Quinn, #1183: does Undo on the held Removed toast answer at the largest text? Only the word Undo is the button; the outline lists the whole toast as one, so tap 41 pt above its bottom edge, 70 pt in.
   launch -qaRoute quick/undo/hold -qaAppearance light -UIPreferredContentSizeCategoryName $AX5; sleep 3; snap undotap 1-before
-  l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -oE '"Removed [^"]*Undo"' | head -1 | tr -d '"'); echo "undotap: label [$l]"
-  echo "undotap tap: $(sim-use tap --label "$l" --device "$UDID" 2>&1 | tail -1 | cut -c1-160)"; sleep 5
+  f=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '"Removed [^"]*Undo"' | head -1 | grep -oE '\([0-9]+,[0-9]+ [0-9]+x[0-9]+\)' | tr '(),x' '    '); echo "undotap: frame [$f]"
+  set -- $f; [ $# = 4 ] && echo "undotap tap: $(sim-use tap -x $(($1+70)) -y $(($2+$4-41)) --device "$UDID" 2>&1 | tail -1 | cut -c1-160)"; sleep 5
   echo "undotap: Undo buttons left $(sim-use ui --device "$UDID" 2>/dev/null | grep -cE '"Removed [^"]*Undo"')"; snap undotap 2-after ;;
 toastpage) # Quinn, bug-280's loop with a toast? Run 52852809621: no-notes-page at AX5 in Closed kept its "Added ... Undo" toast for 35 s with an empty screen list and dead swipes. CPU, stack and stills by size and pose.
   rm -rf /tmp/toastapp; cp -R "$(xcrun simctl get_app_container "$UDID" $B app)" /tmp/toastapp
