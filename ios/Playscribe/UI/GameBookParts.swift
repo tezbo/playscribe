@@ -1433,7 +1433,7 @@ struct TabletopGalleryList: View {
                     }
                 }
                 .accessibilityHidden(true)
-            Text(item.title).font(PlayscribeFont.headline).fixedSize(horizontal: false, vertical: true)
+            WordFitText(text: item.title, font: PlayscribeFont.headline)
             Spacer(minLength: 0)
             if selected { Image(systemName: "checkmark.circle.fill").foregroundStyle(PlayscribeRole.action).accessibilityHidden(true) }
         }
