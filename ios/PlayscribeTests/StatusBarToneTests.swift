@@ -26,6 +26,25 @@ struct StatusBarToneTests {
         #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [CGRect(x: 0, y: 23, width: 400, height: 180)], coverUp: false))
     }
 
+    /// bug-286: Open at the largest text (951 pt wide), one card fills the pager, 16 to 851. The next waits off screen at 863 to 1698 (Quinn's
+    /// log), past the clock's edge at 903, and held the clock white on cream.
+    @Test func theNextCardInThePagerIsNotUnderTheClock() {
+        let clock = 951 - StatusBarTone.clockReach
+        let card = CGRect(x: 16, y: -100, width: 835, height: 254), next = card.offsetBy(dx: 847, dy: 0)
+        let pager = CGRect(x: 0, y: 0, width: 835, height: 254)
+        #expect(StatusBarTone.isLight(current: true, barBottom: bar, art: [card, next], coverUp: false, clockMinX: clock), "SETUP: the whole frame reaches it")
+        let shown = [StatusBarTone.shown(card, pager: pager), StatusBarTone.shown(next, pager: pager.offsetBy(dx: -847, dy: 0))]
+        #expect(shown == [card, CGRect(x: 863, y: -100, width: 0, height: 254)])
+        #expect(!StatusBarTone.isLight(current: true, barBottom: bar, art: shown.filter { $0.width > 0 }, coverUp: false, clockMinX: clock))
+    }
+
+    @Test func artHalfwayThroughASwipeCountsWhereItShows() {
+        let half = StatusBarTone.shown(CGRect(x: 456, y: 0, width: 879, height: 200), pager: CGRect(x: -440, y: 0, width: 879, height: 200))
+        #expect(half == CGRect(x: 456, y: 0, width: 439, height: 200))
+        let alone = CGRect(x: 0, y: 0, width: 400, height: 200)
+        #expect(StatusBarTone.shown(alone, pager: nil) == alone, "no pager: all of it")
+    }
+
     @Test func darkOverThePageWithNoArt() {
         #expect(!StatusBarTone.isLight(current: true, barBottom: bar, art: [], coverUp: false))
         // Art lower on the page, not reaching the bar's top, does not count.
