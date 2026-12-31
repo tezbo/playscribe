@@ -1,6 +1,7 @@
 // Data-quality rules for the exported feed, run in tests and before the feed is published:
 //  - a PC version is never shown as a PS5 version;
 //  - no source names or credits in user-facing fields (Terry's rule: verification tags are the only provenance).
+import { timeProblems } from './igdbBasics.ts'
 import { gameNamesOf, launchOfOtherGame, type GameNames } from './launches.ts'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -109,5 +110,5 @@ export const feedProblems = (root: string, opts: { plusGames?: boolean } = {}): 
       const file = JSON.parse(readFileSync(join(dir, f), 'utf8'))
       return [...(file.releases ?? []).flatMap(releaseProblems), ...launchProblems([file], known)]
     })
-  return [...games, ...feedContractProblems(root), ...plusCoverProblems(root), ...(opts.plusGames === false ? [] : plusGameProblems(root)), ...coverageProblems(index as Parameters<typeof coverageProblems>[0])]
+  return [...games, ...timeProblems(join(root, 'v1')), ...feedContractProblems(root), ...plusCoverProblems(root), ...(opts.plusGames === false ? [] : plusGameProblems(root)), ...coverageProblems(index as Parameters<typeof coverageProblems>[0])]
 }
