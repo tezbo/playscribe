@@ -147,6 +147,15 @@ banner() {
 # that abandoned the whole scenario loop while the job still passed (tourgate-std, run 48852964388: Book only, line 699).
 appsize() { local l; l=$(grep -m1 -E 'App: .* [0-9]+x[0-9]+' <<<"$1")
   if [ -n "$l" ]; then sed -E 's/.* ([0-9]+)x([0-9]+).*/\1 \2/' <<<"$l"; else echo "${2:-400} ${3:-669}"; fi; }
+sl_tap() { # what label (what: part of the button's outline line, e.g. #librarySortMenu): scroll the page until the button sits whole on screen, then tap it
+  local i ui h x y w hh; for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+    ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2); x=""; y=""
+    read -r x y w hh <<<"$(echo "$ui" | grep -F -- "$1" | head -1 | grep -o '(-\{0,1\}[0-9.]*,-\{0,1\}[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+    if [ -n "${y:-}" ] && python3 -c "import sys; sys.exit(0 if $y >= $SLTOP and $y+$hh <= $h-40 else 1)"; then
+      sim-use tap -x "$(python3 -c "print(int($x+$w/2))")" -y "$(python3 -c "print(int($y+$hh/2))")" --device "$UDID" >/dev/null 2>&1; sleep 2
+      echo "$s $2: tapped $1 at ($x,$y)"; return 0; fi
+    sim-use swipe --from "200,$((h*80/100))" --to "200,$((h*62/100))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1
+  done; echo "$s $2: $1 NOT FOUND"; FAILED="$FAILED $s:$2-$1"; }
 # Every scenario sets LOOP_OK=1 only after its case returns. A shell error inside a scenario abandons the rest of the loop; without
 # this the line after the loop saw no FAILED and exited 0, so a shoot that stopped early read as a pass.
 LOOP_OK=1
@@ -1662,23 +1671,26 @@ tilecap) # bug-134: Library tile captions in words (New update, Updated, Release
   launch -qaRoute sort/updated; fold 90 landscape-left; sleep 5; snap tilecap "3-book-L"
   launch -qaRoute sort/updated; fold 120 portrait; sleep 5; snap tilecap "4-tabletop-L" ;;
 sortlist) # bug-277: Library Sort and Genre opened in every pose at the largest text, and in Book at standard text (a menu there). Book and Tabletop show a list in the page; prints each choice's frame.
-  sl_tap() { # id label: scroll the page until the button sits whole on screen, then tap it
-    local i ui h x y w hh; for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
-      ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2); x=""; y=""
-      read -r x y w hh <<<"$(echo "$ui" | grep -F "#$1" | head -1 | grep -o '(-\{0,1\}[0-9.]*,-\{0,1\}[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
-      if [ -n "${y:-}" ] && python3 -c "import sys; sys.exit(0 if $y >= $SLTOP and $y+$hh <= $h-40 else 1)"; then
-        sim-use tap -x "$(python3 -c "print(int($x+$w/2))")" -y "$(python3 -c "print(int($y+$hh/2))")" --device "$UDID" >/dev/null 2>&1; sleep 2
-        echo "sortlist $2: tapped $1 at ($x,$y)"; return 0; fi
-      sim-use swipe --from "200,$((h*80/100))" --to "200,$((h*62/100))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1
-    done; echo "sortlist $2: $1 NOT FOUND"; FAILED="$FAILED sortlist:$2-$1"; }
   for ps in "book:90:landscape-left:$AX5" "tabletop:120:portrait:$AX5" "openl:180:landscape-left:$AX5" "openp:180:portrait:$AX5" "closed:0:portrait:$AX5" "closedl:0:landscape-left:$AX5" "bookstd:90:landscape-left:UICTContentSizeCategoryL"; do
     IFS=: read -r pn ang ori sz <<<"$ps"; SLTOP=20; [ "$pn" = tabletop ] && SLTOP=490
     for k in Sort Genre; do
       launch -qaRoute sort/updated -UIPreferredContentSizeCategoryName $sz; [ "$pn" = closed ] || fold $ang $ori; sleep 4
-      sl_tap "library${k}Menu" "$pn"; snap sortlist "$pn-$k"
+      sl_tap "#library${k}Menu" "$pn"; snap sortlist "$pn-$k"
       sim-use ui --device "$UDID" 2>/dev/null | grep -E '#library(Sort|Genre)(Item|Menu)' | cut -c1-150
     done
   done ;;
+sortgenre) # bug-282, bug-283: the Sort and Genre buttons with a genre chosen in all six poses at AX5, the Genre menu open where it is a system menu (its tick), and Book at usual size.
+  for ps in "closed:0:portrait:$AX5" "closedl:0:landscape-left:$AX5" "book:90:landscape-left:$AX5" "tabletop:120:portrait:$AX5" "openl:180:landscape-left:$AX5" "openp:180:portrait:$AX5" "bookstd:90:landscape-left:UICTContentSizeCategoryL"; do
+    IFS=: read -r pn ang ori sz <<<"$ps"; SLTOP=20; [ "$pn" = tabletop ] && SLTOP=490
+    launch -qaRoute "genre/Role-playing+(RPG)/updated" -UIPreferredContentSizeCategoryName $sz; [ "$pn" = closed ] || fold $ang $ori; sleep 4
+    # Brings the button on screen and opens it; the list in the page (Book, Tabletop) closes with a second tap, so its still has both buttons.
+    sl_tap "#libraryGenreMenu" "$pn"; snap sortgenre "$pn-open"
+    sim-use ui --device "$UDID" 2>/dev/null | grep -E '#library(Sort|Genre)(Item|Menu)|genres|Role-playing' | cut -c1-170
+    if [ "$pn" = book ] || [ "$pn" = tabletop ]; then sl_tap "#libraryGenreMenu" "$pn"; else sim-use tap -x 6 -y 200 --device "$UDID" >/dev/null 2>&1; sleep 2; fi
+    snap sortgenre "$pn-buttons"
+  done ;;
+sectionmenu) # bug-282: the game page's section menu open at AX5 in Closed: one tick, on the section in use.
+  SLTOP=20; launch -qaRoute gamepage/dawnwalker -UIPreferredContentSizeCategoryName $AX5; sl_tap "section picker" sections; snap sectionmenu "closed" ;;
 libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Closed, Book, Open landscape, Tabletop, Closed
   # AX5: the page is tall enough to scroll past the first cards and tiles (at standard size the fixture's page ends before any mark is above the top)
   launch -qaRoute plus-demo -UIPreferredContentSizeCategoryName $AX5

@@ -131,9 +131,8 @@ struct SectionBar: View {
         let index = (sections.firstIndex(of: current) ?? 0) + 1
         return Menu {
             ForEach(sections) { s in
-                Button { select(s) } label: {
-                    if s == current { Label(s.title, systemImage: "checkmark") } else { Text(s.title) }
-                }
+                // The system's own tick: a menu drops item icons at accessibility sizes, the only sizes this menu shows at (bug-282).
+                Toggle(s.title, isOn: Binding(get: { s == current }, set: { _ in select(s) }))
             }
         } label: {
             HStack(spacing: 12) {
