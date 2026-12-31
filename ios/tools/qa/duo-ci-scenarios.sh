@@ -1679,6 +1679,20 @@ sortlist) # bug-277: Library Sort and Genre opened in every pose at the largest 
       sim-use ui --device "$UDID" 2>/dev/null | grep -E '#library(Sort|Genre)(Item|Menu)' | cut -c1-150
     done
   done ;;
+leadnames) # bug-287, bug-288: the News tab's lead above the fold in Tabletop (whole headline, or picture and name alone), then Gallery's picture names, with a long name chosen at the largest text.
+  for v in "ax5:$AX5" "ax1:UICTContentSizeCategoryAccessibilityM" "std:UICTContentSizeCategoryL"; do IFS=: read -r n z <<<"$v"
+    launch -qaRoute news -qaAppearance light -UIPreferredContentSizeCategoryName $z; sleep 5; fold 90 portrait || { echo "leadnames news-$n: FOLD FAILED"; FAILED="$FAILED leadnames:news-$n"; continue; }; sleep 8; snap leadnames "news-$n"; done
+  launch -qaRoute gamepage/dawnwalker/gallery -qaAppearance light -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap leadnames gallery-closed-0
+  for q in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do sim-use swipe --from 6,560 --to 6,200 --duration 1.5 --device "$UDID" >/dev/null 2>&1; sleep 2
+    f=$(sim-use ui --device "$UDID" 2>/dev/null | grep -F "Stone houses" | head -1 | grep -o '([0-9]*,[0-9]* [0-9]*x[0-9]*)' | tail -1 | tr '(),x' '    '); set -- $f
+    if [ $# = 4 ] && [ $(($2+$4)) -lt 660 ]; then snap leadnames gallery-closed-before; sim-use tap -x $(($1+$3/2)) -y $(($2+$4-20)) --device "$UDID" >/dev/null 2>&1; sleep 2; snap leadnames gallery-closed-chosen; break; fi
+    [ $q = 14 ] && { echo "leadnames: Highland settlement NOT FOUND"; FAILED="$FAILED leadnames:chosen"; }; done
+  for v in "ax3:UICTContentSizeCategoryAccessibilityXL" "xxxl:UICTContentSizeCategoryXXXL" "std:UICTContentSizeCategoryL"; do IFS=: read -r n z <<<"$v"
+    launch -qaRoute gamepage/dawnwalker/gallery -qaAppearance light -UIPreferredContentSizeCategoryName $z; sleep 5
+    for q in 1 2; do sim-use swipe --from 6,540 --to 6,240 --duration 1.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap leadnames "gallery-closed-$n-s$q"; done; done
+  for v in closedl:0:landscape-left book:120:landscape-left openl:180:landscape-left openp:180:portrait; do IFS=: read -r n d o <<<"$v"
+    launch -qaRoute gamepage/dawnwalker/gallery -qaAppearance light -UIPreferredContentSizeCategoryName $AX5; sleep 5; fold "$d" "$o" || { echo "leadnames $n: FOLD FAILED"; FAILED="$FAILED leadnames:$n"; continue; }; sleep 6
+    snap leadnames "gallery-$n"; sim-use swipe --from 6,400 --to 6,180 --duration 1.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap leadnames "gallery-$n-s1"; done ;;
 libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Closed, Book, Open landscape, Tabletop, Closed
   # AX5: the page is tall enough to scroll past the first cards and tiles (at standard size the fixture's page ends before any mark is above the top)
   launch -qaRoute plus-demo -UIPreferredContentSizeCategoryName $AX5
