@@ -136,17 +136,22 @@ struct ComebackTests {
                                         finished: false, reason: "bug") == "Dawnwalker Hotfix 1.2.1 lists 7 changes.")
     }
 
-    /// bug-229 (Ezra): a stuck break's page names a Story mode or a difficulty setting when the notes plainly do, and says nothing otherwise.
-    @Test func aStuckBreakNamesAStoryModeOrDifficultyOnlyWhenTheNotesDo() {
-        let story = Self.rel("Update 1.1", "2026-12-04", [NoteSection(title: "New", items: [Self.item("Added a Story mode for players who want to focus on the tale", "new")])])
-        let diff = Self.rel("Update 1.2", "2026-12-05", [NoteSection(title: "New", items: [Self.item("Added a new difficulty option to the options menu for combat", "new")])])
-        let plain = Self.rel("Update 1.3", "2026-12-06", [NoteSection(title: "New", items: [Self.item("Added a new boss fight in the sunken temple", "new")])])
-        let hidden = Self.rel("Update 1.4", "2026-12-07", [NoteSection(title: "New", items: [Self.item("Added a Story mode in the secret ending", "new", spoiler: true)])])
-        func line(_ rs: [Release]) -> String? { ComebackSummary(releases: rs, since: Self.at("2026-12-01"), now: Self.now).modeLine(lead: .balance) }
-        #expect(line([story]) == "Update 1.1 lists a Story mode.")
-        #expect(line([diff]) == "Update 1.2 lists a new difficulty setting.")
-        #expect(line([plain, hidden]) == nil, "none named, and a spoiler line is never quoted")
-        #expect(ComebackSummary(releases: [story], since: Self.at("2026-12-01"), now: Self.now).modeLine(lead: .fixes) == nil, "only a stuck break")
+    /// bug-295 (Quinn; Nadia's call for 0.8.1): the page never says that an update lists a new difficulty setting or a Story mode. The first
+    /// two are Dawnwalker's real notes; "Update 1.2 lists a new difficulty setting." was false.
+    @Test func aStuckBreakClaimsNoNewDifficultyOrStoryMode() {
+        let notes = [
+            "You can access NG+ from the main menu \u{2013} after choosing your base save and difficulty option, it will start from the beginning of the game.",
+            "Update to the Story mode: Pick between the Forgiving game difficulty (previously called Story) and a new Story mode with additional combat assist.",
+            "Fixed issues that caused significant difficulty spikes during the \"Home Sweet Home\" quest.",
+            "Fixed - Bridge ghost in Story mode",
+            "Added a new Story Mode stage",
+        ]
+        for (i, text) in notes.enumerated() {
+            let r = Self.rel("Update 1.\(i)", "2026-12-04", [NoteSection(title: "New", items: [Self.item(text, "new")])])
+            let s = ComebackSummary(releases: [r], since: Self.at("2026-12-01"), now: Self.now)
+            #expect(s.updates.count == 1, "SETUP: the update is counted")
+            for lead in [ComebackLead.balance, .fixes, .new] { #expect(s.modeLine(lead: lead) == nil, "\(text)") }
+        }
     }
 
     /// bug-224: the pushed alert is the fourth place the count speaks (page count line, page reason line and the stage line are the

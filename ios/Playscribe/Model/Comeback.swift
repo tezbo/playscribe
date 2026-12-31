@@ -167,22 +167,10 @@ nonisolated struct ComebackSummary: Hashable {
         return "The \(updates.count) \(likely == 0 ? "PS5 updates" : "updates") since \(from) list \(what)."
     }
 
-    /// bug-229 (Ezra): for a stuck break, one line when the notes plainly name a difficulty or a mode: "Update 1.1 lists a Story mode." or
-    /// "Update 1.1 lists a new difficulty setting." The verb is "lists", never "added", and nothing says "easier". When the notes name
-    /// none there is no line. Spoiler lines and PC-only lines are never quoted.
-    func modeLine(lead: ComebackLead) -> String? {
-        guard lead == .balance else { return nil }
-        for r in updates {
-            for s in r.notes where s.title != Self.creatorGroup {
-                for i in s.items where !i.isPCOnly && i.spoiler != true {
-                    let text = i.text.lowercased()
-                    if text.contains("story mode") { return "\(r.displayName) lists a Story mode." }
-                    if text.contains("difficulty") { return "\(r.displayName) lists a new difficulty setting." }
-                }
-            }
-        }
-        return nil
-    }
+    /// The line under a stuck break's count that named a new difficulty setting or Story mode (bug-229). It shows nothing (bug-295): the rule
+    /// matched the bare words, so it said "Update 1.2 lists a new difficulty setting." of a note about New Game+ that only mentions a
+    /// difficulty option. A line comes back only with a rule proven on the real feed (s-082-break-page-names-a-new-difficulty-only-when-the-notes-say-so).
+    func modeLine(lead: ComebackLead) -> String? { nil }
 
     /// The page's reason line under the stage. A bug break whose updates list no fixes says so (Iris), in the singular for one update.
     func reasonLine(_ base: String?, lead: ComebackLead) -> String? {
