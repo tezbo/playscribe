@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { basicsOf, dropContradictoryTimes, timeProblems, timeToBeatOf } from '../src/igdbBasics.ts'
+import { basicsOf, dropFaultyTimes, timeProblems, timeToBeatOf } from '../src/igdbBasics.ts'
 
 test('basicsOf keeps IGDB names as stored, de-duplicated, and leaves absent values absent', () => {
   const b = basicsOf({ game_modes: [{ name: 'Single player' }, { name: 'Co-operative' }], themes: [{ name: 'Fantasy' }, { name: 'Fantasy' }], franchises: [{ name: 'The Witcher' }], collections: [{ name: 'The Witcher' }, { name: 'Open world RPGs' }] }, { hastily: 90000, normally: 180000, completely: 360000 })
@@ -39,10 +39,25 @@ test('bug-300: published shards lose contradictory times and nothing else, and t
   writeFileSync(join(root, 'info', '2.json'), good)
   writeFileSync(join(root, 'info', 'fetched-at'), '2026-12-30T00:00:00Z')
   assert.deepEqual(timeProblems(root), ['info 1: times to beat are out of order'])
-  assert.equal(dropContradictoryTimes(root), 1)
+  assert.equal(dropFaultyTimes(root), 1)
   assert.deepEqual(JSON.parse(readFileSync(join(root, 'info', '1.json'), 'utf8')), { games: { 1: { summary: 'S', modes: ['Co-op'] }, 3: { timeToBeat: { normally: 5 } } } })
   assert.equal(readFileSync(join(root, 'info', '2.json'), 'utf8'), good)
   assert.deepEqual(timeProblems(root), [])
-  assert.equal(dropContradictoryTimes(root), 0)
-  assert.equal(dropContradictoryTimes(join(root, 'none')), 0, 'no info folder yet')
+  assert.equal(dropFaultyTimes(root), 0)
+  assert.equal(dropFaultyTimes(join(root, 'none')), 0, 'no info folder yet')
+})
+
+test('bug-300: a game with any time over 500 hours gives none', () => {
+  const h = 3600
+  assert.equal(timeToBeatOf({ hastily: 75 * h, normally: 16222 * h, completely: 216228 * h }), undefined, 'Content Warning')
+  assert.equal(timeToBeatOf({ hastily: 60 * h, normally: 95 * h, completely: 1500 * h }), undefined, 'one is enough')
+  assert.equal(timeToBeatOf({ normally: 500.1 * h }), undefined)
+  assert.deepEqual(timeToBeatOf({ normally: 500 * h }), { normally: 500 }, '500 itself stays')
+  const root = mkdtempSync(join(tmpdir(), 'info-'))
+  mkdirSync(join(root, 'info'))
+  writeFileSync(join(root, 'info', '1.json'), JSON.stringify({ games: { 1: { summary: 'S', timeToBeat: { normally: 847, completely: 1792 } }, 2: { timeToBeat: { normally: 500 } } } }))
+  assert.deepEqual(timeProblems(root), ['info 1: times to beat are over 500 hours'])
+  assert.equal(dropFaultyTimes(root), 1)
+  assert.deepEqual(JSON.parse(readFileSync(join(root, 'info', '1.json'), 'utf8')), { games: { 1: { summary: 'S' }, 2: { timeToBeat: { normally: 500 } } } })
+  assert.deepEqual(timeProblems(root), [])
 })

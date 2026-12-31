@@ -1,4 +1,4 @@
-import { dropContradictoryTimes } from './igdbBasics.ts'
+import { dropFaultyTimes } from './igdbBasics.ts'
 import { contentLaunchesOf, gameNamesOf, type GameNames } from './launches.ts'
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -145,7 +145,7 @@ const writeGame = (db: DB, root: string, g: ReturnType<typeof gameFromRow>, auto
  */
 export const exportOneGame = (db: DB, outDir: string, gameId: string | null): boolean => {
   const root = join(outDir, 'v1')
-  dropContradictoryTimes(root)
+  dropFaultyTimes(root)
   let current: { version: number; updatedAt: string | null; games: Record<string, any>[] }
   try { current = JSON.parse(readFileSync(join(root, 'index.json'), 'utf8')) } catch { return false }
   const row = gameId ? (db.prepare('SELECT * FROM games WHERE id = ?').get(gameId) as Record<string, any> | undefined) : undefined
@@ -173,7 +173,7 @@ export const exportOneGame = (db: DB, outDir: string, gameId: string | null): bo
 
 export const exportStatic = (db: DB, outDir: string) => {
   const root = join(outDir, 'v1')
-  dropContradictoryTimes(root)
+  dropFaultyTimes(root)
   rmSync(join(root, 'games'), { recursive: true, force: true })
   rmSync(join(root, 'news'), { recursive: true, force: true })
   mkdirSync(join(root, 'news'), { recursive: true })
