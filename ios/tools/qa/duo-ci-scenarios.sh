@@ -2279,6 +2279,7 @@ breaklines) # Quinn, bug-295 and bug-296: the lines under the name on a break pa
   launch -qaRoute add-via-search/119133 -UIPreferredContentSizeCategoryName $L; sleep 25; snap breaklines elden-added
   one elden-waiting igdb-119133/waiting/yearormore $L 2; one elden-stuck igdb-119133/stuck/yearormore $L 1
   launch -qaRoute add-via-search/1905 -UIPreferredContentSizeCategoryName $L; sleep 25; snap breaklines fortnite-added
+  sim-use tap --label "Companion" --device "$UDID" >/dev/null 2>&1; sleep 4; snap breaklines fortnite-companion; echo "breaklines fortnite-companion: $(sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'time to beat|at a glance|Modes' | cut -c1-160 | tr '\n' ';')" # bug-300: no Time to beat row, no gap
   one fortnite-bug igdb-1905/bug $L 1; one fortnite-stuck igdb-1905/stuck $L 0; one fortnite-bug-ax5 igdb-1905/bug $AX5 1 ;;
 tabchanges) # Quinn, #1200 (bug-299): Tabletop's page listing all of an update's changes says "Changes", not "Fixes". Standard, then AX5. launch always starts Closed, so the fold comes after it (run 52965348121 stayed Closed).
   for c in UICTContentSizeCategoryL $AX5; do n=std; [ "$c" = "$AX5" ] && n=ax5
