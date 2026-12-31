@@ -1,4 +1,4 @@
-import { contentLaunchesOf } from './launches.ts'
+import { contentLaunchesOf, gameNamesOf, type GameNames } from './launches.ts'
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { DB } from './db.ts'
@@ -32,7 +32,10 @@ import { gameFromRow, getRelease, listReleases, newsOf, releaseFromRow, sourceCh
 // 30 Dec 2026 AEDT (bug-266): raised for three read-time changes that should each have raised it: line types (mf-04), source headings as
 // groups (bug-262) and announcement first lines (bug-263, corrected by bug-266). It also covers contentLaunches (mf-01). Without it an app left open keeps the old lines until it is relaunched.
 // 30 Dec 2026 AEDT (bug-268): raised again, a picture address no longer comes out as a PS5 update page link.
-export const SHAPE_STAMP = '2026-12-30T00:00:00.000Z'
+// 31 Dec 2026 AEDT (bug-297): raised so an open app drops a content launch that belonged to another game of the series.
+export const SHAPE_STAMP = '2026-12-31T12:00:00.000Z'
+/** Names of every game in the database, so a sibling's launch is known for what it is (bug-297). */
+const knownNames = (db: DB) => gameNamesOf((db.prepare('SELECT name FROM games').all() as { name: string }[]).map((r) => r.name))
 const write = (path: string, data: unknown) => writeFileSync(path, JSON.stringify(data, null, 1) + '\n')
 
 /**
@@ -104,7 +107,7 @@ export const notesLinkOf = (gameId: string, releases: Release[]): string | undef
 const isPlusLineup = (db: DB, igdbId: number | null | undefined) =>
   !!igdbId && !!db.prepare('SELECT 1 FROM plus_covers WHERE igdb_id = ?').get(igdbId)
 
-const writeGame = (db: DB, root: string, g: ReturnType<typeof gameFromRow>, autoIds: Set<string>, retired: Set<string>, seriesOf?: ReturnType<typeof seriesStoriesFor>) => {
+const writeGame = (db: DB, root: string, g: ReturnType<typeof gameFromRow>, autoIds: Set<string>, retired: Set<string>, known: GameNames, seriesOf?: ReturnType<typeof seriesStoriesFor>) => {
   const releases = listReleases(db, [g.id], { limit: 1000 })
   // bug-170: an auto-onboarded game with no release yet stays unpublished, except a popular-list game, which always has a file
   // (the app then shows its honest line and any link, never nothing).
@@ -128,7 +131,7 @@ const writeGame = (db: DB, root: string, g: ReturnType<typeof gameFromRow>, auto
   // Companion tips (s-07-tips-app-wire): only those whose release's live PS5 row is official or reported; absent when none, so a game
   // without tips writes the same file as before.
   const tips = tipsToPublish(loadTipFile(g.id), releases)
-  const contentLaunches = contentLaunchesOf(g.id, g.name, newsOf(db, g.id, 200), new Date().toISOString().slice(0, 10))
+  const contentLaunches = contentLaunchesOf(g.id, g.name, newsOf(db, g.id, 200), new Date().toISOString().slice(0, 10), known)
   write(join(root, 'games', `${g.id}.json`), { game: g, releases, issues: issuesOf(g.id, releases), ...(tips.length ? { tips } : {}), ...(contentLaunches.length ? { contentLaunches } : {}), ...(check ?? {}) })
   // `changed` is the real newest data change (it feeds the feed's own updatedAt); the entry's updatedAt carries the floor.
   return { entry: { ...g, latestReleaseId: releases[0]?.id ?? null, releaseCount: releases.length, updatedAt: updatedAt ? (updatedAt > SHAPE_STAMP ? updatedAt : SHAPE_STAMP) : null, ...(noSource ? { patchSource: false } : {}), ...(isPs5Unreadable(g.id, releases) ? { ps5Unreadable: true } : {}), ...(isPlusLineup(db, g.igdbId) ? { plusLineup: true } : {}), ...(notesUnreadable(g.id, releases) ? { notesReadable: false } : {}), ...(notesLinkOf(g.id, releases) ? { notesLink: notesLinkOf(g.id, releases) } : {}), ...(check ?? {}) }, changed: updatedAt }
@@ -152,7 +155,7 @@ export const exportOneGame = (db: DB, outDir: string, gameId: string | null): bo
   mkdirSync(join(root, 'games'), { recursive: true })
   const autoIds = new Set((db.prepare('SELECT id FROM games WHERE auto = 1').all() as { id: string }[]).map((r) => r.id))
   const retired = new Set((db.prepare('SELECT id FROM games WHERE auto = 2').all() as { id: string }[]).map((r) => r.id))
-  const written = writeGame(db, root, gameFromRow(row), autoIds, retired)
+  const written = writeGame(db, root, gameFromRow(row), autoIds, retired, knownNames(db))
   const entry = written?.entry
   const games = current.games.filter((g) => g.id !== gameId)
   if (entry) games.push(entry)
@@ -178,8 +181,9 @@ export const exportStatic = (db: DB, outDir: string) => {
   const autoIds = new Set((db.prepare('SELECT id FROM games WHERE auto = 1').all() as { id: string }[]).map((r) => r.id))
   const retired = new Set((db.prepare('SELECT id FROM games WHERE auto = 2').all() as { id: string }[]).map((r) => r.id))
   const seriesOf = seriesStoriesFor(db, loadSeries(root))
+  const known = gameNamesOf(games.map((g) => g.name))
   for (const g of games) {
-    const w = writeGame(db, root, g, autoIds, retired, seriesOf)
+    const w = writeGame(db, root, g, autoIds, retired, known, seriesOf)
     if (!w) continue
     if (w.changed && w.changed > newest) newest = w.changed
     index.push(w.entry)
