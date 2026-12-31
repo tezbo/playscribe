@@ -120,6 +120,12 @@ struct LatestUpdatesDeck: View {
     private static let dotsRowSlack: CGFloat = 24
     /// Accessibility sizes: room for the "+N more updates" chip on its own row (two wrapped lines and a gap).
     private static let chipRowAX: CGFloat = 96
+    /// The chip's measured height. Two lines at AX5 need more than `chipRowAX`, and Book's deck, which has an exact height, offered it no
+    /// more than that: it fell back to one line cut inside a word ("+7 more upd…", bug-291). Its width is the column's, so growing the
+    /// deck by this never changes it.
+    @State private var chipH: CGFloat = 0
+    /// The chip's row in the exact-height deck: the chip and the 4 pt under it, never less than before.
+    private var chipRow: CGFloat { max(Self.chipRowAX, chipH + 4) }
 
     private var perScreen: CGFloat {
         if compact { return 1 }
@@ -207,7 +213,7 @@ struct LatestUpdatesDeck: View {
             // The wrapped chip at accessibility sizes sits on its own row under the dots: the deck grows by that row.
             // The page-edge row is reserved only when it shows (several cards, or the "+N more" chip): a lone update has
             // no dots, so the deck ends at the card and nothing is left empty under it (0.5.3, Iris: dead space under the hero).
-            .frame(height: maxHeight > 0 ? compactArt + edgeHeight + (typeSize.isAccessibilitySize && more > 0 ? Self.chipRowAX : 0) : nil)
+            .frame(height: maxHeight > 0 ? compactArt + edgeHeight + (typeSize.isAccessibilitySize && more > 0 ? chipRow : 0) : nil)
         } else if typeSize.isAccessibilitySize && !(duo.pose == .closed && duo.isLandscape) {
             // Accessibility sizes: one card per screen at an explicit height. The unsized pager let the card fill the
             // screen (7fe84f4, AX3).
@@ -270,6 +276,8 @@ struct LatestUpdatesDeck: View {
     Button { model.nav.tab = .updates } label: {
         HStack(spacing: 4) {
             Text("+\(more) more updates").multilineTextAlignment(.trailing)
+                // Every line it needs, whatever height it is offered: never cut with "…" (bug-291).
+                .fixedSize(horizontal: false, vertical: true)
             Image(systemName: "chevron.right").accessibilityHidden(true)
         }
         // The action role, not the raw accent: the chip sits on the page, and the light accent on cream was about 2:1
@@ -280,6 +288,7 @@ struct LatestUpdatesDeck: View {
     }
     .buttonStyle(.plain)
     .tappableFrame()
+    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { chipH = $0 }
     .accessibilityLabel("\(more) more updates, opens the Updates list")
     }
 

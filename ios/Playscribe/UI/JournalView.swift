@@ -564,9 +564,11 @@ struct NoteSectionView: View {
             .accessibilityValue(open ? "Expanded" : "Collapsed")
             .tappableFrame()
             if open {
+                // One size for every line of the group, shown yet or not, so "Show more" never resizes the lines above it (bug-289).
+                let fit = LineFit(shown.map { LinkedText.clean($0.text) }, face: .subheadline, from: typeSize)
                 let visible = allShown ? ps5Items.count : min(5, ps5Items.count)
                 ForEach(Array(ps5Items.prefix(visible).enumerated()), id: \.offset) { i, item in
-                    NoteItemView(item: item, gameID: release.gameID, key: "\(key):\(i)")
+                    NoteItemView(item: item, gameID: release.gameID, key: "\(key):\(i)", fit: fit)
                 }
                 if ps5Items.count > 5 {
                     Button(allShown ? "Show fewer" : "Show \(ps5Items.count - 5) more") { model.setExpanded("\(key):more", !allShown) }
@@ -577,7 +579,7 @@ struct NoteSectionView: View {
                         .font(PlayscribeFont.footnote).hitTarget()
                     if showPC {
                         ForEach(Array(pcOnly.enumerated()), id: \.offset) { i, item in
-                            NoteItemView(item: item, gameID: release.gameID, key: "\(key):pc:\(i)")
+                            NoteItemView(item: item, gameID: release.gameID, key: "\(key):pc:\(i)", fit: fit)
                         }
                     }
                 }
@@ -593,6 +595,8 @@ struct NoteItemView: View {
     var item: NoteItem
     var gameID: String
     var key: String
+    /// The type size of the group's lines at accessibility sizes.
+    var fit: LineFit
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
@@ -601,9 +605,10 @@ struct NoteItemView: View {
                 if item.spoiler == true { SpoilerText(text: item.text, gameID: gameID, key: key) } else { LinkedTextView(text: item.text) }
                 if item.ps5ProOnly { Tag(text: "PS5 Pro") }
             }
+            .lineFit(fit)
             if let issue = model.knownIssue(for: item, in: gameID) {
-                Spacer(minLength: 0)
-                FollowIssueButton(issue: issue)
+                // The line fills the column, so the button sits at its trailing edge with the 16 pt gap it always had.
+                FollowIssueButton(issue: issue).padding(.leading, 8)
             }
         }
         .font(PlayscribeFont.subheadline)

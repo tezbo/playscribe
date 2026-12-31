@@ -235,6 +235,8 @@ struct ComebackView: View {
     @ViewBuilder private var brings: some View {
         let items = content.summary.brings(lead: content.lead)
         if !items.isEmpty {
+            // One size for the changes of every update here (bug-289).
+            let fit = LineFit(items.flatMap { $0.changes.map(Self.sentence) }, face: .body, from: typeSize)
             VStack(alignment: .leading, spacing: 16) {
                 SectionHeader(title: Self.bringsHeading(items.count))
                 ForEach(items, id: \.releaseID) { b in
@@ -247,7 +249,7 @@ struct ComebackView: View {
                         ForEach(b.changes, id: \.self) { c in
                             HStack(alignment: .firstTextBaseline, spacing: 8) {
                                 Text("•").accessibilityHidden(true)
-                                Text(Self.sentence(c)).fixedSize(horizontal: false, vertical: true)
+                                Text(Self.sentence(c)).fixedSize(horizontal: false, vertical: true).lineFit(fit)
                             }
                             .font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
                         }
@@ -278,7 +280,8 @@ struct ComebackView: View {
     }
 
     private func groupView(_ g: ComebackGroup) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        let fit = LineFit(g.lines.map(\.text), face: .body, from: typeSize)
+        return VStack(alignment: .leading, spacing: 10) {
             SectionHeader(title: g.heading)
             if !g.countLine.isEmpty {
                 Text(g.countLine).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
@@ -286,7 +289,7 @@ struct ComebackView: View {
             ForEach(g.lines, id: \.self) { l in
                 VStack(alignment: .leading, spacing: 2) {
                     Text(l.text).font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
-                        .fixedSize(horizontal: false, vertical: true)
+                        .fixedSize(horizontal: false, vertical: true).lineFit(fit)
                     DateText(l.caption).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
                 }
                 .accessibilityElement(children: .combine)
