@@ -2262,6 +2262,14 @@ clockdark) # Iris on #1193 (bug-286): the clock must not turn black over dark ar
   else echo "clockdark book: FOLD FAILED"; fi
   t0=$(date '+%Y-%m-%d %H:%M:%S'); launch -qaRoute ${CLOCK_ROUTE:-many-updates} -qaAppearance light -qaToneLog YES -UIPreferredContentSizeCategoryName $AX5; sleep 4
   if fold 120 portrait; then sleep 6; snap clockdark tabletop-0; echo "clockdark tabletop-0: $(tone)"; else echo "clockdark tabletop: FOLD FAILED"; fi ;;
+final081) # Quinn, 0.8.1 final check on main: the break page's words for a stuck break, new content on a break page (live feed), and the alerts card in Open portrait at the largest text.
+  for g in dawnwalker/stuck elden-ring/waiting/yearormore; do n=${g%%/*}
+    launch -qaRoute comeback/$g -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 20; snap final081 "$n-0"
+    sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'balance|new content|since your break|expansion|DLC' | cut -c1-200 | sed "s/^/final081 $n: /"
+    for q in 1 2; do sim-use swipe --from 6,560 --to 6,240 --duration 1 --device "$UDID" >/dev/null 2>&1; sleep 2; snap final081 "$n-$q"; done; done
+  launch -qaRoute demo -UIPreferredContentSizeCategoryName $AX5; sleep 7
+  if fold 180 portrait; then sleep 12; snap final081 openp-0; for q in 1 2 3 4; do sim-use swipe --from 6,760 --to 6,460 --duration 1 --device "$UDID" >/dev/null 2>&1; sleep 2; snap final081 "openp-$q"; done
+  else echo "final081 openp: FOLD FAILED"; fi ;;
 clockpair) # Quinn, bug-286 (Iris): the white clock seen or not seen, on main and on the fix. Open landscape, light, largest text, a genre chosen (as in sortgenre, where it showed twice). A still at EVERY swipe, with the tone log read before and after it, so a still can never be claimed for a moment it does not show.
   t0=$(date '+%Y-%m-%d %H:%M:%S'); launch -qaRoute "genre/Role-playing+(RPG)" -qaAppearance light -qaToneLog YES -UIPreferredContentSizeCategoryName $AX5; sleep 4
   tone() { xcrun simctl spawn "$UDID" log show --info --start "$t0" --style compact --predicate 'category == "tone"' 2>/dev/null | tail -1 | sed 's/.*tone: //' | cut -c1-600; }
