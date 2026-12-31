@@ -357,6 +357,8 @@ struct SettingsView: View {
                     }
                     #endif
 
+                    DeleteMyDataSection { dismiss() }
+
                     Section {
                         if duo.pose != .tabletop {
                             LabeledContent("Version", value: Self.version)
@@ -454,6 +456,57 @@ struct SettingsSignature: View {
         .accessibilityLabel(Brand.name)
         .accessibilityIdentifier("settingsSignature")
     }
+}
+
+/// s-081-delete-my-data: one row, one confirm. The relay goes first; with no answer from it nothing is removed and the row says so,
+/// and it can be tried again. Done closes Settings onto first run. Words: Ezra (drafted from the card's data list).
+private struct DeleteMyDataSection: View {
+    @Environment(AppModel.self) private var model
+    var closeSettings: () -> Void
+    @State private var confirming = false
+    @State private var deleting = false
+    @State private var failed = false
+
+    var body: some View {
+        Section {
+            Button(role: .destructive) { confirming = true } label: {
+                HStack {
+                    Text("Delete my data")
+                    if deleting { Spacer(); ProgressView() }
+                }
+            }
+            .disabled(deleting)
+            .accessibilityIdentifier("deleteMyData")
+            .confirmationDialog(Self.confirmTitle, isPresented: $confirming, titleVisibility: .visible) {
+                Button("Delete", role: .destructive) { run() }
+                    .accessibilityLabel("Delete my data, can’t be undone")
+                Button("Cancel", role: .cancel) {}
+            }
+            .alert(Self.failedLine, isPresented: $failed) {
+                Button("Try again") { run() }
+                Button("Close", role: .cancel) {}
+            }
+        } footer: {
+            Text(Self.footerLine)
+                .accessibilityIdentifier("deleteMyDataFooter")
+        }
+    }
+
+    private func run() {
+        deleting = true
+        Task {
+            let result = await model.deleteMyData()
+            deleting = false
+            if result == .done { closeSettings() } else { failed = true }
+        }
+    }
+
+    // Words: Ezra, 29 Dec (drafts/outside-players/delete-my-data-words-ezra.md), matched to the card's data list.
+    static let footerLine = "Removes your library, play status, break answers, read marks, notes and settings from this device, and your alerts and game list from Playscribe’s alert service.\n\nIt doesn’t remove Safari’s own data from links opened in the app, permissions in Settings, or anything already sent to Playscribe or Apple, such as a mailed crash report or TestFlight feedback."
+    /// The whole confirm is its title: the system draws a message under it in a grey that measures 3.2:1 on glass (Iris, #1159).
+    /// Kept short, with a one-word button: iOS sets the box size, and at the largest text longer words hid "can’t be undone" (Quinn).
+    static let confirmTitle = "Delete all data? This can’t be undone."
+    static let failedLine = "Couldn’t reach Playscribe’s alert service, so nothing was deleted."
 }
 
 #if INTERNAL
