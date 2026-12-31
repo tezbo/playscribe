@@ -1113,7 +1113,7 @@ struct DeckStage: View {
                 // The date is vellum 100, not grey, so it reads over bright art (Iris, Quinn: stage legibility).
                 Group {
                     if let line = upcomingLine {
-                        Text(line).foregroundStyle(PlayscribeColor.vellum100)
+                        DateText(line).foregroundStyle(PlayscribeColor.vellum100)
                     } else if card.release == nil, model.sourceSearchShown(card.game.id) {
                         SourceSearchLine(gameID: card.game.id, onArt: true, showsChecked: false, showsRetry: false, touchable: false, showsWait: false)
                     } else if card.release == nil {

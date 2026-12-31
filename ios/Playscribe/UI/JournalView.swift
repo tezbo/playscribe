@@ -26,7 +26,7 @@ struct JournalView: View {
             if mine.isEmpty, let game = model.game(gameID) {
                 // GR-1: never an empty game. When it's out, and that we're watching for notes.
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(game.ps5AvailabilityLine).font(PlayscribeFont.headline)
+                    DateText(game.ps5AvailabilityLine).font(PlayscribeFont.headline)
                     NoUpdatesLine(gameID: gameID)
                 }
                 .padding(.vertical, 8)
@@ -90,7 +90,7 @@ struct ReleaseEntry: View {
                     // At accessibility sizes the facts stack, each on its own full-width line, so the date never wraps by letter.
                     let facts = Group {
                         Text(r.kind.label)
-                        Text(r.isPS5Listed ? r.ps5Date.shortDay : r.latestDate.shortDay)
+                        DateText(r.isPS5Listed ? r.ps5Date.shortDay : r.latestDate.shortDay)
                         // R-2 / V-2: the PS5 version exactly as the console shows it; never a PC number.
                         if let v = r.ps5Version { Text(v.keepingVersionsTogether).monospacedDigit() }
                     }
@@ -299,7 +299,7 @@ struct ReleaseBody: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(unreadable ? HonestMiss.pageUnreadable : HonestMiss.pageLine(r))
                     if unreadable { Text(HonestMiss.pageUnreadableDetail) }
-                    Text(model.timeLine(r.gameID))
+                    DateText(model.timeLine(r.gameID))
                 }
                 .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                 .accessibilityElement(children: .ignore)
@@ -464,7 +464,7 @@ struct VideoFact: View {
                     .clipShape(RoundedRectangle(cornerRadius: 8))
                     VStack(alignment: .leading, spacing: 2) {
                         Text(v.label).font(PlayscribeFont.subheadline.weight(.semibold))
-                        Text([v.duration, v.posted.isoDay.map { "Posted \($0.shortDay)" }].compactMap { $0 }.joined(separator: ", "))
+                        DateText([v.duration, v.posted.isoDay.map { "Posted \($0.shortDay)" }].compactMap { $0 }.joined(separator: ", "))
                             .font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
                     }
                 }

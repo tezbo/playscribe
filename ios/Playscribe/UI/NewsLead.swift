@@ -205,7 +205,7 @@ struct NewsLeadCard: View {
     }
 
     @ViewBuilder private var meta: some View {
-        if let d = item.date { Text(d.shortDay) }
+        if let d = item.date { DateText(d.shortDay) }
         Tag(text: item.tagText)
     }
 }

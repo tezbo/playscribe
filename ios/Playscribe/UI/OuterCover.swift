@@ -204,7 +204,7 @@ struct OuterCoverView: View {
                     .font(PlayscribeFont.title).foregroundStyle(PlayscribeColor.onDarkText)
                     .fixedSize(horizontal: false, vertical: true)
                 if let line = game.ps5DateLine {
-                    Text(line).font(PlayscribeFont.caption.weight(.semibold)).monospacedDigit()
+                    DateText(line).font(PlayscribeFont.caption.weight(.semibold)).monospacedDigit()
                         .foregroundStyle(PlayscribeColor.onDarkText)
                         .padding(.horizontal, 8).padding(.vertical, 3).frame(minHeight: 24)
                         .background { Color.clear.artLabel(in: RoundedRectangle(cornerRadius: 6, style: .continuous)) }
