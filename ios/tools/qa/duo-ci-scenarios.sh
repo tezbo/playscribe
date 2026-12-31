@@ -2224,7 +2224,7 @@ toastshot) # Iris, #1183: a game page with the "Added ... Undo" toast UP. It las
     echo "toastshot $v: 25 pictures over $(( $(date +%s) - t )) s"; snap toastshot "$v-settled"; done ;;
 toastpage) # Quinn, bug-280's loop with a toast? Run 52852809621: no-notes-page at AX5 in Closed kept its "Added ... Undo" toast for 35 s with an empty screen list and dead swipes. CPU, stack and stills by size and pose.
   rm -rf /tmp/toastapp; cp -R "$(xcrun simctl get_app_container "$UDID" $B app)" /tmp/toastapp
-  for v in ax5-closed-fresh1 ax5-closed-fresh2 ax5-closed-fresh3 ax5-closed ax5-landscape ax1-closed std-closed std-closed-fresh1; do z=$AX5
+  for v in ax5-closed-fresh1 ax5-closed-fresh2 ax5-closed ax5-landscape ax1-closed std-closed; do z=$AX5
     case $v in *fresh*) xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; xcrun simctl uninstall "$UDID" $B; rm -rf /tmp/toastinst; mkdir /tmp/toastinst; cp -R /tmp/toastapp /tmp/toastinst/App.app; xcrun simctl install "$UDID" /tmp/toastinst/App.app || { echo "toastpage $v: REINSTALL FAILED"; continue; };; esac; case $v in ax1*) z=UICTContentSizeCategoryAccessibilityM;; std*) z=UICTContentSizeCategoryL;; esac; o=portrait; case $v in *landscape) o=landscape;; esac
     launch -qaRoute no-notes-page/dawnwalker -qaAppearance light -qaOrientation $o -UIPreferredContentSizeCategoryName $z; sleep 3; snap toastpage "$v-0"
     for k in 1 2 3; do sleep 10; pid=$(pgrep -x Playscribe | head -1); echo "toastpage $v t=$k: outline $(sim-use ui --device "$UDID" 2>/dev/null | grep -c '@') lines; cpu $(ps -o %cpu=,time= -p "${pid:-1}")"
