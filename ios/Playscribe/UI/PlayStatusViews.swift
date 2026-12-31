@@ -7,9 +7,52 @@ struct PlayStatusRows: View {
     @Binding var play: PlayStatus
     /// Only a break reveals the reason row on the Add sheet; the game page shows it in its own sheet.
     var showsReason = true
+    /// bug-235 (Iris): in Add, answered questions fold into one summary row with Change, so the games below get the room.
+    var foldsWhenAnswered = false
+    /// Change opened the questions again; the next full answer folds them.
+    @State private var unfolded = false
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    /// The folded row's words, nil while the questions show. "Playing now" folds only at accessibility sizes, where its three answers
+    /// stack and push the games off screen; below them they are one line and stay as chips.
+    static func foldedSummary(_ play: PlayStatus, size: DynamicTypeSize, now: Date = .now) -> String? {
+        if play.choice == .playing, !size.isAccessibilitySize { return nil }
+        return play.answeredSummary(now: now)
+    }
+
+    private var folded: String? { foldsWhenAnswered && !unfolded ? Self.foldedSummary(play, size: typeSize) : nil }
 
     var body: some View {
+        Group {
+            if let folded { summaryRow(folded).transition(.opacity) } else { questions.transition(.opacity) }
+        }
+        .animation(reduceMotion ? .linear(duration: 0.15) : .easeInOut(duration: 0.25), value: folded != nil)
+        // The last question's answer folds the row, also a changed one. A new reason alone doesn't: "when" may be next.
+        .onChange(of: play.stopEstimate()) { _, e in if e != nil { unfolded = false } }
+        .onChange(of: play.choice) { _, c in if c == .playing { unfolded = false } }
+    }
+
+    private func summaryRow(_ summary: String) -> some View {
+        let layout = typeSize >= .accessibility3 ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(spacing: 12))
+        return layout {
+            Text(summary).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityIdentifier("playSummary")
+            Button { unfolded = true } label: {
+                Text("Change").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.action)
+                    .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Change your answers")
+            .accessibilityIdentifier("playSummaryChange")
+            .tappableFrame()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var questions: some View {
         VStack(alignment: .leading, spacing: 10) {
             group("Playing it now?", id: "playStatusRow") {
                 ForEach(PlayStatus.Choice.allCases) { c in

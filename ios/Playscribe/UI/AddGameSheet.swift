@@ -348,7 +348,7 @@ struct AddGameSheet: View {
 
     /// "Playing it now?" under the status choice: Owned only, and out of the way while the keyboard is up (typingResults).
     @ViewBuilder private var playRow: some View {
-        if status == .owned && !typingCompact && !typingResults { PlayStatusRows(play: $play) }
+        if status == .owned && !typingCompact && !typingResults { PlayStatusRows(play: $play, foldsWhenAnswered: true) }
     }
 
     private var statusPicker: some View {
@@ -742,7 +742,7 @@ struct AddGameSheet: View {
         Form {
             CardSections {
                 Section { statusPicker }
-                if status == .owned { Section { PlayStatusRows(play: $play) } }
+                if status == .owned { Section { PlayStatusRows(play: $play, foldsWhenAnswered: true) } }
                 Section {
                     TextField("Game name", text: $customName).frame(minHeight: 44)
                         // Inside a Form row: the border sits 8 pt outside the text on each side, so the text does not move.

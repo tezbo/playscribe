@@ -313,6 +313,11 @@ PY
     ab_run openland-ax5 $AX5 180 landscape-left
     ab_run openport-ax5 $AX5 180 portrait
     ab_run tabletop-ax5 $AX5 90 portrait
+    # Iris, 28 Dec: in Tabletop at AX3 to AX5, one answer ("Playing now") folds, and the first game shows without a flick.
+    for v in ax3:UICTContentSizeCategoryAccessibilityXL "ax5:$AX5"; do n=${v%%:*}
+      launch -qaRoute add/type -UIPreferredContentSizeCategoryName "${v#*:}"; sleep 5; fold 90 portrait; sleep 6; snap addbreak "tabletop-$n-playing-0-start"
+      ab_tap "playchip-Playing now"; sleep 2; ab_top; snap addbreak "tabletop-$n-playing-1-folded"
+      sim-use ui --device "$UDID" 2>/dev/null | grep -E '#playSummary|#addRow|#addPicked' | head -4 | cut -c1-140 | sed "s/^/addbreak tabletop-$n-playing: /"; done
   fi ;;
 
 tabax) # bug-tabletop-ax5-add-panel-no-results (Iris spec): Tabletop Add panel, L and AX5, one game picked (route add/picked/co: keyboard up). Pass bar (written first): (1) keyboard up at AX5: pinned Back and Close, then the first result's top shows (an addRow frame whose top is inside the sheet, above the sheet bottom) and its title is readable; (2) a swipe up dismisses the keyboard, then at least one addRow frame lies WHOLE between the pinned row and the Add bar; (3) after tapping letter C the results header leads; (4) swiping down shows the menu, Search and the strip whole. Frames of addRow, addPicked, back, close, letters printed per step.

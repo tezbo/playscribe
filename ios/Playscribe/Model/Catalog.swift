@@ -502,6 +502,15 @@ nonisolated enum PlayStatus: Codable, Hashable {
         }
     }
 
+    /// bug-235 (Iris): the Add sheet's folded row once every play question on screen is answered: "Taking a break, after getting stuck,
+    /// a year or more", "Finished, about 3 months ago", "Playing now". Nil while one is still open (no choice, or no answer to when).
+    func answeredSummary(now: Date = .now) -> String? {
+        guard let c = choice else { return nil }
+        if c == .playing { return c.label }
+        guard let e = stopEstimate(now: now) else { return nil }
+        return ([c.label] + [reason?.statusClause].compactMap { $0 } + [e.label.prefix(1).lowercased() + e.label.dropFirst()]).joined(separator: ", ")
+    }
+
     /// bug-164 (Iris): what the rail's Status button adds after the ownership ("Status: Owned, taking a break").
     var spokenClause: String {
         switch self {
