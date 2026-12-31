@@ -2281,6 +2281,26 @@ breaklines) # Quinn, bug-295 and bug-296: the lines under the name on a break pa
   launch -qaRoute add-via-search/1905 -UIPreferredContentSizeCategoryName $L; sleep 25; snap breaklines fortnite-added
   sim-use tap --label "Companion" --device "$UDID" >/dev/null 2>&1; sleep 4; snap breaklines fortnite-companion; echo "breaklines fortnite-companion: $(sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'time to beat|at a glance|Modes' | cut -c1-160 | tr '\n' ';')" # bug-300: no Time to beat row, no gap
   one fortnite-bug igdb-1905/bug $L 1; one fortnite-stuck igdb-1905/stuck $L 0; one fortnite-bug-ax5 igdb-1905/bug $AX5 1 ;;
+wtt3) # Quinn: What to Test check 1 to its end. Run 53038290081 proved the menu steps; its last part swiped 120 pt, and the Library settles back to the cover from there (CoverSettle), so this one swipes 260 pt to the tiles.
+  wl() { sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1; }
+  wxy() { echo "$1" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}'; }
+  wt() { # wt <pattern> [x] [still]: taps a row whose middle is on screen; with x, scrolls towards it at that x
+    local ln x y k f t; y=""
+    for k in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do ln=$(wl "$1"); x=""; y=""; read -r x y <<<"$(wxy "$ln")"
+      [ -n "$y" ] && [ "$y" -gt 60 ] && [ "$y" -lt 625 ] && break
+      [ -n "${2:-}" ] || { [ "$k" -ge 4 ] && { y=""; break; }; sleep 3; continue; }
+      if [ -z "$y" ] && [ "$k" -le 4 ]; then sleep 4; continue; fi
+      f=560; t=300; [ "$2" = 340 ] && { f=520; t=400; }; [ -n "$y" ] && [ "$y" -le 60 ] && { f=300; t=420; }
+      sim-use swipe --from "$2,$f" --to "$2,$t" --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; y=""; done
+    echo "wtt3 tap $1: ${ln:-NOT LISTED} at ${y:-NOT TAPPED}" | cut -c1-200; [ -n "$y" ] || return 1
+    [ -n "${3:-}" ] && snap wtt3 "$3"; sim-use tap -x "$x" -y "$y" --device "$UDID" >/dev/null 2>&1; sleep 3; }
+  launch -qaRoute gamepage/dawnwalker -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 5; snap wtt3 0-game
+  wt '#rail.status'; wt '"Taking a break'; snap wtt3 1-break-chosen; wt '"Got stuck' 340 1-got-stuck; snap wtt3 2-after-reason
+  echo "wtt3 menu still open after the reason: $(wl '"What stopped you|"Playing now' | cut -c1-80)"
+  wl '"Playing now' | grep -q . || wt '#rail.status'; wt '"A year or more' 340 3-year-or-more; snap wtt3 4-after-year
+  echo "wtt3 menu still open after the year: $(wl '"Playing now' | cut -c1-80)"
+  wt '#gameBack'; snap wtt3 5-library; sim-use swipe --from 233,560 --to 233,300 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 3; snap wtt3 5-tiles; wt '#tile-dawnwalker' 233; sleep 3; snap wtt3 6-break-page
+  sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Since your break|comebackCount|Heading' | cut -c1-200 | sed 's/^/wtt3 break page: /' ;;
 wtt2) # Quinn: run 53029245249 sat on the std Closed Library (library/playing) 38 min: each outline read took about 22 s and no swipe moved the page. Is the app busy or is it the runner? Times every read and swipe, CPU, load and a stack sample on the Library and on a game page. Then check 1 by real taps from the game page.
   wl() { sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1; }
   wxy() { echo "$1" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}'; }
