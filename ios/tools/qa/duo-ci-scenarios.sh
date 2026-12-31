@@ -147,14 +147,14 @@ banner() {
 # that abandoned the whole scenario loop while the job still passed (tourgate-std, run 48852964388: Book only, line 699).
 appsize() { local l; l=$(grep -m1 -E 'App: .* [0-9]+x[0-9]+' <<<"$1")
   if [ -n "$l" ]; then sed -E 's/.* ([0-9]+)x([0-9]+).*/\1 \2/' <<<"$l"; else echo "${2:-400} ${3:-669}"; fi; }
-sl_tap() { # what label (what: part of the button's outline line, e.g. #librarySortMenu): scroll the page until the button sits whole on screen, then tap it
+sl_tap() { # what label (what: part of the button's outline line, e.g. #librarySortMenu): scroll the page until the button sits whole on screen, then tap it. Swipes run down the margin: one that starts on a menu button opens it
   local i ui h x y w hh; for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
     ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2); x=""; y=""
     read -r x y w hh <<<"$(echo "$ui" | grep -F -- "$1" | head -1 | grep -o '(-\{0,1\}[0-9.]*,-\{0,1\}[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
     if [ -n "${y:-}" ] && python3 -c "import sys; sys.exit(0 if $y >= $SLTOP and $y+$hh <= $h-40 else 1)"; then
       sim-use tap -x "$(python3 -c "print(int($x+$w/2))")" -y "$(python3 -c "print(int($y+$hh/2))")" --device "$UDID" >/dev/null 2>&1; sleep 2
       echo "$s $2: tapped $1 at ($x,$y)"; return 0; fi
-    sim-use swipe --from "200,$((h*80/100))" --to "200,$((h*62/100))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1
+    sim-use swipe --from "6,$((h*80/100))" --to "6,$((h*62/100))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1
   done; echo "$s $2: $1 NOT FOUND"; FAILED="$FAILED $s:$2-$1"; }
 # Every scenario sets LOOP_OK=1 only after its case returns. A shell error inside a scenario abandons the rest of the loop; without
 # this the line after the loop saw no FAILED and exited 0, so a shoot that stopped early read as a pass.
@@ -1689,14 +1689,16 @@ sortgenre) # bug-282, bug-283: the Sort and Genre buttons with a genre chosen in
     if [ "$pn" = book ] || [ "$pn" = tabletop ]; then sl_tap "#libraryGenreMenu" "$pn"; else sim-use tap -x 6 -y 200 --device "$UDID" >/dev/null 2>&1; sleep 2; fi
     snap sortgenre "$pn-buttons"
   done ;;
-genrepick) # bug-282: no genre chosen, open the Genre menu (tick on All genres), choose Role-playing (RPG), open it again (tick on that), at AX5 in Closed.
+genrepick) # bug-282: no genre chosen, open the Genre menu (tick on All genres), choose Adventure (in view at the top), open it again (tick on that), at AX5 in Closed.
   SLTOP=20; launch -qaRoute sort/updated -UIPreferredContentSizeCategoryName $AX5; sleep 4
   sl_tap "#libraryGenreMenu" first; snap genrepick "1-all"
-  sl_tap "Role-playing (RPG)" pick; snap genrepick "2-chosen"
+  sl_tap "Adventure, " pick; snap genrepick "2-chosen"
   sl_tap "#libraryGenreMenu" again; snap genrepick "3-again"
   sim-use ui --device "$UDID" 2>/dev/null | grep -E 'genres|games|1 game|libraryGenreMenu' | cut -c1-170 ;;
-sectionmenu) # bug-282: the game page's section menu open at AX5 in Closed: one tick, on the section in use.
-  SLTOP=20; launch -qaRoute gamepage/dawnwalker -UIPreferredContentSizeCategoryName $AX5; sl_tap "section picker" sections; snap sectionmenu "closed" ;;
+sectionmenu) # bug-282: the game page's section menu open at AX5 in Closed: one tick, on the section in use, with What's new and then Companion in use.
+  SLTOP=20; launch -qaRoute gamepage/dawnwalker -UIPreferredContentSizeCategoryName $AX5; sl_tap "section picker" sections; snap sectionmenu "1-whatsnew"
+  sl_tap '"Companion"' pick; sleep 2; sl_tap "section picker" again; snap sectionmenu "2-companion"
+  sim-use ui --device "$UDID" 2>/dev/null | grep -E ' Button ' | cut -c1-150 ;;
 libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Closed, Book, Open landscape, Tabletop, Closed
   # AX5: the page is tall enough to scroll past the first cards and tiles (at standard size the fixture's page ends before any mark is above the top)
   launch -qaRoute plus-demo -UIPreferredContentSizeCategoryName $AX5

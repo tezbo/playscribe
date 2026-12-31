@@ -131,8 +131,11 @@ struct SectionBar: View {
         let index = (sections.firstIndex(of: current) ?? 0) + 1
         return Menu {
             ForEach(sections) { s in
-                // The system's own tick: a menu drops item icons at accessibility sizes, the only sizes this menu shows at (bug-282).
-                Toggle(s.title, isOn: Binding(get: { s == current }, set: { _ in select(s) }))
+                // This menu shows only at accessibility sizes, where a menu drops item icons, so the tick is in the words, as in
+                // ActionMenuContent (bug-282). The system's own tick column narrows every row: "Companion" broke in two.
+                Button { select(s) } label: { Text(s == current ? "\u{2713} \(s.title)" : s.title) }
+                    .accessibilityLabel(s.title)
+                    .accessibilityAddTraits(s == current ? .isSelected : [])
             }
         } label: {
             HStack(spacing: 12) {
