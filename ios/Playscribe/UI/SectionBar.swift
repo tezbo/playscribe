@@ -131,9 +131,10 @@ struct SectionBar: View {
         let index = (sections.firstIndex(of: current) ?? 0) + 1
         return Menu {
             ForEach(sections) { s in
-                // This menu shows only at accessibility sizes, where a menu drops item icons, so the tick is in the words, as in
-                // ActionMenuContent (bug-282). The system's own tick column narrows every row: "Companion" broke in two.
-                Button { select(s) } label: { Text(s == current ? "\u{2713} \(s.title)" : s.title) }
+                // This menu shows only at accessibility sizes, where a menu drops item icons, so the tick is in the words (bug-282).
+                // It comes after the name: the system's own tick column, or a tick in front, left too little room at the largest text
+                // and the system split the name ("Compan-ion"). After it, only the tick can drop to a second line.
+                Button { select(s) } label: { Text(s == current ? "\(s.title) \u{2713}" : s.title) }
                     .accessibilityLabel(s.title)
                     .accessibilityAddTraits(s == current ? .isSelected : [])
             }
