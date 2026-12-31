@@ -605,7 +605,7 @@ enum PushRegistrar {
     private struct Reply: Decodable { var deviceKey: String }
 
     // MARK: "Help keep my games up to date" (0.5.4): the follow list without alerts.
-    // What leaves the phone for this is the ids below and the relay's random key, nothing else (design note "What leaves the
+    // What leaves the phone for this is the ids below and the random key this phone makes, nothing else (design note "What leaves the
     // phone"; docs/api.md "Follow list without alerts"). `keepCurrentBody` is the one place that shapes the request, and
     // PushRegistrarTests pins its keys, so a field cannot be added without the test failing; the relay refuses one too.
 

@@ -13,7 +13,7 @@ enum KeepCurrentCopy {
     static let sentHeading = "What is sent"
     static let sentItems = [
         "The games you follow.",
-        "A random code that our server makes for your device. It is not linked to you, and it only lets you update or delete your own record.",
+        "A random code that the app makes for your device. It is not linked to you, and it only lets you update or delete your own record.",
         "If alerts are off, a short check-in once a week, so we can remove records from devices that stopped using the app.",
     ]
     static let neverHeading = "What is never sent"
