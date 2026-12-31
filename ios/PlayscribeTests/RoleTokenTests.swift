@@ -52,6 +52,44 @@ struct RoleTokenTests {
         #expect(Contrast.ratio(dark(PlayscribeRole.tourRingSpec), UIColor(PlayscribeColor.vellum500)) == 1)
     }
 
+    /// bug-290 (Iris): the chosen genre's name was the action brown on the selected fill, 3.94:1 in light. Every word on a chosen chip is
+    /// 4.5:1 or better in both appearances, and the button with nothing chosen keeps the action colour.
+    @Test func wordsOnAChosenChipAreReadable() {
+        #expect(LibraryListControls.valueSpec(selected: false).name == PlayscribeRole.actionSpec.name)
+        let fill = PlayscribeRole.selectedChipFillSpec
+        #expect(ratio(PlayscribeRole.actionSpec, fill) < 4.5, "why the action brown is never text on this fill")
+        // In dark the fill is ember at 22% over the page.
+        let darkFill = over(dark(fill), dark(PlayscribeRole.bgSpec))
+        for spec in [LibraryListControls.valueSpec(selected: true), PlayscribeRole.textSecondarySpec] {
+            #expect(ratio(spec, fill) >= 4.5, "\(spec.name) in light")
+            #expect(Contrast.ratio(dark(spec), darkFill) >= 4.5, "\(spec.name) in dark")
+        }
+    }
+
+    /// `top` drawn over an opaque `under`.
+    private func over(_ top: UIColor, _ under: UIColor) -> UIColor {
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0, r2: CGFloat = 0, g2: CGFloat = 0, b2: CGFloat = 0, a2: CGFloat = 0
+        top.getRed(&r, green: &g, blue: &b, alpha: &a)
+        under.getRed(&r2, green: &g2, blue: &b2, alpha: &a2)
+        return UIColor(red: r * a + r2 * (1 - a), green: g * a + g2 * (1 - a), blue: b * a + b2 * (1 - a), alpha: 1)
+    }
+
+    /// bug-292: a tag's words ("Announced") on the tag's own tint, on the page and on a card, in both appearances.
+    @Test func tagWordsAreReadableOnTheirOwnTint() {
+        for ground in [PlayscribeRole.bgSpec, PlayscribeRole.cardSpec] {
+            for words in [light(PlayscribeRole.tagTextSpec), dark(PlayscribeRole.tagTextSpec)].enumerated() {
+                let page = words.offset == 0 ? light(ground) : dark(ground)
+                #expect(Contrast.ratio(words.element, over(words.element.withAlphaComponent(0.16), page)) >= 4.5, "\(ground.name) \(words.offset == 0 ? "light" : "dark")")
+            }
+        }
+    }
+
+    /// The day-one line on the update page ("Install this before you first play.") drew the raw ember on cream, 1.66:1 in light.
+    @Test func theUpdatePageUsesNoRawEmber() throws {
+        let ui = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appending(path: "Playscribe/UI/JournalView.swift")
+        #expect(try !String(contentsOf: ui, encoding: .utf8).contains("PlayscribeColor.accent"))
+    }
+
     @Test func emberIsNeverTextOnLight() {
         // #FFB04F on the light ground is about 1.7:1; no light role may be it.
         let ember = UIColor(hex: 0xFFB04F)

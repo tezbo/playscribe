@@ -34,6 +34,9 @@ nonisolated enum PlayscribeRole {
     static let linkSpec = Spec(name: "link", light: 0xA04E0D, dark: PlayscribeColor.accent)
     static let selectedChipFillSpec = Spec(name: "selectedChipFill", light: 0xE3D2B3, dark: PlayscribeColor.accent, darkAlpha: 0.22)
     static let selectedChipTextSpec = Spec(name: "selectedChipText", light: 0x1B1822, dark: PlayscribeColor.textPrimary)
+    /// A `Tag`'s words ("Announced"), on their own colour at 16% over the page. The tan was 1.65:1 there in light (bug-292), and the action
+    /// brown is only 4.3:1, so light is the secondary ink, as the "Not planned for PS5" tag. Dark keeps the tan.
+    static let tagTextSpec = Spec(name: "tagText", light: 0x5A5260, dark: PlayscribeColor.vellum500)
     // Lines.
     /// Fields, search fields and outlined buttons (s-06-control-border). Dark is clear: in 0.5 these controls had no border, and
     /// dark is unchanged. A control that already had a dark border keeps it with `controlBorder(keepingDark:)`.
@@ -49,7 +52,7 @@ nonisolated enum PlayscribeRole {
 
     static let all: [Spec] = [bgSpec, surfaceSpec, cardSpec, chipFillSpec, textPrimarySpec, textSecondarySpec, textTertiarySpec,
                               newTextSpec, newGraphicSpec, actionSpec, onActionSpec, linkSpec, selectedChipFillSpec,
-                              selectedChipTextSpec, controlBorderSpec, hairlineSpec, cardEdgeSpec, tourRingSpec]
+                              selectedChipTextSpec, tagTextSpec, controlBorderSpec, hairlineSpec, cardEdgeSpec, tourRingSpec]
 
     static let bg = color(bgSpec)
     static let surface = color(surfaceSpec)
@@ -65,6 +68,7 @@ nonisolated enum PlayscribeRole {
     static let link = color(linkSpec)
     static let selectedChipFill = color(selectedChipFillSpec)
     static let selectedChipText = color(selectedChipTextSpec)
+    static let tagText = color(tagTextSpec)
     static let controlBorder = color(controlBorderSpec)
     static let hairline = color(hairlineSpec)
     static let cardEdge = color(cardEdgeSpec)

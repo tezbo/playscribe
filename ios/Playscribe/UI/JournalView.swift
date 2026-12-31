@@ -149,7 +149,7 @@ struct ReleaseTag: View {
     @ViewBuilder private var state: some View {
         switch release.ps5State {
         case .onPS5: if release.simulated == true { Tag(text: "Simulated", tint: .simulated) }
-        case .announced: Tag(text: "Announced", tint: .ember)
+        case .announced: Tag(text: "Announced", tint: PlayscribeRole.tagText)
         case .reported: EmptyView()   // a PS4 patch's PS5 line says "PS4 update, plays on PS5" (the PS4 tag stays with the title)
         case .notPlanned: Tag(text: "Not planned for PS5", tint: PlayscribeRole.textSecondary)
         case .pending: EmptyView()
@@ -230,7 +230,7 @@ struct ReleaseBody: View {
                 else { Text(h).font(PlayscribeFont.title3) }
             }   // No headline in the feed: no subtitle, never a filler (bug-078)
             if let note = dayOneNote {
-                Text(note).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeColor.accent)
+                Text(note).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.newText)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("dayOneNote")
             }
