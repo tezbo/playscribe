@@ -52,6 +52,8 @@ fold() {
   xcrun simctl io "$UDID" screenshot --display=1 "$OUT/fold-fail-display1.png" >/dev/null 2>&1
   xcrun simctl io "$UDID" screenshot --display=3 "$OUT/fold-fail-display3.png" >/dev/null 2>&1
   echo "FOLD FAILED: $1 ${2:-portrait} could not be produced after 3 tries; no shot of this pose is valid" >&2; exit 1; }
+# #1183: the "qa-layout-loop:" lines are NSLog (no subsystem), so the applog stream drops them; read them back from the device log.
+ll() { echo "$1: qa-layout-loop lines:"; xcrun simctl spawn "$UDID" log show --last 3m --style compact --predicate 'eventMessage CONTAINS "qa-layout-loop"' 2>/dev/null | grep 'qa-layout-loop:' | tail -12 | cut -c1-420 | sed "s/^/  /"; echo "$1: end"; }
 did() { sim-use ios fold --json --device "$UDID" 2>/dev/null | python3 -c 'import json,sys;print(json.load(sys.stdin)["data"]["posture"]["activeDisplay"]["id"])' 2>/dev/null || echo 1; }
 # Swipe until two consecutive outlines are identical (page cannot scroll further), up to 20 swipes; logs the final qa offset.
 scroll_end() { # fromX,fromY toX,toY label
@@ -2183,8 +2185,8 @@ pillgame) # Quinn, #1183 bug-280: a game page in Closed with the pill showing en
   for z in UICTContentSizeCategoryL $AX5; do n=std; [ $z = $AX5 ] && n=ax5; launch -qaRoute pill -UIPreferredContentSizeCategoryName $z; sleep 6
     for q in $(seq 1 25); do read -r x y a b <<<"$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#tile-(control-resonant|wukong|dawnwalker)' | head -1 | grep -oE '\(-?[0-9.]+,-?[0-9.]+ [0-9.]+x[0-9.]+\)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d %d %d", $1+$3/2, $2+60, $2, $2+$4}')"
       [ -n "${a:-}" ] && [ "$a" -ge 60 ] && [ "$a" -le 380 ] && break; sim-use swipe --from 8,500 --to 8,420 --duration 1 --device "$UDID" >/dev/null 2>&1; sleep 1; done
-    sim-use tap -x ${x:-100} -y ${y:-300} --device "$UDID" >/dev/null 2>&1; sleep 4; snap pillgame "$n-1-top"
-    for q in $(seq 1 30); do sim-use swipe --from 200,480 --to 200,120 --duration 0.2 --device "$UDID" >/dev/null 2>&1; done; sleep 3; snap pillgame "$n-2-end"
+    echo "pillgame $n: tile at ${x:-none},${y:-none}; before the tap: $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 newOnPS5Pill | cut -c1-130)"; sim-use tap -x ${x:-100} -y ${y:-300} --device "$UDID" >/dev/null 2>&1; sleep 4; snap pillgame "$n-1-top"
+    for q in $(seq 1 22); do sim-use swipe --from 200,520 --to 200,90 --duration 0.2 --device "$UDID" >/dev/null 2>&1; done; sleep 3; snap pillgame "$n-2-end"
     sim-use ui --device "$UDID" 2>/dev/null | grep -E 'newOnPS5Pill|Button|StaticText' | tail -14 | cut -c1-150 | sed "s/^/pillgame $n: /"; done ;;
 dateset|dateset-*) # Quinn, #1185 bug-271 + bug-274: the no-updates heading and whole dates at AX5. dateset-<step>.
   ds() { local n=$1 z=$2 r=$3 po=$4 sw=$5; [ "$s" = dateset ] || [ "$s" = "dateset-$n" ] || return 0
@@ -2206,12 +2208,13 @@ offerback) # Quinn, bug-280 / #1183: with the offer and the pill showing, fold i
     fold $a $o || { echo "offerback $v: FOLD FAILED"; continue; }; sleep 12; ob 1-in
     fold 0 portrait || { echo "offerback $v: FOLD BACK FAILED"; continue; }; sleep 12; ob 2-back
     fold $a $o || { echo "offerback $v: FOLD FAILED"; continue; }; sleep 12; ob 3-in-again
-    sim-use tap --id newOnPS5Pill --device "$UDID" 2>&1 | tail -1; sleep 5; ob 4-pill-opened; done ;;
+    sim-use tap --id newOnPS5Pill --device "$UDID" 2>&1 | tail -1; sleep 5; ob 4-pill-opened; ll "offerback $v"; done ;;
 offerstack) # Quinn, #1183: run 52850985723 froze on the SECOND fold into Tabletop at AX5 (offer and pill showing). Three tries, with a stack whenever the screen list is empty.
   for n in 1 2 3; do launch -qaRoute add-game-offer/dawnwalker/pill -UIPreferredContentSizeCategoryName $AX5; sleep 5
     for k in 1 2; do fold 90 portrait || { echo "offerstack $n: FOLD FAILED"; continue 2; }; sleep 12; pid=$(pgrep -x Playscribe | head -1)
       lines=$(sim-use ui --device "$UDID" 2>/dev/null | grep -c '@'); echo "offerstack $n in-$k: outline $lines lines; cpu $(ps -o %cpu=,time= -p "${pid:-1}")"
-      if [ "$lines" -lt 5 ]; then sample "$pid" 3 -file "$OUT/offerstack-$n-in-$k-sample.txt" >/dev/null 2>&1; snap offerstack "$n-in-$k"; continue 2; fi
+      if [ "$lines" -lt 5 ]; then sample "$pid" 3 -file "$OUT/offerstack-$n-in-$k-sample.txt" >/dev/null 2>&1; snap offerstack "$n-in-$k"; ll "offerstack $n in-$k"; continue 2; fi
+      snap offerstack "$n-in-$k"
       [ $k = 1 ] && { fold 0 portrait || { echo "offerstack $n: FOLD BACK FAILED"; continue 2; }; sleep 12; }; done; done ;;
 toastpage) # Quinn, bug-280's loop with a toast? Run 52852809621: no-notes-page at AX5 in Closed kept its "Added ... Undo" toast for 35 s with an empty screen list and dead swipes. CPU, stack and stills by size and pose.
   rm -rf /tmp/toastapp; cp -R "$(xcrun simctl get_app_container "$UDID" $B app)" /tmp/toastapp
@@ -2220,13 +2223,16 @@ toastpage) # Quinn, bug-280's loop with a toast? Run 52852809621: no-notes-page 
     launch -qaRoute no-notes-page/dawnwalker -qaAppearance light -qaOrientation $o -UIPreferredContentSizeCategoryName $z; sleep 3; snap toastpage "$v-0"
     for k in 1 2 3; do sleep 10; pid=$(pgrep -x Playscribe | head -1); echo "toastpage $v t=$k: outline $(sim-use ui --device "$UDID" 2>/dev/null | grep -c '@') lines; cpu $(ps -o %cpu=,time= -p "${pid:-1}")"
       [ $k = 1 ] && [ -n "$pid" ] && sample "$pid" 2 -file "$OUT/toastpage-$v-sample.txt" >/dev/null 2>&1; done
-    snap toastpage "$v-1"; done ;;
+    snap toastpage "$v-1"; ll "toastpage $v"; done
+  # Does Undo answer? The message is up for 8 s, so this only counts when the button was still listed.
+  launch -qaRoute no-notes-page/dawnwalker -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityM; sleep 1
+  echo "toastpage undo: listed $(sim-use ui --device "$UDID" 2>/dev/null | grep -cE '"[^"]*Undo') ; tap $(sim-use tap --label Undo --device "$UDID" 2>&1 | tail -1 | cut -c1-120)"; sleep 4; snap toastpage undo ;;
 offerhang2) # Quinn, bug-280: how wide is the freeze (offerhang: AX5, pinned offer and pill, Closed to Tabletop, main thread at 100 % for good)? Smallest accessibility size, other poses, and back to Closed.
   for v in ax1-tabletop ax5-book ax5-openp ax5-openl ax5-tabletop; do z=$AX5; case $v in ax1*) z=UICTContentSizeCategoryAccessibilityM;; esac
     launch -qaRoute add-game-offer/dawnwalker/pill -UIPreferredContentSizeCategoryName $z; sleep 5
     case $v in *tabletop) fold 90 portrait;; *book) fold 120 landscape-left;; *openp) fold 180 portrait;; *openl) fold 180 landscape-left;; esac || { echo "offerhang2 $v: FOLD FAILED"; continue; }
     for k in 1 2 3; do sleep 12; pid=$(pgrep -x Playscribe | head -1); echo "offerhang2 $v t=$k: outline $(sim-use ui --device "$UDID" 2>/dev/null | grep -c '@') lines; cpu $(ps -o %cpu=,time= -p "${pid:-1}")"; done
-    snap offerhang2 "$v"; done ;;
+    snap offerhang2 "$v"; ll "offerhang2 $v"; done ;;
 offerhang) # Quinn: the pinned alerts offer at AX5 folded to Tabletop gave an EMPTY outline 20 s after the fold in 2 of 2 runs (52763318131, 52779894726). Is the app stuck? Outline lines, CPU and a stack sample over 60 s, with and without the pill, AX5 and std.
   for v in ax5-pill ax5-nopill std-pill; do z=$AX5; r=add-game-offer/dawnwalker/pill; case $v in std*) z=UICTContentSizeCategoryL;; esac; case $v in *nopill) r=add-game-offer/dawnwalker;; esac
     launch -qaRoute $r -UIPreferredContentSizeCategoryName $z; sleep 5; fold 90 portrait || echo "offerhang $v: FOLD FAILED"
