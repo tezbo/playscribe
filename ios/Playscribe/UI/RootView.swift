@@ -699,21 +699,21 @@ struct MessageLayer: ViewModifier {
 }
 
 #if INTERNAL
-/// QA: names a layout that never settles. A measured frame that changes more than 400 times in a second is a loop (an animation is at
-/// most 120), and the next six values go to the log, so a freeze says which numbers feed it (bug-280, bug-284).
+/// QA: names a layout that never settles. A measured frame that changes more than 400 times in one turn of the main run loop is a loop
+/// (an animation changes it once or twice a turn), and the next six values go to the log, so a freeze says which numbers feed it
+/// (bug-280, bug-284).
 @MainActor
 final class LayoutLoopWatch {
     static let messages = LayoutLoopWatch("messages")
     static let page = LayoutLoopWatch("page")
     private let name: String
     private var count = 0
-    private var since = ContinuousClock.now
     init(_ name: String) { self.name = name }
 
     /// True when this change was logged.
     @discardableResult func note(_ values: @autoclosure () -> String) -> Bool {
-        let now = ContinuousClock.now
-        if now - since > .seconds(1) { count = 0; since = now }
+        // Runs only once this turn ends, which a loop inside one render never lets happen.
+        if count == 0 { DispatchQueue.main.async { self.count = 0 } }
         count += 1
         guard count > 400, count <= 406 else { return false }
         NSLog("qa-layout-loop: %@ %@", name, values())
@@ -805,6 +805,9 @@ struct LowerMessages: View {
                 }
             }
             }
+            // Always as tall as their words. Offered less (lifted above a card with little room over it), the 44 pt minimum let the toast
+            // shrink to 44 with its words outside it, and the lift was worked out from that 44 (bug-284).
+            .fixedSize(horizontal: false, vertical: true)
             // The Library reserves this much at its bottom edge (a safe-area inset), so the pill never covers its
             // top-of-page controls: the content reflows above it (0.5.1 spec 2, Iris).
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in

@@ -61,7 +61,7 @@ struct MessageClearanceTests {
         window.layoutIfNeeded()
         try await Task.sleep(for: .milliseconds(600))
         let lifted = try #require(model.messageFrame)
-        #expect(lifted.height > 100, "SETUP: the toast is at the largest text")
+        #expect(lifted.height > 100, "the toast keeps the height its words need: \(lifted)")
         #expect(lifted.minY >= -0.5 && lifted.maxY <= size.height + 0.5, "\(lifted)")
         model.nav.gameID = "dawnwalker"
         try await Task.sleep(for: .milliseconds(600))
@@ -69,11 +69,13 @@ struct MessageClearanceTests {
         #expect(abs(onPage.maxY - (size.height - 16)) < 1, "\(onPage)")
     }
 
-    /// The log line a freeze leaves behind: silent for an animation, then six lines, then silent again.
-    @Test func theLoopWatchSpeaksOnlyForALoop() {
+    /// The log line a freeze leaves behind: silent for an animation, then six lines, then silent again. A new turn starts a new count.
+    @Test func theLoopWatchSpeaksOnlyForALoop() async throws {
         let watch = LayoutLoopWatch("test")
         let logged = (1...1000).map { _ in watch.note("x") }
         #expect(!logged.prefix(400).contains(true))
         #expect(logged.filter { $0 }.count == 6)
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(!(1...400).map { _ in watch.note("x") }.contains(true))
     }
 }
