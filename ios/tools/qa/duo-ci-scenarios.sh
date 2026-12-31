@@ -2280,6 +2280,12 @@ breaklines) # Quinn, bug-295 and bug-296: the lines under the name on a break pa
   one elden-waiting igdb-119133/waiting/yearormore $L 2; one elden-stuck igdb-119133/stuck/yearormore $L 1
   launch -qaRoute add-via-search/1905 -UIPreferredContentSizeCategoryName $L; sleep 25; snap breaklines fortnite-added
   one fortnite-bug igdb-1905/bug $L 1; one fortnite-stuck igdb-1905/stuck $L 0; one fortnite-bug-ax5 igdb-1905/bug $AX5 1 ;;
+tabchanges) # Quinn, #1200 (bug-299): Tabletop's page listing all of an update's changes says "Changes", not "Fixes". Standard, then AX5.
+  launch -qaRoute notes-structure/dawnwalker/scrolled -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 5
+  fold 90 portrait || exit 1; sleep 12
+  for c in UICTContentSizeCategoryL $AX5; do n=std; [ "$c" = "$AX5" ] && n=ax5
+    launch -qaRoute notes-structure/dawnwalker/scrolled -UIPreferredContentSizeCategoryName $c; sleep 8; snap tabchanges "$n"
+    echo "tabchanges $n: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Fixes|Changes|listed change' | cut -c1-220 | tr '\n' ';')"; done ;;
 faint2) # Quinn, #1196: the two pieces of text "faint" never reached. The Announced tag is drawn in the Updates list, not on the update page; the Genre button needs the Library scrolled from mid-screen (margin swipes moved nothing). Closed, standard, light then dark.
   for a in light dark; do
     launch -qaRoute ps5-state/dawnwalker/announced -qaAppearance $a -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 5
