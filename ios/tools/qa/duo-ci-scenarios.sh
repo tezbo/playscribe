@@ -2112,7 +2112,7 @@ deldata|deldata-*) # Quinn (#1159 s-081-delete-my-data): the Settings row, the c
       if [ -n "${a:-}" ] && [ "$a" -lt $lo ]; then sim-use swipe --from $sx,300 --to $sx,380 --duration 0.6 --device "$UDID" >/dev/null 2>&1; elif [ -z "${a:-}" ]; then sim-use swipe --from $sx,570 --to $sx,130 --duration 0.25 --device "$UDID" >/dev/null 2>&1; else sim-use swipe --from $sx,520 --to $sx,360 --duration 0.5 --device "$UDID" >/dev/null 2>&1; fi; sleep 1; done
     echo "deldata $v: row whole: $ok after $k swipes, tap at ${x:-?},${y:-?}"; sleep 2; snap deldata "$v-1-row"; ddlist row 40 | grep -iE 'delete|remove|version'; [ $ok = yes ] || continue
     sim-use tap -x $x -y $y --device "$UDID" >/dev/null 2>&1; sleep 3; snap deldata "$v-2-confirm"; ddlist confirm
-    read -r cx cy a b <<<"$(ddbtn "Button +\"Delete\"" tail)"; echo "deldata $v: confirm button at ${cx:-NONE},${cy:-}"; [ -n "${cx:-}" ] || continue
+    read -r cx cy a b <<<"$(ddbtn "Button +\"(Delete my data, can|Delete\")" tail)"; echo "deldata $v: confirm button at ${cx:-NONE},${cy:-}"; [ -n "${cx:-}" ] || continue
     sim-use tap -x $cx -y $cy --device "$UDID" >/dev/null 2>&1; sleep 4; snap deldata "$v-3-after"; ddlist after
     if [ "$v" = done ]; then
       c=$(xcrun simctl get_app_container "$UDID" $B data); echo "deldata files left: $(cd "$c" && find Documents "Library/Application Support" Library/Caches tmp -type f 2>/dev/null | head -40 | tr '\n' ';')"
