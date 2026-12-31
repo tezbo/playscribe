@@ -442,26 +442,65 @@ const putFollows = async (env, request) => {
   return json({ follows: f.follows, unknown: [] })
 }
 
-const CLEAN_PER_PAGE = 5
+/** KV operations a page may spend on tidying: 40 reads, a list and these stay under the 50 a request allows. */
+const TIDY_OPS_PER_PAGE = 8
 const adminDevices = async (env, request) => {
   if (!(await isAdmin(env, request))) return bad('not allowed', 401)
   const cursor = new URL(request.url).searchParams.get('cursor') || undefined
   const page = await env.KV.list({ prefix: 'd:', limit: PAGE, cursor })
   const devices = []
-  let cleaned = 0
+  let ops = TIDY_OPS_PER_PAGE
   for (const k of page.keys) {
     let d = await getJson(env.KV, k.name)
     if (d && blockedId(env, d.id)) continue
     // bug-267: records left by the old code are stripped here, because the Feed job reads every page each run and their app may never call again.
-    // A few a page (40 reads, a list and these stay under the 50 operations a request allows), and the expiry stays as it was.
-    if (d && holdsAlertDetails(d) && cleaned < CLEAN_PER_PAGE) {
-      d = withoutAlerts(d)
-      await env.KV.put(k.name, JSON.stringify(d), k.expiration ? { expiration: k.expiration } : { expirationTtl: FOLLOWS_TTL_SECONDS })
-      cleaned++
+    // The expiry stays as it was; KV refuses one under 60 seconds away, so a record about to go is left to go.
+    // Tidying never stops the list: a refused write (the free plan's daily limit, say) leaves the record for a later read.
+    try {
+      if (d && holdsAlertDetails(d) && ops >= 1 && !(k.expiration && k.expiration * 1000 - Date.now() < 120_000)) {
+        ops--
+        const lean = withoutAlerts(d)
+        await env.KV.put(k.name, JSON.stringify(lean), k.expiration ? { expiration: k.expiration } : { expirationTtl: FOLLOWS_TTL_SECONDS })
+        d = lean
+      }
+    } catch {
+      ops = 0
     }
     if (d) devices.push({ id: d.id, token: d.token ?? null, environment: d.environment ?? null, locale: d.locale ?? null, quiet: d.quiet ?? null, team: d.team === true, hourly: d.hourly === true, follows: d.follows, updated: d.updated })
   }
   return json({ devices, cursor: page.list_complete ? null : page.cursor })
+}
+
+/** bug-279, one time: before 0.8.1 a phone could lose the key of its record without alerts, so "Delete my data" could never reach that record.
+ *  Terry approved deleting at most OLD_LISTS_MAX records with hourly checks on and alerts off, last written before Sat 2 Jan 2027, 12 AM AEDT.
+ *  POST /admin/devices/old {} counts them; { "delete": true } deletes them, once that moment has passed. More than that many: nothing is deleted.
+ *  Only .github/workflows/relay-clear-old.yml calls it, started by hand. A phone still using a record that went gets a 401 on its next call and
+ *  makes a new one. Remove this route and that workflow once it has run. */
+export const OLD_LISTS_BEFORE = '2027-01-01T13:00:00.000Z'
+export const OLD_LISTS_MAX = 5
+const isOldList = (d) => !!d && !d.token && d.hourly === true && Date.parse(d.updated) < Date.parse(OLD_LISTS_BEFORE)
+const adminOld = async (env, request) => {
+  if (!(await isAdmin(env, request))) return bad('not allowed', 401)
+  const parsed = await readJson(request)
+  const remove = parsed.body?.delete === true
+  if (remove && Date.now() < Date.parse(OLD_LISTS_BEFORE)) return bad('too early', 409)
+  // One request must see every record, or the limit means nothing: a list and 30 reads, then 3 operations for each of 5, stay under 50.
+  const page = await env.KV.list({ prefix: 'd:', limit: 30 })
+  if (!page.list_complete) return bad('too many records for one request', 409)
+  const old = []
+  for (const k of page.keys) if (isOldList(await getJson(env.KV, k.name))) old.push(k.name)
+  if (!remove) return json({ matched: old.length, removed: 0 })
+  if (old.length > OLD_LISTS_MAX) return json({ error: 'more than approved', matched: old.length, removed: 0 }, 409)
+  let removed = 0
+  for (const name of old) {
+    // Read again: the phone may have turned alerts on, or sent its list, since the count.
+    const d = await getJson(env.KV, name)
+    if (!isOldList(d)) continue
+    await env.KV.delete(name)
+    removed++
+    await env.KV.delete(`k:${await sha(d.key)}`)
+  }
+  return json({ matched: old.length, removed })
 }
 
 /** r071-relay-dead-tokens: the Feed job reports devices whose APNs token came back dead (410, or 400 BadDeviceToken or
@@ -771,6 +810,7 @@ export default {
       if (pathname === '/v1/webhooks/limrun' && m === 'POST') return await limrunWebhook(env, request)
       if (pathname === '/admin/limrun' && m === 'GET') return await adminLimrun(env, request)
       if (pathname === '/admin/devices' && m === 'GET') return await adminDevices(env, request)
+      if (pathname === '/admin/devices/old' && m === 'POST') return await adminOld(env, request)
       if (pathname === '/admin/devices/dead' && m === 'POST') return await adminDead(env, request)
       return bad('not found', 404)
     } catch (e) {
