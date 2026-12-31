@@ -2216,12 +2216,15 @@ offerstack) # Quinn, #1183: run 52850985723 froze on the SECOND fold into Tablet
       if [ "$lines" -lt 5 ]; then sample "$pid" 3 -file "$OUT/offerstack-$n-in-$k-sample.txt" >/dev/null 2>&1; snap offerstack "$n-in-$k"; ll "offerstack $n in-$k"; continue 2; fi
       snap offerstack "$n-in-$k"
       [ $k = 1 ] && { fold 0 portrait || { echo "offerstack $n: FOLD BACK FAILED"; continue 2; }; sleep 12; }; done; done ;;
-toastshot) # Iris, #1183: a game page with the "Added ... Undo" toast UP. It lasts 8 s and launch() waits 8 s, so start the app plainly and take a burst of pictures.
-  for v in ax5-closed ax1-closed ax5-landscape; do z=$AX5; case $v in ax1*) z=UICTContentSizeCategoryAccessibilityM;; esac; o=portrait; case $v in *landscape) o=landscape;; esac
-    a="-qaRoute no-notes-page/dawnwalker -qaAppearance light -qaOrientation $o -UIPreferredContentSizeCategoryName $z"
-    launch $a; xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; sleep 2; xcrun simctl launch "$UDID" $B $a >/dev/null; t=$(date +%s)
-    for ((q=1; q<=25; q++)); do e=$(( $(date +%s) - t )); xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-toastshot-$v-$(printf %02d $q)-t${e}s-outer-shot.png" >/dev/null 2>&1; sleep 0.5; done
-    echo "toastshot $v: 25 pictures over $(( $(date +%s) - t )) s"; snap toastshot "$v-settled"; done ;;
+toastshot) # Iris, #1183: a game page with the "Added ... Undo" toast UP. It lasts 8 s and one picture takes up to 20 s on a busy runner, so film the launch. Then Undo on the held Removed toast.
+  for v in ax5-closed ax1-closed; do z=$AX5; case $v in ax1*) z=UICTContentSizeCategoryAccessibilityM;; esac
+    a="-qaRoute no-notes-page/dawnwalker -qaAppearance light -qaOrientation portrait -UIPreferredContentSizeCategoryName $z"
+    launch $a; xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; sleep 2; f=/tmp/toast-$v.mov; rm -f $f
+    xcrun simctl io "$UDID" recordVideo --display=1 --codec h264 --force $f >/dev/null 2>&1 & rp=$!; sleep 4
+    xcrun simctl launch "$UDID" $B $a >/dev/null; sleep 35; kill -INT $rp; wait $rp 2>/dev/null; cp $f "$OUT/$SHA-toastshot-$v.mov"; echo "toastshot $v: film $(wc -c < $f) bytes"; done
+  launch -qaRoute quick/undo/hold -UIPreferredContentSizeCategoryName $AX5; snap toastshot undo-1-before
+  echo "toastshot undo: before $(sim-use ui --device "$UDID" 2>/dev/null | grep -c Undo) ; tap $(sim-use tap --label Undo --device "$UDID" 2>&1 | tail -1 | cut -c1-140)"; sleep 5
+  echo "toastshot undo: after $(sim-use ui --device "$UDID" 2>/dev/null | grep -c Undo)"; snap toastshot undo-2-after ;;
 toastpage) # Quinn, bug-280's loop with a toast? Run 52852809621: no-notes-page at AX5 in Closed kept its "Added ... Undo" toast for 35 s with an empty screen list and dead swipes. CPU, stack and stills by size and pose.
   rm -rf /tmp/toastapp; cp -R "$(xcrun simctl get_app_container "$UDID" $B app)" /tmp/toastapp
   for v in ax5-closed-fresh1 ax5-closed-fresh2 ax5-closed ax5-landscape ax1-closed std-closed; do z=$AX5
