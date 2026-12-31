@@ -2281,6 +2281,33 @@ breaklines) # Quinn, bug-295 and bug-296: the lines under the name on a break pa
   launch -qaRoute add-via-search/1905 -UIPreferredContentSizeCategoryName $L; sleep 25; snap breaklines fortnite-added
   sim-use tap --label "Companion" --device "$UDID" >/dev/null 2>&1; sleep 4; snap breaklines fortnite-companion; echo "breaklines fortnite-companion: $(sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'time to beat|at a glance|Modes' | cut -c1-160 | tr '\n' ';')" # bug-300: no Time to beat row, no gap
   one fortnite-bug igdb-1905/bug $L 1; one fortnite-stuck igdb-1905/stuck $L 0; one fortnite-bug-ax5 igdb-1905/bug $AX5 1 ;;
+wtt) # Quinn (Mara, #1203): the 0.8.1 What to Test steps no still shows, by real taps on the final main. Check 1 (break set from the game controller menu, then the tile), 7 (Stardew Valley's own same-name groups), 8 (largest text: god of war in Type it, Upcoming), then 2 (fold with the break page open; last, as a failed fold ends the run).
+  L=UICTContentSizeCategoryL
+  wl() { sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1; }
+  wxy() { echo "$1" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}'; }
+  wt() { local ln x y; ln=$(wl "$1"); read -r x y <<<"$(wxy "$ln")"; echo "wtt tap $1: ${ln:-NOT LISTED}" | cut -c1-200; [ -n "$y" ] || return 1; sim-use tap -x "$x" -y "$y" --device "$UDID" >/dev/null 2>&1; sleep 3; }
+  wbreak() { # $1 = still prefix: sets the break from the game page's controller menu, then Library, then the tile
+    wt '#rail.status'; snap wtt "$1-1-menu"; wt '"Taking a break'; snap wtt "$1-2-break"
+    wl '"Got stuck' | grep -q . || wt '#rail.status'; snap wtt "$1-3-reasons"; wt '"Got stuck'
+    wl '"A year or more' | grep -q . || wt '#rail.status'; snap wtt "$1-4-when"; wt '"A year or more'; sleep 2; snap wtt "$1-5-set"
+    wt '#gameBack'; sleep 2; snap wtt "$1-6-library"; }
+  launch -qaRoute library/playing -UIPreferredContentSizeCategoryName $L; sleep 8
+  wtile() { for q in 1 2 3 4; do y=$(wxy "$(wl '#tile-dawnwalker')" | awk '{print $2}'); [ -n "$y" ] && [ "$y" -gt 80 ] && [ "$y" -lt 600 ] && break; sim-use swipe --from 233,560 --to 233,300 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; done; wt '#tile-dawnwalker'; sleep 3; }
+  wtile; snap wtt 1-0-game; wbreak 1; wtile; snap wtt 1-7-break-page
+  sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Since your break|comebackCount|Heading' | cut -c1-200 | sed 's/^/wtt break page: /'
+  launch -qaRoute add-via-search/17000 -UIPreferredContentSizeCategoryName $L; sleep 25; snap wtt 7-0-stardew
+  for g in New Fixed; do for q in $(seq 0 14); do y=$(wxy "$(wl "\"Quality of life changes, $g")" | awk '{print $2}'); [ -n "$y" ] && [ "$y" -gt 150 ] && [ "$y" -lt 560 ] && break; sim-use swipe --from 233,520 --to 233,360 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; done; snap wtt "7-1-$g-shut"; done
+  wt '"Quality of life changes, Fixed'; snap wtt 7-2-fixed-open
+  sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Quality of life|Heading' | cut -c1-170 | sed 's/^/wtt stardew after tap: /'
+  for q in 1 2 3 4 5; do wl '"Quality of life changes, New' | grep -q . && break; sim-use swipe --from 233,300 --to 233,460 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; done; snap wtt 7-3-new-still-shut
+  sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Quality of life|Heading' | cut -c1-170 | sed 's/^/wtt stardew new: /'
+  launch -qaRoute add/picked/god+of+war -UIPreferredContentSizeCategoryName $AX5; sleep 12; snap wtt 8-ax5-gow-0
+  for q in 1 2 3; do sim-use swipe --from 180,480 --to 180,260 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap wtt "8-ax5-gow-$q"; done
+  sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'god of war|get PS5' | cut -c1-200 | sed 's/^/wtt gow: /'
+  launch -qaRoute library/upcoming -UIPreferredContentSizeCategoryName $AX5; sleep 20
+  for q in 0 1 2 3 4; do snap wtt "8-ax5-upcoming-$q"; sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; done
+  launch -qaRoute comeback/dawnwalker/stuck/yearormore -UIPreferredContentSizeCategoryName $L; sleep 8; snap wtt 2-0-closed
+  fold 90 portrait || { echo "wtt: FOLD FAILED"; continue; }; sleep 12; snap wtt 2-1-tabletop; sleep 9; snap wtt 2-2-tabletop-later ;;
 tabchanges) # Quinn, #1200 (bug-299): Tabletop's page listing all of an update's changes says "Changes", not "Fixes". Standard, then AX5. launch always starts Closed, so the fold comes after it (run 52965348121 stayed Closed).
   for c in UICTContentSizeCategoryL $AX5; do n=std; [ "$c" = "$AX5" ] && n=ax5
     launch -qaRoute notes-structure/dawnwalker/scrolled -UIPreferredContentSizeCategoryName $c; sleep 6
