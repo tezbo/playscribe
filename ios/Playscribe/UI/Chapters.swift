@@ -290,6 +290,63 @@ struct GalleryThumb: View {
     }
 }
 
+/// One picture to choose as the game's backdrop, with its name. At accessibility sizes the name sits under the picture and wraps by
+/// whole words; on the picture it was cut mid-word ("Cath…", bug-288). Below them it stays on the picture, on two lines when long.
+struct GalleryPicture: View {
+    var item: GalleryItem
+    var picked: Bool
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// The narrowest column a picture takes: at accessibility sizes one a row in Closed, two in a wide column.
+    nonisolated static func minWidth(_ size: DynamicTypeSize) -> CGFloat { size.isAccessibilitySize ? 280 : 150 }
+
+    var body: some View {
+        if typeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 6) {
+                Color.clear.aspectRatio(16 / 9, contentMode: .fit)
+                    .overlay { Image(item.asset).resizable().scaledToFill() }
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                // The tick trails, level with the first line: every name starts at the picture's edge, chosen or not (Iris).
+                HStack(alignment: .top, spacing: 8) {
+                    WordFitText(text: item.title, font: PlayscribeFont.caption2.weight(.semibold)).foregroundStyle(PlayscribeRole.textPrimary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    // In a text, so it is as tall as a line of the name.
+                    if picked { Text(Image(systemName: "checkmark.circle.fill")).foregroundStyle(PlayscribeRole.action).accessibilityHidden(true) }
+                }
+                .font(PlayscribeFont.caption2.weight(.semibold))
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+        } else {
+            Image(item.asset).resizable().scaledToFill()
+                .frame(height: 96).frame(maxWidth: .infinity)
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .overlay(alignment: .bottomLeading) {
+                    ViewThatFits(in: .horizontal) {
+                        plate(name.fixedSize(), in: Capsule())
+                        // Two lines: the picture's own corners, so the ends never crowd the letters (Iris).
+                        plate(name.fixedSize(horizontal: false, vertical: true), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    }
+                    .padding(6)
+                }
+        }
+    }
+
+    /// The label-on-art ground: on frosted glass a name fell to 2.9:1 at usual size (Iris on #1194).
+    private func plate(_ label: some View, in shape: some Shape) -> some View {
+        label.padding(6).artLabel(in: shape)
+    }
+
+    private var name: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 5) {
+            if picked { Image(systemName: "checkmark.circle.fill") }
+            Text(item.title).multilineTextAlignment(.leading)
+        }
+        .font(PlayscribeFont.caption2.weight(.semibold))
+        .foregroundStyle(PlayscribeColor.onDarkText)
+    }
+}
+
 /// One Videos row: the thumbnail, with a play badge when it plays in the app (Iris on #551), and the title.
 struct GalleryVideoRow: View {
     var item: GalleryItem
@@ -318,6 +375,7 @@ struct GalleryVideoRow: View {
 struct GalleryChapter: View {
     @Environment(AppModel.self) private var model
     @Environment(\.viewOnlyStage) private var viewOnly
+    @Environment(\.dynamicTypeSize) private var typeSize
     var gameID: String
 
     var body: some View {
@@ -338,19 +396,9 @@ struct GalleryChapter: View {
         VStack(alignment: .leading, spacing: 14) {
             if items.isEmpty { GalleryEmpty(gameID: gameID) }
             if !art.isEmpty { Text("Choose a picture to use as this game’s backdrop.").font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary) }
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 10)], spacing: 10) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: GalleryPicture.minWidth(typeSize)), spacing: 10, alignment: .top)], spacing: typeSize.isAccessibilitySize ? 20 : 10) {
                 ForEach(art) { item in
-                    Button { model.selectArtwork(gameID, item.id) } label: {
-                        Image(item.asset).resizable().scaledToFill()
-                            .frame(height: 96).frame(maxWidth: .infinity)
-                            .clipShape(RoundedRectangle(cornerRadius: 10))
-                            .overlay(alignment: .bottomLeading) {
-                                Label(item.title, systemImage: picked == item.id ? "checkmark.circle.fill" : "")
-                                    .labelStyle(.titleAndIcon)
-                                    .font(PlayscribeFont.caption2.weight(.semibold))
-                                    .padding(6).background(.ultraThinMaterial, in: Capsule()).padding(6)
-                            }
-                    }
+                    Button { model.selectArtwork(gameID, item.id) } label: { GalleryPicture(item: item, picked: picked == item.id) }
                     .buttonStyle(.plain)
                     .accessibilityLabel(item.alt)
                     .accessibilityAddTraits(picked == item.id ? .isSelected : [])

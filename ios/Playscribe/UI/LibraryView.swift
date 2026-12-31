@@ -1032,7 +1032,7 @@ struct LibraryListControls: View {
         let ink = Self.valueSpec(selected: selected)
         // The arrows have their own place beside the words: as the last character of the text they dropped to a line of their own at the
         // largest sizes (bug-283). 3 pt is the space they had in the text, so usual sizes measure the same as before.
-        HStack(spacing: typeSize.isAccessibilitySize ? 6 : 3) {
+        return HStack(spacing: typeSize.isAccessibilitySize ? 6 : 3) {
             // Whole words at every size: wraps, never truncates.
             Text("\(Text(lead).foregroundStyle(PlayscribeRole.textSecondary))\(Text(value).fontWeight(.semibold).foregroundStyle(PlayscribeRole.color(ink)))")
                 .multilineTextAlignment(.leading)
