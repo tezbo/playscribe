@@ -2225,6 +2225,13 @@ toastshot) # Iris, #1183: a game page with the "Added ... Undo" toast UP. It las
   launch -qaRoute quick/undo/hold -UIPreferredContentSizeCategoryName $AX5; snap toastshot undo-1-before
   echo "toastshot undo: before $(sim-use ui --device "$UDID" 2>/dev/null | grep -c Undo) ; tap $(sim-use tap --label Undo --device "$UDID" 2>&1 | tail -1 | cut -c1-140)"; sleep 5
   echo "toastshot undo: after $(sim-use ui --device "$UDID" 2>/dev/null | grep -c Undo)"; snap toastshot undo-2-after ;;
+plusclaim) # Quinn, #1185: the PS Plus card's claim date, whole on its line, day first. Closed, largest text then standard.
+  for v in ax5 std; do z=$AX5; [ $v = std ] && z=UICTContentSizeCategoryL
+    launch -qaRoute plus-demo -qaAppearance light -UIPreferredContentSizeCategoryName $z; sleep 4
+    for i in $(seq 1 25); do l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -i 'PS Plus, \|claim by' | grep -oE '\([0-9-]+,[0-9-]+ [0-9]+x[0-9]+\)' | tail -1 | tr '(),x' '    '); set -- $l
+      [ $# = 4 ] && [ "$2" -ge 0 ] && [ $(($2+$4)) -le 560 ] && break
+      sim-use swipe --from 200,480 --to 200,300 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; done
+    snap plusclaim "$v"; echo "plusclaim $v: $i swipes; $(sim-use ui --device "$UDID" 2>/dev/null | grep -i 'claim by\|PS Plus, ' | cut -c1-170 | tr '\n' ';')"; done ;;
 undotap) # Quinn, #1183: does Undo on the held Removed toast answer at the largest text? Only the word Undo is the button; the outline lists the whole toast as one, so tap 41 pt above its bottom edge, 70 pt in.
   launch -qaRoute quick/undo/hold -qaAppearance light -UIPreferredContentSizeCategoryName $AX5; sleep 3; snap undotap 1-before
   f=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '"Removed [^"]*Undo"' | head -1 | grep -oE '\([0-9]+,[0-9]+ [0-9]+x[0-9]+\)' | tr '(),x' '    '); echo "undotap: frame [$f]"
