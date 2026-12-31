@@ -473,9 +473,14 @@ struct NewsView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("News").font(PlayscribeFont.largeTitle)
                     if let lead = parts.lead, let fold = duo.division {
-                        NewsLeadCard(gameID: lead.game, item: lead.item, touchable: false)
-                            .frame(maxHeight: max(0, fold.minY - 110), alignment: .top)
-                            .clipped()
+                        // The whole card, or the picture and name alone when the headline does not fit above the fold: never a part of it
+                        // (bug-287). The first row below the fold carries the headline.
+                        ViewThatFits(in: .vertical) {
+                            NewsLeadCard(gameID: lead.game, item: lead.item, touchable: false)
+                            NewsLeadCard(gameID: lead.game, item: lead.item, touchable: false, compact: true)
+                        }
+                        .frame(maxHeight: max(0, fold.minY - 110), alignment: .top)
+                        .clipped()
                     }
                 }
                 .padding(24)
