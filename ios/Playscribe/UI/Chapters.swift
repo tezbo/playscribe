@@ -255,7 +255,7 @@ struct EntryCard: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
                 Text(entry.title).font(PlayscribeFont.headline)
-                if entry.verification == "illustrative" { Tag(text: "Illustrative", tint: .ember) }
+                if entry.verification == "illustrative" { Tag(text: "Illustrative", tint: PlayscribeRole.tagText) }
                 Spacer()
                 // Tabletop's stage is view only: no glyph at all here; the rail's Bookmarks menu does it (design, #521).
                 if !viewOnly && GameSections.myBookEnabled {
