@@ -1042,6 +1042,23 @@ struct ReaderSpoilerTests {
         let shown = fixes(shown: true)
         #expect(shown.contains("final door") && !shown.contains("hidden for spoilers"))
     }
+
+    /// bug-299: the section lists new things and fixes together, and was titled "Fixes".
+    @Test @MainActor func theTabletopListOfAllChangesIsNotTitledFixes() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "rs-\(UUID().uuidString).json"))
+        func sections(_ items: [NoteItem]) -> [ReaderSection] {
+            m.readerSections(Release(id: "r", gameID: "g", displayName: "Patch 1.2", kind: .patch, kindBasis: .studio,
+                                     announcedAt: Date(timeIntervalSince1970: 1_745_020_800), notes: [NoteSection(title: "Changes", items: items)],
+                                     sourceIDs: [], platforms: []))
+        }
+        var new = NoteItem(text: "Added a photo mode."); new.category = "new"
+        var fix = NoteItem(text: "Fixed a crash on load."); fix.category = "fixed"
+        let mixed = sections([new, fix])
+        #expect(mixed.first { $0.id == "fixes" }?.title == "Changes")
+        #expect(mixed.first { $0.id == "fixes" }?.body == "2 listed changes, including: Added a photo mode. Fixed a crash on load.")
+        #expect(!mixed.contains { $0.title == "Fixes" })
+        #expect(sections([new]).first { $0.id == "fixes" }?.body.hasPrefix("1 listed change, including") == true)
+    }
 }
 
 /// r051-prelaunch-gate: a patch from before the PS5 launch has no PS5 row, so it is not a PS5 update.
