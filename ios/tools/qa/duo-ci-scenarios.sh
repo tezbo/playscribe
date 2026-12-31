@@ -2225,6 +2225,28 @@ toastshot) # Iris, #1183: a game page with the "Added ... Undo" toast UP. It las
   launch -qaRoute quick/undo/hold -UIPreferredContentSizeCategoryName $AX5; snap toastshot undo-1-before
   echo "toastshot undo: before $(sim-use ui --device "$UDID" 2>/dev/null | grep -c Undo) ; tap $(sim-use tap --label Undo --device "$UDID" 2>&1 | tail -1 | cut -c1-140)"; sleep 5
   echo "toastshot undo: after $(sim-use ui --device "$UDID" 2>/dev/null | grep -c Undo)"; snap toastshot undo-2-after ;;
+newsfit) # Quinn, #1192 (bug-285): no word split in the News lead, rows, a break headline, a video title and a search result, at the largest text. The lead's label is logged: it needs a long word.
+  nf() { sim-use ui --device "$UDID" 2>/dev/null | grep -E 'newsLead' | cut -c1-200 | sed "s/^/newsfit $1: /"; }
+  AX3=UICTContentSizeCategoryAccessibilityXL
+  launch -qaRoute news -qaAppearance light -UIPreferredContentSizeCategoryName $AX5; sleep 8; snap newsfit closed; nf closed
+  for q in 1 2 3 4; do sim-use swipe --from 8,540 --to 8,240 --duration 2 --device "$UDID" >/dev/null 2>&1; sleep 2; snap newsfit "closed-s$q"; done
+  launch -qaRoute news -qaAppearance light -UIPreferredContentSizeCategoryName $AX3; sleep 8; snap newsfit closed-ax3; nf closed-ax3
+  launch -qaRoute news -qaAppearance light -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 8; snap newsfit closed-std
+  launch -qaRoute news -qaAppearance light -qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5; sleep 8; snap newsfit landscape; nf landscape
+  launch -qaRoute comeback/dawnwalker/bug/major -qaAppearance light -UIPreferredContentSizeCategoryName $AX5; sleep 5
+  for q in 1 2 3; do sim-use swipe --from 8,540 --to 8,240 --duration 2 --device "$UDID" >/dev/null 2>&1; sleep 2; snap newsfit "break-s$q"; done
+  launch -qaRoute gamepage/dawnwalker/gallery -qaAppearance light -UIPreferredContentSizeCategoryName $AX5; sleep 8
+  for q in 1 2; do sim-use swipe --from 8,540 --to 8,240 --duration 2 --device "$UDID" >/dev/null 2>&1; sleep 2; snap newsfit "gallery-s$q"; done
+  launch -qaRoute search -qaAppearance light -UIPreferredContentSizeCategoryName $AX5; sleep 3; snap newsfit search-0
+  f=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E ' (TextField|SearchField) ' | head -1 | grep -oE '\([0-9]+,[0-9]+ [0-9]+x[0-9]+\)' | tail -1 | tr '(),x' '    '); set -- $f
+  [ $# = 4 ] && sim-use tap -x $(($1+$3/2)) -y $(($2+$4/2)) --device "$UDID" >/dev/null 2>&1; sleep 3; sim-use type "dawnwalker" --device "$UDID" >/dev/null 2>&1; sleep 5; snap newsfit search-1
+  for v in book:120:landscape-left openl:180:landscape-left openp:180:portrait tabletop:90:portrait; do IFS=: read -r n d o <<<"$v"
+    launch -qaRoute news -qaAppearance light -UIPreferredContentSizeCategoryName $AX5; sleep 5; fold "$d" "$o" || { echo "newsfit $n: FOLD FAILED"; continue; }; sleep 8; snap newsfit "$n"; nf "$n"; done ;;
+clockopenl) # Quinn, bug-286: Open landscape, light, Library scrolled until the top card is cut by the top edge: the clock was white on cream at AX5. Standard first, then AX5, a still per small swipe, with the app's own reason for the colour (tone log).
+  for v in std ax5; do z=$AX5; [ $v = std ] && z=UICTContentSizeCategoryL; t0=$(date '+%Y-%m-%d %H:%M:%S')
+    launch -qaRoute sort/updated -qaAppearance light -qaToneLog YES -UIPreferredContentSizeCategoryName $z; sleep 4; fold 180 landscape-left || { echo "clockopenl $v: FOLD FAILED"; continue; }; sleep 6; snap clockopenl "$v-0"
+    for q in 1 2 3 4; do sim-use swipe --from 300,560 --to 300,460 --duration 1 --device "$UDID" >/dev/null 2>&1; sleep 2; snap clockopenl "$v-$q"; echo "clockopenl $v-$q: $(xcrun simctl spawn "$UDID" log show --info --start "$t0" --style compact --predicate 'category == "tone"' 2>/dev/null | tail -1 | sed 's/.*tone: //' | cut -c1-600)"; done
+  done ;;
 plusclaim) # Quinn, #1185: the PS Plus card's claim date, whole on its line, day first. Closed, largest text then standard.
   for v in ax5 std; do z=$AX5; [ $v = std ] && z=UICTContentSizeCategoryL
     launch -qaRoute plus-demo -qaAppearance light -UIPreferredContentSizeCategoryName $z; sleep 4
