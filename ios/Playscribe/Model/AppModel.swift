@@ -844,7 +844,8 @@ final class AppModel {
         case let .finished(s): since = s; finished = true; lead = .new; reason = nil
         default: return nil
         }
-        let summary = ComebackSummary(releases: releases(gameID), since: since, finished: finished, launches: (gameLaunches[gameID] ?? []) + (qaGameLaunches[gameID] ?? []))
+        var summary = ComebackSummary(releases: releases(gameID), since: since, finished: finished, launches: (gameLaunches[gameID] ?? []) + (qaGameLaunches[gameID] ?? []))
+        summary.notesUnreadable = notesUnreadable(gameID)
         guard !summary.isEmpty, !finished || summary.addsSomething else { return nil }
         return ComebackContent(summary: summary, lead: lead, reasonLine: reason)
     }
@@ -928,9 +929,10 @@ final class AppModel {
     /// the play status, which "I’m playing again" may have changed); a page whose count is unchanged is left alone.
     func refreshComebackPage() {
         guard var c = comebackPage, nav.comebackOpen == true, let gameID = nav.gameID else { return }
-        let s = ComebackSummary(releases: releases(gameID), since: c.summary.since, finished: c.summary.finished,
+        var s = ComebackSummary(releases: releases(gameID), since: c.summary.since, finished: c.summary.finished,
                                 launches: (gameLaunches[gameID] ?? []) + (qaGameLaunches[gameID] ?? []))
-        guard s.updates != c.summary.updates || s.launches != c.summary.launches, !s.isEmpty, !s.finished || s.addsSomething else { return }
+        s.notesUnreadable = notesUnreadable(gameID)
+        guard s.updates != c.summary.updates || s.launches != c.summary.launches || s.notesUnreadable != c.summary.notesUnreadable, !s.isEmpty, !s.finished || s.addsSomething else { return }
         c.summary = s
         comebackPage = c
     }
@@ -1690,7 +1692,7 @@ final class AppModel {
     var plusCardForced = false
     /// bug-079: set by a PS Plus notification tap; the Library scrolls the PS Plus card to its top, then clears it.
     var plusCardFocus = false
-    /// Tabletop's Sort and Genre lists open inline; each opening bumps this and the Library scrolls the controls to the top so the
+    /// Tabletop's Sort and Genre lists (and Book's at accessibility sizes) open inline; each opening bumps this and the Library scrolls the controls to the top so the
     /// list shows whole (AX5: the lower half is shorter than the controls and the list together).
     var libraryListOpenTick = 0
 
@@ -3164,7 +3166,7 @@ final class AppModel {
         data.simulated.insert(release, at: 0)
         tick()
         openRelease(gameID: gameID, releaseID: release.id)
-        // Tabletop's standing half pages through sections: land on "Fixes", where the spoiler lines are.
+        // Tabletop's standing half pages through sections: land on "Changes", where the spoiler lines are.
         if let i = readerSections(release).firstIndex(where: { $0.id == "fixes" }) { readerIndex[gameID] = i }
     }
     #endif

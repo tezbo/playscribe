@@ -98,8 +98,8 @@ extension UpcomingStore.Move {
         switch previousPrecision {
         case "year": return String(year)
         case "quarter": return "Q\((cal.component(.month, from: d) - 1) / 3 + 1) \(year)"
-        case "month": return d.formatted(Date.FormatStyle(timeZone: .gmt).month(.wide).year())
-        case "day": return d.formatted(Date.FormatStyle(timeZone: .gmt).day().month(.wide))
+        case "month": return d.formatted(Date.FormatStyle(locale: Date.dayFirst, timeZone: .gmt).month(.wide).year())
+        case "day": return d.formatted(Date.FormatStyle(locale: Date.dayFirst, timeZone: .gmt).day().month(.wide))
         default: return nil
         }
     }

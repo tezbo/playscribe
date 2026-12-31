@@ -23,7 +23,8 @@
 // (fine-grained GitHub token, this repository only, Actions read and write); without it the handler does nothing.
 // Decision: docs/decisions/feed-cron-worker.md.
 //
-// KV keys: d:<id> device record, t:<apnsToken> -> id, k:<sha256 deviceKey> -> id, n:<UTC date> new devices that day.
+// KV keys: d:<id> device record, t:<apnsToken> -> id, k:<sha256 deviceKey> -> id, n:<UTC date> new devices that day,
+// md:<UTC date> deletes that found no record that day.
 // A record with no APNs token (the follow-list opt-in, or a push device whose token was cleared) expires 90 days after
 // its last write; the app's weekly "still here" is the same PUT of its list, which is rewritten once a week even when
 // unchanged. A record with a token is kept until the device deletes it, as before.
@@ -44,6 +45,9 @@ const STILL_HERE_MS = 7 * 86400 * 1000
 // is about 600 of the free plan's 1,000 writes, leaving the rest for changes by existing devices, so a flood of fake
 // registrations cannot starve real users. Existing devices are never refused.
 export const MAX_NEW_PER_DAY = 150
+// Deletes with a key no record answers to: two KV deletes and a counter each. 100 a day leaves most of the free plan's 1,000 deletes to real ones,
+// which find their record and never count here.
+export const MAX_MISSED_DELETES_PER_DAY = 100
 
 const enc = new TextEncoder()
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('')
@@ -137,13 +141,28 @@ const syncTeamIndex = async (kv, id, team) => {
   else if (!team && has) await kv.delete(`tm:${id}`)
 }
 
-const deviceFor = async (kv, request) => {
+const bearer = (request) => {
   const auth = request.headers.get('authorization') ?? ''
-  const key = auth.startsWith('Bearer ') ? auth.slice(7) : ''
+  return auth.startsWith('Bearer ') ? auth.slice(7) : ''
+}
+
+// bug-281: from 0.8.1 the phone makes its own key (32 random bytes, base64url, as this Worker's), keeps it and then registers with it, so a
+// lost reply never leaves a record the phone can't delete. The record's id comes from the key: a retry lands on the same record even while
+// KV hasn't shown the first write yet. A POST with no key, or one that isn't exactly this shape, gets a key from here as before.
+const KEY_SHAPE = /^[A-Za-z0-9_-]{43}$/
+const phoneKey = (request) => (KEY_SHAPE.test(bearer(request)) ? bearer(request) : null)
+const idOf = async (key) => (await sha(`device-id:${key}`)).replace(/^(.{8})(.{4})(.{4})(.{4})(.{12}).*$/, '$1-$2-$3-$4-$5')
+const newKey = () => b64url(crypto.getRandomValues(new Uint8Array(32)))
+
+const deviceByKey = async (kv, key) => {
   if (!key) return null
   const id = await kv.get(`k:${await sha(key)}`)
-  return id ? await getJson(kv, `d:${id}`) : null
+  if (id) return await getJson(kv, `d:${id}`)
+  if (!KEY_SHAPE.test(key)) return null
+  const d = await getJson(kv, `d:${await idOf(key)}`)
+  return d?.key === key ? d : null
 }
+const deviceFor = (kv, request) => deviceByKey(kv, bearer(request))
 
 const isAdmin = async (env, request) => {
   if (!env.ADMIN_TOKEN) return false
@@ -197,16 +216,18 @@ const claimToken = async (kv, token, id) => {
 /** The two limits every new record passes. A new device also passes a per-address limit (Workers Rate Limiting binding: no KV
  *  writes, so it cannot spend the budget it protects). Known devices relaunching are never limited. Without the binding (tests,
  *  a deploy that omits it) that part is skipped. Then the day counter: at most MAX_NEW_PER_DAY new records a day. */
+const addressLimit = async (env, request) => {
+  if (!env.REGISTER_LIMIT) return null
+  const ip = request.headers.get('cf-connecting-ip') ?? 'unknown'
+  const { success } = await env.REGISTER_LIMIT.limit({ key: ip })
+  if (success) return null
+  const r = bad('too many registrations from this address, try again in a minute', 429)
+  r.headers.set('retry-after', '60')
+  return r
+}
 const newDeviceLimit = async (env, request) => {
-  if (env.REGISTER_LIMIT) {
-    const ip = request.headers.get('cf-connecting-ip') ?? 'unknown'
-    const { success } = await env.REGISTER_LIMIT.limit({ key: ip })
-    if (!success) {
-      const r = bad('too many registrations from this address, try again in a minute', 429)
-      r.headers.set('retry-after', '60')
-      return r
-    }
-  }
+  const limited = await addressLimit(env, request)
+  if (limited) return limited
   const dayKey = `n:${now().slice(0, 10)}`
   const todays = Number((await env.KV.get(dayKey)) ?? 0)
   if (todays >= MAX_NEW_PER_DAY) {
@@ -218,7 +239,7 @@ const newDeviceLimit = async (env, request) => {
   return null
 }
 
-/** POST /v1/follows: the follow-list opt-in. Stores the ids and a fresh key, nothing else; the body may hold nothing but
+/** POST /v1/follows: the follow-list opt-in. Stores the ids and a key (the phone's own, or a fresh one), nothing else; the body may hold nothing but
  *  `follows`. The record has no token, so it expires 90 days after its last write (see putDevice). */
 const registerFollows = async (env, request) => {
   const parsed = await readJson(request)
@@ -227,10 +248,19 @@ const registerFollows = async (env, request) => {
   if (extra.length) return bad(`only follows may be sent here, not ${extra.sort().join(', ')}`)
   const f = parseIdFollows(parsed.body.follows)
   if ('error' in f) return bad(f.error)
+  const mine = phoneKey(request)
+  const had = await deviceByKey(env.KV, mine)
+  if (had && blockedId(env, had.id)) return BLOCKED()
+  if (had) {
+    // The same phone again, its first reply lost. A record with alerts keeps its own list (that one carries the alert levels).
+    const next = { ...had, hourly: true, follows: had.token ? had.follows : f.follows }
+    if (JSON.stringify(next) !== JSON.stringify(had)) await putDevice(env.KV, { ...next, updated: now() })
+    return json({ deviceKey: had.key, follows: next.follows }, 200)
+  }
   const limited = await newDeviceLimit(env, request)
   if (limited) return limited
-  const id = crypto.randomUUID()
-  const key = b64url(crypto.getRandomValues(new Uint8Array(32)))
+  const key = mine ?? newKey()
+  const id = await idOf(key)
   const rec = { id, key, token: null, follows: f.follows, hourly: true, created: now(), updated: now() }
   await putDevice(env.KV, rec)
   return json({ deviceKey: key, follows: rec.follows }, 201)
@@ -259,6 +289,38 @@ const register = async (env, request) => {
   const existingId = await kv.get(`t:${token}`)
   const existing = existingId ? await getJson(kv, `d:${existingId}`) : null
   if (existing && blockedId(env, existing.id)) return BLOCKED()
+  const mine = phoneKey(request)
+  if (mine && existing?.key !== mine) {
+    // The phone's own key isn't on this token's record: the key names a record without alerts or with an older token, or the phone
+    // lost the key this token's record had. Either way the phone ends with one record, under the key it holds. Whoever has the token
+    // could already read that record's key from this route, so this gives nobody more than before.
+    const had = await deviceByKey(kv, mine)
+    if (had && blockedId(env, had.id)) return BLOCKED()
+    const base = had ?? existing
+    if (base) {
+      // Moving a token's record to a key with no record of its own makes a new record, so it passes the same limits.
+      const limited = had ? null : await newDeviceLimit(env, request)
+      if (limited) return limited
+      const rec = {
+        ...base,
+        id: had?.id ?? (await idOf(mine)),
+        key: mine,
+        token,
+        environment,
+        locale: locale ?? base.locale ?? null,
+        follows: follows ?? base.follows.map((x) => ({ notify: 'all', ...x })),
+        quiet: quiet === undefined ? (base.quiet ?? null) : quiet,
+        team: team ?? base.team ?? false,
+        updated: now(),
+      }
+      if (had?.token && had.token !== token) await kv.delete(`t:${had.token}`)
+      await claimToken(kv, token, rec.id)
+      await putJson(kv, `d:${rec.id}`, rec)
+      await kv.put(`k:${await sha(mine)}`, rec.id)
+      await syncTeamIndex(kv, rec.id, rec.team)
+      return json(publicView(rec), 200)
+    }
+  }
   if (existing) {
     // Same device registering again (every launch does): write only what changed.
     const next = {
@@ -275,8 +337,8 @@ const register = async (env, request) => {
   }
   const limited = await newDeviceLimit(env, request)
   if (limited) return limited
-  const id = crypto.randomUUID()
-  const key = b64url(crypto.getRandomValues(new Uint8Array(32)))
+  const key = mine ?? newKey()
+  const id = await idOf(key)
   const rec = { id, key, token, environment, locale, follows: follows ?? [], quiet: quiet ?? null, team: team ?? false, created: now(), updated: now() }
   await claimToken(kv, token, id)
   await putJson(kv, `d:${id}`, rec)
@@ -331,10 +393,25 @@ const patchMe = async (env, request) => {
  *  relay no longer knows means it is already gone, so that is 204 too and the app can treat any 204 as done. */
 const deleteMe = async (env, request) => {
   const kv = env.KV
-  const auth = request.headers.get('authorization') ?? ''
-  const key = auth.startsWith('Bearer ') ? auth.slice(7) : ''
+  const key = bearer(request)
   if (!key) return bad('missing device key', 401)
   const d = await deviceFor(kv, request)
+  if (!d && KEY_SHAPE.test(key)) {
+    // KV can miss a record written seconds ago, and the app takes 204 as gone: delete by name what a lost reply could have left. Limited per
+    // address, because a made-up key costs two deletes here; a 429 makes the app keep its key and say nothing was deleted.
+    const limited = await addressLimit(env, request)
+    if (limited) return limited
+    const dayKey = `md:${now().slice(0, 10)}`
+    const todays = Number((await kv.get(dayKey)) ?? 0)
+    if (todays >= MAX_MISSED_DELETES_PER_DAY) {
+      const r = bad('too many deletes today, try again tomorrow', 429)
+      r.headers.set('retry-after', '3600')
+      return r
+    }
+    await kv.put(dayKey, String(todays + 1), { expirationTtl: 172800 })
+    await kv.delete(`d:${await idOf(key)}`)
+    await kv.delete(`k:${await sha(key)}`)
+  }
   if (d) {
     await kv.delete(`d:${d.id}`)
     await kv.delete(`k:${await sha(d.key)}`)
@@ -365,26 +442,65 @@ const putFollows = async (env, request) => {
   return json({ follows: f.follows, unknown: [] })
 }
 
-const CLEAN_PER_PAGE = 5
+/** KV operations a page may spend on tidying: 40 reads, a list and these stay under the 50 a request allows. */
+const TIDY_OPS_PER_PAGE = 8
 const adminDevices = async (env, request) => {
   if (!(await isAdmin(env, request))) return bad('not allowed', 401)
   const cursor = new URL(request.url).searchParams.get('cursor') || undefined
   const page = await env.KV.list({ prefix: 'd:', limit: PAGE, cursor })
   const devices = []
-  let cleaned = 0
+  let ops = TIDY_OPS_PER_PAGE
   for (const k of page.keys) {
     let d = await getJson(env.KV, k.name)
     if (d && blockedId(env, d.id)) continue
     // bug-267: records left by the old code are stripped here, because the Feed job reads every page each run and their app may never call again.
-    // A few a page (40 reads, a list and these stay under the 50 operations a request allows), and the expiry stays as it was.
-    if (d && holdsAlertDetails(d) && cleaned < CLEAN_PER_PAGE) {
-      d = withoutAlerts(d)
-      await env.KV.put(k.name, JSON.stringify(d), k.expiration ? { expiration: k.expiration } : { expirationTtl: FOLLOWS_TTL_SECONDS })
-      cleaned++
+    // The expiry stays as it was; KV refuses one under 60 seconds away, so a record about to go is left to go.
+    // Tidying never stops the list: a refused write (the free plan's daily limit, say) leaves the record for a later read.
+    try {
+      if (d && holdsAlertDetails(d) && ops >= 1 && !(k.expiration && k.expiration * 1000 - Date.now() < 120_000)) {
+        ops--
+        const lean = withoutAlerts(d)
+        await env.KV.put(k.name, JSON.stringify(lean), k.expiration ? { expiration: k.expiration } : { expirationTtl: FOLLOWS_TTL_SECONDS })
+        d = lean
+      }
+    } catch {
+      ops = 0
     }
     if (d) devices.push({ id: d.id, token: d.token ?? null, environment: d.environment ?? null, locale: d.locale ?? null, quiet: d.quiet ?? null, team: d.team === true, hourly: d.hourly === true, follows: d.follows, updated: d.updated })
   }
   return json({ devices, cursor: page.list_complete ? null : page.cursor })
+}
+
+/** bug-279, one time: before 0.8.1 a phone could lose the key of its record without alerts, so "Delete my data" could never reach that record.
+ *  Terry approved deleting at most OLD_LISTS_MAX records with hourly checks on and alerts off, last written before Sat 2 Jan 2027, 12 AM AEDT.
+ *  POST /admin/devices/old {} counts them; { "delete": true } deletes them, once that moment has passed. More than that many: nothing is deleted.
+ *  Only .github/workflows/relay-clear-old.yml calls it, started by hand. A phone still using a record that went gets a 401 on its next call and
+ *  makes a new one. Remove this route and that workflow once it has run. */
+export const OLD_LISTS_BEFORE = '2027-01-01T13:00:00.000Z'
+export const OLD_LISTS_MAX = 5
+const isOldList = (d) => !!d && !d.token && d.hourly === true && Date.parse(d.updated) < Date.parse(OLD_LISTS_BEFORE)
+const adminOld = async (env, request) => {
+  if (!(await isAdmin(env, request))) return bad('not allowed', 401)
+  const parsed = await readJson(request)
+  const remove = parsed.body?.delete === true
+  if (remove && Date.now() < Date.parse(OLD_LISTS_BEFORE)) return bad('too early', 409)
+  // One request must see every record, or the limit means nothing: a list and 30 reads, then 3 operations for each of 5, stay under 50.
+  const page = await env.KV.list({ prefix: 'd:', limit: 30 })
+  if (!page.list_complete) return bad('too many records for one request', 409)
+  const old = []
+  for (const k of page.keys) if (isOldList(await getJson(env.KV, k.name))) old.push(k.name)
+  if (!remove) return json({ matched: old.length, removed: 0 })
+  if (old.length > OLD_LISTS_MAX) return json({ error: 'more than approved', matched: old.length, removed: 0 }, 409)
+  let removed = 0
+  for (const name of old) {
+    // Read again: the phone may have turned alerts on, or sent its list, since the count.
+    const d = await getJson(env.KV, name)
+    if (!isOldList(d)) continue
+    await env.KV.delete(name)
+    removed++
+    await env.KV.delete(`k:${await sha(d.key)}`)
+  }
+  return json({ matched: old.length, removed })
 }
 
 /** r071-relay-dead-tokens: the Feed job reports devices whose APNs token came back dead (410, or 400 BadDeviceToken or
@@ -694,6 +810,7 @@ export default {
       if (pathname === '/v1/webhooks/limrun' && m === 'POST') return await limrunWebhook(env, request)
       if (pathname === '/admin/limrun' && m === 'GET') return await adminLimrun(env, request)
       if (pathname === '/admin/devices' && m === 'GET') return await adminDevices(env, request)
+      if (pathname === '/admin/devices/old' && m === 'POST') return await adminOld(env, request)
       if (pathname === '/admin/devices/dead' && m === 'POST') return await adminDead(env, request)
       return bad('not found', 404)
     } catch (e) {

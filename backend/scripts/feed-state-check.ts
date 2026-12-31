@@ -17,7 +17,7 @@
 //
 // "Before" was exported by main as of the last Feed run, so a change merged to main since then shows up in the diff too.
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve, sep } from 'node:path'
 import { gunzipSync } from 'node:zlib'
@@ -74,6 +74,8 @@ if (backfill.length) {
 //    change registers (or a new registry entry) is in the export the guards below read.
 const offline = (async () => { throw new Error('feed-state-check is offline') }) as unknown as typeof fetch
 await seedGames({ db: openDb(db), igdb: null, fetchFn: offline, log: () => {} })
+// The weekly info shards are carried over as the live Feed carries them, so what an export does to them is checked too (bug-300).
+if (existsSync(join(work, 'before', 'v1', 'info'))) cpSync(join(work, 'before', 'v1', 'info'), join(work, 'after', 'v1', 'info'), { recursive: true })
 exportStatic(openDb(db), join(work, 'after'))
 const before = join(work, 'before'), after = join(work, 'after')
 

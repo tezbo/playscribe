@@ -106,7 +106,7 @@ struct CheckedLine: View {
         HStack(spacing: 8) {
             switch model.checkState {
             case .checked(let d):
-                Text(AppModel.checkedLabel(d)).accessibilityLabel(AppModel.checkedLabelSpoken(d))
+                DateText(AppModel.checkedLabel(d)).accessibilityLabel(AppModel.checkedLabelSpoken(d))
             case .failed(let offline):
                 Text(offline ? "Couldn’t check. Offline" : "Couldn’t check")
                 RetryButton()
@@ -208,7 +208,7 @@ struct CaughtUpCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text("You’re all caught up").font(PlayscribeFont.headline)
-            Text(lastUpdate.map { "Last update \($0.dayMonth)" } ?? "Nothing new in 90 days")
+            DateText(lastUpdate.map { "Last update \($0.dayMonth)" } ?? "Nothing new in 90 days")
                 .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

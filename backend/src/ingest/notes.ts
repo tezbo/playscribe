@@ -115,11 +115,16 @@ const stripLead = (text: string): string[] => {
   return [bare, bare.replace(/^[^:.!?]{1,40}:\s+(?=\S)/, ''), bare.replace(/^[^:.!?]{1,40}\s[-–—]\s+(?=\S)/, '')]
 }
 
+// bug-298: a line that opens with a plain fix word. Narrower than FIX_VERB, because it overrules the studio's own heading: no "Prevents …" (a
+// perk can prevent things), no "Addressed", no mixed label ("Bug fixes and balance adjustments"), no "Fixed-rate", "Fixed 60 fps" "Fixed camera" or "Fixed Assets: …".
+const PLAIN_FIX = /^(?:(?:bug\s?)?fix(?:e[ds])?|resolved|corrected)\b(?!\s*(?:and\b|&|\/|,|-\w|\d))(?!\s+(?:price|rate|camera|position|cost|amount|damage|time|point|seed|range increase|assets?\s*:)(?!\w))/i
+
 /** A section titled "Changes" or "Patch Notes" says nothing about its items, so an item whose own first words name the kind of change decides for itself. */
 export const itemCategoryOf = (text: string, section: NoteCategory): NoteCategory => {
   // mf-04: a volume, menu or camera change is never a change to how the game plays, whatever its verb or its heading.
   if ((section === 'balance' || section === 'other') && PRESENTATION.test(text) && /^[\s·•・*\-–—\d.)]*(?:adjusted|increased|decreased|reduced|reworked|tuned|lowered|raised|changed)\b/i.test(text) && !/\b(damage|health|cost|cooldown|drop rate|spawn|speed|range|recoil)\b/i.test(text)) return 'other'
-  if (section !== 'other') return section
+  // bug-298: "New content" over a list of "Fixed …" lines (Vampire Survivors 1.15) made 66 fixes count as new things.
+  if (section !== 'other') return PLAIN_FIX.test(stripLead(text)[0]!) ? 'fixed' : section
   // The line's own first words decide first ("Fixed: crash", "Increased Damage: 10 => 14"). Only when they name no kind do a bullet mark
   // or a short "Label:" before the verb get stripped ("· Dream Dives: Fixed …", "PS5: Fixed …", "Pebble Beach: Fix for …").
   const kind = (t: string): NoteCategory => {

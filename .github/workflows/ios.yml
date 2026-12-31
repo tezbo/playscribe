@@ -70,6 +70,10 @@ jobs:
         id: pre
         uses: ./.github/actions/prebuilt
         with: { token: '${{ github.token }}' }
+      - name: Keep iOS's wallpaper and health services off the tests' CPU
+        run: tools/ci/quiet_simulator.sh "${{ steps.sim.outputs.udid }}"
+        continue-on-error: true
+        timeout-minutes: 6
       - name: Build and test
         run: |
           status=0

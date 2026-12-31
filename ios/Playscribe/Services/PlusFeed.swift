@@ -57,11 +57,11 @@ enum PlusLogic {
         return fire
     }
 
-    /// "1 December" for "2026-12-01".
+    /// "1 December" for "2026-12-01", day first on every phone: a US one wrote "December 1" (bug-274).
     static func claimByText(_ m: PlusMonth, calendar: Calendar = .current) -> String {
         let p = m.until.split(separator: "-").compactMap { Int($0) }
         guard p.count == 3, let d = calendar.date(from: DateComponents(year: p[0], month: p[1], day: p[2])) else { return m.until }
-        return d.formatted(.dateTime.day().month(.wide))
+        return d.formatted(Date.FormatStyle(locale: Date.dayFirst, timeZone: calendar.timeZone).day().month(.wide))
     }
 }
 

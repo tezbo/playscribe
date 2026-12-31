@@ -367,7 +367,7 @@ struct ReleasePage: View {
             // was on it, the status still under the fold).
             HStack(alignment: .top, spacing: 8) {
                 dateRow {
-                    Text((r.isPS5Listed ? r.ps5Date : r.latestDate).shortDay)
+                    DateText((r.isPS5Listed ? r.ps5Date : r.latestDate).shortDay)
                     if let read = r.readTimeLabel(ps5Page: ps5Page) {
                         Text(read.text).accessibilityLabel(read.spoken)
                     }
@@ -383,7 +383,7 @@ struct ReleasePage: View {
             // number it copies (Iris, #731). Other poses carry Copy PS5 version in More.
             if duo.pose == .closed, status.version != nil, r.copyablePS5Version != nil {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(status.primary).font(PlayscribeFont.subheadline.weight(.semibold))
+                    DateText(status.primary).font(PlayscribeFont.subheadline.weight(.semibold))
                         .accessibilityIdentifier("ps5Status")
                     if let v = status.version {
                         Button { model.copyPS5Version(r) } label: {
@@ -411,7 +411,7 @@ struct ReleasePage: View {
                 .copyablePS5Version(r, model: model)
             } else {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(status.primary).font(PlayscribeFont.subheadline.weight(.semibold))
+                    DateText(status.primary).font(PlayscribeFont.subheadline.weight(.semibold))
                     if let v = status.version {
                         if status.versionIsSentence {
                             // A press-only number carries its hedge in the same line ("Version 01.019.000, not confirmed by the
@@ -432,7 +432,7 @@ struct ReleasePage: View {
             }
             // Honest-miss state 4: every update page says when it was checked, unless the no-notes text already gives the time.
             if r.isPS5Listed && !HonestMiss.hasNoNotes(r) {
-                Text(model.timeLine(r.gameID)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                DateText(model.timeLine(r.gameID)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .accessibilityLabel(model.timeLineSpoken(r.gameID))
                     .accessibilityIdentifier("checkedLine")
             }
@@ -506,11 +506,12 @@ struct NoNotesPage<Contents: View>: View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 6) {
                 // bug-156 item 1: at AX5 this line took three lines in title size and pushed the honest-miss line under the
-                // bottom edge of Closed's first screen. Capped at AX1, the release date stays first and the line under it shows.
-                Text(game.ps5AvailabilityLine).font(PlayscribeFont.title3)
-                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                // bottom edge of Closed's first screen. bug-271: capped alone (at AX1) it read smaller than the lines under it, so the
+                // whole block stops at AX3, as the name above it does, and the heading stays the larger.
+                DateText(game.ps5AvailabilityLine).font(PlayscribeFont.title3)
                 NoUpdatesLine(gameID: game.id)
             }
+            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
             contents()
             GameBasicsView(game: game)
         }
@@ -644,7 +645,7 @@ struct GameBasicsView: View {
         let videos = Self.trailers(game)
         VStack(alignment: .leading, spacing: 14) {
             if let move = fallback?.move?.line {
-                Text(move).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.action)
+                DateText(move).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.action)
             }
             if !genres.isEmpty {
                 // s-08: each genre is a link to the Library filtered to it (status chip on All). Bordered, not filled: only "New update"
@@ -1019,7 +1020,7 @@ struct TabletopUpdateState: View {
                 // bug-169: two plain lines for a game whose notes we can never read, in place of the "found yet" one.
                 Text(unreadable ? HonestMiss.pageUnreadable : HonestMiss.pageLine(r))
                 if unreadable { Text(HonestMiss.pageUnreadableDetail) }
-                Text(model.timeLine(gameID))
+                DateText(model.timeLine(gameID))
             }
             .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
             .accessibilityElement(children: .ignore)
@@ -1030,7 +1031,7 @@ struct TabletopUpdateState: View {
         } else if !model.ps5Releases(gameID).isEmpty {
             // Spec: the time line is on every update page. The stage is view only, so in Tabletop it leads the lower half; the list's
             // own line under its newest row is not drawn there (one time line per screen).
-            Text(model.timeLine(gameID)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+            DateText(model.timeLine(gameID)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityLabel(model.timeLineSpoken(gameID))
                 .accessibilityIdentifier("checkedLine")
@@ -1283,14 +1284,14 @@ struct ReleaseTimeline: View {
             }
             .padding(.bottom, 4)
             if ps5All.isEmpty, let g = model.game(gameID) {
-                Text(g.ps5AvailabilityLine).font(PlayscribeFont.subheadline)
+                DateText(g.ps5AvailabilityLine).font(PlayscribeFont.subheadline)
                 // Tabletop's lower half: the Page is the view-only stage above, so this list is where a reader looks for why there
                 // is nothing (untracked: "Playscribe isn’t tracking this game’s updates yet."; tracked: "No PS5 updates found yet." and Checked).
                 if pc.isEmpty, duo.pose == .tabletop { NoUpdatesLine(gameID: gameID, showsSource: false).padding(.top, 2) }
             }
             // Honest-miss state 2: the newest patch is PC only, said above the list, in secondary text (spec: all poses).
             if let line = HonestMiss.pcOnlyLine(model.releases(gameID)) {
-                Text(line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                DateText(line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.bottom, 8)
                     .accessibilityLabel(HonestMiss.pcOnlyLine(model.releases(gameID), spoken: true) ?? line)
@@ -1326,7 +1327,7 @@ struct ReleaseTimeline: View {
     }
 
     private var checkedLine: some View {
-        Text(model.timeLine(gameID)).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
+        DateText(model.timeLine(gameID)).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
             .accessibilityLabel(model.timeLineSpoken(gameID))
             .accessibilityIdentifier("checkedLine")
     }
@@ -1432,7 +1433,7 @@ struct TabletopGalleryList: View {
                     }
                 }
                 .accessibilityHidden(true)
-            Text(item.title).font(PlayscribeFont.headline).fixedSize(horizontal: false, vertical: true)
+            WordFitText(text: item.title, font: PlayscribeFont.headline)
             Spacer(minLength: 0)
             if selected { Image(systemName: "checkmark.circle.fill").foregroundStyle(PlayscribeRole.action).accessibilityHidden(true) }
         }
@@ -1668,7 +1669,7 @@ struct GameTitleWithStatus: View {
             }
             // s-09-play-status: only what the player told us; an unset game shows no line, as today.
             if let e = model.entry(gameID), e.status == .owned, e.playStatus != .unset {
-                Text(e.playStatusLine).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                DateText(e.playStatusLine).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .dynamicTypeSize(...DynamicTypeSize.accessibility3)   // as the title: at AX5 the line was nearly as tall as the name
                     .accessibilityIdentifier("playStatusLine")
             }

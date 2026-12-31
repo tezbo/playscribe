@@ -147,6 +147,15 @@ banner() {
 # that abandoned the whole scenario loop while the job still passed (tourgate-std, run 48852964388: Book only, line 699).
 appsize() { local l; l=$(grep -m1 -E 'App: .* [0-9]+x[0-9]+' <<<"$1")
   if [ -n "$l" ]; then sed -E 's/.* ([0-9]+)x([0-9]+).*/\1 \2/' <<<"$l"; else echo "${2:-400} ${3:-669}"; fi; }
+sl_tap() { # what label (what: part of the button's outline line, e.g. #librarySortMenu): scroll the page until the button sits whole on screen, then tap it. Swipes run down the margin: one that starts on a menu button opens it
+  local i ui h x y w hh; for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+    ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2); x=""; y=""
+    read -r x y w hh <<<"$(echo "$ui" | grep -F -- "$1" | head -1 | grep -o '(-\{0,1\}[0-9.]*,-\{0,1\}[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+    if [ -n "${y:-}" ] && python3 -c "import sys; sys.exit(0 if $y >= $SLTOP and $y+$hh <= $h-40 else 1)"; then
+      sim-use tap -x "$(python3 -c "print(int($x+$w/2))")" -y "$(python3 -c "print(int($y+$hh/2))")" --device "$UDID" >/dev/null 2>&1; sleep 2
+      echo "$s $2: tapped $1 at ($x,$y)"; return 0; fi
+    sim-use swipe --from "6,$((h*80/100))" --to "6,$((h*62/100))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1
+  done; echo "$s $2: $1 NOT FOUND"; FAILED="$FAILED $s:$2-$1"; }
 # Every scenario sets LOOP_OK=1 only after its case returns. A shell error inside a scenario abandons the rest of the loop; without
 # this the line after the loop saw no FAILED and exited 0, so a shoot that stopped early read as a pass.
 LOOP_OK=1
@@ -1661,6 +1670,58 @@ tilecap) # bug-134: Library tile captions in words (New update, Updated, Release
   launch -qaRoute sort/added; sleep 3; sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap tilecap "2-closed-added-L"
   launch -qaRoute sort/updated; fold 90 landscape-left; sleep 5; snap tilecap "3-book-L"
   launch -qaRoute sort/updated; fold 120 portrait; sleep 5; snap tilecap "4-tabletop-L" ;;
+sortlist) # bug-277: Library Sort and Genre opened in every pose at the largest text, and in Book at standard text (a menu there). Book and Tabletop show a list in the page; prints each choice's frame.
+  for ps in "book:90:landscape-left:$AX5" "tabletop:120:portrait:$AX5" "openl:180:landscape-left:$AX5" "openp:180:portrait:$AX5" "closed:0:portrait:$AX5" "closedl:0:landscape-left:$AX5" "bookstd:90:landscape-left:UICTContentSizeCategoryL"; do
+    IFS=: read -r pn ang ori sz <<<"$ps"; SLTOP=20; [ "$pn" = tabletop ] && SLTOP=490
+    for k in Sort Genre; do
+      launch -qaRoute sort/updated -UIPreferredContentSizeCategoryName $sz; [ "$pn" = closed ] || fold $ang $ori; sleep 4
+      sl_tap "#library${k}Menu" "$pn"; snap sortlist "$pn-$k"
+      sim-use ui --device "$UDID" 2>/dev/null | grep -E '#library(Sort|Genre)(Item|Menu)' | cut -c1-150
+    done
+  done ;;
+galleryground) # bug-288: Gallery's picture names on their ink ground in Closed, usual size and xxxLarge, light and dark, with Highland settlement chosen.
+  launch -qaRoute gamepage/dawnwalker/gallery -qaAppearance light -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 6
+  for q in 1 2 3 4 5; do sim-use swipe --from 6,540 --to 6,240 --duration 1.5 --device "$UDID" >/dev/null 2>&1; sleep 2
+    f=$(sim-use ui --device "$UDID" 2>/dev/null | grep -F "Stone houses" | head -1 | grep -o '([0-9]*,[0-9]* [0-9]*x[0-9]*)' | tail -1 | tr '(),x' '    '); set -- $f
+    if [ $# = 4 ] && [ $(($2+$4)) -lt 660 ]; then sim-use tap -x $(($1+$3/2)) -y $(($2+$4/2)) --device "$UDID" >/dev/null 2>&1; sleep 2; snap galleryground chosen; break; fi
+    [ $q = 5 ] && { echo "galleryground: Highland settlement NOT FOUND"; FAILED="$FAILED galleryground:chosen"; }; done
+  for v in "std:UICTContentSizeCategoryL" "xxxl:UICTContentSizeCategoryXXXL"; do IFS=: read -r n z <<<"$v"
+    for a in light dark; do launch -qaRoute gamepage/dawnwalker/gallery -qaAppearance $a -UIPreferredContentSizeCategoryName $z; sleep 5
+      for q in 1 2; do sim-use swipe --from 6,540 --to 6,240 --duration 1.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap galleryground "$n-$a-s$q"; done; done; done ;;
+leadnames) # bug-287, bug-288: the News tab's lead above the fold in Tabletop (whole headline, or picture and name alone), then Gallery's picture names, with a long name chosen at the largest text.
+  for v in "ax5:$AX5" "ax1:UICTContentSizeCategoryAccessibilityM" "std:UICTContentSizeCategoryL"; do IFS=: read -r n z <<<"$v"
+    launch -qaRoute news -qaAppearance light -UIPreferredContentSizeCategoryName $z; sleep 5; fold 90 portrait || { echo "leadnames news-$n: FOLD FAILED"; FAILED="$FAILED leadnames:news-$n"; continue; }; sleep 8; snap leadnames "news-$n"; done
+  launch -qaRoute gamepage/dawnwalker/gallery -qaAppearance light -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap leadnames gallery-closed-0
+  for q in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do sim-use swipe --from 6,560 --to 6,200 --duration 1.5 --device "$UDID" >/dev/null 2>&1; sleep 2
+    f=$(sim-use ui --device "$UDID" 2>/dev/null | grep -F "Stone houses" | head -1 | grep -o '([0-9]*,[0-9]* [0-9]*x[0-9]*)' | tail -1 | tr '(),x' '    '); set -- $f
+    if [ $# = 4 ] && [ $(($2+$4)) -lt 660 ]; then snap leadnames gallery-closed-before; sim-use tap -x $(($1+$3/2)) -y $(($2+$4-20)) --device "$UDID" >/dev/null 2>&1; sleep 2; snap leadnames gallery-closed-chosen; break; fi
+    [ $q = 14 ] && { echo "leadnames: Highland settlement NOT FOUND"; FAILED="$FAILED leadnames:chosen"; }; done
+  for v in "ax3:UICTContentSizeCategoryAccessibilityXL" "xxxl:UICTContentSizeCategoryXXXL" "std:UICTContentSizeCategoryL"; do IFS=: read -r n z <<<"$v"
+    launch -qaRoute gamepage/dawnwalker/gallery -qaAppearance light -UIPreferredContentSizeCategoryName $z; sleep 5
+    for q in 1 2; do sim-use swipe --from 6,540 --to 6,240 --duration 1.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap leadnames "gallery-closed-$n-s$q"; done; done
+  for v in closedl:0:landscape-left book:120:landscape-left openl:180:landscape-left openp:180:portrait; do IFS=: read -r n d o <<<"$v"
+    launch -qaRoute gamepage/dawnwalker/gallery -qaAppearance light -UIPreferredContentSizeCategoryName $AX5; sleep 5; fold "$d" "$o" || { echo "leadnames $n: FOLD FAILED"; FAILED="$FAILED leadnames:$n"; continue; }; sleep 6
+    snap leadnames "gallery-$n"; sim-use swipe --from 6,400 --to 6,180 --duration 1.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap leadnames "gallery-$n-s1"; done ;;
+sortgenre) # bug-282, bug-283: the Sort and Genre buttons with a genre chosen in all six poses at AX5, the Genre menu open where it is a system menu (its tick), and Book at usual size.
+  for ps in "closed:0:portrait:$AX5" "closedl:0:landscape-left:$AX5" "book:90:landscape-left:$AX5" "tabletop:120:portrait:$AX5" "openl:180:landscape-left:$AX5" "openp:180:portrait:$AX5" "bookstd:90:landscape-left:UICTContentSizeCategoryL"; do
+    IFS=: read -r pn ang ori sz <<<"$ps"; SLTOP=20; [ "$pn" = tabletop ] && SLTOP=490
+    launch -qaRoute "genre/Role-playing+(RPG)/updated" -UIPreferredContentSizeCategoryName $sz; [ "$pn" = closed ] || fold $ang $ori; sleep 4
+    # Brings the button on screen and opens it; the list in the page (Book, Tabletop) closes with a second tap, so its still has both buttons.
+    sl_tap "#libraryGenreMenu" "$pn"; snap sortgenre "$pn-open"
+    sim-use ui --device "$UDID" 2>/dev/null | grep -E '#library(Sort|Genre)(Item|Menu)|genres|Role-playing' | cut -c1-170
+    if [ "$pn" = book ] || [ "$pn" = tabletop ]; then sl_tap "#libraryGenreMenu" "$pn"; else sim-use tap -x 6 -y 200 --device "$UDID" >/dev/null 2>&1; sleep 2; fi
+    snap sortgenre "$pn-buttons"
+  done ;;
+genrepick) # bug-282: no genre chosen, open the Genre menu (tick on All genres), choose Adventure (in view at the top), open it again (tick on that), at AX5 in Closed.
+  SLTOP=20; launch -qaRoute sort/updated -UIPreferredContentSizeCategoryName $AX5; sleep 4
+  sl_tap "#libraryGenreMenu" first; snap genrepick "1-all"
+  sl_tap "Adventure, " pick; snap genrepick "2-chosen"
+  sl_tap "#libraryGenreMenu" again; snap genrepick "3-again"
+  sim-use ui --device "$UDID" 2>/dev/null | grep -E 'genres|games|1 game|libraryGenreMenu' | cut -c1-170 ;;
+sectionmenu) # bug-282: the game page's section menu open at AX5 in Closed: one tick, on the section in use, with What's new and then Companion in use.
+  SLTOP=20; launch -qaRoute gamepage/dawnwalker -UIPreferredContentSizeCategoryName $AX5; sl_tap "section picker" sections; snap sectionmenu "1-whatsnew"
+  sl_tap '"Companion"' pick; sleep 2; sl_tap "section picker" again; snap sectionmenu "2-companion"
+  sim-use ui --device "$UDID" 2>/dev/null | grep -E ' Button ' | cut -c1-150 ;;
 libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Closed, Book, Open landscape, Tabletop, Closed
   # AX5: the page is tall enough to scroll past the first cards and tiles (at standard size the fixture's page ends before any mark is above the top)
   launch -qaRoute plus-demo -UIPreferredContentSizeCategoryName $AX5

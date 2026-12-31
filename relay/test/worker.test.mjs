@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import worker, { MAX_CHECKS_PER_DAY, CHECK_COOLDOWN_SECONDS, FOLLOWS_TTL_SECONDS, MAX_NEW_PER_DAY, dispatchFeed, FEED_HOT_CRON, FEED_FULL_CRON, parseBlocklist, limrunLeakCheck, LIMRUN_LEAK_MS } from '../worker.js'
+import worker, { MAX_CHECKS_PER_DAY, CHECK_COOLDOWN_SECONDS, FOLLOWS_TTL_SECONDS, OLD_LISTS_BEFORE, MAX_NEW_PER_DAY, MAX_MISSED_DELETES_PER_DAY, dispatchFeed, FEED_HOT_CRON, FEED_FULL_CRON, parseBlocklist, limrunLeakCheck, LIMRUN_LEAK_MS } from '../worker.js'
 
 // A KV that counts writes, because the free plan allows 1,000 a day and a relaunch must not spend any.
 const fakeKv = () => {
@@ -62,6 +62,135 @@ test('register: rejects a bad token, environment, quiet hours and follows', asyn
   assert.equal((await call(env, 'POST', '/v1/devices', { apnsToken: token('a'), quietHours: { from: 60, until: 120, timeZone: 'Not/AZone' } })).status, 400)
   assert.equal((await call(env, 'POST', '/v1/devices', { apnsToken: token('a'), follows: [{ gameId: 'x', notify: 'loud' }] })).status, 400)
   assert.equal((await call(env, 'POST', '/v1/devices', { apnsToken: token('a'), follows: 'x' })).status, 400)
+})
+
+// bug-281: the phone makes its own key, so a lost reply never leaves a record it can't delete.
+const phoneKeys = ['A', 'B', 'C'].map((c) => c.repeat(42) + '-')
+const records = (env, prefix) => [...env.KV.raw.keys()].filter((k) => k.startsWith(prefix))
+const listed = async (env) => (await (await call(env, 'GET', '/admin/devices', undefined, ADMIN)).json()).devices
+
+for (const [path, body] of [['/v1/follows', { follows: [{ gameId: 'x' }] }], ['/v1/devices', { apnsToken: token('a'), environment: 'production', follows: [{ gameId: 'x', notify: 'major' }] }]]) {
+  test(`bug-281 ${path}: a retry after a lost reply is the same record, one daily slot, and the phone's key deletes all of it`, async () => {
+    const { env } = setup()
+    const first = await call(env, 'POST', path, body, phoneKeys[0])
+    assert.equal(first.status, 201)
+    assert.equal((await first.json()).deviceKey, phoneKeys[0])
+    const writes = env.KV.writes
+    const again = await call(env, 'POST', path, body, phoneKeys[0])
+    assert.equal(again.status, 200)
+    assert.equal((await again.json()).deviceKey, phoneKeys[0])
+    assert.equal(env.KV.writes, writes, 'an unchanged retry writes nothing')
+    assert.equal(records(env, 'd:').length, 1)
+    assert.equal((await call(env, 'DELETE', '/v1/devices/me', undefined, phoneKeys[0])).status, 204)
+    for (const p of ['d:', 'k:', 't:', 'tm:']) assert.deepEqual(records(env, p), [])
+  })
+  test(`bug-281 ${path}: while KV still misses the first write, a retry makes no second record and a delete still removes it`, async () => {
+    const { env } = setup()
+    await call(env, 'POST', path, body, phoneKeys[0])
+    const get = env.KV.get
+    env.KV.get = async (k) => (/^[dkt]:/.test(k) ? null : get(k))
+    await call(env, 'POST', path, body, phoneKeys[0])
+    assert.equal(records(env, 'd:').length, 1)
+    assert.equal((await call(env, 'DELETE', '/v1/devices/me', undefined, phoneKeys[0])).status, 204)
+    assert.deepEqual([...records(env, 'd:'), ...records(env, 'k:')], [])
+  })
+  test(`bug-281 ${path}: no key, or one of another shape, still gets a key from the relay`, async () => {
+    for (const given of [undefined, 'short', phoneKeys[0] + 'A', phoneKeys[0].slice(0, 42) + '=']) {
+      const { env } = setup()
+      const { deviceKey } = await (await call(env, 'POST', path, body, given)).json()
+      assert.match(deviceKey, /^[A-Za-z0-9_-]{43}$/)
+      assert.notEqual(deviceKey, given)
+      assert.equal((await call(env, 'DELETE', '/v1/devices/me', undefined, deviceKey)).status, 204)
+      assert.equal(records(env, 'd:').length, 0)
+    }
+  })
+}
+
+test('bug-281: the two routes meet on one record', async () => {
+  const { env } = setup()
+  await call(env, 'POST', '/v1/follows', { follows: [{ gameId: 'x' }] }, phoneKeys[0])
+  const on = await call(env, 'POST', '/v1/devices', { apnsToken: token('a'), environment: 'production', locale: 'en-AU', follows: [{ gameId: 'x', notify: 'major' }] }, phoneKeys[0])
+  assert.equal(on.status, 200)
+  let [d, ...rest] = await listed(env)
+  assert.equal(rest.length, 0)
+  assert.deepEqual([d.token, d.hourly, d.locale, d.follows], [token('a'), true, 'en-AU', [{ gameId: 'x', notify: 'major' }]])
+  for (const k of [...records(env, 'd:'), ...records(env, 'k:')]) assert.equal(env.KV.ttl.get(k), null, 'with alerts on, nothing expires')
+
+  await call(env, 'PATCH', '/v1/devices/me', { hourly: false }, phoneKeys[0])
+  assert.equal((await call(env, 'POST', '/v1/follows', { follows: [{ gameId: 'other' }] }, phoneKeys[0])).status, 200)
+  ;[d, ...rest] = await listed(env)
+  assert.equal(rest.length, 0)
+  assert.deepEqual([d.token, d.hourly, d.follows], [token('a'), true, [{ gameId: 'x', notify: 'major' }]], 'only the hourly flag changes')
+})
+
+test('bug-281: a phone that lost its key registers the same token under a new one: one record, the old key is dead, the new one deletes it', async () => {
+  const { env } = setup()
+  const old = await (await call(env, 'POST', '/v1/devices', { apnsToken: token('a'), environment: 'production', team: true, quietHours: { from: 60, until: 120, timeZone: 'Australia/Sydney' }, follows: [{ gameId: 'x' }] })).json()
+  await call(env, 'POST', '/v1/devices', { apnsToken: token('a'), environment: 'production' }, phoneKeys[1])
+  const all = await listed(env)
+  assert.equal(all.length, 1)
+  assert.deepEqual([all[0].team, all[0].quiet.from, all[0].follows[0].gameId], [true, 60, 'x'])
+  assert.equal((await call(env, 'GET', '/v1/devices/me/follows', undefined, old.deviceKey)).status, 401)
+  assert.equal((await call(env, 'DELETE', '/v1/devices/me', undefined, phoneKeys[1])).status, 204)
+  for (const p of ['d:', 'k:', 't:', 'tm:']) assert.deepEqual(records(env, p), [])
+})
+
+test('bug-281: a new token on the phone\'s own record replaces the old one', async () => {
+  const { env } = setup()
+  await call(env, 'POST', '/v1/devices', { apnsToken: token('a'), follows: [{ gameId: 'x' }] }, phoneKeys[0])
+  await call(env, 'POST', '/v1/devices', { apnsToken: token('b') }, phoneKeys[0])
+  assert.deepEqual((await listed(env)).map((d) => d.token), [token('b')])
+  assert.deepEqual(records(env, 't:'), [`t:${token('b')}`])
+})
+
+test('bug-281: a blocked record stays blocked under a new key, and made-up deletes are limited per address', async () => {
+  const { env } = setup()
+  const { deviceId } = await (await call(env, 'POST', '/v1/devices', { apnsToken: token('a') }, phoneKeys[0])).json()
+  env.BLOCKLIST = deviceId
+  for (const key of phoneKeys.slice(0, 2)) assert.equal((await call(env, 'POST', '/v1/devices', { apnsToken: token('a') }, key)).status, 403)
+  assert.equal((await call(env, 'POST', '/v1/follows', { follows: [{ gameId: 'x' }] }, phoneKeys[0])).status, 403)
+  env.REGISTER_LIMIT = { limit: async () => ({ success: false }) }
+  const writes = env.KV.writes
+  assert.equal((await call(env, 'DELETE', '/v1/devices/me', undefined, phoneKeys[2])).status, 429)
+  assert.equal(env.KV.writes, writes)
+  assert.equal((await call(env, 'DELETE', '/v1/devices/me', undefined, phoneKeys[0])).status, 204, 'a real record is never held up')
+})
+
+test('bug-281: a late delete with the key a record moved away from leaves the live record alone', async () => {
+  const { env } = setup()
+  for (const key of [phoneKeys[0], phoneKeys[1]]) await call(env, 'POST', '/v1/devices', { apnsToken: token('a'), follows: [{ gameId: 'x' }] }, key)
+  assert.equal((await call(env, 'DELETE', '/v1/devices/me', undefined, phoneKeys[0])).status, 204)
+  assert.deepEqual((await listed(env)).map((d) => d.token), [token('a')])
+  assert.equal((await call(env, 'GET', '/v1/devices/me/follows', undefined, phoneKeys[1])).status, 200)
+})
+
+test('bug-281: made-up deletes stop at a daily cap, and a real record is still deleted after it', async () => {
+  const { env } = setup()
+  await call(env, 'POST', '/v1/follows', { follows: [{ gameId: 'x' }] }, phoneKeys[0])
+  const madeUp = (i) => String(i).padStart(43, 'z')
+  for (let i = 0; i < MAX_MISSED_DELETES_PER_DAY; i++) assert.equal((await call(env, 'DELETE', '/v1/devices/me', undefined, madeUp(i))).status, 204)
+  const writes = env.KV.writes
+  assert.equal((await call(env, 'DELETE', '/v1/devices/me', undefined, madeUp(999))).status, 429)
+  assert.equal(env.KV.writes, writes, 'past the cap nothing is spent')
+  assert.equal((await call(env, 'DELETE', '/v1/devices/me', undefined, phoneKeys[0])).status, 204)
+  assert.equal(records(env, 'd:').length, 0)
+})
+
+test('bug-281: one token under a new key each time passes the new-device limits; its own key never does', async () => {
+  const { env } = setup()
+  const body = { apnsToken: token('a'), follows: [{ gameId: 'x' }] }
+  await call(env, 'POST', '/v1/devices', body, phoneKeys[0])
+  env.REGISTER_LIMIT = { limit: async () => ({ success: false }) }
+  let writes = env.KV.writes
+  assert.equal((await call(env, 'POST', '/v1/devices', body, phoneKeys[1])).status, 429)
+  assert.equal(env.KV.writes, writes)
+  assert.equal((await call(env, 'POST', '/v1/devices', body, phoneKeys[0])).status, 200)
+  delete env.REGISTER_LIMIT
+  await env.KV.put(`n:${new Date().toISOString().slice(0, 10)}`, String(MAX_NEW_PER_DAY))
+  writes = env.KV.writes
+  assert.equal((await call(env, 'POST', '/v1/devices', body, phoneKeys[1])).status, 429)
+  assert.equal(env.KV.writes, writes)
+  assert.deepEqual((await listed(env)).map((d) => d.token), [token('a')], 'the record stays under its key')
 })
 
 test('patch: quiet hours set and cleared, needs the device key', async () => {
@@ -710,4 +839,113 @@ test('source check: a blocked address gets 403 like every /v1 route', async () =
   env.BLOCKLIST = '6.6.6.6'
   assert.equal((await check(env, { igdbId: 5 }, '6.6.6.6')).status, 403)
   assert.equal(calls.length, 0)
+})
+
+test('a record that expires within two minutes is left to go: KV refuses to write one that close', async () => {
+  const { env } = setup()
+  const soon = Math.floor(Date.now() / 1000) + 30
+  await env.KV.put('d:x', JSON.stringify({ id: 'x', key: 'kx', token: null, environment: 'production', follows: [], hourly: true, created: new Date().toISOString(), updated: new Date().toISOString() }))
+  const list = env.KV.list
+  env.KV.list = async (o) => { const p = await list(o); return { ...p, keys: p.keys.map((k) => ({ ...k, expiration: soon })) } }
+  env.KV.put = async () => { throw new Error('Invalid expiration') }
+  assert.equal((await call(env, 'GET', '/admin/devices', undefined, ADMIN)).status, 200)
+})
+
+test('a refused write while tidying never stops the list', async () => {
+  const { env } = setup()
+  const written = new Date().toISOString()
+  for (const id of ['a', 'b']) await env.KV.put(`d:${id}`, JSON.stringify({ id, key: `k${id}`, token: null, environment: 'production', follows: [{ gameId: id }], hourly: true, created: written, updated: written }))
+  const put = env.KV.put
+  env.KV.put = async () => { throw new Error('daily limit') }
+  const r = await call(env, 'GET', '/admin/devices', undefined, ADMIN)
+  assert.equal(r.status, 200)
+  assert.deepEqual((await r.json()).devices.map((d) => d.id), ['a', 'b'])
+  env.KV.put = put
+  const next = (await (await call(env, 'GET', '/admin/devices', undefined, ADMIN)).json()).devices
+  assert.ok(next.every((d) => d.environment === null), 'the next read cleans them')
+})
+
+// bug-279: the one-time clear-out Terry approved: at most five, hourly checks on, alerts off, last written before the date.
+const oldLists = async (env, body, key = ADMIN) => {
+  const r = await call(env, 'POST', '/admin/devices/old', body, key)
+  return [r.status, await r.json()]
+}
+const cutoff = Date.parse(OLD_LISTS_BEFORE)
+const follow = async (env, id) => (await (await call(env, 'POST', '/v1/follows', { follows: [{ gameId: id }] })).json()).deviceKey
+
+test('bug-279: counts at any time, deletes nothing before the date, needs the admin token, and never acts on a plain read', async (t) => {
+  const { env } = setup()
+  t.mock.timers.enable({ apis: ['Date'], now: cutoff - 1 })
+  for (let i = 0; i < 3; i++) await follow(env, `g${i}`)
+  assert.equal((await oldLists(env, { delete: true }, 'wrong'))[0], 401)
+  const writes = env.KV.writes
+  assert.deepEqual(await oldLists(env, {}), [200, { matched: 3, removed: 0 }])
+  assert.equal((await oldLists(env, { delete: true }))[0], 409)
+  t.mock.timers.setTime(cutoff + 1)
+  for (const body of [{}, { delete: 'true' }, { delete: 1 }]) assert.deepEqual(await oldLists(env, body), [200, { matched: 3, removed: 0 }])
+  assert.equal((await listed(env)).length, 3, 'the Feed job reading the list deletes nothing')
+  assert.equal(env.KV.writes, writes)
+})
+
+test('bug-279: deletes exactly the approved kind, with its key entry', async (t) => {
+  const { env } = setup()
+  t.mock.timers.enable({ apis: ['Date'], now: cutoff - 86400_000 })
+  const gone = [await follow(env, 'old-1'), await follow(env, 'old-2')]
+  const weekly = await follow(env, 'weekly')
+  const off = await follow(env, 'hourly-off')
+  await call(env, 'PATCH', '/v1/devices/me', { hourly: false }, off)
+  const push = async (c, id) => {
+    const { deviceKey } = await (await call(env, 'POST', '/v1/devices', { apnsToken: token(c), environment: 'production', follows: [{ gameId: id }] })).json()
+    await call(env, 'PATCH', '/v1/devices/me', { hourly: true }, deviceKey)
+    return deviceKey
+  }
+  await push('a', 'alerts-on')
+  const later = await push('b', 'alerts-off-later')
+
+  t.mock.timers.setTime(cutoff + 7 * 86400_000)
+  await call(env, 'PUT', '/v1/devices/me/follows', { follows: [{ gameId: 'weekly' }] }, weekly)
+  await call(env, 'PATCH', '/v1/devices/me', { apnsToken: null }, later)
+  await follow(env, 'new')
+  assert.deepEqual(await oldLists(env, { delete: true }), [200, { matched: 2, removed: 2 }])
+  assert.deepEqual((await listed(env)).map((d) => d.follows[0].gameId).sort(), ['alerts-off-later', 'alerts-on', 'hourly-off', 'new', 'weekly'])
+  assert.equal(records(env, 'k:').length, 5)
+  for (const key of gone) assert.equal((await call(env, 'PUT', '/v1/devices/me/follows', { follows: [] }, key)).status, 401, 'the app makes a new record on this')
+  assert.deepEqual(await oldLists(env, { delete: true }), [200, { matched: 0, removed: 0 }])
+})
+
+test('bug-279: five go, six stop it, and so does a list too long to see in one request', async (t) => {
+  const { env } = setup()
+  t.mock.timers.enable({ apis: ['Date'], now: cutoff - 86400_000 })
+  for (let i = 0; i < 6; i++) await follow(env, `g${i}`)
+  t.mock.timers.setTime(cutoff)
+  const writes = env.KV.writes
+  assert.deepEqual(await oldLists(env, { delete: true }), [409, { error: 'more than approved', matched: 6, removed: 0 }])
+  assert.equal(env.KV.writes, writes)
+  await env.KV.delete(records(env, 'd:')[0])
+  for (let i = 0; i < 25; i++) await follow(env, `new-${i}`)
+  let ops = 0
+  for (const name of ['get', 'put', 'delete', 'list']) {
+    const real = env.KV[name]
+    env.KV[name] = (...a) => { ops++; return real(...a) }
+  }
+  assert.deepEqual(await oldLists(env, { delete: true }), [200, { matched: 5, removed: 5 }])
+  assert.ok(ops <= 50, `${ops} operations`)
+  for (let i = 0; i < 6; i++) await follow(env, `more-${i}`)
+  assert.equal((await oldLists(env, {}))[0], 409)
+})
+
+test('bug-279: a record that gains alerts between the count and its delete is left alone', async (t) => {
+  const { env } = setup()
+  t.mock.timers.enable({ apis: ['Date'], now: cutoff - 86400_000 })
+  await follow(env, 'x')
+  t.mock.timers.setTime(cutoff)
+  const [name] = records(env, 'd:')
+  const get = env.KV.get
+  let reads = 0
+  env.KV.get = async (k) => {
+    const v = await get(k)
+    return k === name && ++reads === 2 ? JSON.stringify({ ...JSON.parse(v), token: token('a') }) : v
+  }
+  assert.deepEqual(await oldLists(env, { delete: true }), [200, { matched: 1, removed: 0 }])
+  assert.equal(records(env, 'd:').length, 1)
 })

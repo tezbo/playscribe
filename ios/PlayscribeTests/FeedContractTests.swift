@@ -244,6 +244,8 @@ struct UpcomingMoveTests {
         #expect(M(kind: "delayed").line == "Delayed")
         #expect(M(kind: "delayed", previousDate: "2027-03-31", previousPrecision: "month").line == "Delayed from March 2027")
         #expect(M(kind: "delayed", previousDate: "2026-12-31", previousPrecision: "quarter").line == "Delayed from Q4 2026")
+        // Day first on a US phone too, as the CI simulator is (bug-274).
+        #expect(M(kind: "delayed", previousDate: "2027-01-04", previousPrecision: "day").line == "Delayed from 4 January")
         #expect(M(kind: "other").line == nil)
     }
 }

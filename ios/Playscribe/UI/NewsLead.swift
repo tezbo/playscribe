@@ -172,9 +172,9 @@ struct NewsLeadCard: View {
             if !compact {
                 VStack(alignment: .leading, spacing: 6) {
                     // The lead is the one story we promise in full (Iris 25 Dec): no line limit, it wraps whole with date and tag below.
-                    Text(item.title).font(PlayscribeFont.title3.weight(.semibold))
+                    // A word wider than the card steps the headline down until it fits, never split (bug-285: "Dawnwalke" / "r’s").
+                    WordFitText(text: item.title, font: PlayscribeFont.title3.weight(.semibold))
                         .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
                     ViewThatFits(in: .horizontal) {
                         HStack(spacing: 8) { meta }
                         VStack(alignment: .leading, spacing: 4) { meta }
@@ -185,6 +185,9 @@ struct NewsLeadCard: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        // As the hero's caption: the card's text stops at AX3, name, headline, date and tag together, so the headline stays the largest
+        // (bug-285, Iris). VoiceOver is unchanged.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
         .background(PlayscribeRole.chipFill.opacity(0.5))
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .contentShape(Rectangle())
@@ -205,7 +208,7 @@ struct NewsLeadCard: View {
     }
 
     @ViewBuilder private var meta: some View {
-        if let d = item.date { Text(d.shortDay) }
+        if let d = item.date { DateText(d.shortDay) }
         Tag(text: item.tagText)
     }
 }

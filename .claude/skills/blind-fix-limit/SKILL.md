@@ -21,6 +21,8 @@ One guess is allowed. After that, measure.
 - 12 Nov assessment, pattern 2: four Mac runs went into one reachability test. Each run's own diagnosis was something one diagnostic run would have shown at once.
 - #839 (6 Dec): Book stills kept landing in Safari. Two runs tuned a settle time blind. The third run added `browser` log lines, which showed the simulator holding Tabletop for 27 s mid-fold. The app was right, and the fix went into the harness.
 
+- bug-257 (28 Dec): after a fold into Tabletop the layout stayed squeezed. Three guesses (#1140, #1141 and one more) cost about four hours. One line that printed the window's safe area, its keyboard layout guide, the presented screens and the window list named the cause in one run: a stale keyboard guide with no keyboard. For any layout fault after a fold, a sheet or the keyboard, print those four first.
+
 ## Not this
 - Re-running a job once to rule out a runner hiccup is fine, but a re-run is not a fix and doesn't count as the guess.
 - Never skip, loosen or quarantine a test to stop the loop.

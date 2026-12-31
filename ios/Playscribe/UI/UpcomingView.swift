@@ -261,10 +261,10 @@ struct UpcomingView: View {
                 TileCover(game: g).aspectRatio(3 / 4, contentMode: .fit).frame(width: duo.pose == .closed ? 72 : 84)
                 VStack(alignment: .leading, spacing: 6) {
                     WholeWordText(text: g.name.gluingTrailingNumeral, font: PlayscribeFont.subheadline.weight(.semibold), lines: 4)
-                    Text(date).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary).fixedSize(horizontal: false, vertical: true)
+                    DateText(date).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary).fixedSize(horizontal: false, vertical: true)
                     if let move {
                         // Status on its own row, 24 pt clear of the rail; the name and date keep the full column.
-                        Text(move).font(PlayscribeFont.caption.weight(.semibold)).foregroundStyle(PlayscribeRole.action).fixedSize(horizontal: false, vertical: true)
+                        DateText(move).font(PlayscribeFont.caption.weight(.semibold)).foregroundStyle(PlayscribeRole.action).fixedSize(horizontal: false, vertical: true)
                             .padding(.trailing, 24)
                     }
                 }

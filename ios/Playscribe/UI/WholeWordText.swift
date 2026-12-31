@@ -13,6 +13,7 @@ struct WholeWordText: View {
     var lines: Int
     var color: Color?
     @State private var lineHeight: CGFloat = 0
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     nonisolated static func words(of text: String) -> [String] { text.split(separator: " ", omittingEmptySubsequences: true).map(String.init) }
 
@@ -61,9 +62,15 @@ struct WholeWordText: View {
         // the element below is the union of its children, so parked children made the title 100,250 pt wide from x = -99,980
         // (frames_main.txt line 180, releaseTitle); collapsed in place, the element is the shown words.
         PickVariant(text: text, variantCount: all.count, cap: cap) {
-            ForEach(Array(all.enumerated()), id: \.offset) { _, v in
-                Text(v).font(font).foregroundStyle(color ?? .primary).fixedSize(horizontal: false, vertical: true)
-                    .frame(minWidth: 0, minHeight: 0, alignment: .topLeading).clipped()
+            ForEach(Array(all.enumerated()), id: \.offset) { i, v in
+                Group {
+                    // The last variant is the one left when even the first word is wider than the column: at accessibility sizes it
+                    // steps down until that word fits, instead of splitting it (bug-285).
+                    if i == all.count - 1 && typeSize.isAccessibilitySize { WordFitText(text: v, font: font) }
+                    else { Text(v).font(font).fixedSize(horizontal: false, vertical: true) }
+                }
+                .foregroundStyle(color ?? .primary)
+                .frame(minWidth: 0, minHeight: 0, alignment: .topLeading).clipped()
             }
             ForEach(Array(words.enumerated()), id: \.offset) { _, w in
                 Text(w).font(font).fixedSize()

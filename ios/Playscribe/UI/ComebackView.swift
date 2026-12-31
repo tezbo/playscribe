@@ -148,7 +148,7 @@ struct ComebackView: View {
     /// half, wrapping whole (Iris, R-7, G-4).
     private var countAndReason: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(content.summary.countLine(lead: content.lead))
+            DateText(content.summary.countLine(lead: content.lead))
                 .font(PlayscribeFont.headline)
                 .foregroundStyle(PlayscribeRole.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -161,7 +161,7 @@ struct ComebackView: View {
             reasonOnly
             // Iris: the last line of the header block, after the reason and any unsorted-notes caveat, before the first group.
             if let left = content.summary.leftOutLine {
-                Text(left).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                DateText(left).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("comebackLeftOut")
             }
@@ -197,12 +197,12 @@ struct ComebackView: View {
 
     @ViewBuilder private var reasonOnly: some View {
         if let line = reasonText {
-            Text(line).font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary)
+            DateText(line).font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
 
-    /// A bug break whose updates list no fixes says so (Iris): New leads, and the reason line stays honest.
+    /// What we heard, and what the notes can support: never "no fixes" or "no balance changes" (bug-296).
     private var reasonText: String? { content.summary.reasonLine(content.reasonLine, lead: content.lead) }
 
     // MARK: 1a. New content (mf-01)
@@ -218,7 +218,7 @@ struct ComebackView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(r.name.gluingTrailingNumeral).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
                             .fixedSize(horizontal: false, vertical: true)
-                        Text(r.line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                        DateText(r.line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     }
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(r.spoken)
@@ -231,7 +231,7 @@ struct ComebackView: View {
     // MARK: 1b. What it brings (bug-173)
 
     /// Each update in range, newest first, up to three: its headline and up to three key changes, whatever the break reason. The
-    /// reason line ("This update lists no fixes") follows, so it never stands alone.
+    /// reason line ("This update lists 9 changes.") follows, so it never stands alone.
     @ViewBuilder private var brings: some View {
         let items = content.summary.brings(lead: content.lead)
         if !items.isEmpty {
@@ -239,11 +239,10 @@ struct ComebackView: View {
                 SectionHeader(title: Self.bringsHeading(items.count))
                 ForEach(items, id: \.releaseID) { b in
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(b.caption).font(PlayscribeFont.caption.weight(.semibold)).foregroundStyle(PlayscribeRole.textSecondary)
+                        DateText(b.caption).font(PlayscribeFont.caption.weight(.semibold)).foregroundStyle(PlayscribeRole.textSecondary)
                         if let n = b.note { Text(n).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary) }
                         if let h = b.headline {
-                            Text(h).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
-                                .fixedSize(horizontal: false, vertical: true)
+                            WordFitText(text: h, font: PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
                         }
                         ForEach(b.changes, id: \.self) { c in
                             HStack(alignment: .firstTextBaseline, spacing: 8) {
@@ -288,7 +287,7 @@ struct ComebackView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(l.text).font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text(l.caption).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
+                    DateText(l.caption).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
                 }
                 .accessibilityElement(children: .combine)
             }

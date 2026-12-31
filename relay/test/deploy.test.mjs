@@ -2,7 +2,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { chmodSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { generateKeyPairSync, privateDecrypt } from 'node:crypto'
+import { chmodSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -75,4 +76,32 @@ test('bug-267: the public log says whether alert details are left behind, never 
   assert.equal(some.status, 0, some.stderr)
   assert.match(some.stdout, /before: some\n[^]*after: some\n/)
   assert.doesNotMatch(some.stdout, /(before|after): \d/)
+})
+
+test('bug-279 clear-old.sh: counts unless told to delete, and the public log holds the answer only sealed', () => {
+  const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048, publicKeyEncoding: { type: 'spki', format: 'pem' }, privateKeyEncoding: { type: 'pkcs8', format: 'pem' } })
+  const run = (mode, code, answer, key = publicKey) => {
+    const dir = mkdtempSync(join(tmpdir(), 'relay-old-'))
+    writeFileSync(join(dir, 'answer'), answer)
+    writeFileSync(join(dir, 'curl'), `#!/usr/bin/env bash\nprintf '%s ' "$@" > "${dir}/args"\nwhile [ $# -gt 0 ]; do [ "$1" = -o ] && cp "${dir}/answer" "$2"; shift; done\nprintf ${code}\n`)
+    chmodSync(join(dir, 'curl'), 0o755)
+    const r = spawnSync('bash', [join(dirname(script), 'clear-old.sh')], { encoding: 'utf8', env: { PATH: `${dir}:${process.env.PATH}`, CLOUDFLARE_API_TOKEN: 'test', COUNT_KEY: key, ...(mode ? { MODE: mode } : {}) } })
+    const args = existsSync(join(dir, 'args')) ? readFileSync(join(dir, 'args'), 'utf8') : ''
+    const sealed = /^sealed: (.+)$/m.exec(r.stdout)?.[1]
+    return { ...r, args, open: sealed && privateDecrypt({ key: privateKey, oaepHash: 'sha1' }, Buffer.from(sealed, 'base64')).toString() }
+  }
+  const count = run(undefined, 200, '{"matched":3,"removed":0}')
+  assert.equal(count.status, 0, count.stderr)
+  assert.match(count.args, /-d \{\} .*\/admin\/devices\/old/)
+  assert.equal(count.open, '{"matched":3,"removed":0}')
+  assert.doesNotMatch(count.stdout + count.stderr, /matched/)
+  assert.match(run('delete', 200, '{}').args, /-d \{"delete":true\} /)
+  const refused = run('delete', 409, '{"matched":6}')
+  assert.notEqual(refused.status, 0)
+  assert.equal(refused.open, '{"matched":6}')
+  for (const [mode, key] of [['all', publicKey], ['delete', 'not a key']]) {
+    const r = run(mode, 200, '{}', key)
+    assert.notEqual(r.status, 0)
+    assert.equal(r.args, '', 'the relay is never called')
+  }
 })

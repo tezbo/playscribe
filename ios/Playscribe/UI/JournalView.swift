@@ -26,7 +26,7 @@ struct JournalView: View {
             if mine.isEmpty, let game = model.game(gameID) {
                 // GR-1: never an empty game. When it's out, and that we're watching for notes.
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(game.ps5AvailabilityLine).font(PlayscribeFont.headline)
+                    DateText(game.ps5AvailabilityLine).font(PlayscribeFont.headline)
                     NoUpdatesLine(gameID: gameID)
                 }
                 .padding(.vertical, 8)
@@ -90,7 +90,7 @@ struct ReleaseEntry: View {
                     // At accessibility sizes the facts stack, each on its own full-width line, so the date never wraps by letter.
                     let facts = Group {
                         Text(r.kind.label)
-                        Text(r.isPS5Listed ? r.ps5Date.shortDay : r.latestDate.shortDay)
+                        DateText(r.isPS5Listed ? r.ps5Date.shortDay : r.latestDate.shortDay)
                         // R-2 / V-2: the PS5 version exactly as the console shows it; never a PC number.
                         if let v = r.ps5Version { Text(v.keepingVersionsTogether).monospacedDigit() }
                     }
@@ -149,7 +149,7 @@ struct ReleaseTag: View {
     @ViewBuilder private var state: some View {
         switch release.ps5State {
         case .onPS5: if release.simulated == true { Tag(text: "Simulated", tint: .simulated) }
-        case .announced: Tag(text: "Announced", tint: .ember)
+        case .announced: Tag(text: "Announced", tint: PlayscribeRole.tagText)
         case .reported: EmptyView()   // a PS4 patch's PS5 line says "PS4 update, plays on PS5" (the PS4 tag stays with the title)
         case .notPlanned: Tag(text: "Not planned for PS5", tint: PlayscribeRole.textSecondary)
         case .pending: EmptyView()
@@ -230,7 +230,7 @@ struct ReleaseBody: View {
                 else { Text(h).font(PlayscribeFont.title3) }
             }   // No headline in the feed: no subtitle, never a filler (bug-078)
             if let note = dayOneNote {
-                Text(note).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeColor.accent)
+                Text(note).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.newText)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("dayOneNote")
             }
@@ -299,7 +299,7 @@ struct ReleaseBody: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(unreadable ? HonestMiss.pageUnreadable : HonestMiss.pageLine(r))
                     if unreadable { Text(HonestMiss.pageUnreadableDetail) }
-                    Text(model.timeLine(r.gameID))
+                    DateText(model.timeLine(r.gameID))
                 }
                 .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                 .accessibilityElement(children: .ignore)
@@ -464,7 +464,7 @@ struct VideoFact: View {
                     .clipShape(RoundedRectangle(cornerRadius: 8))
                     VStack(alignment: .leading, spacing: 2) {
                         Text(v.label).font(PlayscribeFont.subheadline.weight(.semibold))
-                        Text([v.duration, v.posted.isoDay.map { "Posted \($0.shortDay)" }].compactMap { $0 }.joined(separator: ", "))
+                        DateText([v.duration, v.posted.isoDay.map { "Posted \($0.shortDay)" }].compactMap { $0 }.joined(separator: ", "))
                             .font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
                     }
                 }

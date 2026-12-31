@@ -77,11 +77,12 @@ struct LibrarySortsTests {
         #expect(AppModel.sortLineForWrapping("12 Oct") == "12 Oct")
     }
 
-    @Test("bug-096: Tabletop opens the sort choices as a list in the page at every size; every other pose keeps the menu")
-    func inlineListOnlyInTabletop() {
+    @Test("bug-096, bug-277: Tabletop opens the sort choices as a list in the page at every size, Book at accessibility sizes; elsewhere the menu stays")
+    func whereTheListOpensInThePage() {
         for size in [DynamicTypeSize.large, .xxxLarge, .accessibility1, .accessibility5] {
             #expect(LibraryListControls.opensInline(pose: .tabletop, size: size), "\(size)")
-            for pose in [Pose.closed, .flat, .book] {
+            #expect(LibraryListControls.opensInline(pose: .book, size: size) == size.isAccessibilitySize, "book \(size)")
+            for pose in [Pose.closed, .flat] {
                 #expect(!LibraryListControls.opensInline(pose: pose, size: size), "\(pose) \(size)")
             }
         }

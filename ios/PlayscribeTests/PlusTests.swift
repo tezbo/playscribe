@@ -52,6 +52,13 @@ struct PlusLogicTests {
         #expect(PlusLogic.leavingSoonFire(nov, now: day("2026-11-29", hour: 11), calendar: cal) == nil, "already past")
     }
 
+    /// bug-274 (Iris): the CI simulator is a US phone, which writes "January 5" when the phone's own order is used.
+    @Test func theClaimDateIsDayFirstOnAUSPhone() {
+        #expect(PlusLogic.claimByText(dec, calendar: cal) == "5 January")
+        #expect(PlusLogic.claimByText(nov, calendar: cal) == "1 December")
+        #expect(DateText.dates(in: "Claim by " + PlusLogic.claimByText(dec, calendar: cal)) == ["5 January"])
+    }
+
     @Test func decodingIgnoresUnknownKeys() throws {
         let json = #"{"version":1,"extra":true,"months":[{"month":"2026-11","from":"2026-11-04","until":"2026-12-01","note":"x","games":[{"name":"A","extra":1},{"name":"B","gameId":"kcd2"}]}]}"#
         let f = try JSONDecoder().decode(PlusFile.self, from: Data(json.utf8))
