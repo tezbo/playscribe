@@ -1,6 +1,7 @@
 // Data-quality rules for the exported feed, run in tests and before the feed is published:
 //  - a PC version is never shown as a PS5 version;
 //  - no source names or credits in user-facing fields (Terry's rule: verification tags are the only provenance).
+import { gameNamesOf, launchOfOtherGame, type GameNames } from './launches.ts'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -93,11 +94,20 @@ export const registryCoverProblems = (index: { games: { id: string; name?: strin
   return missing.length ? [`Registry games with no cover art: ${missing.join('; ')}`] : []
 }
 
+/** bug-297: a published content launch that names another game of the series ("... DLC for Little Nightmares III" on Little Nightmares II). */
+export const launchProblems = (files: { game?: { id: string; name: string }; contentLaunches?: { name: string }[] }[], known: GameNames): string[] =>
+  files.flatMap((f) => (f.contentLaunches ?? []).filter((l) => f.game && launchOfOtherGame(f.game.name, l.name, known)).map((l) => `${f.game!.id}: content launch "${l.name}" names another game`))
+
 /** Reads v1/games/*.json under a feed root. */
 export const feedProblems = (root: string, opts: { plusGames?: boolean } = {}): string[] => {
   const dir = join(root, 'v1', 'games')
+  const index = JSON.parse(readFileSync(join(root, 'v1', 'index.json'), 'utf8')) as { games: { name?: string }[] }
+  const known = gameNamesOf(index.games.flatMap((g) => g.name ?? []))
   const games = readdirSync(dir)
     .filter((f) => f.endsWith('.json'))
-    .flatMap((f) => (JSON.parse(readFileSync(join(dir, f), 'utf8')).releases ?? []).flatMap(releaseProblems))
-  return [...games, ...feedContractProblems(root), ...plusCoverProblems(root), ...(opts.plusGames === false ? [] : plusGameProblems(root)), ...coverageProblems(JSON.parse(readFileSync(join(root, 'v1', 'index.json'), 'utf8')))]
+    .flatMap((f) => {
+      const file = JSON.parse(readFileSync(join(dir, f), 'utf8'))
+      return [...(file.releases ?? []).flatMap(releaseProblems), ...launchProblems([file], known)]
+    })
+  return [...games, ...feedContractProblems(root), ...plusCoverProblems(root), ...(opts.plusGames === false ? [] : plusGameProblems(root)), ...coverageProblems(index as Parameters<typeof coverageProblems>[0])]
 }
