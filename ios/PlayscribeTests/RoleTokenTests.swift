@@ -87,6 +87,16 @@ struct RoleTokenTests {
         }
     }
 
+    /// bug-294 (Iris): the red row in the rail's list is readable in light and is still the system red in dark.
+    @Test func theRailListsRedIsReadableInLight() {
+        let red = UIColor(PlayscribeRole.destructive)
+        let lightTraits = UITraitCollection(userInterfaceStyle: .light), darkTraits = UITraitCollection(userInterfaceStyle: .dark)
+        for ground in [PlayscribeRole.bgSpec, PlayscribeRole.cardSpec] {
+            #expect(Contrast.ratio(red.resolvedColor(with: lightTraits), light(ground)) >= 4.5, "\(ground.name)")
+        }
+        #expect(Contrast.ratio(red.resolvedColor(with: darkTraits), UIColor.systemRed.resolvedColor(with: darkTraits)) == 1)
+    }
+
     /// The day-one line on the update page ("Install this before you first play.") drew the raw ember on cream, 1.66:1 in light.
     @Test func theUpdatePageUsesNoRawEmber() throws {
         let ui = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appending(path: "Playscribe/UI/JournalView.swift")

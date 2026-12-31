@@ -25,6 +25,7 @@ TEXT = {
     'link': PAGE,
     'onAction': ['action'],
     'selectedChipText': ['selectedChipFill'],
+    'destructive': PAGE,
     'tagText': ['tint'], 'tagOwned': ['tint'], 'tagWatching': ['tint'], 'tagSimulated': ['tint'],
 }
 NOT_TEXT = {'bg', 'surface', 'card', 'chipFill', 'selectedChipFill', 'newGraphic', 'controlBorder', 'hairline', 'cardEdge', 'tourRing'}
@@ -32,9 +33,9 @@ NOT_TEXT = {'bg', 'surface', 'card', 'chipFill', 'selectedChipFill', 'newGraphic
 FIXED_GROUND_FILES = {'Artwork', 'FrontCover', 'LatestUpdatesDeck', 'OuterCover', 'PlayerView', 'ShareCard', 'TabletopReader', 'SplashView'}
 FIXED = r"[^\n]*?(?:PlayscribeColor\.(?!onDark)\w+|(?:\bColor|(?<=[\s(,:?]))\.(?:white|black|red|orange|yellow|green|blue|gray)\b|Color\((?:hex|red|white):)"
 RAW = re.compile(r"(?:foregroundStyle\(|foregroundColor\s*=|WholeWordText\(.*\bcolor:)" + FIXED)
-# Known and carded or waiting for a decision: reported, not failed.
-KNOWN = {('RootView', 'Color.red'): 'white on the red alert badge, about 3.6:1 in light',
-         ('Actions', 'Color.red'): 'the red "Remove from library" row, about 3.3:1 on the light card'}
+# Accepted by design (Iris, 31 Dec 2026): reported, not failed. The red rows in iOS's own menus are accepted too; iOS draws them, so there
+# is no colour of ours to check.
+ACCEPTED = {('RootView', 'Color.red'): 'white on the red alert badge, as iOS draws its own badges, about 3.6:1 in light'}
 
 UI = pathlib.Path('ios/Playscribe/UI')
 problems = []
@@ -66,6 +67,12 @@ for n, line in enumerate((UI / 'Roles.swift').read_text(encoding='utf8').split('
     roles[name] = {'light': (hexrgb(light), 1.0), 'dark': (value, float(alpha or 1))}
     if name not in TEXT and name not in NOT_TEXT:
         problems.append((UI / 'Roles.swift', n, f'"{name}" is a new role: list it in tools/ci/text_colour_guard.py, as text with its grounds or as not text'))
+
+# `destructive` is not a Spec: its light value is a constant, and dark is the system red (0xFF453A here, for the sum only).
+m = re.search(r'static let destructiveLight: UInt32 = 0x([0-9A-Fa-f]{6})', (UI / 'Roles.swift').read_text(encoding='utf8'))
+if m:
+    where['destructive'] = (UI / 'Roles.swift').read_text(encoding='utf8')[:m.start()].count('\n') + 1
+    roles['destructive'] = {'light': (hexrgb(m[1]), 1.0), 'dark': (hexrgb('FF453A'), 1.0)}
 
 checked = 0
 lowest = (99, '')
@@ -100,9 +107,9 @@ for p in sorted(pathlib.Path('ios/Playscribe').rglob('*.swift')):
         code = line.split('//')[0]
         if not RAW.search(code) or 'fixed-ground:' in line or (i and 'fixed-ground:' in lines[i - 1]):
             continue
-        known = next((why for (stem, mark), why in KNOWN.items() if p.stem == stem and mark in code), None)
+        known = next((why for (stem, mark), why in ACCEPTED.items() if p.stem == stem and mark in code), None)
         if known:
-            print(f"known: {p}:{i + 1}: {known}")
+            print(f"accepted: {p}:{i + 1}: {known}")
             continue
         problems.append((p, i + 1, f'text or a glyph in a fixed colour (use a PlayscribeRole, or say `fixed-ground: <the ground>`): {line.strip()[:110]}'))
 

@@ -74,6 +74,12 @@ nonisolated enum PlayscribeRole {
     static let selectedChipFill = color(selectedChipFillSpec)
     static let selectedChipText = color(selectedChipTextSpec)
     static let controlBorder = color(controlBorderSpec)
+    /// "Remove from library" in the rail's own list (bug-294, Iris). Light is a red of 5:1 or better on the page and the card; the system red
+    /// was about 3.3:1. Dark is the system red as it was, Increase Contrast included, so this is not a `Spec`.
+    static let destructiveLight: UInt32 = 0xC81E1E
+    static let destructive = Color(uiColor: UIColor { @Sendable traits in
+        traits.userInterfaceStyle == .light ? UIColor(hex: destructiveLight) : UIColor.systemRed.resolvedColor(with: traits)
+    })
     static let hairline = color(hairlineSpec)
     static let cardEdge = color(cardEdgeSpec)
     static let tourRing = color(tourRingSpec)
