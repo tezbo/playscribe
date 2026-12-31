@@ -2270,6 +2270,16 @@ final081) # Quinn, 0.8.1 final check on main: the break page's words for a stuck
   launch -qaRoute demo -UIPreferredContentSizeCategoryName $AX5; sleep 7
   if fold 180 portrait; then sleep 12; snap final081 openp-0; for q in 1 2 3 4; do sim-use swipe --from 6,760 --to 6,460 --duration 1 --device "$UDID" >/dev/null 2>&1; sleep 2; snap final081 "openp-$q"; done
   else echo "final081 openp: FOLD FAILED"; fi ;;
+breaklines) # Quinn, bug-295 and bug-296: the lines under the name on a break page, on real games from the live feed. Dawnwalker (bundled), Fortnite (igdb 1905, no notes readable) and Elden Ring (119133, a real content launch): the index games are added the real way first, then a second launch opens their break page. Closed; standard, then Dawnwalker stuck and Fortnite at the largest text.
+  L=UICTContentSizeCategoryL
+  one() { launch -qaRoute "comeback/$2" -UIPreferredContentSizeCategoryName "$3"; sleep 20; snap breaklines "$1-0"
+    sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'since your break|update lists|updates list|sorted|patch notes|new content|difficulty|You (got|took|were)|expansion|DLC' | cut -c1-240 | sed "s/^/breaklines $1: /"
+    for q in $(seq 1 "$4"); do sim-use swipe --from 6,560 --to 6,240 --duration 1 --device "$UDID" >/dev/null 2>&1; sleep 2; snap breaklines "$1-$q"; done; }
+  one dawn-stuck dawnwalker/stuck $L 1; one dawn-bug dawnwalker/bug $L 1; one dawn-stuck-ax5 dawnwalker/stuck $AX5 2
+  launch -qaRoute add-via-search/119133 -UIPreferredContentSizeCategoryName $L; sleep 25; snap breaklines elden-added
+  one elden-waiting igdb-119133/waiting/yearormore $L 2; one elden-stuck igdb-119133/stuck/yearormore $L 1
+  launch -qaRoute add-via-search/1905 -UIPreferredContentSizeCategoryName $L; sleep 25; snap breaklines fortnite-added
+  one fortnite-bug igdb-1905/bug $L 1; one fortnite-stuck igdb-1905/stuck $L 0; one fortnite-bug-ax5 igdb-1905/bug $AX5 1 ;;
 faint) # Quinn, #1196 (bug-290, bug-292): small text too faint in light. Closed, standard, light then dark: the day-one line, the Announced tag, the Genre button with a genre chosen. Contrast is measured from these stills.
   for a in light dark; do
     for r in dayone/dawnwalker/open ps5-state/dawnwalker/announced; do n=${r%%/*}
