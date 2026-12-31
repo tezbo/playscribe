@@ -255,7 +255,7 @@ struct EntryCard: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
                 Text(entry.title).font(PlayscribeFont.headline)
-                if entry.verification == "illustrative" { Tag(text: "Illustrative", tint: PlayscribeRole.tagText) }
+                if entry.verification == "illustrative" { Tag(text: "Illustrative", role: PlayscribeRole.tagTextSpec) }
                 Spacer()
                 // Tabletop's stage is view only: no glyph at all here; the rail's Bookmarks menu does it (design, #521).
                 if !viewOnly && GameSections.myBookEnabled {
@@ -302,7 +302,7 @@ struct GalleryVideoRow: View {
                     if playable {
                         Image(systemName: "play.fill")
                             .font(.system(size: 14, weight: .bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(.white)   // fixed-ground: the black disc behind it
                             .frame(width: 32, height: 32)
                             .background(.black.opacity(0.6), in: Circle())
                             .accessibilityHidden(true)
@@ -412,7 +412,7 @@ struct GalleryStage: View {
                 if let game {
                     Text(game.name.gluingTrailingNumeral)
                         .font(PlayscribeFont.title3.weight(.semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(.white)   // fixed-ground: art under its scrim
                         .lineLimit(2)
                         .minimumScaleFactor(0.6)
                         .padding(14)

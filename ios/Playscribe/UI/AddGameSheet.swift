@@ -1039,10 +1039,10 @@ struct OnboardingStage: View {
                     // bug-218 (Jun, beta 6 and 8: "Add your games to see their PS5…" cut at AX5, no add button on the first screen): the
                     // stage's frame is fixed, so the headline's own size is capped at AX1 (as the comeback stage is at AX3) and every
                     // word shows, in at most five lines. The add button then sits on the first screen.
-                    WholeWordText(text: headline, font: PlayscribeFont.title, lines: 5, color: PlayscribeColor.textPrimary)
+                    WholeWordText(text: headline, font: PlayscribeFont.title, lines: 5, color: PlayscribeColor.textPrimary)   // fixed-ground: the dark stage
                         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 } else {
-                    Text(headline).font(PlayscribeFont.title).foregroundStyle(PlayscribeColor.textPrimary)
+                    Text(headline).font(PlayscribeFont.title).foregroundStyle(PlayscribeColor.textPrimary)   // fixed-ground: the dark stage
                 }
             }
             .padding(20)
