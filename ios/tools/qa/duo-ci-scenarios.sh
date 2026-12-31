@@ -2249,6 +2249,19 @@ newsfit) # Quinn, #1192 (bug-285): no word split in the News lead, rows, a break
   [ $# = 4 ] && sim-use tap -x $(($1+$3/2)) -y $(($2+$4/2)) --device "$UDID" >/dev/null 2>&1; sleep 3; sim-use type "dawnwalker" --device "$UDID" >/dev/null 2>&1; sleep 5; snap newsfit search-1
   for v in book:120:landscape-left openl:180:landscape-left openp:180:portrait tabletop:90:portrait; do IFS=: read -r n d o <<<"$v"
     launch -qaRoute news -qaAppearance light -UIPreferredContentSizeCategoryName $AX5; sleep 5; fold "$d" "$o" || { echo "newsfit $n: FOLD FAILED"; continue; }; sleep 8; snap newsfit "$n"; nf "$n"; done ;;
+clockdark) # Iris on #1193 (bug-286): the clock must not turn black over dark art. Light, several cards, largest text: Closed upright at the top and after a swipe to the second card (white), Tabletop at the top and Book with the card cut by the top edge (as on main).
+  tone() { xcrun simctl spawn "$UDID" log show --info --start "$t0" --style compact --predicate 'category == "tone"' 2>/dev/null | tail -1 | sed 's/.*tone: //' | cut -c1-600; }
+  t0=$(date '+%Y-%m-%d %H:%M:%S'); launch -qaRoute ${CLOCK_ROUTE:-many-updates} -qaAppearance light -qaToneLog YES -qaOrientation portrait -UIPreferredContentSizeCategoryName $AX5; sleep 4; snap clockdark closed-0; echo "clockdark closed-0: $(tone)"
+  sim-use swipe --from 340,280 --to 40,280 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 3; snap clockdark closed-second; echo "clockdark closed-second: $(tone)"
+  t0=$(date '+%Y-%m-%d %H:%M:%S'); launch -qaRoute ${CLOCK_ROUTE:-many-updates} -qaAppearance light -qaToneLog YES -UIPreferredContentSizeCategoryName $AX5; sleep 4
+  if fold 120 landscape-left; then sleep 6; snap clockdark book-0; echo "clockdark book-0: $(tone)"; cut=0
+    for q in 1 2 3 4 5 6 7 8 9; do sim-use swipe --from 6,520 --to 6,440 --duration 1 --device "$UDID" >/dev/null 2>&1; sleep 2; l=$(tone); echo "clockdark book-$q: $l"
+      read -r top bot <<<"$(grep -oE 'hero:x-?[0-9]+\.\.[0-9]+ y-?[0-9]+\.\.-?[0-9]+' <<<"$l" | head -1 | sed -E 's/.* y(-?[0-9]+)\.\.(-?[0-9]+)/\1 \2/')"
+      if [ -n "${top:-}" ] && [ "$top" -lt 0 ] && [ "$bot" -gt 40 ]; then snap clockdark book-cut; cut=1; break; fi; done; [ $cut = 1 ] || snap clockdark book-end
+    echo "clockdark book: cut position reached: $cut"
+  else echo "clockdark book: FOLD FAILED"; fi
+  t0=$(date '+%Y-%m-%d %H:%M:%S'); launch -qaRoute ${CLOCK_ROUTE:-many-updates} -qaAppearance light -qaToneLog YES -UIPreferredContentSizeCategoryName $AX5; sleep 4
+  if fold 120 portrait; then sleep 6; snap clockdark tabletop-0; echo "clockdark tabletop-0: $(tone)"; else echo "clockdark tabletop: FOLD FAILED"; fi ;;
 clockcut) # Quinn, bug-286 (Max, Nadia): Open landscape, light, two cards. Scroll down the margin until the card on screen is cut by the top edge, then until it is gone, at the largest text, AX2 and standard. The tone log says why the clock has its colour. Run on main (white) and on the fix (black).
   for v in ax5 ax2 std; do z=$AX5; case $v in std) z=UICTContentSizeCategoryL;; ax2) z=UICTContentSizeCategoryAccessibilityL;; esac; t0=$(date '+%Y-%m-%d %H:%M:%S'); cut=0
     launch -qaRoute sort/updated -qaAppearance light -qaToneLog YES -UIPreferredContentSizeCategoryName $z; sleep 4; fold 180 landscape-left || { echo "clockcut $v: FOLD FAILED"; continue; }; sleep 6; snap clockcut "$v-0-top"
