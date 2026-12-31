@@ -5,8 +5,8 @@ import Testing
 /// `floatingControl(in:)` (Liquid Glass) and a label on art gets `artLabel(in:)` (75% ink). Both live in Theme.swift, so a
 /// new screen can't pick a seventh treatment. This fails on any other system material or glass call in the app's sources.
 struct MaterialLintTests {
-    /// Content, not over art, so the rule leaves them as they are: the chapter menu and the spoiler cover.
-    static let allowed: [String: Int] = ["Chapters.swift": 1, "JournalView.swift": 1]
+    /// Content, not over art, so the rule leaves it as it is: the spoiler cover.
+    static let allowed: [String: Int] = ["JournalView.swift": 1]
     static let home = "Theme.swift"
 
     static func sources() throws -> [URL] {
@@ -46,7 +46,7 @@ struct MaterialLintTests {
                 if m > 0, Self.allowed[file.lastPathComponent] == nil { stray.append("\(file.lastPathComponent):\(i + 1) \(line.trimmingCharacters(in: .whitespaces))") }
             }
             if let cap = Self.allowed[file.lastPathComponent], materials > cap {
-                stray.append("\(file.lastPathComponent): \(materials) materials, \(cap) allowed (chapter menu / spoiler cover only)")
+                stray.append("\(file.lastPathComponent): \(materials) materials, \(cap) allowed (spoiler cover only)")
             }
         }
         #expect(stray.isEmpty, "Use floatingControl(in:) for a control over content or artLabel(in:) for a label on art: \(stray)")
@@ -65,7 +65,7 @@ struct MaterialLintTests {
         #expect(stray.isEmpty, "Use artLabel(in:) for ink behind text on art: \(stray)")
     }
 
-    /// The allowlist stays honest: if the chapter menu or spoiler cover drops its material, its entry goes too.
+    /// The allowlist stays honest: if the spoiler cover drops its material, its entry goes too.
     @Test func allowlistIsStillUsed() throws {
         for file in try Self.sources() where Self.allowed[file.lastPathComponent] != nil {
             let n = try Self.codeLines(file).reduce(0) { $0 + Self.count(Self.material, in: $1) }

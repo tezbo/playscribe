@@ -332,16 +332,18 @@ struct GalleryPicture: View {
         }
     }
 
-    /// The one ground a name on the picture gets, whatever its shape (MaterialLintTests).
+    /// The label-on-art ground: on frosted glass a name fell to 2.9:1 at usual size (Iris on #1194).
     private func plate(_ label: some View, in shape: some Shape) -> some View {
-        label.padding(6).background(.ultraThinMaterial, in: shape)
+        label.padding(6).artLabel(in: shape)
     }
 
     private var name: some View {
-        Label(item.title, systemImage: picked ? "checkmark.circle.fill" : "")
-            .labelStyle(.titleAndIcon)
-            .font(PlayscribeFont.caption2.weight(.semibold))
-            .multilineTextAlignment(.leading)
+        HStack(alignment: .firstTextBaseline, spacing: 5) {
+            if picked { Image(systemName: "checkmark.circle.fill") }
+            Text(item.title).multilineTextAlignment(.leading)
+        }
+        .font(PlayscribeFont.caption2.weight(.semibold))
+        .foregroundStyle(PlayscribeColor.onDarkText)
     }
 }
 

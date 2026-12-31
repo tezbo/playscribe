@@ -1679,6 +1679,15 @@ sortlist) # bug-277: Library Sort and Genre opened in every pose at the largest 
       sim-use ui --device "$UDID" 2>/dev/null | grep -E '#library(Sort|Genre)(Item|Menu)' | cut -c1-150
     done
   done ;;
+galleryground) # bug-288: Gallery's picture names on their ink ground in Closed, usual size and xxxLarge, light and dark, with Highland settlement chosen.
+  launch -qaRoute gamepage/dawnwalker/gallery -qaAppearance light -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 6
+  for q in 1 2 3 4 5; do sim-use swipe --from 6,540 --to 6,240 --duration 1.5 --device "$UDID" >/dev/null 2>&1; sleep 2
+    f=$(sim-use ui --device "$UDID" 2>/dev/null | grep -F "Stone houses" | head -1 | grep -o '([0-9]*,[0-9]* [0-9]*x[0-9]*)' | tail -1 | tr '(),x' '    '); set -- $f
+    if [ $# = 4 ] && [ $(($2+$4)) -lt 660 ]; then sim-use tap -x $(($1+$3/2)) -y $(($2+$4/2)) --device "$UDID" >/dev/null 2>&1; sleep 2; snap galleryground chosen; break; fi
+    [ $q = 5 ] && { echo "galleryground: Highland settlement NOT FOUND"; FAILED="$FAILED galleryground:chosen"; }; done
+  for v in "std:UICTContentSizeCategoryL" "xxxl:UICTContentSizeCategoryXXXL"; do IFS=: read -r n z <<<"$v"
+    for a in light dark; do launch -qaRoute gamepage/dawnwalker/gallery -qaAppearance $a -UIPreferredContentSizeCategoryName $z; sleep 5
+      for q in 1 2; do sim-use swipe --from 6,540 --to 6,240 --duration 1.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap galleryground "$n-$a-s$q"; done; done; done ;;
 leadnames) # bug-287, bug-288: the News tab's lead above the fold in Tabletop (whole headline, or picture and name alone), then Gallery's picture names, with a long name chosen at the largest text.
   for v in "ax5:$AX5" "ax1:UICTContentSizeCategoryAccessibilityM" "std:UICTContentSizeCategoryL"; do IFS=: read -r n z <<<"$v"
     launch -qaRoute news -qaAppearance light -UIPreferredContentSizeCategoryName $z; sleep 5; fold 90 portrait || { echo "leadnames news-$n: FOLD FAILED"; FAILED="$FAILED leadnames:news-$n"; continue; }; sleep 8; snap leadnames "news-$n"; done
