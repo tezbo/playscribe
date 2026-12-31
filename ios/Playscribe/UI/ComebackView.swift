@@ -202,7 +202,7 @@ struct ComebackView: View {
         }
     }
 
-    /// A bug break whose updates list no fixes says so (Iris): New leads, and the reason line stays honest.
+    /// What we heard, and what the notes can support: never "no fixes" or "no balance changes" (bug-296).
     private var reasonText: String? { content.summary.reasonLine(content.reasonLine, lead: content.lead) }
 
     // MARK: 1a. New content (mf-01)
@@ -231,7 +231,7 @@ struct ComebackView: View {
     // MARK: 1b. What it brings (bug-173)
 
     /// Each update in range, newest first, up to three: its headline and up to three key changes, whatever the break reason. The
-    /// reason line ("This update lists no fixes") follows, so it never stands alone.
+    /// reason line ("This update lists 9 changes.") follows, so it never stands alone.
     @ViewBuilder private var brings: some View {
         let items = content.summary.brings(lead: content.lead)
         if !items.isEmpty {
