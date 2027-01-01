@@ -53,6 +53,9 @@ enum LibraryDuplicates {
                 map[keptID] = v
             }
             func carry<V>(_ map: inout [String: V]?) { if var m = map { carry(&m); map = m } }
+            // Alerts: Off counts only on the kept copy. Someone with two tiles may have turned the extra one Off to stop doubles, and
+            // the game must not go silent for it (Quinn, #1240).
+            for id in order where id != source.gameID && data.notify[id]?.level == .off { data.notify[id] = nil }
             carry(&data.notify); carry(&data.spoilersShown); carry(&data.selectedArtwork); carry(&data.comebackSeen)
             carry(&data.nav.noteDraft); carry(&data.nav.selected); carry(&data.nav.chapters); carry(&data.nav.companionKind)
             for id in order where id != keptID { moved[id] = keptID }

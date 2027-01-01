@@ -80,12 +80,29 @@ struct LibraryDuplicatesTests {
         #expect(kept.play == rest && kept.playDated == true && kept.addedAt == early)
         #expect(m.entry("control-resonant")?.status == .wishlist, "the second add never replaces the player's status")
         #expect(m.data.notify["dawnwalker"]?.level == .major)
-        #expect(m.data.notify["control-resonant"]?.level == .off, "an alert choice made on the other copy is carried over")
+        #expect(m.data.notify["control-resonant"] == nil && m.notifyDefault == .all, "Off on the extra copy never silences the game")
         #expect(m.data.read["some-update"] != nil)
         #expect(m.data.bookmarks.map(\.gameID) == ["dawnwalker"])
         #expect(m.data.notes.map(\.gameID) == ["dawnwalker"])
         #expect(m.data.customGames.isEmpty && m.data.notify[copy.id] == nil)
         #expect(m.nav.gameID == "dawnwalker")
+    }
+
+    @Test("Alerts: the kept copy's own choice, then the other's unless it is Off", arguments: [
+        (NotifyLevel?.some(.off), NotifyLevel?.some(.all), NotifyLevel?.some(.off)), (.off, nil, .off), (.major, .off, .major),
+        (nil, .major, .major), (nil, .off, nil), (nil, nil, nil)])
+    func alertsCarry(kept: NotifyLevel?, other: NotifyLevel?, ends: NotifyLevel?) throws {
+        let copy = try indexCopy("dawnwalker"), early = Date(timeIntervalSince1970: 1_780_000_000)
+        var s = PersistedState(collection: [
+            CollectionEntry(gameID: "dawnwalker", status: .owned, addedAt: early),
+            CollectionEntry(gameID: copy.id, status: .owned, addedAt: early.addingTimeInterval(86_400)),
+        ])
+        s.customGames = [copy]
+        if let kept { s.notify["dawnwalker"] = NotifyPref(level: kept) }
+        if let other { s.notify[copy.id] = NotifyPref(level: other) }
+        LibraryDuplicates.mend(&s)
+        #expect(s.notify["dawnwalker"]?.level == ends)
+        #expect(s.notify[copy.id] == nil)
     }
 
     @Test("A break told to the newer copy is kept over an older copy with no answer")
