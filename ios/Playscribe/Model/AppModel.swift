@@ -361,12 +361,16 @@ final class AppModel {
     }
     /// bug-319 (Jun: "2 of 2" with no 1 before it): the step card counts only when this tour showed its first step.
     private(set) var tourCounts = false
+    /// bug-339: "Next" was tapped on the first update's tip and the alerts card is still to be answered.
+    var tourMovesOn = false
+    /// bug-339: the Closed Book prompt is owed when this tour ends in Done.
+    var tourOwesBookPrompt = false
     /// s-tour-b-01: the pick-games screen is up (the tour's first screen, before step 1).
     var tourPicking = false
     /// s-tour-b-02: "Add N games" found the first picked game's newest update and is opening it (history may still be loading).
     var tourOpening = false
     /// s-tour-b-02: the release whose page shows the one-line tip "This is the newest PS5 update." (nil: none showing).
-    var tourTipRelease: String?
+    var tourTipRelease: String? { didSet { if tourTipRelease != nil { tourCounts = true } } }   // the tip is step 1 of 2 (bug-339)
     /// s-tour-b-02: the tour goes on once the person is back in the Library (Back from the page).
     var tourResumeUpdates = false
     /// mf-02: "Add N games" found no first update to open, so the tour had no tip, alerts card or pose prompt to give. Set then; when the tour

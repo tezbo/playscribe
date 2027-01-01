@@ -25,6 +25,51 @@ struct SmallWordsTests {
         #expect(!m.tourCounts)
     }
 
+    private func onFirstUpdate(alerts: Bool) -> AppModel {
+        let m = model()
+        m.startTour()
+        m.tourPicking = false
+        m.nav.gameID = "dawnwalker"
+        m.tourTipRelease = "r1"
+        m.tourResumeUpdates = true
+        m.tourAlertsRelease = alerts ? "r1" : nil
+        return m
+    }
+
+    @Test("bug-339: Next on the first update goes straight on to the Library and 2 of 2")
+    func nextGoesOn() {
+        let m = onFirstUpdate(alerts: false)
+        #expect(m.tourCounts)
+        m.tourTipNext()
+        #expect(m.nav.gameID == nil && m.nav.tab == .library)
+        #expect(m.tourStep == .updates && m.tourCounts && m.tourTipRelease == nil)
+        #expect(TourFirstUpdateCopy.spoken(onPS5: true) == "Tour, step 1 of 2. This is the newest PS5 update. What changed is below.")
+        #expect(TourFirstUpdateCopy.counter == TourStep.openGame.counter)
+    }
+
+    @Test("bug-339: with the alerts card due, Next shows it and its answer goes on")
+    func alertsThenOn() {
+        let m = onFirstUpdate(alerts: true)
+        m.tourTipNext()
+        #expect(m.nav.gameID == "dawnwalker" && m.tourStep == nil && m.tourAlertsRelease == "r1", "the card first")
+        m.endTourAlerts()
+        #expect(m.nav.gameID == nil && m.tourStep == .updates)
+        #expect(m.tourOwesBookPrompt, "the Closed Book prompt still gets its turn, after Done")
+    }
+
+    @Test("bug-339: Back and Skip tour end as they did")
+    func backAndSkip() {
+        let back = onFirstUpdate(alerts: true)
+        back.tourTipNext()
+        back.nav.gameID = nil
+        back.tourBackInLibrary()
+        #expect(back.tourStep == .updates && back.tourAlertsRelease == nil && !back.tourMovesOn)
+        let skip = onFirstUpdate(alerts: true)
+        skip.tourTipNext()
+        skip.endTour()
+        #expect(skip.nav.gameID == "dawnwalker" && !skip.tourActive, "Skip tour leaves the player on the page")
+    }
+
     @Test("Book's words speak of an update only with one open")
     func bookWordsNeedAnUpdate() {
         for tip in [PoseTip.bookPrompt, .book] {

@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// s-tour-b-02: the intro tour's one tip on the update page "Add N games" opens. An inline card, never a popover: it sits under
-/// the status block and above "What changed", on the update the tour opened only. It ends on Got it, on Skip tour or on leaving the page (a scroll never ends it,
+/// the status block and above "What changed", on the update the tour opened only. It ends on Next, on Skip tour or on leaving the page (a scroll never ends it,
 /// and it never closes by itself); the update is already read (R-6a).
 enum TourFirstUpdateCopy {
     /// bug-240 (Marcus): the tip says "PS5" only of an update that is live and official on PS5. A likely or reported one is "the newest update", so
@@ -19,7 +19,11 @@ enum TourFirstUpdateCopy {
     static let line = "What changed is below."
     /// Tabletop keeps the update's text on the stage, so the tip points up to it (spec 02, Tabletop).
     static let tabletopLine = "The newest PS5 update is above. What changed is below."
-    static let gotIt = "Got it"
+    /// bug-339: the tip is the tour's first step and its button goes on to the second, as on the step cards.
+    static let next = "Next"
+    static let counter = "1 of 2"
+    /// "Tour, step 1 of 2. This is the newest PS5 update. What changed is below."
+    static func spoken(onPS5: Bool) -> String { announcement(onPS5: onPS5).replacingOccurrences(of: "Tour. ", with: "Tour, step \(counter). ") }
     static let announcement = "Tour. This is the newest PS5 update. What changed is below."
 }
 
@@ -44,6 +48,8 @@ struct TourFirstUpdateCard: View {
 
     private var card: some View {
         VStack(alignment: .leading, spacing: 8) {
+            Text(TourFirstUpdateCopy.counter).font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary)
+                .accessibilityLabel("Tour, step \(TourFirstUpdateCopy.counter)")
             if duo.pose == .tabletop {
                 Text(TourFirstUpdateCopy.tabletopLine(onPS5: onPS5))
                     .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
@@ -60,8 +66,8 @@ struct TourFirstUpdateCard: View {
                 }
             }
             // A bordered capsule with its 44 pt hit area inside the label, as the pose tips' Got it (a frame outside the Button left only the words tappable).
-            Button { model.endTourTip() } label: {
-                Text(TourFirstUpdateCopy.gotIt).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.action)
+            Button { model.tourTipNext() } label: {
+                Text(TourFirstUpdateCopy.next).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.action)
                     .padding(.horizontal, 16)
                     .frame(minWidth: 44, minHeight: 44)
                     .controlBorder(.outlinedButton, in: Capsule())
@@ -77,7 +83,7 @@ struct TourFirstUpdateCard: View {
         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(PlayscribeColor.vellum300.opacity(0.25), lineWidth: 1))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("tourFirstUpdateTip")
-        .onAppear { AccessibilityNotification.Announcement(TourFirstUpdateCopy.announcement(onPS5: onPS5)).post() }
+        .onAppear { AccessibilityNotification.Announcement(TourFirstUpdateCopy.spoken(onPS5: onPS5)).post() }
         // mf-05 (Jun as Leah): the tip used to close by itself after 12 s, before a player at the largest text had read down to it. It now stays
         // until the player acts: Got it, Skip tour, or leaving the page. A scroll never ends it (Nadia): a player scrolling down to read it keeps it.
     }

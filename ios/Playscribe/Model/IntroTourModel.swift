@@ -162,6 +162,28 @@ extension AppModel {
     /// The tip ends: on Got it, on Skip tour, or when the person leaves the page. Scrolling never ends it (mf-05, Nadia), and it never closes by itself.
     func endTourTip() { tourTipRelease = nil }
 
+    /// "Next" on the first update's tip (bug-339, Terry: "Got it" left the page with nothing on it, so the tour seemed over). The tour goes on
+    /// by itself: the alerts card first, where it is due, and as soon as that is answered the Library with "Everything new", 2 of 2.
+    func tourTipNext() {
+        endTourTip()
+        guard tourResumeUpdates else { return }
+        tourMovesOn = true
+        moveTourOn()
+    }
+
+    private func moveTourOn() {
+        guard tourMovesOn, tourAlertsRelease == nil else { return }
+        tourMovesOn = false
+        // The Closed Book prompt had no quiet moment on the update's page, so it is owed once the tour is done, as after a dead end.
+        tourOwesBookPrompt = true
+        nav.detailReleaseID = nil
+        nav.gameTrail = nil
+        nav.returnTab = nil
+        nav.gameID = nil
+        nav.tab = .library
+        tourBackInLibrary()
+    }
+
     /// The tip is on its page now: this is the newest update and the player has not acted on the tip yet.
     func tourTipShowing(for releaseID: String) -> Bool { tourTipRelease == releaseID && tourTipStillNewest(releaseID) }
 
@@ -176,7 +198,7 @@ extension AppModel {
     }
 
     /// "Not now", or the card's end: the tour never asks again.
-    func endTourAlerts() { tourAlertsRelease = nil; tourAlertsOn = false }
+    func endTourAlerts() { tourAlertsRelease = nil; tourAlertsOn = false; moveTourOn() }
 
     /// "Turn on alerts": the system prompt. Allowed shows the confirmation for 3 s; denied keeps the card with the Settings link.
     func turnOnTourAlerts() async {
@@ -191,6 +213,7 @@ extension AppModel {
     /// Back in the Library after the first update: the tour goes on at the step that follows.
     func tourBackInLibrary() {
         tourTipRelease = nil
+        tourMovesOn = false   // Back was the player's own way on
         endTourAlerts()
         guard tourResumeUpdates else { return }
         tourResumeUpdates = false
@@ -210,7 +233,7 @@ extension AppModel {
     func advanceTour() {
         guard let step = tourStep else { return }
         guard let next = step.next else {
-            let deadEnd = tourDeadEnd
+            let deadEnd = tourDeadEnd || tourOwesBookPrompt
             finishTour()
             if deadEnd { offerBookPromptAfterDeadEnd() }
             // s-tour-b-05: the last step, only where the system offers the outer display; skipped silently elsewhere.
@@ -226,6 +249,8 @@ extension AppModel {
         tourPicking = false
         tourOpening = false
         tourTipRelease = nil
+        tourMovesOn = false
+        tourOwesBookPrompt = false
         endTourAlerts()
         tourResumeUpdates = false
         tourDeadEnd = false
