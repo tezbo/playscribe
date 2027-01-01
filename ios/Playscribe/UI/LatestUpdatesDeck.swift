@@ -124,6 +124,8 @@ struct LatestUpdatesDeck: View {
     /// more than that: it fell back to one line cut inside a word ("+7 more upd…", bug-291). Its width is the column's, so growing the
     /// deck by this never changes it.
     @State private var chipH: CGFloat = 0
+    /// Standard sizes: what the dots row is taller by when the link is on a row of its own (bug-304); the deck's exact height grows with it.
+    @State private var linkRow: CGFloat = 0
     /// The chip's row in the exact-height deck: the chip and the 4 pt under it, never less than before.
     private var chipRow: CGFloat { max(Self.chipRowAX, chipH + 4) }
 
@@ -213,7 +215,7 @@ struct LatestUpdatesDeck: View {
             // The wrapped chip at accessibility sizes sits on its own row under the dots: the deck grows by that row.
             // The page-edge row is reserved only when it shows (several cards, or the "+N more" chip): a lone update has
             // no dots, so the deck ends at the card and nothing is left empty under it (0.5.3, Iris: dead space under the hero).
-            .frame(height: maxHeight > 0 ? compactArt + edgeHeight + (typeSize.isAccessibilitySize && more > 0 ? chipRow : 0) : nil)
+            .frame(height: maxHeight > 0 ? compactArt + edgeHeight + (typeSize.isAccessibilitySize ? (more > 0 ? chipRow : 0) : linkRow) : nil)
         } else if typeSize.isAccessibilitySize && !(duo.pose == .closed && duo.isLandscape) {
             // Accessibility sizes: one card per screen at an explicit height. The unsized pager let the card fill the
             // screen (7fe84f4, AX3).
@@ -233,7 +235,7 @@ struct LatestUpdatesDeck: View {
             GeometryReader { g in
                 deck(cardWidth: Self.cardWidth(in: g.size.width, perScreen: perScreen), artHeight: stackedArtHeight)
             }
-            .frame(height: stackedArtHeight + (cards.count > 1 ? Self.pageEdgeHeight : 0))
+            .frame(height: stackedArtHeight + (cards.count > 1 ? Self.pageEdgeHeight : 0) + linkRow)
         }
     }
 
@@ -378,9 +380,15 @@ struct LatestUpdatesDeck: View {
                         if showChip { chip }
                     }
                 } else {
-                    ZStack(alignment: .trailing) {
-                        if cards.count > 1 && scrollHeight == nil { pageEdge(proxy) }
-                        if showChip { chip }
+                    let showDots = cards.count > 1 && scrollHeight == nil
+                    if showDots && showChip && !PageEdge.hidden(count: cards.count, visible: visibleCards) {
+                        DotsAndMore(dots: PageEdge.dotsWidth(count: cards.count)) { pageEdge(proxy); chip }
+                            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { linkRow = max(0, $0 - PageEdge.rowHeight) }
+                    } else {
+                        ZStack(alignment: .trailing) {
+                            if showDots { pageEdge(proxy) }
+                            if showChip { chip }
+                        }
                     }
                 }
             }
@@ -951,6 +959,9 @@ struct PageEdge: View {
     /// Iris on #616, Open landscape with 2 updates showed a lone pill).
     static func hidden(count: Int, visible: Int) -> Bool { count <= max(1, visible) }
 
+    /// The dots' own width, first edge to last: at most 5 show.
+    static func dotsWidth(count: Int) -> CGFloat { let n = CGFloat(min(5, max(1, count))); return n * dot + (n - 1) * gap }
+
     /// The pill over the lit dots, in the dots row's own space (x from the first dot's leading edge). Nil when nothing is lit.
     static func pill(lit: Set<Int>, window: [Int]) -> CGRect? {
         let slots = window.enumerated().filter { lit.contains($0.element) }.map(\.offset)
@@ -1036,6 +1047,44 @@ struct PageEdge: View {
         }
         // One step when the deck settles, never a slide (Terry, build 18; #587).
         .transaction { $0.animation = nil }
+    }
+}
+
+/// The dots and the "+N more updates" link (bug-304), by the front cover's rule (bug-208): the link ends the row, the dots are centred in
+/// it while 24 pt stays clear between them, else they start at the row's leading edge; with less than 16 pt clear even there, the link
+/// takes its own row under the dots, as at accessibility sizes (Iris). Only the number of cards and the link's width decide, so nothing
+/// moves from one card to the next.
+struct DotsAndMore: Layout {
+    /// The dots' own width (`PageEdge.dotsWidth`): the indicator fills whatever it is offered and centres them in it.
+    var dots: CGFloat
+    enum Place { case centred, leading, stacked }
+    static let clearCentred: CGFloat = 24
+    static let clearLeading: CGFloat = 16
+
+    static func place(row: CGFloat, dots: CGFloat, link: CGFloat) -> Place {
+        (row - dots) / 2 >= link + clearCentred ? .centred : row - dots >= link + clearLeading ? .leading : .stacked
+    }
+
+    private func measure(_ width: CGFloat?, _ subviews: Subviews) -> (place: Place, row: CGFloat, dots: CGSize, link: CGSize) {
+        let link = subviews[1].sizeThatFits(ProposedViewSize(width: width, height: nil))
+        let row = width ?? dots + Self.clearLeading + link.width
+        let place = Self.place(row: row, dots: dots, link: link.width)
+        return (place, row, subviews[0].sizeThatFits(ProposedViewSize(width: place == .leading ? dots : row, height: nil)), link)
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard subviews.count == 2 else { return .zero }
+        let m = measure(proposal.width, subviews)
+        return CGSize(width: m.row, height: m.place == .stacked ? m.dots.height + m.link.height : max(m.dots.height, m.link.height))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard subviews.count == 2 else { return }
+        let m = measure(bounds.width, subviews)
+        let row = m.place == .stacked ? m.dots.height : bounds.height
+        subviews[0].place(at: CGPoint(x: bounds.minX, y: bounds.minY + row / 2), anchor: .leading, proposal: ProposedViewSize(m.dots))
+        let linkY = m.place == .stacked ? bounds.minY + row + m.link.height / 2 : bounds.midY
+        subviews[1].place(at: CGPoint(x: bounds.maxX, y: linkY), anchor: .trailing, proposal: ProposedViewSize(m.link))
     }
 }
 
