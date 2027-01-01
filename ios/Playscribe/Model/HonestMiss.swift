@@ -73,6 +73,16 @@ enum HonestMiss {
         return "The latest update (\(day(newest.latestDate))) is PC only. \(on)"
     }
 
+    /// bug-320 (Iris, Nadia: Elden Ring's 1.17): the newest update is one only assumed on PS5, 30 days on, so the list has it under "PC
+    /// updates" below every PS5 row. One line above the list says something newer exists, and no more than we know: never "PC only", and
+    /// no "latest on PS5". Nil with no PS5 row to lead the list: the PC rows lead it then, and say it themselves.
+    static func seenOnPCLine(_ releases: [Release], spoken: Bool = false, now: Date = .now) -> String? {
+        let updates = releases.filter { $0.launch != true }
+        guard let newest = updates.first, let stale = newest.staleLikely(now: now), case .outOnPC(let day) = stale,
+              updates.contains(where: { $0.isPS5Listed && $0.staleLikely(now: now) == nil }) else { return nil }
+        return "The latest update (\(spoken ? day.spokenDay : day.shortDay)) was seen on PC. Not confirmed on PS5."
+    }
+
     /// State 2, update page for a PC-only patch: the band under the header.
     static let pcOnlyBand = "PC only. This update isn’t on PS5."
 
