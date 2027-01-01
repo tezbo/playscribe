@@ -72,7 +72,21 @@ struct PageLeadsListTests {
         #expect(first.id == "Dec 2026")
         #expect(m.tilePCStory("t")?.day == first.latestDate)
         #expect(m.selectedRelease("t")?.id == first.id)
-        #expect(HonestMiss.pcOnlyLine([first] + m.releases("t")) == "Updates so far are PC only. None found on PS5 yet.")
+        #expect(HonestMiss.aboveListLine([first] + m.releases("t")) == "The latest update was seen on PC on \(first.latestDate.shortDay). It isn’t confirmed on PS5.")
+    }
+
+    @Test("\"PC only\" is said only of an update its studio keeps off PS5, never of one merely seen on PC")
+    func pcOnlyNeedsAPS5RowThatSaysSo() throws {
+        let ps5 = release("PS5", daysAgo: 60, ps5: .official)
+        let seen = release("new on PC", daysAgo: 20, ps5: nil)
+        #expect(HonestMiss.aboveListLine([seen, ps5]) == "The latest update was seen on PC on \(seen.latestDate.shortDay). It isn’t confirmed on PS5.")
+        #expect(HonestMiss.aboveListLine([seen]) == HonestMiss.aboveListLine([seen, ps5]), "the same with no PS5 update at all")
+        let spoken = try #require(HonestMiss.aboveListLine([seen], spoken: true))
+        #expect(spoken.contains(seen.latestDate.spokenDay))
+        var kept = seen
+        kept.platforms.append(PlatformRelease(platform: .ps5, status: .notPlanned, verification: .official))
+        #expect(HonestMiss.aboveListLine([kept, ps5])?.hasPrefix("The latest update (\(kept.latestDate.shortDay)) is PC only. Latest on PS5: ") == true)
+        #expect(HonestMiss.aboveListLine([ps5, release("old on PC", daysAgo: 90, ps5: nil)]) == nil, "nothing newer, nothing said")
     }
 
     @Test("Every bundled game with a history: the page opens on its list's first row")

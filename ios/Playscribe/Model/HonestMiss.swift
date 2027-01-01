@@ -73,13 +73,24 @@ enum HonestMiss {
         return "The latest update (\(day(newest.latestDate))) is PC only. \(on)"
     }
 
-    /// bug-320 (Iris, Nadia: Elden Ring's 1.17): the newest update is one only assumed on PS5, 30 days on, so the list has it under "PC
-    /// updates" below every PS5 row. One line above the list says something newer exists, and no more than we know: never "PC only", and
-    /// no "latest on PS5". Nil with no PS5 row to lead the list: the PC rows lead it then, and say it themselves.
+    /// The one line above the list when the newest update isn't a PS5 one. "PC only" is said only of an update its studio keeps off PS5 (a
+    /// PS5 row that says so). A patch with no PS5 row was only seen on PC (Quinn on the live feed, 2 Jan: 18 games with a PS5 update, and
+    /// some 1,600 without, would have read "PC only" on no more than that).
+    static func aboveListLine(_ known: [Release], spoken: Bool = false) -> String? {
+        if known.first(where: { $0.launch != true })?.isPCPatch == true { return seenOnPCLine(known, spoken: spoken) }
+        return pcOnlyLine(known, spoken: spoken) ?? seenOnPCLine(known, spoken: spoken)
+    }
+
+    /// bug-320 (Iris, Nadia: Elden Ring's 1.17): the newest update was seen on PC and nothing confirms it on PS5: a patch with no PS5 row, or
+    /// one only assumed on PS5, 30 days on. One line above the list says so, and no more than we know: never "PC only", and no "latest on
+    /// PS5". Nil for an assumed one with no PS5 row to lead the list: it leads the list then, and says it itself.
     static func seenOnPCLine(_ releases: [Release], spoken: Bool = false, now: Date = .now) -> String? {
         let updates = releases.filter { $0.launch != true }
-        guard let newest = updates.first, let stale = newest.staleLikely(now: now), case .outOnPC(let day) = stale,
-              updates.contains(where: { $0.isPS5Listed && $0.staleLikely(now: now) == nil }) else { return nil }
+        guard let newest = updates.first else { return nil }
+        let day: Date
+        if newest.isPCPatch { day = newest.latestDate }
+        else if case .outOnPC(let seen)? = newest.staleLikely(now: now), updates.contains(where: { $0.isPS5Listed && $0.staleLikely(now: now) == nil }) { day = seen }
+        else { return nil }
         // Ezra's words, 2 Jan. The update is named where its name is a version ("Patch 1.17"); any other title would read as part of the sentence.
         let name = newest.displayName.trimmingCharacters(in: .whitespacesAndNewlines)
         let versioned = name.wholeMatch(of: /(?i)(?:patch|update|hotfix|version|title update)\s+v?\d[\w.\-]*/) != nil

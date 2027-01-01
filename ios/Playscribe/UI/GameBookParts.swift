@@ -1293,11 +1293,11 @@ struct ReleaseTimeline: View {
             // Honest-miss state 2: the newest patch is PC only, said above the list, in secondary text (spec: all poses).
             // PC patches with no PS5 row count here too (bug-320).
             let known = (model.releases(gameID) + model.pcPatches(gameID)).sorted { AppModel.newer($0, $1, by: \.latestDate) }
-            if let line = HonestMiss.pcOnlyLine(known) ?? HonestMiss.seenOnPCLine(known) {
+            if let line = HonestMiss.aboveListLine(known) {
                 DateText(line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.bottom, 8)
-                    .accessibilityLabel(HonestMiss.pcOnlyLine(known, spoken: true) ?? HonestMiss.seenOnPCLine(known, spoken: true) ?? line)
+                    .accessibilityLabel(HonestMiss.aboveListLine(known, spoken: true) ?? line)
                     .accessibilityIdentifier("pcOnlyLine")
             }
             // One column pushes the update, so no row stands for an open page: plain rows, as in s3.png. Book and Tabletop
