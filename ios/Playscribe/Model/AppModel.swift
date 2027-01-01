@@ -620,6 +620,8 @@ final class AppModel {
             // bug-072: a cold launch never resumes on a section from an earlier session; an open game shows its newest update.
             data.nav.chapter = .updates
             data.nav.chapters = nil
+            // bug-338: a library saved with the same game twice shows it once.
+            LibraryDuplicates.mend(&data)
             // s-081-delete-my-data: after Delete my data the relay hears nothing until a game is added, across launches too.
             if storeURL == AppModel.defaultStoreURL { PushRegistrar.held = data.relayHeldAfterDelete == true }
         } else {
@@ -816,6 +818,7 @@ final class AppModel {
 
     /// Opens a game page without adding it to the library (opening is not a watchlist action).
     func browseGame(_ game: CatalogGame) {
+        let game = libraryGame(game)
         if entry(game.id) == nil { browsedGames[game.id] = game }
         openGame(game.id)
     }
@@ -845,7 +848,12 @@ final class AppModel {
 
     func game(_ id: String) -> CatalogGame? { games[id] }
 
-    func entry(_ gameID: String) -> CollectionEntry? { data.collection.first { $0.gameID == gameID } }
+    /// The library's entry for a game. An "igdb-<n>" id finds the bundled game's entry too: they are one game (bug-338).
+    func entry(_ gameID: String) -> CollectionEntry? {
+        if let e = data.collection.first(where: { $0.gameID == gameID }) { return e }
+        guard let id = LibraryDuplicates.bundledID(gameID) else { return nil }
+        return data.collection.first { $0.gameID == id }
+    }
 
     /// Every visible release for a game, newest first. Pending releases are never shown.
     /// s-09: what the comeback page shows for a game, from the player's own play status (we ask, never guess): a break or a finish,
@@ -1381,7 +1389,8 @@ final class AppModel {
         // A game the catalogue does not hold yet (a feed id from a route, an alert or a search hit) opens as the game the
         // app already keeps for it, or the PS5 index game browsed (never added), so its page has a title, basics and the
         // Add to library control instead of opening blank (Quinn, #442: gamepage/alan-wake-2 in Closed).
-        let gameID = game(gameID) == nil ? (canonicalGameID(gameID) ?? gameID) : gameID
+        // bug-338: an "igdb-<n>" id of a bundled game opens the bundled game.
+        let gameID = LibraryDuplicates.bundledID(gameID) ?? (game(gameID) == nil ? (canonicalGameID(gameID) ?? gameID) : gameID)
         var n = nav
         let sameGame = n.gameID == gameID
         // D-1 (0.5.6, Card D): Back from the game goes to where it was opened from. Sections are siblings, so switching one
@@ -2696,7 +2705,9 @@ final class AppModel {
     /// GR-7: add one or more games with a single Undo. A future game defaults to Wishlist (GR-5).
     /// `play` (s-09-play-status): what the player said on the Add sheet; it sticks only to games that end up Owned (an upcoming game goes to Wishlist).
     func addGames(_ list: [CatalogGame], status: OwnershipStatus, play: PlayStatus = .unset) {
-        let new = list.filter { entry($0.id) == nil }
+        // bug-338: every way of adding lands here, so a game is matched by what it is, not by which id it came with.
+        var ids = Set<String>()
+        let new = list.map(libraryGame).filter { entry($0.id) == nil && ids.insert($0.id).inserted }
         guard !new.isEmpty else { return }
         #if INTERNAL
         // r053-tap-opens-tick-adds: the Mac saw ~1.5 s between a tick tap and the screen changing. Time each stage so a run says where.
@@ -2716,17 +2727,17 @@ final class AppModel {
         #if INTERNAL
         lap("markPastAsRead")
         #endif
-        let ids = new.map(\.id)
+        let added = new.map(\.id)
         nav.filter = .all
-        highlight = new.count == 1 ? ids[0] : nil
-        highlightSet = Set(ids)
-        addedOrder = ids
-        nav.anchors["library"] = "lib-\(ids[0])"
+        highlight = new.count == 1 ? added[0] : nil
+        highlightSet = Set(added)
+        addedOrder = added
+        nav.anchors["library"] = "lib-\(added[0])"
         for g in new { startSourceSearch(g) }
         for g in new where sourceSearches[g.id] == nil { startHistoryLoad(g) }
         let text = new.count == 1 ? "Added \(new[0].name)" : "Added \(new.count) games"
         // bug-240 (Marcus): the tour's own "Add N games" already says what happened, and the toast sat over the first update's "Got it".
-        if !tourPicking { show(Toast(text: text, undo: { [weak self] in ids.forEach { self?.removeGame($0, toast: false) } })) }
+        if !tourPicking { show(Toast(text: text, undo: { [weak self] in added.forEach { self?.removeGame($0, toast: false) } })) }
         #if INTERNAL
         lap("toast")
         #endif
