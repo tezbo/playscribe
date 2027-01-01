@@ -21,7 +21,9 @@ struct TappableWalkTests {
             switch self {
             case .game: "game/dawnwalker"
             case .update: "release/dawnwalker/dawnwalker@1.1"
-            case .breakPage: "comeback/dawnwalker/bug"
+            // `/yearormore` counts the updates the app holds. Without it the route reads the game's history from the live feed while the
+            // page is being walked, so the page changed length between runs (run 53112702254: 12 screenfuls and no buttons, 25 before).
+            case .breakPage: "comeback/dawnwalker/bug/yearormore"
             case .library, .add: nil
             }
         }
@@ -55,10 +57,11 @@ struct TappableWalkTests {
                 try #require(r.livePose == pose.expected, "SETUP \(place): the app reads \(r.livePose)")
             }
             let reads = await Self.readToTheEnd(r)
+            let heights = Self.scrollViews(in: r.controller.view).map { Int($0.contentSize.height) }
             FoldHost.dispose(r)
             // A screen that reports nothing has not been tested, so it must not pass.
             let count = reads.map(\.count).reduce(0, +)
-            HarnessRules.require(count >= 2, "SETUP \(place): only \(count) tappable frames found")
+            HarnessRules.require(count >= 2, "SETUP \(place): only \(count) tappable frames found in \(reads.count) reads; comebackOpen \(String(describing: model.nav.comebackOpen)), page heights \(heights)")
             print("harness error: [info] t-081 \(place): \(reads.map(\.count)) frames read")
             HarnessRules.require(reads.count <= Self.cap, "SETUP \(place): the page did not end within \(Self.cap) scrolls, so it was not all read")
 
@@ -78,6 +81,7 @@ struct TappableWalkTests {
         func now() -> [CGRect] { (r.box?.frames ?? []).map { $0.offsetBy(dx: -origin.left, dy: -origin.top) } }
         func settle() async { for _ in 0..<2 { r.window.layoutIfNeeded(); try? await Task.sleep(for: .milliseconds(100)) } }
         var reads = [now()]
+        var ended = false
         for _ in 0..<cap {
             var moved: [UIScrollView] = []
             for s in scrollViews(in: r.controller.view) {
@@ -88,7 +92,14 @@ struct TappableWalkTests {
                 s.setContentOffset(CGPoint(x: s.contentOffset.x, y: next), animated: false)
                 moved.append(s)
             }
-            guard !moved.isEmpty else { break }
+            if moved.isEmpty {
+                // Look once more after a pause: a section that arrives late makes the page longer.
+                if ended { break }
+                ended = true
+                try? await Task.sleep(for: .milliseconds(500))
+                continue
+            }
+            ended = false
             await settle()
             let before = now()
             for s in moved { s.setContentOffset(CGPoint(x: s.contentOffset.x, y: s.contentOffset.y - 12), animated: false) }
