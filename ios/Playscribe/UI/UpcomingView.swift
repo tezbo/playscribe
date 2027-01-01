@@ -274,7 +274,7 @@ struct UpcomingView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .topLeading)
             }
-            .contentShape(Rectangle())
+            .contentShape(Rectangle()).contentShape(.accessibility, Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
@@ -305,6 +305,8 @@ struct UpcomingView: View {
                     Text(move).font(PlayscribeFont.caption.weight(.semibold)).foregroundStyle(PlayscribeRole.action).lineLimit(2)
                 }
             }
+            // The tile as drawn takes the touch and is the frame VoiceOver lists (bug-321: one drawn 208 pt tall was listed as 495).
+            .contentShape(Rectangle()).contentShape(.accessibility, Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
