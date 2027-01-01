@@ -1726,6 +1726,20 @@ sectionmenu) # bug-282: the game page's section menu open at AX5 in Closed: one 
   SLTOP=20; launch -qaRoute gamepage/dawnwalker -UIPreferredContentSizeCategoryName $AX5; sl_tap "section picker" sections; snap sectionmenu "1-whatsnew"
   sl_tap '"Companion"' pick; sleep 2; sl_tap "section picker" again; snap sectionmenu "2-companion"
   sim-use ui --device "$UDID" 2>/dev/null | grep -E ' Button ' | cut -c1-150 ;;
+shelfearly) # EVIDENCE ONLY (s-081): swipe back while the page is still growing (Apple forums 796805: the tile can stay missing). Closed; the zoom slowed, then at full speed.
+  SLTOP=20
+  for v in 0.1:1 0.1:2 0.1:4 0.2:1 0.2:2 1:0 1:0 1:0; do sp=${v%%:*}; w=${v#*:}; k=$((${k:-0}+1))
+    launch -qaRoute library/playing -qaAppearance light -qaShelfTrace YES -qaSlow "$sp"; sleep 5
+    c=$(xcrun simctl get_app_container "$UDID" co.codeconnectors.playscribe data); rm -f "$c/Documents/qa-shelf.txt"
+    sl_tap '#tile-dawnwalker' "early$k" & tp=$!
+    for z in $(seq 1 60); do grep -q willAppear "$c/Documents/qa-shelf.txt" 2>/dev/null && break; sleep 0.2; done
+    sleep "$w"; xcrun simctl io "$UDID" screenshot "$OUT/$SHA-early$k-before.png" >/dev/null 2>&1 &
+    python3 -c 'import time; print(time.time(), "swipe starts")' >> "$c/Documents/qa-shelf.txt"
+    sim-use swipe --from 2,400 --to 380,400 --duration 0.3 --device "$UDID" >/dev/null 2>&1
+    python3 -c 'import time; print(time.time(), "swipe done")' >> "$c/Documents/qa-shelf.txt"
+    wait $tp; sleep 25; snap shelfearly "$k-speed$sp"
+    echo "early$k speed $sp wait $w:"; grep -E "ppear|swipe" "$c/Documents/qa-shelf.txt" | sed 's/^/  /'
+    sim-use ui --device "$UDID" 2>/dev/null | grep -E 'tile-dawnwalker|Back to Library' | cut -c1-120; done ;;
 shelffold) # s-081 trial, part 2 (Iris): open by tile in Closed, fold, go back: into the game's own tile, wherever the grid put it. Swipes and drags are not here: sim-use's edge swipe starts no back gesture with the Duo open (Quinn, 1 Jan), so ios-ui-one's recorder drives those.
   SLTOP=20; for v in tabletop:120:portrait book:120:landscape-left openl:180:landscape-left; do IFS=: read -r n d o <<<"$v"
     launch -qaRoute library/playing -qaAppearance light; sleep 5; shtap; sleep 3

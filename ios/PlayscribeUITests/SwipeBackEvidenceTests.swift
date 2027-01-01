@@ -34,26 +34,6 @@ final class SwipeBackEvidenceTests: XCTestCase {
         step("pull") { at(0.3, pose == "tabletop" ? 0.6 : 0.3).press(forDuration: 0.05, thenDragTo: at(0.3, 0.95), withVelocity: 900, thenHoldForDuration: 0) }
         if pose == "tabletop" { step("stage") { at(0.4, 0.15).press(forDuration: 0.05, thenDragTo: at(0.4, 0.48), withVelocity: 900, thenHoldForDuration: 0) } }
         step("back") { at(0.005, y).press(forDuration: 0.1, thenDragTo: at(0.85, y), withVelocity: 250, thenHoldForDuration: 0.2) }
-        // XCUITest waits for an app to settle between gestures, which let every opening finish (run 53089603930). Gestures sent through
-        // SpringBoard's coordinates don't wait for Playscribe, so these land while the page is still growing.
-        let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        let f = tile.exists ? tile.frame : .zero, size = w.frame.size
-        print("EVIDENCE \(way) springboard \(board.frame) window \(w.frame) tile \(f)")
-        func raw(_ x: Double, _ y: Double) -> XCUICoordinate { board.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: y)) }
-        for i in 1...5 {
-            guard tile.exists, tile.isHittable else { print("EVIDENCE \(way) early\(i): tile not hittable"); break }
-            let tap = raw(f.midX, min(f.midY, size.height - 40)), from = raw(4, size.height * y), to = raw(size.width * 0.8, size.height * y)
-            let t = Date().timeIntervalSince1970
-            tap.tap()
-            from.press(forDuration: 0.02, thenDragTo: to, withVelocity: 1500, thenHoldForDuration: 0)
-            let t2 = Date().timeIntervalSince1970
-            usleep(700_000)
-            let soon = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); soon.name = "\(way)-early\(i)-soon"; soon.lifetime = .keepAlways; add(soon)
-            sleep(3)
-            print("EVIDENCE \(way) early\(i) tap \(t) swiped by \(t2) pageStillOpen=\(back.exists) tileHittable=\(tile.exists && tile.isHittable)")
-            let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "\(way)-early\(i)"; shot.lifetime = .keepAlways; add(shot)
-            if back.exists { back.tap(); sleep(2) }
-        }
         app.terminate()
     }
 }
