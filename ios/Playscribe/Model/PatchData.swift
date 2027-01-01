@@ -80,6 +80,7 @@ nonisolated struct NoteItem: Codable, Hashable {
         spoiler = try c.decodeIfPresent(Bool.self, forKey: .spoiler)
         category = try c.decodeIfPresent(String.self, forKey: .category)
         pcOnly = try c.decodeIfPresent(Bool.self, forKey: .pcOnly) ?? false
+        note = ((try? c.decodeIfPresent(Bool.self, forKey: .note)) ?? nil) ?? false
     }
 
     /// bug-188 (product owner, beta 5; Priya and Theo, rule on the card): a technical line is never a story spoiler, even after a
@@ -131,6 +132,9 @@ nonisolated struct NoteItem: Codable, Hashable {
     var category: String?
     /// The feed marks a line that is only about PC (docs/api.md); a missing key is false.
     var pcOnly: Bool = false
+    /// bug-313: the feed marks a line that is a note or an instruction, not a change ("IMPORTANT NOTE: New Game+ will only appear…"). It
+    /// shows in the notes; the break page neither counts nor lists it. A missing or unreadable key is false.
+    var note: Bool = false
 }
 
 nonisolated struct NoteSection: Codable, Hashable {
