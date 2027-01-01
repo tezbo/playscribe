@@ -380,6 +380,7 @@ Open becomes Book, and Open portrait becomes Tabletop, with nothing moving excep
 - **D-1a Going back (s-081, Terry 29 Dec; spec: Iris).** Settings, Going back, offers Shelf (default) and Slide.
   - Shelf: a game opened by tapping its tile in the Library grid grows out of that tile and shrinks back into it. A game opened any other way (list row, search, an alert, the front cover, another game), or in Tabletop, slides. Reduce Motion gives the system's cross-fade (T-4).
   - The motion is chosen as the game opens and stays the page's own until it closes: a section, a fold, a second game on top or a changed setting never rebuilds the open page or loses its place. So a game opened from its tile and then folded to Tabletop still shrinks back into its own tile; with the tile gone or off screen it slides or fades, never into another game's tile or an empty spot (Iris, 1 Jan).
+  - Pulling down at the top of a page scrolls it and never closes it. The left-edge swipe works as on any page (Iris, 1 Jan).
   - Nothing on either page re-wraps while it moves (bug-261).
 - **D-2 State never changes with pose.**
   - These live in one scene model (`@SceneStorage` plus the navigation path) shared by both displays: the open game, the selected release, the chapter, the Page scroll anchor, search text and a playing video.

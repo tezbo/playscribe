@@ -43,7 +43,44 @@ extension View {
 
     /// A game page pushed in the Library stack: the zoom when this push gets it, else the stack's own slide.
     @ViewBuilder func shelfDestination(_ gameID: String, in namespace: Namespace.ID?, zooms: Bool) -> some View {
-        if zooms, let namespace { navigationTransition(.zoom(sourceID: gameID, in: namespace)) } else { self }
+        if zooms, let namespace {
+            background { PullStaysOpen().allowsHitTesting(false).accessibilityHidden(true) }
+                .navigationTransition(.zoom(sourceID: gameID, in: namespace))
+        } else { self }
+    }
+}
+
+/// Pulling down at the top of a page never closes it (Iris, 1 Jan). The system zoom also goes back on a pull down and SwiftUI has no
+/// switch for that, so a downward pan of our own sits on the pushed page and the zoom's pull waits for it to fail. It does nothing
+/// itself: scrolling runs alongside it, and the left-edge swipe never waits. Filmed in Open, run 53089603930.
+struct PullStaysOpen: UIViewControllerRepresentable {
+    func makeUIViewController(context: Context) -> Finder { Finder() }
+    func updateUIViewController(_ c: Finder, context: Context) {}
+
+    final class Finder: UIViewController, UIGestureRecognizerDelegate {
+        private(set) lazy var pull: UIPanGestureRecognizer = {
+            let pan = UIPanGestureRecognizer()
+            pan.cancelsTouchesInView = false
+            pan.delegate = self
+            return pan
+        }()
+
+        override func viewDidAppear(_ animated: Bool) {
+            super.viewDidAppear(animated)
+            guard pull.view == nil else { return }
+            var page: UIViewController = self
+            while let up = page.parent, !(up is UINavigationController) { page = up }
+            if page.parent is UINavigationController { page.view.addGestureRecognizer(pull) }
+        }
+
+        static func isPullDown(_ v: CGPoint) -> Bool { v.y > abs(v.x) }
+
+        func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool { Self.isPullDown(pull.velocity(in: pull.view)) }
+        func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool { true }
+        /// Only the page's own pans wait: not the edge swipe, and not a scroll view's (those sit on their own views).
+        func gestureRecognizer(_ g: UIGestureRecognizer, shouldBeRequiredToFailBy other: UIGestureRecognizer) -> Bool {
+            other.view === g.view && other is UIPanGestureRecognizer && !(other is UIScreenEdgePanGestureRecognizer)
+        }
     }
 }
 
