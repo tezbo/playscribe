@@ -53,6 +53,18 @@ test('bug-313: a line that says what changed is a change, however it opens', () 
   assert.ok(tagNotes([section('Changes', ...CHANGES)]).every((s) => s.items.every((i) => !i.note)))
 })
 
+test('bug-313: a change told after a label is a change, and a plain notice stays a note (Quinn on #1221)', () => {
+  for (const t of [
+    '(Important!) The Day 8 plague research storyline could reset on its own — fixed.',
+    'Note: Multi-projectile weapons now only consume copper once.',
+    'Please note: You can now Fast Travel to Fort Atlas for free.',
+    '(Important!) Everyone’s skin should now look less plastic and be less shiny.',
+    'Note: Weather settings are now saved after a game load and after closing the gameplay menu',
+  ]) assert.equal(isPlayerNote(t), false, t)
+  for (const t of ['Note: From now on, updates will continue weekly to ensure additions and bug fixes are correct.', 'Warning: Players now found editing their level will be banned.', 'Note: this update may take a while to download.'])
+    assert.equal(isPlayerNote(t), true, t)
+})
+
 test('bug-313: a download size goes when the app shows it elsewhere, and is a note when nothing else holds it', () => {
   const sizes = section('Patch Sizes', 'Ubisoft Connect: 12.27 GB', 'Steam: 7.8 GB', 'Xbox Series X|S: 15.02 GB', 'PlayStation®5: 5.26 GB', 'PlayStation®4: 13.42 GB', 'Xbox One: 13.8 GB')
   const more = ['Patch Size: 12 MB', 'PS5 – 5 GB', 'Steam : About 6 GB (With High Resolution Texture Pack: About 16 GB total)', 'PlayStation 5: 22.9 GB (Version #: 01.014.000)', 'Download size: ~230MB']
