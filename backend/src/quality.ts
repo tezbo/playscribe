@@ -2,7 +2,9 @@
 //  - a PC version is never shown as a PS5 version;
 //  - no source names or credits in user-facing fields (Terry's rule: verification tags are the only provenance).
 import { timeProblems } from './igdbBasics.ts'
+import { isPlayerNote, isSizeLine } from './ingest/notes.ts'
 import { isSignOff, saysFixed } from './issues.ts'
+import type { NoteSection } from './types.ts'
 import { gameNamesOf, launchOfOtherGame, type GameNames } from './launches.ts'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -113,6 +115,22 @@ export const looseDateProblems = (files: { game?: { id: string; ps5Release?: str
 export const issueProblems = (files: { game?: { id: string }; issues?: { text: string }[] }[]): string[] =>
   files.flatMap((f) => (f.issues ?? []).flatMap((i) => (saysFixed(i.text) ? [`${f.game?.id}: known issue "${i.text.slice(0, 80)}" says it is fixed`] : isSignOff(i.text) ? [`${f.game?.id}: known issue "${i.text.slice(0, 80)}" is a sign-off`] : [])))
 
+/** bug-313: a note, an instruction or a download size counted as a change, or a digest that disagrees with the lines it counts. */
+export const noteProblems = (files: { releases?: { id: string; digest?: Partial<Record<string, unknown>>; notes?: NoteSection[] }[] }[]): string[] =>
+  files.flatMap((f) =>
+    (f.releases ?? []).flatMap((r) => {
+      const items = (r.notes ?? []).flatMap((s) => s.items ?? [])
+      const counted = items.filter((i) => i.note !== true)
+      const out = counted.filter((i) => isPlayerNote(i.text) || isSizeLine(i.text)).map((i) => `${r.id}: "${i.text.slice(0, 80)}" is a note or a size, counted as a change`)
+      out.push(...items.filter((i) => i.note && i.category !== 'other').map((i) => `${r.id}: note "${i.text.slice(0, 80)}" has category ${i.category}`))
+      for (const k of ['new', 'fixed', 'balance', 'other'] as const) {
+        const n = counted.filter((i) => !i.pcOnly && (i.category ?? 'other') === k).length
+        if (r.digest && r.digest[k] !== n) out.push(`${r.id}: digest says ${r.digest[k]} ${k}, its lines say ${n}`)
+      }
+      return out
+    }),
+  )
+
 /** Reads v1/games/*.json under a feed root. */
 export const feedProblems = (root: string, opts: { plusGames?: boolean } = {}): string[] => {
   const dir = join(root, 'v1', 'games')
@@ -122,7 +140,7 @@ export const feedProblems = (root: string, opts: { plusGames?: boolean } = {}): 
     .filter((f) => f.endsWith('.json'))
     .flatMap((f) => {
       const file = JSON.parse(readFileSync(join(dir, f), 'utf8'))
-      return [...(file.releases ?? []).flatMap(releaseProblems), ...launchProblems([file], known), ...issueProblems([file]), ...looseDateProblems([file])]
+      return [...(file.releases ?? []).flatMap(releaseProblems), ...launchProblems([file], known), ...issueProblems([file]), ...noteProblems([file]), ...looseDateProblems([file])]
     })
   return [...games, ...timeProblems(join(root, 'v1')), ...feedContractProblems(root), ...plusCoverProblems(root), ...(opts.plusGames === false ? [] : plusGameProblems(root)), ...coverageProblems(index as Parameters<typeof coverageProblems>[0])]
 }

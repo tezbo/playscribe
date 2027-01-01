@@ -50,6 +50,7 @@ export const contractProblems = {
           if (i?.platforms != null && (!Array.isArray(i.platforms) || i.platforms.some((p: J) => !PLATFORM.includes(p)))) out.push(`${w}.notes item: platforms has a value 0.2.0 cannot decode`)
           if (i?.ps5ProOnly != null && typeof i.ps5ProOnly !== 'boolean') out.push(`${w}.notes item: ps5ProOnly is not Bool`)
           if (i?.spoiler != null && typeof i.spoiler !== 'boolean') out.push(`${w}.notes item: spoiler is not Bool`)
+          if (i?.note != null && typeof i.note !== 'boolean') out.push(`${w}.notes item: note is not Bool`)
         }
       }
     if (!Array.isArray(r.platforms)) out.push(`${w}.platforms: not an array`)
