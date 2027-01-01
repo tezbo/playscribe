@@ -39,7 +39,9 @@ import { gameFromRow, getRelease, listReleases, newsOf, releaseFromRow, sourceCh
 // 1 Jan 2027 AEDT (bug-308): raised so an open app drops PS5 rows assumed for a game dated only to a year.
 // 2 Jan 2027 AEDT (bug-313): raised, notes to the player and download sizes are no longer counted as changes, and a tuning figure is a balance change.
 // 2 Jan 2027 AEDT (bug-303): raised so an open app re-reads known issues: fixed ones, headings, and ones a mere name had marked as fixed.
-export const SHAPE_STAMP = '2027-01-01T16:01:00.000Z'
+// 2 Jan 2027 AEDT (bug-326): raised so an open app drops greetings, goodbyes and thank-yous that were counted as changes.
+// 2 Jan 2027 AEDT (bug-328): raised, a fix or a technical line that opens with a tuning verb is no longer a balance change.
+export const SHAPE_STAMP = '2027-01-01T17:42:00.000Z'
 /** Names of every game in the database, so a sibling's launch is known for what it is (bug-297). */
 const knownNames = (db: DB) => gameNamesOf((db.prepare('SELECT name FROM games').all() as { name: string }[]).map((r) => r.name))
 const write = (path: string, data: unknown) => writeFileSync(path, JSON.stringify(data, null, 1) + '\n')
