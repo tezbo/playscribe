@@ -1724,7 +1724,10 @@ topedge311) # bug-311: Closed upright, scrolled a little at a time: no strip cro
       launch -qaRoute "$r" -qaAppearance "$ap"; sleep 5
       [ "$n" = news ] && { sim-use tap --label News --device "$UDID" >/dev/null 2>&1; sleep 4; }
       snap topedge311 "$n-$ap-0"
-      for k in 1 2 3; do sim-use swipe --from 200,500 --to 200,330 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap topedge311 "$n-$ap-$k"; done; done; done ;;
+      if [ "$n" = lib ]; then hd=$(did)   # the front cover settles whole or gone once let go, so its part-scrolled state is shot with the finger still down
+        sim-use swipe --from 200,620 --to 200,320 --duration 8 --device "$UDID" >/dev/null 2>&1 &
+        for h in a b c d; do sleep 2; xcrun simctl io "$UDID" screenshot --display=$hd "$OUT/$SHA-topedge311-$n-$ap-held-$h-shot.png" >/dev/null 2>&1; done; wait $!; sleep 2; fi
+      for k in 1 2 3 4; do sim-use swipe --from 200,620 --to 200,400 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap topedge311 "$n-$ap-$k"; done; done; done ;;
 sectionmenu) # bug-282: the game page's section menu open at AX5 in Closed: one tick, on the section in use, with What's new and then Companion in use.
   SLTOP=20; launch -qaRoute gamepage/dawnwalker -UIPreferredContentSizeCategoryName $AX5; sl_tap "section picker" sections; snap sectionmenu "1-whatsnew"
   sl_tap '"Companion"' pick; sleep 2; sl_tap "section picker" again; snap sectionmenu "2-companion"
