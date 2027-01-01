@@ -480,6 +480,87 @@
       ],
       "igdbId": 119133,
       "ps5TitleIds": [],
+      "ps5Confirmed": {
+        "1.03": {
+          "at": "2022-03-17T03:15:48Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-patch-notes-v1-03"
+        },
+        "1.04": {
+          "at": "2022-04-19T15:00:25Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-patch-notes-v1-04"
+        },
+        "1.04.1": {
+          "at": "2022-04-26T15:00:41Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-patch-notes-v1-04-1"
+        },
+        "1.06": {
+          "at": "2022-08-09T16:00:24Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-patch-notes-v1-06"
+        },
+        "1.08.1": {
+          "at": "2022-12-16T01:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-patch-notes-v1-08-1"
+        },
+        "1.09": {
+          "at": "2023-03-23T16:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-patch-notes-v1-09"
+        },
+        "1.09.1": {
+          "at": "2023-04-18T09:15:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-patch-notes-v-1-09-1"
+        },
+        "1.12": {
+          "at": "2024-06-19T16:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-patch-notes-version-1-12"
+        },
+        "1.12.3": {
+          "at": "2024-07-04T06:59:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-patch-notes-version-1-12-3"
+        },
+        "1.13": {
+          "at": "2024-07-29T07:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-patch-notes-version-1-13"
+        },
+        "1.13.2": {
+          "at": "2024-08-08T07:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-patch-notes-version-1-13-2"
+        },
+        "1.14": {
+          "at": "2024-09-11T09:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-patch-notes-version-1-14"
+        },
+        "1.15": {
+          "at": "2024-10-02T07:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-patch-notes-version-1-15"
+        },
+        "1.16": {
+          "at": "2024-10-17T07:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-patch-notes-version-1-16"
+        },
+        "1.16.1": {
+          "at": "2025-08-21T10:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-patch-notes-version-1-16-1"
+        },
+        "1.17": {
+          "at": "2026-08-27T07:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-patch-notes-version-1-17"
+        },
+        "1.17.2": {
+          "at": "2026-10-20T07:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-tarnished-edition-patch-1-17-2",
+          "changes": {
+            "Bug fixes": [
+              "Fixed the Gold Tattoo Chest armor not displaying correctly while Hide Helmet is on.",
+              "Fixed wrong left-hand visuals when the Repeating Crossbow Skill is used in the left hand with Leontiel's Greatsword in the right.",
+              "Fixed Piquebone Arrows and Fletched Piquebone Arrows causing status buildup when shot in a certain way.",
+              "Corrected some text in the credits."
+            ],
+            "Fixes only on PS4 and PS5": [
+              "Improved security for network features."
+            ]
+          }
+        }
+      },
       "sources": [
         {
           "id": "elden-ring-steam",
@@ -521,7 +602,7 @@
     "witcher-3-remastered": {
       "name": "The Witcher 3: Wild Hunt Remastered",
       "aliases": [
-        "The Witcher 3: Wild Hunt \u2014 Remastered",
+        "The Witcher 3: Wild Hunt — Remastered",
         "Witcher 3 Remastered"
       ],
       "igdbId": 415005,
@@ -688,11 +769,16 @@
     },
     "gta-vi": {
       "name": "Grand Theft Auto VI",
-      "aliases": ["GTA 6", "GTA VI"],
+      "aliases": [
+        "GTA 6",
+        "GTA VI"
+      ],
       "igdbId": 52189,
       "ps5TitleIds": [],
       "sources": [],
-      "links": { "official": "https://www.rockstargames.com/VI" },
+      "links": {
+        "official": "https://www.rockstargames.com/VI"
+      },
       "sourceGap": {
         "reason": "No Steam store page, so auto-onboarding skipped it, and no official patch page we may read has been identified yet. Rockstar's newsroom is behind terms that bar automated reading (Terry: Rockstar stays barred); no other official patch channel was found.",
         "next": "Priya: gap hunt for the studio's or publisher's own patch page; register it the day one is found.",
@@ -704,7 +790,9 @@
       "igdbId": 343335,
       "ps5TitleIds": [],
       "sources": [],
-      "links": { "official": "https://silverpalace.elementagames.com/" },
+      "links": {
+        "official": "https://silverpalace.elementagames.com/"
+      },
       "sourceGap": {
         "reason": "No Steam store page, so auto-onboarding skipped it, and no official patch page we may read has been identified yet.",
         "next": "Priya: gap hunt for the studio's or publisher's own patch page; register it the day one is found.",
@@ -716,7 +804,9 @@
       "igdbId": 26192,
       "ps5TitleIds": [],
       "sources": [],
-      "links": { "official": "https://www.playstation.com/en-us/games/the-last-of-us-part-ii/" },
+      "links": {
+        "official": "https://www.playstation.com/en-us/games/the-last-of-us-part-ii/"
+      },
       "sourceGap": {
         "reason": "No Steam store page, so auto-onboarding skipped it, and no official patch page we may read has been identified yet. Sony first-party: patch notes sit on playstation.com support pages, whose terms bar automated access (s.10).",
         "next": "Priya: gap hunt for the studio's or publisher's own patch page; register it the day one is found.",
@@ -728,7 +818,9 @@
       "igdbId": 11156,
       "ps5TitleIds": [],
       "sources": [],
-      "links": { "official": "https://www.guerrilla-games.com/play/horizon" },
+      "links": {
+        "official": "https://www.guerrilla-games.com/play/horizon"
+      },
       "sourceGap": {
         "reason": "No Steam store page, so auto-onboarding skipped it, and no official patch page we may read has been identified yet. Sony first-party: patch notes sit on playstation.com support pages, whose terms bar automated access (s.10).",
         "next": "Priya: gap hunt for the studio's or publisher's own patch page; register it the day one is found.",
@@ -740,7 +832,9 @@
       "igdbId": 178282,
       "ps5TitleIds": [],
       "sources": [],
-      "links": { "official": "https://hsr.hoyoverse.com/" },
+      "links": {
+        "official": "https://hsr.hoyoverse.com/"
+      },
       "sourceGap": {
         "reason": "No Steam store page, so auto-onboarding skipped it, and no official patch page we may read has been identified yet. HoYoverse's official news has no documented feed and its terms have not been cleared for automated reading (the same ask as Genshin Impact, held until 0.9).",
         "next": "Priya: gap hunt for the studio's or publisher's own patch page; register it the day one is found.",
@@ -752,7 +846,9 @@
       "igdbId": 218551,
       "ps5TitleIds": [],
       "sources": [],
-      "links": { "official": "https://store.playstation.com/en-us/product/UP4312-PPSA09692_00-9057981035270482" },
+      "links": {
+        "official": "https://store.playstation.com/en-us/product/UP4312-PPSA09692_00-9057981035270482"
+      },
       "sourceGap": {
         "reason": "A small PS5 release with no studio site and no Steam page; its only official page is the PlayStation Store listing, which we link but may not read.",
         "next": "Priya: gap hunt for the publisher's own patch page; register it the day one is found.",
@@ -764,7 +860,9 @@
       "igdbId": 347637,
       "ps5TitleIds": [],
       "sources": [],
-      "links": { "official": "https://www.playstation.com/en-us/games/end-of-abyss/" },
+      "links": {
+        "official": "https://www.playstation.com/en-us/games/end-of-abyss/"
+      },
       "sourceGap": {
         "reason": "No Steam store page, so auto-onboarding skipped it, and no official patch page we may read has been identified yet.",
         "next": "Priya: gap hunt for the studio's or publisher's own patch page; register it the day one is found.",
@@ -776,7 +874,9 @@
       "igdbId": 68353,
       "ps5TitleIds": [],
       "sources": [],
-      "links": { "official": "https://unicorn-overlord.com/en/" },
+      "links": {
+        "official": "https://unicorn-overlord.com/en/"
+      },
       "sourceGap": {
         "reason": "No Steam store page, so auto-onboarding skipped it, and no official patch page we may read has been identified yet.",
         "next": "Priya: gap hunt for the studio's or publisher's own patch page; register it the day one is found.",
@@ -788,7 +888,9 @@
       "igdbId": 266157,
       "ps5TitleIds": [],
       "sources": [],
-      "links": { "official": "https://www.konami.com/efootball/en/" },
+      "links": {
+        "official": "https://www.konami.com/efootball/en/"
+      },
       "sourceGap": {
         "reason": "The same service and Steam app as eFootball, so auto-onboarding counted it once. Konami's terms of use bar automated reading and Terry did not approve it (3 Dec 2026).",
         "next": "Terry: written permission from Konami, if he ever asks for it. Until then an honest miss.",
@@ -1776,6 +1878,78 @@
       "name": "Elden Ring Nightreign",
       "igdbId": 325591,
       "ps5TitleIds": [],
+      "aliases": [
+        "Nightreign"
+      ],
+      "ps5Confirmed": {
+        "1.01": {
+          "at": "2025-05-29T12:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-nightreign-patch-notes-version-1-01"
+        },
+        "1.01.1": {
+          "at": "2025-06-02T11:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-nightreign-patch-notes-version-1-01-1"
+        },
+        "1.01.2": {
+          "at": "2025-06-10T09:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-nightreign-patch-notes-version-1-01-2"
+        },
+        "1.01.3": {
+          "at": "2025-06-18T07:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-nightreign-patch-notes-version-1-01-3"
+        },
+        "1.01.6": {
+          "at": "2025-07-04T08:30:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-nightreign-hotfix-regulation-ver-1-01-6",
+          "hotfix": true
+        },
+        "1.01.5": {
+          "at": "2025-07-16T07:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-nightreign-patch-notes-version-1-01-5"
+        },
+        "1.02": {
+          "at": "2025-07-31T09:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-nightreign-patch-notes-version-1-02"
+        },
+        "1.02.1": {
+          "at": "2025-08-12T09:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-nightreign-patch-notes-version-1-02-1"
+        },
+        "1.02.2": {
+          "at": "2025-09-10T13:30:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-nightreign-patch-notes-version-1-02-2"
+        },
+        "1.02.3": {
+          "at": "2025-09-24T13:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-nightreign-patch-notes-version-1-02-3"
+        },
+        "1.02.4": {
+          "at": "2025-10-08T09:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-nightreign-patch-notes-version-1-02-4"
+        },
+        "1.03": {
+          "at": "2025-12-03T23:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-nightreign-patch-notes-version-1-03"
+        },
+        "1.03.1": {
+          "at": "2025-12-17T08:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-nightreign-patch-notes-version-1-03-1"
+        },
+        "1.03.2": {
+          "at": "2026-01-15T15:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-nightreign-patch-notes-version-1-03-2"
+        },
+        "1.03.5": {
+          "at": "2026-03-31T07:00:00Z",
+          "page": "https://www.bandainamcoent.com/news/elden-ring-nightreign-hotfix-1-03-5",
+          "hotfix": true,
+          "changes": {
+            "Bug fixes": [
+              "Fixed performance dropping for all players in a multiplayer Expedition after certain actions were repeated."
+            ]
+          }
+        }
+      },
       "sources": [
         {
           "id": "elden-ring-nightreign-steam",
@@ -1788,9 +1962,6 @@
           "fetch": "auto",
           "ps5Signal": "explicit"
         }
-      ],
-      "aliases": [
-        "Nightreign"
       ]
     },
     "doom-the-dark-ages": {
