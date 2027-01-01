@@ -13,7 +13,7 @@ import { openDb } from '../db.ts'
 import { exportOneGame, exportStatic } from '../export.ts'
 import { failingSources, healthSummary } from '../health.ts'
 import { infoContractProblems } from '../contract.ts'
-import { feedProblems, plusGameGaps, plusGameProblems, registryCoverProblems } from '../quality.ts'
+import { feedProblems, stuckAnnouncedIn, plusGameGaps, plusGameProblems, registryCoverProblems } from '../quality.ts'
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { checkedFile, claimsCheck } from '../checked.ts'
@@ -109,6 +109,7 @@ for (const h of sick) console.log(`::error title=Source failing::${h.sourceId} f
 if (exportDir && !args.includes('--hot') && !igdbArg) for (const gap of plusGameGaps(exportDir, plusUnidentified)) console.log(`::warning title=PS Plus game incomplete::${gap}`)
 const problems = exportDir ? [...feedProblems(exportDir, { plusGames: false }), ...(args.includes('--hot') || igdbArg ? [] : plusGameProblems(exportDir, plusUnidentified)), ...(igdb ? registryCoverProblems(JSON.parse(readFileSync(join(exportDir, 'v1', 'index.json'), 'utf8'))) : [])] : []
 for (const p of problems) console.log(`::error title=Data quality::${p}`)
+if (exportDir && !args.includes('--hot') && !igdbArg) for (const p of stuckAnnouncedIn(exportDir)) console.log(`::warning title=Still announced::${p}`)
 if (exportDir) for (const p of infoContractProblems(exportDir)) console.log(`::warning title=Info shard breaks 0.2.0::${p}`)
 if (process.env.GITHUB_STEP_SUMMARY) {
   const md = [lagMd ?? '', lagStatsSummary(lagWeek), healthSummary(sick), problems.length ? `## Data quality\n\n${problems.map((p) => `- ${p}`).join('\n')}\n` : ''].filter(Boolean).join('\n')

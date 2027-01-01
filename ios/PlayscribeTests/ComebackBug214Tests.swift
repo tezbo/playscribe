@@ -75,7 +75,7 @@ struct ComebackBug214Tests {
         #expect(status.since == PlayStatus.openEnded)
         let s = ComebackSummary(releases: [old, inYear, newer], since: status.since!, now: Self.now)
         #expect(s.updates.map(\.id) == ["Patch 2", "Patch 1"], "an update older than a year is not something a player who left a year ago has had (Marcus, c689dd1a)")
-        #expect(s.stageLine == "2 PS5 updates since your break", "no 1970 date is printed")
+        #expect(s.stageLine == "2 PS5 updates in the last year", "no 1970 date is printed, and the words name the year that is counted (bug-316)")
         #expect(ComebackSummary(releases: [old], since: status.since!, now: Self.now).isEmpty, "nothing in the last year: no page, as with any break")
     }
 
