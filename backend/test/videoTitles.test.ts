@@ -20,6 +20,13 @@ test('bug-319: a game is never left without a video, and an unread title changes
   assert.deepEqual(namedVideos(only, 'Hollow Knight: Silksong', new Map()), only)
 })
 
+test('bug-319: a publisher whose own channel is a console maker keeps three videos, last (Forza Horizon 5)', () => {
+  const ids = ['a', 'b', 'c', 'd', 'e']
+  const titles = new Map(ids.map((i) => [i, { title: i === 'd' ? 'Forza Horizon 5 Official Announce Trailer' : i === 'a' ? 'Forza Horizon 5 on Xbox Game Pass' : `Forza Horizon 5 ${i} Gameplay Trailer`, channel: i === 'e' ? 'Forza' : 'XBOX' }]))
+  const out = namedVideos(ids.map((youtubeId) => ({ youtubeId, name: 'Trailer' })), 'Forza Horizon 5', titles)
+  assert.deepEqual(out.map((v) => v.youtubeId), ['e', 'b', 'c'])
+})
+
 test('bug-319: the short name leaves out the game, the event, the platform and any site', () => {
   const cases: [string, string, string | null][] = [
     ['Split Fiction - Story Trailer | PS5 Games', 'Split Fiction', 'Story Trailer'],
@@ -28,6 +35,10 @@ test('bug-319: the short name leaves out the game, the event, the platform and a
     ['SILENT HILL 2 Teaser Trailer (4K: EN) | KONAMI', 'Silent Hill 2', 'Teaser Trailer'],
     ['Horizon Zero Dawn - E3 2016 Trailer I PS4', 'Horizon Zero Dawn', 'E3 Trailer'],
     ['Tanuki: Pon\'s Summer — IGN Live Official Trailer', "Tanuki: Pon's Summer", null],
+    ['Destiny 2 – Official “What is Destiny 2?” Trailer', 'Destiny 2', null],
+    ['RV There Yet? Announcement Trailer', 'RV There Yet?', 'Announcement Trailer'],
+    ['CRSED: F.O.A.D. Trailer', 'CRSED: F.O.A.D.', null],
+    ['Dispatch Reveal Trailer The Game Awards 2024', 'Dispatch', 'Reveal Trailer'],
     ['Path of Exile 2 Official Trailer', 'Path of Exile 2', null],
     ['ELDEN RING ストーリートレーラー 【2021 The Game Awards】', 'Elden Ring', null],
   ]
