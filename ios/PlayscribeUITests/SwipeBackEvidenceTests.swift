@@ -1,3 +1,4 @@
+import ObjectiveC
 import XCTest
 
 /// EVIDENCE ONLY (s-081, never merged): Shelf on one game, from its tile, in the pose the workflow folded to. For each way of stopping
@@ -34,6 +35,44 @@ final class SwipeBackEvidenceTests: XCTestCase {
         step("pull") { at(0.3, pose == "tabletop" ? 0.6 : 0.3).press(forDuration: 0.05, thenDragTo: at(0.3, 0.95), withVelocity: 900, thenHoldForDuration: 0) }
         if pose == "tabletop" { step("stage") { at(0.4, 0.15).press(forDuration: 0.05, thenDragTo: at(0.4, 0.48), withVelocity: 900, thenHoldForDuration: 0) } }
         step("back") { at(0.005, y).press(forDuration: 0.1, thenDragTo: at(0.85, y), withVelocity: 250, thenHoldForDuration: 0.2) }
+        // XCUITest holds each gesture until the app is still, so every swipe landed after the opening (runs 53089603930, 53092933987).
+        // EVIDENCE ONLY: with that wait switched off in the test runner, the swipe follows the tap by the time set here.
+        let f = tile.exists ? tile.frame : .zero, tap = w.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.midX, dy: f.midY))
+        let from = at(0.005, y), to = at(0.85, y)
+        print("EVIDENCE \(way) waits off: \(Self.stopWaiting(true))")
+        for (i, gap) in [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.7, 0.9].enumerated() {
+            let t = Date().timeIntervalSince1970
+            tap.tap()
+            if gap > 0 { usleep(UInt32(gap * 1_000_000)) }
+            let s = Date().timeIntervalSince1970
+            from.press(forDuration: 0.01, thenDragTo: to, withVelocity: 1500, thenHoldForDuration: 0)
+            let e = Date().timeIntervalSince1970
+            sleep(5)
+            print("EVIDENCE \(way) early\(i) gap \(gap) tap \(t) swipe \(s) to \(e) pageStillOpen=\(back.exists) tileHittable=\(tile.exists && tile.isHittable)")
+            let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "\(way)-early\(i)"; shot.lifetime = .keepAlways; add(shot)
+            if back.exists { back.tap(); sleep(4) }
+        }
+        _ = Self.stopWaiting(false)
         app.terminate()
+    }
+
+    nonisolated(unsafe) private static var saved: [(Method, IMP)] = []
+    /// Replaces XCUIApplicationProcess's wait for a still app, or puts it back. Returns what it replaced.
+    private static func stopWaiting(_ on: Bool) -> [String] {
+        if !on { for (m, i) in saved { method_setImplementation(m, i) }; saved = []; return [] }
+        guard let c = NSClassFromString("XCUIApplicationProcess") else { return ["no class"] }
+        var n: UInt32 = 0, names: [String] = []
+        guard let list = class_copyMethodList(c, &n) else { return ["no methods"] }
+        defer { free(list) }
+        for k in 0..<Int(n) {
+            let m = list[k], name = NSStringFromSelector(method_getName(m))
+            guard name.lowercased().contains("quiescence") else { continue }
+            names.append(name + " " + String(cString: method_getTypeEncoding(m)!))
+            let ret = method_copyReturnType(m); defer { free(ret) }
+            guard name.hasPrefix("waitForQuiescence"), ret[0] == CChar(UInt8(ascii: "v")) else { continue }
+            let block: @convention(block) (AnyObject) -> Void = { _ in }
+            saved.append((m, method_setImplementation(m, imp_implementationWithBlock(block))))
+        }
+        return names
     }
 }
