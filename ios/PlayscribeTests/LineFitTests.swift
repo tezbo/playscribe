@@ -160,4 +160,35 @@ private struct SizeProbe: View {
         let texts = try #require(await SplitWordCheck.lines(on: deck, pose: "book", type: type, model: m))
         SplitWordCheck.require(["+7 more updates"], in: texts, "deck in Book \(type.rawValue)")
     }
+
+    /// bug-310: the Library as a list. The tag sat beside the update line, which split "Patc / h" and "1.0.20 / .2202 / 3" in Closed.
+    @Test(.timeLimit(.minutes(3)), arguments: sizes, ["closed", "book", "open"]) func theLibraryListSplitsNoWord(type: UIContentSizeCategory, pose: String) async throws {
+        let m = FoldHost.demoModel()
+        var r = Self.release([])
+        r.displayName = "Patch 1.0.20.22023"
+        let game = CatalogGame(id: "listrow", name: "Kingdom Come: Deliverance II", platforms: [.ps5], releaseDate: "2025-02-04", releasePrecision: .day, coverage: .none)
+        let row = AppModel.LibraryRow(game: game, status: .watching, addedAt: .now, unread: 0, latest: r)
+        let line = m.shelfLine(row)
+        #expect(line.hasPrefix("Patch 1.0.20.22023"), "SETUP: \(line)")
+        // A page of Book and of Open is about 330 pt wide, Closed's list about 350.
+        let list = VStack { GameRow(row: row).frame(width: pose == "closed" ? 350 : 330); Spacer() }
+        let texts = try #require(await SplitWordCheck.lines(on: list, pose: pose, type: type, model: m))
+        SplitWordCheck.require([game.name.gluingTrailingNumeral, line], in: texts, "Library list, \(pose) \(type.rawValue)")
+    }
+
+    /// The three dots: level with the name's first line, at the trailing edge, 8 pt clear of the words.
+    @Test(.timeLimit(.minutes(2)), arguments: sizes) func theLibraryListsDotsSitOnTheNamesFirstLine(type: UIContentSizeCategory) async throws {
+        let m = FoldHost.demoModel()
+        let game = CatalogGame(id: "listrow", name: "Kingdom Come: Deliverance II", platforms: [.ps5], releaseDate: "2025-02-04", releasePrecision: .day, coverage: .none)
+        let row = AppModel.LibraryRow(game: game, status: .watching, addedAt: .now, unread: 0, latest: Self.release([]))
+        let r = try #require(await FoldHost.renderView(VStack { GameRow(row: row).frame(width: 350); Spacer() }, pose: HarnessPose.named("closed"), type: type, model: m))
+        defer { FoldHost.dispose(r) }
+        let dots = try #require(r.frames.first { abs($0.width - 44) < 1 && abs($0.height - 44) < 1 }, "frames \(r.frames)")
+        let words = try #require(r.frames.first { $0.width > 200 }, "frames \(r.frames)")
+        #expect(dots.minX - words.maxX >= 8 - 0.5, "clear of the words: \(words) \(dots)")
+        // The name starts under the cover: 6 pt, the 44 pt cover at 3:4, 8 pt. Its first line is about 62 pt tall at the largest size.
+        let nameTop = words.minY + 6 + 44 * 4 / 3 + 8
+        #expect(dots.midY > nameTop && dots.midY < nameTop + 50, "on the first line from \(nameTop): \(dots)")
+        #expect(dots.midY < words.midY, "not in the middle of the row: \(words) \(dots)")
+    }
 }

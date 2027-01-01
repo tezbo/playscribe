@@ -1424,28 +1424,40 @@ nonisolated struct BookEdgeShape: Shape {
 }
 
 /// Closed display row (B-1): 44 pt cover, name up to two lines, status, latest On PS5 release, unread count.
+/// Accessibility sizes (bug-310, Iris): cover, name, status tag and update line each on their own line, so no word or number is split by
+/// what sits beside it, and the three dots level with the name's first line, 8 pt clear of it.
 struct GameRow: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
+    /// The height of the name's first line, as `headline` draws it.
+    @ScaledMetric(relativeTo: .headline) private var nameLine: CGFloat = 20
     var row: AppModel.LibraryRow
 
     var body: some View {
-        let stacked = typeSize.isAccessibilitySize
-        HStack(spacing: 0) {
+        let stacked = typeSize.isAccessibilitySize, nameMiddle = nameLine / 2
+        HStack(alignment: stacked ? .rowName : .center, spacing: stacked ? 8 : 0) {
             Button { Haptics.tileTap(); model.openGame(row.id); model.openComebackIfDue(row.id) } label: {
                 let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
                 layout {
                     CoverView(game: row.game, cornerRadius: 6).frame(width: 44)
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(row.game.name.gluingTrailingNumeral).font(PlayscribeFont.headline).lineLimit(stacked ? nil : 2).multilineTextAlignment(.leading)
-                        HStack(spacing: 6) {
-                            StatusPill(status: row.status)
-                            Text(model.shelfLine(row)).font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary)
+                    if stacked {
+                        WordFitText(text: row.game.name.gluingTrailingNumeral, font: PlayscribeFont.headline)
+                            .alignmentGuide(.rowName) { _ in nameMiddle }
+                        StatusPill(status: row.status)
+                        WordFitText(text: model.shelfLine(row), font: PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary)
+                    } else {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(row.game.name.gluingTrailingNumeral).font(PlayscribeFont.headline).lineLimit(2).multilineTextAlignment(.leading)
+                            HStack(spacing: 6) {
+                                StatusPill(status: row.status)
+                                Text(model.shelfLine(row)).font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary)
+                            }
                         }
+                        Spacer(minLength: 0)
                     }
-                    if !stacked { Spacer(minLength: 0) }
                     if row.unread > 0 { UnreadBadge(count: row.unread) }
                 }
+                .frame(maxWidth: stacked ? .infinity : nil, alignment: .leading)
                 .padding(.vertical, 6)
                 .contentShape(Rectangle())
             }
@@ -1468,6 +1480,10 @@ struct GameRow: View {
         model.highlightSet = []
     }
 }
+
+/// The middle of a Library row's first line of name; the middle of anything that does not say where its name is (the three dots).
+private nonisolated enum RowNameLine: AlignmentID { static func defaultValue(in d: ViewDimensions) -> CGFloat { d[VerticalAlignment.center] } }
+private extension VerticalAlignment { nonisolated static let rowName = VerticalAlignment(RowNameLine.self) }
 
 struct UnreadBadge: View {
     var count: Int
