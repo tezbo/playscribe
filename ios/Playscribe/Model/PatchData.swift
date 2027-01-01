@@ -152,6 +152,22 @@ nonisolated struct NoteSection: Codable, Hashable {
     }
     private enum CodingKeys: String, CodingKey { case title, items }
 
+    /// bug-330: the feed's notes, with every line that our own copy of the same update marks as a spoiler still marked. A line the feed
+    /// wrote with other words around it ("Spoiler: click to reveal quest fixes Fixed an issue…") counts as the same line.
+    static func keepingSpoilers(_ feed: [NoteSection], markedIn curated: [NoteSection]) -> [NoteSection] {
+        let marked = Set(curated.flatMap(\.items).filter { $0.spoiler == true }.map(\.text))
+        guard !marked.isEmpty else { return feed }
+        let missing = marked.subtracting(feed.flatMap(\.items).map(\.text)).filter { $0.count >= 40 }
+        return feed.map { section in
+            var section = section
+            for i in section.items.indices {
+                let text = section.items[i].text
+                if marked.contains(text) || missing.contains(where: { text.contains($0) }) { section.items[i].spoiler = true }
+            }
+            return section
+        }
+    }
+
     /// Studios often write "Be advised, the following notes contain spoilers" and then list the
     /// story changes. Every line after that warning is marked as a spoiler, so it hides behind the
     /// same "Story spoilers hidden / Show" switch as any other story content (R-5).
@@ -315,6 +331,8 @@ nonisolated struct Release: Codable, Hashable, Identifiable {
 
     /// Combines a feed record with Playscribe's curated record for the same release: the feed's
     /// platform rows win where present, curated rows fill the gaps, and editorial fields are kept.
+    /// bug-330 (Nadia): where the feed has notes, its notes and types win. The curated copy of Dawnwalker 1.1 types no line, so a break
+    /// page said 359 of 367 changes "aren’t sorted" when the feed marks 229 as fixes. The curated spoiler marks are kept: the feed has none.
     func merged(withFeed feed: Release) -> Release {
         var out = feed
         var rows = feed.platforms
@@ -327,7 +345,7 @@ nonisolated struct Release: Codable, Hashable, Identifiable {
             }
         }
         out.platforms = rows
-        if !notes.isEmpty { out.notes = notes }
+        out.notes = feed.notes.isEmpty ? notes : NoteSection.keepingSpoilers(feed.notes, markedIn: notes)
         out.headline = feed.headline ?? headline
         out.summary = feed.summary ?? summary
         out.keyChanges = feed.keyChanges ?? keyChanges

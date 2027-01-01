@@ -374,8 +374,7 @@ nonisolated struct ComebackSummary: Hashable {
         // For a bug break the lines "What these updates bring" shows are not shown again below it (bug-313, Iris). The count still counts them.
         let shownAbove = lead == .fixes ? Set(brings(lead: lead).flatMap(\.changes).map(Self.lineKey)) : []
         let newLeft = newLines.filter { !shownAbove.contains(Self.lineKey($0.text)) }
-        var new = group("New \(tail)", "new change", "new changes", newCount, newLeft)
-        if newLeft.isEmpty, !newLines.isEmpty { new.more = 0 }
+        let new = group("New \(tail)", "new change", "new changes", newCount, newLeft)
         let balance = group("Balance \(tail)", "balance change", "balance changes", balanceCount, balanceLines)
         let fixesCountOnly = ComebackGroup(heading: fixes.heading, countLine: fixes.countLine, lines: [])
         switch lead {
@@ -383,8 +382,8 @@ nonisolated struct ComebackSummary: Hashable {
             // Balance leads with its lines, New follows with its own, Fixed as a count line only.
             return [balance] + (newCount > 0 ? [new] : []) + (fixedCount > 0 ? [fixesCountOnly] : [])
         case .fixes:
-            // Fixes lead with their lines, then New with its own.
-            return (fixedCount > 0 ? [fixes] : []) + (newCount > 0 ? [new] : [])
+            // Fixes lead with their lines, then New with its own. With no line left to list there is no New group (Iris, Quinn on #1229).
+            return (fixedCount > 0 ? [fixes] : []) + (newLeft.isEmpty ? [] : [new])
         case .new, .balance:
             // New leads with its lines; Fixed follows as a count line only.
             var out: [ComebackGroup] = []

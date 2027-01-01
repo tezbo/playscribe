@@ -68,8 +68,49 @@ struct BugBreakLinesTests {
                 "saves first; the long, spoiler and PC lines never fill a place")
         let all = (top?.lines.map(\.text) ?? []) + brings.flatMap(\.changes) + s.groups(lead: .fixes).dropFirst().flatMap { $0.lines.map(\.text) }
         #expect(Set(all.map(ComebackSummary.lineKey)).count == all.count, "a line shows twice: \(all)")
-        let new = s.groups(lead: .fixes).last
-        #expect(new?.heading == "New since your break" && new?.countLine == "Lists 1 new change" && new?.lines.isEmpty == true && new?.more == 0, "the count still counts it")
+        #expect(s.groups(lead: .fixes).map(\.heading) == ["Fixes since your break"], "its one new line shows above, so there is no New group")
+    }
+
+    /// Dawnwalker 1.2 (Quinn on #1229): one new line shows above and the rest are too long to list, so "Lists 4 new changes" stood alone.
+    @Test func aNewGroupWithNoLineLeftIsLeftOut() {
+        let long = (1...3).map { Self.item("Added \($0) " + String(repeating: "and a long tale about it ", count: 10), "new") }
+        #expect(long.allSatisfy { $0.text.count > 220 }, "SETUP: too long to list")
+        let r = Self.rel("Update 1.2", "2026-12-10", [Self.item("Added a photo mode to the pause menu", "new")] + long, keys: ["Added a photo mode to the pause menu"])
+        let s = Self.summary([r])
+        #expect(s.newCount == 4 && s.brings(lead: .fixes).first?.changes == ["Added a photo mode to the pause menu"])
+        #expect(s.groups(lead: .fixes).isEmpty)
+        #expect(s.groups(lead: .new).first?.lines.count == 1, "any other break is as it was")
+    }
+
+    /// bug-330: over every update the app bundles, the feed's notes and types win, and no line we marked as a spoiler shows.
+    @Test @MainActor func theFeedsNotesWinOverEveryBundledUpdateAndKeepOurSpoilerMarks() throws {
+        var withNotes = 0
+        for mine in Fixtures.shared.releases {
+            var feed = mine
+            let own = NoteItem(text: "A line that only the feed has, about the harbour lights")
+            let base = mine.notes.isEmpty ? [NoteSection(title: "Changes", items: [own])] : mine.notes
+            feed.notes = base.map { s in
+                var s = s
+                for i in s.items.indices { s.items[i].category = "fixed"; s.items[i].spoiler = nil }
+                return s
+            }
+            let got = mine.merged(withFeed: feed).notes
+            #expect(got.map(\.title) == feed.notes.map(\.title) && got.flatMap(\.items).map(\.text) == feed.notes.flatMap(\.items).map(\.text), "\(mine.id)")
+            #expect(got.flatMap(\.items).allSatisfy { $0.category == "fixed" }, "\(mine.id): the feed's types")
+            #expect(got.flatMap(\.items).filter { $0.spoiler == true }.count == mine.notes.flatMap(\.items).filter { $0.spoiler == true }.count, "\(mine.id): our spoiler marks")
+            feed.notes = []
+            #expect(mine.merged(withFeed: feed).notes == mine.notes, "\(mine.id): no notes in the feed, so ours stay")
+            if !mine.notes.isEmpty { withNotes += 1 }
+        }
+        #expect(withNotes > 0, "SETUP: a bundled update has notes")
+    }
+
+    @Test func aSpoilerLineWithOtherWordsAroundItStaysHidden() {
+        let quest = "Fixed an issue that caused Coen to deal less damage than he should during the quest."
+        let mine = [NoteSection(title: "Quests", items: [NoteItem(text: quest, spoiler: true), NoteItem(text: "Short line", spoiler: true)])]
+        let feed = [NoteSection(title: "Quests", items: [Self.item("Spoiler: click to reveal quest fixes " + quest, "fixed"), Self.item("Short line of another kind", "fixed")])]
+        let got = NoteSection.keepingSpoilers(feed, markedIn: mine).flatMap(\.items)
+        #expect(got.map { $0.spoiler == true } == [true, false] && got.allSatisfy { $0.category == "fixed" })
     }
 
     /// The feed's `note`: an instruction, not a change. It is not counted and never listed here.
