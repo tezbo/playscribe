@@ -80,7 +80,10 @@ enum HonestMiss {
         let updates = releases.filter { $0.launch != true }
         guard let newest = updates.first, let stale = newest.staleLikely(now: now), case .outOnPC(let day) = stale,
               updates.contains(where: { $0.isPS5Listed && $0.staleLikely(now: now) == nil }) else { return nil }
-        return "The latest update (\(spoken ? day.spokenDay : day.shortDay)) was seen on PC. Not confirmed on PS5."
+        // Ezra's words, 2 Jan. The update is named where its name is a version ("Patch 1.17"); any other title would read as part of the sentence.
+        let name = newest.displayName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let versioned = name.wholeMatch(of: /(?i)(?:patch|update|hotfix|version|title update)\s+v?\d[\w.\-]*/) != nil
+        return "\(versioned ? name : "The latest update") was seen on PC on \(spoken ? day.spokenDay : day.shortDay). It isn’t confirmed on PS5."
     }
 
     /// State 2, update page for a PC-only patch: the band under the header.

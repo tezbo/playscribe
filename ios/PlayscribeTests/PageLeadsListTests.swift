@@ -36,7 +36,10 @@ struct PageLeadsListTests {
         #expect(AppModel.firstTourRelease(m.releases("t"))?.id == "1.14")
         let day = m.releases("t")[0].latestDate.shortDay
         #expect(HonestMiss.pcOnlyLine(m.releases("t")) == nil)
-        #expect(HonestMiss.seenOnPCLine(m.releases("t")) == "The latest update (\(day)) was seen on PC. Not confirmed on PS5.")
+        #expect(HonestMiss.seenOnPCLine(m.releases("t")) == "The latest update was seen on PC on \(day). It isn’t confirmed on PS5.")
+        var named = m.releases("t")
+        named[0].displayName = "Patch 1.17"
+        #expect(HonestMiss.seenOnPCLine(named) == "Patch 1.17 was seen on PC on \(day). It isn’t confirmed on PS5.")
         #expect(HonestMiss.seenOnPCLine([release("1.17", daysAgo: 120, ps5: .assumed)]) == nil, "no PS5 update leads, so the PC rows speak for themselves")
     }
 
