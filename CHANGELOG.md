@@ -8,10 +8,9 @@ so write it for testers. Release steps are in docs/release.md.
 Playscribe 0.8.1 is a closed beta. It shows what changed in your PS5 games and whether each update is out on PS5. Checks marked Duo need an iPhone Duo; skip those on any other iPhone. Reply with the numbers that failed, or "all good".
 
 What’s new
-- The break page, for games you set to Taking a break, now leads with any new content since your break. It still uses your answer to "What stopped you?".
+- The break page, for games you set to Taking a break, now leads with any new content since your break.
 - "Delete my data" in Settings removes your data from this device and from Playscribe’s alert service.
 - The introduction no longer hits a dead end when your games have no PS5 update yet.
-- Largest text: fewer cut words, and fixes for two freezes.
 
 Checks
 1. Add The Blood of Dawnwalker as Owned, then open it. Tap the game controller button and choose "Taking a break", then scroll the menu down and choose "Got stuck or found it too hard". Open the menu again, scroll down to "When did you stop?" and choose "A year or more". Go back to the Library and tap the game. If its game page opens, tap "Since your break". A page headed "Since your break" counts the updates and leads with "Balance since your break".
@@ -26,8 +25,9 @@ Checks
 10. Close and reopen the app. Tap "Take the tour", pick 7 Days to Die and tap "Add 1 game". The first tip stays until you tap "Got it". If this device has never been asked about alerts, an alerts card comes next: tap "Not now". On a closed Duo, "Open your Duo like a book" follows.
 
 Known in this beta, to be fixed in 0.8.2
+- Duo closed and upright: when you scroll the Library, a thin strip cuts across the covers near the top.
 - Largest text: a message such as "Removed" can show a pale block over a dark cover.
-- Largest text: a long word in a change on the break page can break in two.
+- Largest text: words in the Library list, and long words in a change on the break page, can break in two.
 - Half-open like a book: the plus sign of "+7 more updates" under the update cards touches the last dot. At the largest text, those words are cut short.
 - Light appearance: the small tags in the Library list can be faint.
 - Light appearance, with the Duo closed and sideways or half-folded on a table: "Remove from library" in the game page’s status menu can be faint.

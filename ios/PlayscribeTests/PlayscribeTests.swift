@@ -400,6 +400,17 @@ struct DatePrecisionTests {
         #expect(try day("2026-01-02T00:00:00Z", yearEnd) == "Jan 2026", "the same year, but 363 days ago")
     }
 
+    @Test("bug-307: a List row names the year of an old update")
+    func aListRowNamesTheYearOfAnOldUpdate() throws {
+        func line(_ s: String) throws -> String {
+            let today = try #require(ISO8601DateFormatter().date(from: "2027-01-01T04:00:00Z"))
+            let d = try #require(ISO8601DateFormatter().date(from: s + "T00:00:00Z"))
+            return AppModel.updateLine("Update 1.3", d, now: today).replacingOccurrences(of: "\u{00A0}", with: " ")
+        }
+        #expect(try line("2025-05-15") == "Update 1.3, May 2025")
+        #expect(try line("2026-12-15") == "Update 1.3, 15 Dec")
+    }
+
     @Test("Iris, #597: each caption mark has words, so colour is never the only cue")
     func tileMarkWords() {
         #expect(AppModel.tileUpdateWords(.unread, "22 Nov") == "new update 22 Nov")
