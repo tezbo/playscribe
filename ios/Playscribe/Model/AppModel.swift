@@ -1994,12 +1994,19 @@ final class AppModel {
                 let day = ISO8601DateFormatter.string(from: .now.addingTimeInterval(-40 * 86_400), timeZone: .gmt, formatOptions: [.withFullDate])
                 qaGameLaunches[gameID] = [ContentLaunch(id: "qa-\(gameID)@\(day)", name: "Sea of Sorrow (invented)", kind: .freeUpdate, date: day)]
             }
-            if let sim = extra.compactMap(SimKind.init(rawValue:)).first ?? (unsorted ? .hotfix : nil) {
+            if let sim = extra.compactMap(SimKind.init(rawValue:)).first ?? (unsorted || extra.contains("difficulty") ? .hotfix : nil) {
                 if entry(gameID) == nil, let g = fixtures.games.first(where: { $0.id == gameID }) { addGames([g], status: .owned) }
                 var r = simulatedRelease(gameID: gameID, kind: sim, arrives: .now.addingTimeInterval(-60))
                 if unsorted {
                     r.notes = [NoteSection(title: "Changes", items: (1...7).map {
                         NoteItem(text: "Multiple optimization changes to reduce Out of Memory crashes across all platforms (\($0))", spoiler: nil) })]
+                }
+                // s-082: `/difficulty` adds one line about difficulty at the end of the simulated hotfix, the shape no bundled game has.
+                // `/alone` starts the break yesterday, so only that hotfix counts and the line is its one new change.
+                if extra.contains("difficulty") {
+                    var easy = NoteItem(text: "Added an Easy difficulty, which you can choose at any time (invented)", spoiler: nil)
+                    easy.category = "new"
+                    r.notes.append(NoteSection(title: "Options", items: [easy]))
                 }
                 data.simulated.removeAll { $0.gameID == gameID }
                 data.simulated.insert(r, at: 0)
@@ -2009,6 +2016,7 @@ final class AppModel {
                 let live = releases(gameID).filter { $0.platforms.contains { $0.platform == .ps5 && $0.status == .live } && $0.ps4 != true }
                     .sorted { $0.announcedAt > $1.announcedAt }
                 return extra.contains("yearormore") ? PlayStatus.openEnded
+                    : extra.contains("alone") ? Date.now.addingTimeInterval(-86_400)
                     : extra.contains("3months") ? Date.now.addingTimeInterval(-90 * 86_400)
                     : (live.prefix(3).last?.announcedAt ?? .now).addingTimeInterval(-86_400)
             }
