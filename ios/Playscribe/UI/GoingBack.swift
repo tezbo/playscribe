@@ -33,6 +33,8 @@ enum GoingBack: String, Codable, CaseIterable, Identifiable {
 extension EnvironmentValues {
     /// The Library stack's namespace for the Shelf zoom: tiles are its sources, game pages its destinations.
     @Entry var shelfNamespace: Namespace.ID?
+    /// The game page this view sits on, if that page moves with the Shelf zoom.
+    @Entry var shelfPage: String?
 }
 
 extension View {
@@ -44,20 +46,30 @@ extension View {
     /// A game page pushed in the Library stack: the zoom when this push gets it, else the stack's own slide.
     @ViewBuilder func shelfDestination(_ gameID: String, in namespace: Namespace.ID?, zooms: Bool) -> some View {
         if zooms, let namespace {
-            background { PullStaysOpen().allowsHitTesting(false).accessibilityHidden(true) }
+            environment(\.shelfPage, gameID)
+                .background { ShelfPage(gameID: gameID).allowsHitTesting(false).accessibilityHidden(true) }
                 .navigationTransition(.zoom(sourceID: gameID, in: namespace))
         } else { self }
     }
 }
 
-/// Pulling down at the top of a page never closes it (Iris, 1 Jan). The system zoom also goes back on a pull down and SwiftUI has no
-/// switch for that, so a downward pan of our own sits on the pushed page and the zoom's pull waits for it to fail. It does nothing
-/// itself: scrolling runs alongside it, and the left-edge swipe never waits. Filmed in Open, run 53089603930.
-struct PullStaysOpen: UIViewControllerRepresentable {
-    func makeUIViewController(context: Context) -> Finder { Finder() }
-    func updateUIViewController(_ c: Finder, context: Context) {}
+/// What a page needs from UIKit while it moves with the Shelf zoom.
+///
+/// Pulling down at the top of it never closes it (Iris, 1 Jan). The system zoom also goes back on a pull down and SwiftUI has no switch for
+/// that, so a downward pan of our own sits on the pushed page and the zoom's pull waits for it to fail. It does nothing itself: scrolling
+/// runs alongside it, and the left-edge swipe never waits. Filmed in Open, run 53089603930.
+///
+/// It also tells the clock when the page starts to land (StatusBarTone.setLanding): at Back, or when the finger lets go to go back.
+struct ShelfPage: UIViewControllerRepresentable {
+    let gameID: String
+    func makeUIViewController(context: Context) -> Finder { Finder(gameID: gameID) }
+    func updateUIViewController(_ c: Finder, context: Context) { c.gameID = gameID }
 
     final class Finder: UIViewController, UIGestureRecognizerDelegate {
+        var gameID: String
+        init(gameID: String) { self.gameID = gameID; super.init(nibName: nil, bundle: nil) }
+        required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
+
         private(set) lazy var pull: UIPanGestureRecognizer = {
             let pan = UIPanGestureRecognizer()
             pan.cancelsTouchesInView = false
@@ -68,6 +80,18 @@ struct PullStaysOpen: UIViewControllerRepresentable {
         override func viewDidAppear(_ animated: Bool) {
             super.viewDidAppear(animated)
             if pull.view == nil { stackPage?.view.addGestureRecognizer(pull) }
+        }
+
+        override func viewWillAppear(_ animated: Bool) {
+            super.viewWillAppear(animated)
+            if StatusBarTone.shared.landing == gameID { StatusBarTone.shared.setLanding(nil) }
+        }
+
+        override func viewWillDisappear(_ animated: Bool) {
+            super.viewWillDisappear(animated)
+            let id = gameID
+            guard let moving = transitionCoordinator, moving.isInteractive else { return StatusBarTone.shared.setLanding(id) }
+            moving.notifyWhenInteractionChanges { if !$0.isCancelled { StatusBarTone.shared.setLanding(id) } }
         }
 
         static func isPullDown(_ v: CGPoint) -> Bool { v.y > abs(v.x) }
