@@ -4,7 +4,7 @@
 // every game in the bundled PS5 catalogue (same selection as scripts/ps5-index.ts).
 //
 //   TWITCH_CLIENT_ID=… TWITCH_CLIENT_SECRET=… npm run game-info -- <outDir>
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Igdb } from '../src/ingest/igdb.ts'
 import { similarOf, type SimilarGame } from '../src/similar.ts'
@@ -16,6 +16,8 @@ import { artworkTypes } from '../src/artwork.ts'
 import { stillsOf, type Still } from '../src/stills.ts'
 import { exportWorld, loadWorldFiles, type WorldEntry } from '../src/world.ts'
 import { videoRank } from '../src/videoOrder.ts'
+import { namedVideos, readVideoTitles } from '../src/videoTitles.ts'
+import { USER_AGENT } from '../src/http.ts'
 
 const { TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET } = process.env
 const outDir = process.argv[2]
@@ -118,7 +120,7 @@ const addPage = async (page: any[], label: string) => {
       .filter((v: any) => v.video_id)
       .map((v: any, i: number) => ({ youtubeId: v.video_id as string, name: (v.name as string) ?? 'Trailer', i }))
       .sort((a: any, b: any) => videoRank(a.name) - videoRank(b.name) || a.i - b.i)
-      .slice(0, 6)
+      .slice(0, 10)
       .map(({ youtubeId, name }: any) => ({ youtubeId, name }))
     const info: GameInfo = {
       summary: g.summary || undefined,
@@ -167,6 +169,20 @@ for (let i = 0; i < tracked.length; i += 100) {
   }
 }
 console.log(`game-info: ${tracked.length} tracked games were not on IGDB's PS5 list; looked up by id`)
+
+// bug-319: for the games with a News file, a video's own title names it ("Release Trailer", not "Trailer") and shows one made for another platform.
+// A title that can't be read leaves the row as it is, so this never costs a game its videos.
+try {
+  const named = (JSON.parse(readFileSync(join(outDir, 'v1', 'index.json'), 'utf8')).games as { id: string; igdbId?: number; name: string }[])
+    .flatMap((g) => { const info = g.igdbId ? shards[g.igdbId % SHARDS]![g.igdbId] : undefined; return info?.videos && existsSync(join(outDir, 'v1', 'news', `${g.id}.json`)) ? [{ name: g.name, info }] : [] })
+  const ids = named.flatMap((g) => g.info.videos!.map((v) => v.youtubeId))
+  const titles = await readVideoTitles(ids, fetch, USER_AGENT)
+  for (const g of named) g.info.videos = namedVideos(g.info.videos!, g.name, titles)
+  console.log(`game-info: read ${titles.size} of ${new Set(ids).size} video titles for ${named.length} games; rows still named only "Trailer": ${named.flatMap((g) => g.info.videos!).filter((v) => v.name === 'Trailer').length}`)
+} catch (e) {
+  console.error(`game-info: video names skipped: ${(e as Error).message}`)
+}
+for (const s of shards) for (const g of Object.values(s)) g.videos = g.videos?.slice(0, 6)
 
 const dir = join(outDir, 'v1', 'info')
 mkdirSync(dir, { recursive: true })
