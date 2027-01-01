@@ -2328,6 +2328,26 @@ list307) # Quinn, bug-307: old dates with their year. Closed, usual then largest
       launch -qaRoute add-via-search/$id/library -libraryLayout tiles -qaAppearance light -UIPreferredContentSizeCategoryName $t; sleep 14; snap list307 "$id-$z-0"; dl "$id $z-0"
       n=2; [ "$z" = L ] || n=4
       for q in $(seq 1 $n); do sim-use swipe --from 200,580 --to 200,280 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap list307 "$id-$z-$q"; dl "$id $z-$q"; done; done; done ;;
+per308) # Quinn, #1215 (bug-308): a game whose quarter ended. Dice Gambit as hero and tile, std and largest; its page; Beyond Contact (live PS5 updates, so "Released"); the Add search row; then Dice Gambit moved to Wishlist by tap, the Upcoming tab, and its Tabletop stage.
+  L=UICTContentSizeCategoryL
+  pl() { sim-use ui --device "$UDID" 2>/dev/null | grep -Ei '(Q[1-4]|2022|2026|released|expected|not out|watchlist|coming|ooking for)' | cut -c1-200 | head -14 | sed "s/^/per308 $1: /"; }
+  pw() { for w in $(seq 1 15); do sim-use ui --device "$UDID" 2>/dev/null | grep -qi 'looking for' || break; sleep 8; done; echo "per308 $1: waited $w"; }
+  pt() { # pt <pattern>: tap the middle of the first listed button that matches
+    local r x y; r=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1); x=""; y=""
+    read -r x y <<<"$(echo "$r" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}')"
+    echo "per308 tap $1: ${r:-NOT LISTED}" | cut -c1-200; [ -z "$y" ] || sim-use tap -x "$x" -y "$y" --device "$UDID" >/dev/null 2>&1; sleep 3; }
+  sw() { if [ $(($1 % 2)) = 1 ]; then sim-use swipe --from 200,300 --to 200,40 --duration 0.8 --device "$UDID" >/dev/null 2>&1; else sim-use swipe --from 200,580 --to 200,320 --duration 0.8 --device "$UDID" >/dev/null 2>&1; fi; sleep 2; }
+  for e in 211497:std 211497:ax5 169993:std; do id=${e%%:*}; z=${e#*:}; if [ $z = ax5 ]; then t=$AX5; nx=184; ny=589; n=5; else t=$L; nx=218; ny=604; n=2; fi
+    launch -qaRoute add-via-search/$id/library -libraryLayout tiles -qaAppearance light -UIPreferredContentSizeCategoryName $t; sleep 8
+    sim-use tap -x $nx -y $ny --device "$UDID" >/dev/null 2>&1; sleep 2; pw "$id-$z"; snap per308 "$id-$z-0"; pl "$id-$z-0"
+    for q in $(seq 1 $n); do sw $q; snap per308 "$id-$z-$q"; pl "$id-$z-$q"; done; done
+  launch -qaRoute "add/picked/Dice Gambit" -UIPreferredContentSizeCategoryName $L; sleep 8; snap per308 add-row; pl add-row
+  launch -qaRoute add-via-search/211497 -qaAppearance light -UIPreferredContentSizeCategoryName $AX5; sleep 10; pw page-ax5; snap per308 page-ax5; pl page-ax5
+  launch -qaRoute add-via-search/211497 -qaAppearance light -UIPreferredContentSizeCategoryName $L; sleep 10; pw page-std; snap per308 page-std; pl page-std
+  sim-use tap "#rail.status" --wait-timeout 8 --device "$UDID" >/dev/null 2>&1; sleep 3; pt 'Button +"Wishlist'; snap per308 page-wishlist; pl page-wishlist
+  pt 'Button +"(Back|Library)'; pt 'Button +"Upcoming'; sleep 5; snap per308 upcoming-0; pl upcoming-0
+  for q in 1 2; do sw $q; snap per308 "upcoming-$q"; pl "upcoming-$q"; done
+  fold 90 portrait || { echo "per308 tabletop: FOLD FAILED"; continue; }; sleep 12; snap per308 upcoming-tt; pl upcoming-tt ;;
 list307b) # Quinn, bug-307: what list307 missed, because its swipes began on the Sort menu or the pinned alerts offer. Largest text: the list, then Inzoi and Dice Gambit with the offer dismissed; Inzoi waits for its source search to end. Then Inzoi at the usual size.
   dl() { sim-use ui --device "$UDID" 2>/dev/null | grep -E '(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Q[1-4]|Released|Expected|released|expected|ooking for)' | cut -c1-200 | sed "s/^/list307b $1: /"; }
   sw() { if [ $(($1 % 2)) = 1 ]; then sim-use swipe --from 200,300 --to 200,40 --duration 0.8 --device "$UDID" >/dev/null 2>&1; else sim-use swipe --from 200,580 --to 200,320 --duration 0.8 --device "$UDID" >/dev/null 2>&1; fi; sleep 2; }
