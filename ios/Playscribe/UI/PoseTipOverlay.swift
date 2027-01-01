@@ -104,7 +104,7 @@ struct PoseTipCard: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(tip.title).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
                 .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
-            Text(tip.line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+            Text(tip.line(onUpdate: model.poseTipOnUpdate)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -40,9 +40,13 @@ enum TourStep: Int, CaseIterable, Codable {
     }
 
     /// VoiceOver on each new step: "Tour, step 1 of 2. Open a game. Tap any game to read its latest update."
-    func announcement(emptyLibrary: Bool, bottomBar: Bool = false) -> String {
-        let text = "Tour, step \(number) of \(Self.allCases.count). \(title). \(body(emptyLibrary: emptyLibrary))"
+    func announcement(emptyLibrary: Bool, bottomBar: Bool = false, counts: Bool = true) -> String {
+        let text = "\(spokenTitle(counts: counts)). \(body(emptyLibrary: emptyLibrary))"
         return place(bottomBar: bottomBar).map { "\(text) \($0)" } ?? text
+    }
+    /// "Tour, step 2 of 2. Everything new", or "Tour. Everything new" when it is the only step this tour shows (bug-319).
+    func spokenTitle(counts: Bool) -> String {
+        counts ? "Tour, step \(number) of \(Self.allCases.count). \(title)" : "Tour. \(title)"
     }
     /// The Updates tab's own glyph, as the tab bar and the rail draw it.
     static let updatesSymbol = "arrow.down.circle"
@@ -310,7 +314,7 @@ struct TourOverlay: View {
         .animation(.easeInOut(duration: 0.2), value: covered)
         .onChange(of: model.tourStep, initial: true) { _, step in
             guard let step else { return }
-            AccessibilityNotification.Announcement(step.announcement(emptyLibrary: empty, bottomBar: bottomBar)).post()
+            AccessibilityNotification.Announcement(step.announcement(emptyLibrary: empty, bottomBar: bottomBar, counts: model.tourCounts)).post()
             focused = true
         }
     }
@@ -329,12 +333,12 @@ struct TourOverlay: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 6) {
                     if let step {
-                        if !wide {
+                        if !wide, model.tourCounts {
                             Text(step.counter).font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary)
                                 .accessibilityHidden(true)
                         }
                         Text(step.title).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
-                            .accessibilityLabel("Tour, step \(step.number) of \(TourStep.allCases.count). \(step.title)")
+                            .accessibilityLabel(step.spokenTitle(counts: model.tourCounts))
                             .accessibilityFocused($focused)
                         // The same order at every size: the body, then where the tab lives (Iris, #703).
                         Text(step.body(emptyLibrary: empty)).font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
@@ -398,7 +402,7 @@ struct TourOverlay: View {
     @ViewBuilder private func buttons(step: TourStep?) -> some View {
         let layout = typeSize.isAccessibilitySize && !wide ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
         layout {
-            if let step, wide {
+            if let step, wide, model.tourCounts {
                 // Wide AX card: the step count joins the button row, so the text keeps its height for the body.
                 Text(step.counter).font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary)
                     .fixedSize().accessibilityHidden(true)

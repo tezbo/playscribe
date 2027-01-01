@@ -111,6 +111,9 @@ extension AppModel {
 
     // MARK: - Pose prompts (s-tour-b-04)
 
+    /// A game with a PS5 update is open, so a Book tip may speak of its update.
+    var poseTipOnUpdate: Bool { nav.gameID.map { !ps5Releases($0).isEmpty } ?? false }
+
     private func poseTipSeen(_ tip: PoseTip) -> Bool { (data.poseTipsSeen ?? []).contains(tip.rawValue) }
 
     /// Shows a tip once per install: it is marked seen when it appears, so it never returns by itself.
@@ -118,7 +121,7 @@ extension AppModel {
         guard !poseTipSeen(tip) else { return }
         data.poseTipsSeen = (data.poseTipsSeen ?? []) + [tip.rawValue]
         poseTip = tip
-        AccessibilityNotification.Announcement(tip.announcement).post()
+        AccessibilityNotification.Announcement(tip.announcement(onUpdate: poseTipOnUpdate)).post()
         guard let seconds else { return }
         Task { [weak self] in
             try? await Task.sleep(for: .seconds(seconds))
@@ -304,13 +307,16 @@ enum PoseTip: String {
         case .tabletop: "You’re in Tabletop"
         }
     }
-    var line: String {
+    /// `onUpdate`: a game with a PS5 update is open. Without one (the Library, or a game with no update yet: Dome Keeper, bug-319) the Book
+    /// words speak of the two pages, never of an update that isn't there.
+    func line(onUpdate: Bool) -> String {
         switch self {
+        case .bookPrompt where !onUpdate, .book where !onUpdate: "Your Library and games spread across two pages."
         case .bookPrompt: "The game stays on one page and its update opens on the other."
         case .book: "The game stays on this page and its update opens on the other page."
         case .tabletop: "The game art stays on top and what you read is below."
         }
     }
     var button: String { self == .bookPrompt ? "Not now" : "Got it" }
-    var announcement: String { "\(title). \(line)" }
+    func announcement(onUpdate: Bool) -> String { "\(title). \(line(onUpdate: onUpdate))" }
 }

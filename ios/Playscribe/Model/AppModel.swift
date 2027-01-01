@@ -353,7 +353,14 @@ final class AppModel {
     var settingsOpen = false
     /// 6b intro tour: the welcome card is up, or the step showing (nil: no tour).
     var tourWelcome = false
-    var tourStep: TourStep?
+    var tourStep: TourStep? {
+        didSet {
+            if tourStep == .openGame { tourCounts = true }
+            if tourStep == nil { tourCounts = false }
+        }
+    }
+    /// bug-319 (Jun: "2 of 2" with no 1 before it): the step card counts only when this tour showed its first step.
+    private(set) var tourCounts = false
     /// s-tour-b-01: the pick-games screen is up (the tour's first screen, before step 1).
     var tourPicking = false
     /// s-tour-b-02: "Add N games" found the first picked game's newest update and is opening it (history may still be loading).
@@ -1010,6 +1017,11 @@ final class AppModel {
         let pc = all.filter { !$0.isPS5Listed }.map { (lead: "PC update", day: $0.latestDate) }
         let stale = all.compactMap { r in r.staleLikely().map { (lead: $0.lead, day: $0.day) } }
         return (pc + stale).max { $0.day < $1.day }
+    }
+
+    /// bug-319 (Jun, Gran Turismo 7): whether any of the game's updates has notes to search. With none there is no notes search field.
+    func hasNotesToSearch(_ gameID: String) -> Bool {
+        releases(gameID).contains { $0.notes.contains { !$0.items.isEmpty } }
     }
 
     func pcOnlyReleases(_ gameID: String) -> [Release] {

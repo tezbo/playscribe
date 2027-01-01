@@ -1096,7 +1096,7 @@ struct ContentsBody: View {
                 // so they are not drawn; the list below says why there is nothing (NoUpdatesLine).
                 let tabletopNoNotes = duo.pose == .tabletop && model.ps5Releases(gameID).isEmpty && model.pcOnlyReleases(gameID).isEmpty
                 ComebackRow(gameID: gameID)
-                if !tabletopNoNotes { NotesSearchField(gameID: gameID) }
+                if !tabletopNoNotes, model.hasNotesToSearch(gameID) || !model.noteQuery.isEmpty || model.noteLetter != nil { NotesSearchField(gameID: gameID) }
                 if model.noteQuery.count >= 2 || (duo.pose == .tabletop && model.noteLetter != nil) {
                     InlineNoteResults(gameID: gameID)
                 } else if chapter == .updates {
