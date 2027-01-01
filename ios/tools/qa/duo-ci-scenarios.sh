@@ -1728,6 +1728,15 @@ topedge311) # bug-311: Closed upright, scrolled a little at a time: no strip cro
         xcrun simctl io "$UDID" recordVideo --display=$hd --force "$OUT/$SHA-topedge311-$n-$ap-held.mov" >/dev/null 2>&1 & hp=$!; sleep 3
         sim-use swipe --from 200,640 --to 200,180 --duration 10 --device "$UDID" >/dev/null 2>&1; sleep 2; kill -INT $hp; wait $hp 2>/dev/null; fi
       for k in 1 2 3 4; do sim-use swipe --from 200,620 --to 200,400 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap topedge311 "$n-$ap-$k"; done; done; done ;;
+topedge311b) # bug-311, Quinn on #1218: an update's own page (its Back button sits in that bar) and the Library, light and dark, standard and largest text, Closed upright; then the Library in Closed sideways.
+  te() { local n=$1 k; shift; launch "$@"; sleep 5; snap topedge311b "$n-0"
+    for k in 1 2 3; do sim-use swipe --from 200,560 --to 200,340 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap topedge311b "$n-$k"; done; }
+  for ap in light dark; do
+    te "update-$ap" -qaRoute release/dawnwalker/dawnwalker@1.1 -qaAppearance $ap
+    te "update-ax5-$ap" -qaRoute release/dawnwalker/dawnwalker@1.1 -qaAppearance $ap -UIPreferredContentSizeCategoryName $AX5
+    te "lib-ax5-$ap" -qaRoute library/playing -qaAppearance $ap -UIPreferredContentSizeCategoryName $AX5; done
+  for ap in light dark; do launch -qaRoute library/playing -qaAppearance $ap; sleep 4; fold 0 landscape-left; sleep 4; snap topedge311b "side-lib-$ap-0"
+    for k in 1 2; do sim-use swipe --from 250,360 --to 250,180 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap topedge311b "side-lib-$ap-$k"; done; fold 0 portrait; sleep 2; done ;;
 sectionmenu) # bug-282: the game page's section menu open at AX5 in Closed: one tick, on the section in use, with What's new and then Companion in use.
   SLTOP=20; launch -qaRoute gamepage/dawnwalker -UIPreferredContentSizeCategoryName $AX5; sl_tap "section picker" sections; snap sectionmenu "1-whatsnew"
   sl_tap '"Companion"' pick; sleep 2; sl_tap "section picker" again; snap sectionmenu "2-companion"
