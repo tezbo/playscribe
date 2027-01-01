@@ -188,8 +188,13 @@ nonisolated struct ComebackSummary: Hashable {
         if changeCount > 0 {
             let list = updates.count == 1 ? "This update lists" : "These updates list"
             // bug-224 (Ezra's count rule): unsorted notes say how many changes they list and that a fix may be among them.
-            return base + " \(list) \(changeCount) \(changeCount == 1 ? "change" : "changes")."
-                + (unsortedCount > 0 ? " " + unsortedLine(kind: "a fix", lead: .fixes) : "")
+            let lists = " \(list) \(changeCount) \(changeCount == 1 ? "change" : "changes")."
+            guard lead == .fixes else { return base + lists + (unsortedCount > 0 ? " " + unsortedLine(kind: "a fix", lead: .fixes) : "") }
+            // bug-319 (Nadia, Ezra's words): a bug break with no fix typed says so plainly, and how many are unsorted when only some are.
+            if unsortedCount >= changeCount { return base + lists + " " + unsortedLine(kind: "a fix", lead: .fixes) }
+            if unsortedCount == 0 { return base + lists + " None is marked as a fix." }
+            return base + lists + (unsortedCount == 1 ? " None is marked as a fix, but 1 isn’t sorted, so it may be one."
+                                                      : " None is marked as a fix, but \(unsortedCount) aren’t sorted, so a fix may be among those.")
         }
         return noNotesLine.map { base + " " + $0 } ?? base
     }
