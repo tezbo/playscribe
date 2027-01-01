@@ -2348,6 +2348,12 @@ per308) # Quinn, #1215 (bug-308): a game whose quarter ended. Dice Gambit as her
   pt 'Button +"(Back|Library)'; pt 'Button +"Upcoming'; sleep 5; snap per308 upcoming-0; pl upcoming-0
   for q in 1 2; do sw $q; snap per308 "upcoming-$q"; pl "upcoming-$q"; done
   fold 90 portrait || { echo "per308 tabletop: FOLD FAILED"; continue; }; sleep 12; snap per308 upcoming-tt; pl upcoming-tt ;;
+per308b) # Quinn for Mara (bug-312): what Beyond Contact says in Add's results, on its page before it is added, and on its page once added. Closed, usual size.
+  L=UICTContentSizeCategoryL
+  pb() { sim-use ui --device "$UDID" 2>/dev/null | grep -Ei '(Beyond|2022|released|expected|ooking for)' | cut -c1-200 | head -14 | sed "s/^/per308b $1: /"; }
+  launch -qaRoute "add/picked/Beyond Contact" -UIPreferredContentSizeCategoryName $L; sleep 10; snap per308b add-row; pb add-row
+  launch -qaRoute index-game/169993 -UIPreferredContentSizeCategoryName $L; sleep 20; snap per308b page-browsed; pb page-browsed
+  launch -qaRoute add-via-search/169993 -UIPreferredContentSizeCategoryName $L; sleep 20; snap per308b page-added; pb page-added ;;
 list307b) # Quinn, bug-307: what list307 missed, because its swipes began on the Sort menu or the pinned alerts offer. Largest text: the list, then Inzoi and Dice Gambit with the offer dismissed; Inzoi waits for its source search to end. Then Inzoi at the usual size.
   dl() { sim-use ui --device "$UDID" 2>/dev/null | grep -E '(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Q[1-4]|Released|Expected|released|expected|ooking for)' | cut -c1-200 | sed "s/^/list307b $1: /"; }
   sw() { if [ $(($1 % 2)) = 1 ]; then sim-use swipe --from 200,300 --to 200,40 --duration 0.8 --device "$UDID" >/dev/null 2>&1; else sim-use swipe --from 200,580 --to 200,320 --duration 0.8 --device "$UDID" >/dev/null 2>&1; fi; sleep 2; }
