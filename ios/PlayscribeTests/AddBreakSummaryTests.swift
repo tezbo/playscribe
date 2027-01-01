@@ -18,9 +18,17 @@ struct AddBreakSummaryTests {
         #expect(p.answeredSummary(now: now) == "Taking a break, about 3 months ago")
     }
 
+    /// Ezra, 1 Jan: "Something else" is left out, as on the game page's status line.
+    @Test func somethingElseIsLeftOut() {
+        let p = PlayStatus.unset.toggling(.onBreak, now: now).choosing(.other).choosing(.threeMonths, now: now)
+        #expect(p.answeredSummary(now: now) == "Taking a break, about 3 months ago")
+    }
+
     @Test func finishedReadsItsWhen() {
         let p = PlayStatus.unset.toggling(.finished, now: now).choosing(.month, now: now)
         #expect(p.answeredSummary(now: now) == "Finished, about a month ago")
+        let long = PlayStatus.unset.toggling(.finished, now: now).choosing(.yearOrMore, now: now)
+        #expect(long.answeredSummary(now: now) == "Finished, a year or more ago")
     }
 
     @Test func nothingFoldsUntilWhenIsAnswered() {
