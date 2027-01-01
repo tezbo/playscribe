@@ -83,14 +83,19 @@ enum HonestMiss {
 
     /// bug-320 (Iris, Nadia: Elden Ring's 1.17): the newest update was seen on PC and nothing confirms it on PS5: a patch with no PS5 row, or
     /// one only assumed on PS5, 30 days on. One line above the list says so, and no more than we know: never "PC only", and no "latest on
-    /// PS5". Nil for an assumed one with no PS5 row to lead the list: it leads the list then, and says it itself.
+    /// PS5". With no PS5 update at all it speaks of them all, or naming one would say the others are on PS5 (Ezra, 2 Jan).
     static func seenOnPCLine(_ releases: [Release], spoken: Bool = false, now: Date = .now) -> String? {
+        /// The day it was seen on PC; nil for a PS5 update, and for an announcement that names no platform.
+        func seenOnPC(_ r: Release) -> Date? {
+            if r.isPCPatch { return r.latestDate }
+            if case .outOnPC(let day)? = r.staleLikely(now: now) { return day }
+            return nil
+        }
         let updates = releases.filter { $0.launch != true }
-        guard let newest = updates.first else { return nil }
-        let day: Date
-        if newest.isPCPatch { day = newest.latestDate }
-        else if case .outOnPC(let seen)? = newest.staleLikely(now: now), updates.contains(where: { $0.isPS5Listed && $0.staleLikely(now: now) == nil }) { day = seen }
-        else { return nil }
+        guard let newest = updates.first, let day = seenOnPC(newest) else { return nil }
+        if updates.count > 1, !updates.contains(where: { $0.isPS5Listed && $0.staleLikely(now: now) == nil }) {
+            return updates.allSatisfy { seenOnPC($0) != nil } ? "These updates were seen on PC. None is confirmed on PS5 yet." : nil
+        }
         // Ezra's words, 2 Jan. The update is named where its name is a version ("Patch 1.17"); any other title would read as part of the sentence.
         let name = newest.displayName.trimmingCharacters(in: .whitespacesAndNewlines)
         let versioned = name.wholeMatch(of: /(?i)(?:patch|update|hotfix|version|title update)\s+v?\d[\w.\-]*/) != nil

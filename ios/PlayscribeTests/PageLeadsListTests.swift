@@ -40,7 +40,7 @@ struct PageLeadsListTests {
         var named = m.releases("t")
         named[0].displayName = "Patch 1.17"
         #expect(HonestMiss.seenOnPCLine(named) == "Patch 1.17 was seen on PC on \(day). It isn’t confirmed on PS5.")
-        #expect(HonestMiss.seenOnPCLine([release("1.17", daysAgo: 120, ps5: .assumed)]) == nil, "no PS5 update leads, so the PC rows speak for themselves")
+        #expect(HonestMiss.seenOnPCLine([release("1.17", daysAgo: 120, ps5: .assumed)]) == "The latest update was seen on PC on \(day). It isn’t confirmed on PS5.", "one update, and it isn't confirmed")
     }
 
     @Test("The tour never opens a PC patch, a launch marker or an update with no notes")
@@ -72,7 +72,7 @@ struct PageLeadsListTests {
         #expect(first.id == "Dec 2026")
         #expect(m.tilePCStory("t")?.day == first.latestDate)
         #expect(m.selectedRelease("t")?.id == first.id)
-        #expect(HonestMiss.aboveListLine([first] + m.releases("t")) == "The latest update was seen on PC on \(first.latestDate.shortDay). It isn’t confirmed on PS5.")
+        #expect(HonestMiss.aboveListLine([first] + m.releases("t")) == "These updates were seen on PC. None is confirmed on PS5 yet.")
     }
 
     @Test("\"PC only\" is said only of an update its studio keeps off PS5, never of one merely seen on PC")
@@ -80,7 +80,12 @@ struct PageLeadsListTests {
         let ps5 = release("PS5", daysAgo: 60, ps5: .official)
         let seen = release("new on PC", daysAgo: 20, ps5: nil)
         #expect(HonestMiss.aboveListLine([seen, ps5]) == "The latest update was seen on PC on \(seen.latestDate.shortDay). It isn’t confirmed on PS5.")
-        #expect(HonestMiss.aboveListLine([seen]) == HonestMiss.aboveListLine([seen, ps5]), "the same with no PS5 update at all")
+        #expect(HonestMiss.aboveListLine([seen]) == HonestMiss.aboveListLine([seen, ps5]), "the same for a game's only update")
+        let older = release("old on PC", daysAgo: 90, ps5: nil)
+        #expect(HonestMiss.aboveListLine([seen, older]) == "These updates were seen on PC. None is confirmed on PS5 yet.")
+        var announced = release("post", daysAgo: 90, ps5: .assumed)
+        announced.platforms.removeAll { $0.platform == .pc }
+        #expect(HonestMiss.aboveListLine([seen, announced]) == nil, "one names no platform, so the rows speak for themselves")
         let spoken = try #require(HonestMiss.aboveListLine([seen], spoken: true))
         #expect(spoken.contains(seen.latestDate.spokenDay))
         var kept = seen
