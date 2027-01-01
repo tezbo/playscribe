@@ -839,7 +839,7 @@ struct TrailerView: View {
                     .overlay { InlineVideoSurface(controller: controller, title: name) }
                     .overlay { VideoStartCover(controller: controller, posterAsset: nil, game: gameID.flatMap { model.game($0) }) }
                     .frame(maxWidth: .infinity)
-                Text(name).font(PlayscribeFont.headline).foregroundStyle(.white)
+                Text(name).font(PlayscribeFont.headline).foregroundStyle(.white)   // fixed-ground: the black player screen
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 16).padding(.top, 12)
                 Spacer(minLength: 0)
@@ -1428,7 +1428,7 @@ struct TabletopGalleryList: View {
                 .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
                 .overlay {
                     if let badge {
-                        Image(systemName: badge).font(.system(size: 11, weight: .bold)).foregroundStyle(.white)
+                        Image(systemName: badge).font(.system(size: 11, weight: .bold)).foregroundStyle(.white)   // fixed-ground: the black disc behind it
                             .frame(width: 24, height: 24).background(.black.opacity(0.6), in: Circle())
                     }
                 }
@@ -1837,7 +1837,7 @@ struct TrailerRow: View {
                 AsyncImage(url: URL(string: "https://i.ytimg.com/vi/\(video.youtubeId)/mqdefault.jpg")) { $0.resizable().scaledToFill() } placeholder: { PlayscribeRole.surface }
                     .frame(width: 112, height: 63)
                     .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                    .overlay { Image(systemName: "play.fill").foregroundStyle(.white) }
+                    .overlay { Image(systemName: "play.fill").foregroundStyle(.white) }   // fixed-ground: a video thumbnail
                 // Whole words only (G-8): a plain lineLimit cut "E3 2018 Open Be…" mid-word (The Crew 2, Closed AX5).
                 WholeWordText(text: video.name.gluingTrailingNumeral, font: PlayscribeFont.subheadline, lines: typeSize.isAccessibilitySize ? 4 : 2)
                 if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }

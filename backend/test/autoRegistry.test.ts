@@ -47,6 +47,7 @@ import { openDb } from '../src/db.ts'
 import { exportStatic } from '../src/export.ts'
 import { runIngest, seedGames } from '../src/ingest/pipeline.ts'
 import { seedAutoGames, type AutoGame } from '../src/ingest/autoRegistry.ts'
+import { looseDateProblems } from '../src/quality.ts'
 import { registry } from '../src/registry.ts'
 import * as store from '../src/store.ts'
 import { fakeFetch, steamNews } from './helpers.ts'
@@ -246,4 +247,22 @@ test('bug-308: when the index withdraws a date, the stored one goes; a game the 
   seedAutoGames(db, [auto('alpha-1', 111, { ps5Release: null, ps5ReleasePrecision: 'tbd' }), auto('beta-2', 222, { ps5Release: null })])
   assert.deepEqual([store.getGameRow(db, 'alpha-1')!.ps5_release, store.getGameRow(db, 'alpha-1')!.ps5_release_precision], [null, null])
   assert.equal(store.getGameRow(db, 'beta-2')!.ps5_release, '2026-09-30')
+})
+
+test('bug-308: assumed PS5 rows a loosely dated game already has are dropped, and the feed check fails on one', () => {
+  const db = openDb(':memory:')
+  seedAutoGames(db, [auto('year-1', 111, { ps5Release: '2022-12-31', ps5ReleasePrecision: 'year' }), auto('stated-2', 222, { ps5Release: '2022-12-31', ps5ReleasePrecision: 'year' }), auto('exact-3', 333, { ps5Release: '2022-12-31' }), auto('none-4', 444, { ps5Release: null })])
+  const add = (game: string, v: string, verification: 'assumed' | 'reported') => {
+    const r = store.upsertRelease(db, { gameId: game, versionKey: v, displayName: `Update ${v}`, kind: 'patch', kindBasis: 'inferred', announcedAt: '2023-04-12T00:00:00.000Z', notes: [], sourceId: 'steam' })
+    store.upsertPlatform(db, r.id, 'pc', { status: 'live', verification: 'official' })
+    store.upsertPlatform(db, r.id, 'ps5', { status: 'live', verification })
+  }
+  for (const g of ['year-1', 'stated-2', 'exact-3', 'none-4']) add(g, '1.1', 'assumed')
+  add('stated-2', '1.2', 'reported')
+  const files = () => ['year-1', 'stated-2', 'exact-3', 'none-4'].map((id) => ({ game: store.gameFromRow(store.getGameRow(db, id)!), releases: store.listReleases(db, [id], { limit: 10 }) }))
+  assert.deepEqual(looseDateProblems(files()), ['year-1@1.1: assumed on PS5, but the game is dated only to a year'])
+  assert.equal(store.dropAssumedPs5LooseDate(db), 1)
+  assert.deepEqual(store.getRelease(db, 'year-1@1.1')!.platforms.map((p) => p.platform), ['pc'])
+  assert.deepEqual(looseDateProblems(files()), [])
+  assert.equal(store.dropAssumedPs5LooseDate(db), 0)
 })
