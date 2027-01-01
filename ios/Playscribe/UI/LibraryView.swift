@@ -316,13 +316,10 @@ struct LibraryShelf: View {
     /// lower half leads with the Checked line, Previous and Next, the switch and then the games.
     static func listControlsFollowTiles(pose: Pose) -> Bool { pose == .tabletop }
     /// bug-135 (Iris, 12 Dec): in Tabletop at accessibility sizes the first alerts offer is not pinned. Pinned, it left about 140 pt
-    /// between the fold and the card at AX5 and a tile is 262 pt, so no tile ever showed whole. It sits in the page after the first
-    /// row of tiles instead, before the chips (N-1). Std stays pinned; Closed, Open and Book are unchanged.
+    /// between the fold and the card at AX5 and a tile is 262 pt, so no tile ever showed whole. It sits in the page's flow instead. Std
+    /// stays pinned; Closed, Open and Book are unchanged. bug-341 (Quinn, 0.8.1): under the first row of tiles it was one or two swipes
+    /// down with nothing to hint at it, so it leads the lower half until it is answered, where "You’re in Tabletop" sits (Iris, 2 Jan).
     static func earlyOfferInPage(pose: Pose, accessibilitySize: Bool) -> Bool { pose == .tabletop && accessibilitySize }
-    /// How many tiles the adaptive Tabletop grid puts in a row (minimum tileSize, 10 pt spacing, between the 16 pt margins and the rail).
-    private var tabletopColumnCount: Int {
-        max(1, Int((max(0, duo.size.width - railWidth - 32) + 10) / (tileSize + 10)))
-    }
     private var offerInPage: Bool {
         Self.earlyOfferInPage(pose: duo.pose, accessibilitySize: typeSize.isAccessibilitySize) && model.showsEarlyAlertsOffer
     }
@@ -562,6 +559,8 @@ struct LibraryShelf: View {
                         }
                     }
                 } else if !heroOnRightPage {
+                    // bug-341 (Iris, 2 Jan): the first alerts offer leads the lower half in Tabletop at accessibility sizes until it is answered.
+                    if offerInPage { EarlyOfferCard(inPage: true) }
                     // Tabletop: Previous and Next for the stage's card lead the lower half (Iris on #616).
                     if duo.pose == .tabletop && model.libraryTab == .playing && model.latestDeck.count > 1 {
                         let deck = model.latestDeck
@@ -745,27 +744,6 @@ struct LibraryShelf: View {
                         ForEach(rows) { row in GameTile(row: row, size: tileSize).readingMark("lib-\(row.id)") }
                     }
                     .namedFrame("libraryGames")
-                } else if offerInPage && layout == .tiles {
-                    // bug-135: the first row of tiles, the offer, then the rest (Iris). One grid per part, same columns and identity rule.
-                    let gridCells = cells(rows)
-                    let firstRow = Array(gridCells.prefix(max(1, tabletopColumnCount)))
-                    let rest = Array(gridCells.dropFirst(firstRow.count))
-                    LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
-                        ForEach(firstRow, id: \.id) { cell in
-                            if let row = cell.row { GameTile(row: row, size: tileSize).readingMark("lib-\(row.id)") }
-                        }
-                    }
-                    .id(poseKey)
-                    .namedFrame("libraryGames")
-                    EarlyOfferCard(inPage: true)
-                    if !rest.isEmpty {
-                        LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
-                            ForEach(rest, id: \.id) { cell in
-                                if let row = cell.row { GameTile(row: row, size: tileSize).readingMark("lib-\(row.id)") }
-                            }
-                        }
-                        .id(poseKey)
-                    }
                 } else {
                     LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
                         ForEach(cells(rows), id: \.id) { cell in
@@ -1998,7 +1976,10 @@ struct NotificationInviteCard: View {
     var gameName: String?
     /// The early offer's bottom inset: title and both buttons, no body line (Iris, alerts-offer spec).
     var compact = false
+    /// Tabletop at accessibility sizes: the card that leads the lower half (bug-341). Type stops at AX2 and the buttons share a row if they fit.
+    var leads = false
     @Environment(\.dynamicTypeSize) private var typeSize
+    private var stretches: Bool { typeSize.isAccessibilitySize && !leads }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private func snooze() {
@@ -2072,7 +2053,7 @@ struct NotificationInviteCard: View {
                         .accessibilityHidden(true)
                 }
                 // Accessibility sizes stack the buttons outright: ViewThatFits let a label squeeze to "Turn on al…" (AX3, Closed).
-                if typeSize.isAccessibilitySize {
+                if stretches {
                     VStack(alignment: .leading, spacing: 12) { buttons }.padding(.top, 6)
                 } else {
                     ViewThatFits(in: .horizontal) {
@@ -2089,7 +2070,7 @@ struct NotificationInviteCard: View {
         .fixedSize(horizontal: false, vertical: true)
         // The early offer is a pinned inset, so it keeps to AX3 text: at AX5 the title and two stacked buttons were taller than
         // Tabletop's lower half and ran off the bottom (#816). The in-list card scrolls and keeps AX5.
-        .dynamicTypeSize(...(compact ? DynamicTypeSize.accessibility3 : DynamicTypeSize.accessibility5))
+        .dynamicTypeSize(...(leads ? DynamicTypeSize.accessibility2 : compact ? DynamicTypeSize.accessibility3 : DynamicTypeSize.accessibility5))
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(PlayscribeRole.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         // A sideways swipe dismisses it; a vertical drag that starts on the card scrolls the page (SideSwipe, #635).
@@ -2113,7 +2094,7 @@ struct NotificationInviteCard: View {
             }
         } label: {
             Text(denied ? "Open Settings" : "Turn on alerts").multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true).frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil)
+                .fixedSize(horizontal: false, vertical: true).frame(maxWidth: stretches ? .infinity : nil)
         }
         .buttonStyle(.borderedProminent).buttonBorderShape(typeSize.isAccessibilitySize ? .roundedRectangle(radius: 14) : .capsule)
         .foregroundStyle(PlayscribeRole.onAction)
@@ -2121,7 +2102,7 @@ struct NotificationInviteCard: View {
         .tappableFrame()
         Button { snooze() } label: {
             Text("Not now").multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true).frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil)
+                .fixedSize(horizontal: false, vertical: true).frame(maxWidth: stretches ? .infinity : nil)
         }
             .buttonStyle(.bordered).buttonBorderShape(typeSize.isAccessibilitySize ? .roundedRectangle(radius: 14) : .capsule)
             .controlBorder(.outlinedButton, in: RoundedRectangle(cornerRadius: typeSize.isAccessibilitySize ? 14 : 999, style: .continuous))
@@ -2421,7 +2402,7 @@ private struct EarlyAlertsOffer: ViewModifier {
     }
 }
 
-/// The first alerts offer's card: pinned as the Library's bottom inset, or (Tabletop at accessibility sizes, bug-135) in the page.
+/// The first alerts offer's card: pinned as the Library's bottom inset, or (Tabletop at accessibility sizes, bug-135, bug-341) first in the lower half.
 struct EarlyOfferCard: View {
     @Environment(AppModel.self) private var model
     @State private var pinID = UUID()
@@ -2432,7 +2413,7 @@ struct EarlyOfferCard: View {
     var body: some View {
         let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - 24) } : nil
         if inPage {
-            NotificationInviteCard(gameName: nil, compact: true)
+            NotificationInviteCard(gameName: nil, compact: true, leads: true)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityElement(children: .contain)
