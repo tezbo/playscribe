@@ -2293,6 +2293,18 @@ year81) # Quinn, #1209 (bug-305): December 2026 dates keep their day in January 
     for q in 1 2 3; do sim-use swipe --from 233,560 --to 233,280 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap year81 "closed-$n-$q"; dt "closed-$n-$q"; done; done
   launch -qaRoute library/playing -UIPreferredContentSizeCategoryName $L; fold 120 landscape-left || { echo "year81 book: FOLD FAILED"; continue; }; sleep 10; snap year81 book-std; dt book-std
   launch -qaRoute library/playing -UIPreferredContentSizeCategoryName $L; fold 180 landscape-left || { echo "year81 open: FOLD FAILED"; continue; }; sleep 12; snap year81 open-std; dt open-std ;;
+fit82c) # Quinn, #1204 at daf7bff1 (Iris, bar 1): an open Known Issues group with its Follow buttons in BOOK at the largest text. Arc Raiders 2.12.0, then Darktide 1.14.3.
+  bk() { # bk <route> <name>: launch, fold to Book, scroll the right page (then the left) until the group is on screen, open it, stills down it
+    local r x y sx k; launch -qaRoute "$1" -UIPreferredContentSizeCategoryName $AX5; sleep 12; fold 120 landscape-left || { echo "fit82c $2: FOLD FAILED"; return; }; sleep 10; snap fit82c "$2-top"
+    for sx in 720 220; do y=""; for k in $(seq 1 14); do r=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button +"Known Issues' | head -1); x=""; y=""
+        read -r x y <<<"$(echo "$r" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}')"
+        [ -n "$y" ] && [ "$y" -gt 90 ] && [ "$y" -lt 420 ] && break; y=""; sim-use swipe --from $sx,520 --to $sx,320 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; done; [ -n "$y" ] && break; done
+    echo "fit82c $2: ${r:-NOT LISTED} at ${y:-NOT TAPPED}" | cut -c1-200; [ -z "$y" ] || echo "$r" | grep -q Expanded || sim-use tap -x "$x" -y "$y" --device "$UDID" >/dev/null 2>&1; sleep 3; snap fit82c "$2-0"
+    for k in 1 2 3; do sim-use swipe --from $sx,540 --to $sx,260 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap fit82c "$2-$k"; done
+    sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'follow' | cut -c1-200 | sed "s/^/fit82c $2: /"; }
+  bk release/arc-raiders/arc-raiders@2.12.0 arc
+  launch -qaRoute add-via-search/135998/library -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 25
+  bk release/igdb-135998/warhammer-40-000-darktide-135998@1.14.3 darktide ;;
 fit82b) # Quinn, #1204: what fit82 did not reach at the largest text: the break page's "What these updates bring" list to its end, Update 1.1's open "General" group (far down), and the break page in Book.
   launch -qaRoute comeback/dawnwalker/bug -UIPreferredContentSizeCategoryName $AX5; sleep 10
   for q in $(seq 1 16); do sim-use swipe --from 200,620 --to 200,180 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; [ "$q" -ge 4 ] && snap fit82b "brings-$q"; done
