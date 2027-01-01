@@ -102,24 +102,71 @@ nonisolated struct ComebackSummary: Hashable {
     /// read this game's notes (bug-169), which `AppModel` sets.
     var noNotesUpdates = 0
     var notesUnreadable = false
+    /// s-082 (Nadia, Iris): the studio's own lines that mention difficulty or a story mode, by update, new things first, then balance, then
+    /// the rest. They lead "What these updates bring" for a stuck break, word for word: the page never says anything got easier.
+    var difficultyLines: [String: [String]] = [:]
 
     /// bug-173: what each update in range brings, newest first: up to three updates, each with its PS5 headline and up to three
     /// key changes that are not the headline again. An update with neither is skipped (the groups below still count it).
     /// For a bug break, crash, freeze and save changes come first inside each update's list (Iris).
+    /// For a stuck break, up to two of an update's three lines are its `difficultyLines`, and no line repeats one above it on the page
+    /// (Iris). If none of the three updates has such a line and an older one does, the newest of those takes the third place.
     func brings(lead: ComebackLead) -> [ComebackBrings] {
-        Array(updates.lazy.compactMap { (r: Release) -> ComebackBrings? in
-            var head = r.ps5Headline.flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 }
-            // The feed's count line ("20 new things, 15 balance changes and 129 other changes") counts items the app files as PC-only, so
-            // it would not add up with the rest of this page. Say the page's own counts instead (Jun's Leah, c689dd1a).
-            if let h = head, Self.isCountLine(h) { head = Self.countHeadline(r) }
-            let headKey = head.map(FeedLine.key)
-            var rest = r.ps5KeyChanges.filter { FeedLine.key($0) != headKey }
-            if lead == .fixes { rest = Self.urgentFirst(rest.map { ComebackLine(text: $0, releaseID: r.id, caption: "") }).map(\.text) }
-            let changes = Array(rest.prefix(3))
-            guard head != nil || !changes.isEmpty else { return nil }
-            return ComebackBrings(releaseID: r.id, title: r.displayName, headline: head, changes: changes, caption: Self.caption(r, now: now),
-                                  note: PS5StatusLines.unconfirmedNote(r, now: now))
-        }.prefix(3))
+        guard lead == .balance else {
+            return Array(updates.lazy.compactMap { bring($0, lead: lead, above: [])?.item }.prefix(3))
+        }
+        // The balance lines sit above this section.
+        var above = Set(balanceLines.prefix(Self.shown).map { Self.lineKey($0.text) })
+        var out: [ComebackBrings] = []
+        var led = false
+        for r in updates {
+            if out.count == 3, led { break }
+            guard out.count < 3 || difficultyLines[r.id] != nil, let b = bring(r, lead: lead, above: above), out.count < 3 || b.led else { continue }
+            if out.count == 3 { out.removeLast() }
+            out.append(b.item)
+            above.formUnion(b.item.changes.map(Self.lineKey))
+            led = led || b.led
+        }
+        return out
+    }
+
+    /// One update's entry, and whether one of its difficulty lines leads it; nil when it has neither a headline nor a line.
+    private func bring(_ r: Release, lead: ComebackLead, above: Set<String>) -> (item: ComebackBrings, led: Bool)? {
+        var head = r.ps5Headline.flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 }
+        // The feed's count line ("20 new things, 15 balance changes and 129 other changes") counts items the app files as PC-only, so
+        // it would not add up with the rest of this page. Say the page's own counts instead (Jun's Leah, c689dd1a).
+        if let h = head, Self.isCountLine(h) { head = Self.countHeadline(r) }
+        let headKey = head.map(FeedLine.key)
+        var rest = r.ps5KeyChanges.filter { FeedLine.key($0) != headKey }
+        if lead == .fixes { rest = Self.urgentFirst(rest.map { ComebackLine(text: $0, releaseID: r.id, caption: "") }).map(\.text) }
+        var leading: [String] = []
+        if lead == .balance {
+            leading = Array((difficultyLines[r.id] ?? []).filter { FeedLine.key($0) != headKey && !above.contains(Self.lineKey($0)) }.prefix(2))
+            let taken = above.union(leading.map(Self.lineKey))
+            rest = rest.filter { !taken.contains(Self.lineKey($0)) }
+        }
+        let changes = Array((leading + rest).prefix(3))
+        guard head != nil || !changes.isEmpty else { return nil }
+        return (ComebackBrings(releaseID: r.id, title: r.displayName, headline: head, changes: changes, caption: Self.caption(r, now: now),
+                               note: PS5StatusLines.unconfirmedNote(r, now: now)), !leading.isEmpty)
+    }
+
+    /// Two lines are the same when their first 40 characters are: the feed shortens a long key change with "…".
+    static func lineKey(_ t: String) -> String { String(FeedLine.key(t).prefix(40)) }
+
+    private static let difficulty = try! NSRegularExpression(pattern: #"(?i)\bdifficult(y|ies)\b|\bstory mode\b"#)
+    private static let fix = try! NSRegularExpression(pattern: #"(?i)^\W*(hot)?(fix(ed|es)?|resolved|corrected)\b"#)
+    /// The longest line that may lead: about five lines in Closed at the standard text size (Iris). A longer one is skipped, never cut.
+    static let longestLead = 200
+
+    /// Where a line that mentions difficulty or a story mode comes in its update's list (0 new, 1 balance, 2 the rest); nil when it may not
+    /// lead: a fix (also one the feed filed elsewhere), a spoiler, a greeting or heading, or too long.
+    static func difficultyRank(_ i: NoteItem, text: String) -> Int? {
+        let all = NSRange(text.startIndex..., in: text)
+        guard text.count >= 12, text.count <= longestLead, i.category != "fixed", i.spoiler != true,
+              difficulty.firstMatch(in: text, range: all) != nil, fix.firstMatch(in: text, range: all) == nil,
+              !FeedLine.isNotAChange(text), !NoteItem.isGreeting(text), !NoteItem.isSpoilerWarning(text) else { return nil }
+        return i.category == "new" ? 0 : i.category == "balance" ? 1 : 2
     }
 
     /// The feed's count headline: digits first, then a kind word, nothing else (backend/src/digest.ts countLine).
@@ -264,6 +311,7 @@ nonisolated struct ComebackSummary: Hashable {
             if r.isLikelyOnPS5 { likely += 1 } else { confirmed += 1 }   // pending joins assumed (bug-152, Iris)
             var lines = 0
             var unsortedHere = 0
+            var hard: [(rank: Int, text: String)] = []
             for s in r.notes {
                 for i in s.items where !i.isPCOnly {
                     lines += 1
@@ -273,17 +321,20 @@ nonisolated struct ComebackSummary: Hashable {
                     // (Quinn on 0454de88: Dawnwalker's real notes carry `other`, so counting only a missing category missed them.)
                     if c == "other" { unsortedCount += 1; unsortedHere += 1 }
                     if c == "new" { newCount += 1 } else if c == "fixed" { fixedCount += 1 } else if c == "balance" { balanceCount += 1 }
+                    let words = LinkedText.clean(i.text).trimmingCharacters(in: .whitespacesAndNewlines)
+                    if s.title != Self.creatorGroup, let rank = Self.difficultyRank(i, text: words) { hard.append((rank: rank, text: words)) }
                     guard c == "new" || c == "fixed" || c == "balance", i.spoiler != true, s.title != Self.creatorGroup else { continue }
-                    let text = LinkedText.clean(i.text).trimmingCharacters(in: .whitespacesAndNewlines)
+                    let text = words
                     guard text.count >= 12, text.count <= 220, !FeedLine.isNotAChange(text), !NoteItem.isGreeting(text),
                           !NoteItem.isSpoilerWarning(text) else { continue }
-                    let k = String(FeedLine.key(text).prefix(40))
+                    let k = Self.lineKey(text)
                     guard seen.insert(k).inserted else { continue }
                     let line = ComebackLine(text: text, releaseID: r.id,
                                             caption: Self.caption(r, now: now))
                     switch c { case "new": newLines.append(line); case "balance": balanceLines.append(line); default: fixLines.append(line) }
                 }
             }
+            if !hard.isEmpty { difficultyLines[r.id] = (0...2).flatMap { n in hard.filter { $0.rank == n }.map { $0.text } } }
             if lines == 0 { withoutNotes += 1 }
             if HonestMiss.hasNoNotes(r) { noNotesUpdates += 1 }
             if unsortedHere > 0 { unsortedUpdates += 1 }
@@ -323,7 +374,12 @@ nonisolated struct ComebackSummary: Hashable {
                           more: max(0, count - min(all.count, Self.shown)))
         }
         let fixes = group("Fixes \(tail)", "fix", "fixes", fixedCount, lead == .fixes ? Self.urgentFirst(fixLines) : fixLines)
-        let new = group("New \(tail)", "new change", "new changes", newCount, newLines)
+        // For a stuck break the lines "What these updates bring" shows are not shown again below it (Iris). The count still counts them,
+        // and with none left the group is its count alone.
+        let shownAbove = lead == .balance ? Set(brings(lead: lead).flatMap(\.changes).map(Self.lineKey)) : []
+        let newLeft = newLines.filter { !shownAbove.contains(Self.lineKey($0.text)) }
+        var new = group("New \(tail)", "new change", "new changes", newCount, newLeft)
+        if newLeft.isEmpty, !newLines.isEmpty { new.more = 0 }
         let balance = group("Balance \(tail)", "balance change", "balance changes", balanceCount, balanceLines)
         let fixesCountOnly = ComebackGroup(heading: fixes.heading, countLine: fixes.countLine, lines: [])
         switch lead {
