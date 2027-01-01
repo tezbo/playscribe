@@ -5,6 +5,7 @@ import { Blocked, allowedByRobots, type FetchFn } from '../http.ts'
 import { registry, type SourceDef } from '../registry.ts'
 import { isPopular } from '../popular.ts'
 import * as store from '../store.ts'
+import { exactPs5Day, hasLoosePs5Date } from '../ps5Day.ts'
 import type { PlatformStatus, Post } from '../types.ts'
 import newsSources from '../sources/news-sources.json' with { type: 'json' }
 import { fetchPosts, looksLikePatch, type PageOpts } from './adapters.ts'
@@ -226,6 +227,12 @@ export const sourcesFor = (game: Record<string, any>): SourceDef[] => {
   return [{ id: `steam-${game.steam_app_id}`, kind: 'steamNews', url: `https://store.steampowered.com/feeds/news/app/${game.steam_app_id}/`, platforms: ['pc'], trust: 'official', fetch: 'auto', ps5Signal: 'explicit' }]
 }
 
+/** No native PS5 release known by that day: no date, a date known only to a period, or a day still ahead. */
+const beforePs5 = (g: Record<string, any>, at: string) => {
+  const day = exactPs5Day(g)
+  return !day || at.slice(0, 10) < day
+}
+
 /** Writes the registry games, filling ids, covers, key art and PS5 release dates from IGDB when it is configured. */
 export const seedGames = async (deps: IngestDeps) => {
   for (const [id, g] of Object.entries(registry.games)) {
@@ -233,7 +240,7 @@ export const seedGames = async (deps: IngestDeps) => {
     let info = null
     // Ask IGDB once per game, and again while its PS5 date is missing or still ahead (it can move or sharpen).
     const today = new Date().toISOString().slice(0, 10)
-    if (deps.igdb && (!existing?.cover_image_id || existing.artwork_image_id == null || !existing.ps5_release || existing.ps5_release >= today || (existing.igdb_rev ?? 0) < IGDB_REV || (existing.full_release && existing.full_release >= today))) {
+    if (deps.igdb && (!existing?.cover_image_id || existing.artwork_image_id == null || !existing.ps5_release || hasLoosePs5Date(existing) || existing.ps5_release >= today || (existing.igdb_rev ?? 0) < IGDB_REV || (existing.full_release && existing.full_release >= today))) {
       const steamSource = g.sources.find((s) => s.kind === 'steamNews')
       const appid = steamSource ? Number(steamSource.url.match(/\/app\/(\d+)/)?.[1]) : null
       try {
@@ -344,9 +351,9 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
   if (!pcBuildNamed && s.kind === 'rss' && s.trust === 'official' && consoleVersionOf(post.body) && pcNumberIsTitled(naming.displayName, post.body))
     naming = { ...naming, displayName: naming.displayName.replace(/\s+\S+$/, '') || 'Update' }
   // A status page says when an update went live (the Completed entry), never what changed: its maintenance sentence is not patch notes (bug-100, Fortnite).
-  const notes = s.kind === 'statuspage' ? [] : extractNotes(post.body, 'Changes', s.kind === 'steamNews' && (!game.ps5_release || post.publishedAt.slice(0, 10) < game.ps5_release))
+  const notes = s.kind === 'statuspage' ? [] : extractNotes(post.body, 'Changes', s.kind === 'steamNews' && beforePs5(game, post.publishedAt))
   const kind = () =>
-    classify({ title: post.title, notes, announcedAt: post.publishedAt, previousAnnouncedAt: store.previousAnnouncedAt(db, game.id, post.publishedAt), platformReleaseDate: game.ps5_release })
+    classify({ title: post.title, notes, announcedAt: post.publishedAt, previousAnnouncedAt: store.previousAnnouncedAt(db, game.id, post.publishedAt), platformReleaseDate: exactPs5Day(game) })
 
   if (s.trust === 'secondary') {
     // Press: attach to the release it reports on, or record a silent update.
@@ -477,7 +484,7 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
       return releaseId
     }
     if (ps5LiveStated(text)) officialPs5(releaseId)
-    else if (!registry.games[game.id]?.steamIsPcPort && !game.steam_is_pc_port && !(game.ps5_release && post.publishedAt.slice(0, 10) < game.ps5_release) && !(ps5DatelessFromIndex()?.has(game.igdb_id) && !store.hasStatedPs5(deps.db, game.id))) {
+    else if (!registry.games[game.id]?.steamIsPcPort && !game.steam_is_pc_port && !(game.ps5_release && post.publishedAt.slice(0, 10) < game.ps5_release) && !(hasLoosePs5Date(game) && !store.hasStatedLivePs5(deps.db, game.id)) && !(ps5DatelessFromIndex()?.has(game.igdb_id) && !store.hasStatedPs5(deps.db, game.id))) {
       // Taken as out on PS5 too, unless the post says otherwise. Never the PC version or size: those are PC facts.
       // A later time stated in the post holds the row as announced until then.
       const status = stated ? 'announced' : ps5StatusOf(text)
@@ -715,7 +722,7 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
       // every shared source, so a PS4-only post from an RSS feed is never stored as a PS5 update.
       const aboutPs4 = !namesPs5 && (mentionsPs4(post.title) || (post.tags ?? []).some((t) => /^PS4$/i.test(t)))
       const aboutPs5 = !aboutPs4 && (s.kind !== 'pressIndex' || namesPs5)
-      const playsOnPs5 = (g: Record<string, any>) => !g.ps5_release || post.publishedAt.slice(0, 10) < g.ps5_release
+      const playsOnPs5 = (g: Record<string, any>) => beforePs5(g, post.publishedAt)
       // Only the press path labels ps4; an official shared post (PlayStation Blog) is about PS5 or it is left alone.
       const ps4Ok = aboutPs4 && s.trust === 'secondary'
       const matched = looksLikePatch(post.title) && (aboutPs5 || ps4Ok) ? games.filter((g) => matchesPost(g, post) && !isPassingMention(g, post.title) && (aboutPs5 || playsOnPs5(g))) : []

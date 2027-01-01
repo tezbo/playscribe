@@ -11,8 +11,6 @@ What’s new
 - The break page, for games you set to Taking a break, now leads with any new content since your break. It still uses your answer to "What stopped you?".
 - "Delete my data" in Settings removes your data from this device and from Playscribe’s alert service.
 - The introduction no longer hits a dead end when your games have no PS5 update yet.
-- Search, Library and game page now agree when Playscribe can’t get a game’s PS5 updates.
-- Upcoming is in date order, soonest first.
 - Largest text: fewer cut words, and fixes for two freezes.
 
 Checks
@@ -30,7 +28,7 @@ Checks
 Known in this beta, to be fixed in 0.8.2
 - Largest text: a message such as "Removed" can show a pale block over a dark cover.
 - Largest text: a long word in a change on the break page can break in two.
-- Largest text, half-open like a book: "+7 more updates" under the update cards is cut short.
+- Half-open like a book: the plus sign of "+7 more updates" under the update cards touches the last dot. At the largest text, those words are cut short.
 - Light appearance: the small tags in the Library list can be faint.
 - Light appearance, with the Duo closed and sideways or half-folded on a table: "Remove from library" in the game page’s status menu can be faint.
 - On the break page, some videos under Gallery have a bolder name and a smaller picture than the others.

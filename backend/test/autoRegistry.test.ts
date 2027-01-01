@@ -207,3 +207,43 @@ test('bug-195: a popular-list auto game keeps its Steam news, including news-onl
   const news = readdirSync(join(out, 'v1', 'news'))
   assert.ok(news.includes('pop-1.json') && !news.includes('obscure-2.json'))
 })
+
+test('bug-308: a date known only to a year or quarter is never a launch day, even once its last day has passed', async () => {
+  const today = new Date().toISOString().slice(0, 10)
+  const yesterday = new Date(Date.now() - 86400e3).toISOString().slice(0, 10)
+  const recent = `${yesterday}T12:00:00.000Z`
+  // The index's own precision reaches the derived game.
+  const index = [
+    { i: 1, n: 'Year', d: yesterday, q: 'year' }, { i: 2, n: 'Quarter', d: yesterday, q: 'quarter' }, { i: 3, n: 'Exact', d: yesterday }, { i: 4, n: 'Stated', d: yesterday, q: 'month' },
+  ]
+  const info = new Map(index.map((g) => [g.i, { links: { patchNotes: `https://store.steampowered.com/news/app/${g.i}11` } }]))
+  const { games } = buildAutoRegistry(index, info, new Set(), new Set(), today)
+  assert.deepEqual(games.map((g) => g.ps5ReleasePrecision), ['year', 'quarter', undefined, 'month'])
+
+  const db = openDb(':memory:')
+  const post = (gid: string) => steamNews([{ gid, title: 'Version 1.2', date: recent, contents: 'Version 1.2 is live.[list][*]Fixed a crash[/list]', tags: ['patchnotes'] }])
+  const deps = { db, igdb: null, fetchFn: fakeFetch(Object.fromEntries(index.map((g) => [`https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=${g.i}11`, post(`p${g.i}`)]))) }
+  seedAutoGames(db, games)
+  assert.deepEqual(games.map((g) => store.getGameRow(db, g.id)!.ps5_release_precision), ['year', 'quarter', 'day', 'month'])
+  // One loosely dated game has a PS5 update a source reported: it is out, whatever the index says.
+  const reported = store.upsertRelease(db, { gameId: 'stated-4', versionKey: '1.1', displayName: 'Update 1.1', kind: 'patch', kindBasis: 'inferred', announcedAt: new Date(Date.now() - 86400e3 * 3).toISOString(), notes: [], sourceId: 'press' })
+  store.upsertPlatform(db, reported.id, 'ps5', { status: 'live', verification: 'reported' })
+
+  await runIngest(deps, { autoSlice: 4 })
+  const ps5 = (id: string) => store.getRelease(db, `${id}@1.2`)!.platforms.find((p) => p.platform === 'ps5')?.verification
+  assert.equal(ps5('year-1'), undefined)
+  assert.equal(ps5('quarter-2'), undefined)
+  assert.equal(ps5('exact-3'), 'assumed')
+  assert.equal(ps5('stated-4'), 'assumed')
+  // Nor does the period's last day make the patch a day-one patch.
+  assert.notEqual(store.getRelease(db, 'year-1@1.2')!.kind, 'dayOne')
+  assert.equal(store.getRelease(db, 'exact-3@1.2')!.kind, 'dayOne')
+})
+
+test('bug-308: when the index withdraws a date, the stored one goes; a game the index never dated is untouched', () => {
+  const db = openDb(':memory:')
+  seedAutoGames(db, [auto('alpha-1', 111, { ps5Release: '2026-09-30', ps5ReleasePrecision: 'quarter' }), auto('beta-2', 222, { ps5Release: '2026-09-30' })])
+  seedAutoGames(db, [auto('alpha-1', 111, { ps5Release: null, ps5ReleasePrecision: 'tbd' }), auto('beta-2', 222, { ps5Release: null })])
+  assert.deepEqual([store.getGameRow(db, 'alpha-1')!.ps5_release, store.getGameRow(db, 'alpha-1')!.ps5_release_precision], [null, null])
+  assert.equal(store.getGameRow(db, 'beta-2')!.ps5_release, '2026-09-30')
+})
