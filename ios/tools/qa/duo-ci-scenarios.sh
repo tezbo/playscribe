@@ -2281,6 +2281,17 @@ breaklines) # Quinn, bug-295 and bug-296: the lines under the name on a break pa
   launch -qaRoute add-via-search/1905 -UIPreferredContentSizeCategoryName $L; sleep 25; snap breaklines fortnite-added
   sim-use tap --label "Companion" --device "$UDID" >/dev/null 2>&1; sleep 4; snap breaklines fortnite-companion; echo "breaklines fortnite-companion: $(sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'time to beat|at a glance|Modes' | cut -c1-160 | tr '\n' ';')" # bug-300: no Time to beat row, no gap
   one fortnite-bug igdb-1905/bug $L 1; one fortnite-stuck igdb-1905/stuck $L 0; one fortnite-bug-ax5 igdb-1905/bug $AX5 1 ;;
+fit82b) # Quinn, #1204: what fit82 did not reach at the largest text: the break page's "What these updates bring" list to its end, Update 1.1's open "General" group (far down), and the break page in Book.
+  launch -qaRoute comeback/dawnwalker/bug -UIPreferredContentSizeCategoryName $AX5; sleep 10
+  for q in $(seq 1 16); do sim-use swipe --from 200,620 --to 200,180 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; [ "$q" -ge 4 ] && snap fit82b "brings-$q"; done
+  launch -qaRoute release/dawnwalker/dawnwalker@1.1 -UIPreferredContentSizeCategoryName $AX5; sleep 6; y=""
+  for q in $(seq 1 30); do r=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button +"General,' | head -1); x=""; y=""
+    read -r x y <<<"$(echo "$r" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}')"
+    [ -n "$y" ] && [ "$y" -gt 70 ] && [ "$y" -lt 560 ] && break; y=""; sim-use swipe --from 200,560 --to 200,260 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; done
+  echo "fit82b general: ${r:-NOT LISTED} at ${y:-NOT TAPPED}" | cut -c1-200; [ -z "$y" ] || sim-use tap -x "$x" -y "$y" --device "$UDID" >/dev/null 2>&1; sleep 3; snap fit82b general-0
+  for q in 1 2 3 4 5; do sim-use swipe --from 200,600 --to 200,200 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap fit82b "general-$q"; done
+  launch -qaRoute comeback/dawnwalker/bug -UIPreferredContentSizeCategoryName $AX5; fold 120 landscape-left || { echo "fit82b book: FOLD FAILED"; continue; }; sleep 10; snap fit82b book-0
+  for q in 1 2 3 4; do sim-use swipe --from 720,560 --to 720,200 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sim-use swipe --from 220,560 --to 220,200 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap fit82b "book-$q"; done ;;
 fit82) # Quinn, #1204 (bug-289, bug-291): change lines keep words whole. Closed at the largest text: Dawnwalker's break page; Update 1.1's open "General" group; Arc Raiders' Known Issues with Follow buttons; Darktide's mixed group. Then usual size for the same update and the Follow row, and the Library in Book with many updates.
   L=UICTContentSizeCategoryL
   pg() { for q in $(seq 1 "$2"); do sim-use swipe --from 233,560 --to 233,260 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap fit82 "$1-$q"; done; }
