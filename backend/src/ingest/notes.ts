@@ -119,12 +119,64 @@ const stripLead = (text: string): string[] => {
 // perk can prevent things), no "Addressed", no mixed label ("Bug fixes and balance adjustments"), no "Fixed-rate", "Fixed 60 fps" "Fixed camera" or "Fixed Assets: …".
 export const PLAIN_FIX = /^(?:(?:bug\s?)?fix(?:e[ds])?|resolved|corrected)\b(?!\s*(?:and\b|&|\/|,|-\w|\d))(?!\s+(?:price|rate|camera|position|cost|amount|damage|time|point|seed|range increase|assets?\s*:)(?!\w))/i
 
+/**
+ * bug-313 (Assassin's Creed Valhalla 1.8.0 "Lists 20 new changes", led by "IMPORTANT NOTE: …" and "For players that have already completed …,
+ * you'll need to …"): a line that only tells the player something is a note, never a change, whatever heading it sits under. Three kinds:
+ * a line labelled a note or a comment ("Note:", "Dev Note:", "Please note that …"), a call to do something with the game or the studio
+ * ("Make sure …", "If you encounter any issues, …"), and what some players must do ("For players who …, you'll need to …").
+ * A labelled line that goes on to say what was changed ("Important: Fixed a crash", "Note: No longer increases lunge range.") stays a change.
+ */
+const NOTE_LABEL = /^[^\p{L}\p{N}]*(?:(?:important|quick|developer['’]?s?|developers['’]?|dev|devs|designer['’]?s?|design|special|side|additional|general|another|final|editor['’]?s)\s+)?notes?\s*(?:[:：]|\s[-–—]\s)|^[^\p{L}\p{N}]*(?:please |kindly |also |do |players should )?(?:take )?note\s+that\b|^[^\p{L}\p{N}]*(?:please|kindly) (?:take )?note\b|^[^\p{L}\p{N}]*(?:important|attention|reminder|heads[- ]up|warning|caution|disclaimer|notice|dev(?:eloper)? comments?|n\.?b\.?)\s*[:：!]/iu
+const INSTRUCTION = new RegExp(
+  '^[^\\p{L}\\p{N}]*(?:' +
+    [
+      "for (?:those|players|anyone|everyone)(?: of you)? (?:who|that)\\b[^.]{0,160}\\b(?:you(?:['’]ll| will)? (?:first )?(?:need|have) to|you must|please)\\b",
+      "if you(?:['’]re| are|['’]ve| have)? (?:still )?(?:encounter(?:ed|ing)?|experienc(?:e|ed|ing)|run(?:ning)? into|com(?:e|ing) across|notic(?:e|ed|ing)|find|found|hav(?:e|ing)|fac(?:e|ed|ing)|get(?:ting)?|see)\\s+(?:any|an|some|further|other|more|a)?\\s*(?:new |other |further |technical |more )?(?:issues?|problems?|bugs?|questions?|feedback|trouble|difficulties|crash(?:es)?)\\b(?=[^.]*\\b(?:please|let us|report|contact|reach|tell us|send|try|feel free|don['’]?t hesitate|do not hesitate|you can|check|verify|join|submit|post|restart|email)\\b)",
+      '(?:please )?(?:make|be) sure (?:to|you|your|that you)\\b',
+      "(?:please )?(?:don['’]?t forget|do not forget|remember) (?:to|that)\\b",
+      'please (?!fix|add)(?:be (?:aware|advised|patient)|keep in mind|continue|keep|let us|report|contact|visit|check|see|refer|restart|update|back ?up|download|verify|try|look|get in touch|consider|send|use|do|don|feel|leave|read|remember|stay|bear|understand|know|join|enjoy|proceed)\\b',
+    ].join('|') +
+    ')',
+  'iu',
+)
+/** What a labelled line says after its label, when that is a change in itself. */
+const LABELLED_CHANGE = /^[^:：!]{0,30}[:：!)\]]+\s*(?:(?:we(?:['’]ve| have)?|this|it)\s+)?(?:re-?)?(?:fix(?:ed|es)?|add(?:ed|s)|remov(?:ed|es)|increas(?:ed|es)|decreas(?:ed|es)|reduc(?:ed|es)|chang(?:ed|es)|adjust(?:ed|s)|improv(?:ed|es)|resolv(?:ed|es)|disabl(?:ed|es)|enabl(?:ed|es)|implement(?:ed|s)|introduc(?:ed|es)|replac(?:ed|es)|updat(?:ed|es)|rework(?:ed|s))\b|^[^:：!]{0,30}[:：!]+\s*(?:now\b|(?:\S+ ){0,4}(?:no longer|can now)\b)[^.]{0,90}\.?\s*$|(?:[.!]|\s[-–—])\s*Fixed\.?\s*$|^[^:：!]{0,30}[:：!]+\s*(?!.{0,40}\bfrom now\b|players now found)(?:\S+ ){1,6}now \S[^.]{0,90}\.?\s*$|^[^:：!]{0,30}[:：!]+\s*you (?:can|may) now\b[^.]{0,120}\.?\s*$|[.!:]\s*•\s*\S/iu
+export const isPlayerNote = (text: string) => (NOTE_LABEL.test(text) && !LABELLED_CHANGE.test(text)) || INSTRUCTION.test(text)
+
+/** bug-313: how big the download is ("PlayStation®5: 5.26 GB", "Patch Size: 12 MB") is not a change. Only a bare label and a size: "Reduced build size by 6.2 GB" is a change. */
+const SIZE_VALUE = "(?:approx(?:imately|\\.)?|about|around|[~≈])?\\s*\\d[\\d.,]*\\s?(?:GB|MB|GiB|MiB)"
+const SIZE_PLACE = '(?:patch|update|download|file|hotfix|title update)?\\s*sizes?|downloads?|ubisoft connect|steam|epic(?: games)?(?: store)?|microsoft store|windows(?: pc)?|pc|xbox(?: one| series)?|playstation|ps ?[45]|(?:nintendo )?switch(?: 2)?|stadia|consoles?|all platforms|uplay|gog|mac(?:os)?'
+const SIZE_LINE = new RegExp(`^[^\\p{L}\\p{N}]*(?:${SIZE_PLACE})\\b[^:：=.!?]{0,45}?\\s*[:：=–—-]+\\s*${SIZE_VALUE}(?![\\p{L}])(?:\\s*[-–—|/,]?\\s*(?:\\([^)]*\\)|with [^.]{0,40}|for [^.]{0,40}|on [^.]{0,40}|or (?:less|smaller)))?[\\s.]*$`, 'iu')
+/** PC system requirements use the same shape ("PC: 16 GB RAM"); they never match, because nothing but a size may follow. */
+export const isSizeLine = (text: string) => SIZE_LINE.test(text)
+
+/** A size line goes when it says nothing a PS5 player can't already see: the app shows the PS5 size in Details, and the other platforms' sizes are
+ *  no use on a PS5. A size the feed holds nowhere else ("Patch size: ~500MB") stays, as a note. */
+export const withoutSizeLines = <T extends { items: NoteItem[] }>(sections: T[], ps5SizeKnown: boolean): T[] =>
+  sections
+    .map((s) => ({ ...s, items: s.items.filter((i) => !isSizeLine(i.text) || (!ps5SizeKnown && (mentionsPs5(i.text) || !NAMES.pc.test(i.text) && !/\b(?:xbox|switch|ps ?4|playstation\s*®?\s*4|stadia|windows|uplay|ubisoft connect|steam|epic|pc)\b/i.test(i.text)))) }))
+    .filter((s) => s.items.length)
+
+/**
+ * bug-313: a line that states a combat or tool figure is a balance change even when its heading is a weapon's name: an old and a new number
+ * beside a stat ("(With None) x1 → x1.16 base damage"), a multiplier tied to a stat ("Now has x1 animation speed when speed stat is 76.4"),
+ * or what a skill now gives ("Now grants +0.2 Evasion per level", "No longer increases Stealth Damage").
+ */
+const STAT = '(?:damage|dmg|health|hp|armou?r|resistance|evasion|stamina|cooldown|attack speed|movement speed|animation speed|fire rate|rate of fire|recoil|magazine|mag size|crit(?:ical)?|multiplier|dps|knockback|stagger|stun duration|reload)'
+const TUNED_FIGURE = [
+  new RegExp(`\\d%?\\s*(?:→|=>|->|➜|➔)\\s*[x×]?[+-]?\\d(?:[^.]|\\.\\d){0,60}\\b${STAT}\\b`, 'i'),
+  new RegExp(`\\b${STAT}\\b(?:[^.]|\\.\\d){0,60}?\\d%?\\s*(?:→|=>|->|➜|➔)\\s*[x×]?[+-]?\\d`, 'i'),
+  new RegExp(`^now (?:has|deals?|grants?|gives?|does)\\b[^.]{0,20}?[x×+-]?\\d[\\d.]*%?[^.]{0,20}\\b${STAT}\\b`, 'i'),
+  new RegExp(`^no longer (?:increases|decreases|reduces|grants|boosts) (?:[\\w-]+ ){0,2}${STAT}\\b`, 'i'),
+]
+const isTunedFigure = (t: string) => t.length <= 200 && TUNED_FIGURE.some((r) => r.test(t))
+
 /** A section titled "Changes" or "Patch Notes" says nothing about its items, so an item whose own first words name the kind of change decides for itself. */
 export const itemCategoryOf = (text: string, section: NoteCategory): NoteCategory => {
   // mf-04: a volume, menu or camera change is never a change to how the game plays, whatever its verb or its heading.
   if ((section === 'balance' || section === 'other') && PRESENTATION.test(text) && /^[\s·•・*\-–—\d.)]*(?:adjusted|increased|decreased|reduced|reworked|tuned|lowered|raised|changed)\b/i.test(text) && !/\b(damage|health|cost|cooldown|drop rate|spawn|speed|range|recoil)\b/i.test(text)) return 'other'
   // bug-298: "New content" over a list of "Fixed …" lines (Vampire Survivors 1.15) made 66 fixes count as new things.
-  if (section !== 'other') return PLAIN_FIX.test(stripLead(text)[0]!) ? 'fixed' : section
+  if (section !== 'other') return PLAIN_FIX.test(stripLead(text)[0]!) ? 'fixed' : section === 'new' && isTunedFigure(stripLead(text)[0]!) ? 'balance' : section
   // The line's own first words decide first ("Fixed: crash", "Increased Damage: 10 => 14"). Only when they name no kind do a bullet mark
   // or a short "Label:" before the verb get stripped ("· Dream Dives: Fixed …", "PS5: Fixed …", "Pebble Beach: Fix for …").
   const kind = (t: string): NoteCategory => {
@@ -134,6 +186,7 @@ export const itemCategoryOf = (text: string, section: NoteCategory): NoteCategor
     return 'other'
   }
   const [bare = text, labelled = text, dashed = text] = stripLead(text)
+  if (kind(bare) !== 'fixed' && isTunedFigure(bare)) return 'balance'
   for (const t of [bare, labelled, dashed]) if (kind(t) !== 'other') return kind(t)
   // Only after the opening words name nothing: the line says plainly that something was fixed, or that a fault is gone.
   // Prose (an intro paragraph, a long sentence, a "we …" opener) is not a change line: only a short one counts.
@@ -699,10 +752,11 @@ export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLine
     return {
       ...s,
       title: SOURCE_NAMES.test(s.title) ? 'Changes' : s.title,
-      items: withoutAdjacentRepeats(s.items.map((i) => ({ ...i, text: stripListMark(withoutSocialCalls(i.text)) })).filter((i) => i.text && !SOURCE_NAMES.test(i.text) && !isPromoLine(i.text))).map(({ platforms: _old, ...i }) => {
+      items: withoutAdjacentRepeats(s.items.map((i) => ({ ...i, text: stripListMark(withoutSocialCalls(i.text)) })).filter((i) => i.text && !SOURCE_NAMES.test(i.text) && !isPromoLine(i.text))).map(({ platforms: _old, note: _note, ...i }) => {
         const platforms = platformsFor(i.text, section, steamOnly)
-        const category = itemCategoryOf(i.text, categoryOf(s.title))
-        return platforms ? { ...i, platforms, pcOnly: isPcOnly(platforms), category } : { ...i, pcOnly: false, category }
+        const note = isPlayerNote(i.text) || isSizeLine(i.text)
+        const category: NoteCategory = note ? 'other' : itemCategoryOf(i.text, categoryOf(s.title))
+        return { ...i, ...(platforms ? { platforms } : {}), pcOnly: !!platforms && isPcOnly(platforms), category, ...(note ? { note: true as const } : {}) }
       }),
     }
   }).filter((s) => s.items.length)

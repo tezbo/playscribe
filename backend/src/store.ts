@@ -7,7 +7,7 @@ import { summaryFor } from './summaries.ts'
 import { digestOf, handWrittenHeadlines, headlinesOf } from './digest.ts'
 import { PS5_LAUNCH } from './ps5-dates.ts'
 import { registry } from './registry.ts'
-import { cleanText, decodeAll, dayMonthDates, alignSkewedTitleDate, hasWordGap, isPictureUrl, LEAD_IN, mergeSameTitledGroups, tagNotes, unflagTechnical } from './ingest/notes.ts'
+import { cleanText, decodeAll, dayMonthDates, alignSkewedTitleDate, hasWordGap, isPictureUrl, LEAD_IN, mergeSameTitledGroups, tagNotes, unflagTechnical, withoutSizeLines } from './ingest/notes.ts'
 import { foldCreatorGroups } from './ingest/creator-groups.ts'
 import type { Field, Game, KindBasis, NoteSection, Platform, PlatformRelease, PlatformStatus, Release, ReleaseKind, ReleaseLinks, Verification } from './types.ts'
 
@@ -147,7 +147,7 @@ export const releaseFromRow = (db: DB, r: Row): Release => {
   const platformRows = db.prepare('SELECT * FROM platform_releases WHERE release_id = ? ORDER BY platform').all(r.id) as Row[]
   // Only a Steam-only release with no PS5 row: where a PS5 row exists the Steam post is about PS5 too (Quinn, #380).
   const storedNotes = sourceIds.length > 0 && sourceIds.every((id) => STATUS_SOURCES.has(id)) ? [] : json<NoteSection[]>(r.notes, [])
-  const { notes: adjacent, merged } = mergeSameTitledGroups(tagNotes(unflagTechnical(storedNotes), sourceIds.length > 0 && sourceIds.every((id) => id.endsWith('-steam')) && !platformRows.some((p) => p.platform === 'ps5')))
+  const { notes: adjacent, merged } = mergeSameTitledGroups(withoutSizeLines(tagNotes(unflagTechnical(storedNotes), sourceIds.length > 0 && sourceIds.every((id) => id.endsWith('-steam')) && !platformRows.some((p) => p.platform === 'ps5')), platformRows.some((p) => p.platform === 'ps5' && json(p.size_bytes, null))))
   const { notes, folded } = foldCreatorGroups(adjacent, r.game_id)
   // Same cleanup as the notes (bug-092): a title such as "[h1]Performance…" or one with a non-breaking space.
   const displayName = alignSkewedTitleDate(dayMonthDates(cleanText(r.display_name) || r.display_name, r.announced_at), r.announced_at)
@@ -449,19 +449,26 @@ export const promoteAnnounced = (db: DB, at = new Date(), quiet = false) => {
  * this is the time the studio gave, not a person's confirmation, so it is a direct update.
  */
 export const promoteStated = (db: DB, at = new Date(), quiet = false) => {
-  const rows = db.prepare("SELECT release_id, live_at FROM platform_releases WHERE platform = 'ps5' AND status = 'announced' AND live_at IS NOT NULL").all() as { release_id: string; live_at: string }[]
+  const rows = db.prepare("SELECT release_id, live_at, verification FROM platform_releases WHERE platform = 'ps5' AND status = 'announced' AND live_at IS NOT NULL").all() as { release_id: string; live_at: string; verification: string }[]
   let n = 0
   for (const r of rows) {
     const f = json<Field<string> | null>(r.live_at, null)
     if (!f?.value || !(Date.parse(f.value) <= at.getTime())) continue
     // Its one alert counts from the moment it went live; a time long past (a backfill reading old posts) is not news, so the
     // alert guard sees that old time and stays quiet.
-    const alertFrom = quiet || at.getTime() - Date.parse(f.value) > 6 * 3600e3 ? f.value : at.toISOString()
+    // A date the press gave is not someone seeing the update out (bug-317): the row goes live, and no alert is sent on the strength of it.
+    const alertFrom = r.verification === 'reported' ? new Date(Date.parse(f.value) - 30 * 86400e3).toISOString() : quiet || at.getTime() - Date.parse(f.value) > 6 * 3600e3 ? f.value : at.toISOString()
     db.prepare("UPDATE platform_releases SET status = 'live', alert_from = ?, updated_at = ? WHERE release_id = ? AND platform = 'ps5'").run(alertFrom, at.toISOString(), r.release_id)
     db.prepare('UPDATE releases SET updated_at = ? WHERE id = ?').run(at.toISOString(), r.release_id)
     n++
   }
   return n
+}
+
+/** bug-317: the day a press article gave, for rows stored before that day was kept. Only a reported row still announced with no date takes it. */
+export const setPressDates = (db: DB, dates: Record<string, string>) => {
+  const put = db.prepare("UPDATE platform_releases SET live_at = ? WHERE release_id = ? AND platform = 'ps5' AND status = 'announced' AND verification = 'reported' AND (live_at IS NULL OR live_at = 'null')")
+  for (const [id, at] of Object.entries(dates)) put.run(JSON.stringify(field(at, 'reported', 'pushsquare')), id)
 }
 
 /**

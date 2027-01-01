@@ -37,7 +37,8 @@ import { gameFromRow, getRelease, listReleases, newsOf, releaseFromRow, sourceCh
 // 1 Jan 2027 AEDT (bug-298): raised, a line that opens with a plain fix word counts as a fix under any heading, so counts, headlines and key changes move.
 // 1 Jan 2027 AEDT (bug-302): raised so an open app drops the Follow button from known-issue lines that say they are fixed and from goodbyes. Raised twice, the second time for "… has been fixed".
 // 1 Jan 2027 AEDT (bug-308): raised so an open app drops PS5 rows assumed for a game dated only to a year.
-export const SHAPE_STAMP = '2027-01-01T08:45:00.000Z'
+// 2 Jan 2027 AEDT (bug-313): raised, notes to the player and download sizes are no longer counted as changes, and a tuning figure is a balance change.
+export const SHAPE_STAMP = '2027-01-01T15:48:00.000Z'
 /** Names of every game in the database, so a sibling's launch is known for what it is (bug-297). */
 const knownNames = (db: DB) => gameNamesOf((db.prepare('SELECT name FROM games').all() as { name: string }[]).map((r) => r.name))
 const write = (path: string, data: unknown) => writeFileSync(path, JSON.stringify(data, null, 1) + '\n')

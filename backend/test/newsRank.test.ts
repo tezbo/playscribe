@@ -55,7 +55,8 @@ test('mf-06: one announcement shows once, the official post kept over the press 
   const out = oneStoryEach(items, 'Hollow Knight: Silksong')
   assert.equal(out.filter((i) => /steelslayer/i.test(i.title)).length, 1)
   assert.equal(out.find((i) => /steelslayer/i.test(i.title))!.verification, 'official')
-  assert.equal(out.length, 3)
+  // bug-314: "A new Silksong expansion is coming next year" is that same announcement too, so the guide is the only other story.
+  assert.equal(out.length, 2)
 })
 
 test('mf-06: two guides with the same template, or the same word far apart, are different stories', () => {

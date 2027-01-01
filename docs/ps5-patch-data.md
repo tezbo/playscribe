@@ -118,6 +118,7 @@ struct NoteItem: Codable {
     let platforms: [Platform]?     // nil means every platform; set when an item is console-only or PC-only
     let ps5ProOnly: Bool
     let spoiler: Bool?             // hide behind a tap
+    let note: Bool?                // a note, instruction or size: shown, never counted as a change (api.md)
 }
 ```
 
@@ -133,7 +134,7 @@ struct NoteItem: Codable {
 
 ## Registry file
 
-`registry.json` (next to this spec, and in the repo as `backend/src/sources/registry.json`) holds the shared feeds (PlayStation Blog and the press) and a source list for each game. Each source has `kind` (`rss`, `html`, `steamNews` or `pressIndex`, a press site's paged list of update articles whose matching articles are opened for their facts), `url`, `platforms`, `trust`, `fetch` (`auto` or `manual`) and `ps5Signal`. A `ps5Signal` of `always` means everything in the feed is about PS5, though shared feeds still have to match the game by name. A value of `explicit` means a post counts for PS5 only when its text names "PS5" or "PlayStation 5". The `igdbId` and `ps5TitleIds` fields are filled from the catalogue. Dawnwalker's site blocks automated fetches, so it is `manual`. A game's `aliases` are the other names the press uses ("GTA 5", "Dawnwalker"), and `exclude` lists names that contain it but are other games ("Minecraft Dungeons").
+`registry.json` (next to this spec, and in the repo as `backend/src/sources/registry.json`) holds the shared feeds (PlayStation Blog and the press) and a source list for each game. Each source has `kind` (`rss`, `html`, `steamNews` or `pressIndex`, a press site's paged list of update articles whose matching articles are opened for their facts), `url`, `platforms`, `trust`, `fetch` (`auto` or `manual`) and `ps5Signal`. A `ps5Signal` of `always` means everything in the feed is about PS5, though shared feeds still have to match the game by name. A value of `explicit` means a post counts for PS5 only when its text names "PS5" or "PlayStation 5". The `igdbId` and `ps5TitleIds` fields are filled from the catalogue. A press article that gives the day an update is due ("due out on 10th December") leaves the PS5 row `announced` and reported, dated to that day; the row goes live once the day is over (20:00 UTC) and sends no alert, because nobody has yet reported it out (bug-317). Dawnwalker's site blocks automated fetches, so it is `manual`. A game's `aliases` are the other names the press uses ("GTA 5", "Dawnwalker"), and `exclude` lists names that contain it but are other games ("Minecraft Dungeons").
 
 **A game always has a source (Terry, 22 Nov 2026: "Not having a source for patches is NOT acceptable. Ever.").** Every game in `registry.json` has at least one entry in `sources`, or a dated `sourceGap` with the reason and the next step, never neither; the registry test fails otherwise, so a game cannot be added without one. Two more source kinds exist besides `rss`, `html`, `steamNews` and `pressIndex`:
 
