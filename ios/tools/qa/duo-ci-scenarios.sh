@@ -2322,6 +2322,17 @@ PY
   ut 4-gap-above $((tx+5)) $((by-6)); ut 5-listed-middle-of-tile-above $((tx+53)) $((ay+ah/2)) ;;
 fit82book) # Quinn, #1204: the Library in Book with many updates, largest text.
   launch -qaRoute many-updates -UIPreferredContentSizeCategoryName $AX5; fold 120 landscape-left || { echo "fit82book: FOLD FAILED"; continue; }; sleep 8; snap fit82book ax5 ;;
+bug82) # Quinn, #1229 (bug-313, bug-316; Iris's bar): a break for a bug, Closed, usual then largest text, each page read from the top to its end, every listed line printed once. Then Back to the game page and its "In the last year" row. Valhalla (133004) needs the live feed.
+  bp() { : > /tmp/bp.txt; launch -qaRoute "comeback/$2" -UIPreferredContentSizeCategoryName "$3"; sleep "$5"; snap bug82 "$1-0"; sim-use ui --device "$UDID" 2>/dev/null >> /tmp/bp.txt
+    for q in $(seq 1 "$4"); do sim-use swipe --from 200,580 --to 200,240 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap bug82 "$1-$q"; sim-use ui --device "$UDID" 2>/dev/null >> /tmp/bp.txt; done
+    grep -oE '(StaticText|Heading|Button) +"[^"]*"' /tmp/bp.txt | awk '!s[$0]++' | cut -c1-260 | sed "s/^/bug82 $1: /"; }
+  for z in std:UICTContentSizeCategoryL:5 ax5:$AX5:10; do IFS=: read -r n c k <<<"$z"
+    bp "valhalla-$n" 133004/bug "$c" "$k" 45; bp "dawn-$n" dawnwalker/bug "$c" "$k" 25; bp "year-$n" dawnwalker/bug/yearormore "$c" "$k" 25
+    bp "yearrow-$n" dawnwalker/bug/yearormore "$c" 0 20; r=$(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 '#BackButton'); echo "bug82 back: ${r:-NOT LISTED}"
+    read -r x y <<<"$(echo "$r" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}')"
+    [ -z "$y" ] || sim-use tap -x "$x" -y "$y" --device "$UDID" >/dev/null 2>&1; sleep 4; snap bug82 "gamepage-$n-0"
+    for q in 1 2 3; do sim-use ui --device "$UDID" 2>/dev/null | grep -E "In the last year|Since your break" | sed "s/^/bug82 row $n-$((q-1)): /"; sim-use swipe --from 200,580 --to 200,300 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap bug82 "gamepage-$n-$q"; done; done
+  bp silksong-std silksong/bug/yearormore UICTContentSizeCategoryL 2 25 ;;
 stuck82) # Quinn, #1220 (s-082, Iris's bar): a stuck break's page, Closed, usual then largest text, read from the top to its end. Invented line (difficulty, and alone), Control Resonant 1.5 (two lines lead), Dawnwalker 1.1 and 1.2 over a year. Every line the outline lists is printed once per page, to look for repeats.
   sp() { : > /tmp/sp.txt; launch -qaRoute "comeback/$2" -UIPreferredContentSizeCategoryName "$3"; sleep 20; snap stuck82 "$1-0"; sim-use ui --device "$UDID" 2>/dev/null >> /tmp/sp.txt
     for q in $(seq 1 "$4"); do sim-use swipe --from 200,580 --to 200,240 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap stuck82 "$1-$q"; sim-use ui --device "$UDID" 2>/dev/null >> /tmp/sp.txt; done
