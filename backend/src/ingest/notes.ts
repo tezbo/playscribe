@@ -362,6 +362,73 @@ export const isCourtesyLine = (text: string): boolean => {
   return t.split(/(?<=[.!?…])\s+/u).every(isCourtesySentence) && HAS_WORD.test(t)
 }
 
+/**
+ * bug-332 step 1. A link that lost its address ("YouTube", "Read the full patch notes here.") tells nothing, and Playscribe has its own link row, so
+ * the line leaves. Every sentence of it has to send the reader somewhere; one that also tells a change, a fault or news stays a change.
+ */
+const SITES = /\b(?:twitter|facebook|instagram|tik ?tok|discord|you ?tube|twitch|(?:sub)?reddit|blue ?sky|vk|weibo|bilibili|patreon|linktree|newsletter|web ?site|official site|steam (?:community|forums?|page|group|hub|discussions))(?=\b|[A-Z])/gi
+/** Words that may stand beside a site's name in a row of links, and the sites whose names are everyday words. */
+const ROW_WORDS = /\b(?:x|steam|threads|wiki|blog|forums?|on|and|or|our|my|the|us|you|join|follow|visit|subscribe|to|go|official|formerly|page|account|channels?|server|profile|link|links)\b/gi
+/** "Discord Rich Presence", "Twitch Drops" and "Steam Deck Support" are features of the game. */
+const SITE_FEATURE = /\b(?:rich|presence|integration|support|drops?|log-?in|invites?|overlay|activity|button|icon|friends?|deck|workshop|cloud|achievements?|chat|streamers?|streaming|streams?|extension|rewards?|codes?|mode|skins?|emotes?|library|client|folder|new|game|issues?|name|names|menu|options?|items|members)\b/i
+/** "YouTube", "🌐 Twitter (X)", "Twitter - Facebook - Discord", "G2G Instagram": names of sites, each with at most three capitalised words beside it. */
+const isSiteRow = (t: string) => {
+  const sites = t.match(SITES)?.length ?? 0
+  if (!sites || SITE_FEATURE.test(t) || CHANGE_WORD.test(t) || /[.?]\s+\p{L}/u.test(t) || /\d\s*%/.test(t)) return false
+  const rest = t.replace(SITES, ' ').replace(ROW_WORDS, ' ').match(/[\p{L}\p{N}][\p{L}\p{N}’'.-]*/gu) ?? []
+  return rest.length <= 3 * sites && rest.every((w) => /^[\p{Lu}\p{N}]/u.test(w))
+}
+const POINTS = /^(?:(?:and|or|so|but|also|as always|as usual|you can(?: also)?|please|if (?:you|you['’]d|you would)[^,]{0,60},|want(?:ing)?(?: more| to)?[^?]{0,90}\?|need[^?]{0,60}\?|for (?:more|further|a (?:full|complete|detailed|comprehensive)|the (?:full|complete|detailed)|full|detailed|additional|all)\b[^,]{0,90},|to (?:learn|find out|read|see|know|view|get)\b[^,]{0,90},|in (?:the )?meantime,?|don['’]t forget to|make sure to|be sure to|remember to|for [^,.]{3,60}? (?=(?:see|check|read|visit)\b)|feel free to|we (?:invite|encourage) you to)\s*)*(?:see|read|check(?: it)?(?: out)?|view|find|click|visit|head (?:over )?to|go (?:to|here)|follow(?!-| notif)|join|learn|look|take a look|refer to|consult|browse|watch|stay up to date|get (?:more|the full|all)|come (?:join|chat|say)|let us know|tell us|share your|keep up|the (?:full|complete|detailed|entire) (?:patch notes|change ?log|list|notes)|(?:full|complete|detailed) (?:patch notes|change ?log|list|notes)|patch notes|more (?:info(?:rmation)?|details))\b/i
+const PLACE = /\b(?:here|links?|web ?page|web ?site|site|blog(?: ?post)?|article|post|threads?|forums?|discord|twitter|facebook|instagram|tiktok|youtube|twitch|reddit|subreddit|steam (?:page|community|hub|forums?|store)|bluesky|news|patch notes|release notes|change ?logs?|social(?:s| media)|roadmap|faq|lodestone|wiki)\b|\b[\w-]+\.(?:com|net|org|gg|io)\b|\bfor (?:the )?(?:full|more|further|all|complete|additional) (?:details|info(?:rmation)?)\b|\b(?:notes|log|lists?|changes|fixes|details|more|everything|new|breakdown|info(?:rmation)?)\b[^.!?]{0,80}\bbelow\b|\bbelow\b[^.!?]{0,30}\b(?:notes|lists?|details|information)\b|\b(?:our|this|that|the|following) (?:(?:official|event|store|steam|support|dedicated|workshop|following|faq|kickstarter) )?page\b/iu
+/** An instruction, a place in the game or a change told in the same breath. */
+const LINK_TELLS = /\b(?:no longer|now (?!here|on\b|live|available)|issues? (?:where|with|that)|bugs? (?:where|that)|has (?:now )?(?:been )?(?:released|launched|arrived)|fixed|fix the|added|crash\w*|unable|cannot|can['’]t|stuck|workaround|menu|button|screen|npc|quest|mission|map\b|journal|inventory|in[- ]game|folder|director(?:y|ies)|delete|install\w*|client|branch|driver|library|file|settings|friends|faster|its|spawn|acquisition|unlock|will return|which includes|redeem|opt[- ]in|corner|tab|career|season page|trading|heists?|additions and tweaks|corrected|typo|filter|expand|shows|earn|minutes|hours|saves? (?:has|have|is|was|files?)|to get (?:a|the) (?!latest|full))\b|[%\\]|\.\//i
+const isLinkSentence = (s: string) => (s.length <= 220 && POINTS.test(s) && PLACE.test(s) && !LINK_TELLS.test(s) && !PLAY_BY.test(s) && !SPOILER_WORD.test(s)) || /^(?:\W*(?:here|click here|link|links|read more|learn more|more info(?:rmation)?|see more)\W*)$/i.test(s) || (/^(?:want|need|looking for|interested|curious|enjoying)\b[^.!]{0,120}\?$/i.test(s) && !LINK_TELLS.test(s))
+export const isLinkLine = (text: string): boolean => {
+  const t = text.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, ' ').replace(/\s+/g, ' ').trim().replace(/^[^\p{L}\p{N}]+/u, '')
+  if (!t || t.length > 400) return false
+  if (isStampLine(text)) return false
+  if (isSiteRow(t)) return true
+  // "Read the blog here: Respec Order 3.0" names the page; anything longer after the colon is more than a link.
+  if ((t.match(/:\s+(.*)$/)?.[1] ?? '').split(' ').length > 6) return false
+  const parts = t.split(/(?<=[.!?])\s+/u).filter((p) => HAS_WORD.test(p))
+  return parts.some((p) => PLACE.test(p)) && parts.every((p) => isLinkSentence(p) || isCourtesyLine(p))
+}
+
+/** A group whose title is news keeps its "Read more here", or the title would go with it ("New PvP map “Orbital station”"). Not "New posts on Discord". */
+const NEWS_TITLE = /\b(?:new|fix(?:es)?|updates?|rework(?:ed)?|balance|season|skins?|weapons?|maps?|modes?|recovery|changes in)\b/i
+const LINK_TITLE = /\b(?:follow|join|socials?|discord|community|keep up|stay|channels?|links?|connect|catch|find us|watch|trailer|teaser|wishlist|buy|get|play|news|platforms|change ?log|patch ?notes?|notes|survey|support|contact|check|here|read|full|more)\b/i
+const isNewsTitle = (title: string) => NEWS_TITLE.test(title) && !LINK_TITLE.test(title)
+
+/** bug-332 step 1. A line that is only a date, a time or a version number ("1.4.1", "Release Date: October 2th, 2026", "Hotfix 2.10.4") stays as a note. */
+const MONTH_NAME = '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)'
+/** "Be sure to play before June 27", "from May 20–June 2": the date to play by is news, even beside a link. */
+const PLAY_BY = new RegExp(`\\b(?:release on|launch(?:ing|es)|drops on|coming [^.]{0,30}|before|until|till|by|through|ends?(?: on)?|starts?(?: on)?|begins?(?: on)?)\\s+(?:the )?${MONTH_NAME}\\s+\\d|\\b${MONTH_NAME}\\s+\\d{1,2}(?:st|nd|rd|th)?\\s*(?:[-–—~]|to|until|through)\\s*(?:${MONTH_NAME}\\s+)?\\d`, 'i')
+const DAY = '(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:day)?'
+const STAMP_WORD = new RegExp(`\\b(?:${MONTH_NAME}|${DAY}|\\d+(?:st|nd|rd|th)?|v|ver|version|build|number|id|patch|notes?|update|hotfix|change ?log|release[ds]?|date|time|event|period|duration|start(?:s|ing)?|ends?|daily|live|current|latest|game|is|the|for|from|to|until|till|at|on|of|and|in|now|utc|gmt|pt|et|pst|pdt|est|edt|cet|cest|bst|jst|kst|aest|aedt|am|pm|a\\.m|p\\.m|pc|steam|epic|xbox|series|one|x|s|ps4|ps5|playstation|switch|nintendo|windows|mac|linux|console|consoles|app|store|all platforms|platforms?)\\b`, 'giu')
+/** A tuning figure, not a date or a version: "5.3s", "10 x 43.6", "2.01+2.01", "{3.0,6.0}", "2.1s ⇒ 2.5s", "from 20 to 30". */
+const FIGURE = /[⇒⇨➜➔➡{}×]|\d\s*x\s*\d|\d\s*\+\s*\d|(?<![\d.])\d+(?:\.\d+)?\s?(?:s|secs?|seconds?|ms|m|mm|cm|km|x)\b/i
+const RANGE = /(?<![\d/:])(?!20\d\d)\d+(?:\.\d+)?(?:\s?[-–]\s?\d+(?:\.\d+)?)? to (?!20\d\d)\d+(?:\.\d+)?(?![\d/:]|\.\d)/i
+const STAMPED = new RegExp(`\\b(?:${MONTH_NAME}|utc|gmt|am|pm|v|ver|version|patch|update|hotfix)\\b|\\d:\\d`, 'i')
+/** Software a game ships with has its own version: "AMD FidelityFX Super Resolution version 3.1" is a change. */
+const TECH = /\b(?:amd|nvidia|intel|dlss|fsr|xess|fidelity ?fx|resolution|unreal|unity|engine|sdk|directx|vulkan|proton)\b/i
+export const isStampLine = (text: string): boolean => {
+  const t = text.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, ' ').trim()
+  if (!/\d/.test(t) || t.length > 140) return false
+  // "500 -> 300", "$11.99", "x0.67" and a table's "4.68" are figures, and a row of decimals is a place on the map.
+  if (/[$€£¥%=<>→]|\bx\d|\d\.\d{3},/i.test(t)) return false
+  if (!/\p{L}/u.test(t)) return /^\W*\d+(?:\.\d+){2,}\W*$/.test(t) || /\b(?:20\d\d[/.-]\d{1,2}[/.-]\d{1,2}|\d{1,2}[/.-]\d{1,2}[/.-](?:20)?\d\d)\b/.test(t)
+  // "Limited-Time Screening Period: April 2nd to April 16th", "The First Descendant Hotfix 1.0.6": a label, then the date or the number.
+  if (FIGURE.test(t) || TECH.test(t) || (RANGE.test(t) && !STAMPED.test(t))) return false
+  const label = /^(?:[\p{L}-]+ ){0,3}(?:period|time|dates?|duration|schedule|window|deadline):\s*/iu.exec(t)
+  if (label && label[0].length < t.length) return isStampLine(t.slice(label[0].length)) || (/^\d{1,2}[/.]\d{1,2}[^\p{L}]*$/u.test(t.slice(label[0].length)) && (!/^\d+\./.test(t.slice(label[0].length)) || !/\b(?:time|duration):/i.test(label[0]) || /event/i.test(label[0]))) || new RegExp(`^${MONTH_NAME}\\b[^\\p{L}]*$`, 'iu').test(t.slice(label[0].length))
+  if (/^(?:(?:\p{Lu}[\p{L}’'&-]*|of|the|and|\d+):?\s+){1,6}(?:hotfix|update|patch|version|ver\.?)\s*v?\d+(?:\.\d+)+\W*$/u.test(t.replace(/\b(Hotfix|Update|Patch|Version|Ver)\b/g, (w) => w.toLowerCase())) && !CHANGE_WORD.test(t.replace(/\bupdate\b/gi, ''))) return true
+  const bare = t.replace(/\b[a-z]?\d+(?:[._]\d+[a-z]?\w{0,6})+\b/gi, ' 0 ')
+  const left = bare.replace(STAMP_WORD, ' ').replace(/[^\p{L}]+/gu, ' ').trim()
+  if (left) return false
+  // "Xbox Series X" or "PS5" alone names a console; a date needs a month, a slash date or a clock; a version needs two parts or a version word.
+  return new RegExp(`\\b${MONTH_NAME}\\b`, 'i').test(t) || /\d{1,4}[/.-]\d{1,2}|\d\s?:\s?\d{2}|\b(?:v|ver|version|build|patch|update|hotfix)\b/i.test(t)
+}
+
 // A line led by a diamond marker is a list item, never a plain line that describes the item above it (the run-on Stellar Blade 1.2.0 items).
 const DIAMOND_BULLET = /^[🔸🔹🔶🔷]/u
 
@@ -978,12 +1045,13 @@ export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLine
   withoutLeadAnnouncement(withoutSignOff(flagWarned(regroupBareHeadings(demoteSentenceTitles(sections))))).map((s0) => {
     const s = { ...s0, title: leadInTitle(cleanTitle(s0.title)), items: stripStray(s0.items, keepGapLines) }
     const section = sectionPlatforms(s.title)
+    const onlyLinks = s.items.length === 1 && isNewsTitle(s.title) && isLinkLine(s.items[0]!.text)
     return {
       ...s,
       title: SOURCE_NAMES.test(s.title) ? 'Changes' : s.title,
-      items: withoutAdjacentRepeats(s.items.map((i) => ({ ...i, text: stripListMark(withoutSocialCalls(i.text)) })).filter((i) => i.text && !SOURCE_NAMES.test(i.text) && !isPromoLine(i.text) && !isCourtesyLine(i.text)).filter((i, k, all) => HAS_WORD.test(i.text) || isJoiner(i.text, k, all))).map(({ platforms: _old, note: _note, ...i }) => {
+      items: withoutAdjacentRepeats(s.items.map((i) => ({ ...i, text: stripListMark(withoutSocialCalls(i.text)) })).filter((i) => i.text && !SOURCE_NAMES.test(i.text) && !isPromoLine(i.text) && !isCourtesyLine(i.text) && !isLinkLine(i.text) || (i.text && onlyLinks)).filter((i, k, all) => HAS_WORD.test(i.text) || isJoiner(i.text, k, all))).map(({ platforms: _old, note: _note, ...i }) => {
         const platforms = platformsFor(i.text, section, steamOnly)
-        const note = isPlayerNote(i.text) || isSizeLine(i.text) || isWarningLine(i.text) || !HAS_WORD.test(i.text)
+        const note = isPlayerNote(i.text) || isSizeLine(i.text) || isWarningLine(i.text) || isStampLine(i.text) || onlyLinks || !HAS_WORD.test(i.text)
         const category: NoteCategory = note ? 'other' : itemCategoryOf(i.text, categoryOf(s.title))
         return { ...i, ...(platforms ? { platforms } : {}), pcOnly: !!platforms && isPcOnly(platforms), category, ...(note ? { note: true as const } : {}) }
       }),

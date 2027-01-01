@@ -45,7 +45,8 @@ import { gameFromRow, getRelease, listReleases, newsOf, releaseFromRow, sourceCh
 // 2 Jan 2027 AEDT (bug-322): raised, adverts and link rows leave the known issues, and two lines typed wrongly by bug-328 are put right.
 // 2 Jan 2027 AEDT (bug-329): raised so an open app drops divider lines that were counted as changes.
 // 2 Jan 2027 AEDT (bug-333): raised so an open app hides the lists a studio folded away to prevent spoilers.
-export const SHAPE_STAMP = '2027-01-01T19:27:00.000Z'
+// 2 Jan 2027 AEDT (bug-332, step 1): raised so an open app drops link lines and stops counting dates and version numbers.
+export const SHAPE_STAMP = '2027-01-01T19:43:00.000Z'
 /** Names of every game in the database, so a sibling's launch is known for what it is (bug-297). */
 const knownNames = (db: DB) => gameNamesOf((db.prepare('SELECT name FROM games').all() as { name: string }[]).map((r) => r.name))
 const write = (path: string, data: unknown) => writeFileSync(path, JSON.stringify(data, null, 1) + '\n')
