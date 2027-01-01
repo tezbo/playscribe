@@ -180,7 +180,7 @@ const isTunedFigure = (t: string) => t.length <= 200 && TUNED_FIGURE.some((r) =>
 const LESS_OF = '^(?:(?:slightly|further|greatly|significantly|drastically|somewhat|massively)\\s+)?(?:reduced|reduces|decreased|lowered|minimi[sz]ed)\\s+'
 const SOME_OF = "(?:(?:the|some|any|a|of|many|various|several|certain|potential|possible|occasional|overall|frequent|temporary|random|minor|amount|number|frequency|severity|likelihood|chances?|risk|instances|occurrences?|rate|cases|and|visual|visible|graphical|text|texture|shadow|camera|audio|network|server|client|input|micro|object|lod|image|screen|ui|in-game|frame|cpu|noticeable|excessive|unwanted|general|performance)\\s+){0,6}"
 const LESS_FAULT = [
-  new RegExp(`${LESS_OF}${SOME_OF}(?:micro-?)?(?:stutter(?:s|ing)?|flicker(?:ing|s)?|hitch(?:es|ing)|jitter(?:ing)?|pop-?(?:in|ping)|clipping|z-fighting|ghosting|desyncs?|rubber-?banding|glitch(?:es|ing)?|crash(?:es|ing)|(?:micro-?)?freezes|soft-?locks?|lag(?! time)(?:ging|s)?|memory leaks?|crash frequency|frame drops?|(?:driver|game) crashes|issues?)\\b(?!\\s+(?:damage|zone|site|grenade|chance|duration|effect|radius))`, 'i'),
+  new RegExp(`${LESS_OF}${SOME_OF}(?:micro-?)?(?:stutter(?:s|ing)?|flicker(?:ing|s)?|hitch(?:es|ing)|jitter(?:ing)?|pop-?(?:in|ping)|clipping|z-fighting|ghosting|desyncs?|rubber-?banding|glitch(?:es|ing)?|crash(?:es|ing)|(?:micro-?)?freezes|soft-?locks?|lag(?! (?:time|compensation))(?:ging|s)?|memory leaks?|crash frequency|frame drops?|(?:driver|game) crashes|issues?)\\b(?!\\s+(?:damage|zone|site|grenade|chance|duration|effect|radius))`, 'i'),
   new RegExp(`${LESS_OF}${SOME_OF}(?:(?:visual|graphical|rendering|lighting|shadow|compression|volumetric|ghosting)\\s+art[ei]facts?\\b|art[ei]facts?\\b[^.]{0,30}\\b(?:credits|screens?|sky|shadows?|reflections?|lighting|textures?|rendering|cutscenes?))`, 'i'),
 ]
 const TUNES = /^(?:(?:slightly|further|greatly|significantly)\s+)?(?:adjust(?:ed|s)|reworked|tuned|increas(?:ed|es)|decreas(?:ed|es)|reduc(?:ed|es)|lowered|raised|rebalanced|changed)\b/i
@@ -190,13 +190,18 @@ const LESS_LOAD = new RegExp(`${LESS_OF}(?:(?:the|overall|initial|in-game|some|a
 /** How words read, not how the game plays: the text itself is what was adjusted ("Adjusted some quest text to better explain …"). */
 const TEXT_OBJECT = /^(?:(?:slightly|further)\s+)?(?:adjusted|increased|decreased|reduced|reworked|changed|lowered|raised)\s+(?:(?!and\b|or\b|for\b|to\b|of\b|on\b|in\b|from\b|with\b)[\p{L}'’-]+\s+){0,4}(?:texts?|wording|typography|button prompts?|(?:size|length|width|spacing|position) of (?:the )?(?:[\p{L}-]+ ){0,2}texts?)\b/iu
 const FOR_PERFORMANCE = /\b(?:to (?:further )?(?:improve|increase|boost|optimi[sz]e|help(?: with)?)|for (?:better|improved|a (?:small|slight))?)\s*(?:(?:the|overall|game|visual|rendering|server|better|general)\s+){0,2}(?:performance|frame ?rates?|fps|readability|legibility)\b(?! of)/i
+const STAT_WORD = new RegExp(`\\b${STAT}\\b`, 'i')
+const STAT_NEXT = new RegExp(`^\\s+(?:[\\w-]+\\s+)?${STAT}\\b`, 'i')
 const VALUE_BEFORE = new RegExp(`\\b(?:${STAT}|range|values?|prices?|costs?)\\b`, 'i')
 const notBalance = (text: string): NoteCategory | undefined => {
-  if (text.length > 300) return undefined
+  // "Unfortunately I wasn't able to fix all the reported bugs" says the opposite.
+  if (text.length > 300 || /\b(?:was|were|is|are)(?:n['’]?t| not) able to\b|\bunable to (?:fix|address|resolve)\b|\bcould(?:n['’]?t| not) (?:fix|address|resolve)\b/i.test(text)) return undefined
   const [bare = text, labelled = text] = stripLead(text)
   for (const t of [bare, labelled]) {
-    if (LESS_FAULT.some((r) => r.test(t))) return 'fixed'
-    if (LESS_LOAD.test(t) || TEXT_OBJECT.test(t)) return 'other'
+    // A game value in the line wins ("Reduced Ghosting cooldown"); in a line about text, only one in the part after a colon, where a second change starts.
+    if (LESS_FAULT.some((r) => r.test(t) && !STAT_NEXT.test(t.slice(r.exec(t)![0].length)))) return 'fixed'
+    if (LESS_LOAD.test(t)) return 'other'
+    if (TEXT_OBJECT.test(t)) return /[:：](?:.*\b(?:disabled|enabled|heals|deals)\b)/i.test(t) || STAT_WORD.test(/[:：](.*)/.exec(t)?.[1] ?? '') ? undefined : 'other'
     const p = TUNES.test(t) ? FOR_PERFORMANCE.exec(t) : null
     if (p && !VALUE_BEFORE.test(t) && !/\b(?:attacks?|jump|strikes?|powerful|damage)\b/i.test(t)) return 'other'
     const m = TUNES.test(t) ? TO_END_A_FAULT.exec(t) : null
