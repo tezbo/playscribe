@@ -43,17 +43,31 @@ export const sameIssue = (a: string, b: string) => {
 
 export const issueId = (gameId: string, text: string) => createHash('sha1').update(`${gameId}\n${normalise(text)}`).digest('hex').slice(0, 12)
 
-/** "[Fixed Tomorrow] …", "Fixed in the next update": a promise, so the issue is still open. */
-const NOT_YET = /^(?:fixed|resolved|corrected)\s+(?:tomorrow|soon|in\s+(?:the|our|an?)\s+(?:next|upcoming|future))\b/i
+/** "[Fixed Tomorrow] …", "Fixed in the next update", "Fixed internally", "Fixed on PC": a promise or a part, so the issue is still open. */
+const NOT_YET = /^(?:fixed|resolved|corrected)\W+(?:tomorrow|soon|internally|pending|awaiting|on\s+(?:pc|steam|epic|xbox|switch|ps4|playstation\s*4)\b|in\s+(?:the|our|an?)\s+(?:next|upcoming|future))\b/i
 
 /**
- * bug-302: a line under "Known issues" that opens by saying the thing is fixed is not an open issue ("Fixed the issue where …",
- * "[Fixed in Hotfix 1.1.8] …", "Fix: Fixed in 0.28"). Past tense only: "Fix Spazer 4 vegetation" and "Fix: Our team is looking into this" are still to do.
+ * bug-302: a line under "Known issues" that says the thing is fixed is not an open issue: it opens with it ("Fixed the issue where …",
+ * "[Fixed in Hotfix 1.1.8] …", "Fix: Fixed in 0.28") or plainly says so further in ("The stuck spot … has been fixed").
+ * Past tense only: "Fix Spazer 4 vegetation" and "Fix: Our team is looking into this" are still to do.
  */
 export const saysFixed = (text: string) => {
   const t = text.replace(/^[^\p{L}\p{N}]+/u, '').replace(/^fix\s*:\s*/i, '')
-  return /^(?:fixed|resolved|corrected)\b/i.test(t) && PLAIN_FIX.test(t) && !NOT_YET.test(t)
+  if (/^(?:fixed|resolved|corrected)\b/i.test(t)) return PLAIN_FIX.test(t) && !NOT_YET.test(t)
+  const m = BEEN_FIXED.exec(t)
+  return !!m && !DOUBT.test(t.slice(0, m.index)) && !ONE_PLATFORM.test(t) && PLAIN_END.test(t.slice(m.index + m[0].length))
 }
+
+const BEEN_FIXED = /\b(?:(?:has|have)\s+(?:now\s+|already\s+)?been|(?:is|are)\s+now)\s+(?:fixed|resolved|corrected)\b/i
+/**
+ * What may follow "has been fixed": nothing, "in this update", "prior to deploying this patch - 11/26/2024", or "where …" telling the old fault in
+ * one clause. Anything else ("internally and is awaiting certification", "on PS4", ", but …") keeps the issue open, whatever its words.
+ */
+const PLAIN_END = /^(?:\s+(?:(?:in|with)\s+this\s+(?:update|patch|hotfix|version)|prior\s+to\s+deploying\s+this\s+patch)(?:\s*-\s*[\d/]+)?|(?:\s+in(?:\s+[A-Z][\w'’]*){1,3})?\s+(?:to\s+)?where\b(?:(?!\s[-–—]\s|\b(?:soon|yet|still\s+(?:happens|occurs)|upcoming)\b)[^.,;:!?()[\]])*)?[\s.!)\]]*$/
+/** Before it, any doubt, condition or part keeps the issue open: "once it has been fixed", "one of the two crashes has been fixed". */
+const DOUBT =
+  /\b(?:not|never|once|until|when|if|unless|after|may|might|should|could have|hope\w*|believe|think|will|soon|next|upcoming|future|later|still|remain(?:s|ing)?|however|but|except|although|though|some|most|many|several|(?:one|two|three|half|\d+)\s+(?:out\s+)?of|part(?:s|ly|ially)?|temporar\w+|mostly|almost|nearly|continuing|investigat\w+|working|monitor\w*)\b|n['’]t\b/i
+const ONE_PLATFORM = /\b(?:pc|steam|epic|xbox|switch|console|ps4|playstation\s*4)\b/i
 
 const GOODBYE =
   /^(?:(?:once again|as always|and as always),?\s+(?:many\s+)?thank|(?:many\s+)?thank(?:s|\s+you)\b|see (?:you|ya)\b|(?:we )?(?:will )?speak (?:to you )?soon|cheers\s*[!.,]?$|(?:best|kind|warm)?\s*regards\b|sincerely\b|much love\b|all the best\b|take care\b|until next time\b|good ?night\b|good (?:hunting|luck)\b|happy (?:hunting|gaming|playing|driving|helldiving|trails)\b|enjoy\s*(?:!|the (?:update|new|game)\b)|(?:we )?hope you(?:'|’)?(?:ve| will| continue| all)?\b.*\benjoy|have an? (?:great|nice|good|wonderful|lovely|fun)\b|stay \w+(?: \w+)?[,!]$|that(?:'|’)?s (?:all\b.{0,12}\b(?:for (?:now|today)|folks|from us)|it!))/i

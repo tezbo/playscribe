@@ -60,3 +60,16 @@ test('bug-302: a heading that says its known issues are done lists no open ones;
   for (const t of ['Resolved known issues', 'Fixes and Adjustments to Known Issues']) assert.equal(titled(t), 0, t)
   for (const t of ['Known issues', 'Known issues (unresolved yet, work in progress!)', 'Known issues fixed in next update', 'Bug Fixes and Known Issues', 'Known issues that will be fixed in an upcoming hotfix']) assert.equal(titled(t), 1, t)
 })
+
+test('bug-302: "has been fixed" further into the line counts too, and any doubt, promise or single platform keeps the issue open', () => {
+  for (const t of ['The stuck spot at the Cotton Fields on The Mill has been fixed', 'An issue has been fixed where vents would remain ‘in use’ throughout a match', '‘Rough Cut’ has been fixed to where the perk will activate every time Leatherface attacks a Victim', 'EDIT: This issue has been resolved prior to deploying this patch - 11/26/2024', 'The PVP replicator reset is now fixed', 'The market crash has been fixed in this update.', 'An issue has been resolved in Rush Week where a Johnny player’s camera was stuck inside the character model']) assert.ok(saysFixed(t), t)
+  for (const t of [
+    'Crashes in the market will be fixed in the next update', 'The crash has been fixed on PC, console soon', 'The crash has been fixed on PC', 'An issue has been fixed where saves fail on PC, console fix coming soon',
+    'These are issues from a previous version and have not yet been fixed.', "Issues that haven't been resolved through our recent patches", "We'll circle back once the issue has been resolved.", 'Saves are locked until the bug has been fixed',
+    'This may have been fixed by this update, but we\'re keeping our eyes on it', 'This should have been fixed in this update', 'Most of the crashes have been fixed', 'Almost all known bugs have been fixed', 'The crash has been partially fixed',
+    'Saves fail to load. This has been fixed internally and is awaiting certification', 'The crash has been fixed in our development build', 'This has been fixed for the January patch', 'Inventory bug has been fixed for new saves; old saves are affected',
+    'One of the causes of the crash has been fixed', 'The bug that has been fixed in 1.2 is back', 'A crash has been fixed where saves fail, PS4 fix in progress', 'Frame rate is now fixed at 30 fps',
+    'The crash has been fixed on PS4', 'The crash has been fixed on PS5', 'The crash has been fixed in our test build', 'One of the two crashes has been fixed', 'Two of the three crashes have been fixed', 'The crash has been fixed, pending release',
+    'An issue has been fixed where saves fail, the console version follows', 'An issue has been fixed where saves fail. Console players need to wait', 'An issue has been fixed where saves fail - console build to follow', 'The crash has been fixed and rolls out on Friday', 'Fixed internally, awaiting certification', '[Fixed on PC] Saves fail to load', 'The bug has been temporarily fixed', 'The crash has been fixed but the stutter remains', 'This was fixed for footsteps, but still remains for sliding.',
+  ]) assert.equal(saysFixed(t), false, t)
+})
