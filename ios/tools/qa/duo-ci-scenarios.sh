@@ -2364,6 +2364,20 @@ per308b) # Quinn (#1215, and bug-312 for Mara): what per308 missed. Dice Gambit 
   sim-use tap "#rail.status" --wait-timeout 8 --device "$UDID" >/dev/null 2>&1; sleep 3; sim-use tap -x 317 -y 301 --device "$UDID" >/dev/null 2>&1; sleep 2; sim-use tap -x 100 -y 640 --device "$UDID" >/dev/null 2>&1; sleep 3
   sim-use tap "#gameBack" --wait-timeout 8 --device "$UDID" >/dev/null 2>&1; sleep 4; sim-use tap "#libraryTab-upcoming" --wait-timeout 8 --device "$UDID" >/dev/null 2>&1 || sim-use tap -x 279 -y 619 --device "$UDID" >/dev/null 2>&1; sleep 4
   fold 90 portrait || { echo "per308b tabletop: FOLD FAILED"; continue; }; sleep 12; snap per308b upcoming-tt; pb upcoming-tt ;;
+per308c) # Quinn (#1215): Dice Gambit on the watchlist in the Upcoming tab, Closed then Tabletop, one launch. The picker has no per-tab button at the usual size, so its right half is tapped where the outline puts it.
+  L=UICTContentSizeCategoryL
+  pc() { sim-use ui --device "$UDID" 2>/dev/null | grep -Ei '(Dice|2026|released|expected|not out|watchlist|coming|out this|ooking for)' | cut -c1-200 | head -14 | sed "s/^/per308c $1: /"; }
+  launch -qaRoute add-via-search/211497 -qaAppearance light -UIPreferredContentSizeCategoryName $L; sleep 20
+  sim-use tap "#rail.status" --wait-timeout 8 --device "$UDID" >/dev/null 2>&1; sleep 3; sim-use tap -x 317 -y 301 --device "$UDID" >/dev/null 2>&1; sleep 2; sim-use tap -x 100 -y 640 --device "$UDID" >/dev/null 2>&1; sleep 3
+  sim-use tap "#gameBack" --wait-timeout 8 --device "$UDID" >/dev/null 2>&1; sleep 4
+  for k in 1 2 3; do
+    r=$(sim-use ui --device "$UDID" 2>/dev/null | grep '#libraryTabPicker' | head -1); x=""; y=""
+    read -r x y <<<"$(echo "$r" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d", $1+$3*0.75, $2+$4/2}')"
+    echo "per308c tap $k: ${r:-NOT LISTED} at $x,$y" | cut -c1-160; [ -z "$y" ] || sim-use tap -x "$x" -y "$y" --device "$UDID" >/dev/null 2>&1; sleep 5
+    sim-use ui --device "$UDID" 2>/dev/null | grep -qE 'On your watchlist|Coming to PS5|Sorted by: Release' && break; done
+  snap per308c upcoming-0; pc upcoming-0
+  for q in 1 2; do sim-use swipe --from 200,560 --to 200,320 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap per308c "upcoming-$q"; pc "upcoming-$q"; done
+  fold 90 portrait || { echo "per308c tabletop: FOLD FAILED"; continue; }; sleep 12; snap per308c upcoming-tt; pc upcoming-tt ;;
 list307b) # Quinn, bug-307: what list307 missed, because its swipes began on the Sort menu or the pinned alerts offer. Largest text: the list, then Inzoi and Dice Gambit with the offer dismissed; Inzoi waits for its source search to end. Then Inzoi at the usual size.
   dl() { sim-use ui --device "$UDID" 2>/dev/null | grep -E '(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Q[1-4]|Released|Expected|released|expected|ooking for)' | cut -c1-200 | sed "s/^/list307b $1: /"; }
   sw() { if [ $(($1 % 2)) = 1 ]; then sim-use swipe --from 200,300 --to 200,40 --duration 0.8 --device "$UDID" >/dev/null 2>&1; else sim-use swipe --from 200,580 --to 200,320 --duration 0.8 --device "$UDID" >/dev/null 2>&1; fi; sleep 2; }
