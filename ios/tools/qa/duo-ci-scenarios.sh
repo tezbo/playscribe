@@ -2346,7 +2346,11 @@ domedead|domedead-tab) # Quinn (Nadia, main fault 5, Sat 2 Jan): the other way i
   ddtap 'Button +"Dome Keeper' 10 || continue; sleep 3; snap "$s" 2-picked; ddtap '#tourPickAdd' || { ddout picked; continue; }; sleep 8
   for k in 1 2 3 4; do snap "$s" "3-card-$k"; ddout "card-$k"; ddline '#tourTipGotIt' | grep -q . && { echo "$s: it has an update after all, so this run proves nothing about the Library card"; break; }
     ddtap 'Button +"(Next|Done)"' 3 || break; sleep 3; done
-  sleep 3; echo "$s: cards answered $(date -u +%H:%M:%SZ)"; snap "$s" 4-library-first; ddout library
+  # Run 53167651697: a real first run shows the outer cover notice next, and it covered the Library to the end. Answer it ("Not now" is below its first screen here), then look.
+  sleep 3; echo "$s: cards answered $(date -u +%H:%M:%SZ)"; snap "$s" 3-notice
+  for k in $(seq 1 12); do ddline '#outerNoticeNotNow' | grep -q . && break; sim-use swipe --from 180,480 --to 180,180 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; done
+  sleep 2; snap "$s" 3-notice-end; ddtap '#outerNoticeNotNow' 2; sleep 5
+  ddline '#outerNotice|Before you turn on' | grep -q . && { echo "$s: NOTICE STILL UP"; ddout notice; continue; }; snap "$s" 4-library-first; ddout library
   if [ "$s" = domedead-tab ]; then fold 90 portrait || { echo "$s: FOLD FAILED"; continue; }; sleep 8; snap "$s" 5-tabletop-first; ddout tabletop
     ddline '#poseTipButton' | grep -q . && { ddtap '#poseTipButton' 2; sleep 3; snap "$s" 5-tabletop-tip-answered; ddout tabletop-answered; }; fi
   for q in 1 2 3; do y0=580; y1=420; [ "$s" = domedead-tab ] && { y0=640; y1=480; }; sim-use swipe --from 200,$y0 --to 200,$y1 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap "$s" "6-swipe-$q"; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Know when|Turn on alerts|"Not now"|alertsOffer' | sed "s/^/$s swipe-$q: /"; done ;;
