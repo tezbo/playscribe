@@ -6,7 +6,7 @@ import { artworkUrl, squareCoverUrl } from './artwork.ts'
 import { summaryFor } from './summaries.ts'
 import { digestOf, handWrittenHeadlines, headlinesOf } from './digest.ts'
 import { PS5_LAUNCH } from './ps5-dates.ts'
-import { registry } from './registry.ts'
+import { registry, type Ps5Confirmed } from './registry.ts'
 import { cleanText, decodeAll, dayMonthDates, alignSkewedTitleDate, hasWordGap, isPictureUrl, LEAD_IN, mergeSameTitledGroups, tagNotes, unflagTechnical, withoutSizeLines } from './ingest/notes.ts'
 import { foldCreatorGroups } from './ingest/creator-groups.ts'
 import type { Field, Game, KindBasis, NoteSection, Platform, PlatformRelease, PlatformStatus, Release, ReleaseKind, ReleaseLinks, Verification } from './types.ts'
@@ -896,6 +896,33 @@ export const applyKnownBuilds = (db: DB, builds: Record<string, Record<string, s
       // The version only: the row's status, verification and times are other facts and stay as they were.
       db.prepare("UPDATE platform_releases SET version = ? WHERE release_id = ? AND platform = 'ps5'").run(JSON.stringify(field(build, 'reported', 'ps5-builds')), r.id)
       db.prepare('UPDATE releases SET updated_at = ? WHERE id = ?').run(now(), r.id)
+      n++
+    }
+  }
+  return n
+}
+
+/**
+ * PS5 updates confirmed on the publisher's own page (registry `ps5Confirmed`, bug-342). The release's PS5 row turns official and links
+ * the page; a version the feed lacks becomes a release with no notes. A page gives a day, not a minute, so a time we hold within a day of it
+ * stays. Every date is the update's own, so the 72-hour alert guard keeps old ones silent.
+ */
+export const applyPs5Confirmed = (db: DB, confirmed: Record<string, Record<string, Ps5Confirmed>>): number => {
+  const SOURCE = 'ps5-confirmed'
+  let n = 0
+  for (const [gameId, byKey] of Object.entries(confirmed)) {
+    if (!db.prepare('SELECT 1 FROM games WHERE id = ?').get(gameId)) continue
+    for (const [versionKey, c] of Object.entries(byKey)) {
+      const id = `${gameId}@${versionKey}`
+      const at = new Date(c.at).toISOString()
+      const row = getPlatformRow(db, id, 'ps5')
+      if (row?.verification === 'official' && row.status === 'live') continue
+      if (!db.prepare('SELECT 1 FROM releases WHERE id = ?').get(id))
+        upsertRelease(db, { gameId, versionKey, displayName: `${c.hotfix ? 'Hotfix' : 'Patch'} ${versionKey}`, kind: c.hotfix ? 'hotfix' : 'patch', kindBasis: 'studio', announcedAt: at, notes: [], sourceId: SOURCE })
+      const held = json<Field<string> | null>(row?.live_at, null)?.value
+      const liveAt = held && Math.abs(Date.parse(held) - Date.parse(at)) <= 86400e3 ? held : at
+      upsertPlatform(db, id, 'ps5', { status: 'live', verification: 'official', liveAt: field(liveAt, 'official', SOURCE) })
+      addLinks(db, id, { ps5Page: c.page })
       n++
     }
   }

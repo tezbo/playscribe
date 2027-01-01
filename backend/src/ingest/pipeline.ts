@@ -326,6 +326,12 @@ export const seedGames = async (deps: IngestDeps) => {
   }
 }
 
+/** The registry's hand-confirmed PS5 updates (bug-342), put in at the top of every Feed run, after the games are seeded. */
+export const confirmPs5 = (deps: Pick<IngestDeps, 'db' | 'log'>): void => {
+  const confirmed = store.applyPs5Confirmed(deps.db, Object.fromEntries(Object.entries(registry.games).filter(([, g]) => g.ps5Confirmed).map(([id, g]) => [id, g.ps5Confirmed!])))
+  if (confirmed) deps.log?.(`ingest: ${confirmed} PS5 updates confirmed from the registry`)
+}
+
 /** A press report of a version this many days before the stored release of that number, or PS5_RECYCLED_DAYS after it, is a different patch. */
 const PS5_ERA_GAP_DAYS = 45
 const PS5_RECYCLED_DAYS = 365
