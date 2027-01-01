@@ -1897,7 +1897,7 @@ extension AppModel {
 
     #if INTERNAL
     /// Every line a Library tile can show, for the `tile-lines` route and the tests: each state, each date form, and the marks above them.
-    static let everyTileLine: [TileCaptionParts] = {
+    static var everyTileLine: [TileCaptionParts] {
         func p(_ lead: String?, _ date: String, new: Bool = false, inline: Bool = false, status: OwnershipStatus? = nil) -> TileCaptionParts {
             var c = TileCaptionParts(status: status?.label, statusSymbol: status.map { StatusCircle.symbol($0) }, lead: lead,
                                      date: date.replacingOccurrences(of: " ", with: "\u{00A0}"))
@@ -1914,7 +1914,7 @@ extension AppModel {
             p(nil, CatalogGame.addedByYou), p(nil, cantGetCaption), p(pcOnlyTileLine, ""), p(announcedTileLine, ""),
             p(nil, "Plays on PS5"), p(nil, "Not on PS5"), p(pcOnlyTileLine, "", status: .watching), p(was, "Q4 2026", status: .wishlist),   // copy-lint: ok, invented dates on an internal QA route, in the tile's own forms
         ]
-    }()
+    }
     #endif
 
     /// bug-234: the visible tile words, 16 characters or fewer so they wrap whole in the narrowest tile at AX5.
