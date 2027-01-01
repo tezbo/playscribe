@@ -1852,10 +1852,15 @@ final class IntroTourUITests: XCTestCase {
         XCTAssertTrue(card.waitForExistence(timeout: 5), "step 1 shows")
         XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'step 1 of 2'")).count > 0)
         XCTAssertTrue(app.buttons["Skip tour"].exists, "Skip tour on step 1")
-        app.buttons["Next"].tap()
-        XCTAssertTrue(app.buttons["Done"].waitForExistence(timeout: 5), "the last step says Done")
+        // By id: the notes pager on the update page under the card has a "Next" of its own.
+        let next = app.buttons["tourNext"]
+        XCTAssertEqual(next.label, "Next")
+        next.tap()
+        let done = app.buttons["tourDone"]
+        XCTAssertTrue(done.waitForExistence(timeout: 5), "the last step says Done")
+        XCTAssertEqual(done.label, "Done")
         XCTAssertFalse(app.buttons["Skip tour"].exists, "Done alone on step 2 (bug-339)")
-        app.buttons["Done"].tap()
+        done.tap()
         sleep(1)
         XCTAssertFalse(card.exists, "Done ends the tour")
     }
@@ -1895,7 +1900,7 @@ final class IntroTourUITests: XCTestCase {
         let card = app.descendants(matching: .any)["tourCard"]
         XCTAssertTrue(card.waitForExistence(timeout: 8), "step 1 shows")
         XCTAssertGreaterThanOrEqual(app.buttons["Skip tour"].frame.height, 44)
-        XCTAssertGreaterThanOrEqual(app.buttons["Next"].frame.height, 44)
+        XCTAssertGreaterThanOrEqual(app.buttons["tourNext"].frame.height, 44)
         app.buttons["Skip tour"].tap()
         sleep(1)
         XCTAssertFalse(card.exists, "Skip tour ends it")

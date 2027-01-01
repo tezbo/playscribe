@@ -1303,9 +1303,13 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
       echo "FAIL tourgate $name: a replay with games in the Library asked for games"; FAILED="$FAILED tourgate-$name-asked"; fi
     sleep 3; snap tourgate "$name-1"
     drag7 "$name-1drag"
-    sim-use tap --label "Next" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-2"
+    # Tapped by id: the update page under the card has its own "Next" (the notes pager), so a tap by label named two buttons
+    # and did nothing (run 53209113725). A step that doesn't follow its tap fails by name, with what the outline held.
+    tapId tourNext || echo "tourgate $name: no tourNext to tap"; sleep 1; snap tourgate "$name-2"
+    local after; after=$(sim-use ui --device "$UDID" 2>/dev/null)
+    echo "$after" | grep -q "#tourDone" || { echo "FAIL tourgate $name: step 2 did not follow Next: $(echo "$after" | grep -E 'Tour, step|#tour|"Next' | cut -c1-120 | tr '\n' ';')"; FAILED="$FAILED tourgate-$name-step2"; }
     drag7 "$name-2drag"
-    sim-use tap --label "Done" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-3-done"
+    tapId tourDone || echo "tourgate $name: no tourDone to tap"; sleep 1; snap tourgate "$name-3-done"
     # bug-339, bug-341: once "That's the tour." has gone, the Library's alerts offer is whole on the first screen, with no scroll.
     sleep 5; snap tourgate "$name-4-offer"
     local of; of=$(ls "$OUT/$SHA-tourgate-$name-4-offer-"*-ui.txt 2>/dev/null | head -1)
