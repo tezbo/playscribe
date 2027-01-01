@@ -29,6 +29,9 @@ const BALANCE = [
   'Essence Purifier: Reduced Memory cost: 30 → 20.',
   'Adjusted guard and NPC routes to reduce overlaps, blind spots, and overall difficulty.',
   'Reduced special attack frequency to improve readability.',
+  'Reduced Ghosting cooldown',
+  'Reduced lag compensation window from 200ms to 150ms.',
+  'Adjusted text to fix missing information.: "Don\'t you get it?" skill: ●Disabled Flash Cancel.',
   'Adjusted the performance of the following skills.: Event Horizon',
   'Reduced Tracker Drone travel speed while it has no active target to help prevent it from overshooting tight corners that a target may be behind.',
 ]
@@ -39,6 +42,14 @@ test('bug-328: what a tuning verb acts on decides the type, under any heading', 
     for (const t of OTHER) assert.equal(itemCategoryOf(t, section), 'other', t)
     for (const t of BALANCE) assert.equal(itemCategoryOf(t, section), 'balance', t)
   }
+})
+
+test('bug-328: a balance change that follows a word about text stays balance under a balance heading', () => {
+  assert.equal(itemCategoryOf('Changed the text of the Medkit: it now heals 50 health.', 'balance'), 'balance')
+})
+
+test('bug-328: a line that says a fault was not fixed is not a fix', () => {
+  assert.notEqual(itemCategoryOf("Adjusted some credits.: Unfortunately I wasn't able to fix all the reported bugs at this time.", 'other'), 'fixed')
 })
 
 test('bug-326 follow-up (Quinn): a change written like a greeting stays', () => {

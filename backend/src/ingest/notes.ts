@@ -180,7 +180,7 @@ const isTunedFigure = (t: string) => t.length <= 200 && TUNED_FIGURE.some((r) =>
 const LESS_OF = '^(?:(?:slightly|further|greatly|significantly|drastically|somewhat|massively)\\s+)?(?:reduced|reduces|decreased|lowered|minimi[sz]ed)\\s+'
 const SOME_OF = "(?:(?:the|some|any|a|of|many|various|several|certain|potential|possible|occasional|overall|frequent|temporary|random|minor|amount|number|frequency|severity|likelihood|chances?|risk|instances|occurrences?|rate|cases|and|visual|visible|graphical|text|texture|shadow|camera|audio|network|server|client|input|micro|object|lod|image|screen|ui|in-game|frame|cpu|noticeable|excessive|unwanted|general|performance)\\s+){0,6}"
 const LESS_FAULT = [
-  new RegExp(`${LESS_OF}${SOME_OF}(?:micro-?)?(?:stutter(?:s|ing)?|flicker(?:ing|s)?|hitch(?:es|ing)|jitter(?:ing)?|pop-?(?:in|ping)|clipping|z-fighting|ghosting|desyncs?|rubber-?banding|glitch(?:es|ing)?|crash(?:es|ing)|(?:micro-?)?freezes|soft-?locks?|lag(?! time)(?:ging|s)?|memory leaks?|crash frequency|frame drops?|(?:driver|game) crashes|issues?)\\b(?!\\s+(?:damage|zone|site|grenade|chance|duration|effect|radius))`, 'i'),
+  new RegExp(`${LESS_OF}${SOME_OF}(?:micro-?)?(?:stutter(?:s|ing)?|flicker(?:ing|s)?|hitch(?:es|ing)|jitter(?:ing)?|pop-?(?:in|ping)|clipping|z-fighting|ghosting|desyncs?|rubber-?banding|glitch(?:es|ing)?|crash(?:es|ing)|(?:micro-?)?freezes|soft-?locks?|lag(?! (?:time|compensation))(?:ging|s)?|memory leaks?|crash frequency|frame drops?|(?:driver|game) crashes|issues?)\\b(?!\\s+(?:damage|zone|site|grenade|chance|duration|effect|radius))`, 'i'),
   new RegExp(`${LESS_OF}${SOME_OF}(?:(?:visual|graphical|rendering|lighting|shadow|compression|volumetric|ghosting)\\s+art[ei]facts?\\b|art[ei]facts?\\b[^.]{0,30}\\b(?:credits|screens?|sky|shadows?|reflections?|lighting|textures?|rendering|cutscenes?))`, 'i'),
 ]
 const TUNES = /^(?:(?:slightly|further|greatly|significantly)\s+)?(?:adjust(?:ed|s)|reworked|tuned|increas(?:ed|es)|decreas(?:ed|es)|reduc(?:ed|es)|lowered|raised|rebalanced|changed)\b/i
@@ -190,13 +190,18 @@ const LESS_LOAD = new RegExp(`${LESS_OF}(?:(?:the|overall|initial|in-game|some|a
 /** How words read, not how the game plays: the text itself is what was adjusted ("Adjusted some quest text to better explain …"). */
 const TEXT_OBJECT = /^(?:(?:slightly|further)\s+)?(?:adjusted|increased|decreased|reduced|reworked|changed|lowered|raised)\s+(?:(?!and\b|or\b|for\b|to\b|of\b|on\b|in\b|from\b|with\b)[\p{L}'’-]+\s+){0,4}(?:texts?|wording|typography|button prompts?|(?:size|length|width|spacing|position) of (?:the )?(?:[\p{L}-]+ ){0,2}texts?)\b/iu
 const FOR_PERFORMANCE = /\b(?:to (?:further )?(?:improve|increase|boost|optimi[sz]e|help(?: with)?)|for (?:better|improved|a (?:small|slight))?)\s*(?:(?:the|overall|game|visual|rendering|server|better|general)\s+){0,2}(?:performance|frame ?rates?|fps|readability|legibility)\b(?! of)/i
+const STAT_WORD = new RegExp(`\\b${STAT}\\b`, 'i')
+const STAT_NEXT = new RegExp(`^\\s+(?:[\\w-]+\\s+)?${STAT}\\b`, 'i')
 const VALUE_BEFORE = new RegExp(`\\b(?:${STAT}|range|values?|prices?|costs?)\\b`, 'i')
 const notBalance = (text: string): NoteCategory | undefined => {
-  if (text.length > 300) return undefined
+  // "Unfortunately I wasn't able to fix all the reported bugs" says the opposite.
+  if (text.length > 300 || /\b(?:was|were|is|are)(?:n['’]?t| not) able to\b|\bunable to (?:fix|address|resolve)\b|\bcould(?:n['’]?t| not) (?:fix|address|resolve)\b/i.test(text)) return undefined
   const [bare = text, labelled = text] = stripLead(text)
   for (const t of [bare, labelled]) {
-    if (LESS_FAULT.some((r) => r.test(t))) return 'fixed'
-    if (LESS_LOAD.test(t) || TEXT_OBJECT.test(t)) return 'other'
+    // A game value in the line wins ("Reduced Ghosting cooldown"); in a line about text, only one in the part after a colon, where a second change starts.
+    if (LESS_FAULT.some((r) => r.test(t) && !STAT_NEXT.test(t.slice(r.exec(t)![0].length)))) return 'fixed'
+    if (LESS_LOAD.test(t)) return 'other'
+    if (TEXT_OBJECT.test(t)) return /[:：](?:.*\b(?:disabled|enabled|heals|deals)\b)/i.test(t) || STAT_WORD.test(/[:：](.*)/.exec(t)?.[1] ?? '') ? undefined : 'other'
     const p = TUNES.test(t) ? FOR_PERFORMANCE.exec(t) : null
     if (p && !VALUE_BEFORE.test(t) && !/\b(?:attacks?|jump|strikes?|powerful|damage)\b/i.test(t)) return 'other'
     const m = TUNES.test(t) ? TO_END_A_FAULT.exec(t) : null
@@ -357,6 +362,73 @@ export const isCourtesyLine = (text: string): boolean => {
   return t.split(/(?<=[.!?…])\s+/u).every(isCourtesySentence) && HAS_WORD.test(t)
 }
 
+/**
+ * bug-332 step 1. A link that lost its address ("YouTube", "Read the full patch notes here.") tells nothing, and Playscribe has its own link row, so
+ * the line leaves. Every sentence of it has to send the reader somewhere; one that also tells a change, a fault or news stays a change.
+ */
+const SITES = /\b(?:twitter|facebook|instagram|tik ?tok|discord|you ?tube|twitch|(?:sub)?reddit|blue ?sky|vk|weibo|bilibili|patreon|linktree|newsletter|web ?site|official site|steam (?:community|forums?|page|group|hub|discussions))(?=\b|[A-Z])/gi
+/** Words that may stand beside a site's name in a row of links, and the sites whose names are everyday words. */
+const ROW_WORDS = /\b(?:x|steam|threads|wiki|blog|forums?|on|and|or|our|my|the|us|you|join|follow|visit|subscribe|to|go|official|formerly|page|account|channels?|server|profile|link|links)\b/gi
+/** "Discord Rich Presence", "Twitch Drops" and "Steam Deck Support" are features of the game. */
+const SITE_FEATURE = /\b(?:rich|presence|integration|support|drops?|log-?in|invites?|overlay|activity|button|icon|friends?|deck|workshop|cloud|achievements?|chat|streamers?|streaming|streams?|extension|rewards?|codes?|mode|skins?|emotes?|library|client|folder|new|game|issues?|name|names|menu|options?|items|members)\b/i
+/** "YouTube", "🌐 Twitter (X)", "Twitter - Facebook - Discord", "G2G Instagram": names of sites, each with at most three capitalised words beside it. */
+const isSiteRow = (t: string) => {
+  const sites = t.match(SITES)?.length ?? 0
+  if (!sites || SITE_FEATURE.test(t) || CHANGE_WORD.test(t) || /[.?]\s+\p{L}/u.test(t) || /\d\s*%/.test(t)) return false
+  const rest = t.replace(SITES, ' ').replace(ROW_WORDS, ' ').match(/[\p{L}\p{N}][\p{L}\p{N}’'.-]*/gu) ?? []
+  return rest.length <= 3 * sites && rest.every((w) => /^[\p{Lu}\p{N}]/u.test(w))
+}
+const POINTS = /^(?:(?:and|or|so|but|also|as always|as usual|you can(?: also)?|please|if (?:you|you['’]d|you would)[^,]{0,60},|want(?:ing)?(?: more| to)?[^?]{0,90}\?|need[^?]{0,60}\?|for (?:more|further|a (?:full|complete|detailed|comprehensive)|the (?:full|complete|detailed)|full|detailed|additional|all)\b[^,]{0,90},|to (?:learn|find out|read|see|know|view|get)\b[^,]{0,90},|in (?:the )?meantime,?|don['’]t forget to|make sure to|be sure to|remember to|for [^,.]{3,60}? (?=(?:see|check|read|visit)\b)|feel free to|we (?:invite|encourage) you to)\s*)*(?:see|read|check(?: it)?(?: out)?|view|find|click|visit|head (?:over )?to|go (?:to|here)|follow(?!-| notif)|join|learn|look|take a look|refer to|consult|browse|watch|stay up to date|get (?:more|the full|all)|come (?:join|chat|say)|let us know|tell us|share your|keep up|the (?:full|complete|detailed|entire) (?:patch notes|change ?log|list|notes)|(?:full|complete|detailed) (?:patch notes|change ?log|list|notes)|patch notes|more (?:info(?:rmation)?|details))\b/i
+const PLACE = /\b(?:here|links?|web ?page|web ?site|site|blog(?: ?post)?|article|post|threads?|forums?|discord|twitter|facebook|instagram|tiktok|youtube|twitch|reddit|subreddit|steam (?:page|community|hub|forums?|store)|bluesky|news|patch notes|release notes|change ?logs?|social(?:s| media)|roadmap|faq|lodestone|wiki)\b|\b[\w-]+\.(?:com|net|org|gg|io)\b|\bfor (?:the )?(?:full|more|further|all|complete|additional) (?:details|info(?:rmation)?)\b|\b(?:notes|log|lists?|changes|fixes|details|more|everything|new|breakdown|info(?:rmation)?)\b[^.!?]{0,80}\bbelow\b|\bbelow\b[^.!?]{0,30}\b(?:notes|lists?|details|information)\b|\b(?:our|this|that|the|following) (?:(?:official|event|store|steam|support|dedicated|workshop|following|faq|kickstarter) )?page\b/iu
+/** An instruction, a place in the game or a change told in the same breath. */
+const LINK_TELLS = /\b(?:no longer|now (?!here|on\b|live|available)|issues? (?:where|with|that)|bugs? (?:where|that)|has (?:now )?(?:been )?(?:released|launched|arrived)|fixed|fix the|added|crash\w*|unable|cannot|can['’]t|stuck|workaround|menu|button|screen|npc|quest|mission|map\b|journal|inventory|in[- ]game|folder|director(?:y|ies)|delete|install\w*|client|branch|driver|library|file|settings|friends|faster|its|spawn|acquisition|unlock|will return|which includes|redeem|opt[- ]in|corner|tab|career|season page|trading|heists?|additions and tweaks|corrected|typo|filter|expand|shows|earn|minutes|hours|saves? (?:has|have|is|was|files?)|to get (?:a|the) (?!latest|full))\b|[%\\]|\.\//i
+const isLinkSentence = (s: string) => (s.length <= 220 && POINTS.test(s) && PLACE.test(s) && !LINK_TELLS.test(s) && !PLAY_BY.test(s) && !SPOILER_WORD.test(s)) || /^(?:\W*(?:here|click here|link|links|read more|learn more|more info(?:rmation)?|see more)\W*)$/i.test(s) || (/^(?:want|need|looking for|interested|curious|enjoying)\b[^.!]{0,120}\?$/i.test(s) && !LINK_TELLS.test(s))
+export const isLinkLine = (text: string): boolean => {
+  const t = text.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, ' ').replace(/\s+/g, ' ').trim().replace(/^[^\p{L}\p{N}]+/u, '')
+  if (!t || t.length > 400) return false
+  if (isStampLine(text)) return false
+  if (isSiteRow(t)) return true
+  // "Read the blog here: Respec Order 3.0" names the page; anything longer after the colon is more than a link.
+  if ((t.match(/:\s+(.*)$/)?.[1] ?? '').split(' ').length > 6) return false
+  const parts = t.split(/(?<=[.!?])\s+/u).filter((p) => HAS_WORD.test(p))
+  return parts.some((p) => PLACE.test(p)) && parts.every((p) => isLinkSentence(p) || isCourtesyLine(p))
+}
+
+/** A group whose title is news keeps its "Read more here", or the title would go with it ("New PvP map “Orbital station”"). Not "New posts on Discord". */
+const NEWS_TITLE = /\b(?:new|fix(?:es)?|updates?|rework(?:ed)?|balance|season|skins?|weapons?|maps?|modes?|recovery|changes in)\b/i
+const LINK_TITLE = /\b(?:follow|join|socials?|discord|community|keep up|stay|channels?|links?|connect|catch|find us|watch|trailer|teaser|wishlist|buy|get|play|news|platforms|change ?log|patch ?notes?|notes|survey|support|contact|check|here|read|full|more)\b/i
+const isNewsTitle = (title: string) => NEWS_TITLE.test(title) && !LINK_TITLE.test(title)
+
+/** bug-332 step 1. A line that is only a date, a time or a version number ("1.4.1", "Release Date: October 2th, 2026", "Hotfix 2.10.4") stays as a note. */
+const MONTH_NAME = '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)'
+/** "Be sure to play before June 27", "from May 20–June 2": the date to play by is news, even beside a link. */
+const PLAY_BY = new RegExp(`\\b(?:release on|launch(?:ing|es)|drops on|coming [^.]{0,30}|before|until|till|by|through|ends?(?: on)?|starts?(?: on)?|begins?(?: on)?)\\s+(?:the )?${MONTH_NAME}\\s+\\d|\\b${MONTH_NAME}\\s+\\d{1,2}(?:st|nd|rd|th)?\\s*(?:[-–—~]|to|until|through)\\s*(?:${MONTH_NAME}\\s+)?\\d`, 'i')
+const DAY = '(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:day)?'
+const STAMP_WORD = new RegExp(`\\b(?:${MONTH_NAME}|${DAY}|\\d+(?:st|nd|rd|th)?|v|ver|version|build|number|id|patch|notes?|update|hotfix|change ?log|release[ds]?|date|time|event|period|duration|start(?:s|ing)?|ends?|daily|live|current|latest|game|is|the|for|from|to|until|till|at|on|of|and|in|now|utc|gmt|pt|et|pst|pdt|est|edt|cet|cest|bst|jst|kst|aest|aedt|am|pm|a\\.m|p\\.m|pc|steam|epic|xbox|series|one|x|s|ps4|ps5|playstation|switch|nintendo|windows|mac|linux|console|consoles|app|store|all platforms|platforms?)\\b`, 'giu')
+/** A tuning figure, not a date or a version: "5.3s", "10 x 43.6", "2.01+2.01", "{3.0,6.0}", "2.1s ⇒ 2.5s", "from 20 to 30". */
+const FIGURE = /[⇒⇨➜➔➡{}×]|\d\s*x\s*\d|\d\s*\+\s*\d|(?<![\d.])\d+(?:\.\d+)?\s?(?:s|secs?|seconds?|ms|m|mm|cm|km|x)\b/i
+const RANGE = /(?<![\d/:])(?!20\d\d)\d+(?:\.\d+)?(?:\s?[-–]\s?\d+(?:\.\d+)?)? to (?!20\d\d)\d+(?:\.\d+)?(?![\d/:]|\.\d)/i
+const STAMPED = new RegExp(`\\b(?:${MONTH_NAME}|utc|gmt|am|pm|v|ver|version|patch|update|hotfix)\\b|\\d:\\d`, 'i')
+/** Software a game ships with has its own version: "AMD FidelityFX Super Resolution version 3.1" is a change. */
+const TECH = /\b(?:amd|nvidia|intel|dlss|fsr|xess|fidelity ?fx|resolution|unreal|unity|engine|sdk|directx|vulkan|proton)\b/i
+export const isStampLine = (text: string): boolean => {
+  const t = text.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, ' ').trim()
+  if (!/\d/.test(t) || t.length > 140) return false
+  // "500 -> 300", "$11.99", "x0.67" and a table's "4.68" are figures, and a row of decimals is a place on the map.
+  if (/[$€£¥%=<>→]|\bx\d|\d\.\d{3},/i.test(t)) return false
+  if (!/\p{L}/u.test(t)) return /^\W*\d+(?:\.\d+){2,}\W*$/.test(t) || /\b(?:20\d\d[/.-]\d{1,2}[/.-]\d{1,2}|\d{1,2}[/.-]\d{1,2}[/.-](?:20)?\d\d)\b/.test(t)
+  // "Limited-Time Screening Period: April 2nd to April 16th", "The First Descendant Hotfix 1.0.6": a label, then the date or the number.
+  if (FIGURE.test(t) || TECH.test(t) || (RANGE.test(t) && !STAMPED.test(t))) return false
+  const label = /^(?:[\p{L}-]+ ){0,3}(?:period|time|dates?|duration|schedule|window|deadline):\s*/iu.exec(t)
+  if (label && label[0].length < t.length) return isStampLine(t.slice(label[0].length)) || (/^\d{1,2}[/.]\d{1,2}[^\p{L}]*$/u.test(t.slice(label[0].length)) && (!/^\d+\./.test(t.slice(label[0].length)) || !/\b(?:time|duration):/i.test(label[0]) || /event/i.test(label[0]))) || new RegExp(`^${MONTH_NAME}\\b[^\\p{L}]*$`, 'iu').test(t.slice(label[0].length))
+  if (/^(?:(?:\p{Lu}[\p{L}’'&-]*|of|the|and|\d+):?\s+){1,6}(?:hotfix|update|patch|version|ver\.?)\s*v?\d+(?:\.\d+)+\W*$/u.test(t.replace(/\b(Hotfix|Update|Patch|Version|Ver)\b/g, (w) => w.toLowerCase())) && !CHANGE_WORD.test(t.replace(/\bupdate\b/gi, ''))) return true
+  const bare = t.replace(/\b[a-z]?\d+(?:[._]\d+[a-z]?\w{0,6})+\b/gi, ' 0 ')
+  const left = bare.replace(STAMP_WORD, ' ').replace(/[^\p{L}]+/gu, ' ').trim()
+  if (left) return false
+  // "Xbox Series X" or "PS5" alone names a console; a date needs a month, a slash date or a clock; a version needs two parts or a version word.
+  return new RegExp(`\\b${MONTH_NAME}\\b`, 'i').test(t) || /\d{1,4}[/.-]\d{1,2}|\d\s?:\s?\d{2}|\b(?:v|ver|version|build|patch|update|hotfix)\b/i.test(t)
+}
+
 // A line led by a diamond marker is a list item, never a plain line that describes the item above it (the run-on Stellar Blade 1.2.0 items).
 const DIAMOND_BULLET = /^[🔸🔹🔶🔷]/u
 
@@ -398,6 +470,126 @@ const namesSomething = (t: string) => {
   return false
 }
 export const isTechnicalLine = (t: string) => !STORY_WORD.test(t) && (TECH_HEADING.test(t.trim()) || PLATFORM_PREFIX.test(t) || (FAULT_WORD.test(t) && !namesSomething(t)))
+/**
+ * bug-331 (R-5): the studio's own spoiler warnings that SPOILER_WARNING misses, in a line or a group's title. What each one covers:
+ * - 'line': only itself ("(Spoiler) DeVries Ship Log…", "SPOILER: Priss no longer kidnaps…");
+ * - 'group': the rest of its group ("SPOILERS", "MAIN & SIDE QUESTS (beware of spoilers)", "The following two fixes contain major spoilers…");
+ * - 'post': everything after it ("Please be aware of the plot spoilers below!", usually the last line of the intro).
+ * A hedged line ("may contain spoilers") still flags nothing ("some minor spoilers" is definite), and neither does a line about a car's
+ * spoiler, a video or a page elsewhere.
+ */
+export type SpoilerReach = 'line' | 'group' | 'post'
+const SPOILER_WORD = /\bspoilers?\b/i
+const SPOILER_BOX_LABEL = /^\W*spoilers?\b[\s:)\]]*\(?(?:click|tap|hover|press)(?: here)? to (?:reveal|show|see|view|expand)\b/i
+const BARE_SPOILER = /^\W*(?:(?:major|minor|mild|big|plot|story|late[- ]game|end[- ]?game|possible)\s+){0,2}spoilers?(?:\s+(?:warning|alert|fix(?:es)?|bug ?fix(?:es)?|changes))?\W*$/i
+/** "Fixed Bugs (SPOILERS)", "Reward spoilers: Forgotten Desert and Hatchet": a short label over the lines after it. */
+const SPOILER_LABEL = /^(?!(?:can|fixed an?|added|removed|changed)\b)[^.!?()[\]]{1,30}\s*\((?!no |non|without |avoid)(?:\w+\s+){0,2}spoilers?!*\)\W*$|^(?:under|\w+) spoilers?:\s*(?:\S+\s*){1,6}$/i
+/** A line that carries its own mark, with the change in the same line. */
+const SPOILER_INSIDE = /[([{](?![^)\]}]*\b(?:no|non|without|avoid\w*|avoiding|prevent\w*|with|name contains|for example|will not|warning|alert|contain)\b)[^)\]}]{0,90}\bspoilers?\b[^)\]}]{0,40}[)\]}]|^\W{0,3}(?:(?:end[- ]?game|story|plot)\s+)?spoilers?\s*[:!]\s*\S+\s+\S|\bspoilers?(?: (?:ahead|below|warning))?\s*:\s*\S+(?:\s+\S+){5}/i
+const SPOILER_BEFORE_NAME = /\bSpoiler\s+(?!Warning|Alert|Log|Boss|Level|Custom)(?=[A-Z][a-z])/
+const SPOILER_CAUTION = /\b(?:beware|be (?:wary|aware|warned|advised|careful)|watch out|caution|warning|alert)\b[^]{0,120}\bspoilers?\b|\bspoilers?\b(?:[\s!,.]{1,3}|[^.!?]{0,60}\s)(?:ahead|below|beware|alert|warning|follow|so be warned)\b|\bspoilers?\b[^.!?]{0,20}\bread at your own risk\b/i
+const SPOILER_HOLDS = /\b(?:notes?|changelog|section|fixes|changes|descriptions?|list|patch|update|following|below|these|part)\b[^]{0,80}\b(?:contains?|includes?|has|have|provides?|are)\b[^]{0,40}\bspoilers?\b|\b(?:there (?:are|will be)|contained (?:in )?here(?:in)? (?:are|is))\b[^.]{0,40}\bspoilers?\b/i
+const SPOILER_ELSEWHERE = /\b(?:without|no|avoid\w*|prevent\w*|free of|unnecessary)\s+(?:\w+\s+){0,2}spoilers?\b|\bspoiler[- ](?:free|filled|tag|less|log|boss|level)|,\s*spoilers?\s*(?:,|and\b)|\b(?:effects|details) are spoilers|\b(?:video|trailer|walkthrough|artbook|book|marked with|discord|photo mode|found here|changelog here|at the bottom|thank you|name contains|will show)\b|^(?:added|removed|fixed|improved|reworked)\b/i
+const SPOILER_HEDGE = /\b(?:some of|may|might|could|can|certain|a few|possibly|potentially|potential|occasionally)\b[^]*\bspoilers?\b|\bspoilers? (?:may|might|could)\b/i
+/** "…spoiler alert: you don’t want the eggs to hatch." is a tease about its own sentence; "Spoiler alert: if you haven’t finished…" is a warning. */
+const SPOILER_TEASE = /\bspoiler (?:alert|warning)\s*[:,\-–—]\s*(?!if you|please|here are|these|this|the following|for |some of)\S+(?:\s+\S+){5}/i
+const SPOILER_LIMIT = /\bspoilers? ahead for (?:the|some)\b|\b(?:this|the following|the) section\b|\bsection below\b|\b(?:this|next) part of the\b|\bfollowing (?:two|three|four|five|\d+)\b|\bspoilers for\b[^.!?]{0,60}\bahead\b/i
+/** "END SPOILERS": what the warning covered stops here. */
+const SPOILER_END_LINE = /^\W*end (?:of )?(?:the )?spoilers?\W*$/i
+/** A group that tells players about a fault of the game itself ("PlayStation 5 Save Rollback Issue") is never hidden by a warning about the rest. */
+const FAULT_GROUP = /\b(?:sav(?:e|es|ing)|rollback|crash(?:es|ing)?|performance|stability|connection|server)\b.*\b(?:issues?|bugs?|problems?)\b/i
+/** A fault in keeping the player's own saves: nothing under a warning is more worth seeing, and it gives no story away. */
+const SAVE_FAULT = /\brollback\b|\bcorrupt(?:ed|ing|ion)?\b[^.]{0,30}\b(?:sav(?:e|es|ing)|data)\b|\bsav(?:e|ing) (?:files?|data)\b|\bsaving the game\b/i
+/** "(To prevent spoilers, details are listed in the dropdown menu below.)", Crimson Desert: the page hid what follows; the feed's copy has it in plain sight. */
+const SPOILER_DROPDOWN = /\bto (?:prevent|avoid) spoilers?,[^.]*\b(?:dropdown|drop-down|spoiler tag|listed|hidden)\b[^.]*\bbelow\b/i
+/** "(Spoilers: Yes, but it sure is pretty)", "(spoiler: optimization and major fixes are included)", "Small spoiler: You can also…": a joke or an aside, no story. */
+const SPOILER_JOKE = /\(spoilers?:\s*(?:yes|no|it|we|they|optimi[sz]ation)\b|\bsmall spoiler:/i
+export const spoilerReach = (line: string, title = false): SpoilerReach | null => {
+  if (!SPOILER_WORD.test(line) || SPOILER_END_LINE.test(line) || (!title && SPOILER_JOKE.test(line))) return null
+  if (SPOILER_BOX_LABEL.test(line)) return 'group'
+  if (/^\W*spoilers? for\b[^.!?]{1,80}\bahead\b/i.test(line)) return 'group'
+  if (BARE_SPOILER.test(line)) return /\b(?:warning|alert)\b/i.test(line) && !title ? 'post' : 'group'
+  if (title) {
+    if (SPOILER_ELSEWHERE.test(line) && !/\bspoiler-filled\b/i.test(line)) return null
+    if (HEDGED.test(line) && !/\bsome spoilers (?:are )?(?:included|contained)\b/i.test(line) && !/\bsection\b/i.test(line)) return null
+    return /\b(?:ahead|below)\b|\b(?:patch notes|changelog)\b/i.test(line) ? 'post' : 'group'
+  }
+  if (SPOILER_LABEL.test(line)) return 'group'
+  if (SPOILER_TEASE.test(line)) return 'line'
+  // A warning at the end of another line ("Fixed issues related to the mouse cursor.: Warning! The following bug fixes contain spoilers…").
+  const tail = /(?:^|[.!?:]\s+|\s\()((?:spoiler warning|warning|beware|be advised|note|please|however|the following|this (?:section|part)|spoilers?)\b[^]*)$/i.exec(line)?.[1]
+  const text = tail && SPOILER_WORD.test(tail) ? tail : line
+  const sentence = text.length <= 200 ? text : (text.split(/(?<=[.!?])\s+/).find((x) => SPOILER_WORD.test(x)) ?? text)
+  const warns = !SPOILER_ELSEWHERE.test(sentence) && !SPOILER_HEDGE.test(sentence) && sentence.length <= 200 && (isSpoilerWarning(line) || /^\W*spoiler (?:alert|warning)\W+(?:if you|please|these|this|the following)\b/i.test(line) || SPOILER_CAUTION.test(sentence) || SPOILER_HOLDS.test(sentence))
+  // A warning in brackets with the change after it covers that line; so does a mark inside a longer line.
+  if (/^\W*[([{][^)\]}]*\bspoilers?\b[^)\]}]*[)\]}]\s*[A-Za-z]/i.test(line)) return 'line'
+  if (warns && !/^(?!\W*spoiler (?:alert|warning))[^]*\bspoilers?(?: (?:ahead|below|warning))?\s*:\s*\S+(?:\s+\S+){5}/i.test(line)) return SPOILER_LIMIT.test(sentence) ? 'group' : 'post'
+  return SPOILER_INSIDE.test(line) || SPOILER_BEFORE_NAME.test(line) ? 'line' : null
+}
+/** The studio's warning itself, hedged or not: it says nothing about the game, so it is a note, never a change or a key change. */
+export const isWarningLine = (text: string) => {
+  if (!SPOILER_WORD.test(text) || !SPOILER_WORD.test(text.slice(0, 200)) || PLAIN_CHANGE.test(text)) return false
+  if (/\bread on for\b[^.]{0,30}\bspoilers\b|\(\w+ spoiler alert\)/i.test(text)) return true
+  if (/^\W*to (?:prevent|avoid) spoilers?,/i.test(text) && SPOILER_DROPDOWN.test(text)) return true
+  if (SPOILER_ELSEWHERE.test(text)) return false
+  // A change that shares its line with the warning is still a change ("The epilogue now handles Renata's career correctly. The section below contains spoilers.", Suzerain 2).
+  if (text.split(/(?<=[.!])\s+/).some((t) => !SPOILER_WORD.test(t) && /\b(?:now (?!is\b)|no longer |(?:has|have) been |was |were )\w+/i.test(t) && t.split(/\s+/).length > 4 && !/\b(?:changelog|notes|post|you|we|your|our)\b/i.test(t))) return false
+  const reach = spoilerReach(text)
+  return reach === 'post' || reach === 'group' || (reach === null && (SPOILER_CAUTION.test(text) || SPOILER_HOLDS.test(text)))
+}
+/**
+ * Flags what each warning covers, on read, so every stored post has it. It runs once headings stored as plain lines have their own groups, so
+ * "its group" is the group a player sees. A technical line still never blurs, and the warning itself stays.
+ */
+export const flagWarned = <T extends { title: string; items: NoteItem[] }>(sections: T[]): T[] => {
+  let rest = false
+  let carried = false
+  let listed: false | 'open' | 'names' | 'changes' = false
+  return sections.map((sec, at) => {
+    const byTitle = spoilerReach(sec.title, true)
+    if (SPOILER_END_LINE.test(sec.title)) rest = false
+    // The folded list can be the next group ("Mounts", 1.01.00), never one after it.
+    if (listed !== 'open') listed = false
+    if (byTitle === 'post') rest = true
+    // A warning title with nothing of its own under it covers the next group.
+    let group = byTitle !== null || carried
+    carried = byTitle === 'group' && !sec.items.length
+    let names = false
+    const open = FAULT_GROUP.test(sec.title) && !STORY_WORD.test(sec.title)
+    return {
+      ...sec,
+      items: sec.items.map((i, n) => {
+        let reach = spoilerReach(i.text)
+        if (SPOILER_END_LINE.test(i.text)) rest = group = names = false
+        // A warning inside a longer line, partway down a later group, is about that group ("…see below – light spoilers ahead!").
+        if (reach === 'post' && at > 0 && n < sec.items.length - 1 && i.text.length > 100) reach = 'group'
+        if (reach === 'post') rest = true
+        // A list the page folded away: what follows and names something, until a line that names nothing. A list of names ends at the first change.
+        const folds = SPOILER_DROPDOWN.test(i.text)
+        const marker = /^\[expand\b[^\]]*\]$/i.test(i.text)
+        if (listed && !folds && !marker) {
+          const change = PLAIN_CHANGE.test(i.text) || /^(?:added|moved|removed|changed|applied|increased)\b/i.test(i.text)
+          if (listed === 'open') listed = change ? 'changes' : 'names'
+          if (/^known issues\b|^\[[^\]]+\]/i.test(i.text) || (change ? listed === 'names' || !(namesSomething(i.text) || STORY_WORD.test(i.text)) : i.text.length > 60 && !namesSomething(i.text) && !STORY_WORD.test(i.text))) listed = false
+        }
+        const folded = !!listed && !folds && !marker
+        if (folds) listed = 'open'
+        // "(Spoiler)" alone sits over a short list of names (Crimson Desert's three bosses): the next plain change ends it.
+        if (reach === 'group' && /^\W*[([{]\s*spoiler\s*[)\]}]\W*$/i.test(i.text)) names = true
+        else if (reach === 'group') group = true
+        else if (names && (PLAIN_CHANGE.test(i.text) || /\b(?:has|have) been (?:added|improved|changed|fixed|adjusted)\b/i.test(i.text))) names = false
+        let text = i.text
+        // A box's label run into its first line ("Spoiler: click to reveal quest fixes Fixed an issue…", Dawnwalker 1.1): the label goes.
+        const label = SPOILER_BOX_LABEL.exec(text)
+        if (label) text = text.slice(label[0].length).replace(/^[^A-Z]{0,40}(?=[A-Z])/, '') || text
+        const own = reach === 'line' || (label && text !== i.text)
+        if (i.spoiler || (!own && (reach || folds || !((rest && !open) || group || names || folded))) || isTechnicalLine(text) || (SAVE_FAULT.test(text) && !STORY_WORD.test(text) && !namesSomething(text))) return text === i.text ? i : { ...i, text }
+        return { ...i, text, spoiler: true as const }
+      }),
+    }
+  }).filter((sec) => sec.items.length || spoilerReach(sec.title, true) === null)
+}
+
 /** Rule B on its own, for notes stored before it: the feed reads every release through this, so no backfill is needed for B. */
 export const unflagTechnical = (sections: NoteSection[]) => {
   for (const sec of sections) for (const i of sec.items) if (i.spoiler && isTechnicalLine(i.text)) delete i.spoiler
@@ -458,6 +650,9 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
     if (heading && !HAS_WORD.test(heading)) continue
     if (heading) {
       sawHeading = true
+      // bug-331: a warning heading with nothing of its own under it ("SPOILERS AHEAD", then the next heading) warns about what follows.
+      const above = current as NoteSection | null
+      if (spoilerReach(heading, true) === 'post' || (above && !above.items.length && spoilerReach(above.title, true))) afterWarning = true
       lastItem = null
       open(heading.replace(/:$/, ''))
       continue
@@ -481,7 +676,7 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
     if (platforms) item.platforms = platforms
     item.pcOnly = isPcOnly(platforms)
     // R-5: a line inside the studio's [spoiler] span, or after its "the following notes contain spoilers" warning, hides behind the spoiler switch.
-    if (isSpoilerWarning(text)) afterWarning = true
+    if (isSpoilerWarning(text) || spoilerReach(text) === 'post') afterWarning = true
     else if (inSpoilerSpan || afterWarning || inlineSpoiler) {
       item.spoiler = true
       if (inSpoilerSpan) spanOf.set(item, spanId)
@@ -830,22 +1025,33 @@ export const regroupBareHeadings = <T extends { title: string; items: NoteItem[]
       if (cur) cur.items.push(i)
       else lead.push(i)
     }
-    if (lead.length) out.push({ ...s, items: lead })
+    // bug-331: a warning title with only sub-headings under it stays, empty, until flagWarned has read it.
+    if (lead.length || spoilerReach(s.title, true)) out.push({ ...s, items: lead })
     for (const g of groups) if (g.items.length) out.push(g)
   }
   return out
 }
 
+/**
+ * bug-329 (WWE 2K26 1.07 "4 changes", one of them "----"): a line with no letter or digit is a divider, a stray bracket or a row of emoji, and is
+ * dropped. Of 5,802 such lines none said anything on its own. What joins two lines stays, as a note that is never counted: a lone arrow between an
+ * old and a new value (Monster Hunter: World "Deviljho α", "↓", "Deviljho Set α"), "&" or "+" between two parts, or "???" where a name is hidden.
+ */
+const JOINS = /^\s*(?:-+>|=+>|[→↓➜➔⇒]|&|\+|\?{3})\s*$/u
+export const isJoiner = (text: string, k: number, all: { text: string }[]) =>
+  JOINS.test(text) && !!all[k - 1] && !!all[k + 1] && HAS_WORD.test(all[k - 1]!.text) && HAS_WORD.test(all[k + 1]!.text)
+
 export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLines = false): NoteSection[] =>
-  withoutLeadAnnouncement(withoutSignOff(regroupBareHeadings(demoteSentenceTitles(sections)))).map((s0) => {
+  withoutLeadAnnouncement(withoutSignOff(flagWarned(regroupBareHeadings(demoteSentenceTitles(sections))))).map((s0) => {
     const s = { ...s0, title: leadInTitle(cleanTitle(s0.title)), items: stripStray(s0.items, keepGapLines) }
     const section = sectionPlatforms(s.title)
+    const onlyLinks = s.items.length === 1 && isNewsTitle(s.title) && isLinkLine(s.items[0]!.text)
     return {
       ...s,
       title: SOURCE_NAMES.test(s.title) ? 'Changes' : s.title,
-      items: withoutAdjacentRepeats(s.items.map((i) => ({ ...i, text: stripListMark(withoutSocialCalls(i.text)) })).filter((i) => i.text && !SOURCE_NAMES.test(i.text) && !isPromoLine(i.text) && !isCourtesyLine(i.text))).map(({ platforms: _old, note: _note, ...i }) => {
+      items: withoutAdjacentRepeats(s.items.map((i) => ({ ...i, text: stripListMark(withoutSocialCalls(i.text)) })).filter((i) => i.text && !SOURCE_NAMES.test(i.text) && !isPromoLine(i.text) && !isCourtesyLine(i.text) && !isLinkLine(i.text) || (i.text && onlyLinks)).filter((i, k, all) => HAS_WORD.test(i.text) || isJoiner(i.text, k, all))).map(({ platforms: _old, note: _note, ...i }) => {
         const platforms = platformsFor(i.text, section, steamOnly)
-        const note = isPlayerNote(i.text) || isSizeLine(i.text)
+        const note = isPlayerNote(i.text) || isSizeLine(i.text) || isWarningLine(i.text) || isStampLine(i.text) || onlyLinks || !HAS_WORD.test(i.text)
         const category: NoteCategory = note ? 'other' : itemCategoryOf(i.text, categoryOf(s.title))
         return { ...i, ...(platforms ? { platforms } : {}), pcOnly: !!platforms && isPcOnly(platforms), category, ...(note ? { note: true as const } : {}) }
       }),
