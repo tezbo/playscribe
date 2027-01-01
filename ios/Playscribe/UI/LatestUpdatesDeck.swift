@@ -23,8 +23,10 @@ struct DeckCard: Identifiable, Hashable {
     /// The no-release chip and sub-line: "Can’t get PS5 updates", or "Released 23 Oct".
     var noReleaseWhen: String? {
         if cantGet { return AppModel.cantGetCaption }
-        return dayText.map { "Released " + $0 }
+        return dayText.map { releaseWord + " " + $0 }
     }
+    /// "Released", or "Was expected" for a game whose month, quarter or year ended with nothing to say it is out (bug-308).
+    var releaseWord: String { game.releaseState() == .periodPassed ? CatalogGame.ReleaseWord.wasExpected : CatalogGame.ReleaseWord.released }
     /// The card's date: the update's day, or, with no release, the game's release date as far as it is known (bug-307).
     var dayText: String? { date.map { (release == nil ? game.vagueRelease : nil) ?? AppModel.tileDay($0) } }
 
@@ -65,7 +67,11 @@ extension AppModel {
                 guard let g = game(c.gameID), let d = g.releaseDate?.isoDay, g.releaseState() != .upcoming else { return nil }
                 return DeckCard(game: g, release: nil, unread: false, date: d, cantGet: cantGetUpdates(g))
             }
-            return info.sorted { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) }
+            // Games that are out lead; one whose period only ended (bug-308) never takes the hero from them.
+            return info.sorted {
+                let (a, b) = ($0.game.releaseState() == .periodPassed, $1.game.releaseState() == .periodPassed)
+                return a != b ? b : ($0.date ?? .distantPast) > ($1.date ?? .distantPast)
+            }
         }
         // QA (route one-update): only the one fresh update, so the deck is a single hero.
         if qaSingleUpdate { cards = cards.filter(\.unread) }
@@ -447,7 +453,7 @@ struct DeckCardView: View {
             let summary = (r.summary?.isEmpty == false) ? ", \(r.summary!)" : ""
             return "\(card.unread ? card.chipText + ", " : "")\(r.ps5Headline ?? r.displayName), \(card.game.name), \(r.deckVersionChip.map { $0.spokenVersion + ", " } ?? "")\(dateText)\(summary)"
         }
-        return "\(card.game.name), released \(dateText), \(DeckCard.noReleaseLine(tracked: tracked, addedByYou: noSource ?? card.game.isAddedByYou).lowercased())"
+        return "\(card.game.name), \(card.releaseWord.lowercased()) \(dateText), \(DeckCard.noReleaseLine(tracked: tracked, addedByYou: noSource ?? card.game.isAddedByYou).lowercased())"
     }
 }
 
@@ -1070,7 +1076,7 @@ struct DeckStage: View {
     /// Upcoming tab: the stage fronts the soonest unreleased game, so it carries an eyebrow and the date line, not an update.
     var upcomingLine: String? = nil
     /// The eyebrow over the Upcoming stage: "Not out yet", or "Out today" on the release day (bug-149).
-    var upcomingEyebrow: String = "Not out yet"
+    var upcomingEyebrow: String? = "Not out yet"
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -1103,7 +1109,7 @@ struct DeckStage: View {
             VStack(alignment: .leading, spacing: 6) {
                 // Wraps instead of squeezing "New update" away at accessibility sizes (28c6063 Tabletop AX3).
                 FlowLayout(spacing: 8) {
-                    if upcomingLine != nil { Text(upcomingEyebrow).foregroundStyle(PlayscribeColor.accent) }
+                    if upcomingLine != nil, let upcomingEyebrow { Text(upcomingEyebrow).foregroundStyle(PlayscribeColor.accent) }
                     if card.unread { Text(card.chipText).foregroundStyle(PlayscribeColor.accent) }
                     if let v = card.release?.deckVersionChip { Text(v.keepingVersionsTogether).monospacedDigit().accessibilityLabel(v.spokenVersion).foregroundStyle(PlayscribeColor.textPrimary.opacity(0.9)) }
                 }
@@ -1127,10 +1133,10 @@ struct DeckStage: View {
                             if typeSize.isAccessibilitySize {
                                 VStack(alignment: .leading, spacing: 2) {
                                     WholeWordText(text: line, font: PlayscribeFont.subheadline, lines: 3, color: PlayscribeColor.textPrimary)
-                                    Text("Released " + dateText).foregroundStyle(PlayscribeColor.vellum100)
+                                    Text(card.releaseWord + " " + dateText).foregroundStyle(PlayscribeColor.vellum100)
                                 }
                             } else {
-                                Text("\(Text(line).foregroundStyle(PlayscribeColor.textPrimary))  \(Text("Released " + dateText).foregroundStyle(PlayscribeColor.vellum100))")
+                                Text("\(Text(line).foregroundStyle(PlayscribeColor.textPrimary))  \(Text(card.releaseWord + " " + dateText).foregroundStyle(PlayscribeColor.vellum100))")
                                     .lineLimit(1).minimumScaleFactor(0.85)
                             }
                         } else {
