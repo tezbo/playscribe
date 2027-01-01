@@ -189,7 +189,7 @@ addpicked) # bug-121: Type it with a game picked and a second search typed, keyb
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 180 portrait; sleep 9; snap addpicked "3-open-portrait-$n"
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 90 portrait; sleep 9; snap addpicked "4-tabletop-$n"
   done ;;
-addbreak|addbreak2|addorder|addorder2) # bug-235 (Jun's Aiko item 4; Iris): Add with "Taking a break" chosen. All six poses at AX5, Closed and Book at std. After each step the
+addbreak|addbreak2|addbreak3|addorder|addorder2) # bug-235 (Jun's Aiko item 4; Iris): Add with "Taking a break" chosen. All six poses at AX5, Closed and Book at std. After each step the
   # outline gives the search field, the folded summary and the Add bar frames. Pass bar: the field is on the first screen with the
   # questions open and after they fold; the folded row "Taking a break, after getting stuck, a year or more" shows whole; the Add bar's
   # top is 8 pt or more below the summary's bottom. Iris's sign: Closed std and AX5 before and after the fold, one Book std.
@@ -309,11 +309,13 @@ PY
     ab_run book-std UICTContentSizeCategoryL 120 landscape-left
     ab_run closed-ax5 $AX5 0 portrait
     ab_run closed-std UICTContentSizeCategoryL 0 portrait
-  else
+  elif [ "$s" = addbreak2 ]; then
     ab_run closedland-ax5 $AX5 0 landscape-right
     ab_run book-ax5 $AX5 120 landscape-left
     ab_run openland-ax5 $AX5 180 landscape-left
     ab_run openport-ax5 $AX5 180 portrait
+    [ "${AB_NOFOLD:-}" = 1 ] && ab_run tabletop-ax5 $AX5 90 portrait
+  else   # addbreak3: Tabletop, apart because addbreak2 alone takes 45 min
     ab_run tabletop-ax5 $AX5 90 portrait
     # Iris, 28 Dec: in Tabletop at AX3 to AX5, one answer ("Playing now") folds, and the first game shows without a flick.
     for v in ax3:UICTContentSizeCategoryAccessibilityXL "ax5:$AX5"; do n=${v%%:*}
