@@ -99,7 +99,3 @@ test('bug-333: a warning title with "some spoilers included" hides its notes, an
   for (const t of ['Can there be a more romantic car? (Spoilers: Yes, but it sure is pretty)', 'An improvement patch is coming (spoiler: optimization and major fixes are included)', 'Small spoiler: You can also complete challenges by playing War Tales.']) assert.equal(spoilerReach(t), null, t)
   assert.equal(spoilerReach('(SPOILER) The white page no longer appears from a marker switch.'), 'line')
 })
-
-test('bug-333: a look ahead at new content hides its story lines only (Ravenswatch, Kintarō)', () => {
-  assert.deepEqual(hidden([sec('Changes', 'Now is the time to reveal more details about this new content. Watch out for spoilers!', 'The DLC will be released on October 12.'), sec('DLC', "Discover Kintarō's story in his fully voiced storyline.", 'It costs $7.99.')]), ["Discover Kintarō's story in his fully voiced storyline."])
-})

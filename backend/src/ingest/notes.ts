@@ -435,8 +435,6 @@ const FAULT_GROUP = /\b(?:sav(?:e|es|ing)|rollback|crash(?:es|ing)?|performance|
 const SAVE_FAULT = /\brollback\b|\bcorrupt(?:ed|ing|ion)?\b[^.]{0,30}\b(?:sav(?:e|es|ing)|data)\b|\bsav(?:e|ing) (?:files?|data)\b|\bsaving the game\b/i
 /** "(To prevent spoilers, details are listed in the dropdown menu below.)", Crimson Desert: the page hid what follows; the feed's copy has it in plain sight. */
 const SPOILER_DROPDOWN = /\bto (?:prevent|avoid) spoilers?,[^.]*\b(?:dropdown|drop-down|spoiler tag|listed|hidden)\b[^.]*\bbelow\b/i
-/** A look ahead at content still to come, which warns of itself ("…beware of spoilers! … sneak peek"). Only its story lines are spoilers. */
-const PREVIEW = /\b(?:sneak peek|deep dive|time to reveal|more detailed look|snippet|dlc will be released|utmost exciting announcement)\b/i
 /** "(Spoilers: Yes, but it sure is pretty)", "(spoiler: optimization and major fixes are included)", "Small spoiler: You can also…": a joke or an aside, no story. */
 const SPOILER_JOKE = /\(spoilers?:\s*(?:yes|no|it|we|they|optimi[sz]ation)\b|\bsmall spoiler:/i
 export const spoilerReach = (line: string, title = false): SpoilerReach | null => {
@@ -479,7 +477,6 @@ export const isWarningLine = (text: string) => {
 export const flagWarned = <T extends { title: string; items: NoteItem[] }>(sections: T[]): T[] => {
   let rest = false
   let carried = false
-  let preview = false
   let listed: false | 'open' | 'names' | 'changes' = false
   return sections.map((sec, at) => {
     const byTitle = spoilerReach(sec.title, true)
@@ -499,10 +496,7 @@ export const flagWarned = <T extends { title: string; items: NoteItem[] }>(secti
         if (SPOILER_END_LINE.test(i.text)) rest = group = names = false
         // A warning inside a longer line, partway down a later group, is about that group ("…see below – light spoilers ahead!").
         if (reach === 'post' && at > 0 && n < sec.items.length - 1 && i.text.length > 100) reach = 'group'
-        if (reach === 'post') {
-          rest = true
-          preview = PREVIEW.test(i.text)
-        }
+        if (reach === 'post') rest = true
         // A list the page folded away: what follows and names something, until a line that names nothing. A list of names ends at the first change.
         const folds = SPOILER_DROPDOWN.test(i.text)
         const marker = /^\[expand\b[^\]]*\]$/i.test(i.text)
@@ -522,7 +516,7 @@ export const flagWarned = <T extends { title: string; items: NoteItem[] }>(secti
         const label = SPOILER_BOX_LABEL.exec(text)
         if (label) text = text.slice(label[0].length).replace(/^[^A-Z]{0,40}(?=[A-Z])/, '') || text
         const own = reach === 'line' || (label && text !== i.text)
-        if (i.spoiler || (!own && (reach || folds || !((rest && !open && (!preview || STORY_WORD.test(i.text))) || group || names || folded))) || isTechnicalLine(text) || (SAVE_FAULT.test(text) && !STORY_WORD.test(text) && !namesSomething(text))) return text === i.text ? i : { ...i, text }
+        if (i.spoiler || (!own && (reach || folds || !((rest && !open) || group || names || folded))) || isTechnicalLine(text) || (SAVE_FAULT.test(text) && !STORY_WORD.test(text) && !namesSomething(text))) return text === i.text ? i : { ...i, text }
         return { ...i, text, spoiler: true as const }
       }),
     }
