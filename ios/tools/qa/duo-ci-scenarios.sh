@@ -2324,14 +2324,14 @@ fit82book) # Quinn, #1204: the Library in Book with many updates, largest text.
   launch -qaRoute many-updates -UIPreferredContentSizeCategoryName $AX5; fold 120 landscape-left || { echo "fit82book: FOLD FAILED"; continue; }; sleep 8; snap fit82book ax5 ;;
 bug82) # Quinn, #1229 (bug-313, bug-316; Iris's bar): a break for a bug, Closed, usual then largest text, each page read from the top to its end, every listed line printed once. Then Back to the game page and its "In the last year" row. Valhalla (133004) needs the live feed.
   bp() { : > /tmp/bp.txt; launch -qaRoute "comeback/$2" -UIPreferredContentSizeCategoryName "$3"; sleep "$5"; snap bug82 "$1-0"; sim-use ui --device "$UDID" 2>/dev/null >> /tmp/bp.txt
-    for q in $(seq 1 "$4"); do sim-use swipe --from 200,580 --to 200,240 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap bug82 "$1-$q"; sim-use ui --device "$UDID" 2>/dev/null >> /tmp/bp.txt; done
+    for q in $(seq 1 "$4"); do sim-use swipe --from 200,530 --to 200,200 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap bug82 "$1-$q"; sim-use ui --device "$UDID" 2>/dev/null >> /tmp/bp.txt; done
     grep -oE '(StaticText|Heading|Button) +"[^"]*"' /tmp/bp.txt | awk '!s[$0]++' | cut -c1-260 | sed "s/^/bug82 $1: /"; }
-  for z in std:UICTContentSizeCategoryL:5 ax5:$AX5:10; do IFS=: read -r n c k <<<"$z"
+  for z in std:UICTContentSizeCategoryL:6 ax5:$AX5:12; do IFS=: read -r n c k <<<"$z"
     bp "valhalla-$n" 133004/bug "$c" "$k" 45; bp "dawn-$n" dawnwalker/bug "$c" "$k" 25; bp "year-$n" dawnwalker/bug/yearormore "$c" "$k" 25
     bp "yearrow-$n" dawnwalker/bug/yearormore "$c" 0 20; r=$(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 '#BackButton'); echo "bug82 back: ${r:-NOT LISTED}"
     read -r x y <<<"$(echo "$r" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}')"
     [ -z "$y" ] || sim-use tap -x "$x" -y "$y" --device "$UDID" >/dev/null 2>&1; sleep 4; snap bug82 "gamepage-$n-0"
-    for q in 1 2 3; do sim-use ui --device "$UDID" 2>/dev/null | grep -E "In the last year|Since your break" | sed "s/^/bug82 row $n-$((q-1)): /"; sim-use swipe --from 200,580 --to 200,300 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap bug82 "gamepage-$n-$q"; done; done
+    for q in 1 2 3; do sim-use ui --device "$UDID" 2>/dev/null | grep -E "In the last year|Since your break" | sed "s/^/bug82 row $n-$((q-1)): /"; sim-use swipe --from 200,530 --to 200,270 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap bug82 "gamepage-$n-$q"; done; done
   bp silksong-std silksong/bug/yearormore UICTContentSizeCategoryL 2 25 ;;
 domedead|domedead-tab) # Quinn (Nadia, main fault 5, Sat 2 Jan): the other way in. REAL first run (fresh install, no -qaRoute), largest text, Dome Keeper by search as the only game: it has no update to open, so the Library's own offer "Know when your games update on PS5" must be whole on the first screen with no scroll. A still of each card, then the Library before anything is swiped; -tab folds to Tabletop there. Then a swipe at a time until the offer is whole.
   app=$(xcrun simctl get_app_container "$UDID" $B app); rm -rf /tmp/domedead; mkdir -p /tmp/domedead; cp -R "$app" /tmp/domedead/App.app
@@ -2350,6 +2350,13 @@ domedead|domedead-tab) # Quinn (Nadia, main fault 5, Sat 2 Jan): the other way i
   if [ "$s" = domedead-tab ]; then fold 90 portrait || { echo "$s: FOLD FAILED"; continue; }; sleep 8; snap "$s" 5-tabletop-first; ddout tabletop
     ddline '#poseTipButton' | grep -q . && { ddtap '#poseTipButton' 2; sleep 3; snap "$s" 5-tabletop-tip-answered; ddout tabletop-answered; }; fi
   for q in 1 2 3; do y0=580; y1=420; [ "$s" = domedead-tab ] && { y0=640; y1=480; }; sim-use swipe --from 200,$y0 --to 200,$y1 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap "$s" "6-swipe-$q"; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Know when|Turn on alerts|"Not now"|alertsOffer' | sed "s/^/$s swipe-$q: /"; done ;;
+stuck82b) # Quinn, #1220 again: in run 53163085752 the usual-size swipes began on the pinned buttons, so nothing scrolled, and the simulated update from the invented route stayed in Dawnwalker. Real games only, before any simulated one, swipes from y 530 (above the buttons).
+  sq() { : > /tmp/sp.txt; launch -qaRoute "comeback/$2" -UIPreferredContentSizeCategoryName "$3"; sleep 20; snap stuck82b "$1-00"; sim-use ui --device "$UDID" 2>/dev/null >> /tmp/sp.txt
+    for q in $(seq -w 1 "$4"); do sim-use swipe --from 200,530 --to 200,190 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; [ "$((10#$q))" -ge "$5" ] && snap stuck82b "$1-$q"; sim-use ui --device "$UDID" 2>/dev/null >> /tmp/sp.txt; done
+    grep -oE '(StaticText|Heading|Button) +"[^"]*"' /tmp/sp.txt | awk '!s[$0]++' | cut -c1-240 | sed "s/^/stuck82b $1: /"; }
+  sq control-std control-resonant/stuck UICTContentSizeCategoryL 06 1; sq dawn-std dawnwalker/stuck/yearormore UICTContentSizeCategoryL 06 1
+  sq control-ax5 control-resonant/stuck $AX5 20 8; sq dawn-ax5 dawnwalker/stuck/yearormore $AX5 22 4
+  sq invented-std dawnwalker/stuck/difficulty UICTContentSizeCategoryL 04 1; sq alone-std dawnwalker/stuck/difficulty/alone UICTContentSizeCategoryL 03 1 ;;
 stuck82) # Quinn, #1220 (s-082, Iris's bar): a stuck break's page, Closed, usual then largest text, read from the top to its end. Invented line (difficulty, and alone), Control Resonant 1.5 (two lines lead), Dawnwalker 1.1 and 1.2 over a year. Every line the outline lists is printed once per page, to look for repeats.
   sp() { : > /tmp/sp.txt; launch -qaRoute "comeback/$2" -UIPreferredContentSizeCategoryName "$3"; sleep 20; snap stuck82 "$1-0"; sim-use ui --device "$UDID" 2>/dev/null >> /tmp/sp.txt
     for q in $(seq 1 "$4"); do sim-use swipe --from 200,580 --to 200,240 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap stuck82 "$1-$q"; sim-use ui --device "$UDID" 2>/dev/null >> /tmp/sp.txt; done
