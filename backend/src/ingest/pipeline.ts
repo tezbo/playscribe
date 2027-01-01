@@ -666,9 +666,11 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
     for (const g of repair) (tracked.push(g), repairOnly.add(g.id))
   }
   const games = tracked
-  // bug-309: a derived game read only because it is launching keeps no news and matches no press headline, as in the auto slice: thousands of news files would swell the feed branch.
-  const followed = new Set(store.hourlyFollowedIds(deps.db))
-  const launchOnly = (g: Record<string, any>) => g.auto === 1 && !isPopular(g.igdb_id) && !followed.has(g.id)
+  // bug-309: a derived game read only because it is launching keeps no news and matches no press headline, as in the auto slice: thousands of
+  // news files would swell the feed branch. A game a player added from search or follows, one named in this run, and one that already has news keep theirs.
+  const launching = new Set(launchingGameIds(deps.db))
+  const keepsNews = new Set([...store.hourlyFollowedIds(deps.db), ...store.newsKeepingIds(deps.db), ...(opts.games ?? [])])
+  const launchOnly = (g: Record<string, any>) => g.auto === 1 && launching.has(g.id) && !isPopular(g.igdb_id) && !keepsNews.has(g.id)
   // Press headlines (news only) also match the top-300 games that were onboarded automatically, so a big game whose own
   // publisher we may not read still shows what the press reports (bug-195). A one-word name under 9 letters ("Control",
   // "Journey") would match any headline, so those stay out.
@@ -691,6 +693,8 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
       for (const post of (posts ?? []).sort((a, b) => a.publishedAt.localeCompare(b.publishedAt))) {
         // A backfill re-reads official posts already seen, so new rules apply to old releases; reading
       // is idempotent. Press posts are not re-read (each costs a page at the site's Crawl-delay).
+      // A game being added now gets the news its earlier unasked reads saw and did not store (addNews ignores a url it has).
+      if (opts.named && !opts.until && post.news && s.kind === 'steamNews' && s.trust === 'official' && store.isSeen(deps.db, s.id, post.postId)) tx(deps.db, () => addNewsUnlessPromo(deps, summary, game.id, post))
       if (store.isSeen(deps.db, s.id, post.postId) && !(opts.until && s.trust === 'official')) continue
         if (post.news) {
           tx(deps.db, () => {

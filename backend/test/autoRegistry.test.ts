@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { checkOneGame } from '../src/ingest/checkOne.ts'
 import assert from 'node:assert/strict'
 import { buildAutoRegistry, nameKey, steamAppIdFromUrl } from '../src/ingest/autoRegistry.ts'
 
@@ -280,15 +281,29 @@ test('bug-308, bug-309: an ingest run drops assumed PS5 rows of a loosely dated 
   assert.deepEqual([ps5('named-1'), ps5('silent-2')], ['official', undefined])
 })
 
-test('bug-309: a launching derived game gets its patch on a full poll and no news rows, unless it is on the popular list', async () => {
+test('bug-309: a launching derived game gets its patch on a full poll and no news rows; once a player adds it, its news is kept', async () => {
   const day = (n: number) => new Date(Date.now() + n * 86400e3).toISOString().slice(0, 10)
   const db = openDb(':memory:')
-  seedAutoGames(db, [auto('launching-1', 111, { ps5Release: day(0) })])
-  const fetchFn = fakeFetch({ [`https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=${store.getGameRow(db, 'launching-1')!.steam_app_id}`]: steamNews([
-    { gid: 'a', title: 'Version 1.2', date: new Date(Date.now() - 3600e3).toISOString(), contents: 'Version 1.2 is live.[list][*]Fixed a crash[/list]', tags: ['patchnotes'] },
-    { gid: 'b', title: 'Meet the team behind the music', date: new Date(Date.now() - 7200e3).toISOString(), contents: 'An interview.' },
-  ]) })
-  await runIngest({ db, igdb: null, fetchFn }, {})
+  seedAutoGames(db, [auto('launching-1', 111, { ps5Release: day(0) }), auto('quiet-2', 222, { ps5Release: '2024-01-01' })])
+  const posts = (k: string) => [
+    { gid: `${k}a`, title: 'Version 1.2', date: new Date(Date.now() - 3600e3).toISOString(), contents: 'Version 1.2 is live.[list][*]Fixed a crash[/list]', tags: ['patchnotes'] },
+    { gid: `${k}b`, title: 'Meet the team behind the music', date: new Date(Date.now() - 7200e3).toISOString(), contents: 'An interview.' },
+  ]
+  const url = (id: string) => `https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=${store.getGameRow(db, id)!.steam_app_id}`
+  const deps = { db, igdb: null, fetchFn: fakeFetch({ [url('launching-1')]: steamNews(posts('l')), [url('quiet-2')]: steamNews(posts('q')) }) }
+  const news = (id: string) => (db.prepare('SELECT COUNT(*) n FROM news WHERE game_id = ?').get(id) as { n: number }).n
+  await runIngest(deps, {})
   assert.ok(store.getRelease(db, 'launching-1@1.2'))
-  assert.equal((db.prepare('SELECT COUNT(*) n FROM news WHERE game_id = ?').get('launching-1') as { n: number }).n, 0)
+  assert.equal(news('launching-1'), 0)
+
+  // Added from search: the read the relay asks for (checkOne.ts), for a game in its launch week and for one that is not.
+  for (const [id, igdbId] of [['launching-1', 1], ['quiet-2', 2]] as const) {
+    await checkOneGame(deps, igdbId)
+    assert.ok(store.getRelease(db, `${id}@1.2`), id)
+    assert.equal(news(id), 1, id)
+  }
+  // And later full polls in its launch week go on storing its news.
+  deps.fetchFn = fakeFetch({ [url('launching-1')]: steamNews([{ gid: 'lc', title: 'A look at the art of the harbour', date: new Date().toISOString(), contents: 'Art.' }, ...posts('l')]) })
+  await runIngest(deps, { force: true })
+  assert.equal(news('launching-1'), 2)
 })

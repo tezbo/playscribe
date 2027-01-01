@@ -108,6 +108,9 @@ export const retireAutoGames = (db: DB, keep: Set<string>) => {
 
 /** Games followed by a device that opted in to "Help keep my games up to date". */
 export const HOURLY_FOLLOWED = 'SELECT f.game_id FROM follows f JOIN devices d ON d.id = f.device_id WHERE d.hourly = 1'
+/** Games that already have news, or that a player added from search: news read for them is kept. */
+export const newsKeepingIds = (db: DB) =>
+  (db.prepare('SELECT DISTINCT game_id FROM news UNION SELECT game_id FROM source_checks WHERE game_id IS NOT NULL').all() as { game_id: string }[]).map((r) => r.game_id)
 export const hourlyFollowedIds = (db: DB) => (db.prepare(HOURLY_FOLLOWED).all() as { game_id: string }[]).map((r) => r.game_id)
 
 /** The next auto games to poll: never polled first, then the longest ago. Hand and followed games are polled every run anyway. */
