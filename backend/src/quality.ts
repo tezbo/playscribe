@@ -113,6 +113,20 @@ export const looseDateProblems = (files: { game?: { id: string; ps5Release?: str
 export const issueProblems = (files: { game?: { id: string }; issues?: { text: string }[] }[]): string[] =>
   files.flatMap((f) => (f.issues ?? []).flatMap((i) => (saysFixed(i.text) ? [`${f.game?.id}: known issue "${i.text.slice(0, 80)}" says it is fixed`] : isSignOff(i.text) ? [`${f.game?.id}: known issue "${i.text.slice(0, 80)}" is a sign-off`] : [])))
 
+/** bug-317: a game whose newest PS5 update has read "announced" for more than 14 days, so either its day has passed or its date was missed. Listed for a person to read, never a failure. */
+export const stuckAnnounced = (files: { game?: { id: string }; releases?: { id: string; announcedAt: string; platforms: { platform: string; status: string }[] }[] }[], at = Date.now()): string[] =>
+  files.flatMap((f) => {
+    const newest = (f.releases ?? []).filter((r) => r.platforms.some((p) => p.platform === 'ps5' && (p.status === 'live' || p.status === 'announced'))).sort((a, b) => (a.announcedAt < b.announcedAt ? 1 : -1))[0]
+    const days = newest ? Math.floor((at - Date.parse(newest.announcedAt)) / 86400e3) : 0
+    return newest && days > 14 && !newest.platforms.some((p) => p.platform === 'ps5' && p.status === 'live') ? [`${f.game?.id}: its newest PS5 update (${newest.id}) has been "announced" for ${days} days`] : []
+  })
+
+/** stuckAnnounced over a feed folder. */
+export const stuckAnnouncedIn = (root: string): string[] => {
+  const dir = join(root, 'v1', 'games')
+  return stuckAnnounced(readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8'))))
+}
+
 /** Reads v1/games/*.json under a feed root. */
 export const feedProblems = (root: string, opts: { plusGames?: boolean } = {}): string[] => {
   const dir = join(root, 'v1', 'games')

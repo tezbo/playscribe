@@ -27,7 +27,7 @@ import { runIngest, seedGames } from '../src/ingest/pipeline.ts'
 import { dropAssumedPs5LooseDate } from '../src/store.ts'
 import { goneLines, liveStamp, reshaped } from '../src/shape.ts'
 import { ps5Coverage } from './ps5-coverage.ts'
-import { feedProblems, plusGameProblems } from '../src/quality.ts'
+import { feedProblems, plusGameProblems, stuckAnnouncedIn } from '../src/quality.ts'
 
 type Release = { id: string; platforms: { platform: string }[]; notes?: { title: string; items: { text: string }[] }[]; headline?: string }
 
@@ -134,6 +134,7 @@ const dataQuality = feedProblems(after, { plusGames: false })
 const plusGamesNote = plusGameProblems(after)
 if (plusGamesNote.length) console.log(`Not failing here (the live Feed registers them): ${plusGamesNote.join(' ')}`)
 for (const p of dataQuality.slice(0, 10)) console.log(`  data quality: ${p}`)
+for (const p of stuckAnnouncedIn(after)) console.log(`  still announced (not failing): ${p}`)
 const noFile = covA.rows.filter((r) => r.state === 'no feed file')
 for (const r of noFile) console.log(`  popular game with no feed file: ${r.name} (${r.igdbId})`)
 console.log(`Feed guards: data quality ${dataQuality.length}, popular games with no feed file ${noFile.length}`)

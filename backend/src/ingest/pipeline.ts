@@ -195,6 +195,41 @@ const datedAhead = (text: string, publishedAt?: string): boolean => {
 }
 const DATED_AHEAD = new RegExp(`\\b(?:due(?:\\s+out)?|set\\s+to\\s+(?:launch|release|arrive)|will\\s+(?:be\\s+released|launch|arrive|release)|arrives?|releases?|launch(?:es|ing)?)\\s+(?:on\\s+)?(?:the\\s+)?(?:\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?${MONTHS}|${MONTHS}\\s+\\d{1,2})`, 'i')
 
+/**
+ * bug-317: the day a press article says an update will reach PS5 ("due out on 10th December", "will get this major update on 14th October,
+ * 2026", "the PS5 update landing on 9th May 2024"), as an ISO time; null when it gives none, or only a past or far one. Without it the row
+ * read "announced" for ever: two Gran Turismo 7 updates stood that way long after their day. 20:00 UTC, so a row never goes live before the
+ * update has had its whole day to arrive.
+ */
+export const pressStatedDate = (text: string, publishedAt: string): string | null => {
+  const from = new Date(publishedAt)
+  const dayStart = Date.UTC(from.getUTCFullYear(), from.getUTCMonth(), from.getUTCDate())
+  for (const m of text.matchAll(STATED_DAY)) {
+    const mon = MONTH_KEYS.indexOf((m[2] ?? m[3]!).slice(0, 3).toLowerCase())
+    const day = Number(m[1] ?? m[4])
+    const years = m[5] ? [Number(m[5])] : [from.getUTCFullYear(), from.getUTCFullYear() + 1]
+    for (const y of years) {
+      const at = Date.UTC(y, mon, day)
+      if (new Date(at).getUTCDate() === day && at >= dayStart && at - dayStart <= 92 * 86400e3) return new Date(at + 20 * 3600e3).toISOString()
+    }
+  }
+  return null
+}
+const MONTH_KEYS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
+const STATED_DAY = new RegExp(`\\b(?:due|arriv(?:es|ing)|releas(?:es|ing)|launch(?:es|ing)|land(?:s|ing)|coming|set\\s+to|slated|will\\s+(?:be|get|launch|arrive|release|land|receive))\\b[^.!?\\n]{0,60}?\\bon\\s+(?:the\\s+)?(?:(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?(${MONTHS})|(${MONTHS})\\s+(\\d{1,2})(?:st|nd|rd|th)?)(?:,?\\s+(20\\d\\d))?\\b`, 'gi')
+
+/**
+ * Press articles read before the rule above kept no date. Each date here is the article's own, read on 2 Jan 2027: the row takes it while it is still
+ * announced with no date. Final Fantasy XVI 1.33: "has landed … is now available for download", on the article's day.
+ */
+const PRESS_DATES: Record<string, string> = {
+  'gt7@major-2026-10-05': '2026-10-14T20:00:00.000Z',
+  'gt7@major-2026-12-05': '2026-12-10T20:00:00.000Z',
+  'honkai-star-rail@major-2026-12-14': '2026-12-23T20:00:00.000Z',
+  'ff16@patch-2024-05-02': '2024-05-09T20:00:00.000Z',
+  'ff16@1.33': '2024-06-06T20:00:00.000Z',
+}
+
 /** Registry games are always tracked (hourly). Any other game joins the hourly tier while a device that opted in to "Help keep
  *  my games up to date" (devices.hourly, the relay's flag) follows it; a push-only device's follows address alerts, nothing more.
  *  A derived game in its launch window (hot.ts) is tracked too, so its day-one patch does not wait for the auto slice. */
@@ -399,8 +434,10 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
       sizeBytes: size ? store.field(size, 'reported', s.id) : null,
       liveAt: status === 'live' ? store.field(post.publishedAt, 'reported', s.id) : null,
     })
+    const due = status === 'announced' ? pressStatedDate(`${post.title}. ${post.body.slice(0, 700)}`, post.publishedAt) : null
     // A re-read that now says announced (a preview once taken as live) also clears the time the live reading gave, or promoteStated would make it live again.
-    if (status === 'announced') db.prepare("UPDATE platform_releases SET live_at = 'null' WHERE release_id = ? AND platform = 'ps5' AND verification = 'reported'").run(releaseId)
+    // The article's own date for it goes in its place, and promoteStated takes the row live once that day is over (bug-317).
+    if (status === 'announced') db.prepare("UPDATE platform_releases SET live_at = ? WHERE release_id = ? AND platform = 'ps5' AND verification = 'reported'").run(JSON.stringify(due ? store.field(due, 'reported', s.id) : null), releaseId)
     return releaseId
   }
 
@@ -781,6 +818,7 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
   for (const r of pruned) deps.log?.(`news hidden (promo, pruned) ${r.gameId}: ${r.title}`)
   deps.log?.(`ingest: news hidden (promo) ${summary.newsHidden ?? 0} new, ${pruned.length} pruned`)
   store.applyKnownBuilds(deps.db, Object.fromEntries(Object.entries(registry.games).filter(([, g]) => g.ps5Builds).map(([id, g]) => [id, g.ps5Builds!])))
+  store.setPressDates(deps.db, PRESS_DATES)
   const promoted = store.promoteAnnounced(deps.db, new Date(), !!opts.until) + store.promoteStated(deps.db, new Date(), !!opts.until)
   lap('promote')
   const settled = store.settleOldAnnouncements(deps.db)
