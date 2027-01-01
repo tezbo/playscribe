@@ -168,6 +168,10 @@ final class StatusBarTone {
     /// Open portrait keeps a solid navigation bar under the clock.
     static func hasSolidBar(pose: Pose, landscape: Bool) -> Bool { pose == .flat && !landscape }
 
+    /// Closed upright has no title bar and its clock sits over the rail's column, so pages run to the top edge (Iris, bug-311). The system
+    /// fills the bar once a page is scrolled, and there that fill was a strip across the covers 13 to 24 pt down, art above and below it.
+    static func runsToTopEdge(pose: Pose, landscape: Bool) -> Bool { pose == .closed && !landscape }
+
     /// The tail under the pocket's shade: smoothstep from full to clear, so neither end shows an edge.
     nonisolated static let pocketFadeHeight: CGFloat = 64
     nonisolated static let pocketFade: [Gradient.Stop] = easeOut(from: 1, startingAt: 0)
