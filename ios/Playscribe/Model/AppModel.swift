@@ -980,7 +980,7 @@ final class AppModel {
     }
 
     func release(_ gameID: String, _ releaseID: String) -> Release? {
-        releases(gameID).first { $0.id == releaseID }
+        releases(gameID).first { $0.id == releaseID } ?? pcPatches(gameID).first { $0.id == releaseID }
     }
 
     func ps5Releases(_ gameID: String) -> [Release] {
@@ -999,7 +999,7 @@ final class AppModel {
     func timelineSplit(_ gameID: String, skipping: String? = nil) -> (ps5: [Release], pc: [Release]) {
         let all = ps5Releases(gameID).filter { $0.id != skipping }
         let ps5 = all.filter { $0.staleLikely() == nil }
-        let pc = (pcOnlyReleases(gameID) + all.filter { $0.staleLikely() != nil }).sorted { Self.newer($0, $1, by: \.ps5Date) }
+        let pc = (pcOnlyReleases(gameID) + all.filter { $0.staleLikely() != nil }).sorted { Self.newer($0, $1, by: \.listDate) }
         return (ps5, pc)
     }
 
@@ -1014,19 +1014,33 @@ final class AppModel {
 
     /// bug-318 (Jun: Hogwarts Legacy's tile spoke of January 2025 when its newest PC patch is December 2026): the one update behind a
     /// "Seen on PC only" tile, for its words and its VoiceOver label alike. `newestPCStory` decides whether the tile says so; this names
-    /// the newest such update, including a PC patch with no PS5 row at all, which `releases()` leaves out of the game's list.
+    /// the newest such update, the one the game page's list puts first under it.
     func tilePCStory(_ gameID: String) -> (lead: String, day: Date)? {
         guard let listed = newestPCStory(gameID) else { return nil }
-        let unlisted = (data.simulated.filter { $0.gameID == gameID } + (mergedByGame[gameID] ?? []))
-            .filter { r in r.ps5 == nil && r.launch != true && (r.arrivesAt ?? .distantPast) <= clock
-                && r.platforms.contains { $0.platform == .pc && $0.status == .live } }
-            .map(\.latestDate).max()
-        guard let unlisted, unlisted > listed.day else { return listed }
+        guard let unlisted = pcPatches(gameID).first?.latestDate, unlisted > listed.day else { return listed }
         return (lead: "PC update", day: unlisted)
     }
 
+    /// bug-320: patches live on PC that the feed gives no PS5 row at all, newest first. `releases()` leaves them out, because they are not
+    /// PS5 updates and never count as new, alert or date a tile's PS5 line. The game page lists them under "PC updates" only.
+    func pcPatches(_ gameID: String) -> [Release] {
+        (data.simulated.filter { $0.gameID == gameID } + (mergedByGame[gameID] ?? []))
+            .filter { r in r.isPCPatch && (r.arrivesAt ?? .distantPast) <= clock && !qaLaunchOnly }
+            .sorted { Self.newer($0, $1, by: \.latestDate) }
+    }
+
+    /// Every update that is not a PS5 one: those `releases()` holds (not planned for PS5) and the PC patches with no PS5 row (bug-320).
     func pcOnlyReleases(_ gameID: String) -> [Release] {
-        releases(gameID).filter { !$0.isPS5Listed }
+        if qaNoReleases { return releases(gameID).filter { !$0.isPS5Listed } }
+        return (releases(gameID).filter { !$0.isPS5Listed } + pcPatches(gameID)).sorted { Self.newer($0, $1, by: \.latestDate) }
+    }
+
+    /// The update a game's page opens on: the first row of its list (bug-340: Elden Ring opened on Patch 1.17, seen on PC only, beside a
+    /// list that starts at 1.14). With no PS5 update to lead, the newest under "PC updates" where one of them was once thought likely on
+    /// PS5; nil for a game with PC patches alone, whose page leads with the game itself and the list.
+    func leadRelease(_ gameID: String) -> Release? {
+        let split = timelineSplit(gameID)
+        return split.ps5.first ?? (ps5Releases(gameID).isEmpty ? nil : split.pc.first)
     }
 
     func isUnread(_ r: Release) -> Bool {
@@ -1435,7 +1449,7 @@ final class AppModel {
             n.selected = (n.selected ?? [:]).merging([gameID: releaseID]) { $1 }
             n.expanded["rel:\(releaseID)"] = true
             n.anchors[Self.bookKey(gameID, .updates)] = "rel-\(releaseID)"
-        } else if !sameGame, let first = ps5Releases(gameID).first {
+        } else if !sameGame, let first = leadRelease(gameID) {
             // R-1 (Terry, 14 Nov: Cyberpunk opened on Patch 2.31, an earlier pick, not Update 2.5): a game opened afresh shows
             // its newest update; a pick only lasts for the visit.
             n.selected?[gameID] = nil
@@ -1482,7 +1496,7 @@ final class AppModel {
         if isMissingSelection(gameID) { return nil }
         if let id = nav.selected?[gameID], let r = release(gameID, id) { return r }
         // With no PS5 release the Page leads with the game's release and basics, not a PC patch.
-        return ps5Releases(gameID).first
+        return leadRelease(gameID)
     }
 
     /// D-4: picking a release in the Contents changes the Page in place; no navigation.

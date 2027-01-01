@@ -65,7 +65,8 @@ enum HonestMiss {
     static func pcOnlyLine(_ releases: [Release], spoken: Bool = false) -> String? {
         func day(_ d: Date) -> String { spoken ? d.spokenDay : d.shortDay }
         guard let newest = releases.first, !newest.isPS5Listed else { return nil }
-        let ps5 = releases.filter(\.isPS5Listed).sorted { AppModel.newer($0, $1, by: \.ps5Date) }
+        // An update only assumed on PS5, 30 days on, is not "Latest on PS5" (bug-340).
+        let ps5 = releases.filter { $0.isPS5Listed && $0.staleLikely() == nil }.sorted { AppModel.newer($0, $1, by: \.ps5Date) }
         guard let latest = ps5.first else { return "Updates so far are PC only. None found on PS5 yet." }
         let name = latest.displayName.trimmingCharacters(in: .whitespacesAndNewlines)
         let on = name.isEmpty ? "Latest on PS5: \(day(latest.ps5Date))." : "Latest on PS5: \(name), \(day(latest.ps5Date))."
