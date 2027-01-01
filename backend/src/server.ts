@@ -10,6 +10,7 @@ import { classify, nameRelease } from './ingest/classify.ts'
 import type { Apns } from './push/apns.ts'
 import { pushPs5Release } from './push/notify.ts'
 import * as store from './store.ts'
+import { exactPs5Day } from './ps5Day.ts'
 import { rollupSince } from './rollup.ts'
 import { parseQuietHours } from './push/quiet.ts'
 import type { FetchFn } from './http.ts'
@@ -226,7 +227,7 @@ export const createApp = (deps: AppDeps) => {
     if (!game) return bad(c, 'unknown game', 404)
     const naming = nameRelease(b.title, b.announcedAt)
     const notes = extractNotes(b.body ?? '')
-    const k = classify({ title: b.title, notes, announcedAt: b.announcedAt, previousAnnouncedAt: store.previousAnnouncedAt(db, game.id, b.announcedAt), platformReleaseDate: game.ps5_release })
+    const k = classify({ title: b.title, notes, announcedAt: b.announcedAt, previousAnnouncedAt: store.previousAnnouncedAt(db, game.id, b.announcedAt), platformReleaseDate: exactPs5Day(game) })
     const r = store.upsertRelease(db, { gameId: game.id, versionKey: naming.versionKey, displayName: naming.displayName, kind: k.kind, kindBasis: k.kindBasis, announcedAt: b.announcedAt, notes, sourceId: b.sourceId })
     for (const p of (b.platforms ?? []).filter((p) => PLATFORMS.includes(p)))
       store.upsertPlatform(db, r.id, p, { status: 'live', verification: 'pending', liveAt: store.field(b.announcedAt, 'pending', b.sourceId) })
