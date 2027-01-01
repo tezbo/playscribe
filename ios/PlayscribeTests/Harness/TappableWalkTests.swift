@@ -27,7 +27,7 @@ struct TappableWalkTests {
         }
     }
 
-    @Test(.timeLimit(.minutes(6)), arguments: Screen.allCases, ["std", "ax3", "ax5"])
+    @Test(.timeLimit(.minutes(15)), arguments: Screen.allCases, ["std", "ax3", "ax5"])
     func noTwoTappableFramesCross(_ screen: Screen, _ size: String) async throws {
         let type = try #require(HarnessStillsTests.sizes.first { $0.0 == size }?.1)
         for pose in HarnessPose.catalog {
@@ -55,7 +55,7 @@ struct TappableWalkTests {
             // A screen that reports nothing has not been tested, so it must not pass.
             let count = reads.map(\.count).reduce(0, +)
             HarnessRules.require(count >= 2, "SETUP \(place): only \(count) tappable frames found")
-            print("harness error: [info] t-081 \(place): \(reads.map(\.count)) frames read")
+            print("harness error: [info] t-081 \(place): \(reads.map(\.count)) frames read\(reads.count > Self.cap ? ", NOT TO THE END" : "")")
 
             let problems = reads.enumerated().flatMap { n, frames in Self.crossings(frames, pose: pose).map { "screenful \(n + 1): \($0)" } }
             guard !problems.isEmpty else { continue }
@@ -64,27 +64,30 @@ struct TappableWalkTests {
         }
     }
 
-    /// The frames at rest, then after each scroll of the page's vertical scroll views, up to eight screenfuls. After a scroll, a frame that
-    /// has not moved is pinned: the page is meant to run under it, so it is left out of that read.
+    /// The frames at rest, then after each scroll of the page's vertical scroll views, up to `cap` scrolls. Each scrolled read is taken twice,
+    /// 12 pt apart: a frame that has not moved is pinned (a bar, or a section header that has just stuck), the page is meant to run under
+    /// it, so it is left out.
+    static let cap = 40
     static func readToTheEnd(_ r: Rendered) async -> [[CGRect]] {
         let origin = r.pose.safeArea
         func now() -> [CGRect] { (r.box?.frames ?? []).map { $0.offsetBy(dx: -origin.left, dy: -origin.top) } }
-        var last = now()
-        var reads = [last]
-        for _ in 0..<8 {
-            var moved = false
+        func settle() async { for _ in 0..<2 { r.window.layoutIfNeeded(); try? await Task.sleep(for: .milliseconds(100)) } }
+        var reads = [now()]
+        for _ in 0..<cap {
+            var moved: [UIScrollView] = []
             for s in scrollViews(in: r.controller.view) {
                 let end = s.contentSize.height + s.adjustedContentInset.bottom - s.bounds.height
-                let next = min(s.contentOffset.y + s.bounds.height * 0.6, end)
+                let next = min(s.contentOffset.y + s.bounds.height * 0.8, end)
                 guard next > s.contentOffset.y + 1 else { continue }
                 s.setContentOffset(CGPoint(x: s.contentOffset.x, y: next), animated: false)
-                moved = true
+                moved.append(s)
             }
-            guard moved else { break }
-            for _ in 0..<3 { r.window.layoutIfNeeded(); try? await Task.sleep(for: .milliseconds(120)) }
-            let frames = now()
-            reads.append(frames.filter { f in !last.contains { abs($0.minX - f.minX) < 1 && abs($0.minY - f.minY) < 1 && abs($0.width - f.width) < 1 } })
-            last = frames
+            guard !moved.isEmpty else { break }
+            await settle()
+            let before = now()
+            for s in moved { s.setContentOffset(CGPoint(x: s.contentOffset.x, y: s.contentOffset.y - 12), animated: false) }
+            await settle()
+            reads.append(now().filter { f in !before.contains { abs($0.minX - f.minX) < 1 && abs($0.minY - f.minY) < 1 && abs($0.width - f.width) < 1 } })
         }
         return reads
     }
