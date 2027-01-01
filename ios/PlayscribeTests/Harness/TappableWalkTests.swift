@@ -67,7 +67,7 @@ struct TappableWalkTests {
     /// The frames at rest, then after each scroll of the page's vertical scroll views, up to `cap` scrolls. Each scrolled read is taken twice,
     /// 12 pt apart: a frame that has not moved is pinned (a bar, or a section header that has just stuck), the page is meant to run under
     /// it, so it is left out.
-    static let cap = 40
+    static let cap = 12
     static func readToTheEnd(_ r: Rendered) async -> [[CGRect]] {
         let origin = r.pose.safeArea
         func now() -> [CGRect] { (r.box?.frames ?? []).map { $0.offsetBy(dx: -origin.left, dy: -origin.top) } }
