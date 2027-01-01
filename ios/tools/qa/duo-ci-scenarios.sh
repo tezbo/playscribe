@@ -2281,6 +2281,20 @@ breaklines) # Quinn, bug-295 and bug-296: the lines under the name on a break pa
   launch -qaRoute add-via-search/1905 -UIPreferredContentSizeCategoryName $L; sleep 25; snap breaklines fortnite-added
   sim-use tap --label "Companion" --device "$UDID" >/dev/null 2>&1; sleep 4; snap breaklines fortnite-companion; echo "breaklines fortnite-companion: $(sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'time to beat|at a glance|Modes' | cut -c1-160 | tr '\n' ';')" # bug-300: no Time to beat row, no gap
   one fortnite-bug igdb-1905/bug $L 1; one fortnite-stuck igdb-1905/stuck $L 0; one fortnite-bug-ax5 igdb-1905/bug $AX5 1 ;;
+tags82) # Quinn, #1205 (bug-293, bug-294): light then dark, usual size. The Library as a list with Owned, Watching and Wishlist rows (quick/wishlist), then the rail's own status list in Closed landscape and, last, Tabletop, scrolled to "Remove from library". Contrast is measured from these stills.
+  L=UICTContentSizeCategoryL
+  tl() { sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Owned|Wishlist|Watching|Remove from|rail.status' | cut -c1-170 | head -12 | sed "s/^/tags82 $1: /"; }
+  for a in light dark; do
+    launch -qaRoute quick/wishlist -libraryLayout list -qaAppearance $a -UIPreferredContentSizeCategoryName $L; sleep 6; snap tags82 "$a-list-0"; tl "$a list"
+    sim-use swipe --from 233,560 --to 233,300 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 3; snap tags82 "$a-list-1"; tl "$a list-1"
+    launch -qaRoute gamepage/dawnwalker -qaAppearance $a -qaOrientation landscape -UIPreferredContentSizeCategoryName $L; sleep 6
+    sim-use tap "#rail.status" --wait-timeout 8 --device "$UDID" >/dev/null 2>&1; sleep 3; snap tags82 "$a-rail-0"; tl "$a rail"
+    for q in 1 2 3; do r=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button +"(Owned|Wishlist|Watching|Playing now|Taking a break|Finished|Not set)' | tail -1 | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}'); read -r x y <<<"$r"; [ -n "${y:-}" ] || break
+      sim-use swipe --from "$x,330" --to "$x,150" --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; done; snap tags82 "$a-rail-1"; tl "$a rail end"; done
+  for a in light dark; do
+    launch -qaRoute gamepage/dawnwalker -qaAppearance $a -UIPreferredContentSizeCategoryName $L; fold 90 portrait || { echo "tags82 $a tabletop: FOLD FAILED"; continue; }; sleep 12
+    sim-use tap "#rail.status" --wait-timeout 8 --device "$UDID" >/dev/null 2>&1; sleep 3; snap tags82 "$a-tt-rail-0"; tl "$a tt"
+    r=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button +"(Owned|Wishlist|Watching)' | tail -1 | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d", $1+$3/2}'); [ -n "$r" ] && for q in 1 2; do sim-use swipe --from "$r,880" --to "$r,600" --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; done; snap tags82 "$a-tt-rail-1"; tl "$a tt end"; done ;;
 wttrest-4|wttrest-5|wttrest-10) # Quinn (Nadia, Fri 1 Jan): What to Test checks at the usual size on the freeze commit, by real taps, Closed. 4: +, Type it, "god of war". 5: the Upcoming half of the switch, then the list in steps. 10: run right after deldata-done (check 9), which leaves the app at first run: Take the tour, 7 Days to Die, Add 1 game, tip, alerts card, prompt. Check 6 is swipeback-std-open.
   wl() { sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1; }
   wxy() { echo "$1" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}'; }
