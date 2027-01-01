@@ -77,16 +77,24 @@ struct LibrarySortsTests {
         }
         #expect(line("2027-02-01", .day) == "Expected 1 Feb 2027")
         #expect(line("2026-12-25", .day) == "Released 25 Dec 2026")
-        #expect(line("2026-12-31", .year) == "Released 2026")
+        #expect(line("2026-12-31", .year) == "Was expected 2026")
+        let split = AppModel.leadAndDate("Was expected Q4\u{00A0}2026"), added = AppModel.leadAndDate("Added 3\u{00A0}Nov\u{00A0}2026")
+        #expect(split.lead == "Was expected" && split.date == "Q4\u{00A0}2026", "never \"Was\" and the rest (Iris)")
+        #expect(added.lead == "Added" && added.date == "3\u{00A0}Nov\u{00A0}2026")
         #expect(line("2027-03-31", .quarter) == "Expected Q1 2027")
         func game(_ d: String, _ p: DatePrecision) -> CatalogGame {
             CatalogGame(id: "t", name: "T", platforms: [.ps5], releaseDate: d, releasePrecision: p, coverage: .none)
         }
         let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "vague-\(UUID().uuidString).json"))
         func caption(_ g: CatalogGame) -> String { m.tileCaption(AppModel.LibraryRow(game: g, status: .owned, addedAt: now, unread: 0, latest: nil)).plain }
-        #expect(caption(game("2020-12-31", .year)) == "Released 2020")
+        #expect(caption(game("2020-12-31", .year)) == "Was expected 2020")
         #expect(caption(game("2099-03-31", .quarter)) == "Expected Q1 2099")
-        #expect(DeckCard(game: game("2020-12-31", .year), release: nil, unread: false, date: "2020-12-31".isoDay).noReleaseWhen == "Released 2020")
+        #expect(DeckCard(game: game("2020-12-31", .year), release: nil, unread: false, date: "2020-12-31".isoDay).noReleaseWhen == "Was expected 2020")
+        var proved = game("2020-12-31", .year)
+        proved.seenOnPS5 = true
+        #expect(caption(proved) == "Released 2020", "bug-308: a live PS5 update proves it")
+        let row = AppModel.LibraryRow(game: game("2020-12-31", .year), status: .owned, addedAt: now, unread: 0, latest: nil)
+        #expect(m.tileAccessibilityLabel(row) == "T, was expected 2020, owned")
     }
 
     @Test("At accessibility sizes the tile shows the sort date alone, day and month together, and always keeps its year (Iris, Quinn, #793)")

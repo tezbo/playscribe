@@ -75,13 +75,26 @@ struct RoleTokenTests {
     }
 
     /// bug-292: a tag's words ("Announced") on the tag's own tint, on the page and on a card, in both appearances.
-    @Test func tagWordsAreReadableOnTheirOwnTint() {
-        for ground in [PlayscribeRole.bgSpec, PlayscribeRole.cardSpec] {
-            for words in [light(PlayscribeRole.tagTextSpec), dark(PlayscribeRole.tagTextSpec)].enumerated() {
-                let page = words.offset == 0 ? light(ground) : dark(ground)
-                #expect(Contrast.ratio(words.element, over(words.element.withAlphaComponent(0.16), page)) >= 4.5, "\(ground.name) \(words.offset == 0 ? "light" : "dark")")
+    /// bug-293: also the Library list's three status tags, and "Simulated".
+    @MainActor @Test func tagWordsAreReadableOnTheirOwnTint() {
+        let roles = OwnershipStatus.allCases.map { $0.tagRole } + [PlayscribeRole.tagTextSpec, PlayscribeRole.tagSimulatedSpec, PlayscribeRole.textSecondarySpec]
+        for role in roles {
+            for ground in [PlayscribeRole.bgSpec, PlayscribeRole.cardSpec] {
+                for (words, page) in [(light(role), light(ground)), (dark(role), dark(ground))] {
+                    #expect(Contrast.ratio(words, over(words.withAlphaComponent(0.16), page)) >= 4.5, "\(role.name) on \(ground.name)")
+                }
             }
         }
+    }
+
+    /// bug-294 (Iris): the red row in the rail's list is readable in light and is still the system red in dark.
+    @Test func theRailListsRedIsReadableInLight() {
+        let red = UIColor(PlayscribeRole.destructive)
+        let lightTraits = UITraitCollection(userInterfaceStyle: .light), darkTraits = UITraitCollection(userInterfaceStyle: .dark)
+        for ground in [PlayscribeRole.bgSpec, PlayscribeRole.cardSpec] {
+            #expect(Contrast.ratio(red.resolvedColor(with: lightTraits), light(ground)) >= 4.5, "\(ground.name)")
+        }
+        #expect(Contrast.ratio(red.resolvedColor(with: darkTraits), UIColor.systemRed.resolvedColor(with: darkTraits)) == 1)
     }
 
     /// The day-one line on the update page ("Install this before you first play.") drew the raw ember on cream, 1.66:1 in light.

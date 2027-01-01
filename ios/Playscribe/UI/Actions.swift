@@ -210,7 +210,7 @@ struct RailMenuList: View {
                                     Spacer(minLength: 8)
                                     if item.checked { Image(systemName: "checkmark").accessibilityHidden(true) }
                                 }
-                                .foregroundStyle(item.destructive ? Color.red : PlayscribeRole.textPrimary)
+                                .foregroundStyle(item.destructive ? PlayscribeRole.destructive : PlayscribeRole.textPrimary)
                                 .padding(.horizontal, 16).padding(.vertical, 6).frame(minHeight: 44).contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)

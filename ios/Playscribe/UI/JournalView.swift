@@ -141,17 +141,17 @@ struct ReleaseTag: View {
         // (9d8c3e2, Witcher). Each tag stays one unbroken word group.
         FlowLayout(spacing: 6) {
             // Every PS4 patch says so, whatever its state; the patch name stays the title (R-2).
-            if let l = release.ps4Label { Tag(text: l, tint: PlayscribeRole.textSecondary) }
+            if let l = release.ps4Label { Tag(text: l, role: PlayscribeRole.textSecondarySpec) }
             state
         }
     }
 
     @ViewBuilder private var state: some View {
         switch release.ps5State {
-        case .onPS5: if release.simulated == true { Tag(text: "Simulated", tint: .simulated) }
-        case .announced: Tag(text: "Announced", tint: PlayscribeRole.tagText)
+        case .onPS5: if release.simulated == true { Tag(text: "Simulated", role: PlayscribeRole.tagSimulatedSpec) }
+        case .announced: Tag(text: "Announced", role: PlayscribeRole.tagTextSpec)
         case .reported: EmptyView()   // a PS4 patch's PS5 line says "PS4 update, plays on PS5" (the PS4 tag stays with the title)
-        case .notPlanned: Tag(text: "Not planned for PS5", tint: PlayscribeRole.textSecondary)
+        case .notPlanned: Tag(text: "Not planned for PS5", role: PlayscribeRole.textSecondarySpec)
         case .pending: EmptyView()
         }
     }
