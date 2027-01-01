@@ -10,7 +10,7 @@ struct AddBreakSummaryTests {
 
     @Test func aBreakWithAReasonAndAYearOrMoreReadsWhole() {
         let p = PlayStatus.unset.toggling(.onBreak, now: now).choosing(.stuck).choosing(.yearOrMore, now: now)
-        #expect(p.answeredSummary(now: now) == "Taking a break, after getting stuck, a year or more")
+        #expect(p.answeredSummary(now: now) == "Taking a break, after getting stuck, a year or more ago")
     }
 
     @Test func aBreakWithNoReasonSkipsIt() {
