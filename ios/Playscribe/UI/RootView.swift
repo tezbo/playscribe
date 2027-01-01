@@ -442,9 +442,10 @@ extension View {
     /// `barless` (s-081): the page under a Shelf page. Its scrolled bar's fill stayed put as a bright strip while the page shrank.
     func tabletopChrome(_ duo: DuoContext, barless: Bool = false) -> some View {
         let solid = StatusBarTone.hasSolidBar(pose: duo.pose, landscape: duo.isLandscape)
+        let edgeless = StatusBarTone.runsToTopEdge(pose: duo.pose, landscape: duo.isLandscape)
         return toolbarVisibility(duo.pose == .tabletop ? .hidden : .automatic, for: .navigationBar, .tabBar)
             .toolbarBackground(PlayscribeRole.bg, for: .navigationBar, .tabBar)
-            .toolbarBackgroundVisibility(solid ? .visible : barless ? .hidden : .automatic, for: .navigationBar)
+            .toolbarBackgroundVisibility(solid ? .visible : edgeless || barless ? .hidden : .automatic, for: .navigationBar)
             .toolbarBackgroundVisibility(solid ? .visible : .automatic, for: .tabBar)
             .safeAreaInset(edge: .top, spacing: 0) {
                 LinearGradient(colors: [PlayscribeRole.bg, PlayscribeRole.bg.opacity(0)], startPoint: .top, endPoint: .bottom)
