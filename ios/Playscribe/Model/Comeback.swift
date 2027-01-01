@@ -102,29 +102,88 @@ nonisolated struct ComebackSummary: Hashable {
     /// read this game's notes (bug-169), which `AppModel` sets.
     var noNotesUpdates = 0
     var notesUnreadable = false
+    /// s-082 (Nadia, Iris): the studio's own lines that mention difficulty or a story mode, by update, new things first, then balance, then
+    /// the rest. They lead "What these updates bring" for a stuck break, word for word: the page never says anything got easier.
+    var difficultyLines: [String: [String]] = [:]
 
     /// bug-173: what each update in range brings, newest first: up to three updates, each with its PS5 headline and up to three
     /// key changes that are not the headline again. An update with neither is skipped (the groups below still count it).
     /// For a bug break (bug-313, Nadia and Iris) the page already leads with the first five fixes. So each update's list is its own other
     /// fixes, crash, freeze and save first, then the feed's key changes that are not balance changes; no line repeats one above it.
+    /// For a stuck break (s-082, Iris) up to two of an update's three lines are its `difficultyLines`, and no line repeats one above it. If
+    /// none of the three updates has such a line and an older one does, the newest of those takes the third place.
     func brings(lead: ComebackLead) -> [ComebackBrings] {
-        var above = lead == .fixes ? Set(Self.urgentFirst(fixLines).prefix(Self.shown).map { Self.lineKey($0.text) }) : []
+        // The first group's lines sit above this section.
+        var above: Set<String> = switch lead {
+        case .fixes: Set(Self.urgentFirst(fixLines).prefix(Self.shown).map { Self.lineKey($0.text) })
+        case .balance: Set(balanceLines.prefix(Self.shown).map { Self.lineKey($0.text) })
+        case .new: []
+        }
         var out: [ComebackBrings] = []
-        for r in updates where out.count < 3 {
-            var head = r.ps5Headline.flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 }
-            // The feed's count line ("20 new things, 15 balance changes and 129 other changes") counts items the app files as PC-only, so
-            // it would not add up with the rest of this page. Say the page's own counts instead (Jun's Leah, c689dd1a).
-            if let h = head, Self.isCountLine(h) { head = Self.countHeadline(r) }
-            let headKey = head.map(FeedLine.key)
-            var all = r.ps5KeyChanges.filter { FeedLine.key($0) != headKey }
-            if lead == .fixes { all = bugBreakLines(r, keyChanges: all, above: above).filter { FeedLine.key($0) != headKey } }
-            let changes = Array(all.prefix(3))
-            guard head != nil || !changes.isEmpty else { continue }
-            if lead == .fixes { above.formUnion(changes.map(Self.lineKey)) }
-            out.append(ComebackBrings(releaseID: r.id, title: r.displayName, headline: head, changes: changes, caption: Self.caption(r, now: now),
-                                      note: PS5StatusLines.unconfirmedNote(r, now: now)))
+        var led = false
+        for r in updates {
+            if out.count == 3, lead != .balance || led { break }
+            guard out.count < 3 || difficultyLines[r.id] != nil, let b = bring(r, lead: lead, above: above), out.count < 3 || b.led else { continue }
+            if out.count == 3 { out.removeLast() }
+            out.append(b.item)
+            if lead != .new { above.formUnion(b.item.changes.map(Self.lineKey)) }
+            led = led || b.led
         }
         return out
+    }
+
+    /// One update's entry, and whether one of its difficulty lines leads it; nil when it has neither a headline nor a line.
+    private func bring(_ r: Release, lead: ComebackLead, above: Set<String>) -> (item: ComebackBrings, led: Bool)? {
+        var head = r.ps5Headline.flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 }
+        // The feed's count line ("20 new things, 15 balance changes and 129 other changes") counts items the app files as PC-only, so
+        // it would not add up with the rest of this page. Say the page's own counts instead (Jun's Leah, c689dd1a).
+        if let h = head, Self.isCountLine(h) { head = Self.countHeadline(r) }
+        let headKey = head.map(FeedLine.key)
+        var all = r.ps5KeyChanges.filter { FeedLine.key($0) != headKey }
+        var led = false
+        switch lead {
+        case .new: break
+        case .fixes: all = bugBreakLines(r, keyChanges: all, above: above).filter { FeedLine.key($0) != headKey }
+        case .balance:
+            let hard = difficultyLines[r.id] ?? []
+            let leading = Array(hard.filter { FeedLine.key($0) != headKey && !above.contains(Self.lineKey($0)) }.prefix(2))
+            let taken = above.union(leading.map(Self.lineKey))
+            all = all.filter { !taken.contains(Self.lineKey($0)) }
+            // A bundled key change can say the same in other words ("New Story mode with extra combat assist", Dawnwalker 1.1): with the
+            // studio's own line on the page, one about difficulty that is not in the notes is left out.
+            if !hard.isEmpty {
+                let noted = Set(r.notes.flatMap(\.items).map { Self.lineKey($0.text) })
+                all = all.filter { noted.contains(Self.lineKey($0)) || !Self.mentionsDifficulty($0) }
+            }
+            all = leading + all
+            led = !leading.isEmpty
+        }
+        let changes = Array(all.prefix(3))
+        guard head != nil || !changes.isEmpty else { return nil }
+        return (ComebackBrings(releaseID: r.id, title: r.displayName, headline: head, changes: changes, caption: Self.caption(r, now: now),
+                               note: PS5StatusLines.unconfirmedNote(r, now: now)), led)
+    }
+
+    private static let difficulty = try! NSRegularExpression(pattern: #"(?i)\bdifficult(y|ies)\b|\bstory mode\b"#)
+    private static func mentionsDifficulty(_ t: String) -> Bool { difficulty.firstMatch(in: t, range: NSRange(t.startIndex..., in: t)) != nil }
+    private static let fix = try! NSRegularExpression(pattern: #"(?i)^\W*(hot)?(fix(ed|es)?|resolved|corrected)\b"#)
+    /// The word alone isn't enough: of the 103 lines it found on 69 games' pages (feed of 31 December), 42 were about something else. A line
+    /// leads when it also says a choice or a change, and isn't a question, a reward, something on a screen or a song's number.
+    private static let says = try! NSRegularExpression(pattern: #"(?i)\b(add(s|ed|itional)?|new|introduc\w+|choose|pick|select\w*|options?|settings?|presets?|custom\w*|available|levels?|default|easier|harder|tougher|reduc\w+|decreas\w+|lower\w*|increas\w+|adjust\w*|rebalanc\w+|balanc\w+|optimi[sz]ed|improve\w*|scal\w+|smoother|tweak\w*|chang\w+|removed|halved|no longer|is for you|pass)\b"#)
+    private static let saysOther = try! NSRegularExpression(pattern: #"(?i)\?$|\b(rewards?|claim\w*|drops?|exp|loot|relic|infamy|difficulty (markers?|skulls?|card|change notifications?)|multipliers?|ratings?|charts?|shortcut|as completed|screen|displays?|scroll|telemetry|preselects?|multiplayer|mobile|handling|fishing|interaction|workaround|aware|in development|future update|keep working|icons?|leaderboards?|matchmaking|require)\b|\(difficulty \d+\)|\bdifficulties (with|in) "#)
+    /// A line that makes no sense on its own (Iris): one that starts mid-sentence, leans on a line above it ("these difficulties", "keep in
+    /// mind that these changes…"), or is a heading that names no change ("Difficulty Rebalance").
+    private static let leans = try! NSRegularExpression(pattern: #"^[^\p{L}]*\p{Ll}|(?i:\b(this|these) difficult)|^\d+\.\s[^:.]*(?i:improvements|changes|adjustments)\s*(\([^)]*\))?$|(?i:^difficulty (rebalanc\w+|balanc\w+|changes|adjustments|settings|options|modes?|levels?|improvements)\W*$)|(?i:^keep in mind\b)"#)
+
+    /// Where a line that mentions difficulty or a story mode comes in its update's list (0 new, 1 balance, 2 the rest); nil when it may not
+    /// lead: a fix (also one the feed filed elsewhere), a line about something else (`saysOther`) or no sense alone (`leans`), a spoiler, a greeting or heading, or too long.
+    static func difficultyRank(_ i: NoteItem, text: String) -> Int? {
+        let all = NSRange(text.startIndex..., in: text)
+        guard text.count >= 12, text.count <= longestLead, i.category != "fixed", i.spoiler != true,
+              difficulty.firstMatch(in: text, range: all) != nil, fix.firstMatch(in: text, range: all) == nil,
+              says.firstMatch(in: text, range: all) != nil, saysOther.firstMatch(in: text, range: all) == nil, leans.firstMatch(in: text, range: all) == nil,
+              !FeedLine.isNotAChange(text), !NoteItem.isGreeting(text), !NoteItem.isSpoilerWarning(text) else { return nil }
+        return i.category == "new" ? 0 : i.category == "balance" ? 1 : 2
     }
 
     /// bug-313: one update's lines for a bug break, strongest first, without those already `above`. The feed picks its three key changes as
@@ -304,6 +363,7 @@ nonisolated struct ComebackSummary: Hashable {
             if r.isLikelyOnPS5 { likely += 1 } else { confirmed += 1 }   // pending joins assumed (bug-152, Iris)
             var lines = 0
             var unsortedHere = 0
+            var hard: [(rank: Int, text: String)] = []
             for s in r.notes {
                 for i in s.items where !i.isPCOnly && !i.note {
                     lines += 1
@@ -313,8 +373,10 @@ nonisolated struct ComebackSummary: Hashable {
                     // (Quinn on 0454de88: Dawnwalker's real notes carry `other`, so counting only a missing category missed them.)
                     if c == "other" { unsortedCount += 1; unsortedHere += 1 }
                     if c == "new" { newCount += 1 } else if c == "fixed" { fixedCount += 1 } else if c == "balance" { balanceCount += 1 }
+                    let words = LinkedText.clean(i.text).trimmingCharacters(in: .whitespacesAndNewlines)
+                    if s.title != Self.creatorGroup, let rank = Self.difficultyRank(i, text: words) { hard.append((rank: rank, text: words)) }
                     guard c == "new" || c == "fixed" || c == "balance", i.spoiler != true, s.title != Self.creatorGroup else { continue }
-                    let text = LinkedText.clean(i.text).trimmingCharacters(in: .whitespacesAndNewlines)
+                    let text = words
                     guard text.count >= 12, text.count <= 220, !FeedLine.isNotAChange(text), !NoteItem.isGreeting(text),
                           !NoteItem.isSpoilerWarning(text) else { continue }
                     let k = Self.lineKey(text)
@@ -324,6 +386,7 @@ nonisolated struct ComebackSummary: Hashable {
                     switch c { case "new": newLines.append(line); case "balance": balanceLines.append(line); default: fixLines.append(line) }
                 }
             }
+            if !hard.isEmpty { difficultyLines[r.id] = (0...2).flatMap { n in hard.filter { $0.rank == n }.map { $0.text } } }
             if lines == 0 { withoutNotes += 1 }
             if HonestMiss.hasNoNotes(r) { noNotesUpdates += 1 }
             if unsortedHere > 0 { unsortedUpdates += 1 }
@@ -371,8 +434,9 @@ nonisolated struct ComebackSummary: Hashable {
                           more: max(0, count - min(all.count, Self.shown)))
         }
         let fixes = group("Fixes \(tail)", "fix", "fixes", fixedCount, lead == .fixes ? Self.urgentFirst(fixLines) : fixLines)
-        // For a bug break the lines "What these updates bring" shows are not shown again below it (bug-313, Iris). The count still counts them.
-        let shownAbove = lead == .fixes ? Set(brings(lead: lead).flatMap(\.changes).map(Self.lineKey)) : []
+        // For a bug break or a stuck break the lines "What these updates bring" shows are not shown again below it (bug-313, s-082, Iris).
+        // The count still counts them.
+        let shownAbove = lead == .new ? [] : Set(brings(lead: lead).flatMap(\.changes).map(Self.lineKey))
         let newLeft = newLines.filter { !shownAbove.contains(Self.lineKey($0.text)) }
         let new = group("New \(tail)", "new change", "new changes", newCount, newLeft)
         let balance = group("Balance \(tail)", "balance change", "balance changes", balanceCount, balanceLines)
@@ -380,14 +444,14 @@ nonisolated struct ComebackSummary: Hashable {
         switch lead {
         case .balance where balanceCount > 0:
             // Balance leads with its lines, New follows with its own, Fixed as a count line only.
-            return [balance] + (newCount > 0 ? [new] : []) + (fixedCount > 0 ? [fixesCountOnly] : [])
+            return [balance] + (newLeft.isEmpty ? [] : [new]) + (fixedCount > 0 ? [fixesCountOnly] : [])
         case .fixes:
-            // Fixes lead with their lines, then New with its own. With no line left to list there is no New group (Iris, Quinn on #1229).
+            // Fixes lead with their lines, then New with its own. With no line left to list there is no New group (Iris, Quinn on #1229), for a stuck break too.
             return (fixedCount > 0 ? [fixes] : []) + (newLeft.isEmpty ? [] : [new])
         case .new, .balance:
             // New leads with its lines; Fixed follows as a count line only.
             var out: [ComebackGroup] = []
-            if newCount > 0 { out.append(new) }
+            if newCount > 0, lead == .new || !newLeft.isEmpty { out.append(new) }
             if fixedCount > 0 { out.append(fixesCountOnly) }
             return out
         }
