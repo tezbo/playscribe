@@ -159,10 +159,10 @@ nonisolated struct ComebackSummary: Hashable {
     /// The word alone isn't enough: of the 103 lines it found on 69 games' pages (feed of 31 December), 42 were about something else. A line
     /// leads when it also says a choice or a change, and isn't a question, a reward, something on a screen or a song's number.
     private static let says = try! NSRegularExpression(pattern: #"(?i)\b(add(s|ed|itional)?|new|introduc\w+|choose|pick|select\w*|options?|settings?|presets?|custom\w*|available|levels?|default|easier|harder|tougher|reduc\w+|decreas\w+|lower\w*|increas\w+|adjust\w*|rebalanc\w+|balanc\w+|optimi[sz]ed|improve\w*|scal\w+|smoother|tweak\w*|chang\w+|removed|halved|no longer|is for you|pass)\b"#)
-    private static let saysOther = try! NSRegularExpression(pattern: #"(?i)\?$|\b(rewards?|claim\w*|drops?|exp|loot|relic|infamy|difficulty (markers?|skulls?|card|change notifications?)|multipliers?|rating|screen|displays?|scroll|telemetry|preselects?|multiplayer|mobile|handling|fishing|interaction|workaround|aware|in development|future update|keep working|icons?|leaderboards?|matchmaking|require)\b|\(difficulty \d+\)|\bdifficulties (with|in) "#)
-    /// A line that makes no sense on its own (Iris): one that starts mid-sentence, leans on a line above it ("these difficulties"), or is a
-    /// numbered heading that names no change.
-    private static let leans = try! NSRegularExpression(pattern: #"^[^\p{L}]*\p{Ll}|(?i:\b(this|these) difficult)|^\d+\.\s[^:.]*(?i:improvements|changes|adjustments)\s*(\([^)]*\))?$"#)
+    private static let saysOther = try! NSRegularExpression(pattern: #"(?i)\?$|\b(rewards?|claim\w*|drops?|exp|loot|relic|infamy|difficulty (markers?|skulls?|card|change notifications?)|multipliers?|ratings?|charts?|shortcut|as completed|screen|displays?|scroll|telemetry|preselects?|multiplayer|mobile|handling|fishing|interaction|workaround|aware|in development|future update|keep working|icons?|leaderboards?|matchmaking|require)\b|\(difficulty \d+\)|\bdifficulties (with|in) "#)
+    /// A line that makes no sense on its own (Iris): one that starts mid-sentence, leans on a line above it ("these difficulties"), ("keep in
+    /// mind that these changes…"), or is a heading that names no change ("Difficulty Rebalance").
+    private static let leans = try! NSRegularExpression(pattern: #"^[^\p{L}]*\p{Ll}|(?i:\b(this|these) difficult)|^\d+\.\s[^:.]*(?i:improvements|changes|adjustments)\s*(\([^)]*\))?$|(?i:^difficulty (rebalanc\w+|balanc\w+|changes|adjustments|settings|options|modes?|levels?|improvements)\W*$)|(?i:^keep in mind\b)"#)
     /// The longest line that may lead: about five lines in Closed at the standard text size (Iris). A longer one is skipped, never cut.
     static let longestLead = 200
 
