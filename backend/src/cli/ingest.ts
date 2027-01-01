@@ -18,7 +18,7 @@ import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs
 import { join } from 'node:path'
 import { checkedFile, claimsCheck } from '../checked.ts'
 import { Igdb } from '../ingest/igdb.ts'
-import { publicSummary, runIngest, seedGames } from '../ingest/pipeline.ts'
+import { confirmPs5, publicSummary, runIngest, seedGames } from '../ingest/pipeline.ts'
 import { checkOneGame } from '../ingest/checkOne.ts'
 import { deriveAutoRegistry, seedAutoGames } from '../ingest/autoRegistry.ts'
 import { fetchPlus, plusGamesToRegister, plusMissingCovers, plusNamesWithoutIgdbId, plusTitleKey, resolvePlusCovers } from '../plusAuto.ts'
@@ -33,6 +33,7 @@ const db = openDb(config.databasePath)
 const igdb = config.twitch.clientId && config.twitch.clientSecret ? new Igdb(config.twitch.clientId, config.twitch.clientSecret) : null
 const deps = { db, fetchFn: fetch, igdb, log: console.log }
 await seedGames(deps)
+confirmPs5(deps)
 // Lineup games IGDB cannot identify by exact title (a bundle it lists only as separate games): a warning, not a failed Feed.
 const plusUnidentified = new Set<string>()
 // Auto-onboarding (0.5.4): AUTO_SLICE games a run from the derived registry (0 or unset = off; the dry run in feed.yml still prints
