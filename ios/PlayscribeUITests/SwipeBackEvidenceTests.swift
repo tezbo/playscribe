@@ -40,7 +40,7 @@ final class SwipeBackEvidenceTests: XCTestCase {
         let f = tile.exists ? tile.frame : .zero, size = w.frame.size
         print("EVIDENCE \(way) springboard \(board.frame) window \(w.frame) tile \(f)")
         func raw(_ x: Double, _ y: Double) -> XCUICoordinate { board.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: y)) }
-        for i in 1...4 {
+        for i in 1...5 {
             guard tile.exists, tile.isHittable else { print("EVIDENCE \(way) early\(i): tile not hittable"); break }
             let tap = raw(f.midX, min(f.midY, size.height - 40)), from = raw(4, size.height * y), to = raw(size.width * 0.8, size.height * y)
             let t = Date().timeIntervalSince1970

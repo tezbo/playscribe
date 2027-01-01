@@ -109,6 +109,16 @@ extension AppModel {
     /// A Library tile's tap: the game opens with its tile as the place Shelf returns to. Any other way in (search, an alert, the deck,
     /// a link inside another game) goes through openGame alone, so that page slides.
     func openFromTile(_ gameID: String) {
+        // EVIDENCE ONLY: a later opening, so the recorder's swipe (about 4 s after its tap) lands while the page still grows.
+        if UserDefaults.standard.bool(forKey: "qaShelfTrace") {
+            ShelfTaps.n += 1
+            let wait = [0, 0, 1.2, 1.5, 1.8, 2.1, 2.4][min(ShelfTaps.n, 6)]
+            ShelfTrace.Probe.note("tap \(ShelfTaps.n) opens after \(wait)")
+            if wait > 0 { Task { @MainActor in try? await Task.sleep(for: .seconds(wait)); openNow(gameID) }; return }
+        }
+        openNow(gameID)
+    }
+    private func openNow(_ gameID: String) {
         openGame(gameID)
         shelfGameID = GoingBack.zooms(setting: goingBack, pose: livePose, openedFromTile: true) ? nav.gameID : nil
     }
@@ -116,3 +126,5 @@ extension AppModel {
     /// Whether this game page moves with the Shelf zoom.
     func shelfZooms(_ gameID: String) -> Bool { shelfGameID == gameID }
 }
+
+@MainActor enum ShelfTaps { static var n = 0 }
