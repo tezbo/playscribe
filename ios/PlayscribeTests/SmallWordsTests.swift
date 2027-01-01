@@ -25,49 +25,86 @@ struct SmallWordsTests {
         #expect(!m.tourCounts)
     }
 
-    private func onFirstUpdate(alerts: Bool) -> AppModel {
+    private func onFirstUpdate() -> AppModel {
         let m = model()
-        m.startTour()
-        m.tourPicking = false
+        m.startTour(picking: false)
+        m.tourStep = nil
         m.nav.gameID = "dawnwalker"
         m.tourTipRelease = "r1"
         m.tourResumeUpdates = true
-        m.tourAlertsRelease = alerts ? "r1" : nil
         return m
     }
 
-    @Test("bug-339: Next on the first update goes straight on to the Library and 2 of 2")
+    @Test("bug-339: Next goes straight on to 2 of 2, on the Updates tab, and opening that tab ends nothing")
     func nextGoesOn() {
-        let m = onFirstUpdate(alerts: false)
-        #expect(m.tourCounts)
+        let m = onFirstUpdate()
+        #expect(m.tourCounts && m.tourActive)
         m.tourTipNext()
-        #expect(m.nav.gameID == nil && m.nav.tab == .library)
+        #expect(m.nav.gameID == nil && m.nav.tab == .updates)
         #expect(m.tourStep == .updates && m.tourCounts && m.tourTipRelease == nil)
-        #expect(TourFirstUpdateCopy.spoken(onPS5: true) == "Tour, step 1 of 2. This is the newest PS5 update. What changed is below.")
+        m.tourNoticed(tab: .updates)
+        #expect(m.tourStep == .updates)
+        m.tourBackInLibrary()
+        #expect(m.tourStep == .updates, "the page closing behind it changes nothing")
         #expect(TourFirstUpdateCopy.counter == TourStep.openGame.counter)
     }
 
-    @Test("bug-339: with the alerts card due, Next shows it and its answer goes on")
-    func alertsThenOn() {
-        let m = onFirstUpdate(alerts: true)
-        m.tourTipNext()
-        #expect(m.nav.gameID == "dawnwalker" && m.tourStep == nil && m.tourAlertsRelease == "r1", "the card first")
-        m.endTourAlerts()
-        #expect(m.nav.gameID == nil && m.tourStep == .updates)
-        #expect(m.tourOwesBookPrompt, "the Closed Book prompt still gets its turn, after Done")
+    @Test("bug-339: Back from step 1 goes on to 2 of 2 too")
+    func backGoesOn() {
+        let m = onFirstUpdate()
+        m.nav.gameID = nil
+        m.tourBackInLibrary()
+        #expect(m.tourStep == .updates && m.nav.tab == .updates && m.tourCounts)
     }
 
-    @Test("bug-339: Back and Skip tour end as they did")
-    func backAndSkip() {
-        let back = onFirstUpdate(alerts: true)
-        back.tourTipNext()
-        back.nav.gameID = nil
-        back.tourBackInLibrary()
-        #expect(back.tourStep == .updates && back.tourAlertsRelease == nil && !back.tourMovesOn)
-        let skip = onFirstUpdate(alerts: true)
-        skip.tourTipNext()
-        skip.endTour()
-        #expect(skip.nav.gameID == "dawnwalker" && !skip.tourActive, "Skip tour leaves the player on the page")
+    @Test("bug-339: Done says the tour is over, in the Library, once the outer cover notice has gone")
+    func doneSaysSo() {
+        let m = onFirstUpdate()
+        m.tourTipNext()
+        m.advanceTour()
+        #expect(!m.tourActive && m.nav.tab == .library && m.nav.gameID == nil)
+        if m.outerNotice != nil {
+            #expect(m.toast == nil, "one at a time")
+            m.dismissOuterNotice()
+        }
+        #expect(m.toast?.text == "That’s the tour. You can replay it in Settings.")
+        m.outerNotice = .settings
+        m.toast = nil
+        m.outerNotice = nil
+        #expect(m.toast == nil, "said once")
+    }
+
+    @Test("bug-339: Skip tour leaves the player on the page and says where the tour is")
+    func skipStays() {
+        let m = onFirstUpdate()
+        m.skipTour()
+        #expect(m.nav.gameID == "dawnwalker" && !m.tourActive && m.toast?.text == "Tour skipped. You can replay it in Settings.")
+        m.nav.gameID = nil
+        m.tourBackInLibrary()
+        #expect(m.tourStep == nil, "no step comes back after Skip tour")
+    }
+
+    @Test("bug-338: a replay with games in the Library asks for none, adds none and leaves the update unread")
+    func replayUsesTheLibrary() throws {
+        let m = model()
+        m.data.collection = []
+        m.startTour()
+        #expect(m.tourPicking, "an empty Library still gets the pick-games screen")
+        m.endTour()
+        m.addGames([try #require(m.game("dawnwalker")), try #require(m.game("bg3"))], status: .owned)
+        let before = m.data.collection.map(\.gameID)
+        m.startTour()
+        #expect(!m.tourPicking && m.tourOpening && m.tourActive)
+        #expect(m.data.collection.map(\.gameID) == before)
+        m.tourOpening = false
+        let r = try #require(m.ps5Releases("dawnwalker").first)
+        m.nav.gameID = "dawnwalker"
+        m.markRead(r.id)   // opening the page reads it
+        m.tourKeepsUnread = r.id
+        m.tourTipRelease = r.id
+        m.tourResumeUpdates = true
+        m.tourTipNext()
+        #expect(m.data.read[r.id] == nil && m.tourKeepsUnread == nil)
     }
 
     @Test("Book's words speak of an update only with one open")

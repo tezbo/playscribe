@@ -361,10 +361,10 @@ final class AppModel {
     }
     /// bug-319 (Jun: "2 of 2" with no 1 before it): the step card counts only when this tour showed its first step.
     private(set) var tourCounts = false
-    /// bug-339: "Next" was tapped on the first update's tip and the alerts card is still to be answered.
-    var tourMovesOn = false
-    /// bug-339: the Closed Book prompt is owed when this tour ends in Done.
-    var tourOwesBookPrompt = false
+    /// bug-338: a replay shows one of the player's own updates without reading it; the unread mark comes back when the tour moves on.
+    var tourKeepsUnread: String?
+    /// bug-339: Done's message waits for the outer cover notice, where that one shows.
+    var tourDoneOwed = false
     /// s-tour-b-01: the pick-games screen is up (the tour's first screen, before step 1).
     var tourPicking = false
     /// s-tour-b-02: "Add N games" found the first picked game's newest update and is opening it (history may still be loading).
@@ -393,7 +393,7 @@ final class AppModel {
     /// QA (INTERNAL, mf-02): `tour/deadend/…` lets the dead-end tour's Book prompt show in a QA launch, which holds back every prompt otherwise.
     var qaTourDeadEnd = false
     /// s-tour-b-05: the outer cover notice sheet, and where it was opened from (nil: closed).
-    var outerNotice: OuterNoticeSource?
+    var outerNotice: OuterNoticeSource? { didSet { if outerNotice == nil, tourDoneOwed { sayTourDone() } } }
     /// s-tour-b-05: the camera was refused, so the notice reads Ezra's refused-camera words instead (the switch is off).
     var outerNoticeDenied = false
     /// QA (INTERNAL, `tour/pick/selected`): how many tiles start picked, for the "Add N games" stills.
@@ -1847,9 +1847,9 @@ final class AppModel {
             tourWelcome = false
             switch parts.first {
             case "welcome": tourStep = nil; tourWelcome = true
-            case "2": startTour(picking: false); tourStep = .updates
+            case "2": startTour(picking: false); showTourStepTwo()
             // s-tour-b-01: `tour/pick[/selected]` (`/empty` leaves the Library empty): the pick-games screen, with none picked or two.
-            case "pick": startTour(); if parts.contains("selected") { qaTourPicked = 2 }
+            case "pick": startTour(picking: false); tourStep = nil; tourPicking = true; if parts.contains("selected") { qaTourPicked = 2 }
             // s-tour-b-05: `tour/outer` shows the outer cover notice, as the tour's last step does.
             case "outer": outerNotice = .tour; outerNoticeDenied = parts.contains("denied")   // `tour/outer/denied`: the refused-camera words
             // s-tour-b-04: `tour/pose/<prompt|book|tabletop>` holds that pose prompt or tip on screen (fold the device to its pose).
@@ -1863,7 +1863,7 @@ final class AppModel {
             // notes by default), read, with the tip under its status block.
             case "first":
                 let id = parts.count > 1 ? parts[1] : (data.collection.first { Self.newestPS5HasNotes(releases($0.gameID)) }?.gameID ?? "")
-                if let r = Self.firstTourRelease(releases(id)) { qaHoldTourTip = true; openRelease(gameID: id, releaseID: r.id); tourTipRelease = r.id; tourResumeUpdates = true; offerTourAlerts(r.id) }
+                if let r = Self.firstTourRelease(releases(id)) { qaHoldTourTip = true; openRelease(gameID: id, releaseID: r.id); tourTipRelease = r.id; tourResumeUpdates = true }
             // mf-02: `tour/deadend/<igdbID>[/done]` is "Add 1 game" through the real path with that PS5-index game (the CI feed has none of its
             // updates): the tour's dead end. `/done` finishes the tour at once, for the Library with the alerts offer and the Book prompt.
             case "deadend":

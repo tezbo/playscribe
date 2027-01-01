@@ -373,8 +373,8 @@ struct TabRoot: View {
         @Bindable var model = model
         TabView(selection: $model.data.nav.tab) {
             Tab("Library", systemImage: "books.vertical", value: AppTab.library) {
-                LibraryRoot(duo: duo).reportsTabBarInsets().auditActive(model.nav.tab == .library).underLowerPanel(duo)
-                    .tourLane(model.nav.tab == .library && model.nav.gameID == nil && (model.tourWelcome || model.tourStep != nil))
+                LibraryRoot(duo: duo).reportsTabBarInsets(active: model.nav.tab != .updates).auditActive(model.nav.tab == .library).underLowerPanel(duo)
+                    .tourLane(model.nav.tab == .library && (model.nav.gameID == nil && (model.tourWelcome || model.tourStep != nil) || model.tourTipRelease != nil))
             }
             .badge(model.totalUnread)
 
@@ -387,8 +387,10 @@ struct TabRoot: View {
                             ReleaseDetailView(gameID: ref.gameID, releaseID: ref.releaseID).tabletopChrome(duo)
                         }
                 }
+                .reportsTabBarInsets(active: model.nav.tab == .updates)
                 .auditActive(model.nav.tab == .updates)
                 .underLowerPanel(duo)
+                .tourLane(model.nav.tab == .updates && model.tourStep != nil)   // step 2 is on this tab (bug-339)
                 // J-1 (0.5.7 gate): an update the fold moved onto the game's Page comes back as this tab's push once the tab is
                 // showing and the pose change has settled; pushed in the same update as the tab switch, it drew blank.
                 .task(id: model.pendingUpdatesRelease) {

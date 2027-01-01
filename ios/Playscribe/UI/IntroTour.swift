@@ -26,7 +26,7 @@ enum TourStep: Int, CaseIterable, Codable {
                 : "Tap any game to read its latest update."
         case .updates:
             emptyLibrary ? "Updates gathers every patch for your games, newest first. Add games and they appear here."
-                : "Updates gathers every patch for your games, newest first."
+                : "Updates lists every patch for your games, newest first."
         }
     }
 
@@ -60,6 +60,8 @@ enum TourCopy {
     static let skipTour = "Skip tour"
     static let replay = "Replay tour"
     static let replayFooter = "Walk through the main screens again."
+    static let done = "That’s the tour. You can replay it in Settings."
+    static let skipped = "Tour skipped. You can replay it in Settings."
 }
 
 // MARK: - Where the tabs are
@@ -70,16 +72,18 @@ nonisolated struct TabBarInsets: Equatable, Sendable { var bottom: CGFloat; var 
 extension View {
     /// Reports the tab content's safe-area insets to the model so the tour can say where the tabs are (bug-081). Put it behind the
     /// tab's content, inside the TabView.
-    func reportsTabBarInsets() -> some View { modifier(TabBarInsetsReader()) }
+    func reportsTabBarInsets(active: Bool = true) -> some View { modifier(TabBarInsetsReader(active: active)) }
 }
 
 private struct TabBarInsetsReader: ViewModifier {
     @Environment(AppModel.self) private var model
+    /// Only the tab on screen reports: a hidden one keeps the pose it was last laid out in.
+    var active: Bool
     func body(content: Content) -> some View {
         content.background {
             Color.clear.onGeometryChange(for: TabBarInsets.self) { g in
                 TabBarInsets(bottom: g.safeAreaInsets.bottom, leading: g.safeAreaInsets.leading, trailing: g.safeAreaInsets.trailing)
-            } action: { model.tabBarInsets = $0 }
+            } action: { if active { model.tabBarInsets = $0 } }
         }
     }
 }
@@ -191,7 +195,7 @@ enum TourLayout {
     /// (the left page when there is none), 25 pt clear of the hinge. Elsewhere: below the target when it fits, else above it,
     /// else at the top; with no target (the text-only card), above the tab bar.
     static func card(size: CGSize, target: CGRect?, container: CGSize, pose: Pose, division: CGRect?, safeArea: EdgeInsets,
-                     landscape: Bool, railWidth: CGFloat, wide: Bool = false, lane: CGRect? = nil) -> CGRect {
+                     landscape: Bool, railWidth: CGFloat, wide: Bool = false, lane: CGRect? = nil, rightPage: Bool? = nil) -> CGRect {
         var minX = margin, maxX = container.width - margin
         if pose != .tabletop, let lane, lane.width > 2 * margin {
             minX = max(minX, lane.minX + margin); maxX = min(maxX, lane.maxX - margin)
@@ -199,7 +203,7 @@ enum TourLayout {
         if pose == .tabletop {
             maxX = container.width - railWidth - gap
         } else if pose == .book, let d = division {
-            let right = (target?.midX ?? 0) > d.midX
+            let right = rightPage ?? ((target?.midX ?? 0) > d.midX)
             if right { minX = d.maxX + DuoContext.hingeGap } else { maxX = d.minX - DuoContext.hingeGap }
         }
         // AX sizes in landscape (Iris, #583): most of the free width, so the body shows three lines or more before any fade.
@@ -245,6 +249,18 @@ struct TourOverlay: View {
     var lane: CGRect? = nil
     @State private var cardSize: CGSize = .zero
     @AccessibilityFocusState private var focused: Bool
+    @AppStorage(ReadingSide.key) private var pageOnLeft = false
+
+    /// Step 1's update (bug-339): the one the tour opened, while its page is open and it is still the game's newest.
+    private var first: Release? {
+        guard model.tourStep == nil, let id = model.tourTipRelease, let gid = model.nav.gameID, model.tourTipStillNewest(id) else { return nil }
+        return model.release(gid, id)
+    }
+    /// The pose the card is placed in. On a game's page Open sideways is two pages, as Book is, so step 1's card sits on the update's page.
+    private var place: DuoContext { first == nil ? duo : duo.gamePageContext() }
+    private var firstLine: String {
+        TourFirstUpdateCopy.line(oneColumn: duo.oneColumn, tabletop: duo.pose == .tabletop, pageOnLeft: pageOnLeft)
+    }
 
     private var covered: Bool {
         model.addSheetOpen || model.settingsOpen || model.linksSheetOpen || model.tagExplainer != nil
@@ -253,8 +269,8 @@ struct TourOverlay: View {
     private var empty: Bool { model.data.collection.isEmpty }
     /// AX sizes with room for a wide card: Skip tour and Next sit side by side and the body gets the width.
     private var wide: Bool {
-        let free = duo.pose == .book
-            ? (duo.division.map { $0.minX - TourLayout.margin - DuoContext.hingeGap } ?? duo.size.width / 2)
+        let free = place.pose == .book
+            ? (place.division.map { $0.minX - TourLayout.margin - DuoContext.hingeGap } ?? duo.size.width / 2)
             : duo.size.width - 2 * TourLayout.margin - (duo.pose == .tabletop ? TabletopRail.width : 0)
         return typeSize.isAccessibilitySize && free >= TourLayout.wideFrom
     }
@@ -270,7 +286,7 @@ struct TourOverlay: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            if !covered, model.tourWelcome || model.tourStep != nil {
+            if !covered, model.tourWelcome || model.tourStep != nil || first != nil {
                 let step = model.tourStep
                 let target = large ? nil : step.flatMap { anchors[$0] }.flatMap {
                     TourLayout.target($0.map { $0.offsetBy(dx: -origin.x, dy: -origin.y) }, container: duo.size, pose: duo.pose,
@@ -285,10 +301,10 @@ struct TourOverlay: View {
                         .accessibilityHidden(true)
                         .transition(.opacity)
                 }
-                let frame = TourLayout.card(size: cardSize, target: target, container: duo.size, pose: duo.pose,
-                                            division: duo.division, safeArea: duo.safeArea, landscape: duo.isLandscape,
+                let frame = TourLayout.card(size: cardSize, target: target, container: duo.size, pose: place.pose,
+                                            division: place.division, safeArea: duo.safeArea, landscape: duo.isLandscape,
                                             railWidth: TabletopRail.width, wide: wide || large,
-                                            lane: lane?.offsetBy(dx: -origin.x, dy: -origin.y))
+                                            lane: lane?.offsetBy(dx: -origin.x, dy: -origin.y), rightPage: first == nil ? nil : !pageOnLeft)
                 card(step: step)
                     .frame(width: frame.width)
                     .onGeometryChange(for: CGSize.self) { $0.size } action: { cardSize = $0 }
@@ -312,6 +328,13 @@ struct TourOverlay: View {
         .onGeometryChange(for: CGPoint.self) { $0.frame(in: .global).origin } action: { origin = $0 }
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : .easeOut(duration: 0.25), value: model.tourStep)
         .animation(.easeInOut(duration: 0.2), value: covered)
+        .onChange(of: first?.id, initial: true) { _, id in
+            guard id != nil else { return }
+            AccessibilityNotification.Announcement("\(TourFirstUpdateCopy.spokenTitle(onPS5: TourFirstUpdateCopy.sayPS5(first))). \(firstLine)").post()
+            focused = true
+        }
+        // A history that loads late can move the game's newest update (bug-228b): the step follows it.
+        .onChange(of: model.tourTipRelease.map { model.tourTipStillNewest($0) }) { _, still in if still == false { model.tourFollowsNewest() } }
         .onChange(of: model.tourStep, initial: true) { _, step in
             guard let step else { return }
             AccessibilityNotification.Announcement(step.announcement(emptyLibrary: empty, bottomBar: bottomBar, counts: model.tourCounts)).post()
@@ -343,6 +366,17 @@ struct TourOverlay: View {
                         // The same order at every size: the body, then where the tab lives (Iris, #703).
                         Text(step.body(emptyLibrary: empty)).font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
                         placeLine(step)
+                    } else if let r = first {
+                        let title = TourFirstUpdateCopy.sayPS5(r)
+                        if !wide {
+                            Text(TourFirstUpdateCopy.counter).font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary)
+                                .accessibilityHidden(true)
+                        }
+                        Text(TourFirstUpdateCopy.title(onPS5: title)).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
+                            .accessibilityLabel(TourFirstUpdateCopy.spokenTitle(onPS5: title))
+                            .accessibilityFocused($focused)
+                        // From AX3 the title and its buttons are the card (Iris).
+                        if !large { Text(firstLine).font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary) }
                     } else {
                         Text(TourCopy.welcomeTitle).font(PlayscribeFont.title3).foregroundStyle(PlayscribeRole.textPrimary)
                             .accessibilityFocused($focused)
@@ -384,7 +418,8 @@ struct TourOverlay: View {
         }
         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(PlayscribeColor.vellum300.opacity(0.25), lineWidth: 1))
         .accessibilityElement(children: .contain)
-        .accessibilityIdentifier(step == nil ? "tourWelcome" : "tourCard")
+        .accessibilityIdentifier(model.tourWelcome ? "tourWelcome" : "tourCard")
+        .accessibilityAction(.escape) { if step?.isLast == true { model.advanceTour() } else if !model.tourWelcome { model.skipTour() } }
         .onAppear { if model.tourWelcome { focused = true } }
     }
 
@@ -400,19 +435,24 @@ struct TourOverlay: View {
     }
 
     @ViewBuilder private func buttons(step: TourStep?) -> some View {
-        let layout = typeSize.isAccessibilitySize && !wide ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
+        let stacked = typeSize.isAccessibilitySize && !wide
+        let layout = stacked ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
+        // Stacked, the filled button leads; side by side it trails (Iris, tour-082 spec).
         layout {
-            if let step, wide, model.tourCounts {
+            if let counter = step?.counter ?? (first == nil ? nil : TourFirstUpdateCopy.counter), wide, model.tourCounts {
                 // Wide AX card: the step count joins the button row, so the text keeps its height for the body.
-                Text(step.counter).font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary)
+                Text(counter).font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary)
                     .fixedSize().accessibilityHidden(true)
             }
             if let step {
-                // "Skip tour" at every size (Iris, #703); the AX card is full width, so the label has the room.
-                secondary(TourCopy.skipTour) { model.endTour() }
-                    .accessibilityHint("Ends the tour. You can replay it in Settings")
-                primary(step.primary) { model.advanceTour() }
-                    .accessibilityHint(step.isLast ? "Finishes the tour" : "Shows the next tip")
+                if stacked { next(step) }
+                // Step 2 has Done alone: Skip tour there would do the same thing (bug-339).
+                if step.isLast { if !stacked { Spacer(minLength: 0) } } else { skip }
+                if !stacked { next(step) }
+            } else if first != nil {
+                if stacked { nextFromFirst }
+                skip
+                if !stacked { nextFromFirst }
             } else {
                 secondary(TourCopy.skip) { model.endTour() }
                     .accessibilityHint("Goes to your Library. You can replay the tour in Settings")
@@ -420,6 +460,23 @@ struct TourOverlay: View {
                     .accessibilityHint("Shows two short tips")
             }
         }
+    }
+
+    /// "Skip tour" at every size (Iris, #703); the AX card is full width, so the label has the room.
+    private var skip: some View {
+        secondary(TourCopy.skipTour) { model.skipTour() }
+            .accessibilityHint("Ends the tour. You can replay it in Settings")
+            .accessibilityIdentifier("tourSkipTour")
+    }
+    private func next(_ step: TourStep) -> some View {
+        primary(step.primary) { model.advanceTour() }
+            .accessibilityHint(step.isLast ? "Finishes the tour" : "Shows the next tip")
+            .accessibilityIdentifier(step.isLast ? "tourDone" : "tourNext")
+    }
+    private var nextFromFirst: some View {
+        primary(TourStep.openGame.primary) { model.tourTipNext() }
+            .accessibilityHint("Shows the next tip")
+            .accessibilityIdentifier("tourNext")
     }
 
     private func primary(_ title: String, _ action: @escaping () -> Void) -> some View {

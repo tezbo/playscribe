@@ -335,14 +335,12 @@ struct ReleasePage: View {
         }
     }
 
-    private var tourCardsLead: Bool { (typeSize.isAccessibilitySize || (duo.pose == .closed && duo.isLandscape)) && duo.pose != .tabletop }
 
     var body: some View {
         let r = release
         let ps5Page = r.isPS5Listed
         let status = PS5StatusLines.page(r, inPlace: inPlace)
         VStack(alignment: .leading, spacing: 12) {
-            if tourCardsLead { TourFirstUpdateCard(releaseID: r.id); TourAlertsCard(releaseID: r.id, gameName: model.game(r.gameID)?.name ?? "this game") }
             // Tabletop only: the header is capped at AX3 when the setting is AX4 or AX5, so the lower half is not all header; the notes
             // below keep the reader's full size (Iris, #529: AX5 still gates).
             VStack(alignment: .leading, spacing: 12) {
@@ -439,10 +437,6 @@ struct ReleasePage: View {
             if inPlace, r.isPS5Listed, !shareBesideTitle { HStack { ShareUpdateButton(release: r); Spacer(minLength: 0) } }
             }
             .dynamicTypeSize(...(duo.pose == .tabletop ? DynamicTypeSize.accessibility3 : DynamicTypeSize.accessibility5))
-            // s-tour-b-02: the intro tour's one tip, under the status block and above what changed, only on the update it opened.
-            // bug-228a: from AX1 the status block is so tall the first screen ends before it, so the tip leads the page (the update's name and headline next, then the alerts card); Closed landscape is only 466 pt tall, so it leads there at every size (run 51940991959).
-            if !tourCardsLead { TourFirstUpdateCard(releaseID: r.id) }
-            if !tourCardsLead { TourAlertsCard(releaseID: r.id, gameName: model.game(r.gameID)?.name ?? "this game") }
             ForYouCard(release: r)
             if r.notes.contains(where: { $0.items.contains { $0.spoiler == true } }) {
                 SpoilerLine(gameID: r.gameID)
@@ -1036,11 +1030,6 @@ struct TabletopUpdateState: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityLabel(model.timeLineSpoken(gameID))
                 .accessibilityIdentifier("checkedLine")
-            // The intro tour's tip and alerts card for the open update (s-tour-b-02/03): the stage can't hold them, so they lead here.
-            if let r = model.readerRelease(gameID) {
-                TourFirstUpdateCard(releaseID: r.id)
-                TourAlertsCard(releaseID: r.id, gameName: model.game(gameID)?.name ?? "this game")
-            }
         }
     }
 }

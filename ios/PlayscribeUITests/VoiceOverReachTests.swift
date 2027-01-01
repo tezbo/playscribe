@@ -61,19 +61,22 @@ final class VoiceOverReachTests: XCTestCase {
         app.terminate()
     }
 
-    /// mf-05 (#1144, Iris): the tour's alerts card, after "Got it", has its heading and both buttons on the first screen with no scroll,
-    /// at standard text (pinned) and at AX5 (in the page flow, no body line).
-    func testTourAlertsCardIsWholeAfterGotIt() throws {
+    /// mf-05, bug-339 (Iris, Nadia): the tour ends on the Library, and the alerts offer there has its heading and both buttons on the first
+    /// screen with no scroll, at standard text and at AX5. It took the place of the tour's own alerts card.
+    func testAlertsOfferIsWholeAfterTheTour() throws {
         for ax5 in [false, true] {
-            let app = launch("tour/first/dawnwalker", ax5: ax5)
-            let gotIt = app.buttons["tourTipGotIt"]
-            XCTAssertTrue(gotIt.waitForExistence(timeout: 15), "Got it not in the tree (ax5 \(ax5))")
-            XCTAssertTrue(app.scrollUntilHittable(gotIt), "Got it not hittable (ax5 \(ax5)), frame \(gotIt.frame)")
-            gotIt.tap()
-            let notNow = app.buttons["tourAlertsNotNow"], turnOn = app.buttons["tourAlertsTurnOn"]
-            XCTAssertTrue(notNow.waitForExistence(timeout: 10), "Not now not in the tree (ax5 \(ax5))")
-            XCTAssertTrue(turnOn.exists && turnOn.isHittable, "Turn on alerts not on the first screen (ax5 \(ax5)), frame \(turnOn.frame)")
-            XCTAssertTrue(notNow.isHittable, "Not now not on the first screen without a scroll (ax5 \(ax5)), frame \(notNow.frame)")
+            let app = launch("tour/2", ax5: ax5)
+            let done = app.buttons["tourDone"]
+            XCTAssertTrue(done.waitForExistence(timeout: 15), "Done not in the tree (ax5 \(ax5))")
+            XCTAssertTrue(done.isHittable, "Done not hittable (ax5 \(ax5)), frame \(done.frame)")
+            done.tap()
+            let notice = app.buttons["Not now"]   // the outer cover notice first, where the simulator offers the outer display
+            if app.staticTexts["Before you turn on the outer cover"].waitForExistence(timeout: 3) { notice.firstMatch.tap() }
+            let turnOn = app.buttons["Turn on alerts"]
+            XCTAssertTrue(turnOn.waitForExistence(timeout: 15), "no alerts offer after Done (ax5 \(ax5))")
+            XCTAssertTrue(app.staticTexts["Know when your games update on PS5"].exists, "the heading (ax5 \(ax5))")
+            XCTAssertTrue(turnOn.isHittable, "Turn on alerts not on the first screen (ax5 \(ax5)), frame \(turnOn.frame)")
+            XCTAssertTrue(app.buttons["Not now"].firstMatch.isHittable, "Not now not on the first screen (ax5 \(ax5))")
             app.terminate()
         }
     }

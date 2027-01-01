@@ -21,7 +21,20 @@ extension AppModel {
         nav.detailReleaseID = nil
         nav.returnTab = nil
         // s-tour-b-01: the tour opens on "Which PS5 games do you play?"; its two buttons lead on to the first step.
-        if picking { tourPicking = true; tourStep = nil } else { tourStep = .openGame }
+        guard picking else { tourStep = .openGame; return }
+        tourStep = nil
+        if data.collection.isEmpty { tourPicking = true } else { replayTour() }
+    }
+
+    /// bug-338 (Terry, Iris's tour-082 spec): with games in the Library the tour asks for none and adds none. It starts at step 1 on the
+    /// player's own game with the newest PS5 update that has notes, and leaves that update unread if it was.
+    private func replayTour() {
+        let own = data.collection.compactMap { game($0.gameID) }
+        let ready = own.compactMap { g in Self.firstTourRelease(releases(g.id)).map { (game: g, day: $0.ps5Date) } }.sorted { $0.day > $1.day }.map(\.game)
+        // Each is checked against the feed before it is called the newest (bug-228b), so only a few are tried.
+        let tries = Array((ready.isEmpty ? own : ready).prefix(5))
+        tourOpening = true
+        Task { await openFirstTourUpdate(among: tries, replay: true) }
     }
 
     /// s-tour-b-01, s-tour-b-02: "Add N games" (or "Skip for now" with none): the picks join the Library, then the first picked game
@@ -35,7 +48,7 @@ extension AppModel {
         Task { await openFirstTourUpdate(among: games) }
     }
 
-    private func openFirstTourUpdate(among games: [CatalogGame]) async {
+    private func openFirstTourUpdate(among games: [CatalogGame], replay: Bool = false) async {
         defer { tourOpening = false }
         for g in games {
             // A game just added may still be loading its history; the first one with a notes-bearing newest update wins.
@@ -43,10 +56,10 @@ extension AppModel {
             // bug-228b: "newest" is only said of a history the feed served this session. A bundled or cached list can end at an older
             // update (Update 1.1 where the feed's newest is Hotfix 1.2.1), so a game whose history did not load is skipped, never named.
             guard tourOpening, historyStamps[g.id] != nil, let r = Self.firstTourRelease(releases(g.id)) else { continue }
+            tourKeepsUnread = replay && isUnread(r) ? r.id : nil
             openRelease(gameID: g.id, releaseID: r.id)
             tourTipRelease = r.id
             tourResumeUpdates = true
-            offerTourAlerts(r.id)
             return
         }
         if tourOpening { tourWithoutFirstUpdate(among: games) }
@@ -70,7 +83,7 @@ extension AppModel {
                                          anyReadable: games.contains { !cantGetUpdates($0) })
         if plan.offersAlerts, showsNotificationCard { alertsOfferPending = true }
         tourDeadEnd = true
-        tourStep = plan.step
+        if plan.step == .updates { showTourStepTwo() } else { tourStep = plan.step }
     }
 
     /// After a dead-end tour ends in Done: the Closed Book prompt is owed, once per install. `BookPromptAfterTour` shows it 1 s after
@@ -162,26 +175,37 @@ extension AppModel {
     /// The tip ends: on Got it, on Skip tour, or when the person leaves the page. Scrolling never ends it (mf-05, Nadia), and it never closes by itself.
     func endTourTip() { tourTipRelease = nil }
 
-    /// "Next" on the first update's tip (bug-339, Terry: "Got it" left the page with nothing on it, so the tour seemed over). The tour goes on
-    /// by itself: the alerts card first, where it is due, and as soon as that is answered the Library with "Everything new", 2 of 2.
-    func tourTipNext() {
-        endTourTip()
-        guard tourResumeUpdates else { return }
-        tourMovesOn = true
-        moveTourOn()
+    /// Step 1's "Next" (bug-339, Terry: "Got it" left the page with nothing on it, so the tour seemed over): straight on to step 2.
+    func tourTipNext() { showTourStepTwo() }
+
+    /// Step 2, on the Updates tab it is about, from Next, from Back on step 1, and from a tour with no update to open.
+    func showTourStepTwo() {
+        tourTipRelease = nil
+        endTourAlerts()
+        tourResumeUpdates = false
+        if let id = tourKeepsUnread { markRead(id, false); tourKeepsUnread = nil }
+        closeForTour()
+        nav.tab = .updates
+        tourStep = .updates
     }
 
-    private func moveTourOn() {
-        guard tourMovesOn, tourAlertsRelease == nil else { return }
-        tourMovesOn = false
-        // The Closed Book prompt had no quiet moment on the update's page, so it is owed once the tour is done, as after a dead end.
-        tourOwesBookPrompt = true
+    /// No game and no update open, in any tab.
+    private func closeForTour() {
+        // bug-082: closeGame() went back one game along the trail, onto the one step 1 had opened.
         nav.detailReleaseID = nil
-        nav.gameTrail = nil
-        nav.returnTab = nil
+        nav.updatesRelease = nil
         nav.gameID = nil
-        nav.tab = .library
-        tourBackInLibrary()
+        nav.gameTrail = nil
+        nav.trailChapters = nil
+        nav.returnTab = nil
+    }
+
+    /// A late history can move the game's newest update while step 1 is up: the step follows it, or goes on where nothing is left to show.
+    func tourFollowsNewest() {
+        guard let id = tourTipRelease, let gid = nav.gameID, !tourTipStillNewest(id) else { return }
+        guard let r = Self.firstTourRelease(releases(gid)) else { showTourStepTwo(); return }
+        openRelease(gameID: gid, releaseID: r.id)
+        tourTipRelease = r.id
     }
 
     /// The tip is on its page now: this is the newest update and the player has not acted on the tip yet.
@@ -198,7 +222,7 @@ extension AppModel {
     }
 
     /// "Not now", or the card's end: the tour never asks again.
-    func endTourAlerts() { tourAlertsRelease = nil; tourAlertsOn = false; moveTourOn() }
+    func endTourAlerts() { tourAlertsRelease = nil; tourAlertsOn = false }
 
     /// "Turn on alerts": the system prompt. Allowed shows the confirmation for 3 s; denied keeps the card with the Settings link.
     func turnOnTourAlerts() async {
@@ -210,14 +234,13 @@ extension AppModel {
         }
     }
 
-    /// Back in the Library after the first update: the tour goes on at the step that follows.
+    /// Back from step 1 by any other way (a swipe, Back): the tour goes on at step 2 (bug-339).
     func tourBackInLibrary() {
         tourTipRelease = nil
-        tourMovesOn = false   // Back was the player's own way on
         endTourAlerts()
         guard tourResumeUpdates else { return }
         tourResumeUpdates = false
-        if tourStep == nil && !tourPicking && !tourWelcome { tourStep = .updates }
+        if tourStep == nil && !tourPicking && !tourWelcome { showTourStepTwo() }
     }
 
     /// The picker's tiles: up to `tourPickLimit` games whose newest PS5 update has notes, else plain Popular (never an empty grid).
@@ -232,15 +255,28 @@ extension AppModel {
     /// Next, or the person did what the step points at.
     func advanceTour() {
         guard let step = tourStep else { return }
-        guard let next = step.next else {
-            let deadEnd = tourDeadEnd || tourOwesBookPrompt
+        guard step.next != nil else {
             finishTour()
-            if deadEnd { offerBookPromptAfterDeadEnd() }
-            // s-tour-b-05: the last step, only where the system offers the outer display; skipped silently elsewhere.
-            if offersOuterCoverStep { outerNotice = .tour }
+            // The ending is one for every route (bug-339), one thing at a time: the outer cover notice, where the system offers the outer
+            // display (s-tour-b-05), then "That’s the tour.", then the Library's own alerts offer, then the Closed Book prompt.
+            offerBookPromptAfterDeadEnd()
+            if showsNotificationCard, data.collection.contains(where: { c in game(c.gameID).map { !cantGetUpdates($0) } ?? false }) { alertsOfferPending = true }
+            tourDoneOwed = true
+            if offersOuterCoverStep { outerNotice = .tour } else { sayTourDone() }
             return
         }
-        tourStep = next
+        showTourStepTwo()
+    }
+
+    func sayTourDone() {
+        tourDoneOwed = false
+        show(Toast(text: TourCopy.done, seconds: 4))
+    }
+
+    /// "Skip tour" on a step: the player stays on the page they are on, and is told where the tour is.
+    func skipTour() {
+        endTour()
+        show(Toast(text: TourCopy.skipped, seconds: 4))
     }
 
     /// Skip (welcome) or Skip tour (any step): ends it for good, where the person is.
@@ -249,8 +285,8 @@ extension AppModel {
         tourPicking = false
         tourOpening = false
         tourTipRelease = nil
-        tourMovesOn = false
-        tourOwesBookPrompt = false
+        tourKeepsUnread = nil
+        tourDoneOwed = false
         endTourAlerts()
         tourResumeUpdates = false
         tourDeadEnd = false
@@ -263,13 +299,7 @@ extension AppModel {
     /// Done: back to the Library, where the alerts soft-ask (N-1) shows by its own rule. No extra popover.
     func finishTour() {
         endTour()
-        // bug-082: the Library, with no game open. closeGame() went back one game along the trail, onto the one step 1 had opened.
-        nav.detailReleaseID = nil
-        nav.updatesRelease = nil
-        nav.gameID = nil
-        nav.gameTrail = nil
-        nav.trailChapters = nil
-        nav.returnTab = nil
+        closeForTour()
         nav.tab = .library
     }
 
@@ -314,8 +344,17 @@ extension AppModel {
     /// A step also advances when the person does the thing it points at (opens a game, opens Updates).
     func tourNoticed(openedGame: Bool = false, tab: AppTab? = nil) {
         switch tourStep {
-        case .openGame where openedGame: advanceTour()
-        case .updates where tab == .updates: advanceTour()
+        case .openGame where openedGame:
+            // The player opened the game themselves: its newest update is the same step 1, and step 2 waits for Next (bug-339).
+            if let r = nav.gameID.flatMap({ Self.firstTourRelease(releases($0)) }) {
+                tourStep = nil
+                openRelease(gameID: r.gameID, releaseID: r.id)
+                tourTipRelease = r.id
+                tourResumeUpdates = true
+            } else {
+                tourStep = .updates
+            }
+        // Step 2 is on the Updates tab, so opening that tab never ends the tour.
         default: break
         }
     }

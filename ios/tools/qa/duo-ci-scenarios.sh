@@ -1282,7 +1282,8 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     launch -qaRoute settings $TOURARGS
     [ $# -gt 0 ] && { fold "$@"; sleep 3; }; settled "$name" settings "$@" || return 0
     for i in $(seq 1 24); do
-      tapId replayTour && sim-use ui --device "$UDID" 2>/dev/null | grep -qE "Tour, step|tourWelcome" && break
+      # The replay opens one of the demo Library's own games once its history has loaded (bug-338), so give it up to 20 s.
+      if tapId replayTour; then for w in 1 2 3 4 5 6 7 8 9 10; do sleep 2; sim-use ui --device "$UDID" 2>/dev/null | grep -qE "Tour, step|tourWelcome" && break 2; done; fi
       ui=$(sim-use ui --device "$UDID" 2>/dev/null)
       pf=$(echo "$ui" | grep -E '"Settings"|Pause all' | head -2 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()' | tail -1)
       hf=$(echo "$ui" | grep 'Heading  "Settings"' | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()')
@@ -1297,12 +1298,9 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
       sleep 2; snap tourgate "$name-0-welcome"
       sim-use tap --label "Take the tour" --device "$UDID" >/dev/null 2>&1; sleep 4
     fi
-    # s-tour-b-01: Replay tour (and the welcome's Take the tour) opens on the pick-games screen; Skip for now leads on to step 1 (the picker
-    # itself is the -pick step below). Run 51797220258 (ax5 Tabletop): the old walk waited for a welcome that Replay never shows, so
-    # steps 1 to Done were all stills of the picker.
+    # bug-338: with games in the Library a replay skips the pick-games screen (the -pick step below shoots that).
     if sim-use ui --device "$UDID" 2>/dev/null | grep -q "tourPickSkip"; then
-      sim-use tap --label "Skip for now" --device "$UDID" >/dev/null 2>&1; sleep 4
-    else echo "FAIL tourgate $name: the pick-games screen was not on screen after Replay"; FAILED="$FAILED tourgate-$name-pick-first"; fi
+      echo "FAIL tourgate $name: a replay with games in the Library asked for games"; FAILED="$FAILED tourgate-$name-asked"; fi
     sleep 3; snap tourgate "$name-1"
     drag7 "$name-1drag"
     sim-use tap --label "Next" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-2"
@@ -1312,7 +1310,8 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     launch -qaRoute settings $TOURARGS
     [ $# -gt 0 ] && { fold "$@"; sleep 3; }; settled "$name" settings "$@" || return 0
     for i in $(seq 1 24); do
-      tapId replayTour && sim-use ui --device "$UDID" 2>/dev/null | grep -qE "Tour, step|tourWelcome" && break
+      # The replay opens one of the demo Library's own games once its history has loaded (bug-338), so give it up to 20 s.
+      if tapId replayTour; then for w in 1 2 3 4 5 6 7 8 9 10; do sleep 2; sim-use ui --device "$UDID" 2>/dev/null | grep -qE "Tour, step|tourWelcome" && break 2; done; fi
       ui=$(sim-use ui --device "$UDID" 2>/dev/null)
       pf=$(echo "$ui" | grep -E '"Settings"|Pause all' | head -2 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()' | tail -1)
       hf=$(echo "$ui" | grep 'Heading  "Settings"' | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()')
@@ -1377,7 +1376,8 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     fi; }
   tourflow() { local name=$1; shift
     stepgate "$name-pick" tour/pick/selected "tourPickSearch tourPickAdd tourPickSkip tourPickSkipTour" "$@"
-    SCROLLREQ="tourAlertsTurnOn tourAlertsNotNow" stepgate "$name-first" tour/first "tourTipGotIt tourSkipTour" "$@"
+    stepgate "$name-first" tour/first "tourNext tourSkipTour" "$@"
+    stepgate "$name-second" tour/2 "tourDone" "$@"
     case "$name" in
       # bug-227: Not now is always inside the screen in Closed (a button at y 845 on a 678 pt screen cannot be tapped).
       *-closed-*) TOUR_WITHIN=1 stepgate "$name-posetip" tour/pose/prompt "poseTipButton" "$@" ;;
