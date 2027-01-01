@@ -2328,6 +2328,17 @@ list307) # Quinn, bug-307: old dates with their year. Closed, usual then largest
       launch -qaRoute add-via-search/$id/library -libraryLayout tiles -qaAppearance light -UIPreferredContentSizeCategoryName $t; sleep 14; snap list307 "$id-$z-0"; dl "$id $z-0"
       n=2; [ "$z" = L ] || n=4
       for q in $(seq 1 $n); do sim-use swipe --from 200,580 --to 200,280 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap list307 "$id-$z-$q"; dl "$id $z-$q"; done; done; done ;;
+list307b) # Quinn, bug-307: what list307 missed, because its swipes began on the Sort menu or the pinned alerts offer. Largest text: the list, then Inzoi and Dice Gambit with the offer dismissed; Inzoi waits for its source search to end. Then Inzoi at the usual size.
+  dl() { sim-use ui --device "$UDID" 2>/dev/null | grep -E '(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Q[1-4]|Released|Expected|released|expected|ooking for)' | cut -c1-200 | sed "s/^/list307b $1: /"; }
+  sw() { if [ $(($1 % 2)) = 1 ]; then sim-use swipe --from 200,300 --to 200,40 --duration 0.8 --device "$UDID" >/dev/null 2>&1; else sim-use swipe --from 200,580 --to 200,320 --duration 0.8 --device "$UDID" >/dev/null 2>&1; fi; sleep 2; }
+  launch -qaRoute quick/wishlist -libraryLayout list -qaAppearance light -UIPreferredContentSizeCategoryName $AX5; sleep 6
+  for q in 0 1 2 3 4 5 6 7 8 9; do sw $q; snap list307b "list-ax5-$q"; dl "list ax5-$q"; done
+  for e in 279051:ax5 211497:ax5 279051:std; do id=${e%%:*}; z=${e#*:}; if [ $z = ax5 ]; then t=$AX5; nx=184; ny=589; n=6; else t=UICTContentSizeCategoryL; nx=218; ny=604; n=1; fi
+    launch -qaRoute add-via-search/$id/library -libraryLayout tiles -qaAppearance light -UIPreferredContentSizeCategoryName $t; sleep 8
+    sim-use tap -x $nx -y $ny --device "$UDID" >/dev/null 2>&1; sleep 2
+    [ $id-$z = 279051-ax5 ] && sleep 120; for w in $(seq 1 15); do sim-use ui --device "$UDID" 2>/dev/null | grep -qi 'looking for' || break; sleep 8; done; echo "list307b $id $z: waited $w"
+    snap list307b "$id-$z-0"; dl "$id $z-0"
+    for q in $(seq 1 $n); do sw $q; snap list307b "$id-$z-$q"; dl "$id $z-$q"; done; done ;;
 tags82b) # Quinn, #1205: the Library's own list, which tags82's single swipe did not reach. Light then dark, usual size.
   for a in light dark; do
     launch -qaRoute quick/wishlist -libraryLayout list -qaAppearance $a -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 6
