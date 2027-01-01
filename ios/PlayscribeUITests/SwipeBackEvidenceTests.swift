@@ -1,61 +1,47 @@
 import XCTest
 
-/// EVIDENCE ONLY (bug-261, never merged): opens Control's page from its Library tile and drags the back gesture partway, holding it
-/// so a screen recording and the app's -qaSwipeTrace file catch the page mid-swipe. Three drags: a cancel (20%, let go), a slow drag
-/// held at 60%, then a full drag that goes back. The run's workflow reads the trace; this test only drives the gesture.
+/// EVIDENCE ONLY (s-081, never merged): Shelf on one game, from its tile, in the pose the workflow folded to. For each way of stopping
+/// the pull: the cancel, a full swipe back, a hard pull down (and a drag on Tabletop's stage), then a swipe back 0.3 s into the opening,
+/// three times (Apple forums 796805: the tile can vanish). The workflow reads the recording and Documents/qa-shelf.txt.
 final class SwipeBackEvidenceTests: XCTestCase {
     override func setUp() { continueAfterFailure = true }
 
     func testHoldMidSwipe() throws {
-        let env = ProcessInfo.processInfo.environment
-        let size = env["SWIPE_AX5"] ?? "0", pose = env["SWIPE_POSE"] ?? ""
-        for ax5 in size == "both" ? [false, true] : [size == "1"] { walk(ax5: ax5, pose: pose) }
+        let pose = ProcessInfo.processInfo.environment["SWIPE_POSE"] ?? ""
+        for way in ["none", "options", "blocker"] { walk(way: way, pose: pose) }
     }
 
-    private func walk(ax5: Bool, pose: String) {
-        let app = XCUIApplication(), tag = ax5 ? "ax5" : "std"
-        app.launchArguments = ["-qaRoute", "demo", "-qaSwipeTrace", "YES", "-qaShelfTrace", "YES"]
-            + (pose.isEmpty ? [] : ["-qaPose", pose])
-            + (ax5 ? ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"] : [])
+    private func walk(way: String, pose: String) {
+        let app = XCUIApplication()
+        app.launchArguments = ["-qaRoute", "library/playing", "-qaShelfTrace", "YES", "-qaShelfPull", way] + (pose.isEmpty ? [] : ["-qaPose", pose])
         app.launch()
-        let tiles = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'tile-'"))
-        guard tiles.firstMatch.waitForExistence(timeout: 30) else { return XCTFail("\(tag): no tiles at all") }
-        sleep(3)
-        print("EVIDENCE \(tag) tiles " + tiles.allElementsBoundByIndex.map { "\($0.identifier) \($0.frame)" }.joined(separator: "; "))
-        // Control's tile where it is on screen, else the first tile: Book AX5 (run 52605562413) shows two other games and its page
-        // does not scroll from the middle of the window. The swipe is what is under test, not which game.
-        let control = app.descendants(matching: .any).matching(identifier: "tile-control-resonant").firstMatch
-        if pose == "tabletop" || !control.exists { _ = app.scrollUntilHittable(tiles.firstMatch, limit: 5) }
-        let tile = control.exists && control.isHittable ? control : tiles.firstMatch
-        print("EVIDENCE \(tag) window \(app.mainWindow.frame) opens \(tile.identifier)")
+        let tile = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'tile-'")).firstMatch
         let back = app.descendants(matching: .any)["gameBack"]
-        let y = pose == "tabletop" ? 0.75 : 0.5
-        // The cancel lets go at 20% after a still second: at 40% the page went back in every earlier run (e.g. 52605558695), so
-        // those runs hold no cancel at all.
-        for (name, to, hold) in [("cancel", 0.08, 1.0), ("held", 0.6, 4.0), ("complete", 0.85, 0.2)] {
+        // Closed builds its tiles only once they are scrolled to, under the front cover.
+        _ = tile.waitForExistence(timeout: 20)
+        _ = app.scrollUntilHittable(tile, limit: 5)
+        guard tile.exists else { return XCTFail("\(way): no tile") }
+        let w = app.mainWindow, y = pose == "tabletop" ? 0.75 : 0.5
+        func at(_ x: Double, _ y: Double) -> XCUICoordinate { w.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)) }
+        func step(_ name: String, settle: UInt32 = 3, _ drag: () -> Void) {
             if !back.exists { tile.tap() }
-            XCTAssertTrue(back.waitForExistence(timeout: 15), "\(tag) \(name): the page did not open")
-            sleep(3)
-            print("EVIDENCE \(tag) start \(name) \(Date().timeIntervalSince1970)")
-            let w = app.mainWindow
-            w.coordinate(withNormalizedOffset: CGVector(dx: 0.005, dy: y))
-                .press(forDuration: 0.1, thenDragTo: w.coordinate(withNormalizedOffset: CGVector(dx: to, dy: y)),
-                       withVelocity: 250, thenHoldForDuration: hold)
-            sleep(3)
-            print("EVIDENCE \(tag) end \(name) \(Date().timeIntervalSince1970) pageStillOpen=\(back.exists)")
-            if name == "cancel" { XCTAssertTrue(back.exists, "\(tag): the cancelled swipe went back") }
+            XCTAssertTrue(back.waitForExistence(timeout: 15), "\(way) \(name): the page did not open")
+            sleep(settle); let t = Date().timeIntervalSince1970
+            drag(); sleep(3)
+            print("EVIDENCE \(way) \(name) from \(t) pageStillOpen=\(back.exists) tile=\(tile.exists ? "\(tile.frame)" : "gone")")
         }
-        // s-081 (Iris, 1 Jan): the system zoom may close a page that is dragged down from its top. Recorded, not asserted: she decides.
-        for (name, x, from, to) in [("pull", 0.3, 0.3, 0.9), ("stage", 0.4, 0.15, 0.48)] where name == "pull" || pose == "tabletop" {
-            if !back.exists { tile.tap() }
-            XCTAssertTrue(back.waitForExistence(timeout: 15), "\(tag) \(name): the page did not open")
+        step("cancel") { at(0.005, y).press(forDuration: 0.1, thenDragTo: at(0.08, y), withVelocity: 250, thenHoldForDuration: 1) }
+        step("pull") { at(0.3, pose == "tabletop" ? 0.6 : 0.3).press(forDuration: 0.05, thenDragTo: at(0.3, 0.95), withVelocity: 900, thenHoldForDuration: 0) }
+        if pose == "tabletop" { step("stage") { at(0.4, 0.15).press(forDuration: 0.05, thenDragTo: at(0.4, 0.48), withVelocity: 900, thenHoldForDuration: 0) } }
+        step("back") { at(0.005, y).press(forDuration: 0.1, thenDragTo: at(0.85, y), withVelocity: 250, thenHoldForDuration: 0.2) }
+        for i in 1...3 {
+            guard tile.exists, tile.isHittable else { print("EVIDENCE \(way) early\(i): tile not hittable"); break }
+            tile.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+            at(0.005, y).press(forDuration: 0.02, thenDragTo: at(0.8, y), withVelocity: 1500, thenHoldForDuration: 0)
             sleep(3)
-            let w = app.mainWindow, top = pose == "tabletop" && name == "pull" ? 0.6 : from
-            print("EVIDENCE \(tag) start \(name) \(Date().timeIntervalSince1970)")
-            w.coordinate(withNormalizedOffset: CGVector(dx: x, dy: top))
-                .press(forDuration: 0.05, thenDragTo: w.coordinate(withNormalizedOffset: CGVector(dx: x, dy: to)), withVelocity: 900, thenHoldForDuration: 0)
-            sleep(3)
-            print("EVIDENCE \(tag) end \(name) \(Date().timeIntervalSince1970) pageStillOpen=\(back.exists)")
+            print("EVIDENCE \(way) early\(i) pageStillOpen=\(back.exists) tileHittable=\(tile.exists && tile.isHittable)")
+            let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "\(way)-early\(i)"; shot.lifetime = .keepAlways; add(shot)
+            if back.exists { back.tap(); sleep(2) }
         }
         app.terminate()
     }

@@ -42,7 +42,7 @@ extension View {
 
     /// A game page pushed in the Library stack: the zoom when this push gets it, else the stack's own slide.
     @ViewBuilder func shelfDestination(_ gameID: String, in namespace: Namespace.ID?, zooms: Bool) -> some View {
-        if zooms, let namespace { navigationTransition(.zoom(sourceID: gameID, in: namespace)) } else { self }
+        if zooms, let namespace { background { ShelfPullGuard().allowsHitTesting(false).accessibilityHidden(true) }.navigationTransition(.zoom(sourceID: gameID, in: namespace)) } else { self }
     }
 }
 
