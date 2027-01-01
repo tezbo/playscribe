@@ -156,15 +156,20 @@ nonisolated struct ComebackSummary: Hashable {
 
     private static let difficulty = try! NSRegularExpression(pattern: #"(?i)\bdifficult(y|ies)\b|\bstory mode\b"#)
     private static let fix = try! NSRegularExpression(pattern: #"(?i)^\W*(hot)?(fix(ed|es)?|resolved|corrected)\b"#)
+    /// The word alone isn't enough: of the 103 lines it found on 69 games' pages (feed of 31 December), 42 were about something else. A line
+    /// leads when it also says a choice or a change, and isn't a question, a reward, something on a screen or a song's number.
+    private static let says = try! NSRegularExpression(pattern: #"(?i)\b(add(s|ed|itional)?|new|introduc\w+|choose|pick|select\w*|options?|settings?|presets?|custom\w*|available|levels?|default|easier|harder|tougher|reduc\w+|decreas\w+|lower\w*|increas\w+|adjust\w*|rebalanc\w+|balanc\w+|optimi[sz]ed|improve\w*|scal\w+|smoother|tweak\w*|chang\w+|removed|halved|no longer|is for you|pass)\b"#)
+    private static let saysOther = try! NSRegularExpression(pattern: #"(?i)\?$|\b(rewards?|claim\w*|drops?|exp|loot|relic|infamy|difficulty (markers?|skulls?|card|change notifications?)|multipliers?|rating|screen|displays?|scroll|telemetry|preselects?|multiplayer|mobile|handling|fishing|interaction|workaround|aware|in development|future update|keep working|icons?|leaderboards?|matchmaking|require)\b|\(difficulty \d+\)|\bdifficulties (with|in) "#)
     /// The longest line that may lead: about five lines in Closed at the standard text size (Iris). A longer one is skipped, never cut.
     static let longestLead = 200
 
     /// Where a line that mentions difficulty or a story mode comes in its update's list (0 new, 1 balance, 2 the rest); nil when it may not
-    /// lead: a fix (also one the feed filed elsewhere), a spoiler, a greeting or heading, or too long.
+    /// lead: a fix (also one the feed filed elsewhere), a line about something else (`saysOther`), a spoiler, a greeting or heading, or too long.
     static func difficultyRank(_ i: NoteItem, text: String) -> Int? {
         let all = NSRange(text.startIndex..., in: text)
         guard text.count >= 12, text.count <= longestLead, i.category != "fixed", i.spoiler != true,
               difficulty.firstMatch(in: text, range: all) != nil, fix.firstMatch(in: text, range: all) == nil,
+              says.firstMatch(in: text, range: all) != nil, saysOther.firstMatch(in: text, range: all) == nil,
               !FeedLine.isNotAChange(text), !NoteItem.isGreeting(text), !NoteItem.isSpoilerWarning(text) else { return nil }
         return i.category == "new" ? 0 : i.category == "balance" ? 1 : 2
     }

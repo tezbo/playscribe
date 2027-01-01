@@ -8,7 +8,7 @@ struct StuckDifficultyLinesTests {
     private static func at(_ s: String) -> Date { ISO8601DateFormatter().date(from: s + "T00:00:00Z") ?? .distantPast }
     private static let now = at("2026-12-24")
     private static let storyMode = "Update to the Story mode: Pick between the Forgiving game difficulty (previously called Story) and a new Story mode with additional combat assist."
-    private static let markers = "Difficulty Markers will now be applied properly during the Fall Before Dusk quest."
+    private static let overall = "Overall difficulty has been rebalanced."
     private static let abilities = "Adjusted how often enemies use their abilities during combat"
 
     private static func item(_ text: String, _ category: String? = nil, spoiler: Bool? = nil) -> NoteItem {
@@ -28,13 +28,13 @@ struct StuckDifficultyLinesTests {
 
     @Test func theyLeadUnchangedNewThenBalanceThenTheRestTwoAtMost() {
         let r = Self.rel("Update 1.1", "2026-10-22", [
-            Self.item(Self.markers, "other"),
+            Self.item(Self.overall, "other"),
             Self.item("The difficulty of Elite tier dungeons has been decreased.", "balance"),
             Self.item(Self.storyMode, "new"),
         ], keys: ["Animal petting", "Added controller deadzone settings in Options"])
         let s = Self.summary([r])
         // The balance line already shows in the Balance group above, so the next one is used.
-        #expect(s.brings(lead: .balance).first?.changes == [Self.storyMode, Self.markers, "Animal petting"])
+        #expect(s.brings(lead: .balance).first?.changes == [Self.storyMode, Self.overall, "Animal petting"])
         #expect(s.brings(lead: .new).first?.changes == ["Animal petting", "Added controller deadzone settings in Options"], "every other break is as it was")
     }
 
@@ -54,6 +54,25 @@ struct StuckDifficultyLinesTests {
         let s = Self.summary([r])
         #expect(s.difficultyLines.isEmpty)
         #expect(s.brings(lead: .balance).first?.changes == ["Animal petting"])
+    }
+
+    /// Real lines that mention the word and say nothing about how hard the game is to play, then real ones that do.
+    @Test(arguments: [
+        ("Does Disciples: Domination feature different difficulty levels?", false),
+        ("Matriarch - charted by Loosiano (difficulty 45)", false),
+        ("Difficulty Markers will now be applied properly during the Fall Before Dusk quest.", false),
+        ("The Mission Failed screen now displays the correct number of difficulty skulls.", false),
+        ("The higher the difficulty, the more Trial EXP you will earn upon clearing the corresponding room.", false),
+        ("We will keep working on difficulty, especially for solo play.", false),
+        ("Adjusted fishing difficulty for fishing spots in Sunreach and the World Tree area", false),
+        ("New Nightmare difficulty level", true),
+        ("Added Story Mode as an option when starting a new game, as well as a preset in Assist Mode.", true),
+        ("Difficulty pass with fewer markers and civilians on higher difficulties.", true),
+        ("Bot combat is now easier and less frustrating on default difficulty.", true),
+        ("Overall difficulty has been rebalanced.", true),
+    ])
+    func onlyALineAboutHowHardTheGameIsLeads(_ text: String, _ leads: Bool) {
+        #expect((ComebackSummary.difficultyRank(Self.item(text, "new"), text: text) != nil) == leads, "\(text)")
     }
 
     @Test func anOlderUpdateWithOneTakesTheThirdPlaceOnlyWhenNoneOfTheThreeHasOne() {
