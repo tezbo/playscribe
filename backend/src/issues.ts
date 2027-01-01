@@ -2,6 +2,7 @@
 // issue with a stable id, so the app can follow it. A later release whose fixes mention the same thing marks it addressed.
 // Derived from stored notes at export time, so a rule change reaches old releases and nothing needs a new table.
 import { createHash } from 'node:crypto'
+import { PLAIN_FIX } from './ingest/notes.ts'
 import type { NoteSection } from './types.ts'
 
 export interface KnownIssue {
@@ -16,6 +17,8 @@ export interface KnownIssue {
 }
 
 const SECTION = /\bknown\s+(issues?|bugs?|problems?)\b/i
+/** "Resolved Known Issues", "Fixes and Adjustments to Known Issues": a list of what is done. Not "Known issues fixed in next update" or "(unresolved yet)". */
+const DONE_SECTION = /\b(?:fixed|resolved|corrected|addressed)\s+known\b|\bfixes\b.{0,20}\bto\s+known\b/i
 const LINE = /^\s*known\s+(issue|bug|problem)s?\s*[:\-–]\s*/i
 const STOP = new Set(['the', 'a', 'an', 'to', 'of', 'in', 'on', 'for', 'and', 'or', 'is', 'are', 'that', 'with', 'when', 'where', 'fixed', 'fix', 'fixes', 'issue', 'issues', 'bug', 'an', 'be', 'it', 'its', 'not', 'no', 'some', 'players', 'player'])
 
@@ -40,17 +43,39 @@ export const sameIssue = (a: string, b: string) => {
 
 export const issueId = (gameId: string, text: string) => createHash('sha1').update(`${gameId}\n${normalise(text)}`).digest('hex').slice(0, 12)
 
+/** "[Fixed Tomorrow] …", "Fixed in the next update": a promise, so the issue is still open. */
+const NOT_YET = /^(?:fixed|resolved|corrected)\s+(?:tomorrow|soon|in\s+(?:the|our|an?)\s+(?:next|upcoming|future))\b/i
+
+/**
+ * bug-302: a line under "Known issues" that opens by saying the thing is fixed is not an open issue ("Fixed the issue where …",
+ * "[Fixed in Hotfix 1.1.8] …", "Fix: Fixed in 0.28"). Past tense only: "Fix Spazer 4 vegetation" and "Fix: Our team is looking into this" are still to do.
+ */
+export const saysFixed = (text: string) => {
+  const t = text.replace(/^[^\p{L}\p{N}]+/u, '').replace(/^fix\s*:\s*/i, '')
+  return /^(?:fixed|resolved|corrected)\b/i.test(t) && PLAIN_FIX.test(t) && !NOT_YET.test(t)
+}
+
+const GOODBYE =
+  /^(?:(?:once again|as always|and as always),?\s+(?:many\s+)?thank|(?:many\s+)?thank(?:s|\s+you)\b|see (?:you|ya)\b|(?:we )?(?:will )?speak (?:to you )?soon|cheers\s*[!.,]?$|(?:best|kind|warm)?\s*regards\b|sincerely\b|much love\b|all the best\b|take care\b|until next time\b|good ?night\b|good (?:hunting|luck)\b|happy (?:hunting|gaming|playing|driving|helldiving|trails)\b|enjoy\s*(?:!|the (?:update|new|game)\b)|(?:we )?hope you(?:'|’)?(?:ve| will| continue| all)?\b.*\benjoy|have an? (?:great|nice|good|wonderful|lovely|fun)\b|stay \w+(?: \w+)?[,!]$|that(?:'|’)?s (?:all\b.{0,12}\b(?:for (?:now|today)|folks|from us)|it!))/i
+/** A goodbye that also names a fault stays, so no real issue is lost with it. */
+const FAULT = /\b(?:crash\w*|freez\w*|stuck|missing|incorrect\w*|unable|workaround|pop-?up|(?:do|does|is|are|did)(?:n['’]t| not))\b/i
+
+/** bug-302: a post's closing words, read as the last line of its "Known issues" list ("See you soon!"). */
+export const isSignOff = (text: string) => GOODBYE.test(text.replace(/^[^\p{L}\p{N}]+/u, '')) && !FAULT.test(text)
+
 /** Known-issue lines in notes, and the other (non known-issue) lines that can fix them. PC-only lines are ignored. */
 export const splitNotes = (notes: NoteSection[]) => {
   const issues: string[] = []
   const rest: string[] = []
   for (const s of notes) {
     const inSection = SECTION.test(s.title)
+    const done = DONE_SECTION.test(s.title)
     for (const i of s.items) {
       if (i.pcOnly) continue
-      if (inSection) issues.push(i.text.replace(LINE, '').trim())
-      else if (LINE.test(i.text)) issues.push(i.text.replace(LINE, '').trim())
-      else rest.push(i.text)
+      const text = i.text.replace(LINE, '').trim()
+      if (inSection || LINE.test(i.text)) {
+        if (!done && !saysFixed(text) && !isSignOff(text)) issues.push(text)
+      } else rest.push(i.text)
     }
   }
   return { issues, rest }

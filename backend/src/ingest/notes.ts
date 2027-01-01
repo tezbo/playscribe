@@ -117,7 +117,7 @@ const stripLead = (text: string): string[] => {
 
 // bug-298: a line that opens with a plain fix word. Narrower than FIX_VERB, because it overrules the studio's own heading: no "Prevents …" (a
 // perk can prevent things), no "Addressed", no mixed label ("Bug fixes and balance adjustments"), no "Fixed-rate", "Fixed 60 fps" "Fixed camera" or "Fixed Assets: …".
-const PLAIN_FIX = /^(?:(?:bug\s?)?fix(?:e[ds])?|resolved|corrected)\b(?!\s*(?:and\b|&|\/|,|-\w|\d))(?!\s+(?:price|rate|camera|position|cost|amount|damage|time|point|seed|range increase|assets?\s*:)(?!\w))/i
+export const PLAIN_FIX = /^(?:(?:bug\s?)?fix(?:e[ds])?|resolved|corrected)\b(?!\s*(?:and\b|&|\/|,|-\w|\d))(?!\s+(?:price|rate|camera|position|cost|amount|damage|time|point|seed|range increase|assets?\s*:)(?!\w))/i
 
 /** A section titled "Changes" or "Patch Notes" says nothing about its items, so an item whose own first words name the kind of change decides for itself. */
 export const itemCategoryOf = (text: string, section: NoteCategory): NoteCategory => {
