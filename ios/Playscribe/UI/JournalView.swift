@@ -529,6 +529,9 @@ struct NoteSectionView: View {
         // A group whose every line is a spoiler hides its name too: a sub-heading can name a character or a reveal (R-5).
         let titleHidden = !ps5Items.isEmpty && hidden == ps5Items.count && !model.isRevealed(key, gameID: release.gameID)
         let title = titleHidden ? "Hidden for spoilers" : LinkedText.clean(section.title)
+        // One size for every line of the open group, shown yet or not, so "Show more" does not resize the lines above it, unless a line
+        // it shows is narrower for its Follow button (bug-289).
+        let fit = LineFit(open ? shown.map { LinkedText.clean($0.text) } : [], face: .subheadline, bullet: true, from: typeSize)
         let count = Self.countWords(Self.countLine(total: ps5Items.count, hidden: hidden, spoilersShown: model.spoilersShown(release.gameID), titleHidden: titleHidden))
         VStack(alignment: .leading, spacing: 8) {
             Button { model.setExpanded(key, !open) } label: {
@@ -564,11 +567,9 @@ struct NoteSectionView: View {
             .accessibilityValue(open ? "Expanded" : "Collapsed")
             .tappableFrame()
             if open {
-                // One size for every line of the group, shown yet or not, so "Show more" never resizes the lines above it (bug-289).
-                let fit = LineFit(shown.map { LinkedText.clean($0.text) }, face: .subheadline, from: typeSize)
                 let visible = allShown ? ps5Items.count : min(5, ps5Items.count)
                 ForEach(Array(ps5Items.prefix(visible).enumerated()), id: \.offset) { i, item in
-                    NoteItemView(item: item, gameID: release.gameID, key: "\(key):\(i)", fit: fit)
+                    NoteItemView(item: item, gameID: release.gameID, key: "\(key):\(i)")
                 }
                 if ps5Items.count > 5 {
                     Button(allShown ? "Show fewer" : "Show \(ps5Items.count - 5) more") { model.setExpanded("\(key):more", !allShown) }
@@ -579,12 +580,13 @@ struct NoteSectionView: View {
                         .font(PlayscribeFont.footnote).hitTarget()
                     if showPC {
                         ForEach(Array(pcOnly.enumerated()), id: \.offset) { i, item in
-                            NoteItemView(item: item, gameID: release.gameID, key: "\(key):pc:\(i)", fit: fit)
+                            NoteItemView(item: item, gameID: release.gameID, key: "\(key):pc:\(i)")
                         }
                     }
                 }
             }
         }
+        .lineFitList(fit)
         .padding(.horizontal, 10)
         .background(PlayscribeRole.surface.opacity(0.6), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
     }
@@ -595,17 +597,17 @@ struct NoteItemView: View {
     var item: NoteItem
     var gameID: String
     var key: String
-    /// The type size of the group's lines at accessibility sizes.
-    var fit: LineFit
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Text("•").foregroundStyle(PlayscribeRole.textSecondary)
-            VStack(alignment: .leading, spacing: 4) {
-                if item.spoiler == true { SpoilerText(text: item.text, gameID: gameID, key: key) } else { LinkedTextView(text: item.text) }
-                if item.ps5ProOnly { Tag(text: "PS5 Pro") }
+            HStack(alignment: .firstTextBaseline, spacing: LineFit.bulletGap) {
+                Text("•").foregroundStyle(PlayscribeRole.textSecondary)
+                VStack(alignment: .leading, spacing: 4) {
+                    if item.spoiler == true { SpoilerText(text: item.text, gameID: gameID, key: key) } else { LinkedTextView(text: item.text) }
+                    if item.ps5ProOnly { Tag(text: "PS5 Pro") }
+                }
             }
-            .lineFit(fit)
+            .lineFitRow()
             if let issue = model.knownIssue(for: item, in: gameID) {
                 // The line fills the column, so the button sits at its trailing edge with the 16 pt gap it always had.
                 FollowIssueButton(issue: issue).padding(.leading, 8)

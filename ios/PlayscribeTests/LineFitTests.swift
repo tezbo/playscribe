@@ -3,6 +3,21 @@ import Testing
 import UIKit
 @testable import Playscribe
 
+/// The type size each probe was last drawn at.
+@MainActor private final class SizeLog {
+    var size: [String: DynamicTypeSize] = [:]
+    func note(_ name: String, _ s: DynamicTypeSize) { size[name] = s }
+}
+private struct SizeProbe: View {
+    var name: String
+    var log: SizeLog
+    @Environment(\.dynamicTypeSize) private var type
+    var body: some View {
+        let _ = log.note(name, type)
+        Text(name)
+    }
+}
+
 /// bug-289: every line of a list of changes shares one size, the largest at which the list's widest word fits the column.
 @MainActor @Suite(.serialized) struct LineFitTests {
     /// Real lines from the break page's still, each a different length.
@@ -42,6 +57,48 @@ import UIKit
         let pieces = Set(LineFit.candidates(["Quality-of-life and/or https://example.com/a-very-long-address"]))
         #expect(pieces == ["Quality-", "of-", "life", "and/", "or"])
     }
+
+    /// Quinn on #1204: a word with fewer letters can be the wider one, however many longer words the list holds.
+    @Test func aShortWideWordBeatsManyLongNarrowOnes() throws {
+        let narrow = (0..<40).map { "illi" + String(repeating: "il", count: 5) + "\($0)" }
+        let fit = LineFit(narrow + ["MMWWMMWWMM"], face: .body, from: .accessibility5)
+        let alone = LineFit(["MMWWMMWWMM"], face: .body, from: .accessibility5)
+        #expect(LineFit(narrow, face: .body, from: .accessibility5).widest[0] < alone.widest[0], "SETUP: the short word is the wider")
+        #expect(fit.widest == alone.widest)
+    }
+
+    /// Iris on #1204: the bullet shrinks with its line, so its room counts at each size.
+    @Test func aBulletTakesRoomAtEverySize() {
+        let plain = LineFit(Self.changes, face: .body, from: .accessibility5)
+        let bullet = LineFit(Self.changes, face: .body, bullet: true, from: .accessibility5)
+        #expect(zip(plain.widest, bullet.widest).allSatisfy { $1 > $0 + LineFit.bulletGap })
+    }
+
+    /// Iris's pass bar on #1204: heading, then change, then label, each smaller than the one before, at every accessibility size. The page
+    /// draws the real rows; each probe writes the size it was given.
+    @Test(.timeLimit(.minutes(2)), arguments: sizes) func aListsRowsAndLabelsShareOneSizeAndItsHeadingKeepsThePlayers(type: UIContentSizeCategory) async throws {
+        let seen = SizeLog()
+        let player = try #require(DynamicTypeSize(type))
+        let fit = LineFit(Self.changes, face: .body, from: player)
+        let list = VStack(alignment: .leading) {
+            SizeProbe(name: "heading", log: seen)
+            SizeProbe(name: "label", log: seen).lineFitLabel()
+            SizeProbe(name: "wide", log: seen).lineFitRow()
+            HStack { SizeProbe(name: "narrow", log: seen).lineFitRow(); Color.clear.frame(width: 90, height: 10) }   // a Follow button's room
+        }
+        .lineFitList(fit).frame(width: 300)
+        let r = try #require(await FoldHost.renderView(list, pose: HarnessPose.named("closed"), type: type, model: FoldHost.demoModel()))
+        defer { FoldHost.dispose(r) }
+        let wanted = try #require(fit.size(in: 300 - 90 - 8))
+        #expect(wanted < player, "SETUP: the list steps down")
+        #expect(seen.size["heading"] == player)
+        for row in ["label", "wide", "narrow"] { #expect(seen.size[row] == wanted, "\(row)") }
+        // At any one size the label's type is smaller than the change's, and the change's is never larger than a heading at the player's size.
+        for step in WordFitText.steps(from: .accessibility5) {
+            #expect(UIFontMetrics(forTextStyle: .caption1).scaledValue(for: 12, compatibleWith: Self.traits(step)) < LineFit.Face.body.font(step).pointSize)
+        }
+    }
+    private static func traits(_ s: DynamicTypeSize) -> UITraitCollection { UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(s)) }
 
     // MARK: The check itself
 

@@ -21,14 +21,22 @@ nonisolated struct LineFit: Equatable {
     var steps: [DynamicTypeSize] = []
     var widest: [CGFloat] = []
 
-    init(_ lines: [String], face: Face, from size: DynamicTypeSize) {
+    /// The room a row's bullet takes: the bullet, which shrinks with its line, and the 8 pt after it.
+    static let bulletGap: CGFloat = 8
+
+    /// `bullet`: each row is a bullet and its line, and both take the size.
+    init(_ lines: [String], face: Face, bullet: Bool = false, from size: DynamicTypeSize) {
         guard size.isAccessibilitySize else { return }
-        let words = Self.candidates(lines)
-        guard !words.isEmpty else { return }
         steps = WordFitText.steps(from: size)
+        let width = { (s: String, font: UIFont) in (s as NSString).size(withAttributes: [.font: font]).width.rounded(.up) }
+        // Every piece is measured, never picked by its number of letters: "WWDC2026" is wider than "illicitly" (Quinn). The widest few at
+        // one size are the widest at all of them, so only those are measured again.
+        let first = face.font(steps[0])
+        let words = Self.candidates(lines).map { ($0, width($0, first)) }.sorted { $0.1 > $1.1 }.prefix(6).map { $0.0 }
+        guard !words.isEmpty else { steps = []; return }
         widest = steps.map { step in
             let font = face.font(step)
-            return words.map { ($0 as NSString).size(withAttributes: [.font: font]).width.rounded(.up) }.max() ?? 0
+            return (words.map { width($0, font) }.max() ?? 0) + (bullet ? width("•", font) + Self.bulletGap : 0)
         }
     }
 
@@ -38,7 +46,7 @@ nonisolated struct LineFit: Equatable {
         return steps[SizeStepPicker.pick(widest: widest, available: width)]
     }
 
-    /// The longest pieces a line can not break inside, which hold the widest one. A line may break after a hyphen, a dash or a slash, so
+    /// The pieces a line can not break inside. A line may break after a hyphen, a dash or a slash, so
     /// "quality-of-life" counts as its parts. A web address is left out: it fits no column, and would hold the list at the smallest size.
     static func candidates(_ lines: [String]) -> [String] {
         var pieces = Set<String>()
@@ -52,26 +60,61 @@ nonisolated struct LineFit: Equatable {
                 if !piece.isEmpty { pieces.insert(piece) }
             }
         }
-        return Array(pieces.sorted { ($0.count, $0) > ($1.count, $1) }.prefix(12))
+        return pieces.sorted()
     }
     static let breaksAfter: Set<Character> = ["-", "\u{2013}", "\u{2014}", "/"]
 }
 
-extension View {
-    /// Draws this line at its list's size (`LineFit`). The line takes the full column, so the width it reads never depends on the size it
-    /// picks and the two cannot chase each other.
-    func lineFit(_ fit: LineFit) -> some View { modifier(LineFitModifier(fit: fit)) }
+/// The size a list's rows take (nil: the player's own), set by `lineFitList`.
+private struct LineFitSizeKey: EnvironmentKey { static let defaultValue: DynamicTypeSize? = nil }
+extension EnvironmentValues {
+    var lineFitSize: DynamicTypeSize? {
+        get { self[LineFitSizeKey.self] }
+        set { self[LineFitSizeKey.self] = newValue }
+    }
 }
 
-private struct LineFitModifier: ViewModifier {
+/// The narrowest row of a list: one with a Follow button beside it has less room, and every row still takes one size.
+private struct LineFitWidthKey: PreferenceKey {
+    static let defaultValue: CGFloat = .infinity
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = min(value, nextValue()) }
+}
+
+extension View {
+    /// The whole list. Its rows (`lineFitRow`) and labels (`lineFitLabel`) share the size that fits the narrowest row; anything else in it,
+    /// such as the heading, keeps the player's size.
+    func lineFitList(_ fit: LineFit) -> some View { modifier(LineFitList(fit: fit)) }
+    /// One row: the change with its bullet, and the label under it. It takes the full column, so the width it reports never depends on the
+    /// size it is given and the two cannot chase each other.
+    func lineFitRow() -> some View { modifier(LineFitRow(isRow: true)) }
+    /// A label over the rows ("Update 1.2"): it takes the list's size, so it is never larger than the change it belongs to (Iris).
+    func lineFitLabel() -> some View { modifier(LineFitRow(isRow: false)) }
+}
+
+private struct LineFitList: ViewModifier {
     var fit: LineFit
-    @Environment(\.dynamicTypeSize) private var size
     @State private var width: CGFloat = 0
 
     func body(content: Content) -> some View {
         content
-            .dynamicTypeSize(fit.size(in: width) ?? size)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+            .environment(\.lineFitSize, fit.size(in: width))
+            .onPreferenceChange(LineFitWidthKey.self) { width = $0.isFinite ? $0 : 0 }
+    }
+}
+
+private struct LineFitRow: ViewModifier {
+    var isRow: Bool
+    @Environment(\.dynamicTypeSize) private var size
+    @Environment(\.lineFitSize) private var fitted
+
+    func body(content: Content) -> some View {
+        if isRow {
+            content
+                .dynamicTypeSize(fitted ?? size)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background { GeometryReader { g in Color.clear.preference(key: LineFitWidthKey.self, value: g.size.width) } }
+        } else {
+            content.dynamicTypeSize(fitted ?? size)
+        }
     }
 }

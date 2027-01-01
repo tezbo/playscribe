@@ -236,27 +236,29 @@ struct ComebackView: View {
         let items = content.summary.brings(lead: content.lead)
         if !items.isEmpty {
             // One size for the changes of every update here (bug-289).
-            let fit = LineFit(items.flatMap { $0.changes.map(Self.sentence) }, face: .body, from: typeSize)
+            let fit = LineFit(items.flatMap { $0.changes.map(Self.sentence) }, face: .body, bullet: true, from: typeSize)
             VStack(alignment: .leading, spacing: 16) {
                 SectionHeader(title: Self.bringsHeading(items.count))
                 ForEach(items, id: \.releaseID) { b in
                     VStack(alignment: .leading, spacing: 6) {
-                        DateText(b.caption).font(PlayscribeFont.caption.weight(.semibold)).foregroundStyle(PlayscribeRole.textSecondary)
-                        if let n = b.note { Text(n).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary) }
+                        DateText(b.caption).font(PlayscribeFont.caption.weight(.semibold)).foregroundStyle(PlayscribeRole.textSecondary).lineFitLabel()
+                        if let n = b.note { Text(n).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary).lineFitLabel() }
                         if let h = b.headline {
                             WordFitText(text: h, font: PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
                         }
                         ForEach(b.changes, id: \.self) { c in
-                            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                            HStack(alignment: .firstTextBaseline, spacing: LineFit.bulletGap) {
                                 Text("•").accessibilityHidden(true)
-                                Text(Self.sentence(c)).fixedSize(horizontal: false, vertical: true).lineFit(fit)
+                                Text(Self.sentence(c)).fixedSize(horizontal: false, vertical: true)
                             }
                             .font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
+                            .lineFitRow()
                         }
                     }
                     .accessibilityElement(children: .combine)
                 }
             }
+            .lineFitList(fit)
             .accessibilityIdentifier("comebackBrings")
         }
     }
@@ -289,9 +291,10 @@ struct ComebackView: View {
             ForEach(g.lines, id: \.self) { l in
                 VStack(alignment: .leading, spacing: 2) {
                     Text(l.text).font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
-                        .fixedSize(horizontal: false, vertical: true).lineFit(fit)
+                        .fixedSize(horizontal: false, vertical: true)
                     DateText(l.caption).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
                 }
+                .lineFitRow()
                 .accessibilityElement(children: .combine)
             }
             if g.more > 0 {
@@ -299,6 +302,7 @@ struct ComebackView: View {
                     .accessibilityIdentifier("comebackMore")
             }
         }
+        .lineFitList(fit)
     }
 
     private var changed: some View {
