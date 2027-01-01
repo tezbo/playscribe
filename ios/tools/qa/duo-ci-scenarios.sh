@@ -2348,12 +2348,22 @@ per308) # Quinn, #1215 (bug-308): a game whose quarter ended. Dice Gambit as her
   pt 'Button +"(Back|Library)'; pt 'Button +"Upcoming'; sleep 5; snap per308 upcoming-0; pl upcoming-0
   for q in 1 2; do sw $q; snap per308 "upcoming-$q"; pl "upcoming-$q"; done
   fold 90 portrait || { echo "per308 tabletop: FOLD FAILED"; continue; }; sleep 12; snap per308 upcoming-tt; pl upcoming-tt ;;
-per308b) # Quinn for Mara (bug-312): what Beyond Contact says in Add's results, on its page before it is added, and on its page once added. Closed, usual size.
+per308b) # Quinn (#1215, and bug-312 for Mara): what per308 missed. Dice Gambit on the watchlist in the Upcoming tab, Closed then Tabletop; then Beyond Contact (its PS5 rows are only likely): Add's results, its tile and its page.
   L=UICTContentSizeCategoryL
-  pb() { sim-use ui --device "$UDID" 2>/dev/null | grep -Ei '(Beyond|2022|released|expected|ooking for)' | cut -c1-200 | head -14 | sed "s/^/per308b $1: /"; }
-  launch -qaRoute "add/picked/Beyond Contact" -UIPreferredContentSizeCategoryName $L; sleep 10; snap per308b add-row; pb add-row
-  launch -qaRoute index-game/169993 -UIPreferredContentSizeCategoryName $L; sleep 20; snap per308b page-browsed; pb page-browsed
-  launch -qaRoute add-via-search/169993 -UIPreferredContentSizeCategoryName $L; sleep 20; snap per308b page-added; pb page-added ;;
+  pb() { sim-use ui --device "$UDID" 2>/dev/null | grep -Ei '(Beyond|Dice|2022|2026|released|expected|not out|watchlist|coming|ooking for)' | cut -c1-200 | head -14 | sed "s/^/per308b $1: /"; }
+  launch -qaRoute add-via-search/211497 -qaAppearance light -UIPreferredContentSizeCategoryName $L; sleep 20
+  sim-use tap "#rail.status" --wait-timeout 8 --device "$UDID" >/dev/null 2>&1; sleep 3; sim-use tap -x 317 -y 301 --device "$UDID" >/dev/null 2>&1; sleep 2; sim-use tap -x 100 -y 640 --device "$UDID" >/dev/null 2>&1; sleep 3
+  sim-use tap "#gameBack" --wait-timeout 8 --device "$UDID" >/dev/null 2>&1; sleep 4; snap per308b library-wishlist; pb library-wishlist
+  sim-use tap "#libraryTab-upcoming" --wait-timeout 8 --device "$UDID" >/dev/null 2>&1 || sim-use tap -x 279 -y 619 --device "$UDID" >/dev/null 2>&1; sleep 6; snap per308b upcoming-0; pb upcoming-0
+  for q in 1 2; do sim-use swipe --from 200,560 --to 200,320 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap per308b "upcoming-$q"; pb "upcoming-$q"; done
+  launch -qaRoute "add/picked/Beyond Contact" -UIPreferredContentSizeCategoryName $L; sleep 10; snap per308b bc-add-row; pb bc-add-row
+  launch -qaRoute add-via-search/169993 -UIPreferredContentSizeCategoryName $L; sleep 20; snap per308b bc-page; pb bc-page
+  launch -qaRoute add-via-search/169993/library -libraryLayout tiles -UIPreferredContentSizeCategoryName $L; sleep 20; sim-use tap -x 218 -y 604 --device "$UDID" >/dev/null 2>&1; sleep 2
+  for q in 1 2 3; do sim-use swipe --from 200,580 --to 200,260 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 3; snap per308b "bc-tile-$q"; pb "bc-tile-$q"; done
+  launch -qaRoute add-via-search/211497 -qaAppearance light -UIPreferredContentSizeCategoryName $L; sleep 20
+  sim-use tap "#rail.status" --wait-timeout 8 --device "$UDID" >/dev/null 2>&1; sleep 3; sim-use tap -x 317 -y 301 --device "$UDID" >/dev/null 2>&1; sleep 2; sim-use tap -x 100 -y 640 --device "$UDID" >/dev/null 2>&1; sleep 3
+  sim-use tap "#gameBack" --wait-timeout 8 --device "$UDID" >/dev/null 2>&1; sleep 4; sim-use tap "#libraryTab-upcoming" --wait-timeout 8 --device "$UDID" >/dev/null 2>&1 || sim-use tap -x 279 -y 619 --device "$UDID" >/dev/null 2>&1; sleep 4
+  fold 90 portrait || { echo "per308b tabletop: FOLD FAILED"; continue; }; sleep 12; snap per308b upcoming-tt; pb upcoming-tt ;;
 list307b) # Quinn, bug-307: what list307 missed, because its swipes began on the Sort menu or the pinned alerts offer. Largest text: the list, then Inzoi and Dice Gambit with the offer dismissed; Inzoi waits for its source search to end. Then Inzoi at the usual size.
   dl() { sim-use ui --device "$UDID" 2>/dev/null | grep -E '(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Q[1-4]|Released|Expected|released|expected|ooking for)' | cut -c1-200 | sed "s/^/list307b $1: /"; }
   sw() { if [ $(($1 % 2)) = 1 ]; then sim-use swipe --from 200,300 --to 200,40 --duration 0.8 --device "$UDID" >/dev/null 2>&1; else sim-use swipe --from 200,580 --to 200,320 --duration 0.8 --device "$UDID" >/dev/null 2>&1; fi; sleep 2; }
