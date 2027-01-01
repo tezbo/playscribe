@@ -118,6 +118,7 @@ struct NoteItem: Codable {
     let platforms: [Platform]?     // nil means every platform; set when an item is console-only or PC-only
     let ps5ProOnly: Bool
     let spoiler: Bool?             // hide behind a tap
+    let note: Bool?                // a note, instruction or size: shown, never counted as a change (api.md)
 }
 ```
 

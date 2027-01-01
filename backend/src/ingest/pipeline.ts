@@ -4,6 +4,8 @@ import { now, tx, type DB } from '../db.ts'
 import { Blocked, allowedByRobots, type FetchFn } from '../http.ts'
 import { registry, type SourceDef } from '../registry.ts'
 import { isPopular } from '../popular.ts'
+import { isAboutAnotherGame } from '../newsAbout.ts'
+import { namesOtherGame } from '../launches.ts'
 import * as store from '../store.ts'
 import { exactPs5Day, hasLoosePs5Date } from '../ps5Day.ts'
 import type { PlatformStatus, Post } from '../types.ts'
@@ -107,7 +109,8 @@ export const namesAllGames = (db: DB) => {
 
 export const isAboutLongerName = (game: Record<string, any>, title: string, names: string[]) => {
   const reg = registry.games[game.id]
-  const t = norm(title)
+  // The possessive is taken off: "Path of Exile 2's 1.0 patch notes" reads "path of exile 2s" and hid the longer name (bug-314).
+  const t = norm(title.replace(/['\u2019]s\b/gi, ' '))
   const phrase = [game.name, ...(reg?.aliases ?? [])]
     .map(norm)
     .filter((n) => n.trim().length >= 3 && t.includes(n))
@@ -125,8 +128,12 @@ export const isAboutLongerName = (game: Record<string, any>, title: string, name
 // "with" and "and" count too: "Honkai: Star Rail Fills Time Before Major PS5 Update with Zenless Zone Zero Crossover" is Honkai's story, not Zenless's.
 const PASSING_BEFORE = /\b(since|like|than|unlike|inspired by|vs|versus|compared to|similar to|clone of|rivals?|with)\s*(the)?\s*$/
 const ROLE_AFTER = /^(crossover|collab|collaboration|lead|director|creator|developer|designer|artist|composer|dev|studio|boss|founder|ceo|animator|writer|veteran)(\s+(says?|said|is|are|was|thinks|believes|predicts|criticizes|calls)\b|\s*$)/
-export const isPassingMention = (game: Record<string, any>, title: string) => {
+/** A game that once carried a number it dropped: "Overwatch 2" in a headline is Overwatch, not a sequel. */
+const RENAMED = new Set(['overwatch'])
+export const isPassingMention = (game: Record<string, any>, title: string, others: string[] = []) => {
   const reg = registry.games[game.id]
+  // bug-314: names the game and is about another one, wherever the name stands; or is about a numbered sequel ("Subnautica 2 is…" on Subnautica).
+  if (isAboutAnotherGame([game.name, ...(reg?.aliases ?? [])], title, others) || (!RENAMED.has(game.id) && namesOtherGame(game.name, title))) return true
   const t = norm(title)
   const hits = [game.name, ...(reg?.aliases ?? [])]
     .map(norm)
@@ -140,13 +147,20 @@ export const isPassingMention = (game: Record<string, any>, title: string) => {
   return PASSING_BEFORE.test(before) || ROLE_AFTER.test(after)
 }
 
+/** Names and aliases of the games the press writes about: the hand-kept ones and the top 300. */
+const writtenAbout = (db: DB) =>
+  (db.prepare('SELECT id, name, igdb_id FROM games').all() as { id: string; name: string; igdb_id: number | null }[])
+    .filter((g) => registry.games[g.id] || isPopular(g.igdb_id))
+    .flatMap((g) => [g.name, ...((registry.games[g.id] as Record<string, any> | undefined)?.aliases ?? [])])
+
 /** Removes press news rows whose headline only mentions the game in passing (bug-216). */
 export const pruneMentionedNews = (db: DB) => {
   const press = Object.entries(newsSources.sources as Record<string, { newsOnly?: boolean }>).filter(([, v]) => v.newsOnly).map(([id]) => id)
   if (!press.length) return []
   const rows = db.prepare(`SELECT n.game_id AS gameId, n.url, n.title, g.name FROM news n JOIN games g ON g.id = n.game_id WHERE n.source_id IN (${press.map(() => '?').join(',')})`).all(...press) as { gameId: string; url: string; title: string; name: string }[]
   const del = db.prepare('DELETE FROM news WHERE game_id = ? AND url = ?')
-  const gone = rows.filter((r) => isPassingMention({ id: r.gameId, name: r.name }, r.title))
+  const others = writtenAbout(db)
+  const gone = rows.filter((r) => isPassingMention({ id: r.gameId, name: r.name }, r.title, others))
   for (const r of gone) del.run(r.gameId, r.url)
   return gone
 }
@@ -614,6 +628,7 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
   // "Journey") would match any headline, so those stay out.
   const pressNewsGames = [...games, ...popularAutoGames(deps.db, new Set(games.map((g) => g.id)))]
   const allNames = namesAllGames(deps.db)
+  const others = writtenAbout(deps.db)
   lap('games')
 
   for (const game of games) {
@@ -711,7 +726,7 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
       const newsOnly = (newsSources.sources as Record<string, { newsOnly?: boolean }>)[s.id]?.newsOnly === true
       if (s.id in newsSources.sources && (!looksLikePatch(post.title) || newsOnly)) {
         tx(deps.db, () => {
-          for (const g of pressNewsGames.filter((g) => matchesPost(g, post) && !isAboutLongerName(g, post.title, allNames) && !isPassingMention(g, post.title))) addNewsUnlessPromo(deps, summary, g.id, post)
+          for (const g of pressNewsGames.filter((g) => matchesPost(g, post) && !isAboutLongerName(g, post.title, allNames) && !isPassingMention(g, post.title, others))) addNewsUnlessPromo(deps, summary, g.id, post)
           store.markSeen(deps.db, s.id, post.postId, null)
         })
         continue
