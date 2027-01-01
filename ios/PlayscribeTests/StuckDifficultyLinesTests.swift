@@ -111,10 +111,25 @@ struct StuckDifficultyLinesTests {
         #expect(new?.countLine == "Lists 2 new changes" && new?.lines.count == 1 && new?.more == 1, "the count still counts the line shown above")
     }
 
-    @Test func aGroupWithNothingLeftIsItsCountAlone() {
+    /// Iris on #1229, the same for a stuck break: a New group with no line left to list isn't shown.
+    @Test func aNewGroupWithNothingLeftIsNotShown() {
         let s = Self.summary([Self.rel("Update 1.1", "2026-10-22", [Self.item(Self.storyMode, "new")])])
-        let new = s.groups(lead: .balance).first
-        #expect(new?.countLine == "Lists 1 new change" && new?.lines.isEmpty == true && new?.more == 0)
+        #expect(s.brings(lead: .balance).first?.changes == [Self.storyMode])
+        #expect(s.groups(lead: .balance).isEmpty)
+        #expect(s.groups(lead: .new).first?.lines.count == 1, "any other break is as it was")
+        let both = Self.summary([Self.rel("Update 1.1", "2026-10-22", [Self.item(Self.storyMode, "new"), Self.item(Self.abilities, "balance")])])
+        #expect(both.groups(lead: .balance).map(\.heading) == ["Balance since your break"])
+    }
+
+    /// Dawnwalker 1.1's bundled key change says the studio's line in other words; one about difficulty that is in the notes may stay.
+    @Test func aKeyChangeThatSaysTheSameInOtherWordsIsLeftOut() {
+        let bundled = "New Story mode with extra combat assist; the old Story setting is now Forgiving"
+        let r = Self.rel("Update 1.1", "2026-10-22", [Self.item(Self.storyMode, "new"), Self.item(Self.overall, "other"), Self.item("New Nightmare difficulty level", "other")],
+                         keys: [bundled, "New Nightmare difficulty level", "Animal petting"])
+        #expect(Self.summary([r]).brings(lead: .balance).first?.changes == [Self.storyMode, Self.overall, "New Nightmare difficulty level"])
+        #expect(Self.summary([r]).brings(lead: .new).first?.changes.first == bundled, "any other break is as it was")
+        let plain = Self.rel("Update 1.0", "2026-10-22", [Self.item("Animal petting for every cat", "new")], keys: [bundled])
+        #expect(Self.summary([plain]).brings(lead: .balance).first?.changes == [bundled], "with no line of the studio's own, it stays")
     }
 
     /// The feed shortens a long key change with "…": it is still the same line.
