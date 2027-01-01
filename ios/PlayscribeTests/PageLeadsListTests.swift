@@ -75,17 +75,24 @@ struct PageLeadsListTests {
         #expect(HonestMiss.pcOnlyLine([first] + m.releases("t")) == "Updates so far are PC only. None found on PS5 yet.")
     }
 
-    @Test("Every bundled game: with a PS5 group, the page opens on its first row")
+    @Test("Every bundled game with a history: the page opens on its list's first row")
     func everyBundledGameAgrees() {
         let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "leads-\(UUID().uuidString).json"))
-        var checked = 0
+        var ps5Led = 0, pcLed = 0
         for g in m.fixtures.games {
-            guard let first = m.timelineSplit(g.id).ps5.first else { continue }
-            checked += 1
-            #expect(m.selectedRelease(g.id)?.id == first.id, "\(g.id)")
-            if let tour = AppModel.firstTourRelease(m.releases(g.id)) { #expect(tour.id == m.timelineSplit(g.id).ps5.first { $0.launch != true }?.id, "\(g.id), tour") }
+            let list = m.timelineSplit(g.id)
+            if let first = list.ps5.first {
+                ps5Led += 1
+                #expect(m.selectedRelease(g.id)?.id == first.id, "\(g.id)")
+                if let tour = AppModel.firstTourRelease(m.releases(g.id)) { #expect(tour.id == list.ps5.first { $0.launch != true }?.id, "\(g.id), tour") }
+            } else if let first = list.pc.first, !m.ps5Releases(g.id).isEmpty {
+                // Only likely rows over 30 days old: the page opens on the newest row under PC updates.
+                pcLed += 1
+                #expect(m.selectedRelease(g.id)?.id == first.id, "\(g.id)")
+            }
         }
-        #expect(checked >= 5)
+        // Four bundled games have a history: Dawnwalker's is official on PS5, the other three hold only old likely rows.
+        #expect(ps5Led >= 1 && ps5Led + pcLed == 4)
     }
 
     @Test("A game with PC patches alone lists them, and its page still leads with the game")
