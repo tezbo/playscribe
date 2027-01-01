@@ -23,8 +23,10 @@ struct DeckCard: Identifiable, Hashable {
     /// The no-release chip and sub-line: "Can’t get PS5 updates", or "Released 23 Oct".
     var noReleaseWhen: String? {
         if cantGet { return AppModel.cantGetCaption }
-        return date.map { "Released " + AppModel.tileDay($0) }
+        return dayText.map { "Released " + $0 }
     }
+    /// The card's date: the update's day, or, with no release, the game's release date as far as it is known (bug-307).
+    var dayText: String? { date.map { (release == nil ? game.vagueRelease : nil) ?? AppModel.tileDay($0) } }
 
     /// The line under a hero headline for a card with no release: the headline is already the game name, so the line
     /// never repeats it (r053-hero-duplicate-title-no-notes). A game the feed does not follow says so, as the Page does.
@@ -443,13 +445,13 @@ struct DeckCardView: View {
         .accessibilityAddTraits(.isButton)
     }
 
-    private var dateText: String { card.date.map(AppModel.tileDay) ?? "" }
+    private var dateText: String { card.dayText ?? "" }
     private var label: String { Self.label(card, tracked: model.feedTracksGame(card.game.id), noSource: model.hasNoPatchSource(card.game.id)) }
 
     /// The card's one VoiceOver element. It never reads the type size: at AX3 and above the visible summary is dropped (Iris: by
     /// design), and this label is where the summary stays (r054-deck-card-voiceover-label-ax3, Iris's condition).
     static func label(_ card: DeckCard, tracked: Bool, noSource: Bool? = nil) -> String {
-        let dateText = card.date.map(AppModel.tileDay) ?? ""
+        let dateText = card.dayText ?? ""
         if let r = card.release {
             let summary = (r.summary?.isEmpty == false) ? ", \(r.summary!)" : ""
             return "\(card.unread ? card.chipText + ", " : "")\(r.ps5Headline ?? r.displayName), \(card.game.name), \(r.deckVersionChip.map { $0.spokenVersion + ", " } ?? "")\(dateText)\(summary)"
@@ -549,7 +551,7 @@ struct CompactCaption: View {
     /// too short to hold three lines below the chip row on its top edge (Pro Max landscape, Iris).
     var headlineLines = 3
     @Environment(\.dynamicTypeSize) private var typeSize
-    private var dateText: String { card.date.map(AppModel.tileDay) ?? "" }
+    private var dateText: String { card.dayText ?? "" }
 
     /// The summary cut at a word boundary (never mid-word, Iris 2026-11-06): the first sentence if it is short
     /// enough, else whole words up to `limit` characters, then an ellipsis.
@@ -1085,7 +1087,7 @@ struct DeckStage: View {
 
     var body: some View {
         let headline = card.release.map { $0.ps5Headline ?? $0.displayName } ?? card.game.name
-        let dateText = card.date.map { AppModel.tileDay($0) }
+        let dateText = card.dayText
         // The stage's own size comes only from its parent: art and scrim are a background and the caption an overlay,
         // so neither the caption's height nor the clearance can change what the split layout measures. (A caption
         // that set the stage's ideal size let ArrangementView re-pick its arrangement every pass at AX5: a hang.)

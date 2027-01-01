@@ -209,6 +209,16 @@ struct CatalogGame: Codable, Hashable, Identifiable {
         }
     }
 
+    /// "Nov\u{00A0}2026", "Q4\u{00A0}2026" or "2026" for a date known only to its month, quarter or year; nil for an exact day. Such a date is stored as the
+    /// period's last day, so a place that prints a day asks this first: 31 Dec is not when the game came out (bug-307).
+    static func vague(_ d: Date, _ p: DatePrecision?) -> String? {
+        switch p {
+        case .month, .quarter, .year: return period(d, p ?? .day).replacingOccurrences(of: " ", with: "\u{00A0}")
+        case .day, .tbd, nil: return nil
+        }
+    }
+    var vagueRelease: String? { releaseDate?.isoDay.flatMap { Self.vague($0, releasePrecision) } }
+
     /// bug-149: the one rule for "is the game out", read by the stage eyebrow, the tile line, the date line, the Upcoming lists and
     /// the sorts, so no place says "Not out yet" while another says "Out today". A release date is a UTC calendar day (r060-utc-day-labels):
     /// the day is out from its UTC midnight, and `outToday` for the rest of that UTC day (day precision only; a month, quarter or year
