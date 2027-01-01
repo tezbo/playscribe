@@ -39,6 +39,21 @@ struct TileMatchesPageTests {
         #expect(m.tileCaption(row(latest: official)).lead == "Updated")
     }
 
+    @Test("bug-308: a wishlisted game whose year ended stays in Upcoming; only a live PS5 update, not a likely one, makes it out")
+    func onlyAnUpdateProvesAGameOut() throws {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "period-\(UUID().uuidString).json"))
+        m.addGame(CatalogGame(id: "t", name: "T", platforms: [.ps5], releaseDate: "2025-12-31", releasePrecision: .year, coverage: .none), status: .wishlist)
+        #expect(m.game("t")?.releaseState() == .periodPassed)
+        m.addGame(CatalogGame(id: "ahead", name: "Ahead", platforms: [.ps5], releaseDate: "2099-12-31", releasePrecision: .year, coverage: .none), status: .wishlist)
+        #expect(m.upcomingWatched.map(\.id) == ["ahead", "t"], "after the games still ahead")
+        m.data.simulated = [release("Likely", daysAgo: 2, .assumed)]
+        #expect(m.game("t")?.releaseState() == .periodPassed, "seen on PC only")
+        m.data.simulated = [release("Update 1", daysAgo: 2, .official)]
+        #expect(m.game("t")?.releaseState() == .out)
+        #expect(m.game("t")?.ps5DateLine == "Released 2025")
+        #expect(m.upcomingWatched.map(\.id) == ["ahead"])
+    }
+
     @Test("a newer press-reported PS5 update leads the tile as Reported on PS5, and the sort reads its date")
     func reportedTile() {
         let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "tile-rep-\(UUID().uuidString).json"))

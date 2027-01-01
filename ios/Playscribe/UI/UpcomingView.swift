@@ -37,16 +37,20 @@ extension AppModel {
     /// Watched games first (soonest first), then the catalogue's unreleased PS5 games.
     var upcomingWatched: [CatalogGame] {
         data.collection.compactMap { c -> CatalogGame? in
-            guard c.status == .wishlist || c.status == .watching, let g = game(c.gameID), g.isOnUpcomingList || g.releasePrecision == .tbd else { return nil }
+            guard c.status == .wishlist || c.status == .watching, let g = game(c.gameID), g.isOnUpcomingList || g.releasePrecision == .tbd || g.releaseState() == .periodPassed else { return nil }
             return g
-        }.sorted { CatalogGame.upcomingOrder($0, $1) }
+        }.sorted {
+            // bug-308: a game whose period only ended comes after the ones still ahead, so it never fronts them on the stage.
+            let (a, b) = ($0.releaseState() == .periodPassed, $1.releaseState() == .periodPassed)
+            return a != b ? b : CatalogGame.upcomingOrder($0, $1)
+        }
     }
 
     var upcomingMore: [CatalogGame] {
         let inLibrary = Set(data.collection.compactMap { game($0.gameID)?.igdbID })
         let source = UpcomingStore.shared.games.isEmpty ? Self.catalogueUpcoming : UpcomingStore.shared.games
         // A stored game that has since come out (a list fetched yesterday) leaves the Upcoming tab; one out today still shows, as "Out today".
-        return source.filter { g in (g.igdbID.map { !inLibrary.contains($0) } ?? true) && g.releaseState() != .out }
+        return source.filter { g in (g.igdbID.map { !inLibrary.contains($0) } ?? true) && g.releaseState() != .out && g.releaseState() != .periodPassed }
     }
 
     @MainActor private static let catalogueUpcoming: [CatalogGame] = {
@@ -333,7 +337,7 @@ struct UpcomingView: View {
                     return d.isInUTCWeek()
                 }
                 let later = watched.filter { g in !soon.contains { $0.id == g.id } }
-                let laterTitle = soon.isEmpty ? "On your watchlist" : "Coming later"
+                let laterTitle = soon.isEmpty || later.contains { $0.releaseState() == .periodPassed } ? "On your watchlist" : "Coming later"
                 if (duo.pose == .flat || duo.pose == .tabletop) && !Self.usesRows(typeSize) {
                     // At AX3+ the sections are one-column rows, stacked, never packed side by side.
                     // Blocks wrap: two short sections share a row, a long one takes its own (top-aligned).

@@ -946,18 +946,21 @@ struct LibraryShelf: View {
 }
 
 extension AppModel {
+    /// "Update 1.3, May 2025": the tile's date rule, so an older year is never left out (bug-307).
+    static func updateLine(_ name: String, _ d: Date, now: Date = .now) -> String { "\(name), \(tileDay(d, now: now))" }
+
     /// GR-1: one line under a game in the Library, tile or row: the newest PS5 release, else
     /// what is known about the game on PS5.
     /// The tile's shorter caption (D-12): the chip carries Unconfirmed, and the availability line
     /// drops the day.
     func tileLine(_ row: LibraryRow) -> String {
-        if let r = row.latest { return "\(r.displayName), \(r.ps5Date.dayMonth)" }
+        if let r = row.latest { return Self.updateLine(r.displayName, r.ps5Date) }
         if let r = ps5Releases(row.id).first { return "\(r.displayName), announced" }
         return "\(row.game.ps5ShortLine). No notes yet"
     }
 
     func shelfLine(_ row: LibraryRow) -> String {
-        if let r = row.latest { return "\(r.displayName), \(r.ps5Date.dayMonth)" }
+        if let r = row.latest { return Self.updateLine(r.displayName, r.ps5Date) }
         if let r = ps5Releases(row.id).first { return "\(r.displayName), announced" }
         return "\(row.game.ps5AvailabilityLine). No notes yet"
     }
@@ -1760,7 +1763,7 @@ extension AppModel {
         // Source on add: one secondary line under the title while the feed is being read (found, nothing found and failed show the date).
         if sourceSearches[row.id]?.isSearching == true { return (.none, SourceCopy.searching) }
         // The date follows the sort, so the order explains itself (library-sorts spec): the day added or the release day, with the year.
-        if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay) {
+        if let line = sortDateLine(row) {
             return (row.latest.map { isUnread($0) ? .unread : .none } ?? .none, line)
         }
         if let rep = row.reported { return (.reported, Self.tileDay(rep.ps5Date)) }
@@ -1774,7 +1777,7 @@ extension AppModel {
             return (d > .now.addingTimeInterval(-7 * 86400) ? .recent : .older, Self.tileDay(d))
         }
         if let s = newestPCStory(row.id), row.game.releaseDate?.isoDay.map({ s.day > $0 }) ?? true { return (.pcOnly, s.day.shortDay.replacingOccurrences(of: " ", with: "\u{00A0}")) }
-        if let d = row.game.releaseDate?.isoDay { return (.none, Self.tileDay(d)) }
+        if let d = row.game.releaseDate?.isoDay { return (.none, row.game.vagueRelease ?? Self.tileDay(d)) }
         if row.game.notOnPS5Line != nil { return (.notOnPS5, "Not on PS5") }
         if row.game.playsOnPS5AsPS4 { return (.playsOnPS5, "Plays on PS5") }
         return (.none, "TBA")
@@ -1816,9 +1819,8 @@ extension AppModel {
         if sourceSearches[row.id]?.isSearching == true { p.status = nil; p.statusSymbol = nil; return p }
         // bug-165 (Iris): a game Playscribe can't get PS5 updates for says so in place of its date, under every sort.
         if state.kind == .none, cantGetUpdates(row.game) { p.date = Self.cantGetCaption; return p }
-        if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay) {
-            let words = line.split(separator: " ", maxSplits: 1).map(String.init)
-            p.lead = words.first; p.date = words.count > 1 ? words[1] : ""
+        if let line = sortDateLine(row) {
+            (p.lead, p.date) = Self.leadAndDate(line)
             p.newUpdate = state.kind == .unread
             return p
         }
@@ -1829,8 +1831,7 @@ extension AppModel {
         case .reported: p.lead = "Reported on PS5"; p.statusLead = true
         case .none:
             if state.text == "TBA" { p.date = row.game.isAddedByYou ? CatalogGame.addedByYou : "Release date TBA" }
-            else if row.game.releaseState().map({ $0 != .upcoming }) ?? false { p.lead = "Released" }
-            else { p.lead = "Expected" }
+            else { p.lead = CatalogGame.ReleaseWord.of(row.game.releaseState()) }
         case .pcOnly:
             // bug-234 (Iris, 26 Dec, on the Book AX5 still): the tile line is short, whole words, no date: "Seen on PC only"
             // ("Announced only" when no platform is named). The full "PC update, 28 July 2026, not confirmed on PS5" is its VoiceOver label.
@@ -1842,13 +1843,31 @@ extension AppModel {
 
     /// "Added 3 Nov 2026" or "Released 14 Jan 2027" under the Date added and Release date sorts; nil for the other two (the update date
     /// shows as always) and for a release date that is not known. No-break spaces keep a date whole across a wrap.
-    static func sortDateLine(_ sort: LibrarySort, addedAt: Date, releaseDate: Date?) -> String? {
+    /// A game not out yet reads "Expected 1 Feb 2027", and one with only a year or a quarter says just that, never a day (bug-307).
+    static func sortDateLine(_ sort: LibrarySort, addedAt: Date, releaseDate: Date?, precision: DatePrecision? = nil, seenOnPS5: Bool = false,
+                             now: Date = .now) -> String? {
         func full(_ d: Date) -> String { d.shortDay.replacingOccurrences(of: " ", with: "\u{00A0}") }
         switch sort {
         case .added: return "Added " + full(addedAt)
-        case .released: return releaseDate.map { "Released " + full($0) }
+        case .released:
+            return releaseDate.map {
+                CatalogGame.ReleaseWord.of(CatalogGame.releaseState(day: $0, precision: precision, seenOnPS5: seenOnPS5, now: now)) + " "
+                    + (CatalogGame.vague($0, precision) ?? full($0))
+            }
         case .updated, .name: return nil
         }
+    }
+
+    private func sortDateLine(_ row: LibraryRow) -> String? {
+        Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay, precision: row.game.releasePrecision,
+                          seenOnPS5: row.game.seenOnPS5 == true)
+    }
+
+    /// The line's word and its date: "Was expected" and "Q4 2026", never "Was" and the rest (Iris). A date holds only no-break spaces, so
+    /// the last plain space is the one between them.
+    static func leadAndDate(_ line: String) -> (lead: String?, date: String) {
+        guard let space = line.lastIndex(of: " ") else { return (line, "") }
+        return (String(line[..<space]), String(line[line.index(after: space)...]))
     }
 
     /// Accessibility sizes: the tile shows the date alone ("1 May 2027") under the Date added and Release date sorts. A tile column
@@ -1894,7 +1913,7 @@ extension AppModel {
         if sourceSearches[row.id]?.isSearching == true { return "\(row.game.name), looking for PS5 updates, \(row.status.label.lowercased())" }
         if state.kind == .none, cantGetUpdates(row.game) { return "\(row.game.name), can’t get PS5 updates, \(row.status.label.lowercased())" }
         // Under Date added and Release date the caption is that date, so VoiceOver says it (and the new-update cue the spark carries).
-        if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay) {
+        if let line = sortDateLine(row) {
             let words = line.prefix(1).lowercased() + line.dropFirst()
             return "\(row.game.name), \(words), \(row.status.label.lowercased())" + (state.kind == .unread ? ", new update" : "")
         }
@@ -1917,8 +1936,7 @@ extension AppModel {
         case .none:
             // The pill is the short form; VoiceOver gets the full words (Iris, 6589abf).
             if state.text == "TBA" { when = row.game.isAddedByYou ? "added by you" : "release date to be announced" }
-            else if row.game.releaseState().map({ $0 != .upcoming }) ?? false { when = "released \(state.text)" }
-            else { when = "expected \(state.text)" }
+            else { when = "\(CatalogGame.ReleaseWord.of(row.game.releaseState()).lowercased()) \(state.text)" }
         }
         return "\(row.game.name), \(when), \(row.status.label.lowercased())"
     }

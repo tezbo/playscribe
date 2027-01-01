@@ -61,12 +61,40 @@ struct LibrarySortsTests {
         let added = Date(timeIntervalSince1970: 1_730_592_000)   // 3 Nov 2024 UTC
         let released = ISO8601DateFormatter().date(from: "2027-01-14T00:00:00Z")
         let a = AppModel.sortDateLine(.added, addedAt: added, releaseDate: released)
-        let r = AppModel.sortDateLine(.released, addedAt: added, releaseDate: released)
+        let r = AppModel.sortDateLine(.released, addedAt: added, releaseDate: released, now: added.addingTimeInterval(3 * 365 * 86_400))
         #expect(a?.hasPrefix("Added ") == true && a?.contains("2024") == true)
         #expect(r?.hasPrefix("Released ") == true && r?.contains("2027") == true)
         #expect(AppModel.sortDateLine(.released, addedAt: added, releaseDate: nil) == nil)
         #expect(AppModel.sortDateLine(.updated, addedAt: added, releaseDate: released) == nil)
         #expect(AppModel.sortDateLine(.name, addedAt: added, releaseDate: released) == nil)
+    }
+
+    @Test("bug-307: a game not out yet is never Released, and a year or a quarter is never shown as a day")
+    func releaseDatesSayOnlyWhatIsKnown() throws {
+        let now = try #require(ISO8601DateFormatter().date(from: "2027-01-01T04:00:00Z"))
+        func line(_ d: String, _ p: DatePrecision) -> String? {
+            AppModel.sortDateLine(.released, addedAt: now, releaseDate: d.isoDay, precision: p, now: now)?.replacingOccurrences(of: "\u{00A0}", with: " ")
+        }
+        #expect(line("2027-02-01", .day) == "Expected 1 Feb 2027")
+        #expect(line("2026-12-25", .day) == "Released 25 Dec 2026")
+        #expect(line("2026-12-31", .year) == "Was expected 2026")
+        let split = AppModel.leadAndDate("Was expected Q4\u{00A0}2026"), added = AppModel.leadAndDate("Added 3\u{00A0}Nov\u{00A0}2026")
+        #expect(split.lead == "Was expected" && split.date == "Q4\u{00A0}2026", "never \"Was\" and the rest (Iris)")
+        #expect(added.lead == "Added" && added.date == "3\u{00A0}Nov\u{00A0}2026")
+        #expect(line("2027-03-31", .quarter) == "Expected Q1 2027")
+        func game(_ d: String, _ p: DatePrecision) -> CatalogGame {
+            CatalogGame(id: "t", name: "T", platforms: [.ps5], releaseDate: d, releasePrecision: p, coverage: .none)
+        }
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "vague-\(UUID().uuidString).json"))
+        func caption(_ g: CatalogGame) -> String { m.tileCaption(AppModel.LibraryRow(game: g, status: .owned, addedAt: now, unread: 0, latest: nil)).plain }
+        #expect(caption(game("2020-12-31", .year)) == "Was expected 2020")
+        #expect(caption(game("2099-03-31", .quarter)) == "Expected Q1 2099")
+        #expect(DeckCard(game: game("2020-12-31", .year), release: nil, unread: false, date: "2020-12-31".isoDay).noReleaseWhen == "Was expected 2020")
+        var proved = game("2020-12-31", .year)
+        proved.seenOnPS5 = true
+        #expect(caption(proved) == "Released 2020", "bug-308: a live PS5 update proves it")
+        let row = AppModel.LibraryRow(game: game("2020-12-31", .year), status: .owned, addedAt: now, unread: 0, latest: nil)
+        #expect(m.tileAccessibilityLabel(row) == "T, was expected 2020, owned")
     }
 
     @Test("At accessibility sizes the tile shows the sort date alone, day and month together, and always keeps its year (Iris, Quinn, #793)")

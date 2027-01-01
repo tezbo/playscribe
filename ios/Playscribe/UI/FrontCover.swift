@@ -330,9 +330,9 @@ struct FrontCoverPage: View {
 
     /// CM-7: "<Game> cover, update 1.1 on PS5, 22 Oct". A card with no release says when the game came out.
     static func label(_ card: DeckCard) -> String {
-        let day = card.date.map(AppModel.tileDay) ?? ""
+        let day = card.dayText ?? ""
         guard let r = card.release else {
-            return day.isEmpty ? "\(card.game.name) cover" : "\(card.game.name) cover, released \(day)"
+            return day.isEmpty ? "\(card.game.name) cover" : "\(card.game.name) cover, \(card.releaseWord.lowercased()) \(day)"
         }
         let update = r.displayName.prefix(1).lowercased() + r.displayName.dropFirst()
         return "\(card.game.name) cover, \(update) on PS5" + (day.isEmpty ? "" : ", \(day)")

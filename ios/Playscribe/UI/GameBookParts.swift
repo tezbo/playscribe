@@ -1666,7 +1666,7 @@ struct GameTitleWithStatus: View {
             // bug-198 (Iris): the status is a word under the title, nothing to tap (the rail's Status button changes it). Owned shows
             // no word; its play status line below says more.
             if let status = model.entry(gameID)?.status, status != .owned {
-                let upcoming = model.game(gameID).map { $0.isUpcoming || $0.releasePrecision == .tbd } ?? false
+                let upcoming = model.game(gameID).map { $0.isUpcoming || $0.releasePrecision == .tbd || $0.releaseState() == .periodPassed } ?? false
                 Text(status == .wishlist && upcoming ? "On your watchlist" : status.label)
                     .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .dynamicTypeSize(...DynamicTypeSize.accessibility3)
