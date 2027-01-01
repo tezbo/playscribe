@@ -77,6 +77,12 @@ final class FrontCoverPreview {
     }
 }
 
+extension AppModel {
+    /// A dark screen covers the whole app: the update player, a trailer, or Settings' front cover preview. Its clock is white in light
+    /// appearance too, and the status bar's own window has to be told so: `preferredColorScheme` never reaches it (bug-306).
+    var darkCoverUp: Bool { player != nil || trailer != nil || (FrontCoverPreview.available && FrontCoverPreview.shared.open) }
+}
+
 extension View {
     /// Presents the front cover preview when `FrontCoverPreview.shared.open` is set. Applied once, on the Settings form.
     func frontCoverPreview() -> some View { modifier(FrontCoverPreviewPresenter()) }

@@ -351,7 +351,7 @@ struct RootView: View {
         }
         // bug-064: in light mode the status bar is light over art and the player, dark over the cream page (StatusBarTone).
         .background(StatusBarToneAnchor().frame(width: 0, height: 0).accessibilityHidden(true))
-        .onChange(of: model.player != nil || model.trailer != nil, initial: true) { _, up in StatusBarTone.shared.setCover(up) }
+        .onChange(of: model.darkCoverUp, initial: true) { _, up in StatusBarTone.shared.setCover(up) }
         .onChange(of: model.tourActive, initial: true) { _, up in StatusBarTone.shared.setTour(up) }
         // s-07-in-app-browser (Iris, 29 Nov): a web page in the system web view, full screen. bug-187 (product owner, beta 5): Open's
         // form sheet closed on a tap beside it and lost the reader's place, so Open is full screen too and only Done closes it.

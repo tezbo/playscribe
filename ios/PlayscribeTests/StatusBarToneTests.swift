@@ -110,6 +110,18 @@ struct StatusBarToneTests {
 struct StatusBarToneWindowTests {
     private var scene: UIWindowScene? { UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first }
 
+    /// bug-306: the front cover preview is dark art under the clock, as the players are, over a light Settings sheet.
+    @Test func theFrontCoverPreviewCountsAsADarkCover() {
+        let model = AppModel(storeURL: URL.temporaryDirectory.appending(path: "tone-\(UUID().uuidString).json"))
+        let preview = FrontCoverPreview.shared
+        preview.open = false
+        defer { preview.open = false }
+        #expect(!model.darkCoverUp)
+        preview.open = true
+        #expect(model.darkCoverUp == FrontCoverPreview.available)
+        #expect(FrontCoverPreview.available, "the unit build shows internal tools")
+    }
+
     @Test func darkNeverMakesTheWindow() throws {
         let scene = try #require(scene)
         let tone = StatusBarTone()

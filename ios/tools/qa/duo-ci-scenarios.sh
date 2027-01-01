@@ -1741,6 +1741,9 @@ libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Clo
     sim-use tap --label "Back to Library" --device "$UDID" >/dev/null 2>&1; sleep 3
   else echo "no Dawnwalker tile on screen after the scroll"; fi
   state after-back; snap libplace 8-after-back ;;
+coverclock) # bug-306: Closed, the front cover preview from Settings: white clock in light and dark, and the right one again after Close preview.
+  for ap in light dark; do launch -qaRoute cover -qaAppearance "$ap"; sleep 5; snap coverclock "$ap-1-cover"
+    sim-use tap --label "Close preview" --device "$UDID" >/dev/null 2>&1; sleep 3; snap coverclock "$ap-2-closed"; done ;;
 tourplace) # bug-081: tour steps 1 and 2 (the words, the card whole, no ring at AX3 and above) in every pose, standard and AX5 (#703: no spoiler step).
   tourpose() { # name fold-args... ; extra launch args come from $TOURARGS
     local name=$1; shift
