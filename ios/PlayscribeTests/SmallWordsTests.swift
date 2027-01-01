@@ -57,6 +57,15 @@ struct SmallWordsTests {
         #expect(m.tourStep == .updates && m.nav.tab == .updates && m.tourCounts)
     }
 
+    @Test("Step 1 as Open a game: one with no notes leaves the player on its page, still on step 1")
+    func openingAGameWithNoNotesStays() {
+        let m = model()
+        m.startTour(picking: false)
+        m.nav.gameID = "no-such-game"
+        m.tourNoticed(openedGame: true)
+        #expect(m.nav.gameID == "no-such-game" && m.tourStep == .openGame && m.tourTipRelease == nil)
+    }
+
     @Test("bug-339: Done says the tour is over, in the Library, once the outer cover notice has gone")
     func doneSaysSo() {
         let m = onFirstUpdate()

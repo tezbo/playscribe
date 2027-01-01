@@ -1451,7 +1451,7 @@ struct GameRow: View {
             }
             .buttonStyle(.plain)
             .tappableFrame()
-            .tourAnchor(.openGame)
+            .tourAnchor(opening: row.game)
             .gameQuickActions(row.game)
             .background((model.highlight == row.id || model.highlightSet.contains(row.id)) ? PlayscribeRole.action.opacity(0.15) : .clear)
             .squeezePop(id: row.id, isNew: model.highlightSet.contains(row.id))
@@ -1523,7 +1523,7 @@ struct GameTile: View {
     }
 
     var body: some View {
-        tile.tourAnchor(.openGame)
+        tile.tourAnchor(opening: row.game)
     }
 
     private var tile: some View {

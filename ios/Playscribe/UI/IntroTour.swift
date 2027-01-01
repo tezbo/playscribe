@@ -18,12 +18,13 @@ enum TourStep: Int, CaseIterable, Codable {
         }
     }
 
-    /// The spec's copy; an empty Library gets the longer step 1 and 2 bodies.
-    func body(emptyLibrary: Bool) -> String {
+    /// The spec's copy; an empty Library gets the longer step 1 and 2 bodies. `hasGame`: a game with notes is there to open (Iris, 2 Jan).
+    func body(emptyLibrary: Bool, hasGame: Bool = true) -> String {
         switch self {
         case .openGame:
-            emptyLibrary ? "Tap any game to read its latest update. Opening one does not add it to your Library."
-                : "Tap any game to read its latest update."
+            !hasGame ? "Each game has its own page of updates."
+                : emptyLibrary ? "Tap this game to read its newest update. Opening it does not add it to your Library."
+                : "Tap this game to read its newest update."
         case .updates:
             emptyLibrary ? "Updates gathers every patch for your games, newest first. Add games and they appear here."
                 : "Updates lists every patch for your games, newest first."
@@ -39,9 +40,9 @@ enum TourStep: Int, CaseIterable, Codable {
         return bottomBar ? "Updates is in the bottom bar." : "Updates is in the sidebar."
     }
 
-    /// VoiceOver on each new step: "Tour, step 1 of 2. Open a game. Tap any game to read its latest update."
-    func announcement(emptyLibrary: Bool, bottomBar: Bool = false, counts: Bool = true) -> String {
-        let text = "\(spokenTitle(counts: counts)). \(body(emptyLibrary: emptyLibrary))"
+    /// VoiceOver on each new step: "Tour, step 1 of 2. Open a game. Tap this game to read its newest update."
+    func announcement(emptyLibrary: Bool, bottomBar: Bool = false, counts: Bool = true, hasGame: Bool = true) -> String {
+        let text = "\(spokenTitle(counts: counts)). \(body(emptyLibrary: emptyLibrary, hasGame: hasGame))"
         return place(bottomBar: bottomBar).map { "\(text) \($0)" } ?? text
     }
     /// "Tour, step 2 of 2. Everything new", or "Tour. Everything new" when it is the only step this tour shows (bug-319).
@@ -122,10 +123,11 @@ private struct TourAnchorReporter: ViewModifier {
     @Environment(AppModel.self) private var model
     @Environment(\.auditActive) private var active
     var step: TourStep?
+    var game: CatalogGame?
 
     func body(content: Content) -> some View {
         // Only while that step shows: a reader on every tile on each scroll frame made long pages lag (0.2.0).
-        if let step, model.tourStep == step, active {
+        if let step, model.tourStep == step, active, game.map(model.tourOpens) ?? true {
             content.background {
                 GeometryReader { g in
                     Color.clear.preference(key: TourAnchorKey.self, value: [step: [g.frame(in: .global)]])
@@ -140,6 +142,8 @@ private struct TourAnchorReporter: ViewModifier {
 extension View {
     /// Offers this view as the target of a tour step (nil: none).
     func tourAnchor(_ step: TourStep?) -> some View { modifier(TourAnchorReporter(step: step)) }
+    /// Offers this tile as the game to open in step 1, if its newest PS5 update has notes.
+    func tourAnchor(opening game: CatalogGame) -> some View { modifier(TourAnchorReporter(step: .openGame, game: game)) }
 }
 
 // MARK: - Placement (pure, unit tested)
@@ -337,7 +341,8 @@ struct TourOverlay: View {
         .onChange(of: model.tourTipRelease.map { model.tourTipStillNewest($0) }) { _, still in if still == false { model.tourFollowsNewest() } }
         .onChange(of: model.tourStep, initial: true) { _, step in
             guard let step else { return }
-            AccessibilityNotification.Announcement(step.announcement(emptyLibrary: empty, bottomBar: bottomBar, counts: model.tourCounts)).post()
+            AccessibilityNotification.Announcement(step.announcement(emptyLibrary: empty, bottomBar: bottomBar, counts: model.tourCounts,
+                                                                        hasGame: step != .openGame || model.tourHasGameToOpen)).post()
             focused = true
         }
     }
@@ -364,7 +369,7 @@ struct TourOverlay: View {
                             .accessibilityLabel(step.spokenTitle(counts: model.tourCounts))
                             .accessibilityFocused($focused)
                         // The same order at every size: the body, then where the tab lives (Iris, #703).
-                        Text(step.body(emptyLibrary: empty)).font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
+                        Text(step.body(emptyLibrary: empty, hasGame: step != .openGame || model.tourHasGameToOpen)).font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
                         placeLine(step)
                     } else if let r = first {
                         let title = TourFirstUpdateCopy.sayPS5(r)

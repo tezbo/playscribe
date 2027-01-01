@@ -13,10 +13,11 @@ struct IntroTourTests {
         #expect(TourStep.openGame.primary == "Next")
         #expect(TourStep.updates.primary == "Done")
         #expect(TourStep.updates.next == nil)
-        #expect(TourStep.openGame.body(emptyLibrary: true).hasSuffix("Opening one does not add it to your Library."))
+        #expect(TourStep.openGame.body(emptyLibrary: true).hasSuffix("Opening it does not add it to your Library."))
+        #expect(TourStep.openGame.body(emptyLibrary: true, hasGame: false) == "Each game has its own page of updates.")
         #expect(TourStep.updates.body(emptyLibrary: true).hasSuffix("Add games and they appear here."))
         #expect(TourStep.openGame.announcement(emptyLibrary: false)
-                == "Tour, step 1 of 2. Open a game. Tap any game to read its latest update.")
+                == "Tour, step 1 of 2. Open a game. Tap this game to read its newest update.")
         // V-3 and copy rules: no source names, no ellipsis, no dot separators.
         for s in TourStep.allCases {
             for text in [s.title, s.body(emptyLibrary: true), s.body(emptyLibrary: false)] {

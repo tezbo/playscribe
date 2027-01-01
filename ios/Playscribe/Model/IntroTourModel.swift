@@ -321,6 +321,13 @@ extension AppModel {
         }
     }
 
+    /// "Open a game" points at, and speaks of, only a game whose newest PS5 update has notes (Iris, 2 Jan).
+    func tourOpens(_ g: CatalogGame) -> Bool { Self.newestPS5HasNotes(releases(canonicalGameID(g.id) ?? g.id)) }
+    /// Whether the Library on screen has one: its own games, or its Popular row while it is empty.
+    var tourHasGameToOpen: Bool {
+        data.collection.isEmpty ? tourPopular(limit: 18).contains(where: tourOpens) : data.collection.contains { game($0.gameID).map(tourOpens) ?? false }
+    }
+
     /// How far down Popular the tour looks for games with notes.
     static let tourSearchDepth = 400
 
@@ -351,9 +358,8 @@ extension AppModel {
                 openRelease(gameID: r.gameID, releaseID: r.id)
                 tourTipRelease = r.id
                 tourResumeUpdates = true
-            } else {
-                tourStep = .updates
             }
+            // No notes to read: the player stays on the page they opened, still on step 1 with Next showing (Iris, 2 Jan).
         // Step 2 is on the Updates tab, so opening that tab never ends the tour.
         default: break
         }

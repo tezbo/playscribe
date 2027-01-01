@@ -374,7 +374,7 @@ struct TabRoot: View {
         TabView(selection: $model.data.nav.tab) {
             Tab("Library", systemImage: "books.vertical", value: AppTab.library) {
                 LibraryRoot(duo: duo).reportsTabBarInsets(active: model.nav.tab != .updates).auditActive(model.nav.tab == .library).underLowerPanel(duo)
-                    .tourLane(model.nav.tab == .library && (model.nav.gameID == nil && (model.tourWelcome || model.tourStep != nil) || model.tourTipRelease != nil))
+                    .tourLane(model.nav.tab == .library && (model.tourWelcome || model.tourStep != nil || model.tourTipRelease != nil))
             }
             .badge(model.totalUnread)
 
