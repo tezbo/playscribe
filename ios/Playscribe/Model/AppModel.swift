@@ -1979,8 +1979,11 @@ final class AppModel {
         // starting the day before its third newest live PS5 update (so three updates count). No reason given: no reason line.
         // bug-173: add "/major", "/hotfix" or "/mixed" for a simulated update of that kind arriving now (Simulate update's stand-in),
         // and "/3months" for a break back-dated three months (When did you stop?, #1018), in any order after the reason.
+        // bug-313: a number is a game of the PS5 index by its IGDB id (133004 is Assassin's Creed Valhalla), added as a search tap adds it.
         case "comeback" where !parts.isEmpty:
-            let gameID = parts[0]
+            let indexed = Int(parts[0]).flatMap { PS5Index.shared.entry(igdb: $0) }.map { PS5Index.shared.game($0) }
+            let gameID = indexed?.id ?? parts[0]
+            if let indexed, entry(gameID) == nil { addGames([indexed], status: .owned) }
             let extra = Array(parts.dropFirst())
             // `/unsorted` (bug-224): a hotfix whose notes are one unsorted group of 7 changes, as Dawnwalker's Hotfix 1.2.1 in the feed.
             let unsorted = extra.contains("unsorted")
