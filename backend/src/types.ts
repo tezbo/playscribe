@@ -29,6 +29,8 @@ export interface NoteItem {
   category: NoteCategory
   /** The studio marked the line as a spoiler (a [spoiler] span, or it follows a spoiler warning). The app hides it until the player shows spoilers (R-5). */
   spoiler?: boolean
+  /** bug-313: a note, a developer comment or an instruction ("IMPORTANT NOTE: …", "If you encounter any issues, …"). Shown, never counted as a change. Its category is always other. */
+  note?: boolean
 }
 
 export interface NoteSection {
