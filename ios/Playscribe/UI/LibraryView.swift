@@ -1862,10 +1862,13 @@ extension AppModel {
         return "\(words[1])\u{00A0}\(words[2]) \(words[3])"
     }
 
-    /// "12 Oct" this year, "Jul 2025" before, joined by a no-break space so a caption never splits a date across lines at large
+    /// "12 Oct" within 180 days of today, before or after, "Jul 2025" beyond (bug-305, Iris: by calendar year, every December update lost
+    /// its day on 1 January). Counted in UTC days, as patch dates are. Joined by a no-break space so a caption never splits a date across lines at large
     /// sizes ("29 / Oct", "Mar / 2027": r060-tile-dates-ax5). It wraps whole, before any word around it.
-    static func tileDay(_ d: Date) -> String {
-        let day = Date.sameUTCYear(d, .now)
+    static func tileDay(_ d: Date, now: Date = .now) -> String {
+        let cal = Date.utcCalendar
+        let days = cal.dateComponents([.day], from: cal.startOfDay(for: now), to: cal.startOfDay(for: d)).day ?? .max
+        let day = (-180...180).contains(days)
             ? d.dayMonth
             : d.formatted(Date.FormatStyle(locale: Locale(identifier: "en_GB"), timeZone: .gmt).month(.abbreviated).year())
         return day.replacingOccurrences(of: " ", with: "\u{00A0}")
