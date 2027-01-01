@@ -79,18 +79,21 @@ final class UpcomingStore {
 
 extension UpcomingStore.Move {
     /// "Delayed from March", "Moved earlier" or "Now dated"; nil when there is nothing plain to say.
-    var line: String? {
+    var line: String? { words(now: .now) }
+
+    /// The same, with today given (tests pin it).
+    func words(now: Date) -> String? {
         switch kind {
         case "dated": return "Now dated"
         case "earlier": return "Moved earlier"
         case "delayed":
-            guard let was = previousLabel else { return "Delayed" }
+            guard let was = previousLabel(now: now) else { return "Delayed" }
             return "Delayed from \(was)"
         default: return nil
         }
     }
 
-    private var previousLabel: String? {
+    private func previousLabel(now: Date) -> String? {
         guard let previousDate, let d = previousDate.isoDay else { return nil }
         // A previous release date is a UTC day, printed as one (r060-utc-day-labels).
         let cal = Date.utcCalendar
@@ -99,7 +102,10 @@ extension UpcomingStore.Move {
         case "year": return String(year)
         case "quarter": return "Q\((cal.component(.month, from: d) - 1) / 3 + 1) \(year)"
         case "month": return d.formatted(Date.FormatStyle(locale: Date.dayFirst, timeZone: .gmt).month(.wide).year())
-        case "day": return d.formatted(Date.FormatStyle(locale: Date.dayFirst, timeZone: .gmt).day().month(.wide))
+        case "day":
+            // More than about half a year from today, the day alone would read as the nearest one: say its year (bug-307).
+            return abs(d.timeIntervalSince(now)) <= 180 * 86_400
+                ? d.formatted(Date.FormatStyle(locale: Date.dayFirst, timeZone: .gmt).day().month(.wide)) : d.spokenDay
         default: return nil
         }
     }

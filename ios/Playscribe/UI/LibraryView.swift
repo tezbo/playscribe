@@ -1763,7 +1763,7 @@ extension AppModel {
         // Source on add: one secondary line under the title while the feed is being read (found, nothing found and failed show the date).
         if sourceSearches[row.id]?.isSearching == true { return (.none, SourceCopy.searching) }
         // The date follows the sort, so the order explains itself (library-sorts spec): the day added or the release day, with the year.
-        if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay) {
+        if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay, precision: row.game.releasePrecision) {
             return (row.latest.map { isUnread($0) ? .unread : .none } ?? .none, line)
         }
         if let rep = row.reported { return (.reported, Self.tileDay(rep.ps5Date)) }
@@ -1777,7 +1777,7 @@ extension AppModel {
             return (d > .now.addingTimeInterval(-7 * 86400) ? .recent : .older, Self.tileDay(d))
         }
         if let s = newestPCStory(row.id), row.game.releaseDate?.isoDay.map({ s.day > $0 }) ?? true { return (.pcOnly, s.day.shortDay.replacingOccurrences(of: " ", with: "\u{00A0}")) }
-        if let d = row.game.releaseDate?.isoDay { return (.none, Self.tileDay(d)) }
+        if let d = row.game.releaseDate?.isoDay { return (.none, row.game.vagueRelease ?? Self.tileDay(d)) }
         if row.game.notOnPS5Line != nil { return (.notOnPS5, "Not on PS5") }
         if row.game.playsOnPS5AsPS4 { return (.playsOnPS5, "Plays on PS5") }
         return (.none, "TBA")
@@ -1819,7 +1819,7 @@ extension AppModel {
         if sourceSearches[row.id]?.isSearching == true { p.status = nil; p.statusSymbol = nil; return p }
         // bug-165 (Iris): a game Playscribe can't get PS5 updates for says so in place of its date, under every sort.
         if state.kind == .none, cantGetUpdates(row.game) { p.date = Self.cantGetCaption; return p }
-        if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay) {
+        if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay, precision: row.game.releasePrecision) {
             let words = line.split(separator: " ", maxSplits: 1).map(String.init)
             p.lead = words.first; p.date = words.count > 1 ? words[1] : ""
             p.newUpdate = state.kind == .unread
@@ -1845,11 +1845,16 @@ extension AppModel {
 
     /// "Added 3 Nov 2026" or "Released 14 Jan 2027" under the Date added and Release date sorts; nil for the other two (the update date
     /// shows as always) and for a release date that is not known. No-break spaces keep a date whole across a wrap.
-    static func sortDateLine(_ sort: LibrarySort, addedAt: Date, releaseDate: Date?) -> String? {
+    /// A game not out yet reads "Expected 1 Feb 2027", and one with only a year or a quarter says just that, never a day (bug-307).
+    static func sortDateLine(_ sort: LibrarySort, addedAt: Date, releaseDate: Date?, precision: DatePrecision? = nil, now: Date = .now) -> String? {
         func full(_ d: Date) -> String { d.shortDay.replacingOccurrences(of: " ", with: "\u{00A0}") }
         switch sort {
         case .added: return "Added " + full(addedAt)
-        case .released: return releaseDate.map { "Released " + full($0) }
+        case .released:
+            return releaseDate.map {
+                (CatalogGame.releaseState(day: $0, precision: precision, now: now) == .upcoming ? "Expected " : "Released ")
+                    + (CatalogGame.vague($0, precision) ?? full($0))
+            }
         case .updated, .name: return nil
         }
     }
@@ -1897,7 +1902,7 @@ extension AppModel {
         if sourceSearches[row.id]?.isSearching == true { return "\(row.game.name), looking for PS5 updates, \(row.status.label.lowercased())" }
         if state.kind == .none, cantGetUpdates(row.game) { return "\(row.game.name), can’t get PS5 updates, \(row.status.label.lowercased())" }
         // Under Date added and Release date the caption is that date, so VoiceOver says it (and the new-update cue the spark carries).
-        if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay) {
+        if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay, precision: row.game.releasePrecision) {
             let words = line.prefix(1).lowercased() + line.dropFirst()
             return "\(row.game.name), \(words), \(row.status.label.lowercased())" + (state.kind == .unread ? ", new update" : "")
         }
