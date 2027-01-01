@@ -9,6 +9,8 @@ struct PlayStatusRows: View {
     var showsReason = true
     /// bug-235 (Iris): in Add, answered questions fold into one summary row with Change, so the games below get the room.
     var foldsWhenAnswered = false
+    /// The answers have just folded.
+    var onFold: () -> Void = {}
     /// Change opened the questions again; the next full answer folds them.
     @State private var unfolded = false
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -31,6 +33,7 @@ struct PlayStatusRows: View {
         // The last question's answer folds the row, also a changed one. A new reason alone doesn't: "when" may be next.
         .onChange(of: play.stopEstimate()) { _, e in if e != nil { unfolded = false } }
         .onChange(of: play.choice) { _, c in if c == .playing { unfolded = false } }
+        .onChange(of: folded != nil) { _, now in if now { onFold() } }
     }
 
     private func summaryRow(_ summary: String) -> some View {

@@ -282,7 +282,9 @@ PY
     ab_tap "playchip-Got stuck or found it too hard"; sleep 2
     snap addbreak "$1-1-open"; ab_check "$1-1-open"
     ab_tap "playchip-A year or more"; sleep 2
-    ab_top; snap addbreak "$1-2-folded"; ab_check "$1-2-folded"
+    # At AX sizes the page must come back to the folded row by itself (run 53145888380 found it out of sight above): no help there.
+    [ "$2" = "$AX5" ] && [ "${AB_NOFOLD:-}" != 1 ] || ab_top
+    snap addbreak "$1-2-folded"; ab_check "$1-2-folded"
     ab_tap addRow; sleep 3
     # Tabletop's panel is too short for the row and a whole game: picking one scrolled the row off, so come back up to it.
     [ "$3" = 90 ] && ab_top
@@ -335,7 +337,7 @@ PY
              "book-ax1 120 landscape-left UICTContentSizeCategoryAccessibilityM" "openport-ax1 180 portrait UICTContentSizeCategoryAccessibilityM"; do read -r n ang ori sz <<<"$v"
       launch -qaRoute add/type -UIPreferredContentSizeCategoryName "$sz"; sleep 5; [ "$ang" = 0 ] || { fold "$ang" "$ori"; sleep 6; }; snap addbreak "$n-playing-0-start"
       # The chip is whole on the panel at AX5, its bottom 53 pt from the screen's; a swipe for the usual 60 went past it (run 53107145985).
-      AB_CLEAR=50 ab_tap "playchip-Playing now"; sleep 2; ab_top; snap addbreak "$n-playing-1-folded"
+      AB_CLEAR=50 ab_tap "playchip-Playing now"; sleep 3; snap addbreak "$n-playing-1-folded"
       sim-use ui --device "$UDID" 2>/dev/null | grep -E '#playSummary|#addRow|#addPicked' | head -4 | cut -c1-140 | sed "s/^/addbreak $n-playing: /"; [ "$ang" = 0 ] || fold 0 portrait; done
     ab_run tabletop-ax5 $AX5 90 portrait
   fi ;;

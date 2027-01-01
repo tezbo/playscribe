@@ -28,6 +28,8 @@ struct AddGameSheet: View {
     @State private var status: OwnershipStatus = .owned
     /// s-09-play-status: asked on add for Owned games only; unset unless the player chose (we ask, never guess).
     @State private var play: PlayStatus = .unset
+    /// Counts each time the play answers fold into one row (bug-235).
+    @State private var folds = 0
     @State private var query = ""
     /// bug-223 (Sam): when the person last typed; a field just typed in is never let go by the re-ask.
     @State private var lastTyped: Date?
@@ -348,7 +350,7 @@ struct AddGameSheet: View {
 
     /// "Playing it now?" under the status choice: Owned only, and out of the way while the keyboard is up (typingResults).
     @ViewBuilder private var playRow: some View {
-        if status == .owned && !typingCompact && !typingResults { PlayStatusRows(play: $play, foldsWhenAnswered: true) }
+        if status == .owned && !typingCompact && !typingResults { PlayStatusRows(play: $play, foldsWhenAnswered: true, onFold: { folds += 1 }) }
     }
 
     private var statusPicker: some View {
@@ -433,6 +435,7 @@ struct AddGameSheet: View {
                             withAnimation(Motion.moving(.snappy)) { proxy.scrollTo(Self.searchRowID, anchor: .top) }
                         } else if let first = results.first?.id { withAnimation(Motion.moving(.snappy)) { proxy.scrollTo(first, anchor: .top) } }
                     }
+                    .onChange(of: folds) { bringSearchRowUp(proxy) }
             }
         } else if typeSize.isAccessibilitySize && duo.pose != .tabletop {
             // bug-218 (Jun, beta 8, Closed AX5: after a pick the sheet returned to its top and "Add 1 game" sat over the search box, the
@@ -442,14 +445,22 @@ struct AddGameSheet: View {
                 listCore
                     .onChange(of: pickOrder.count) { old, new in
                         guard new > old else { return }
-                        Task { @MainActor in
-                            try? await Task.sleep(for: .milliseconds(350))   // after the bar has laid out and the keyboard has gone
-                            withAnimation(Motion.moving(.snappy)) { proxy.scrollTo(Self.searchRowID, anchor: .top) }
-                        }
+                        bringSearchRowUp(proxy)
                     }
+                    .onChange(of: folds) { bringSearchRowUp(proxy) }
             }
         } else {
             listCore
+        }
+    }
+
+    /// Accessibility sizes: the search row to the top of the list, once the bar or the folded answers have laid out and the keyboard has
+    /// gone. bug-235: the answers fill more than a screen there; when they folded, the page stayed where the last one had been, deep in
+    /// the games, with the folded row out of sight above (Closed AX5, run 53145888380).
+    private func bringSearchRowUp(_ proxy: ScrollViewProxy) {
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(350))
+            withAnimation(Motion.moving(.snappy)) { proxy.scrollTo(Self.searchRowID, anchor: .top) }
         }
     }
 
