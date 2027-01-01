@@ -15,6 +15,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 tools/ci/typography_guard.py --gha
       - run: python3 tools/ci/motion_guard.py --gha
+      # Named text colours reach 4.5:1 on their grounds in light and dark; no fixed colour on a page (bug-293).
+      - run: python3 tools/ci/text_colour_guard.py --gha
       # Pose comes from DuoReader, never device or screen checks (CLAUDE.md).
       - run: python3 tools/ci/pose_source_guard.py --gha
       # Syntax check of the QA shell scripts (Linux bash 5: catches typos, not macOS bash 3.2 differences).

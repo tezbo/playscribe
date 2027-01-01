@@ -50,11 +50,6 @@ phone ──POST /v1/devices──▶ relay (KV)          Feed job (GitHub Actio
   installed, its next request gets 401 and it registers again. A follow-list record that lost its token takes it back on the app's next launch: the app PATCHes `{ apnsToken, environment }` with its key before registering, so it is the same record (bug-relay-optin-cleared-token). A follow-list opt-in (`hourly`) keeps helping: it becomes the
   ids-only record `POST /v1/follows` makes, with the 90-day expiry. The step is never fatal; a report that did not arrive is made again the next time a push to that token fails (r071). Local runs (no `PUSH_QUEUE`) still claim and send in one go.
 
-## Clearing old records, once (bug-279)
-Before 0.8.1 a phone could lose the key to its record without alerts, so "Delete my data" could not reach it. `POST /admin/devices/old` counts
-those records (hourly checks on, no token, last written before Sat 2 Jan 2027, 12 AM AEDT) and, with `{ "delete": true }` after that moment, deletes them if there are at most five.
-Only the workflow "Relay clear old records" calls it, by hand; its answer is encrypted to the key the requester passes. Remove both once it has run.
-
 ## Follow list without alerts (0.5.4)
 `POST /v1/follows` (docs/api.md "Follow list without alerts") stores a record with no token: ids and a key only, `hourly: true`.
 The Worker refuses any other field, so the app's promise ("ids and a random code, nothing else") is enforced on both ends. Such a

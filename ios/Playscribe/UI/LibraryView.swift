@@ -1732,14 +1732,14 @@ struct StatusCircle: View {
         if status == .wishlist {
             Image(systemName: Self.symbol(status))
                 .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(PlayscribeColor.ink950)
+                .foregroundStyle(PlayscribeColor.ink950)   // fixed-ground: the yellow disc behind it
                 .offset(y: 0.5)
                 .frame(width: 20, height: 20)
                 .background(Circle().fill(Color.wishlist))
         } else {
             Image(systemName: Self.symbol(status))
                 .font(.system(size: 11, weight: .bold))
-                .foregroundStyle(.white)
+                .foregroundStyle(.white)   // fixed-ground: the ink label behind it
                 .frame(width: 20, height: 20)
                 // A label on art, not a control: ink, never glass (Iris, over-art-materials).
                 .artLabel(in: Circle())
