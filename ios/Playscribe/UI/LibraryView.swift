@@ -1865,7 +1865,9 @@ extension AppModel {
     /// "12 Oct" for the last 180 days, "Jul 2025" before (bug-305: by calendar year, every December update lost its day on 1 January).
     /// A date still to come has its day only within this calendar year, as before. Counted in UTC days, as patch dates are. Joined by
     /// a no-break space so a caption never splits a date across lines at large sizes ("29 / Oct", "Mar / 2027": r060-tile-dates-ax5). It wraps whole, before any word around it.
-    static func tileDay(_ d: Date, now: Date = .now) -> String {
+    static func tileDay(_ d: Date) -> String { tileDay(d, now: .now) }
+    /// The same, with today given (tests pin it).
+    static func tileDay(_ d: Date, now: Date) -> String {
         let cal = Date.utcCalendar
         let days = cal.dateComponents([.day], from: cal.startOfDay(for: now), to: cal.startOfDay(for: d)).day ?? 0
         let day = (days > 0 ? Date.sameUTCYear(d, now) : days >= -180)
