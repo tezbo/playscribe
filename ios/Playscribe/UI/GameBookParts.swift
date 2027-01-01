@@ -542,6 +542,7 @@ struct GameLinks: View {
                         .fixedSize()
                         .hidden()
                         .accessibilityHidden(true)
+                        .auditActive(false)  // a measure, not a control: its frames must not reach the overlap check
                         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { needed = $0 }
                 )
                 .font(PlayscribeFont.subheadline)
