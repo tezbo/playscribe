@@ -1305,7 +1305,12 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     drag7 "$name-1drag"
     sim-use tap --label "Next" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-2"
     drag7 "$name-2drag"
-    sim-use tap --label "Done" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-3-done"; }
+    sim-use tap --label "Done" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-3-done"
+    # bug-339, bug-341: once "That's the tour." has gone, the Library's alerts offer is whole on the first screen, with no scroll.
+    sleep 5; snap tourgate "$name-4-offer"
+    local of; of=$(ls "$OUT/$SHA-tourgate-$name-4-offer-"*-ui.txt 2>/dev/null | head -1)
+    if grep -q '"Turn on alerts"' "$of" 2>/dev/null && grep -q '"Not now"' "$of"; then echo "PASS tourgate $name: the alerts offer is in the outline after Done: $(grep -E '"(Turn on alerts|Not now)"|Know when your' "$of" | grep -o '([0-9, x-]*)' | tr '\n' ' ')"
+    else echo "FAIL tourgate $name: no alerts offer on the first screen after Done"; FAILED="$FAILED tourgate-$name-offer"; fi; }
   skipgate() { local name=$1; shift
     launch -qaRoute settings $TOURARGS
     [ $# -gt 0 ] && { fold "$@"; sleep 3; }; settled "$name" settings "$@" || return 0
