@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { openDb } from '../src/db.ts'
-import { hotGameIds, launchingGameIds, followedGameIds, hotPollMs, HOT_MAX, HOT_LAUNCH_MAX, FAST_POLL_MS, HOT_POLL_MS } from '../src/hot.ts'
+import { hotGameIds, launchingGameIds, followedGameIds, hotPollMs, HOT_MAX, HOT_FIRST, HOT_LAUNCH_MAX, FAST_POLL_MS, HOT_POLL_MS } from '../src/hot.ts'
 import { seedAutoGames } from '../src/ingest/autoRegistry.ts'
 import { trackedGames } from '../src/ingest/pipeline.ts'
 import * as store from '../src/store.ts'
@@ -82,4 +82,21 @@ test('bug-309: in a busy week the hot set takes the launches nearest to their da
   assert.equal(hot.filter((id) => id.startsWith('l2-')).length, 10)
   assert.ok(hot.includes('patched') && !hot.some((id) => id.startsWith('l0-')))
   assert.equal(trackedGames(db, at).filter((g) => /^l\d-/.test(g.id)).length, 40)
+})
+
+test('bug-309: a launching game keeps its place when players follow more games than the set holds', () => {
+  const db = openDb(':memory:')
+  seed(db)
+  const now = at.toISOString()
+  db.prepare('INSERT INTO devices (id, key_hash, apns_token, environment, locale, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)').run('d1', 'h', 't', 'production', 'en', now, now)
+  for (let i = 0; i < HOT_MAX + 10; i++) {
+    store.upsertAutoGame(db, { id: `followed-${i}`, name: `Followed ${i}`, steamAppId: 100 + i })
+    db.prepare('INSERT INTO follows (device_id, game_id, notify) VALUES (?, ?, ?)').run('d1', `followed-${i}`, 'all')
+  }
+  const hot = [...hotGameIds(db, at, ['pinned'])]
+  assert.equal(hot.length, HOT_MAX)
+  for (const id of ['launched-last-week', 'launch-today', 'launch-soon']) assert.ok(hot.includes(id), id)
+  // No followed game loses a place to them: the first 40 are as before, and the rest of the room goes to followed games.
+  assert.equal(hot.filter((id) => id.startsWith('followed-')).length, HOT_MAX - 4)
+  assert.equal(hot.slice(0, HOT_FIRST).filter((id) => id.startsWith('launch')).length, 0)
 })
