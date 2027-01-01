@@ -454,6 +454,17 @@ removemenu) # s-06-remove-row-ax5-wrap + r060-version-chip-spoken: the game's st
   sim-use swipe --from 200,500 --to 200,200 --device "$UDID" >/dev/null 2>&1; sleep 2; snap removemenu 1b-closed-portrait-AX5-scrolled-to-remove
   launch -qaRoute gamepage/dawnwalker -qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5; tapRail status; snap removemenu 2-closed-landscape-AX5
   launch -qaRoute gamepage/dawnwalker -qaOrientation portrait -UIPreferredContentSizeCategoryName $AX5; fold 90 portrait; tapRail status; snap removemenu 3-tabletop-AX5 ;;
+pagegap) # s-082, G-4a: every two-page screen in Book (std), the game page and the Add panel in Open landscape, three screens in Book at AX5.
+  # Each step's outline gives the edges: left page content ends by 451.5, right page content starts from 499.5.
+  for r in library/playing library/upcoming two-update/updates news gamepage/dawnwalker comeback/dawnwalker/bug add; do
+    launch -qaRoute "$r"; fold 90 landscape-left; sleep 5; snap pagegap "book-std-$(echo "$r" | tr '/' '_')"
+  done
+  for r in gamepage/dawnwalker add; do launch -qaRoute "$r"; fold 180 landscape-left; sleep 5; snap pagegap "open-std-$(echo "$r" | tr '/' '_')"; done
+  for r in library/playing gamepage/dawnwalker add; do
+    launch -qaRoute "$r" -UIPreferredContentSizeCategoryName $AX5; fold 90 landscape-left; sleep 5; snap pagegap "book-ax5-$(echo "$r" | tr '/' '_')"
+  done ;;
+pagegapgame) # s-082 before and after: the game page alone, run with app_ref main for the before
+  for a in 90 180; do launch -qaRoute gamepage/dawnwalker; fold $a landscape-left; sleep 5; snap pagegapgame "a$a-std"; done ;;
 lane) # AX/VoiceOver lane (0.6.0): LANE_ROUTES (space list of -qaRoute values), each at AX5 in Closed portrait, Closed landscape and Tabletop;
   # first screen then scrolled to the end, so a baseline on main and the PR share one matrix. LANE_AX (AX5|std) picks the text size.
   size=$AX5; [ "${LANE_AX:-AX5}" = std ] && size=UICTContentSizeCategoryL
