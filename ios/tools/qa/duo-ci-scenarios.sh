@@ -2018,7 +2018,9 @@ tourreal|tourreal-ax5) # Quinn (Nadia, #1143 with #1144): the REAL first run wit
   trtap '#tourPick-dawnwalker' || trtap '#tourPick-[a-z0-9]' || { trout pick; snap "$s" 1-pick; continue; }
   sleep 2; snap "$s" 1-picked; trtap '#tourPickAdd' || { trout pick; continue; }
   for k in $(seq 1 15); do sim-use ui --device "$UDID" 2>/dev/null | grep -q '#tourTipGotIt' && break; sleep 2; done
-  snap "$s" 2-tip; trout tip; sleep 6
+  snap "$s" 2-tip; trout tip
+  if [ "$s" = tourreal-ax5 ]; then sleep 20; snap "$s" 2b-tip-20s-untouched; trout tip20; fi # Jun's fault 5: does the first tip stay with nothing pressed?
+  sleep 6
   trtap '#tourTipGotIt' || continue; sleep 4; snap "$s" 3-offer; trout offer
   trtap '#tourAlertsNotNow' || continue; echo "tourreal: Not now tapped $(date -u +%H:%M:%SZ)"; sleep 3; snap "$s" 4-after-not-now-3s; trout after; sleep 25; snap "$s" 5-later ;;
 splitrest) # Quinn (#1158 bug-261): does the Open two-page split survive a page pushed ON TOP of the game page? The break page is pushed over it, and iOS slides the page underneath left. Open landscape std: break page, Back (game page), tap the "Since your break" row (break page again), Back, then once more with an edge swipe. The two columns must sit where they sat the first time.
