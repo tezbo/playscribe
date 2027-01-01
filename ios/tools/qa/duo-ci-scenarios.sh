@@ -2281,6 +2281,22 @@ breaklines) # Quinn, bug-295 and bug-296: the lines under the name on a break pa
   launch -qaRoute add-via-search/1905 -UIPreferredContentSizeCategoryName $L; sleep 25; snap breaklines fortnite-added
   sim-use tap --label "Companion" --device "$UDID" >/dev/null 2>&1; sleep 4; snap breaklines fortnite-companion; echo "breaklines fortnite-companion: $(sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'time to beat|at a glance|Modes' | cut -c1-160 | tr '\n' ';')" # bug-300: no Time to beat row, no gap
   one fortnite-bug igdb-1905/bug $L 1; one fortnite-stuck igdb-1905/stuck $L 0; one fortnite-bug-ax5 igdb-1905/bug $AX5 1 ;;
+fit82) # Quinn, #1204 (bug-289, bug-291): change lines keep words whole. Closed at the largest text: Dawnwalker's break page; Update 1.1's open "General" group; Arc Raiders' Known Issues with Follow buttons; Darktide's mixed group. Then usual size for the same update and the Follow row, and the Library in Book with many updates.
+  L=UICTContentSizeCategoryL
+  pg() { for q in $(seq 1 "$2"); do sim-use swipe --from 233,560 --to 233,260 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap fit82 "$1-$q"; done; }
+  grp() { # grp <pattern> <name>: scroll until the group's button is on screen, tap it, still
+    local r x y k; y=""; for k in 1 2 3 4 5 6 7 8 9 10 11 12; do r=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E "Button +\"$1" | head -1); x=""; y=""
+      read -r x y <<<"$(echo "$r" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}')"
+      [ -n "$y" ] && [ "$y" -gt 70 ] && [ "$y" -lt 520 ] && break; y=""; sim-use swipe --from 233,520 --to 233,300 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; done
+    echo "fit82 $2: ${r:-NOT LISTED} at ${y:-NOT TAPPED}" | cut -c1-200; [ -z "$y" ] || echo "$r" | grep -q Expanded || sim-use tap -x "$x" -y "$y" --device "$UDID" >/dev/null 2>&1; sleep 3; snap fit82 "$2-0"; }
+  launch -qaRoute comeback/dawnwalker/bug -UIPreferredContentSizeCategoryName $AX5; sleep 12; snap fit82 break-ax5-0; pg break-ax5 7
+  for z in ax5:$AX5 std:$L; do n=${z%%:*}; c=${z#*:}
+    launch -qaRoute release/dawnwalker/dawnwalker@1.1 -UIPreferredContentSizeCategoryName $c; sleep 6; grp "General" "update-$n"; pg "update-$n" 2
+    launch -qaRoute release/arc-raiders/arc-raiders@2.12.0 -UIPreferredContentSizeCategoryName $c; sleep 15; grp "Known Issues" "follow-$n"; pg "follow-$n" 2
+    sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'follow' | cut -c1-200 | sed "s/^/fit82 follow-$n: /"; done
+  launch -qaRoute add-via-search/135998/library -UIPreferredContentSizeCategoryName $L; sleep 25
+  launch -qaRoute release/igdb-135998/warhammer-40-000-darktide-135998@1.14.3 -UIPreferredContentSizeCategoryName $AX5; sleep 15; grp "Known Issues" mixed-ax5; pg mixed-ax5 3
+  for z in ax5:$AX5 std:$L; do n=${z%%:*}; launch -qaRoute many-updates -UIPreferredContentSizeCategoryName ${z#*:}; fold 120 landscape-left || { echo "fit82 book $n: FOLD FAILED"; continue; }; sleep 8; snap fit82 "book-$n"; done ;;
 tags82) # Quinn, #1205 (bug-293, bug-294): light then dark, usual size. The Library as a list with Owned, Watching and Wishlist rows (quick/wishlist), then the rail's own status list in Closed landscape and, last, Tabletop, scrolled to "Remove from library". Contrast is measured from these stills.
   L=UICTContentSizeCategoryL
   tl() { sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Owned|Wishlist|Watching|Remove from|rail.status' | cut -c1-170 | head -12 | sed "s/^/tags82 $1: /"; }
