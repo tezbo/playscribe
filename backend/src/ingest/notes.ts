@@ -103,7 +103,7 @@ export const categoryOf = (title: string): NoteCategory =>
         : 'other'
 
 // mf-04: words that make a "reduced"/"increased" line a setting or presentation change, not a change to how the game plays.
-const PRESENTATION = /\b(volumes?|sound|audio|music|voice[- ]?over|subtitles?|captions?|fonts?|text size|menus?|hud|ui|cursor|icons?|tooltips?|camera|resolution|frame ?rate|fps|textures?|lighting|shadows?|brightness|colou?rs?|cutscenes?|loading screens?|animations?)\b/i
+const PRESENTATION = /\b(interaction prompts?|volumes?|sound|audio|music|voice[- ]?over|subtitles?|captions?|fonts?|text size|menus?|hud|ui|cursor|icons?|tooltips?|camera|resolution|frame ?rate|fps|textures?|lighting|shadows?|brightness|colou?rs?|cutscenes?|loading screens?|animations?)\b/i
 // A line that says a fault is gone: a fix verb, a "bug fixes" label, or "no longer / now correctly" beside a fault word.
 const FIX_VERB = /^(?:(?:minor|small|various|several|multiple|some|many|other|general|more)\s+)?(?:(?:bug|stability|crash|localization|localisation|text)\s+)?(?:fix(?:ed|es|ing)?|resolved|resolves|corrected|corrects|addressed|addresses|prevented|prevents|patched)\b(?!\s+(?:price|rate|camera|position|cost|amount|damage|time|point))/i
 const FIXED_WORD = /\bfixed\b(?!\s+(?:price|rate|camera|position|cost|amount|damage|time|point))|\bfix(?:es)?\s+(?:an?|the|for|issues?|some|where|many|several)\b/i
@@ -171,8 +171,46 @@ const TUNED_FIGURE = [
 ]
 const isTunedFigure = (t: string) => t.length <= 200 && TUNED_FIGURE.some((r) => r.test(t))
 
-/** A section titled "Changes" or "Patch Notes" says nothing about its items, so an item whose own first words name the kind of change decides for itself. */
+/**
+ * bug-328 (Control Resonant 1.4.0 "Reduced artifacts in the opening credits", "Adjusted many areas … to stop players from getting out of bounds"):
+ * the opening verb alone made a line balance. What the verb acts on decides first. Three narrow kinds, each only for a line that opens with a tuning verb:
+ * less of a fault ("Reduced stuttering when …") and a change made to end one ("Adjusted collision … to prevent players getting stuck") are fixes; load
+ * times, memory and processor use are neither a fix nor a game value. A line that names a stat before its "to prevent" keeps its type: the stat did change.
+ */
+const LESS_OF = '^(?:(?:slightly|further|greatly|significantly|drastically|somewhat|massively)\\s+)?(?:reduced|reduces|decreased|lowered|minimi[sz]ed)\\s+'
+const SOME_OF = "(?:(?:the|some|any|a|of|many|various|several|certain|potential|possible|occasional|overall|frequent|temporary|random|minor|amount|number|frequency|severity|likelihood|chances?|risk|instances|occurrences?|rate|cases|and|visual|visible|graphical|text|texture|shadow|camera|audio|network|server|client|input|micro|object|lod|image|screen|ui|in-game|frame|cpu|noticeable|excessive|unwanted|general|performance)\\s+){0,6}"
+const LESS_FAULT = [
+  new RegExp(`${LESS_OF}${SOME_OF}(?:micro-?)?(?:stutter(?:s|ing)?|flicker(?:ing|s)?|hitch(?:es|ing)|jitter(?:ing)?|pop-?(?:in|ping)|clipping|z-fighting|ghosting|desyncs?|rubber-?banding|glitch(?:es|ing)?|crash(?:es|ing)|(?:micro-?)?freezes|soft-?locks?|lag(?! time)(?:ging|s)?|memory leaks?|crash frequency|frame drops?|(?:driver|game) crashes|issues?)\\b(?!\\s+(?:damage|zone|site|grenade|chance|duration|effect|radius))`, 'i'),
+  new RegExp(`${LESS_OF}${SOME_OF}(?:(?:visual|graphical|rendering|lighting|shadow|compression|volumetric|ghosting)\\s+art[ei]facts?\\b|art[ei]facts?\\b[^.]{0,30}\\b(?:credits|screens?|sky|shadows?|reflections?|lighting|textures?|rendering|cutscenes?))`, 'i'),
+]
+const TUNES = /^(?:(?:slightly|further|greatly|significantly)\s+)?(?:adjust(?:ed|s)|reworked|tuned|increas(?:ed|es)|decreas(?:ed|es)|reduc(?:ed|es)|lowered|raised|rebalanced|changed)\b/i
+const TO_END_A_FAULT =
+  /\b(?:to|so as to|in order to)\s+(?:help\s+)?(?:better\s+)?(?:prevent|stop|avoid|fix|address|resolve|eliminate|remove|reduce)\b[^.:]{0,110}?\b(?:(?:get(?:ting)?|be(?:ing|coming)?|become)\s+(?:\w+\s+)?stuck|stuck|out[- ]of[- ]bounds|clipping|soft-?lock\w*|crash(?:es|ing)|fall(?:ing)?\s+(?:through|out of)|progression\s+(?:block\w*|break\w*|issues?)|block(?:ing|ed)?\s+progress\w*|overlap(?:s|ping)?|cut off|(?:navigation|collision|visual|clipping|pathing|minor|various)\s+(?:issues?|bugs?)|(?:occasional\s+)?bugs?|stutter\w*|flicker\w*)\b/i
+const LESS_LOAD = new RegExp(`${LESS_OF}(?:(?:the|overall|initial|in-game|some|a|amount|of|game|game['’]s|system|cpu|extraction|level|map|world|terrain|texture|system|video|peak|general)\\s+){0,5}(?:load(?:ing)?\\s+times?|(?:cpu|gpu)(?:\\s+and\\s+(?:memory|vram|ram|cpu|gpu))?\\s+cost|(?:memory|vram|ram|cpu|gpu|disk|bandwidth)(?:\\s+and\\s+(?:memory|vram|ram|cpu|gpu))?\\s+(?:usage|use|footprint|load|consumption|overhead|used|requirements)|save file sizes?|file sizes?|(?:build|install(?:ation)?|download)\\s+sizes?|draw calls)\\b`, 'i')
+/** How words read, not how the game plays: the text itself is what was adjusted ("Adjusted some quest text to better explain …"). */
+const TEXT_OBJECT = /^(?:(?:slightly|further)\s+)?(?:adjusted|increased|decreased|reduced|reworked|changed|lowered|raised)\s+(?:(?!and\b|or\b|for\b|to\b|of\b|on\b|in\b|from\b|with\b)[\p{L}'’-]+\s+){0,4}(?:texts?|wording|typography|button prompts?|(?:size|length|width|spacing|position) of (?:the )?(?:[\p{L}-]+ ){0,2}texts?)\b/iu
+const FOR_PERFORMANCE = /\b(?:to (?:further )?(?:improve|increase|boost|optimi[sz]e|help(?: with)?)|for (?:better|improved|a (?:small|slight))?)\s*(?:(?:the|overall|game|visual|rendering|server|better|general)\s+){0,2}(?:performance|frame ?rates?|fps|readability|legibility)\b(?! of)/i
+const VALUE_BEFORE = new RegExp(`\\b(?:${STAT}|range|values?|prices?|costs?)\\b`, 'i')
+const notBalance = (text: string): NoteCategory | undefined => {
+  if (text.length > 300) return undefined
+  const [bare = text, labelled = text] = stripLead(text)
+  for (const t of [bare, labelled]) {
+    if (LESS_FAULT.some((r) => r.test(t))) return 'fixed'
+    if (LESS_LOAD.test(t) || TEXT_OBJECT.test(t)) return 'other'
+    const p = TUNES.test(t) ? FOR_PERFORMANCE.exec(t) : null
+    if (p && !VALUE_BEFORE.test(t) && !/\b(?:attacks?|jump|strikes?|powerful|damage)\b/i.test(t)) return 'other'
+    const m = TUNES.test(t) ? TO_END_A_FAULT.exec(t) : null
+    if (m && !VALUE_BEFORE.test(t.slice(0, m.index)) && !/\b(?:difficulty|too (?:weak|strong|powerful|easy|hard))\b/i.test(t)) return 'fixed'
+  }
+  return undefined
+}
 export const itemCategoryOf = (text: string, section: NoteCategory): NoteCategory => {
+  const kind = openingCategoryOf(text, section)
+  return kind === 'balance' ? (notBalance(text) ?? kind) : kind
+}
+
+/** A section titled "Changes" or "Patch Notes" says nothing about its items, so an item whose own first words name the kind of change decides for itself. */
+const openingCategoryOf = (text: string, section: NoteCategory): NoteCategory => {
   // mf-04: a volume, menu or camera change is never a change to how the game plays, whatever its verb or its heading.
   if ((section === 'balance' || section === 'other') && PRESENTATION.test(text) && /^[\s·•・*\-–—\d.)]*(?:adjusted|increased|decreased|reduced|reworked|tuned|lowered|raised|changed)\b/i.test(text) && !/\b(damage|health|cost|cooldown|drop rate|spawn|speed|range|recoil)\b/i.test(text)) return 'other'
   // bug-298: "New content" over a list of "Fixed …" lines (Vampire Survivors 1.15) made 66 fixes count as new things.
@@ -273,7 +311,7 @@ const HAS_WORD = /[\p{L}\p{N}]/u
  * or something new, or tells the player to do something, is kept whole. A goodbye with no closing mark may be a name (the perk "Stay Limber").
  */
 const SAYS_MORE =
-  /\d|[:?"“”>]|^\s*\/|\b(?:new(?! year)|now easier|dropping|next season|corrections?|adjustments?|we(?:['’]ve| have) (?:made|done)|another (?!great)[^.!?]*\b(?:update|patch|hotfix) here|fix\w*|bugs? (?:where|with|that)|patched|hotfix(?:ed)?|address\w*|solv\w*|issues? (?:where|with|that)|crash\w*|stuck|missing|unable|workaround|restart|reboot|download|install|coming|launch\w*|releas\w*|announc\w*|reveal\w*|available|arriv\w*|beta|demo|dlc|free|no longer|can now|while we work|now (?:be|have|has|able)|will (?:be|now|get|receive)|working on|(?:january|february|april|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday))\b/i
+  /\d|[:?"“”>]|^\s*\/|\b(?:new(?! year)|now easier|dropping|next season|corrections?|adjustments?|we(?:['’]ve| have) (?:made|done)|another (?!great)[^.!?]*\b(?:update|patch|hotfix) here|fix\w*|bugs? (?:where|with|that)|patched|hotfix(?:ed)?|address\w*|solv\w*|issues? (?:where|with|that)|crash\w*|stuck|missing|unable|workaround|restart|reboot|download|install|coming|launch\w*|releas\w*|announc\w*|reveal\w*|available|arriv\w*|beta|demo|dlc|free|no longer|(?<!(?:for|until|by|right|till) )now|moved|plays (?:once|twice)|doubled?|shown|buttons?|emotes?|bonus(?:es)?|stats?|servers? (?:are|is|will)|while we work|now (?:be|have|has|able)|will (?:be|now|get|receive)|working on|(?:january|february|april|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday))\b/i
 const WHO = "(?:,? (?:all|everyone|everybody|folks|guys|friends|again|then|there|out there|you all|y['’]?all|together|always|as always))*"
 const COURTESY_LEAD = '(?:(?:and|but|so|then|well|ok(?:ay)?|anyway|with that|for now|as always|as usual|once again|again|until then|till then|until next time|in the meantime|finally|lastly|last but not least),? )*'
 const GOODBYES = [
