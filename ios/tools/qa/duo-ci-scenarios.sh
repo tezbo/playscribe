@@ -2318,6 +2318,10 @@ fit82) # Quinn, #1204 (bug-289, bug-291): change lines keep words whole. Closed 
   launch -qaRoute add-via-search/135998/library -UIPreferredContentSizeCategoryName $L; sleep 25
   launch -qaRoute release/igdb-135998/warhammer-40-000-darktide-135998@1.14.3 -UIPreferredContentSizeCategoryName $AX5; sleep 15; grp "Known Issues" mixed-ax5; pg mixed-ax5 3
   for z in ax5:$AX5 std:$L; do n=${z%%:*}; launch -qaRoute many-updates -UIPreferredContentSizeCategoryName ${z#*:}; fold 120 landscape-left || { echo "fit82 book $n: FOLD FAILED"; continue; }; sleep 8; snap fit82 "book-$n"; done ;;
+tags82b) # Quinn, #1205: the Library's own list, which tags82's single swipe did not reach. Light then dark, usual size.
+  for a in light dark; do
+    launch -qaRoute quick/wishlist -libraryLayout list -qaAppearance $a -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 6
+    for q in 1 2 3 4; do sim-use swipe --from 200,580 --to 200,280 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 3; snap tags82b "$a-$q"; done; done ;;
 tags82) # Quinn, #1205 (bug-293, bug-294): light then dark, usual size. The Library as a list with Owned, Watching and Wishlist rows (quick/wishlist), then the rail's own status list in Closed landscape and, last, Tabletop, scrolled to "Remove from library". Contrast is measured from these stills.
   L=UICTContentSizeCategoryL
   tl() { sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Owned|Wishlist|Watching|Remove from|rail.status' | cut -c1-170 | head -12 | sed "s/^/tags82 $1: /"; }
