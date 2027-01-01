@@ -82,12 +82,16 @@ struct LineBreakSpy: TextRenderer {
         return texts
     }
 
+    /// `WordFitText` and `WholeWordText` also draw the sizes and cuts they did not pick, clipped to nothing in a zero-wide box: almost every
+    /// letter is on a line of its own. Those are not on screen, so they do not count.
+    nonisolated static func isCollapsed(starts: [Int], length: Int) -> Bool { length > 3 && starts.count * 2 > length }
+
     /// Fails for each of `strings` that the screen split, or never drew. Strings are told apart by length, so give them different lengths.
     static func require(_ strings: [String], in texts: [(starts: [Int], length: Int)], _ screen: String) {
         for s in strings {
-            let drawn = texts.filter { $0.length == s.count }
+            let drawn = texts.filter { $0.length == s.count && !isCollapsed(starts: $0.starts, length: $0.length) }
             #expect(!drawn.isEmpty, "\(screen): not drawn: \(s) (\(s.count)); drawn lengths \(texts.map(\.length).sorted())")
-            for t in drawn { #expect(splits(s, starts: t.starts).isEmpty, "\(screen): split \(splits(s, starts: t.starts))") }
+            for t in drawn { #expect(splits(s, starts: t.starts).isEmpty, "\(screen): split \(splits(s, starts: t.starts)), lines start at \(t.starts)") }
         }
     }
 }

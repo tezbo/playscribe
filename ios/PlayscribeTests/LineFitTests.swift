@@ -20,11 +20,12 @@ private struct SizeProbe: View {
 
 /// bug-289: every line of a list of changes shares one size, the largest at which the list's widest word fits the column.
 @MainActor @Suite(.serialized) struct LineFitTests {
-    /// Real lines from the break page's still, each a different length.
+    /// Lines like the ones in the break page's still, each of a length nothing else on that page has ("Fixed a crash on launch" has the 23
+    /// characters of "What this update brings", so the check read the heading's wrap as a split).
     nonisolated static let changes = [
         "Performance optimizations across the whole of the open world",
-        "Fixed a crash on launch",
-        "Better loading times",
+        "Fixed a crash on launch after a long rest",
+        "Better loading times in every region",
     ]
     nonisolated static let sizes: [UIContentSizeCategory] = [.accessibilityExtraLarge, .accessibilityExtraExtraExtraLarge]
 
@@ -107,6 +108,8 @@ private struct SizeProbe: View {
         #expect(SplitWordCheck.splits(s, starts: [0, 4]).isEmpty, "a new line at a word")
         #expect(SplitWordCheck.splits(s, starts: [0, 25]).isEmpty, "after the hyphen")
         #expect(SplitWordCheck.splits(s, starts: [0, 4, 14]) == ["optimizati | ons"])
+        #expect(SplitWordCheck.isCollapsed(starts: Array(0..<s.count), length: s.count), "a size that was not picked")
+        #expect(!SplitWordCheck.isCollapsed(starts: [0, 4, 14, 18, 22, 28], length: s.count), "a real split still counts")
     }
 
     /// The renderer sees a real split: plain text at the largest size in Closed breaks a word wider than the screen.

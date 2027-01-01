@@ -2,6 +2,7 @@
 //  - a PC version is never shown as a PS5 version;
 //  - no source names or credits in user-facing fields (Terry's rule: verification tags are the only provenance).
 import { timeProblems } from './igdbBasics.ts'
+import { isSignOff, saysFixed } from './issues.ts'
 import { gameNamesOf, launchOfOtherGame, type GameNames } from './launches.ts'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -99,6 +100,10 @@ export const registryCoverProblems = (index: { games: { id: string; name?: strin
 export const launchProblems = (files: { game?: { id: string; name: string }; contentLaunches?: { name: string }[] }[], known: GameNames): string[] =>
   files.flatMap((f) => (f.contentLaunches ?? []).filter((l) => f.game && launchOfOtherGame(f.game.name, l.name, known)).map((l) => `${f.game!.id}: content launch "${l.name}" names another game`))
 
+/** bug-302: a published known issue that says it is fixed ("Fixed the issue where …") or is the post's goodbye ("See you soon!"). */
+export const issueProblems = (files: { game?: { id: string }; issues?: { text: string }[] }[]): string[] =>
+  files.flatMap((f) => (f.issues ?? []).flatMap((i) => (saysFixed(i.text) ? [`${f.game?.id}: known issue "${i.text.slice(0, 80)}" says it is fixed`] : isSignOff(i.text) ? [`${f.game?.id}: known issue "${i.text.slice(0, 80)}" is a sign-off`] : [])))
+
 /** Reads v1/games/*.json under a feed root. */
 export const feedProblems = (root: string, opts: { plusGames?: boolean } = {}): string[] => {
   const dir = join(root, 'v1', 'games')
@@ -108,7 +113,7 @@ export const feedProblems = (root: string, opts: { plusGames?: boolean } = {}): 
     .filter((f) => f.endsWith('.json'))
     .flatMap((f) => {
       const file = JSON.parse(readFileSync(join(dir, f), 'utf8'))
-      return [...(file.releases ?? []).flatMap(releaseProblems), ...launchProblems([file], known)]
+      return [...(file.releases ?? []).flatMap(releaseProblems), ...launchProblems([file], known), ...issueProblems([file])]
     })
   return [...games, ...timeProblems(join(root, 'v1')), ...feedContractProblems(root), ...plusCoverProblems(root), ...(opts.plusGames === false ? [] : plusGameProblems(root)), ...coverageProblems(index as Parameters<typeof coverageProblems>[0])]
 }
