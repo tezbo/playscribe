@@ -527,6 +527,8 @@ struct LibraryShelf: View {
                         .padding(.trailing, -(16 + duo.safeArea.trailing))
                         .padding(.top, -12)   // the page's own 12 pt top padding
                         .statusBarArt("cover", shades: false)   // the art inside draws the clock's shade, full bleed
+                        // s-081: scrolled wholly past, it isn't drawn. Shelf shrinks the Library and showed its last dark line as a bar on top.
+                        .visualEffect { cover, place in cover.opacity(place.frame(in: .global).maxY <= 0 ? 0 : 1) }
                         .id("library-cover")
                 }
                 // Honest-miss state 4: when it last checked, directly under the "Library" title in every pose (Iris, #718). Tabletop's
