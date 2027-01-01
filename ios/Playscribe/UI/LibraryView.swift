@@ -1772,11 +1772,11 @@ extension AppModel {
             if isUnread(r) { return (.unread, Self.tileDay(d)) }
             // bug-217 (Priya's data answers: Stardew Valley read "Updated Feb 2021" over assumed 2024 rows, 82 games like it): the tile
             // never gives an old confirmed date alone while the app holds a newer PC-only or assumed update. It says what the page says.
-            if let s = newestPCStory(row.id), s.day > d { return (.pcOnly, s.day.shortDay.replacingOccurrences(of: " ", with: "\u{00A0}")) }
+            if let s = newestPCStory(row.id), s.day > d { return (.pcOnly, (tilePCStory(row.id) ?? s).day.shortDay.replacingOccurrences(of: " ", with: "\u{00A0}")) }
             if r.isLikelyOnPS5 { return (.likely, Self.tileDay(d)) }
             return (d > .now.addingTimeInterval(-7 * 86400) ? .recent : .older, Self.tileDay(d))
         }
-        if let s = newestPCStory(row.id), row.game.releaseDate?.isoDay.map({ s.day > $0 }) ?? true { return (.pcOnly, s.day.shortDay.replacingOccurrences(of: " ", with: "\u{00A0}")) }
+        if let s = newestPCStory(row.id), row.game.releaseDate?.isoDay.map({ s.day > $0 }) ?? true { return (.pcOnly, (tilePCStory(row.id) ?? s).day.shortDay.replacingOccurrences(of: " ", with: "\u{00A0}")) }
         if let d = row.game.releaseDate?.isoDay { return (.none, row.game.vagueRelease ?? Self.tileDay(d)) }
         if row.game.notOnPS5Line != nil { return (.notOnPS5, "Not on PS5") }
         if row.game.playsOnPS5AsPS4 { return (.playsOnPS5, "Plays on PS5") }
@@ -1835,7 +1835,7 @@ extension AppModel {
         case .pcOnly:
             // bug-234 (Iris, 26 Dec, on the Book AX5 still): the tile line is short, whole words, no date: "Seen on PC only"
             // ("Announced only" when no platform is named). The full "PC update, 28 July 2026, not confirmed on PS5" is its VoiceOver label.
-            if let l = newestPCStory(row.id)?.lead { p.lead = l == "PC update" ? Self.pcOnlyTileLine : Self.announcedTileLine; p.date = "" }
+            if let l = tilePCStory(row.id)?.lead { p.lead = l == "PC update" ? Self.pcOnlyTileLine : Self.announcedTileLine; p.date = "" }
         case .playsOnPS5, .notOnPS5: break
         }
         return p
@@ -1927,7 +1927,7 @@ extension AppModel {
             when = (state.kind == .likely ? "likely on PS5 " : "reported on PS5 ") + state.text
         case .pcOnly:
             // Ezra: VoiceOver gets the month in full, as the update row's spoken date does ("5 June 2026"), never "Jun".
-            let story = newestPCStory(row.id)
+            let story = tilePCStory(row.id)
             let lead = story?.lead ?? "PC update"
             let said = story?.day.spokenDay ?? state.text
             return "\(row.game.name), \(lead), \(said), not confirmed on PS5, \(row.status.label.lowercased())"

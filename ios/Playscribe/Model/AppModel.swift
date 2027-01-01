@@ -1012,6 +1012,19 @@ final class AppModel {
         return (pc + stale).max { $0.day < $1.day }
     }
 
+    /// bug-318 (Jun: Hogwarts Legacy's tile spoke of January 2025 when its newest PC patch is December 2026): the one update behind a
+    /// "Seen on PC only" tile, for its words and its VoiceOver label alike. `newestPCStory` decides whether the tile says so; this names
+    /// the newest such update, including a PC patch with no PS5 row at all, which `releases()` leaves out of the game's list.
+    func tilePCStory(_ gameID: String) -> (lead: String, day: Date)? {
+        guard let listed = newestPCStory(gameID) else { return nil }
+        let unlisted = (data.simulated.filter { $0.gameID == gameID } + (mergedByGame[gameID] ?? []))
+            .filter { r in r.ps5 == nil && r.launch != true && (r.arrivesAt ?? .distantPast) <= clock
+                && r.platforms.contains { $0.platform == .pc && $0.status == .live } }
+            .map(\.latestDate).max()
+        guard let unlisted, unlisted > listed.day else { return listed }
+        return (lead: "PC update", day: unlisted)
+    }
+
     func pcOnlyReleases(_ gameID: String) -> [Release] {
         releases(gameID).filter { !$0.isPS5Listed }
     }

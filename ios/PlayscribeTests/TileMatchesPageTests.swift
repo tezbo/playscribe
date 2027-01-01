@@ -64,4 +64,51 @@ struct TileMatchesPageTests {
         let older = release("Update 1.5", daysAgo: 300, .official)
         #expect(m.newestReportedPS5("t", after: older) == nil, "no history is held for this id: nothing to report")
     }
+
+    private func pcPatch(_ id: String, daysAgo: Int) -> Release {
+        let day = Date.now.addingTimeInterval(-Double(daysAgo) * 86_400)
+        return Release(id: id, gameID: "t", displayName: id, kind: .patch, kindBasis: .studio, announcedAt: day, notes: [], sourceIDs: [],
+                       platforms: [PlatformRelease(platform: .pc, status: .live, liveAt: Field(value: day, verification: .official, sourceID: "s", checkedAt: day),
+                                                   verification: .official)], headline: nil)
+    }
+
+    @Test("bug-318: a tile seen on PC only speaks of the newest PC update, one with no PS5 row included")
+    func pcOnlyTileSpeaksOfTheNewest() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "tile-pc-\(UUID().uuidString).json"))
+        let old = release("Post", daysAgo: 400, .assumed), newest = pcPatch("PC Patch", daysAgo: 31)
+        m.data.simulated = [old, newest]
+        #expect(m.tileCaption(row(latest: nil)).plain == "Seen on PC only")
+        let label = m.tileAccessibilityLabel(row(latest: nil))
+        #expect(label == "T, PC update, \(newest.latestDate.spokenDay), not confirmed on PS5, owned")
+        // The listed update when it is the newer one, and a PC patch alone never takes over a confirmed PS5 update's tile.
+        m.data.simulated = [release("Post", daysAgo: 40, .assumed), pcPatch("PC Patch", daysAgo: 300)]
+        #expect(m.tileAccessibilityLabel(row(latest: nil)).contains(m.data.simulated[0].latestDate.spokenDay))
+        let confirmed = release("Update 1", daysAgo: 60, .official)
+        m.markRead(confirmed.id)
+        m.data.simulated = [confirmed, newest]
+        #expect(m.tileCaption(row(latest: confirmed)).lead == "Updated")
+    }
+
+    /// bug-318: in every state that shows a date, the spoken label carries the same date as the tile's words.
+    @Test("the tile's words and its spoken label come from the same update, in every state")
+    func wordsAndLabelAgree() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "tile-same-\(UUID().uuidString).json"))
+        let recent = release("Recent", daysAgo: 3, .official), older = release("Older", daysAgo: 60, .official)
+        let unread = release("Unread", daysAgo: 2, .official), likely = release("Likely", daysAgo: 12, .assumed)
+        for r in [recent, older, likely] { m.markRead(r.id) }
+        let states: [(AppModel.LibraryRow, AppModel.TileDateKind, String, String)] = [
+            (row(latest: unread), .unread, "New update", "new update"),
+            (row(latest: recent), .recent, "Updated", "updated"),
+            (row(latest: older), .older, "Updated", "updated"),
+            (row(latest: likely), .likely, "Likely on PS5", "likely on PS5"),
+            (row(latest: nil, reported: release("Rep", daysAgo: 130, .reported)), .reported, "Reported on PS5", "reported on PS5"),
+            (row(latest: nil), .none, "Released", "released"),
+        ]
+        for (row, kind, shown, spoken) in states {
+            #expect(m.tileDate(row).kind == kind)
+            let caption = m.tileCaption(row), label = m.tileAccessibilityLabel(row)
+            #expect(!caption.date.isEmpty && caption.plain.contains(shown), "\(kind): \(caption.plain)")
+            #expect(label == "T, \(spoken) \(caption.date), owned", "\(kind): \(label)")
+        }
+    }
 }
