@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { extractNotes } from '../src/ingest/notes.ts'
-import { isSignOff, issueId, issuesOf, sameIssue, saysFixed } from '../src/issues.ts'
+import { isNotAnIssue, isSignOff, issueId, issuesOf, sameIssue, saysFixed } from '../src/issues.ts'
 import { issueProblems } from '../src/quality.ts'
 
 const rel = (id: string, at: string, body: string) => ({ id, announcedAt: at, notes: extractNotes(body) })
@@ -72,4 +72,56 @@ test('bug-302: "has been fixed" further into the line counts too, and any doubt,
     'The crash has been fixed on PS4', 'The crash has been fixed on PS5', 'The crash has been fixed in our test build', 'One of the two crashes has been fixed', 'Two of the three crashes have been fixed', 'The crash has been fixed, pending release',
     'An issue has been fixed where saves fail, the console version follows', 'An issue has been fixed where saves fail. Console players need to wait', 'An issue has been fixed where saves fail - console build to follow', 'The crash has been fixed and rolls out on Friday', 'Fixed internally, awaiting certification', '[Fixed on PC] Saves fail to load', 'The bug has been temporarily fixed', 'The crash has been fixed but the stutter remains', 'This was fixed for footsteps, but still remains for sliding.',
   ]) assert.equal(saysFixed(t), false, t)
+})
+
+const known = (...lines: string[]) => `[h2]Known issues[/h2][list]${lines.map((l) => `[*]${l}`).join('')}[/list]`
+
+test('bug-303: an issue with a bare fixed marker under it, or at its end, is addressed by that release', () => {
+  const body = known('Some of the new items found in Sanctuaries can’t be tagged.', 'Fixed!', 'Textures can bug out when playing on low settings.', 'Players can crash if the team is inside a Sanctuary. Fixed!', 'Saves load twice after the intro.', 'As a workaround, please restart the game.', 'Resolved.')
+  const out = issuesOf('g', [rel('g@1.0', '2026-10-01T00:00:00Z', body)])
+  assert.deepEqual(out.map((i) => [i.text.slice(0, 20), i.status, i.addressedBy]), [
+    ['Some of the new item', 'addressed', 'g@1.0'], ['Textures can bug out', 'open', undefined], ['Players can crash if', 'addressed', 'g@1.0'],
+    ['Saves load twice aft', 'addressed', 'g@1.0'], ['As a workaround, ple', 'addressed', 'g@1.0'],
+  ])
+})
+
+test('bug-303: an issue listed in several updates and then marked fixed is addressed by the one that marks it, and a later listing alone keeps it open', () => {
+  const line = 'Sometimes hogtied players are moved to a later respawn point.'
+  const r = (id: string, day: string, ...l: string[]) => rel(id, `2026-10-${day}T00:00:00Z`, known(...l))
+  const out = issuesOf('g', [r('g@1', '01', line), r('g@2', '02', line), r('g@3', '03', line, 'Fixed!')])
+  assert.deepEqual([out.length, out[0]!.status, out[0]!.addressedBy, out[0]!.firstReleaseId], [1, 'addressed', 'g@3', 'g@1'])
+  assert.equal(issuesOf('g', [r('g@1', '01', line), r('g@2', '02', line)])[0]!.status, 'open')
+})
+
+test('bug-303: a heading that names the same thing is not a fix for it', () => {
+  const r1 = rel('g@1', '2026-10-01T00:00:00Z', known('The “Off the Radar” Quest can not be completed on Riven Tides.'))
+  const named = rel('g@2', '2026-10-09T00:00:00Z', '[h2]Maps[/h2][list][*]Riven Tides[*]Added a new bridge[/list]')
+  const fixed = rel('g@3', '2026-10-12T00:00:00Z', '[h2]Fixes[/h2][list][*]Fixed the Off the Radar quest so it can be completed on Riven Tides[/list]')
+  assert.equal(issuesOf('g', [r1, named])[0]!.status, 'open')
+  assert.equal(issuesOf('g', [r1, named, fixed])[0]!.addressedBy, 'g@3')
+})
+
+test('bug-303: headings, links, table cells and signatures are not issues; short real ones stay', () => {
+  for (const t of ['FAQ', 'Platforms', 'Discord', '📸 Instagram', 'XSX, PS5, PC', 'S5P1', 'Report an Issue', 'Need Help?', 'The Darktide Team', 'Your Seafarer Team 🚣', '//Ossen & Raz', '-----', '', 'Blood Tear Bastion', 'Memory: 8 GB RAM', 'We are aware of the following issues and are actively working on fixes:', '[Crimson Desert Known Issues]']) assert.ok(isNotAnIssue(t), t)
+  for (const t of ['Missing VO', 'Crash in level 6', 'Ghost players', 'Enemies Stop Spawning', 'Doubled VO', 'Oil pools are invisible', 'Lower performance in Helheim', 'Combat performance drops', 'Crash on First Load', 'Mori Previews are disabled.', 'Some random crashes can still be encountered during matches.:', 'Backend issues during high load are improved but still persist, issues include:', 'Some players have encountered difficulties in advancing to subsequent chapters, please do the following:']) assert.equal(isNotAnIssue(t), false, t)
+})
+
+test('bug-303: a heading that starts a list of changes ends the known issues, and "Fixed" among such headings marks nothing', () => {
+  const mk = issuesOf('g', [rel('g@1', '2026-10-01T00:00:00Z', known('Certain languages subtitles are not present with the intros.', 'Character Specific Adjustments', 'Geras - Reduced the travel distance of Dash Forward', 'Jade - Blazing Nitro Kick no longer resets when it is missed'))])
+  assert.deepEqual(mk.map((i) => [i.text, i.status]), [['Certain languages subtitles are not present with the intros.', 'open']])
+  const sevenDays = issuesOf('g', [rel('g@1', '2026-10-01T00:00:00Z', known('Loot bags fall through the floor in the trader area', 'Added', 'More toolbelt pages', 'Fixed', 'Item background flickers when moving into storage'))])
+  assert.deepEqual(sevenDays.map((i) => [i.text, i.status]), [['Loot bags fall through the floor in the trader area', 'open']])
+})
+
+test('bug-303: a fix in a test build, or for a later patch, and "none have been fixed" keep the issue open', () => {
+  for (const t of ['None of the crashes have been fixed', 'Nothing here has been fixed', 'Few of the crashes have been fixed', 'Fixed in our dev build: crash in the market', 'Fixed for the January patch: saves fail']) assert.equal(saysFixed(t), false, t)
+})
+
+test('bug-303: the feed check fails on a heading, and on an issue marked fixed that reads as open', () => {
+  const r = rel('g@1', '2026-10-01T00:00:00Z', known('Saves may fail to load after fast travel', 'Fixed!'))
+  const file = (text: string, status: string) => [{ game: { id: 'g' }, issues: [{ text, status }], releases: [r] }]
+  assert.equal(issueProblems(file('Saves may fail to load after fast travel', 'open')).length, 1)
+  assert.deepEqual(issueProblems(file('Saves may fail to load after fast travel', 'addressed')), [])
+  assert.equal(issueProblems(file('Discord', 'open')).length, 1)
+  assert.deepEqual(issueProblems([{ game: { id: 'g' }, issues: issuesOf('g', [r]), releases: [r] }]), [])
 })
