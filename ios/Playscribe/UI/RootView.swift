@@ -439,11 +439,13 @@ extension View {
     /// rail, which stays live (J-20).
     func underLowerPanel(_ duo: DuoContext) -> some View { modifier(UnderLowerPanel(duo: duo)) }
 
-    func tabletopChrome(_ duo: DuoContext) -> some View {
+    /// `barless` (s-081): the page under a Shelf page. Its scrolled bar's fill stayed put as a bright strip while the page shrank.
+    func tabletopChrome(_ duo: DuoContext, barless: Bool = false) -> some View {
         let solid = StatusBarTone.hasSolidBar(pose: duo.pose, landscape: duo.isLandscape)
         return toolbarVisibility(duo.pose == .tabletop ? .hidden : .automatic, for: .navigationBar, .tabBar)
             .toolbarBackground(PlayscribeRole.bg, for: .navigationBar, .tabBar)
-            .toolbarBackgroundVisibility(solid ? .visible : .automatic, for: .navigationBar, .tabBar)
+            .toolbarBackgroundVisibility(solid ? .visible : barless ? .hidden : .automatic, for: .navigationBar)
+            .toolbarBackgroundVisibility(solid ? .visible : .automatic, for: .tabBar)
             .safeAreaInset(edge: .top, spacing: 0) {
                 LinearGradient(colors: [PlayscribeRole.bg, PlayscribeRole.bg.opacity(0)], startPoint: .top, endPoint: .bottom)
                     .frame(height: solid ? TopBarFade.height : 0)
@@ -488,7 +490,7 @@ struct LibraryRoot: View {
                 .environment(\.shelfNamespace, shelf)
                 .background { StackGround().allowsHitTesting(false).accessibilityHidden(true) }
                 .auditActive(model.nav.gameID == nil)
-                .tabletopChrome(duo)
+                .tabletopChrome(duo, barless: model.nav.gameID != nil && model.shelfGameID != nil)
                 .navigationDestination(for: String.self) { id in
                     if id == "comeback", let gameID = model.nav.gameID, let content = model.comebackPage {
                         ComebackView(gameID: gameID, content: content,

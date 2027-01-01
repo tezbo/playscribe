@@ -68,10 +68,7 @@ struct PullStaysOpen: UIViewControllerRepresentable {
 
         override func viewDidAppear(_ animated: Bool) {
             super.viewDidAppear(animated)
-            guard pull.view == nil else { return }
-            var page: UIViewController = self
-            while let up = page.parent, !(up is UINavigationController) { page = up }
-            if page.parent is UINavigationController { page.view.addGestureRecognizer(pull) }
+            if pull.view == nil { stackPage?.view.addGestureRecognizer(pull) }
         }
 
         static func isPullDown(_ v: CGPoint) -> Bool { v.y > abs(v.x) }
@@ -85,8 +82,8 @@ struct PullStaysOpen: UIViewControllerRepresentable {
     }
 }
 
-/// The page colour behind the Library's stack. While a page is out, Shelf shrinks the Library a little, and the navigation controller's
-/// own grey showed as a border round it (Iris, 1 Jan).
+/// The page colour behind the Library. Shelf shrinks the Library a little while a page is out, and the white behind its own view showed
+/// as a grey border (Iris, 1 Jan; the view listing in run 53095546311 names it: the stack's root hosting view, filled white).
 struct StackGround: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> Finder { Finder() }
     func updateUIViewController(_ c: Finder, context: Context) {}
@@ -94,8 +91,17 @@ struct StackGround: UIViewControllerRepresentable {
     final class Finder: UIViewController {
         override func viewWillAppear(_ animated: Bool) {
             super.viewWillAppear(animated)
-            navigationController?.view.backgroundColor = PlayscribeRole.uiColor(PlayscribeRole.bgSpec)
+            stackPage?.view.backgroundColor = PlayscribeRole.uiColor(PlayscribeRole.bgSpec)
         }
+    }
+}
+
+extension UIViewController {
+    /// The page of the navigation stack this one sits in, if it sits in one.
+    var stackPage: UIViewController? {
+        var page = self
+        while let up = page.parent, !(up is UINavigationController) { page = up }
+        return page.parent is UINavigationController ? page : nil
     }
 }
 

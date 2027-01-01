@@ -147,9 +147,8 @@ banner() {
 # that abandoned the whole scenario loop while the job still passed (tourgate-std, run 48852964388: Book only, line 699).
 appsize() { local l; l=$(grep -m1 -E 'App: .* [0-9]+x[0-9]+' <<<"$1")
   if [ -n "$l" ]; then sed -E 's/.* ([0-9]+)x([0-9]+).*/\1 \2/' <<<"$l"; else echo "${2:-400} ${3:-669}"; fi; }
-# s-081 trial helpers: find and tap Dawnwalker's tile, film a command.
-shtile() { sim-use ui --device "$UDID" 2>/dev/null | grep 'The Blood of Dawnwalker' | grep -F '#tile-' | head -1 | grep -o '([0-9.,]* [0-9.x]*)' | tail -1 | tr '(),x' '    '; }
-shtap() { set -- $(shtile); [ $# = 4 ] || { echo "shelf: no Dawnwalker tile"; FAILED="$FAILED shelf:tile"; return 1; }; sim-use tap -x $((${1%.*}+${3%.*}/2)) -y $((${2%.*}+${4%.*}/2)) --device "$UDID" >/dev/null 2>&1; }
+# s-081 helpers: tap Dawnwalker's tile, film a command.
+shtap() { sl_tap '#tile-dawnwalker' shelf; }   # Closed starts on the front cover: scrolls to the tile first
 shfilm() { # name, then the command to film
   local n=$1 d; shift; d=$(did); xcrun simctl io "$UDID" recordVideo --display=$d --force "$OUT/$SHA-shelf-$n.mov" >/dev/null 2>&1 & local p=$!; sleep 3; "$@" >/dev/null 2>&1; sleep 3; kill -INT $p; wait $p 2>/dev/null; return 0; }
 sl_tap() { # what label (what: part of the button's outline line, e.g. #librarySortMenu): scroll the page until the button sits whole on screen, then tap it. Swipes run down the margin: one that starts on a menu button opens it
@@ -1728,7 +1727,7 @@ sectionmenu) # bug-282: the game page's section menu open at AX5 in Closed: one 
   sl_tap '"Companion"' pick; sleep 2; sl_tap "section picker" again; snap sectionmenu "2-companion"
   sim-use ui --device "$UDID" 2>/dev/null | grep -E ' Button ' | cut -c1-150 ;;
 shelffold) # s-081 trial, part 2 (Iris): open by tile in Closed, fold, go back: into the game's own tile, wherever the grid put it. Swipes and drags are not here: sim-use's edge swipe starts no back gesture with the Duo open (Quinn, 1 Jan), so ios-ui-one's recorder drives those.
-  for v in tabletop:120:portrait book:120:landscape-left openl:180:landscape-left; do IFS=: read -r n d o <<<"$v"
+  SLTOP=20; for v in tabletop:120:portrait book:120:landscape-left openl:180:landscape-left; do IFS=: read -r n d o <<<"$v"
     launch -qaRoute library/playing -qaAppearance light; sleep 5; shtap; sleep 3
     fold "$d" "$o" || { echo "shelffold $n: FOLD FAILED"; FAILED="$FAILED shelffold:$n"; continue; }
     sleep 5; snap shelffold "$n-1-page"
