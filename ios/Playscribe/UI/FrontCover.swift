@@ -79,7 +79,7 @@ final class FrontCoverPreview {
 
 extension AppModel {
     /// A dark screen covers the whole app: the update player, a trailer, or Settings' front cover preview. Its clock is white in light
-    /// appearance too, and the status bar's own window has to be told so: `preferredColorScheme` never reaches it (bug-306).
+    /// appearance too, and the status bar's own window has to be told so: no colour scheme set on a view reaches it (bug-306).
     var darkCoverUp: Bool { player != nil || trailer != nil || (FrontCoverPreview.available && FrontCoverPreview.shared.open) }
 }
 
@@ -719,8 +719,9 @@ struct FrontCoverPreviewScreen: View {
         }
         .background(PlayscribeColor.heroGround)
         // Iris (#467): white text on the shade in both modes, so the status bar is light content over the cover whatever
-        // the system appearance. The Library wrap does the same while the cover is on screen.
-        .preferredColorScheme(.dark)
+        // the system appearance. StatusBarTone is told (darkCoverUp); a preferred scheme here stayed on the Settings sheet under it, which
+        // came back dark in light appearance with a black clock on it (bug-306).
+        .environment(\.colorScheme, .dark)
     }
 }
 
