@@ -75,6 +75,19 @@ struct PageLeadsListTests {
         #expect(HonestMiss.pcOnlyLine([first] + m.releases("t")) == "Updates so far are PC only. None found on PS5 yet.")
     }
 
+    @Test("Every bundled game: with a PS5 group, the page opens on its first row")
+    func everyBundledGameAgrees() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "leads-\(UUID().uuidString).json"))
+        var checked = 0
+        for g in m.fixtures.games {
+            guard let first = m.timelineSplit(g.id).ps5.first else { continue }
+            checked += 1
+            #expect(m.selectedRelease(g.id)?.id == first.id, "\(g.id)")
+            if let tour = AppModel.firstTourRelease(m.releases(g.id)) { #expect(tour.id == m.timelineSplit(g.id).ps5.first { $0.launch != true }?.id, "\(g.id), tour") }
+        }
+        #expect(checked >= 5)
+    }
+
     @Test("A game with PC patches alone lists them, and its page still leads with the game")
     func pcOnlyGame() {
         let m = model([release("a", daysAgo: 5, ps5: nil), release("b", daysAgo: 9, ps5: nil)])
