@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// s-081-page-turn-back-animation (Terry, 29 Dec: "a shelf mode and book mode ... with whole page swipe being the other one"). How a
 /// page goes back, chosen in Settings (Iris's spec: design/motion/page-turn-back.md, "Setting"). Only choices built into this build are
@@ -43,6 +44,20 @@ extension View {
     /// A game page pushed in the Library stack: the zoom when this push gets it, else the stack's own slide.
     @ViewBuilder func shelfDestination(_ gameID: String, in namespace: Namespace.ID?, zooms: Bool) -> some View {
         if zooms, let namespace { navigationTransition(.zoom(sourceID: gameID, in: namespace)) } else { self }
+    }
+}
+
+/// The page colour behind the Library's stack. While a page is out, Shelf shrinks the Library a little, and the navigation controller's
+/// own grey showed as a border round it (Iris, 1 Jan).
+struct StackGround: UIViewControllerRepresentable {
+    func makeUIViewController(context: Context) -> Finder { Finder() }
+    func updateUIViewController(_ c: Finder, context: Context) {}
+
+    final class Finder: UIViewController {
+        override func viewWillAppear(_ animated: Bool) {
+            super.viewWillAppear(animated)
+            navigationController?.view.backgroundColor = PlayscribeRole.uiColor(PlayscribeRole.bgSpec)
+        }
     }
 }
 
