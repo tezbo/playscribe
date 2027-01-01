@@ -184,6 +184,8 @@ The local server has the same operations under `/v1/admin`, with `Authorization:
 ## 0.5.0 additions: notes lines and checked date
 
 - `NoteItem.category: new|fixed|balance|other` is the kind of change a notes line is, derived from its Steam section title ("New Features", "Bug Fixes", "Balance Changes"…); `other` when the title says nothing. Missing in older data: treat as `other`. Fixes win when a title says both.
+- `NoteItem.note: true` (optional, absent otherwise; bug-313) marks a line that tells the player something and changes nothing: a note or developer comment ("IMPORTANT NOTE: …", "Dev Note: …"), an instruction ("Make sure …", "If you encounter any issues, …") or a download size the feed holds nowhere else. Its `category` is always `other`. Show it in the notes, and leave it out of every count and every list of changes. `digest` and the count headline already leave it out. Older apps ignore the key. Download-size lines whose PS5 size is in `platforms[].sizeBytes`, and other platforms' sizes, are not sent at all.
+- A line that states a tuning figure ("x1 → x1.16 base damage", "Now has x1 animation speed when speed stat is 76.4") has category `balance`, whatever its heading, except under a fix heading.
 - `Release.ps4: true` (optional, absent otherwise) marks a PS4 patch for a game that plays on PS5 through backward compatibility. Label it "PS4 update"; the release still has a PS5 row (live, reported) with no version. Older apps ignore the key.
 - `NoteItem.pcOnly: boolean` marks a notes line that is only about PC. The app may fold these lines into a group; it never turns a release into "PC only".
 - `Field.checkedAt` is the time of the latest fetch that read the fact. PS5 `version` is never a PC number.

@@ -7,7 +7,7 @@ import { summaryFor } from './summaries.ts'
 import { digestOf, handWrittenHeadlines, headlinesOf } from './digest.ts'
 import { PS5_LAUNCH } from './ps5-dates.ts'
 import { registry } from './registry.ts'
-import { cleanText, decodeAll, dayMonthDates, alignSkewedTitleDate, hasWordGap, isPictureUrl, LEAD_IN, mergeSameTitledGroups, tagNotes, unflagTechnical } from './ingest/notes.ts'
+import { cleanText, decodeAll, dayMonthDates, alignSkewedTitleDate, hasWordGap, isPictureUrl, LEAD_IN, mergeSameTitledGroups, tagNotes, unflagTechnical, withoutSizeLines } from './ingest/notes.ts'
 import { foldCreatorGroups } from './ingest/creator-groups.ts'
 import type { Field, Game, KindBasis, NoteSection, Platform, PlatformRelease, PlatformStatus, Release, ReleaseKind, ReleaseLinks, Verification } from './types.ts'
 
@@ -147,7 +147,7 @@ export const releaseFromRow = (db: DB, r: Row): Release => {
   const platformRows = db.prepare('SELECT * FROM platform_releases WHERE release_id = ? ORDER BY platform').all(r.id) as Row[]
   // Only a Steam-only release with no PS5 row: where a PS5 row exists the Steam post is about PS5 too (Quinn, #380).
   const storedNotes = sourceIds.length > 0 && sourceIds.every((id) => STATUS_SOURCES.has(id)) ? [] : json<NoteSection[]>(r.notes, [])
-  const { notes: adjacent, merged } = mergeSameTitledGroups(tagNotes(unflagTechnical(storedNotes), sourceIds.length > 0 && sourceIds.every((id) => id.endsWith('-steam')) && !platformRows.some((p) => p.platform === 'ps5')))
+  const { notes: adjacent, merged } = mergeSameTitledGroups(withoutSizeLines(tagNotes(unflagTechnical(storedNotes), sourceIds.length > 0 && sourceIds.every((id) => id.endsWith('-steam')) && !platformRows.some((p) => p.platform === 'ps5')), platformRows.some((p) => p.platform === 'ps5' && json(p.size_bytes, null))))
   const { notes, folded } = foldCreatorGroups(adjacent, r.game_id)
   // Same cleanup as the notes (bug-092): a title such as "[h1]Performance…" or one with a non-breaking space.
   const displayName = alignSkewedTitleDate(dayMonthDates(cleanText(r.display_name) || r.display_name, r.announced_at), r.announced_at)
