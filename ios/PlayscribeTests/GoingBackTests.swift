@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+import UIKit
 @testable import Playscribe
 
 /// s-081 (Terry, 29 Dec; Iris's spec): going back is a setting. Shelf (default) shrinks the page back into its Library tile, only when
@@ -81,6 +82,25 @@ struct GoingBackTests {
         m.openGame(b)
         m.openGame(a)
         #expect(!m.shelfZooms(a), "the same game again, over the second: its way back is that game, not the tile")
+    }
+
+    /// The system zoom closes a page that is pulled down (Iris, 1 Jan: it must not).
+    @Test("A pull down holds back the page's own pans only: the edge swipe and scrolling never wait")
+    func pullDownNeverCloses() {
+        typealias F = PullStaysOpen.Finder
+        #expect(F.isPullDown(CGPoint(x: 20, y: 400)))
+        for v in [CGPoint(x: 400, y: 20), CGPoint(x: 0, y: -400), .zero] { #expect(!F.isPullDown(v)) }
+        let f = F(), page = UIView(), scroll = UIScrollView()
+        page.addSubview(scroll)
+        page.addGestureRecognizer(f.pull)
+        let down = UIPanGestureRecognizer(), edge = UIScreenEdgePanGestureRecognizer(), tap = UITapGestureRecognizer()
+        for g in [down, edge, tap] { page.addGestureRecognizer(g) }
+        #expect(f.gestureRecognizer(f.pull, shouldBeRequiredToFailBy: down))
+        #expect(!f.gestureRecognizer(f.pull, shouldBeRequiredToFailBy: edge))
+        #expect(!f.gestureRecognizer(f.pull, shouldBeRequiredToFailBy: tap))
+        #expect(!f.gestureRecognizer(f.pull, shouldBeRequiredToFailBy: scroll.panGestureRecognizer))
+        #expect(f.gestureRecognizer(f.pull, shouldRecognizeSimultaneouslyWith: scroll.panGestureRecognizer))
+        #expect(!f.pull.cancelsTouchesInView)
     }
 
     /// A zoom needs its source: the grid tile is one and opens as one; the list row isn't, so its page slides.
