@@ -1578,7 +1578,7 @@ struct TileCaption: View {
         VStack(alignment: .leading, spacing: 1) {
             // Source on add, AX3 and up: the tile is too narrow for the words, so a still magnifying glass stands in the date's
             // slot (VoiceOver still reads "looking for PS5 updates"). Words at standard sizes through AX2 (Iris, #732).
-            if model.sourceSearches[row.id]?.isSearching == true, typeSize >= .accessibility3 {
+            if parts.searching, typeSize >= .accessibility3 {
                 Image(systemName: "magnifyingglass").padding(.top, 4)
             } else if typeSize.isAccessibilitySize {
                 phraseLines(parts)
@@ -1864,6 +1864,8 @@ extension AppModel {
         /// The lead is a PS5 status ("Likely on PS5"), not a verb: it wraps on whole words above its date and is never dropped.
         var statusLead = false
         var date: String
+        /// Source on add: the words say Playscribe is looking; from AX3 a magnifying glass stands in for them.
+        var searching = false
         var newUpdateText: String { "New\u{00A0}update" }
         /// What the caption says under the status mark at accessibility sizes, in phrases that never break: the "New update" cue, then the
         /// words and their date. The cue is a line of its own, because it alone is amber (bug-315).
@@ -1922,6 +1924,7 @@ extension AppModel {
             p("Added", "30 Nov 2026"), p(released, "14 Jan 2027", new: true), p(nil, "Release date TBA"),   // copy-lint: ok, invented dates on an internal QA route, in the tile's own forms
             p(nil, CatalogGame.addedByYou), p(nil, cantGetCaption), p(pcOnlyTileLine, ""), p(announcedTileLine, ""),
             p(nil, "Plays on PS5"), p(nil, "Not on PS5"), p(pcOnlyTileLine, "", status: .watching), p(was, "Q4 2026", status: .wishlist),   // copy-lint: ok, invented dates on an internal QA route, in the tile's own forms
+            TileCaptionParts(date: SourceCopy.searching, searching: true),
         ]
     }
     #endif
@@ -1937,7 +1940,7 @@ extension AppModel {
         let state = tileDate(row)
         var p = TileCaptionParts(date: state.text)
         if row.status != .owned { p.status = row.status.label; p.statusSymbol = StatusCircle.symbol(row.status) }
-        if sourceSearches[row.id]?.isSearching == true { p.status = nil; p.statusSymbol = nil; return p }
+        if sourceSearches[row.id]?.isSearching == true { p.status = nil; p.statusSymbol = nil; p.searching = true; return p }
         // bug-165 (Iris): a game Playscribe can't get PS5 updates for says so in place of its date, under every sort.
         if state.kind == .none, cantGetUpdates(row.game) { p.date = Self.cantGetCaption; return p }
         if let line = sortDateLine(row) {

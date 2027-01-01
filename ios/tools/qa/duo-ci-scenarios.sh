@@ -1719,10 +1719,10 @@ genrepick) # bug-282: no genre chosen, open the Genre menu (tick on All genres),
   sl_tap "#libraryGenreMenu" again; snap genrepick "3-again"
   sim-use ui --device "$UDID" 2>/dev/null | grep -E 'genres|games|1 game|libraryGenreMenu' | cut -c1-170 ;;
 tilelines) # bug-315: every line a Library tile can show, at the largest text, AX3 and AX2 in Closed upright (two, two and three tiles to a row), then at the largest text in Book; and the real Library and Upcoming at the largest text.
-  tl() { local n=$1 c=$2 k; for k in 1 2 3 4 5 6 7 8 9 10 11; do [ $k -gt $c ] && break; snap tilelines "$n-$k"; sim-use swipe --from 200,600 --to 200,270 --duration 1.2 --device "$UDID" >/dev/null 2>&1; sleep 2; done; }
-  for v in "ax5 $AX5 11" "ax3 UICTContentSizeCategoryAccessibilityXL 10" "ax2 UICTContentSizeCategoryAccessibilityL 6" "std UICTContentSizeCategoryL 3"; do read -r n sz c <<<"$v"
+  tl() { local n=$1 c=$2 k; for k in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do [ $k -gt $c ] && break; snap tilelines "$n-$k"; sim-use swipe --from 200,600 --to 200,270 --duration 1.2 --device "$UDID" >/dev/null 2>&1; sleep 2; done; }
+  for v in "ax5 $AX5 14" "ax3 UICTContentSizeCategoryAccessibilityXL 13" "ax2 UICTContentSizeCategoryAccessibilityL 7" "std UICTContentSizeCategoryL 5"; do read -r n sz c <<<"$v"
     launch -qaRoute tile-lines -UIPreferredContentSizeCategoryName "$sz"; sleep 5; tl "closed-$n" $c; done
-  launch -qaRoute library/playing -UIPreferredContentSizeCategoryName $AX5; sleep 5; tl closed-ax5-demo 4
+  launch -qaRoute sort/updated -UIPreferredContentSizeCategoryName $AX5; sleep 5; tl closed-ax5-demo 5
   launch -qaRoute library/upcoming-seeded -UIPreferredContentSizeCategoryName $AX5; sleep 5; tl closed-ax5-upcoming 2
   launch -qaRoute tile-lines -UIPreferredContentSizeCategoryName $AX5; sleep 5; fold 120 landscape-left; sleep 6; tl book-ax5 5; fold 0 portrait ;;
 sectionmenu) # bug-282: the game page's section menu open at AX5 in Closed: one tick, on the section in use, with What's new and then Companion in use.
