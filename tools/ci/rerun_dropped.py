@@ -18,9 +18,12 @@ import json
 import os
 import subprocess
 import sys
+import time
 
 DROPPED = "The job was not acquired by Runner of type hosted even after multiple attempts"
+NONE_DROPPED = "no job was dropped before a runner"
 MAX_RUN_ATTEMPT = 12  # re-run while the run is on attempt 1 to 12: at most 12 re-runs per job
+LOOKS, LOOK_GAP = 3, 60  # the note can be missing for a while after the job is cancelled (run 53205974534 looked 9 s after): look again, a minute apart
 
 
 def dropped_jobs(jobs, annotations_of):
@@ -35,6 +38,29 @@ def dropped_jobs(jobs, annotations_of):
         if any((a.get("message") or "").strip() == DROPPED for a in annotations_of(j["id"])):
             out.append(j)
     return out
+
+
+def without_a_note(jobs, annotations_of):
+    """Cancelled jobs that never got a runner, started no step and carry no note at all: perhaps dropped, with the note still to come."""
+    return [j["id"] for j in jobs if j.get("conclusion") == "cancelled" and not (j.get("runner_name") or j.get("runner_id"))
+            and not any(s.get("started_at") for s in (j.get("steps") or [])) and not annotations_of(j["id"])]
+
+
+def look(read, sleep=time.sleep, looks=LOOKS):
+    """decide(), again after a minute while a job may be dropped but has no note yet. `read` gives decide()'s arguments afresh, so a run
+    that was re-run or overtaken by a push in the meantime is judged as it is now. Returns (ids, reason, jobs, what it logged)."""
+    log = []
+    for n in range(1, looks + 1):
+        args = read()
+        jobs, annotations_of = args[3], args[4]
+        ids, reason = decide(*args)
+        bare = without_a_note(jobs, annotations_of) if not ids and reason == NONE_DROPPED else []
+        if not bare:
+            break
+        log.append(f"  look {n}: jobs {bare} never got a runner and have no note yet")
+        if n < looks:
+            sleep(LOOK_GAP)
+    return ids, reason, jobs, log
 
 
 def decide(run, repo, branch_sha, jobs, annotations_of):
@@ -54,7 +80,7 @@ def decide(run, repo, branch_sha, jobs, annotations_of):
         if not sha or sha != run.get("head_sha"):
             return [], "commit is no longer the branch's latest"
     ids = [j["id"] for j in dropped_jobs(jobs, annotations_of)]
-    return ids, ("re-running dropped jobs" if ids else "no job was dropped before a runner")
+    return ids, ("re-running dropped jobs" if ids else NONE_DROPPED)
 
 
 def together(jobs, ids):
@@ -76,9 +102,8 @@ def main():
     dry = os.environ.get("DRY_RUN") == "true"
     lines = []
     try:
-        run = gh(f"repos/{repo}/actions/runs/{run_id}")
-        jobs = gh(f"repos/{repo}/actions/runs/{run_id}/jobs?filter=latest&per_page=100").get("jobs", [])
-
+        if os.environ.get("DRY_RUN") not in (None, "", "true", "false"):
+            raise ValueError("DRY_RUN must be true or false; nothing re-run")
         def branch_sha(branch):
             try:
                 return gh(f"repos/{repo}/git/ref/heads/{branch}").get("object", {}).get("sha")
@@ -88,11 +113,21 @@ def main():
         def annotations_of(job_id):
             try:
                 return gh(f"repos/{repo}/check-runs/{job_id}/annotations?per_page=50")
-            except RuntimeError:
+            except RuntimeError as e:
+                print(f"  could not read job {job_id}'s notes: {e}")
                 return []
 
-        ids, reason = decide(run, repo, branch_sha, jobs, annotations_of)
+        run = {}
+
+        def read():
+            nonlocal run
+            run = gh(f"repos/{repo}/actions/runs/{run_id}")
+            jobs = gh(f"repos/{repo}/actions/runs/{run_id}/jobs?filter=latest&per_page=100").get("jobs", [])
+            return run, repo, branch_sha, jobs, annotations_of
+
+        ids, reason, jobs, looked = look(read)
         lines.append(f"run {run_id} ({run.get('name')}, attempt {run.get('run_attempt')}): {reason}")
+        lines += looked
         if together(jobs, ids):
             if dry:
                 lines.append(f"  dry run: would re-run jobs {ids} together")
