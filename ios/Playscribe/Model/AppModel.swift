@@ -486,6 +486,8 @@ final class AppModel {
     var qaPS5Unreadable: Set<String> = []
     /// QA (route `no-notes-run/<game>/<n>/unreadable`): the game reads as notesReadable false (bug-169, Fortnite).
     var qaNotesUnreadable: Set<String> = []
+    /// QA (route `tile-lines`, bug-315): the caption each Library tile shows in place of its game's own.
+    var qaTileCaptions: [String: TileCaptionParts] = [:]
     /// QA (`.../link` on that route): the game's notesLink (s-notes-link-row-in-app), a fixed https page.
     var qaNotesLink: [String: URL] = [:]
     /// Source on add (s-07-source-on-add-app): games added this session that the feed had no page for, being read now.
@@ -1907,6 +1909,18 @@ final class AppModel {
             // And a read Wishlist tile (Iris: the bookmark colour on a read pill).
             if let r = libraryRows.first(where: { $0.unread == 0 && $0.latest != nil && $0.status != .wishlist }) { setStatus(r.id, .wishlist) }
             nav.tab = .library; nav.gameID = nil
+        // QA (INTERNAL, bug-315): "tile-lines" is a Library with one tile for every line a tile can show, so a still proves how each breaks.
+        case "tile-lines":
+            resetToCaughtUpDemo()
+            data = PersistedState(collection: [])
+            for (i, p) in Self.everyTileLine.enumerated().reversed() {
+                let id = "qa-line-\(i)"
+                qaTileCaptions[id] = p
+                insertGame(CatalogGame(id: id, name: "Tile \(i + 1)", platforms: [.ps5], releasePrecision: .tbd, igdbID: 990200 + i, coverage: .none),
+                           status: .owned)
+            }
+            nav.sort = .added   // newest first: the order of the list
+            showLibrary()
         // QA (INTERNAL): "no-notes/<game>": only that game in the Library with its update history hidden from the deck, so the
         // hero is the no-release card ("No PS5 updates found yet", or the untracked line). The game needs a past release date.
         // QA (INTERNAL, PP-1 guard): "parity/<game>/<tracked|untracked>[/nonotes][/nofeed]" sets the library on purpose, then opens the
