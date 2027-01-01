@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { extractNotes, flagWarned, spoilerReach } from '../src/ingest/notes.ts'
+import { extractNotes, flagWarned, isWarningLine, spoilerReach, tagNotes } from '../src/ingest/notes.ts'
+import { quotedLinesOf } from '../src/digest.ts'
 import type { NoteSection } from '../src/types.ts'
 
 // bug-331 (R-5): a studio's own spoiler warning hides the lines it covers, whatever words it uses.
@@ -42,4 +43,44 @@ test('bug-331: Dawnwalker 1.1: a box label run into its first line goes, and the
 test('bug-331: a warning heading with nothing under it covers what follows when a post is read', () => {
   const notes = extractNotes('[h2]General[/h2][list][*]The map can be zoomed.[/list][h2]SPOILERS[/h2][h3]Quests[/h3][list][*]The Hunt now starts.[/list]')
   assert.deepEqual(notes.flatMap((s) => s.items).map((i) => !!i.spoiler), [false, true])
+})
+
+/** What a player sees: each group's title, and its hidden lines. */
+const shown = (sections: NoteSection[]) => tagNotes(sections).map((s) => [s.title, s.items.filter((i) => i.spoiler).map((i) => i.text), s.items.filter((i) => !i.spoiler).map((i) => i.text)])
+
+test('bug-331: a group warning hides nothing in another group, a sub-heading stored as a plain line included', () => {
+  const out = shown([sec('Changes', 'Quests (beware of spoilers)', 'Fixed an issue where Ambrus did not appear at the mill.', 'Fixed an issue where The Hunt did not start.', 'Balance', 'Reduced the stamina cost of dodging.', 'Increased the damage of axes.')])
+  assert.deepEqual(out.find(([t]) => t === 'Balance')?.[1], [])
+  assert.equal(out.flatMap((s) => s[1]).length, 2)
+})
+
+test('bug-331: "(Spoiler)" alone covers the names under it, not the plain changes after them (Crimson Desert)', () => {
+  assert.deepEqual(hidden([sec('Content', 'Bosses can be fought again.', '(Spoiler)', 'Kearush the Slayer', 'Goyen', 'Reduced the materials needed to craft wagons.', 'Improved the map.'), sec('Others', 'Players can no longer open the menu while falling.')]), ['Kearush the Slayer', 'Goyen'])
+})
+
+test('bug-331: a save fault always shows, and a spoiler list above it stays hidden (Blue Prince 1.4.5)', () => {
+  const out = flagWarned([
+    sec('Patch 1.4.5 Changelog', 'Fixed the rollback bug that was interfering with saving the game on PlayStation for some users', 'LATE GAME SPOILERS BELOW', 'The Blue Door now opens.'),
+    sec('PlayStation 5 Save Rollback Issue', 'This issue was caused by a duplication of data on the console.'),
+    sec('LATE GAME SPOILER CHANGELOG BELOW', 'Lever pull cinematics can now be skipped.'),
+    sec('EVEN DEEPER', 'Cleaned up the symbols of Question 33.'),
+  ])
+  assert.deepEqual(out.map((s) => s.items.filter((i) => i.spoiler).length), [1, 0, 1, 1])
+  // A save line that names a place is still a spoiler.
+  assert.deepEqual(hidden([sec('SPOILERS', 'Fixed a corrupted save after the Ending of The Hunt.')]).length, 1)
+})
+
+test('bug-331: "END SPOILERS" ends the warning and is not one', () => {
+  assert.equal(spoilerReach('END SPOILERS', true), null)
+  assert.deepEqual(hidden([sec('Story', 'SPOILERS AHEAD', 'The Hunt now starts.', 'END OF SPOILERS', 'The Mill can be entered.'), sec('General', 'The Map can be zoomed.')]), ['The Hunt now starts.'])
+})
+
+test('bug-331: no warning is a change or quoted as one, hedged or not', () => {
+  for (const t of ['Please be aware of the plot spoilers below!', 'Warning; This post and vlog contain SPOILERS for new content!', 'You can check out the full patch notes below (minor spoiler alert), and keep your eyes peeled for a video', 'Read on for loot spoilers!', 'SPOILER WARNING - some of the descriptions below may contain spoilers.']) {
+    assert.ok(isWarningLine(t), t)
+    const notes = tagNotes([sec('Changes', t, 'Added a new weapon.')])
+    assert.equal(notes[0]!.items[0]!.note, true, t)
+    assert.ok(!(quotedLinesOf(notes).keyChanges ?? []).some((k) => /spoiler/i.test(k)), t)
+  }
+  for (const t of ['Fixed unintentional spoiler in mask inventory item description', 'Added new customization options: Bullbars, Lightbars, Rims, Spoilers, and Stickers', 'The Rock in the backyard can now be broken (No Spoilers)']) assert.equal(isWarningLine(t), false, t)
 })
