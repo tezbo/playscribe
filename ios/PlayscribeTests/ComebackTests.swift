@@ -130,7 +130,7 @@ struct ComebackTests {
         let sortedFix = Self.rel("Fix", "2026-12-05", [NoteSection(title: "Fixes", items: [Self.item("Fixed a crash when opening the map on a new save file", "fixed")])])
         let mixed = ComebackSummary(releases: [unsorted, sortedFix], since: Self.at("2026-12-01"), now: Self.now)
         #expect(mixed.countLine(lead: .fixes) == "The 2 PS5 updates since your break list 1 fix.")
-        #expect(mixed.reasonLine(reason, lead: .fixes) == reason + " The notes for one update aren’t sorted, so more fixes may be among its 7 changes.")
+        #expect(mixed.reasonLine(reason, lead: .fixes) == reason + " 7 of the 8 changes aren’t sorted, so more fixes may be among those.")
         // The alert says the same, and "lists N fixes" only for sorted notes.
         #expect(ComebackAlertWords.body(label: "Dawnwalker Hotfix 1.2.1", ownFixed: 0, ownNew: 0, ownChanges: 7, hasNotes: true, count: 1,
                                         finished: false, reason: "bug") == "Dawnwalker Hotfix 1.2.1 lists 7 changes.")
@@ -202,7 +202,7 @@ struct ComebackTests {
                   Self.rel("Patch 2", "2026-12-09", [NoteSection(title: "Fixes", items: [Self.item("Fixed the lighting in the harbour at night time", "fixed")])])]
         let s = ComebackSummary(releases: rs, since: Self.at("2026-12-01"), now: Self.now)
         #expect(s.unsortedCount == 5 && s.unsortedUpdates == 1 && s.fixedCount == 1)
-        #expect(s.reasonLine("You took a break because of a bug or crash.", lead: .fixes)?.contains("aren’t sorted, so more fixes may be among its 5 changes") == true)
+        #expect(s.reasonLine("You took a break because of a bug or crash.", lead: .fixes)?.contains("aren’t sorted, so more fixes may be among those") == true)
         let only = ComebackSummary(releases: [rs[0]], since: Self.at("2026-12-01"), now: Self.now)
         #expect(only.reasonLine("x", lead: .fixes)?.contains("a fix may be among them") == true)
     }
@@ -279,9 +279,13 @@ struct ComebackTests {
         #expect(mixed.reasonLine(bug, lead: .fixes) == bug + " This update lists 161 changes. 126 of them aren’t sorted, so a fix may be among those.")
         #expect(mixed.reasonLine(bug, lead: .fixes)?.contains("The notes aren’t sorted") == false, "part of the notes are sorted")
         let noBalance = ComebackSummary(releases: [rel(new: 20, balance: 0, other: 126)], since: Self.at("2026-12-01"), now: Self.now)
-        #expect(noBalance.reasonLine(stuck, lead: .balance) == stuck + " 126 of them aren’t sorted, so a balance change may be among those.")
+        #expect(noBalance.reasonLine(stuck, lead: .balance) == stuck + " 126 of the 146 changes aren’t sorted, so a balance change may be among those.")
         let one = ComebackSummary(releases: [rel(new: 4, balance: 0, other: 1)], since: Self.at("2026-12-01"), now: Self.now)
         #expect(one.reasonLine(bug, lead: .fixes) == bug + " This update lists 5 changes. 1 of them isn’t sorted, so it may be a fix.")
+        let oneMore = ComebackSummary(releases: [rel(new: 4, balance: 0, other: 1), Self.rel("Fix", "2026-12-05", [NoteSection(title: "Fixes", items: [Self.item("Fixed a crash when opening the map on a new save file", "fixed")])])],
+                                      since: Self.at("2026-12-01"), now: Self.now)
+        #expect(oneMore.reasonLine(bug, lead: .fixes)?.hasSuffix(" 1 of the 6 changes isn’t sorted, so it may be another fix.") == true)
+        #expect(oneMore.reasonLine(bug, lead: .fixes)?.contains("The notes for") == false)
         let sorted = ComebackSummary(releases: [rel(new: 4, balance: 2, other: 0)], since: Self.at("2026-12-01"), now: Self.now)
         #expect(sorted.reasonLine(bug, lead: .fixes) == bug + " This update lists 6 changes.", "every change sorted: no line about sorting")
     }
@@ -329,7 +333,7 @@ struct ComebackTests {
             NoteItem(text: "Reduced the health of boars and wolves on higher levels.", spoiler: nil)])])
         let s = ComebackSummary(releases: [sorted, plain], since: Self.at("2026-12-01"), now: Self.now)
         #expect(s.balanceCount == 1 && s.unsortedCount == 2)
-        #expect(s.reasonLine("x", lead: .balance) == "x The notes for one update aren’t sorted, so more balance changes may be among its 2 changes.")
+        #expect(s.reasonLine("x", lead: .balance) == "x 2 of the 3 changes aren’t sorted, so more balance changes may be among those.")
     }
 
     /// bug-296: PC-only lines are left out of the counts, and a fix can be filed under a "new" heading (Vampire Survivors 1.15). Neither

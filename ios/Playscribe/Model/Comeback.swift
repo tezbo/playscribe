@@ -184,12 +184,12 @@ nonisolated struct ComebackSummary: Hashable {
         // Remy on #1156: a break whose only news is a content launch has no counted update, so nothing is said about updates.
         guard !updates.isEmpty, lead != .new else { return base }
         if (lead == .fixes ? fixedCount : balanceCount) > 0 { return base + moreAmongUnsorted(lead == .fixes ? "fixes" : "balance changes") }
-        if lead == .balance, unsortedCount > 0 { return base + " " + unsortedLine(kind: "a balance change") }
+        if lead == .balance, unsortedCount > 0 { return base + " " + unsortedLine(kind: "a balance change", lead: .balance) }
         if changeCount > 0 {
             let list = updates.count == 1 ? "This update lists" : "These updates list"
             // bug-224 (Ezra's count rule): unsorted notes say how many changes they list and that a fix may be among them.
             return base + " \(list) \(changeCount) \(changeCount == 1 ? "change" : "changes")."
-                + (unsortedCount > 0 ? " " + unsortedLine(kind: "a fix") : "")
+                + (unsortedCount > 0 ? " " + unsortedLine(kind: "a fix", lead: .fixes) : "")
         }
         return noNotesLine.map { base + " " + $0 } ?? base
     }
@@ -205,19 +205,22 @@ nonisolated struct ComebackSummary: Hashable {
 
     /// bug-319 (Nadia, Jun's Valhalla): "The notes aren’t sorted" was said when only some were (20 new things and 15 balance changes sorted, 126
     /// not). It says so of all the notes only when every change is unsorted; otherwise it says how many.
-    func unsortedLine(kind: String) -> String {
+    func unsortedLine(kind: String, lead: ComebackLead) -> String {
         if unsortedCount >= changeCount { return "The notes aren’t sorted, so \(kind) may be among them." }
-        if unsortedCount == 1 { return "1 of them isn’t sorted, so it may be \(kind)." }
-        return "\(unsortedCount) of them aren’t sorted, so \(kind) may be among those."
+        // Ezra: a bug break's sentence before this one names the changes, so "them" points at them; a stuck break's does not.
+        if lead == .fixes {
+            return unsortedCount == 1 ? "1 of them isn’t sorted, so it may be \(kind)." : "\(unsortedCount) of them aren’t sorted, so \(kind) may be among those."
+        }
+        return unsortedCount == 1 ? "1 of the \(changeCount) changes isn’t sorted, so it may be \(kind)."
+                                  : "\(unsortedCount) of the \(changeCount) changes aren’t sorted, so \(kind) may be among those."
     }
 
-    /// Mixed notes: what is counted is the sorted lines; the unsorted ones may hold more. Empty when every line is sorted.
+    /// Mixed notes: what is counted is the sorted lines; the unsorted ones may hold more (Ezra, bug-319: how many, never "the notes").
+    /// Empty when every line is sorted. `what` is "fixes" or "balance changes"; the singular names "another fix".
     private func moreAmongUnsorted(_ what: String) -> String {
         guard unsortedCount > 0 else { return "" }
-        let n = "\(unsortedCount) \(unsortedCount == 1 ? "change" : "changes")"
-        return unsortedUpdates == 1
-            ? " The notes for one update aren’t sorted, so more \(what) may be among its \(n)."
-            : " The notes for \(unsortedUpdates) updates aren’t sorted, so more \(what) may be among their \(n)."
+        if unsortedCount == 1 { return " 1 of the \(changeCount) changes isn’t sorted, so it may be another \(what == "fixes" ? "fix" : "balance change")." }
+        return " \(unsortedCount) of the \(changeCount) changes aren’t sorted, so more \(what) may be among those."
     }
     /// Content launches since the break, newest first; they lead "New since your break".
     var launches: [ContentLaunch] = []
