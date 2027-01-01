@@ -74,7 +74,7 @@ extension EnvironmentValues {
     }
 }
 
-/// The narrowest row of a list: one with a Follow button beside it has less room, and every row still takes one size.
+/// The narrowest row of a list: one with a control beside it has less room, and every row still takes one size.
 private struct LineFitWidthKey: PreferenceKey {
     static let defaultValue: CGFloat = .infinity
     static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = min(value, nextValue()) }

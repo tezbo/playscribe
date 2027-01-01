@@ -529,8 +529,7 @@ struct NoteSectionView: View {
         // A group whose every line is a spoiler hides its name too: a sub-heading can name a character or a reveal (R-5).
         let titleHidden = !ps5Items.isEmpty && hidden == ps5Items.count && !model.isRevealed(key, gameID: release.gameID)
         let title = titleHidden ? "Hidden for spoilers" : LinkedText.clean(section.title)
-        // One size for every line of the open group, shown yet or not, so "Show more" does not resize the lines above it, unless a line
-        // it shows is narrower for its Follow button (bug-289).
+        // One size for every line of the open group, shown yet or not, so "Show more" does not resize the lines above it (bug-289).
         let fit = LineFit(open ? shown.map { LinkedText.clean($0.text) } : [], face: .subheadline, bullet: true, from: typeSize)
         let count = Self.countWords(Self.countLine(total: ps5Items.count, hidden: hidden, spoilersShown: model.spoilersShown(release.gameID), titleHidden: titleHidden))
         VStack(alignment: .leading, spacing: 8) {
@@ -597,18 +596,23 @@ struct NoteItemView: View {
     var item: NoteItem
     var gameID: String
     var key: String
+    /// The player's own size: the Follow button keeps it where the line steps down.
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
+        let issue = model.knownIssue(for: item, in: gameID)
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             HStack(alignment: .firstTextBaseline, spacing: LineFit.bulletGap) {
                 Text("•").foregroundStyle(PlayscribeRole.textSecondary)
                 VStack(alignment: .leading, spacing: 4) {
                     if item.spoiler == true { SpoilerText(text: item.text, gameID: gameID, key: key) } else { LinkedTextView(text: item.text) }
                     if item.ps5ProOnly { Tag(text: "PS5 Pro") }
+                    // Accessibility sizes: under its line, from the text's edge, so every line of the group has the whole width (Iris, #1204).
+                    if let issue, typeSize.isAccessibilitySize { FollowIssueButton(issue: issue).dynamicTypeSize(typeSize) }
                 }
             }
             .lineFitRow()
-            if let issue = model.knownIssue(for: item, in: gameID) {
+            if let issue, !typeSize.isAccessibilitySize {
                 // The line fills the column, so the button sits at its trailing edge with the 16 pt gap it always had.
                 FollowIssueButton(issue: issue).padding(.leading, 8)
             }
