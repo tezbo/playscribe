@@ -148,6 +148,7 @@ export const noteProblems = (files: { releases?: { id: string; digest?: Partial<
       const items = (r.notes ?? []).flatMap((s) => s.items ?? [])
       const counted = items.filter((i) => i.note !== true)
       const out = counted.filter((i) => isPlayerNote(i.text) || isSizeLine(i.text)).map((i) => `${r.id}: "${i.text.slice(0, 80)}" is a note or a size, counted as a change`)
+      out.push(...counted.filter((i) => !/[\p{L}\p{N}]/u.test(i.text)).map((i) => `${r.id}: "${i.text.slice(0, 20)}" has no letter or digit, counted as a change`))
       out.push(...items.filter((i) => isCourtesyLine(i.text)).map((i) => `${r.id}: "${i.text.slice(0, 80)}" is a greeting, a goodbye or a thank-you, listed as a change`))
       out.push(...items.filter((i) => i.note && i.category !== 'other').map((i) => `${r.id}: note "${i.text.slice(0, 80)}" has category ${i.category}`))
       for (const k of ['new', 'fixed', 'balance', 'other'] as const) {

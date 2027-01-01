@@ -460,6 +460,8 @@ export const isWarningLine = (text: string) => {
   if (!SPOILER_WORD.test(text) || !SPOILER_WORD.test(text.slice(0, 200)) || PLAIN_CHANGE.test(text)) return false
   if (/\bread on for\b[^.]{0,30}\bspoilers\b|\(\w+ spoiler alert\)/i.test(text)) return true
   if (SPOILER_ELSEWHERE.test(text)) return false
+  // A change that shares its line with the warning is still a change ("The epilogue now handles Renata's career correctly. The section below contains spoilers.", Suzerain 2).
+  if (text.split(/(?<=[.!])\s+/).some((t) => !SPOILER_WORD.test(t) && /\b(?:now (?!is\b)|no longer |(?:has|have) been |was |were )\w+/i.test(t) && t.split(/\s+/).length > 4 && !/\b(?:changelog|notes|post|you|we|your|our)\b/i.test(t))) return false
   const reach = spoilerReach(text)
   return reach === 'post' || reach === 'group' || (reach === null && (SPOILER_CAUTION.test(text) || SPOILER_HOLDS.test(text)))
 }
@@ -945,6 +947,15 @@ export const regroupBareHeadings = <T extends { title: string; items: NoteItem[]
   return out
 }
 
+/**
+ * bug-329 (WWE 2K26 1.07 "4 changes", one of them "----"): a line with no letter or digit is a divider, a stray bracket or a row of emoji, and is
+ * dropped. Of 5,802 such lines none said anything on its own. What joins two lines stays, as a note that is never counted: a lone arrow between an
+ * old and a new value (Monster Hunter: World "Deviljho α", "↓", "Deviljho Set α"), "&" or "+" between two parts, or "???" where a name is hidden.
+ */
+const JOINS = /^\s*(?:-+>|=+>|[→↓➜➔⇒]|&|\+|\?{3})\s*$/u
+export const isJoiner = (text: string, k: number, all: { text: string }[]) =>
+  JOINS.test(text) && !!all[k - 1] && !!all[k + 1] && HAS_WORD.test(all[k - 1]!.text) && HAS_WORD.test(all[k + 1]!.text)
+
 export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLines = false): NoteSection[] =>
   withoutLeadAnnouncement(withoutSignOff(flagWarned(regroupBareHeadings(demoteSentenceTitles(sections))))).map((s0) => {
     const s = { ...s0, title: leadInTitle(cleanTitle(s0.title)), items: stripStray(s0.items, keepGapLines) }
@@ -952,9 +963,9 @@ export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLine
     return {
       ...s,
       title: SOURCE_NAMES.test(s.title) ? 'Changes' : s.title,
-      items: withoutAdjacentRepeats(s.items.map((i) => ({ ...i, text: stripListMark(withoutSocialCalls(i.text)) })).filter((i) => i.text && !SOURCE_NAMES.test(i.text) && !isPromoLine(i.text) && !isCourtesyLine(i.text))).map(({ platforms: _old, note: _note, ...i }) => {
+      items: withoutAdjacentRepeats(s.items.map((i) => ({ ...i, text: stripListMark(withoutSocialCalls(i.text)) })).filter((i) => i.text && !SOURCE_NAMES.test(i.text) && !isPromoLine(i.text) && !isCourtesyLine(i.text)).filter((i, k, all) => HAS_WORD.test(i.text) || isJoiner(i.text, k, all))).map(({ platforms: _old, note: _note, ...i }) => {
         const platforms = platformsFor(i.text, section, steamOnly)
-        const note = isPlayerNote(i.text) || isSizeLine(i.text) || isWarningLine(i.text)
+        const note = isPlayerNote(i.text) || isSizeLine(i.text) || isWarningLine(i.text) || !HAS_WORD.test(i.text)
         const category: NoteCategory = note ? 'other' : itemCategoryOf(i.text, categoryOf(s.title))
         return { ...i, ...(platforms ? { platforms } : {}), pcOnly: !!platforms && isPcOnly(platforms), category, ...(note ? { note: true as const } : {}) }
       }),

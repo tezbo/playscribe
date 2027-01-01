@@ -76,11 +76,11 @@ test('bug-331: "END SPOILERS" ends the warning and is not one', () => {
 })
 
 test('bug-331: no warning is a change or quoted as one, hedged or not', () => {
-  for (const t of ['Please be aware of the plot spoilers below!', 'Warning; This post and vlog contain SPOILERS for new content!', 'You can check out the full patch notes below (minor spoiler alert), and keep your eyes peeled for a video', 'Read on for loot spoilers!', 'SPOILER WARNING - some of the descriptions below may contain spoilers.']) {
+  for (const t of ['Please be aware of the plot spoilers below!', 'Warning; This post and vlog contain SPOILERS for new content!', 'You can check out the full patch notes below (minor spoiler alert), and keep your eyes peeled for a video', 'Read on for loot spoilers!', 'Now is the time to reveal more details about this new content. Watch out for spoilers', 'SPOILER WARNING - some of the descriptions below may contain spoilers.']) {
     assert.ok(isWarningLine(t), t)
     const notes = tagNotes([sec('Changes', t, 'Added a new weapon.')])
     assert.equal(notes[0]!.items[0]!.note, true, t)
     assert.ok(!(quotedLinesOf(notes).keyChanges ?? []).some((k) => /spoiler/i.test(k)), t)
   }
-  for (const t of ['Fixed unintentional spoiler in mask inventory item description', 'Added new customization options: Bullbars, Lightbars, Rims, Spoilers, and Stickers', 'The Rock in the backyard can now be broken (No Spoilers)']) assert.equal(isWarningLine(t), false, t)
+  for (const t of ['Fixed unintentional spoiler in mask inventory item description', 'Added new customization options: Bullbars, Lightbars, Rims, Spoilers, and Stickers', 'The Rock in the backyard can now be broken (No Spoilers)', "The epilogue now handles Renata's career correctly. The section below contains spoilers."]) assert.equal(isWarningLine(t), false, t)
 })
