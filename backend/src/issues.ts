@@ -86,7 +86,7 @@ const JOINER = new Set(['of', 'and', 'the', 'a', 'in', 'on', 'for', 'to', 'at', 
 const PLATFORM_CELL = /^(?:(?:xsx|xss|xbox(?: series)?(?: x\|?s?)?|xbox one|windows store|ps[45](?: pro)?|playstation(?: ?[45])?|pc|steam|epic|switch(?: 2)?|mac|console|consoles|all(?: pc)? platforms)(?:\s*[,/&|]\s*|\s+and\s+|$))+$/i
 /** A short line with any of these tells a fault, so it is an issue however much it looks like a name ("Missing VO", "Crash on First Load"). */
 const TELLS =
-  /\b(?:crash\w*|freez\w*|frozen|stuck|missing|incorrect\w*|wrong|invisible|disabled|broken|lower|low|slow\w*|lag\w*|stutter\w*|drop(?:s|ped)?|reduced|performance|issues?|bugs?|errors?|problems?|glitch\w*|desync\w*|fail\w*|loss|lost|no|not|never|unable|cannot|can['’]?t|(?:do|does|is|are|did|has|have)n['’]t|misplaced|misaligned|misspell\w*|overlap\w*|doubled?|duplicat\w*|placeholder\w*|flicker\w*|clipping|collision|blocker|disconnect\w*|rubber\w*|exploit\w*|leaks?|ghost\w*|black|blurry|corrupt\w*|inconsistent\w*|unresponsive|delay\w*|infinite|softlock\w*|sluggish|stops?|under construction|tear(?:s|ing)|hangs?|hanging|jitter\w*|deleted|erased|loading\s+(?:times?|screens?)|spikes?|latency|unplayable|blank|unreadable|garbled|cut ?off|pop-?in|shak(?:es|ing|y)|drift(?:s|ing)?|spam|inaudible|muted|silent|overheat\w*|mismatch\w*|resets|locked|unavailable|inaccessible|invalid|vanish\w*|disappear\w*)\b/i
+  /\b(?:crash\w*|freez\w*|frozen|stuck|missing|incorrect\w*|wrong|invisible|disabled|broken|lower|low|slow\w*|lag\w*|stutter\w*|drop(?:s|ped)?|reduced|performance|issues?|bugs?|errors?|problems?|glitch\w*|desync\w*|fail\w*|loss|lost|no|not|never|unable|cannot|can['’]?t|(?:do|does|is|are|did|has|have)n['’]t|misplaced|misaligned|misspell\w*|overlap\w*|doubled?|duplicat\w*|placeholder\w*|flicker\w*|clipping|collision|blocker|disconnect\w*|rubber\w*|exploit\w*|leaks?|ghost\w*|black|blurry|corrupt\w*|inconsistent\w*|unresponsive|delay\w*|infinite|softlock\w*|sluggish|stops?|under construction|tear(?:s|ing)|hangs?|hanging|jitter\w*|deleted|erased|loading\s+(?:times?|screens?)|spikes?|latency|unplayable|blank|unreadable|garbled|cut ?off|pop-?in|shak(?:es|ing|y)|drift(?:s|ing)?|spam|inaudible|muted|silent|overheat\w*|mismatch\w*|resets|locked|unavailable|inaccessible|invalid|vanish\w*|disappear\w*|popping|cutting out|out of sync|inverted|soft locks?|progression reset)\b/i
 /** A name, not a sentence: at most three words that are all capitalised ("Report an Issue" tells nothing, "Discord", "Ship Resources", "Blood Tear Bastion"). */
 const isName = (t: string) => {
   const words = t.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w) && !JOINER.has(w.toLowerCase()))
@@ -99,10 +99,13 @@ const LEADS = /\b(?:following|below|above|known issues|here(?:['’]s|\s+are|\s+
 const LEAD_FAULT = /\b(?:unable|crash\w*|stuck|freez\w*|difficult\w*|incorrect\w*|invalid|correctly|temporarily|lose|lost|caused)\b/i
 const PAGE_WORDS = /^(?:\[?[\w' ]*\bknown (?:issues|bugs)\]?:?|faq|q ?& ?a|report (?:an? )?(?:issue|bug|problem)s?|need help\??|please note:?|official (?:discord|reddit|twitter|facebook)|issues under investigation|(?:console|server|client|platform)[- ](?:specific|side) issues|controller support)$/i
 const SIGNED = /^(?:[-–—~/<]{0,2}\s*)?(?:(?:your|the)\s+)?(?:[\p{Lu}\d][\w'’]*\s+){0,4}team\b(?:\s+[\p{Lu}\d][\w'’]*){0,3}\W*$|^(?:\/\/|~|<3)|^with love\b/iu
-/** "your Megagons", and the post's own advertising. */
-const ASIDE = /^your \p{Lu}[\p{L}'’]+\W*$|^play\b.{3,}\bnow\s*!|\bsteam free weekend\b|\b(?:swing by|tune in to|join|watch) (?:the|our) live ?stream\b|^(?:as always,?\s+)?please let us know if you\b/iu
-/** "Twitter - Facebook - Instagram": a row of links. */
-const LINK_ROW = /(?:\b(?:twitter|x|facebook|instagram|tiktok|discord|youtube|twitch|reddit|bluesky|steam|threads)\b[^.]{0,20}){3,}$/i
+/** "your Megagons", and the ask to report more. */
+const ASIDE = /^your \p{Lu}[\p{L}'’]+\W*$|^(?:as always,?\s+)?please let us know if you\b|\bremember to tag us on\b/iu
+/** The post's own advertising. Never a line that tells a fault ("Joining during the Steam Free Weekend fails for some PS5 players", "Play again is greyed out now!"). */
+const ADVERT = /^play\b.{3,}\bnow\s*!|\bsteam free weekend\b|\b(?:swing by|tune in to|join|watch) (?:the|our) live ?stream\b/iu
+const ADVERT_FAULT = /\bgr[ae]y(?:ed)?\b|\bwon['’]?t\b|\bhangs?\b|\bfails?\b|\bdoes nothing\b|\bunavailable\b|\bkick(?:s|ed)\b/i
+/** "Twitter - Facebook - Instagram": only site names and dividers, with a short label in front at most ("ODS Team: …"). */
+const LINK_ROW = /^(?:[^:]{1,25}:\s*)?(?:(?:twitter|x|facebook|instagram|tiktok|discord|youtube|twitch|reddit|bluesky|steam|threads|website)\b(?:[^\p{L}\p{N}.]|\band\b)*){3,}$/iu
 const SPEC = /^(?:(?:memory|storage)\s*:\s*\d|network\s*:\s*broadband|directx\s*:\s*version)/i
 
 /** bug-303: a line in the list that is not a problem: a heading, a link's name, a divider, a table cell, the studio's signature or the words that open the list. */
@@ -110,7 +113,7 @@ export const isNotAnIssue = (text: string) => {
   const t = text.trim().replace(/^[^\p{L}\p{N}<~/[]+/u, '').trim()
   if (!/\p{L}{2}/u.test(t) || /^\S+@\S+\.\w+$/.test(t)) return true
   if (MARKER.test(t)) return false
-  if (PLATFORM_CELL.test(t) || PAGE_WORDS.test(t.replace(/^\[|\]$/g, '')) || SIGNED.test(t) || ASIDE.test(t) || LINK_ROW.test(t) || SPEC.test(t) || isName(t)) return true
+  if (PLATFORM_CELL.test(t) || PAGE_WORDS.test(t.replace(/^\[|\]$/g, '')) || SIGNED.test(t) || ASIDE.test(t) || (ADVERT.test(t) && !TELLS.test(t.replace(/\bcan['’]?t wait\b/gi, '')) && !ADVERT_FAULT.test(t)) || LINK_ROW.test(t) || SPEC.test(t) || isName(t)) return true
   return LEAD_IN.test(t) && LEADS.test(t) && !LEAD_FAULT.test(t)
 }
 

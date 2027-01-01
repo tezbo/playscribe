@@ -146,6 +146,9 @@ test('bug-322: a lone "Fixed" heading marks nothing above it, and the lines unde
 test('bug-322: short faults in capitals stay in the list', () => {
   for (const t of ['Screen Tearing', 'Game Hangs', 'Camera Jitter', 'Save Data Deleted', 'Long Loading Times']) assert.equal(isNotAnIssue(t), false, t)
   for (const t of ['your Megagons', '🤖 Play UFO ROBOT GRENDIZER - The Feast of the Wolves now!', 'Twitter - Facebook - Instagram - TikTok - Discord', 'As always, please let us know if you encounter any issues or bugs.']) assert.ok(isNotAnIssue(t), t)
+  // Quinn's hold on #1228: a fault that names sites, a free weekend or ends like an advert is still a fault.
+  for (const t of ['The game crashes on launch with the overlays of Steam, Discord and YouTube', 'Sharing a clip fails on YouTube, Twitch and Twitter', 'Joining during the Steam Free Weekend fails for some PS5 players', 'Play again is greyed out now!']) assert.equal(isNotAnIssue(t), false, t)
+  for (const t of ['Texture Popping', 'Audio Cutting Out', 'Subtitles Out Of Sync', 'Inverted Controls', 'Soft Locks', 'Quest Progression Reset']) assert.equal(isNotAnIssue(t), false, t)
   for (const t of ['Play button does not respond now and then', 'Discord link opens twice', 'Your mount disappears after fast travel']) assert.equal(isNotAnIssue(t), false, t)
 })
 

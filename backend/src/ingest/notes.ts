@@ -103,7 +103,7 @@ export const categoryOf = (title: string): NoteCategory =>
         : 'other'
 
 // mf-04: words that make a "reduced"/"increased" line a setting or presentation change, not a change to how the game plays.
-const PRESENTATION = /\b(volumes?|sound|audio|music|voice[- ]?over|subtitles?|captions?|fonts?|text size|menus?|hud|ui|cursor|icons?|tooltips?|camera|resolution|frame ?rate|fps|textures?|lighting|shadows?|brightness|colou?rs?|cutscenes?|loading screens?|animations?)\b/i
+const PRESENTATION = /\b(interaction prompts?|volumes?|sound|audio|music|voice[- ]?over|subtitles?|captions?|fonts?|text size|menus?|hud|ui|cursor|icons?|tooltips?|camera|resolution|frame ?rate|fps|textures?|lighting|shadows?|brightness|colou?rs?|cutscenes?|loading screens?|animations?)\b/i
 // A line that says a fault is gone: a fix verb, a "bug fixes" label, or "no longer / now correctly" beside a fault word.
 const FIX_VERB = /^(?:(?:minor|small|various|several|multiple|some|many|other|general|more)\s+)?(?:(?:bug|stability|crash|localization|localisation|text)\s+)?(?:fix(?:ed|es|ing)?|resolved|resolves|corrected|corrects|addressed|addresses|prevented|prevents|patched)\b(?!\s+(?:price|rate|camera|position|cost|amount|damage|time|point))/i
 const FIXED_WORD = /\bfixed\b(?!\s+(?:price|rate|camera|position|cost|amount|damage|time|point))|\bfix(?:es)?\s+(?:an?|the|for|issues?|some|where|many|several)\b/i
@@ -171,8 +171,51 @@ const TUNED_FIGURE = [
 ]
 const isTunedFigure = (t: string) => t.length <= 200 && TUNED_FIGURE.some((r) => r.test(t))
 
-/** A section titled "Changes" or "Patch Notes" says nothing about its items, so an item whose own first words name the kind of change decides for itself. */
+/**
+ * bug-328 (Control Resonant 1.4.0 "Reduced artifacts in the opening credits", "Adjusted many areas … to stop players from getting out of bounds"):
+ * the opening verb alone made a line balance. What the verb acts on decides first. Three narrow kinds, each only for a line that opens with a tuning verb:
+ * less of a fault ("Reduced stuttering when …") and a change made to end one ("Adjusted collision … to prevent players getting stuck") are fixes; load
+ * times, memory and processor use are neither a fix nor a game value. A line that names a stat before its "to prevent" keeps its type: the stat did change.
+ */
+const LESS_OF = '^(?:(?:slightly|further|greatly|significantly|drastically|somewhat|massively)\\s+)?(?:reduced|reduces|decreased|lowered|minimi[sz]ed)\\s+'
+const SOME_OF = "(?:(?:the|some|any|a|of|many|various|several|certain|potential|possible|occasional|overall|frequent|temporary|random|minor|amount|number|frequency|severity|likelihood|chances?|risk|instances|occurrences?|rate|cases|and|visual|visible|graphical|text|texture|shadow|camera|audio|network|server|client|input|micro|object|lod|image|screen|ui|in-game|frame|cpu|noticeable|excessive|unwanted|general|performance)\\s+){0,6}"
+const LESS_FAULT = [
+  new RegExp(`${LESS_OF}${SOME_OF}(?:micro-?)?(?:stutter(?:s|ing)?|flicker(?:ing|s)?|hitch(?:es|ing)|jitter(?:ing)?|pop-?(?:in|ping)|clipping|z-fighting|ghosting|desyncs?|rubber-?banding|glitch(?:es|ing)?|crash(?:es|ing)|(?:micro-?)?freezes|soft-?locks?|lag(?! (?:time|compensation))(?:ging|s)?|memory leaks?|crash frequency|frame drops?|(?:driver|game) crashes|issues?)\\b(?!\\s+(?:damage|zone|site|grenade|chance|duration|effect|radius))`, 'i'),
+  new RegExp(`${LESS_OF}${SOME_OF}(?:(?:visual|graphical|rendering|lighting|shadow|compression|volumetric|ghosting)\\s+art[ei]facts?\\b|art[ei]facts?\\b[^.]{0,30}\\b(?:credits|screens?|sky|shadows?|reflections?|lighting|textures?|rendering|cutscenes?))`, 'i'),
+]
+const TUNES = /^(?:(?:slightly|further|greatly|significantly)\s+)?(?:adjust(?:ed|s)|reworked|tuned|increas(?:ed|es)|decreas(?:ed|es)|reduc(?:ed|es)|lowered|raised|rebalanced|changed)\b/i
+const TO_END_A_FAULT =
+  /\b(?:to|so as to|in order to)\s+(?:help\s+)?(?:better\s+)?(?:prevent|stop|avoid|fix|address|resolve|eliminate|remove|reduce)\b[^.:]{0,110}?\b(?:(?:get(?:ting)?|be(?:ing|coming)?|become)\s+(?:\w+\s+)?stuck|stuck|out[- ]of[- ]bounds|clipping|soft-?lock\w*|crash(?:es|ing)|fall(?:ing)?\s+(?:through|out of)|progression\s+(?:block\w*|break\w*|issues?)|block(?:ing|ed)?\s+progress\w*|overlap(?:s|ping)?|cut off|(?:navigation|collision|visual|clipping|pathing|minor|various)\s+(?:issues?|bugs?)|(?:occasional\s+)?bugs?|stutter\w*|flicker\w*)\b/i
+const LESS_LOAD = new RegExp(`${LESS_OF}(?:(?:the|overall|initial|in-game|some|a|amount|of|game|game['’]s|system|cpu|extraction|level|map|world|terrain|texture|system|video|peak|general)\\s+){0,5}(?:load(?:ing)?\\s+times?|(?:cpu|gpu)(?:\\s+and\\s+(?:memory|vram|ram|cpu|gpu))?\\s+cost|(?:memory|vram|ram|cpu|gpu|disk|bandwidth)(?:\\s+and\\s+(?:memory|vram|ram|cpu|gpu))?\\s+(?:usage|use|footprint|load|consumption|overhead|used|requirements)|save file sizes?|file sizes?|(?:build|install(?:ation)?|download)\\s+sizes?|draw calls)\\b`, 'i')
+/** How words read, not how the game plays: the text itself is what was adjusted ("Adjusted some quest text to better explain …"). */
+const TEXT_OBJECT = /^(?:(?:slightly|further)\s+)?(?:adjusted|increased|decreased|reduced|reworked|changed|lowered|raised)\s+(?:(?!and\b|or\b|for\b|to\b|of\b|on\b|in\b|from\b|with\b)[\p{L}'’-]+\s+){0,4}(?:texts?|wording|typography|button prompts?|(?:size|length|width|spacing|position) of (?:the )?(?:[\p{L}-]+ ){0,2}texts?)\b/iu
+const FOR_PERFORMANCE = /\b(?:to (?:further )?(?:improve|increase|boost|optimi[sz]e|help(?: with)?)|for (?:better|improved|a (?:small|slight))?)\s*(?:(?:the|overall|game|visual|rendering|server|better|general)\s+){0,2}(?:performance|frame ?rates?|fps|readability|legibility)\b(?! of)/i
+const STAT_WORD = new RegExp(`\\b${STAT}\\b`, 'i')
+const STAT_NEXT = new RegExp(`^\\s+(?:[\\w-]+\\s+)?${STAT}\\b`, 'i')
+const VALUE_BEFORE = new RegExp(`\\b(?:${STAT}|range|values?|prices?|costs?)\\b`, 'i')
+const notBalance = (text: string): NoteCategory | undefined => {
+  // "Unfortunately I wasn't able to fix all the reported bugs" says the opposite.
+  if (text.length > 300 || /\b(?:was|were|is|are)(?:n['’]?t| not) able to\b|\bunable to (?:fix|address|resolve)\b|\bcould(?:n['’]?t| not) (?:fix|address|resolve)\b/i.test(text)) return undefined
+  const [bare = text, labelled = text] = stripLead(text)
+  for (const t of [bare, labelled]) {
+    // A game value in the line wins ("Reduced Ghosting cooldown"); in a line about text, only one in the part after a colon, where a second change starts.
+    if (LESS_FAULT.some((r) => r.test(t) && !STAT_NEXT.test(t.slice(r.exec(t)![0].length)))) return 'fixed'
+    if (LESS_LOAD.test(t)) return 'other'
+    if (TEXT_OBJECT.test(t)) return /[:：](?:.*\b(?:disabled|enabled|heals|deals)\b)/i.test(t) || STAT_WORD.test(/[:：](.*)/.exec(t)?.[1] ?? '') ? undefined : 'other'
+    const p = TUNES.test(t) ? FOR_PERFORMANCE.exec(t) : null
+    if (p && !VALUE_BEFORE.test(t) && !/\b(?:attacks?|jump|strikes?|powerful|damage)\b/i.test(t)) return 'other'
+    const m = TUNES.test(t) ? TO_END_A_FAULT.exec(t) : null
+    if (m && !VALUE_BEFORE.test(t.slice(0, m.index)) && !/\b(?:difficulty|too (?:weak|strong|powerful|easy|hard))\b/i.test(t)) return 'fixed'
+  }
+  return undefined
+}
 export const itemCategoryOf = (text: string, section: NoteCategory): NoteCategory => {
+  const kind = openingCategoryOf(text, section)
+  return kind === 'balance' ? (notBalance(text) ?? kind) : kind
+}
+
+/** A section titled "Changes" or "Patch Notes" says nothing about its items, so an item whose own first words name the kind of change decides for itself. */
+const openingCategoryOf = (text: string, section: NoteCategory): NoteCategory => {
   // mf-04: a volume, menu or camera change is never a change to how the game plays, whatever its verb or its heading.
   if ((section === 'balance' || section === 'other') && PRESENTATION.test(text) && /^[\s·•・*\-–—\d.)]*(?:adjusted|increased|decreased|reduced|reworked|tuned|lowered|raised|changed)\b/i.test(text) && !/\b(damage|health|cost|cooldown|drop rate|spawn|speed|range|recoil)\b/i.test(text)) return 'other'
   // bug-298: "New content" over a list of "Fixed …" lines (Vampire Survivors 1.15) made 66 fixes count as new things.
@@ -266,6 +309,59 @@ export const isPromoTitle = (title: string) => {
 export const isPromoLine = (text: string) => /^\s*https?:\/\/\S+\s*$/i.test(text) || (PROMO_LINE.test(text) && !CHANGE_WORD.test(text) && !GAME_ECONOMY.test(text))
 
 const HAS_WORD = /[\p{L}\p{N}]/u
+
+/**
+ * bug-326 (ARC Raiders 2.12.0 "3 changes", the third "See you Topside,"; Darktide 1.14.3 "That's all for today!"): a greeting, a goodbye or a
+ * thank-you that says nothing else is never a change. Every clause of the line has to be one, and a line that names a change, a fault, a date
+ * or something new, or tells the player to do something, is kept whole. A goodbye with no closing mark may be a name (the perk "Stay Limber").
+ */
+const SAYS_MORE =
+  /\d|[:?"“”>]|^\s*\/|\b(?:new(?! year)|now easier|dropping|next season|corrections?|adjustments?|we(?:['’]ve| have) (?:made|done)|another (?!great)[^.!?]*\b(?:update|patch|hotfix) here|fix\w*|bugs? (?:where|with|that)|patched|hotfix(?:ed)?|address\w*|solv\w*|issues? (?:where|with|that)|crash\w*|stuck|missing|unable|workaround|restart|reboot|download|install|coming|launch\w*|releas\w*|announc\w*|reveal\w*|available|arriv\w*|beta|demo|dlc|free|no longer|(?<!(?:for|until|by|right|till) )now|moved|plays (?:once|twice)|doubled?|shown|buttons?|emotes?|bonus(?:es)?|stats?|servers? (?:are|is|will)|while we work|now (?:be|have|has|able)|will (?:be|now|get|receive)|working on|(?:january|february|april|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday))\b/i
+const WHO = "(?:,? (?:all|everyone|everybody|folks|guys|friends|again|then|there|out there|you all|y['’]?all|together|always|as always))*"
+const COURTESY_LEAD = '(?:(?:and|but|so|then|well|ok(?:ay)?|anyway|with that|for now|as always|as usual|once again|again|until then|till then|until next time|in the meantime|finally|lastly|last but not least),? )*'
+const GOODBYES = [
+  "(?:(?:we|i)(?:['’]ll| will| hope to| can['’]?t wait to) |hope to |be )?see(?:ing)? (?:you|ya|y['’]?all|u)(?![\\p{L}'’])[^.!?]{0,80}",
+  `that(?:['’]?s| is) (?:all|it|a wrap)(?: (?:we|i)(?:['’]ve| have)? (?:got|have))?${WHO}(?: (?:for|from|on) [^.!?,;]{1,40})?${WHO}`,
+  `(?:until|till) (?:next time|then|we meet again|(?:the )?next (?:one|update|patch|time))${WHO}`,
+  'next time',
+  `stay (?:tuned|safe|[\\p{L}-]{3,12})(?: and (?:stay )?(?:tuned|safe|healthy|strong|awesome|well))?(?: out there| for (?:more|further|future|the next|updates|news)(?: [\\p{L}]+){0,3})?${WHO}`,
+  `take care(?! of (?!your))(?: of yoursel(?:f|ves))?(?: [\\p{L}]+){0,2}${WHO}`,
+  'cheers(?: [\\p{L}]+){0,2}',
+  'happy [\\p{L}-]+ing(?: [\\p{L}’\'-]+){0,5}',
+  'happy (?:holidays|new year|anniversary|easter|halloween|birthday|weekend|friday|trails|gaming|valentine[’\']?s(?: day)?|lunar new year)(?: [\\p{L}]+){0,3}',
+  "have (?:lots of fun|(?:some |much )?fun|an? (?:\\p{L}+ and )?(?:great|nice|good|wonderful|lovely|fun|safe|fantastic|cozy|amazing|awesome|blast))(?: [\\p{L}’'-]+){0,8}",
+  `good (?:luck|hunting|night|bye|game)(?: [\\p{L}’'-]+){0,6}`,
+  "best of luck(?: [\\p{L}’'-]+){0,6}",
+  "enjoy(?:,? (?:and|(?:playing|the|this|your|our|it|yourselves|these) ?(?:game|update|patch|hotfix|changes|improvements|updates|weekend|day|ride|fun|hunt|show|holidays)?)(?: [\\p{L}’'-]+){0,5})?",
+  "(?:(?:best|kind|warm|kindest|warmest)? ?regards|best wishes|sincerely|yours (?:truly|sincerely)|much love|with love|love|lots of love|all the best|farewell|goodbye|bye(?: bye)?|godspeed|safe travels)(?: [\\p{L}’'-]+){0,3}",
+  "(?:(?:we|i) )?(?:really |sincerely |all )?hope (?:that )?(?:you|everyone|to)(?:['’]ll| will| all)? (?:continue to |have |be |keep |still )?(?:enjoy\\w*|fun|a (?:great|good|nice|wonderful) time|like it)[^.!?]{0,80}",
+  "(?:we|i) (?:really |truly |greatly |deeply |all )?(?:appreciate|love|thank) (?:you|your|all|everyone|it|the (?:support|feedback|patience))\\b[^.!?]{0,80}",
+]
+const GOODBYE_CLAUSE = new RegExp(`^${COURTESY_LEAD}(?:${GOODBYES.join('|')})$`, 'iu')
+/** "Thanks to your reports, we've …" and "Thanks to X, the game is now in German" tell something; "Thanks to everyone who …" and "Thank you for …" don't. */
+const THANKS_CLAUSE = new RegExp(`^${COURTESY_LEAD}(?:(?:a )?(?:very |really )?(?:big|huge|massive|special|many|so much|heartfelt|sincere|warm|million) )?thank(?:s| ?you)?\\b(?!-)(?! (?:(?:so much |again )?to (?!everyone|everybody|all|you\\b|those (?:of you|who|that)\\b|our (?:players|community|fans))|you to (?!everyone|everybody|all|you\\b|those (?:of you|who|that)\\b|our (?:players|community|fans))))(?![^]*,\\s*(?:and |but |so )?(?:we|i|it|this|here|now|our|please|you|the|today)\\b)[^]{0,200}$`, 'iu')
+const GREETING_CLAUSE = /^(?:hello|hi|hey|heya|hiya|howdy|ahoy|greetings|dear|good (?:morning|evening|afternoon|day)|welcome(?! (?:to|back to)))(?:,? (?:there|to|and|of|the|all|our|my|you|[\p{L}\p{N}#™®’'.&-]+)){0,6}$/iu
+/** "Hey, sometimes Butcher doesn't suck…", "Hi everyone, it's Jens again", "Hi, a small patch": more than a greeting. */
+const GREETING_SAYS = /n['’]t\b|\b(?:it|that|here|he|she|there|what)['’]s\b|\b(?:is|are|was|has|have|update|patch|sometimes|made|we)\b/i
+/** What a goodbye may call the player after a comma: "See you out there, Captains", "That's all for now, folks". */
+const ADDRESSEE = /^(?:(?:my|dear|fellow|you) )?(?:\p{Lu}[\p{L}’'-]*(?: \p{Lu}[\p{L}’'-]*)?|[\p{L}-]+s|everyone|everybody|all|folks|friend)$/u
+const CLOSING_MARK = /[!,.…~)\p{Extended_Pictographic}]\s*$|<3\s*$/u
+const trimEdges = (t: string) => t.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')
+const isCourtesyClause = (t: string) => GOODBYE_CLAUSE.test(t) || THANKS_CLAUSE.test(t) || (GREETING_CLAUSE.test(t) && !GREETING_SAYS.test(t))
+const isCourtesySentence = (sentence: string): boolean => {
+  const s = trimEdges(sentence)
+  if (!s || isCourtesyClause(s)) return true
+  // "Stay safe and good luck", "That's all for now, thanks for reading", "See you soon, Runner": each part on its own.
+  const parts = s.split(/\s*(?:,|;|\s[-–—]\s|\s(?:and|&)\s)\s*/u).map(trimEdges).filter(Boolean)
+  return parts.length > 1 && isCourtesyClause(parts[0]!) && parts.slice(1).every((p) => isCourtesyClause(p.replace(/^(?:and|&) /i, '')) || ADDRESSEE.test(p))
+}
+export const isCourtesyLine = (text: string): boolean => {
+  const t = text.replace(/\s+/g, ' ').trim()
+  if (t.length > 260 || SAYS_MORE.test(t.replace(/<3|[:;]['’]?[)D(P]/g, '')) || CHANGE_WORD.test(t)) return false
+  if (!CLOSING_MARK.test(t) && !/\b(?:see (?:you|ya)|that['’]?s all|thank)/i.test(t)) return false
+  return t.split(/(?<=[.!?…])\s+/u).every(isCourtesySentence) && HAS_WORD.test(t)
+}
+
 // A line led by a diamond marker is a list item, never a plain line that describes the item above it (the run-on Stellar Blade 1.2.0 items).
 const DIAMOND_BULLET = /^[🔸🔹🔶🔷]/u
 
@@ -752,7 +848,7 @@ export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLine
     return {
       ...s,
       title: SOURCE_NAMES.test(s.title) ? 'Changes' : s.title,
-      items: withoutAdjacentRepeats(s.items.map((i) => ({ ...i, text: stripListMark(withoutSocialCalls(i.text)) })).filter((i) => i.text && !SOURCE_NAMES.test(i.text) && !isPromoLine(i.text))).map(({ platforms: _old, note: _note, ...i }) => {
+      items: withoutAdjacentRepeats(s.items.map((i) => ({ ...i, text: stripListMark(withoutSocialCalls(i.text)) })).filter((i) => i.text && !SOURCE_NAMES.test(i.text) && !isPromoLine(i.text) && !isCourtesyLine(i.text))).map(({ platforms: _old, note: _note, ...i }) => {
         const platforms = platformsFor(i.text, section, steamOnly)
         const note = isPlayerNote(i.text) || isSizeLine(i.text)
         const category: NoteCategory = note ? 'other' : itemCategoryOf(i.text, categoryOf(s.title))
