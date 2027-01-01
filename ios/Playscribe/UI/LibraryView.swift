@@ -946,18 +946,21 @@ struct LibraryShelf: View {
 }
 
 extension AppModel {
+    /// "Update 1.3, May 2025": the tile's date rule, so an older year is never left out (bug-307).
+    static func updateLine(_ name: String, _ d: Date, now: Date = .now) -> String { "\(name), \(tileDay(d, now: now))" }
+
     /// GR-1: one line under a game in the Library, tile or row: the newest PS5 release, else
     /// what is known about the game on PS5.
     /// The tile's shorter caption (D-12): the chip carries Unconfirmed, and the availability line
     /// drops the day.
     func tileLine(_ row: LibraryRow) -> String {
-        if let r = row.latest { return "\(r.displayName), \(r.ps5Date.dayMonth)" }
+        if let r = row.latest { return Self.updateLine(r.displayName, r.ps5Date) }
         if let r = ps5Releases(row.id).first { return "\(r.displayName), announced" }
         return "\(row.game.ps5ShortLine). No notes yet"
     }
 
     func shelfLine(_ row: LibraryRow) -> String {
-        if let r = row.latest { return "\(r.displayName), \(r.ps5Date.dayMonth)" }
+        if let r = row.latest { return Self.updateLine(r.displayName, r.ps5Date) }
         if let r = ps5Releases(row.id).first { return "\(r.displayName), announced" }
         return "\(row.game.ps5AvailabilityLine). No notes yet"
     }
