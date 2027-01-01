@@ -24,9 +24,15 @@ export const shortVideoName = (title: string, gameName: string): string | null =
   const t = fold(title).replace(/[\[\uff3b(][^\])]*[\])]/g, ' ').replace(new RegExp(fold(gameName).split(/[^A-Za-z0-9']+/).filter(Boolean).map(esc).join('[^A-Za-z0-9]{1,3}'), 'ig'), ' | ')
   for (const part of t.split(/\s*[|\uff5c/•]\s*|\s+[-\u2013\u2014]{1,2}\s+|:\s+/)) {
     if (!KIND.test(part) || /[^\x20-\x7e\u2013\u2014\u201c\u201d]/.test(part)) continue
-    let name = part.replace(/["\u201c\u201d]/g, '').replace(/\bofficial\b|\b(?:4k|hd|1080p|60fps|20\d\d)\b|[!.]+$|\bI (?:PS\d|PC).*$/gi, ' ').replace(/\s+/g, ' ').replace(/(?: at)?(?: the| horror)? game awards(?: [a-z]+ showcase)?/i, '').replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9']+$/g, '')
+    let name = part.replace(/["\u201c\u201d]/g, '').replace(/\bofficial\b|\b(?:4k|hd|1080p|60fps|20\d\d)\b|[!.]+$|\bI (?:PS\d|PC).*$/gi, ' ').replace(/\s+/g, ' ').replace(/(?:\b(?:at|from) )?(?:\b(?:the|horror) )?\bgame awards(?: [a-z]+ showcase)?/i, '').replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9']+$/g, '')
     if (/^[^a-z]+$/.test(name)) name = name.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase())
     name = name.charAt(0).toUpperCase() + name.slice(1)
+    // What an event's name leaves behind ("The Gameplay Trailer", "World Premiere Trailer from") is no name.
+    if (/^(?:the|horror|from|at|by|x|and|with|in)\b|\b(?:from|at|for|with|by|of|and|the)$/i.test(name)) continue
+    name = name.replace(/ I$/, '').replace(/\b(state of play) (?:jan|feb|mar|apr|may|june?|july?|aug|sept?|oct|nov|dec)[a-z]*\b/i, '$1').replace(/\b(?:trailer|teaser)\b/g, (w) => w.charAt(0).toUpperCase() + w.slice(1))
+    // Only words of the game's own name, or none that tell one trailer from the next.
+    const own = new Set(fold(gameName).toLowerCase().split(/[^a-z0-9]+/))
+    if (name.toLowerCase().split(/[^a-z0-9]+/).every((w) => !w || w === 'trailer' || /^(?:new|next|video|exclusive|featured|world)$/.test(w) || own.has(w))) continue
     if (name.length >= 6 && name.length <= 42 && !isPlainName(name) && !SOURCE_NAMES.test(name) && !/^(?:the|a|new|and|of|in|for|to|with|game) ?(?:trailer|teaser)?$/i.test(name)) return name
   }
   return null

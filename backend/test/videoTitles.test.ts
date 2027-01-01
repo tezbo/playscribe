@@ -39,6 +39,11 @@ test('bug-319: the short name leaves out the game, the event, the platform and a
     ['RV There Yet? Announcement Trailer', 'RV There Yet?', 'Announcement Trailer'],
     ['CRSED: F.O.A.D. Trailer', 'CRSED: F.O.A.D.', null],
     ['Dispatch Reveal Trailer The Game Awards 2024', 'Dispatch', 'Reveal Trailer'],
+    ['Ace Combat 8: Wings of Theve World Premiere Trailer from The Game Awards 2025', 'Ace Combat 8: Wings of Theve', 'World Premiere Trailer'],
+    ["PLAYERUNKNOWN'S BATTLEGROUNDS - The Game Awards 2017 Gameplay Trailer", 'PUBG: Battlegrounds', 'Gameplay Trailer'],
+    ['Bye Sweet Carole - The featured trailer', 'Bye Sweet Carole', null],
+    ['The Fate of Eorzea -- FINAL FANTASY XIV Trailer', 'Final Fantasy XIV Online', null],
+    ['Stellar Blade (previously Project EVE) - State of Play Sep 2022 Story Trailer', 'Stellar Blade', 'State of Play Story Trailer'],
     ['Path of Exile 2 Official Trailer', 'Path of Exile 2', null],
     ['ELDEN RING ストーリートレーラー 【2021 The Game Awards】', 'Elden Ring', null],
   ]
