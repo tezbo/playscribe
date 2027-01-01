@@ -11,20 +11,32 @@ import UIKit
 /// fails too ("not drawn"), so the check cannot pass by looking at nothing.
 final class LineBreakLog: @unchecked Sendable {
     private let lock = NSLock()
-    private var seen: [[Int]: Int] = [:]
-    /// One text as drawn: the offset of each line's first character, and how many characters it has.
-    func add(starts: [Int], length: Int) { lock.withLock { seen[starts] = max(seen[starts] ?? 0, length) } }
-    var texts: [(starts: [Int], length: Int)] { lock.withLock { seen.map { ($0.key, $0.value) } } }
-    func clear() { lock.withLock { seen = [:] } }
+    private struct Entry: Hashable { var pass: Int, length: Int, starts: [Int] }
+    private var seen: Set<Entry> = []
+    /// One text as drawn in a pass: the offset of each line's first character, and how many characters it has. Every text is kept: two
+    /// on one line each have the same starts.
+    func add(pass: Int, starts: [Int], length: Int) { _ = lock.withLock { seen.insert(Entry(pass: pass, length: length, starts: starts)) } }
+    func texts(pass: Int) -> [(starts: [Int], length: Int)] { lock.withLock { seen.filter { $0.pass == pass }.map { ($0.starts, $0.length) } } }
+}
+
+/// Which draw of the screen this is. Changing it changes the renderer itself, so SwiftUI has to draw every text again.
+@MainActor @Observable final class SpyPass { var n = 1 }
+
+private struct SpyHost<V: View>: View {
+    var content: V
+    var log: LineBreakLog
+    var pass: SpyPass
+    var body: some View { content.textRenderer(LineBreakSpy(log: log, pass: pass.n)) }
 }
 
 struct LineBreakSpy: TextRenderer {
     let log: LineBreakLog
+    let pass: Int
 
     func draw(layout: Text.Layout, in context: inout GraphicsContext) {
         let lines = layout.map { line in line.flatMap { $0.characterIndices } }
         if let first = lines.joined().min(), let last = lines.joined().max() {
-            log.add(starts: lines.compactMap { $0.min() }.map { first.distance(to: $0) }.sorted(), length: first.distance(to: last) + 1)
+            log.add(pass: pass, starts: lines.compactMap { $0.min() }.map { first.distance(to: $0) }.sorted(), length: first.distance(to: last) + 1)
         }
         for line in layout { context.draw(line) }
     }
@@ -44,16 +56,30 @@ struct LineBreakSpy: TextRenderer {
 
     /// Hosts `view` in a pose, taller than the panel so a scrolling screen draws all of it, and returns every text's line breaks.
     static func lines(on view: some View, pose: String, type: UIContentSizeCategory, model: AppModel) async -> [(starts: [Int], length: Int)]? {
-        let log = LineBreakLog()
-        guard let r = await FoldHost.renderView(view.textRenderer(LineBreakSpy(log: log)), pose: HarnessPose.named(pose), type: type, model: model, heightScale: 8)
+        let log = LineBreakLog(), pass = SpyPass()
+        guard let r = await FoldHost.renderView(SpyHost(content: view, log: log, pass: pass), pose: HarnessPose.named(pose), type: type, model: model, heightScale: 8)
         else { return nil }
         defer { FoldHost.dispose(r) }
-        // Only the settled screen counts: the first pass is laid out before a column's width is known. A text already drawn may not draw
-        // again by itself, so the appearance flips, which redraws every one of them.
-        log.clear()
-        r.controller.overrideUserInterfaceStyle = r.controller.overrideUserInterfaceStyle == .light ? .dark : .light
-        try? await Task.sleep(for: .milliseconds(800))
-        return log.texts
+        // Only the settled screen counts: the first pass is laid out before a column's width is known. Flipping the appearance did not draw
+        // the texts again (run 53068155461: nothing logged on any screen), so a second pass changes the renderer, and a snapshot makes the
+        // screen draw now.
+        let first = log.texts(pass: 1).count
+        pass.n = 2
+        r.window.layoutIfNeeded()
+        try? await Task.sleep(for: .milliseconds(500))
+        let redrawn = log.texts(pass: 2).count
+        let size = r.controller.view.bounds.size
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        _ = UIGraphicsImageRenderer(size: size, format: format).image { _ in
+            r.controller.view.drawHierarchy(in: CGRect(origin: .zero, size: size), afterScreenUpdates: true)
+        }
+        try? await Task.sleep(for: .milliseconds(300))
+        let texts = log.texts(pass: 2)
+        if texts.isEmpty {
+            Issue.record("the renderer saw no text in \(pose) \(type.rawValue): first pass \(first), second pass \(redrawn), after the snapshot 0, view \(size)")
+        }
+        return texts
     }
 
     /// Fails for each of `strings` that the screen split, or never drew. Strings are told apart by length, so give them different lengths.
