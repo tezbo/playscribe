@@ -26,6 +26,10 @@ final class StatusBarTone {
     private let controller = ToneController()
     private var art: [UUID: CGRect] = [:]
     private var labels: [UUID: String] = [:]
+    /// s-081: the Shelf page each art sits on, and the page that is landing back in its tile. Its art stops counting as the landing starts:
+    /// SwiftUI says it is gone only when the motion has ended, which left the clock white on cream for about half a second.
+    private var pages: [UUID: String] = [:]
+    private(set) var landing: String?
     /// bug-137: the window-size change each frame was reported in. A view that was rebuilt for the old size and never told it is gone
     /// (a hero from the Closed layout, 678 x 466 after a fold to flat) keeps reporting a frame that nothing draws; live art re-reports
     /// after a resize, so a frame still stamped with an earlier size shortly afterwards is dropped.
@@ -107,10 +111,22 @@ final class StatusBarTone {
         recompute()
     }
 
+    func setLanding(_ page: String?) {
+        guard landing != page else { return }
+        landing = page
+        recompute()
+    }
+
+    /// The art that counts: all but the landing page's.
+    nonisolated static func counted(_ art: [UUID: CGRect], pages: [UUID: String], landing: String?) -> [CGRect] {
+        guard let landing else { return Array(art.values) }
+        return art.filter { pages[$0.key] != landing }.map(\.value)
+    }
+
     /// Wide art reports its frame in window coordinates; nil when it leaves the screen.
-    func report(_ id: UUID, frame: CGRect?, label: String = "art") {
+    func report(_ id: UUID, frame: CGRect?, label: String = "art", page: String? = nil) {
         if let size = scene?.coordinateSpace.bounds.size { windowResized(to: size) }
-        if let frame { art[id] = frame; labels[id] = label; stamps[id] = sizeEpoch } else { art[id] = nil; labels[id] = nil; stamps[id] = nil }
+        if let frame { art[id] = frame; labels[id] = label; stamps[id] = sizeEpoch; pages[id] = page } else { art[id] = nil; labels[id] = nil; stamps[id] = nil; pages[id] = nil }
         recompute()
     }
 
@@ -130,7 +146,7 @@ final class StatusBarTone {
             guard let self, self.sizeEpoch == epoch else { return }
             let stale = Self.staleArt(stamps: self.stamps, epoch: epoch)
             guard !stale.isEmpty else { return }
-            for id in stale { self.art[id] = nil; self.labels[id] = nil; self.stamps[id] = nil }
+            for id in stale { self.art[id] = nil; self.labels[id] = nil; self.stamps[id] = nil; self.pages[id] = nil }
             self.recompute()
         }
     }
@@ -218,7 +234,7 @@ final class StatusBarTone {
     private static let logDecisions = ProcessInfo.processInfo.arguments.contains("-qaToneLog")
 
     private func recompute() {
-        let next = Self.isLight(current: light, barBottom: barBottom, art: Array(art.values), coverUp: coverUp, pageLight: pageLight, tour: tourUp, sheetUp: sheets > 0, clockMinX: clockMinX, clockBand: clockBand)
+        let next = Self.isLight(current: light, barBottom: barBottom, art: Self.counted(art, pages: pages, landing: landing), coverUp: coverUp, pageLight: pageLight, tour: tourUp, sheetUp: sheets > 0, clockMinX: clockMinX, clockBand: clockBand)
         // bug-137 diagnostic (Jun's white clock on pale pages): every decision with the art frames that drove it.
         if Self.logDecisions {
         let frames = art.map { "\(labels[$0.key] ?? "?"):x\(Int($0.value.minX))..\(Int($0.value.maxX)) y\(Int($0.value.minY))..\(Int($0.value.maxY))" }.sorted().joined(separator: ", ")
@@ -260,6 +276,7 @@ private struct StatusBarArt: ViewModifier {
     let shades: Bool
     @Environment(\.colorScheme) private var scheme
     @Environment(\.duo) private var duo
+    @Environment(\.shelfPage) private var page
     @State private var id = UUID()
     @State private var scrim: CGFloat = 0
     /// The height of the Closed pocket's trailing scrim, from the art's top edge down past the clock and Wi-Fi.
@@ -334,7 +351,7 @@ private struct StatusBarArt: ViewModifier {
         }
         // Only art that spans most of the bar counts: a tile or thumbnail scrolled under it does not.
         let wide = tone.width > 0 && frame.width >= tone.width * 0.6
-        tone.report(id, frame: wide && shown.width > 0 ? shown : nil, label: label)
+        tone.report(id, frame: wide && shown.width > 0 ? shown : nil, label: label, page: page)
         let bar = tone.barBottom
         let next = wide && frame.minY < bar && frame.maxY > bar ? max(0, bar - frame.minY + 24) : 0
         if abs(next - scrim) > 0.5 { scrim = next }

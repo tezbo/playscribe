@@ -47,3 +47,24 @@ struct ShelfTrace: UIViewControllerRepresentable {
         }
     }
 }
+
+/// EVIDENCE ONLY: the Simulator's Slow Animations (Debug menu), from inside the app, and what UIKit says it makes of it.
+@MainActor enum SlowMotion {
+    private static var token: Int32 = -1
+    static func on() {
+        guard token == -1, let all = dlopen(nil, RTLD_NOW) else { return }
+        typealias Register = @convention(c) (UnsafePointer<CChar>, UnsafeMutablePointer<Int32>) -> UInt32
+        typealias SetState = @convention(c) (Int32, UInt64) -> UInt32
+        typealias Post = @convention(c) (UnsafePointer<CChar>) -> UInt32
+        typealias Drag = @convention(c) () -> Float
+        let name = "com.apple.UIKit.SimulatorSlowMotionAnimationState"
+        guard let r = dlsym(all, "notify_register_check"), let s = dlsym(all, "notify_set_state"), let p = dlsym(all, "notify_post") else {
+            return ShelfTrace.Probe.note("slow motion: no notify functions")
+        }
+        let a = unsafeBitCast(r, to: Register.self)(name, &token), b = unsafeBitCast(s, to: SetState.self)(token, 1)
+        let c = unsafeBitCast(p, to: Post.self)(name)
+        var drag: Float = -1
+        if let d = dlsym(all, "UIAnimationDragCoefficient") { drag = unsafeBitCast(d, to: Drag.self)() }
+        ShelfTrace.Probe.note("slow motion: \(a) \(b) \(c), drag \(drag)")
+    }
+}

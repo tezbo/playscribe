@@ -87,10 +87,10 @@ struct GoingBackTests {
     /// The system zoom closes a page that is pulled down (Iris, 1 Jan: it must not).
     @Test("A pull down holds back the page's own pans only: the edge swipe and scrolling never wait")
     func pullDownNeverCloses() {
-        typealias F = PullStaysOpen.Finder
+        typealias F = ShelfPage.Finder
         #expect(F.isPullDown(CGPoint(x: 20, y: 400)))
         for v in [CGPoint(x: 400, y: 20), CGPoint(x: 0, y: -400), .zero] { #expect(!F.isPullDown(v)) }
-        let f = F(), page = UIView(), scroll = UIScrollView()
+        let f = F(gameID: "a"), page = UIView(), scroll = UIScrollView()
         page.addSubview(scroll)
         page.addGestureRecognizer(f.pull)
         let down = UIPanGestureRecognizer(), edge = UIScreenEdgePanGestureRecognizer(), tap = UITapGestureRecognizer()
@@ -101,6 +101,18 @@ struct GoingBackTests {
         #expect(!f.gestureRecognizer(f.pull, shouldBeRequiredToFailBy: scroll.panGestureRecognizer))
         #expect(f.gestureRecognizer(f.pull, shouldRecognizeSimultaneouslyWith: scroll.panGestureRecognizer))
         #expect(!f.pull.cancelsTouchesInView)
+    }
+
+    /// Iris, 1 Jan: the clock stayed white on cream until the landing had finished.
+    @Test("As a page starts to land its art no longer holds the clock white; the Library's own art still does")
+    func landingPageLetsTheClockGo() {
+        let page = UUID(), library = UUID()
+        let hero = CGRect(x: 0, y: 0, width: 466, height: 200), cover = CGRect(x: 0, y: -100, width: 466, height: 506)
+        let pages = [page: "a"]
+        #expect(StatusBarTone.counted([page: hero], pages: pages, landing: nil) == [hero])
+        #expect(StatusBarTone.counted([page: hero], pages: pages, landing: "a").isEmpty)
+        #expect(StatusBarTone.counted([page: hero], pages: pages, landing: "b") == [hero], "another page")
+        #expect(StatusBarTone.counted([page: hero, library: cover], pages: pages, landing: "a") == [cover])
     }
 
     /// A zoom needs its source: the grid tile is one and opens as one; the list row isn't, so its page slides.

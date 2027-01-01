@@ -37,20 +37,25 @@ final class SwipeBackEvidenceTests: XCTestCase {
         step("back") { at(0.005, y).press(forDuration: 0.1, thenDragTo: at(0.85, y), withVelocity: 250, thenHoldForDuration: 0.2) }
         // XCUITest holds each gesture until the app is still, so every swipe landed after the opening (runs 53089603930, 53092933987).
         // EVIDENCE ONLY: with that wait switched off in the test runner, the swipe follows the tap by the time set here.
+        app.terminate()
+        app.launchArguments += ["-qaSlowMotion", "YES"]
+        app.launch()
+        _ = tile.waitForExistence(timeout: 20)
+        _ = app.scrollUntilHittable(tile, limit: 5)
         let f = tile.exists ? tile.frame : .zero, tap = w.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.midX, dy: f.midY))
         let from = at(0.005, y), to = at(0.85, y)
         print("EVIDENCE \(way) waits off: \(Self.stopWaiting(true))")
-        for (i, gap) in [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.7, 0.9].enumerated() {
+        for (i, gap) in [0.0, 1, 2, 3].enumerated() {
             let t = Date().timeIntervalSince1970
             tap.tap()
             if gap > 0 { usleep(UInt32(gap * 1_000_000)) }
             let s = Date().timeIntervalSince1970
             from.press(forDuration: 0.01, thenDragTo: to, withVelocity: 1500, thenHoldForDuration: 0)
             let e = Date().timeIntervalSince1970
-            sleep(5)
+            sleep(20)
             print("EVIDENCE \(way) early\(i) gap \(gap) tap \(t) swipe \(s) to \(e) pageStillOpen=\(back.exists) tileHittable=\(tile.exists && tile.isHittable)")
             let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "\(way)-early\(i)"; shot.lifetime = .keepAlways; add(shot)
-            if back.exists { back.tap(); sleep(4) }
+            if back.exists { back.tap(); sleep(15) }
         }
         _ = Self.stopWaiting(false)
         app.terminate()
