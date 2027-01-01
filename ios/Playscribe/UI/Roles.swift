@@ -37,6 +37,11 @@ nonisolated enum PlayscribeRole {
     /// A `Tag`'s words ("Announced"), on their own colour at 16% over the page. The tan was 1.65:1 there in light (bug-292), and the action
     /// brown is only 4.3:1, so light is the secondary ink, as the "Not planned for PS5" tag. Dark keeps the tan.
     static let tagTextSpec = Spec(name: "tagText", light: 0x5A5260, dark: PlayscribeColor.vellum500)
+    /// The Library list's "Owned" and "Watching" tags and the QA "Simulated" tag (bug-293): 1.5:1 to 2.0:1 in light, so the same ink there.
+    /// Dark keeps each one's own colour. "Wishlist" is the tan of `tagText`.
+    static let tagOwnedSpec = Spec(name: "tagOwned", light: 0x5A5260, dark: Color(uiColor: UIColor(hex: 0x6FD3A0)))
+    static let tagWatchingSpec = Spec(name: "tagWatching", light: 0x5A5260, dark: Color(uiColor: UIColor(hex: 0xA99BE0)))
+    static let tagSimulatedSpec = Spec(name: "tagSimulated", light: 0x5A5260, dark: Color(uiColor: UIColor(hex: 0xC9A3FF)))
     // Lines.
     /// Fields, search fields and outlined buttons (s-06-control-border). Dark is clear: in 0.5 these controls had no border, and
     /// dark is unchanged. A control that already had a dark border keeps it with `controlBorder(keepingDark:)`.
@@ -52,7 +57,7 @@ nonisolated enum PlayscribeRole {
 
     static let all: [Spec] = [bgSpec, surfaceSpec, cardSpec, chipFillSpec, textPrimarySpec, textSecondarySpec, textTertiarySpec,
                               newTextSpec, newGraphicSpec, actionSpec, onActionSpec, linkSpec, selectedChipFillSpec,
-                              selectedChipTextSpec, tagTextSpec, controlBorderSpec, hairlineSpec, cardEdgeSpec, tourRingSpec]
+                              selectedChipTextSpec, tagTextSpec, tagOwnedSpec, tagWatchingSpec, tagSimulatedSpec, controlBorderSpec, hairlineSpec, cardEdgeSpec, tourRingSpec]
 
     static let bg = color(bgSpec)
     static let surface = color(surfaceSpec)
@@ -68,8 +73,13 @@ nonisolated enum PlayscribeRole {
     static let link = color(linkSpec)
     static let selectedChipFill = color(selectedChipFillSpec)
     static let selectedChipText = color(selectedChipTextSpec)
-    static let tagText = color(tagTextSpec)
     static let controlBorder = color(controlBorderSpec)
+    /// "Remove from library" in the rail's own list (bug-294, Iris). Light is a red of 5:1 or better on the page and the card; the system red
+    /// was about 3.3:1. Dark is the system red as it was, Increase Contrast included, so this is not a `Spec`.
+    static let destructiveLight: UInt32 = 0xC81E1E
+    static let destructive = Color(uiColor: UIColor { @Sendable traits in
+        traits.userInterfaceStyle == .light ? UIColor(hex: destructiveLight) : UIColor.systemRed.resolvedColor(with: traits)
+    })
     static let hairline = color(hairlineSpec)
     static let cardEdge = color(cardEdgeSpec)
     static let tourRing = color(tourRingSpec)

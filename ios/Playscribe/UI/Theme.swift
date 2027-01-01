@@ -19,12 +19,9 @@ extension Color {
     static let ink2 = PlayscribeColor.ink800
     static let ink3 = PlayscribeColor.ink700
     static let ink4 = PlayscribeColor.ink600
-    static let ok = Color(hex: "#6fd3a0")
     /// Wishlist (Iris, 0.5.1): a clear yellow, lighter than the amber ember so the two never read as one.
     static let wishlist = Color(hex: "#F5C84B")
-    static let simulated = Color(hex: "#c9a3ff")
     static let spark = PlayscribeColor.ember500
-    static let watching = Color(hex: "#a99be0")
 }
 
 extension OwnershipStatus {
@@ -32,11 +29,12 @@ extension OwnershipStatus {
     /// different control. The status itself is a word under the game's title; its spoken label says it too.
     var symbol: String { "gamecontroller" }
 
-    var tint: Color {
+    /// The colour role of the status's tag.
+    var tagRole: PlayscribeRole.Spec {
         switch self {
-        case .owned: .ok
-        case .wishlist: PlayscribeColor.vellum500
-        case .watching: .watching
+        case .owned: PlayscribeRole.tagOwnedSpec
+        case .wishlist: PlayscribeRole.tagTextSpec
+        case .watching: PlayscribeRole.tagWatchingSpec
         }
     }
 }
@@ -44,8 +42,10 @@ extension OwnershipStatus {
 /// A small capsule label. Text uses .caption2 so it never drops below 11 pt (G-7).
 struct Tag: View {
     var text: String
-    var tint: Color = PlayscribeRole.textSecondary
+    /// A role and never a plain colour, so the words have a light and a dark value that `tools/ci/text_colour_guard.py` has checked (bug-293).
+    var role: PlayscribeRole.Spec = PlayscribeRole.textSecondarySpec
     var body: some View {
+        let tint = PlayscribeRole.color(role)
         Text(text)
             .font(PlayscribeFont.caption2.weight(.semibold))
             // Never broken mid-word ("Reporte/d"): one line at its natural width; rows stack tags under the title at AX.
@@ -60,7 +60,7 @@ struct Tag: View {
 
 struct StatusPill: View {
     var status: OwnershipStatus
-    var body: some View { Tag(text: status.label, tint: status.tint) }
+    var body: some View { Tag(text: status.label, role: status.tagRole) }
 }
 
 struct UnreadDot: View {
