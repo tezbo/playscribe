@@ -1862,13 +1862,13 @@ extension AppModel {
         return "\(words[1])\u{00A0}\(words[2]) \(words[3])"
     }
 
-    /// "12 Oct" within 180 days of today, before or after, "Jul 2025" beyond (bug-305, Iris: by calendar year, every December update lost
-    /// its day on 1 January). Counted in UTC days, as patch dates are. Joined by a no-break space so a caption never splits a date across lines at large
-    /// sizes ("29 / Oct", "Mar / 2027": r060-tile-dates-ax5). It wraps whole, before any word around it.
+    /// "12 Oct" for the last 180 days, "Jul 2025" before (bug-305: by calendar year, every December update lost its day on 1 January).
+    /// A date still to come has its day only within this calendar year, as before. Counted in UTC days, as patch dates are. Joined by
+    /// a no-break space so a caption never splits a date across lines at large sizes ("29 / Oct", "Mar / 2027": r060-tile-dates-ax5). It wraps whole, before any word around it.
     static func tileDay(_ d: Date, now: Date = .now) -> String {
         let cal = Date.utcCalendar
-        let days = cal.dateComponents([.day], from: cal.startOfDay(for: now), to: cal.startOfDay(for: d)).day ?? .max
-        let day = (-180...180).contains(days)
+        let days = cal.dateComponents([.day], from: cal.startOfDay(for: now), to: cal.startOfDay(for: d)).day ?? 0
+        let day = (days > 0 ? Date.sameUTCYear(d, now) : days >= -180)
             ? d.dayMonth
             : d.formatted(Date.FormatStyle(locale: Locale(identifier: "en_GB"), timeZone: .gmt).month(.abbreviated).year())
         return day.replacingOccurrences(of: " ", with: "\u{00A0}")

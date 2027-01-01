@@ -381,7 +381,7 @@ struct DatePrecisionTests {
         }
     }
 
-    @Test("bug-305: a tile date keeps its day within 180 days of today, whatever the calendar year")
+    @Test("bug-305: a tile date keeps its day for the last 180 days, across a new year")
     func tileDayKeepsTheDayAcrossNewYear() throws {
         func at(_ s: String) throws -> Date { try #require(ISO8601DateFormatter().date(from: s)) }
         func day(_ s: String, _ now: Date) throws -> String { AppModel.tileDay(try at(s), now: now).replacingOccurrences(of: "\u{00A0}", with: " ") }
@@ -390,10 +390,11 @@ struct DatePrecisionTests {
         #expect(try day("2026-12-15T12:00:00Z", newYear) == "15 Dec")
         #expect(try day("2026-07-05T00:00:00Z", newYear) == "5 Jul", "180 days before")
         #expect(try day("2026-07-04T23:59:00Z", newYear) == "Jul 2026", "181 days before")
-        #expect(try day("2027-06-30T23:59:00Z", newYear) == "30 Jun", "180 days after")
-        #expect(try day("2027-07-01T00:00:00Z", newYear) == "Jul 2027", "181 days after")
+        #expect(try day("2027-06-30T23:59:00Z", newYear) == "30 Jun", "a date to come, this year: as before")
+        #expect(try day("2027-12-01T00:00:00Z", newYear) == "1 Dec", "as before")
+        #expect(try day("2028-01-02T00:00:00Z", newYear) == "Jan 2028", "as before")
         let yearEnd = try at("2026-12-31T23:59:00Z")
-        #expect(try day("2027-01-01T00:00:00Z", yearEnd) == "1 Jan", "tomorrow")
+        #expect(try day("2027-01-01T00:00:00Z", yearEnd) == "Jan 2027", "tomorrow, next year: as before")
         #expect(try day("2026-07-04T00:00:00Z", yearEnd) == "4 Jul", "180 days before")
         #expect(try day("2026-07-03T00:00:00Z", yearEnd) == "Jul 2026")
         #expect(try day("2026-01-02T00:00:00Z", yearEnd) == "Jan 2026", "the same year, but 363 days ago")
