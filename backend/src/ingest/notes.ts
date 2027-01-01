@@ -398,6 +398,106 @@ const namesSomething = (t: string) => {
   return false
 }
 export const isTechnicalLine = (t: string) => !STORY_WORD.test(t) && (TECH_HEADING.test(t.trim()) || PLATFORM_PREFIX.test(t) || (FAULT_WORD.test(t) && !namesSomething(t)))
+/**
+ * bug-331 (R-5): the studio's own spoiler warnings that SPOILER_WARNING misses, in a line or a group's title. What each one covers:
+ * - 'line': only itself ("(Spoiler) DeVries Ship Log…", "SPOILER: Priss no longer kidnaps…");
+ * - 'group': the rest of its group ("SPOILERS", "MAIN & SIDE QUESTS (beware of spoilers)", "The following two fixes contain major spoilers…");
+ * - 'post': everything after it ("Please be aware of the plot spoilers below!", usually the last line of the intro).
+ * A hedged line ("may contain spoilers") still flags nothing ("some minor spoilers" is definite), and neither does a line about a car's
+ * spoiler, a video or a page elsewhere.
+ */
+export type SpoilerReach = 'line' | 'group' | 'post'
+const SPOILER_WORD = /\bspoilers?\b/i
+const SPOILER_BOX_LABEL = /^\W*spoilers?\b[\s:)\]]*\(?(?:click|tap|hover|press)(?: here)? to (?:reveal|show|see|view|expand)\b/i
+const BARE_SPOILER = /^\W*(?:(?:major|minor|mild|big|plot|story|late[- ]game|end[- ]?game|possible)\s+){0,2}spoilers?(?:\s+(?:warning|alert|fix(?:es)?|bug ?fix(?:es)?|changes))?\W*$/i
+/** "Fixed Bugs (SPOILERS)", "Reward spoilers: Forgotten Desert and Hatchet": a short label over the lines after it. */
+const SPOILER_LABEL = /^(?!(?:can|fixed an?|added|removed|changed)\b)[^.!?()[\]]{1,30}\s*\((?!no |non|without |avoid)(?:\w+\s+){0,2}spoilers?!*\)\W*$|^(?:under|\w+) spoilers?:\s*(?:\S+\s*){1,6}$/i
+/** A line that carries its own mark, with the change in the same line. */
+const SPOILER_INSIDE = /[([{](?![^)\]}]*\b(?:no|non|without|avoid\w*|avoiding|prevent\w*|with|name contains|for example|will not|warning|alert|contain)\b)[^)\]}]{0,90}\bspoilers?\b[^)\]}]{0,40}[)\]}]|^\W{0,3}(?:(?:end[- ]?game|story|plot)\s+)?spoilers?\s*[:!]\s*\S+\s+\S|\bspoilers?(?: (?:ahead|below|warning))?\s*:\s*\S+(?:\s+\S+){5}/i
+const SPOILER_BEFORE_NAME = /\bSpoiler\s+(?!Warning|Alert|Log|Boss|Level|Custom)(?=[A-Z][a-z])/
+const SPOILER_CAUTION = /\b(?:beware|be (?:wary|aware|warned|advised|careful)|watch out|caution|warning|alert)\b[^]{0,120}\bspoilers?\b|\bspoilers?\b(?:[\s!,.]{1,3}|[^.!?]{0,60}\s)(?:ahead|below|beware|alert|warning|follow|so be warned)\b|\bspoilers?\b[^.!?]{0,20}\bread at your own risk\b/i
+const SPOILER_HOLDS = /\b(?:notes?|changelog|section|fixes|changes|descriptions?|list|patch|update|following|below|these|part)\b[^]{0,80}\b(?:contains?|includes?|has|have|provides?|are)\b[^]{0,40}\bspoilers?\b|\bthere (?:are|will be)\b[^.]{0,40}\bspoilers?\b/i
+const SPOILER_ELSEWHERE = /\b(?:without|no|avoid\w*|prevent\w*|free of|unnecessary)\s+(?:\w+\s+){0,2}spoilers?\b|\bspoiler[- ](?:free|filled|tag|less|log|boss|level)|,\s*spoilers?\s*(?:,|and\b)|\b(?:effects|details) are spoilers|\b(?:video|trailer|walkthrough|artbook|book|marked with|discord|photo mode|found here|changelog here|at the bottom|thank you|name contains|will show)\b|^(?:added|removed|fixed|improved|reworked)\b/i
+const SPOILER_HEDGE = /\b(?:some of|may|might|could|can|certain|a few|possibly|potentially|potential|occasionally)\b[^]*\bspoilers?\b|\bspoilers? (?:may|might|could)\b/i
+/** "…spoiler alert: you don’t want the eggs to hatch." is a tease about its own sentence; "Spoiler alert: if you haven’t finished…" is a warning. */
+const SPOILER_TEASE = /\bspoiler (?:alert|warning)\s*[:,\-–—]\s*(?!if you|please|here are|these|this|the following|for |some of)\S+(?:\s+\S+){5}/i
+const SPOILER_LIMIT = /\bspoilers? ahead for (?:the|some)\b|\b(?:this|the following|the) section\b|\bsection below\b|\b(?:this|next) part of the\b|\bfollowing (?:two|three|four|five|\d+)\b|\bspoilers for\b[^.!?]{0,60}\bahead\b/i
+/** "END SPOILERS": what the warning covered stops here. */
+const SPOILER_END_LINE = /^\W*end (?:of )?(?:the )?spoilers?\W*$/i
+/** A group that tells players about a fault of the game itself ("PlayStation 5 Save Rollback Issue") is never hidden by a warning about the rest. */
+const FAULT_GROUP = /\b(?:sav(?:e|es|ing)|rollback|crash(?:es|ing)?|performance|stability|connection|server)\b.*\b(?:issues?|bugs?|problems?)\b/i
+/** A fault in keeping the player's own saves: nothing under a warning is more worth seeing, and it gives no story away. */
+const SAVE_FAULT = /\brollback\b|\bcorrupt(?:ed|ing|ion)?\b[^.]{0,30}\b(?:sav(?:e|es|ing)|data)\b|\bsav(?:e|ing) (?:files?|data)\b|\bsaving the game\b/i
+export const spoilerReach = (line: string, title = false): SpoilerReach | null => {
+  if (!SPOILER_WORD.test(line) || SPOILER_END_LINE.test(line)) return null
+  if (SPOILER_BOX_LABEL.test(line)) return 'group'
+  if (/^\W*spoilers? for\b[^.!?]{1,80}\bahead\b/i.test(line)) return 'group'
+  if (BARE_SPOILER.test(line)) return /\b(?:warning|alert)\b/i.test(line) && !title ? 'post' : 'group'
+  if (title) {
+    if (SPOILER_ELSEWHERE.test(line) && !/\bspoiler-filled\b/i.test(line)) return null
+    if (HEDGED.test(line) && !/\bsection\b/i.test(line)) return null
+    return /\b(?:ahead|below)\b|\b(?:patch notes|changelog)\b/i.test(line) ? 'post' : 'group'
+  }
+  if (SPOILER_LABEL.test(line)) return 'group'
+  if (SPOILER_TEASE.test(line)) return 'line'
+  // A warning at the end of another line ("Fixed issues related to the mouse cursor.: Warning! The following bug fixes contain spoilers…").
+  const tail = /(?:^|[.!?:]\s+|\s\()((?:spoiler warning|warning|beware|be advised|note|please|however|the following|this (?:section|part)|spoilers?)\b[^]*)$/i.exec(line)?.[1]
+  const text = tail && SPOILER_WORD.test(tail) ? tail : line
+  const sentence = text.length <= 200 ? text : (text.split(/(?<=[.!?])\s+/).find((x) => SPOILER_WORD.test(x)) ?? text)
+  const warns = !SPOILER_ELSEWHERE.test(sentence) && !SPOILER_HEDGE.test(sentence) && sentence.length <= 200 && (isSpoilerWarning(line) || /^\W*spoiler (?:alert|warning)\W+(?:if you|please|these|this|the following)\b/i.test(line) || SPOILER_CAUTION.test(sentence) || SPOILER_HOLDS.test(sentence))
+  // A warning in brackets with the change after it covers that line; so does a mark inside a longer line.
+  if (/^\W*[([{][^)\]}]*\bspoilers?\b[^)\]}]*[)\]}]\s*[A-Za-z]/i.test(line)) return 'line'
+  if (warns && !/^(?!\W*spoiler (?:alert|warning))[^]*\bspoilers?(?: (?:ahead|below|warning))?\s*:\s*\S+(?:\s+\S+){5}/i.test(line)) return SPOILER_LIMIT.test(sentence) ? 'group' : 'post'
+  return SPOILER_INSIDE.test(line) || SPOILER_BEFORE_NAME.test(line) ? 'line' : null
+}
+/** The studio's warning itself, hedged or not: it says nothing about the game, so it is a note, never a change or a key change. */
+export const isWarningLine = (text: string) => {
+  if (!SPOILER_WORD.test(text) || !SPOILER_WORD.test(text.slice(0, 200)) || PLAIN_CHANGE.test(text)) return false
+  if (/\bread on for\b[^.]{0,30}\bspoilers\b|\(\w+ spoiler alert\)/i.test(text)) return true
+  if (SPOILER_ELSEWHERE.test(text)) return false
+  const reach = spoilerReach(text)
+  return reach === 'post' || reach === 'group' || (reach === null && (SPOILER_CAUTION.test(text) || SPOILER_HOLDS.test(text)))
+}
+/**
+ * Flags what each warning covers, on read, so every stored post has it. It runs once headings stored as plain lines have their own groups, so
+ * "its group" is the group a player sees. A technical line still never blurs, and the warning itself stays.
+ */
+export const flagWarned = <T extends { title: string; items: NoteItem[] }>(sections: T[]): T[] => {
+  let rest = false
+  let carried = false
+  return sections.map((sec, at) => {
+    const byTitle = spoilerReach(sec.title, true)
+    if (SPOILER_END_LINE.test(sec.title)) rest = false
+    if (byTitle === 'post') rest = true
+    // A warning title with nothing of its own under it covers the next group.
+    let group = byTitle !== null || carried
+    carried = byTitle === 'group' && !sec.items.length
+    let names = false
+    const open = FAULT_GROUP.test(sec.title) && !STORY_WORD.test(sec.title)
+    return {
+      ...sec,
+      items: sec.items.map((i, n) => {
+        let reach = spoilerReach(i.text)
+        if (SPOILER_END_LINE.test(i.text)) rest = group = names = false
+        // A warning inside a longer line, partway down a later group, is about that group ("…see below – light spoilers ahead!").
+        if (reach === 'post' && at > 0 && n < sec.items.length - 1 && i.text.length > 100) reach = 'group'
+        if (reach === 'post') rest = true
+        // "(Spoiler)" alone sits over a short list of names (Crimson Desert's three bosses): the next plain change ends it.
+        if (reach === 'group' && /^\W*[([{]\s*spoiler\s*[)\]}]\W*$/i.test(i.text)) names = true
+        else if (reach === 'group') group = true
+        else if (names && (PLAIN_CHANGE.test(i.text) || /\b(?:has|have) been (?:added|improved|changed|fixed|adjusted)\b/i.test(i.text))) names = false
+        let text = i.text
+        // A box's label run into its first line ("Spoiler: click to reveal quest fixes Fixed an issue…", Dawnwalker 1.1): the label goes.
+        const label = SPOILER_BOX_LABEL.exec(text)
+        if (label) text = text.slice(label[0].length).replace(/^[^A-Z]{0,40}(?=[A-Z])/, '') || text
+        const own = reach === 'line' || (label && text !== i.text)
+        if (i.spoiler || (!own && (reach || !((rest && !open) || group || names))) || isTechnicalLine(text) || (SAVE_FAULT.test(text) && !STORY_WORD.test(text) && !namesSomething(text))) return text === i.text ? i : { ...i, text }
+        return { ...i, text, spoiler: true as const }
+      }),
+    }
+  }).filter((sec) => sec.items.length || spoilerReach(sec.title, true) === null)
+}
+
 /** Rule B on its own, for notes stored before it: the feed reads every release through this, so no backfill is needed for B. */
 export const unflagTechnical = (sections: NoteSection[]) => {
   for (const sec of sections) for (const i of sec.items) if (i.spoiler && isTechnicalLine(i.text)) delete i.spoiler
@@ -458,6 +558,9 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
     if (heading && !HAS_WORD.test(heading)) continue
     if (heading) {
       sawHeading = true
+      // bug-331: a warning heading with nothing of its own under it ("SPOILERS AHEAD", then the next heading) warns about what follows.
+      const above = current as NoteSection | null
+      if (spoilerReach(heading, true) === 'post' || (above && !above.items.length && spoilerReach(above.title, true))) afterWarning = true
       lastItem = null
       open(heading.replace(/:$/, ''))
       continue
@@ -481,7 +584,7 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
     if (platforms) item.platforms = platforms
     item.pcOnly = isPcOnly(platforms)
     // R-5: a line inside the studio's [spoiler] span, or after its "the following notes contain spoilers" warning, hides behind the spoiler switch.
-    if (isSpoilerWarning(text)) afterWarning = true
+    if (isSpoilerWarning(text) || spoilerReach(text) === 'post') afterWarning = true
     else if (inSpoilerSpan || afterWarning || inlineSpoiler) {
       item.spoiler = true
       if (inSpoilerSpan) spanOf.set(item, spanId)
@@ -830,14 +933,15 @@ export const regroupBareHeadings = <T extends { title: string; items: NoteItem[]
       if (cur) cur.items.push(i)
       else lead.push(i)
     }
-    if (lead.length) out.push({ ...s, items: lead })
+    // bug-331: a warning title with only sub-headings under it stays, empty, until flagWarned has read it.
+    if (lead.length || spoilerReach(s.title, true)) out.push({ ...s, items: lead })
     for (const g of groups) if (g.items.length) out.push(g)
   }
   return out
 }
 
 export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLines = false): NoteSection[] =>
-  withoutLeadAnnouncement(withoutSignOff(regroupBareHeadings(demoteSentenceTitles(sections)))).map((s0) => {
+  withoutLeadAnnouncement(withoutSignOff(flagWarned(regroupBareHeadings(demoteSentenceTitles(sections))))).map((s0) => {
     const s = { ...s0, title: leadInTitle(cleanTitle(s0.title)), items: stripStray(s0.items, keepGapLines) }
     const section = sectionPlatforms(s.title)
     return {
@@ -845,7 +949,7 @@ export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLine
       title: SOURCE_NAMES.test(s.title) ? 'Changes' : s.title,
       items: withoutAdjacentRepeats(s.items.map((i) => ({ ...i, text: stripListMark(withoutSocialCalls(i.text)) })).filter((i) => i.text && !SOURCE_NAMES.test(i.text) && !isPromoLine(i.text) && !isCourtesyLine(i.text))).map(({ platforms: _old, note: _note, ...i }) => {
         const platforms = platformsFor(i.text, section, steamOnly)
-        const note = isPlayerNote(i.text) || isSizeLine(i.text)
+        const note = isPlayerNote(i.text) || isSizeLine(i.text) || isWarningLine(i.text)
         const category: NoteCategory = note ? 'other' : itemCategoryOf(i.text, categoryOf(s.title))
         return { ...i, ...(platforms ? { platforms } : {}), pcOnly: !!platforms && isPcOnly(platforms), category, ...(note ? { note: true as const } : {}) }
       }),
