@@ -266,3 +266,29 @@ test('bug-308: assumed PS5 rows a loosely dated game already has are dropped, an
   assert.deepEqual(looseDateProblems(files()), [])
   assert.equal(store.dropAssumedPs5LooseDate(db), 0)
 })
+
+test('bug-308, bug-309: an ingest run drops assumed PS5 rows of a loosely dated game, after the ones whose notes name PS5 have turned official', async () => {
+  const db = openDb(':memory:')
+  seedAutoGames(db, [auto('named-1', 111, { ps5Release: '2022-12-31', ps5ReleasePrecision: 'year' }), auto('silent-2', 222, { ps5Release: '2022-12-31', ps5ReleasePrecision: 'year' })])
+  for (const [id, text] of [['named-1', 'Fixed a crash that stopped PS5 players opening the map screen'], ['silent-2', 'Fixed a crash']] as const) {
+    const r = store.upsertRelease(db, { gameId: id, versionKey: '1.1', displayName: 'Update 1.1', kind: 'patch', kindBasis: 'inferred', announcedAt: '2023-04-12T00:00:00.000Z', notes: [{ title: 'Fixes', items: [{ text }] }] as never, sourceId: 'steam' })
+    store.upsertPlatform(db, r.id, 'pc', { status: 'live', verification: 'official' })
+    store.upsertPlatform(db, r.id, 'ps5', { status: 'live', verification: 'assumed' })
+  }
+  await runIngest({ db, igdb: null, fetchFn: fakeFetch({}) }, {})
+  const ps5 = (id: string) => store.getRelease(db, `${id}@1.1`)!.platforms.find((p) => p.platform === 'ps5')?.verification
+  assert.deepEqual([ps5('named-1'), ps5('silent-2')], ['official', undefined])
+})
+
+test('bug-309: a launching derived game gets its patch on a full poll and no news rows, unless it is on the popular list', async () => {
+  const day = (n: number) => new Date(Date.now() + n * 86400e3).toISOString().slice(0, 10)
+  const db = openDb(':memory:')
+  seedAutoGames(db, [auto('launching-1', 111, { ps5Release: day(0) })])
+  const fetchFn = fakeFetch({ [`https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=${store.getGameRow(db, 'launching-1')!.steam_app_id}`]: steamNews([
+    { gid: 'a', title: 'Version 1.2', date: new Date(Date.now() - 3600e3).toISOString(), contents: 'Version 1.2 is live.[list][*]Fixed a crash[/list]', tags: ['patchnotes'] },
+    { gid: 'b', title: 'Meet the team behind the music', date: new Date(Date.now() - 7200e3).toISOString(), contents: 'An interview.' },
+  ]) })
+  await runIngest({ db, igdb: null, fetchFn }, {})
+  assert.ok(store.getRelease(db, 'launching-1@1.2'))
+  assert.equal((db.prepare('SELECT COUNT(*) n FROM news WHERE game_id = ?').get('launching-1') as { n: number }).n, 0)
+})

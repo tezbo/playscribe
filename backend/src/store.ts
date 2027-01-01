@@ -106,6 +106,10 @@ export const retireAutoGames = (db: DB, keep: Set<string>) => {
   return n
 }
 
+/** Games followed by a device that opted in to "Help keep my games up to date". */
+export const HOURLY_FOLLOWED = 'SELECT f.game_id FROM follows f JOIN devices d ON d.id = f.device_id WHERE d.hourly = 1'
+export const hourlyFollowedIds = (db: DB) => (db.prepare(HOURLY_FOLLOWED).all() as { game_id: string }[]).map((r) => r.game_id)
+
 /** The next auto games to poll: never polled first, then the longest ago. Hand and followed games are polled every run anyway. */
 export const nextAutoSlice = (db: DB, limit: number, exclude: Set<string>) =>
   (db.prepare('SELECT * FROM games WHERE auto = 1 AND steam_app_id IS NOT NULL ORDER BY auto_polled_at IS NOT NULL, auto_polled_at, id').all() as Row[])

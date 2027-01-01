@@ -256,7 +256,7 @@ const PRESS_DATES: Record<string, string> = {
 export const trackedGames = (db: DB, at = new Date()) => {
   const launching = launchingGameIds(db, at)
   return db.prepare(`SELECT * FROM games WHERE id IN (${Object.keys(registry.games).map(() => '?').join(',') || "''"})
-    OR id IN (SELECT f.game_id FROM follows f JOIN devices d ON d.id = f.device_id WHERE d.hourly = 1)
+    OR id IN (${store.HOURLY_FOLLOWED})
     OR id IN (${launching.map(() => '?').join(',') || "''"})`).all(...Object.keys(registry.games), ...launching) as Record<string, any>[]
 }
 
@@ -666,10 +666,14 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
     for (const g of repair) (tracked.push(g), repairOnly.add(g.id))
   }
   const games = tracked
+  // bug-309: a derived game read only because it is launching keeps no news and matches no press headline, as in the auto slice: thousands of news files would swell the feed branch.
+  const followed = new Set(store.hourlyFollowedIds(deps.db))
+  const launchOnly = (g: Record<string, any>) => g.auto === 1 && !isPopular(g.igdb_id) && !followed.has(g.id)
   // Press headlines (news only) also match the top-300 games that were onboarded automatically, so a big game whose own
   // publisher we may not read still shows what the press reports (bug-195). A one-word name under 9 letters ("Control",
   // "Journey") would match any headline, so those stay out.
-  const pressNewsGames = [...games, ...popularAutoGames(deps.db, new Set(games.map((g) => g.id)))]
+  const pressGames = games.filter((g) => !launchOnly(g))
+  const pressNewsGames = [...pressGames, ...popularAutoGames(deps.db, new Set(pressGames.map((g) => g.id)))]
   const allNames = namesAllGames(deps.db)
   const others = writtenAbout(deps.db)
   lap('games')
@@ -690,7 +694,7 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
       if (store.isSeen(deps.db, s.id, post.postId) && !(opts.until && s.trust === 'official')) continue
         if (post.news) {
           tx(deps.db, () => {
-            if (s.kind === 'steamNews' && s.trust === 'official' && 'steamNews' in newsSources.sources && !repairOnly.has(game.id) && !opts.noNewReleases) addNewsUnlessPromo(deps, summary, game.id, post)
+            if (s.kind === 'steamNews' && s.trust === 'official' && 'steamNews' in newsSources.sources && !repairOnly.has(game.id) && !launchOnly(game) && !opts.noNewReleases) addNewsUnlessPromo(deps, summary, game.id, post)
             // Backfill: an earlier rule made a release from this news-only post (a preview, a stream, an announcement): drop it.
             const old = deps.repairClaims ? (deps.db.prepare('SELECT release_id FROM seen_posts WHERE source_id = ? AND post_id = ?').get(s.id, post.postId) as { release_id: string | null } | undefined)?.release_id : null
             if (old) {
@@ -783,7 +787,7 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
       const playsOnPs5 = (g: Record<string, any>) => beforePs5(g, post.publishedAt)
       // Only the press path labels ps4; an official shared post (PlayStation Blog) is about PS5 or it is left alone.
       const ps4Ok = aboutPs4 && s.trust === 'secondary'
-      const matched = looksLikePatch(post.title) && (aboutPs5 || ps4Ok) ? games.filter((g) => matchesPost(g, post) && !isPassingMention(g, post.title) && (aboutPs5 || playsOnPs5(g))) : []
+      const matched = looksLikePatch(post.title) && (aboutPs5 || ps4Ok) ? pressGames.filter((g) => matchesPost(g, post) && !isPassingMention(g, post.title) && (aboutPs5 || playsOnPs5(g))) : []
       if (pressRecheck && seenBefore) {
         for (const g of games) if (!matched.includes(g) && store.dropUnmatchedPressRelease(deps.db, g.id, s.id, post.publishedAt)) deps.log?.(`backfill: dropped press row of ${g.id} dated ${post.publishedAt.slice(0, 10)}, the headline is not about it`)
         if (!recent && !store.seenWithoutRelease(deps.db, s.id, post.postId)) continue
@@ -811,8 +815,6 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
   const noPs5Date = ps5DatelessFromIndex()
   const undated = noPs5Date ? store.dropAssumedPs5Undated(deps.db, [...noPs5Date]) : 0
   if (undated) deps.log?.(`ingest: dropped ${undated} Steam-assumed PS5 rows of games the index gives no PS5 or PS4 date (bug-107)`)
-  const loose = store.dropAssumedPs5LooseDate(deps.db)
-  if (loose) deps.log?.(`ingest: dropped ${loose} Steam-assumed PS5 rows of games dated only to a month, quarter or year (bug-308)`)
   const dropped = store.dropPreLaunchPs5(deps.db)
   lap('dropPreLaunch')
   if (dropped) deps.log?.(`ingest: dropped ${dropped} Steam-assumed PS5 rows dated before the game's PS5 launch`)
@@ -822,6 +824,9 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
   const named = store.promoteAssumedNamedOnPs5(deps.db, ps5CoveredLine)
   lap('promoteNamed')
   if (named) deps.log?.(`ingest: ${named} Steam-assumed PS5 rows now official, their notes name PS5 as covered (bug-141)`)
+  // After the promotion: a row whose notes name PS5 is official by now, so it stays (Quinn on #1217).
+  const loose = store.dropAssumedPs5LooseDate(deps.db)
+  if (loose) deps.log?.(`ingest: dropped ${loose} Steam-assumed PS5 rows of games dated only to a month, quarter or year (bug-308)`)
   const ps4Since = ps4SinceFromIndex()
   if (ps4Since) {
     const relabelled = store.labelPreLaunchPs4(deps.db, ps4Since)
