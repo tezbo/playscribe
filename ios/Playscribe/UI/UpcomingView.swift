@@ -280,6 +280,7 @@ struct UpcomingView: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(g.name), \(date)\(move.map { ", " + $0 } ?? "")\(watching ? ", on your watchlist" : "")")
         .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier("upcoming-\(g.id)")
         .tappableFrame()
         .gameQuickActions(g)
     }
@@ -309,6 +310,7 @@ struct UpcomingView: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(g.name), \(date)\(move.map { ", " + $0 } ?? "")\(watching ? ", on your watchlist" : "")")
         .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier("upcoming-\(g.id)")
         .tappableFrame()
         .gameQuickActions(g)
     }

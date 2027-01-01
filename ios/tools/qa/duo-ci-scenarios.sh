@@ -1718,6 +1718,25 @@ genrepick) # bug-282: no genre chosen, open the Genre menu (tick on All genres),
   sl_tap "Adventure, " pick; snap genrepick "2-chosen"
   sl_tap "#libraryGenreMenu" again; snap genrepick "3-again"
   sim-use ui --device "$UDID" 2>/dev/null | grep -E 'genres|games|1 game|libraryGenreMenu' | cut -c1-170 ;;
+upframes) # bug-321: every Upcoming tile's frame in the screen list against the tile below it, down the first screens, in all six poses at standard and largest text. PASS when none reaches into the next.
+  for sz in std:UICTContentSizeCategoryL ax5:$AX5; do n=${sz%%:*}; c=${sz#*:}
+    for v in "closed 0 portrait" "closedland 0 landscape-left" "book 120 landscape-left" "open 180 landscape-left" "openport 180 portrait" "tabletop 90 portrait"; do read -r pn ang ori <<<"$v"
+      launch -qaRoute library/upcoming -UIPreferredContentSizeCategoryName "$c"; sleep 6; [ "$pn" = closed ] || { fold "$ang" "$ori"; sleep 6; }
+      for k in 1 2 3; do snap upframes "$n-$pn-$k"
+        sim-use ui --device "$UDID" 2>/dev/null | python3 -c '
+import re, sys
+t = []
+for l in sys.stdin:
+    m = re.search(r"#upcoming-(\S+)\s+\((-?[\d.]+),(-?[\d.]+) ([\d.]+)x([\d.]+)\)", l)
+    if m: t.append((m[1], *map(float, m.groups()[1:])))
+bad = []
+for i, x, y, w, h in t:
+    below = [b[2] for b in t if b[0] != i and abs(b[1] - x) < 4 and b[2] > y + 4]
+    if below and y + h > min(below) + 1: bad.append(f"{i} {h:.0f} pt tall, {y + h - min(below):.0f} into the next")
+print("upframes '"$n-$pn-$k"':", "NO TILES READ" if not t else "FAIL " + "; ".join(bad) if bad else f"PASS {len(t)} tiles, tallest {max(a[4] for a in t):.0f} pt")'
+        [ "$pn" = tabletop ] && { sim-use swipe --from 200,800 --to 200,560 --duration 0.9 --device "$UDID" >/dev/null 2>&1; } || sim-use swipe --from 200,420 --to 200,160 --duration 0.9 --device "$UDID" >/dev/null 2>&1
+        sleep 2; done
+      fold 0 portrait; sleep 2; done; done ;;
 sectionmenu) # bug-282: the game page's section menu open at AX5 in Closed: one tick, on the section in use, with What's new and then Companion in use.
   SLTOP=20; launch -qaRoute gamepage/dawnwalker -UIPreferredContentSizeCategoryName $AX5; sl_tap "section picker" sections; snap sectionmenu "1-whatsnew"
   sl_tap '"Companion"' pick; sleep 2; sl_tap "section picker" again; snap sectionmenu "2-companion"
