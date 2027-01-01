@@ -20,6 +20,19 @@ test('bug-317: no day, a past day, a far day or an impossible one gives no date'
     assert.equal(pressStatedDate(t, '2026-12-05T10:00:00.000Z'), null, t)
 })
 
+test('bug-317: a day given for something else is not the update’s day (Quinn’s lines on #1223)', () => {
+  for (const t of [
+    'The DLC launches on PC on 12th December; the PS5 version has no date.',
+    'The game is coming to Xbox on 20th January 2027.',
+    'Update 1.50, which released on 3rd December, arrives alongside a sale ending on 20th December.',
+    'The studio will be at The Game Awards on 11th December.',
+    'Season 9 launches on December 10 and the next update arrives on December 17.',
+    'The update launches on 12th December on Steam. The PS5 version of the update arrives later.',
+    'The new comic is coming on 15th December.',
+  ]) assert.equal(pressStatedDate(t, '2026-12-05T10:00:00.000Z'), null, t)
+  assert.equal(pressStatedDate('The update launches on 12th December on PC and PS5.', '2026-12-05T10:00:00.000Z'), '2026-12-12T20:00:00.000Z')
+})
+
 const seed = () => {
   const db = openDb(':memory:')
   db.prepare("INSERT INTO games (id, name, created_at) VALUES ('gt7', 'Gran Turismo 7', '2026-11-01T00:00:00.000Z')").run()

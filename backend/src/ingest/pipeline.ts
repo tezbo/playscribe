@@ -197,24 +197,30 @@ const DATED_AHEAD = new RegExp(`\\b(?:due(?:\\s+out)?|set\\s+to\\s+(?:launch|rel
 
 /**
  * bug-317: the day a press article says an update will reach PS5 ("due out on 10th December", "will get this major update on 14th October,
- * 2026", "the PS5 update landing on 9th May 2024"), as an ISO time; null when it gives none, or only a past or far one. Without it the row
+ * 2026", "the PS5 update landing on 9th May 2024"), as an ISO time; null when it gives none, or only a past or far one. Only a sentence about
+ * the update counts: not one about another platform alone, a sale, a show or a beta; and two different days give none (Quinn on #1223). Without it the row
  * read "announced" for ever: two Gran Turismo 7 updates stood that way long after their day. 20:00 UTC, so a row never goes live before the
  * update has had its whole day to arrive.
  */
 export const pressStatedDate = (text: string, publishedAt: string): string | null => {
   const from = new Date(publishedAt)
   const dayStart = Date.UTC(from.getUTCFullYear(), from.getUTCMonth(), from.getUTCDate())
-  for (const m of text.matchAll(STATED_DAY)) {
+  const days = new Set<number>()
+  const about = text.split(/[.!?;](?:\s|$)|\n/).filter((x) => UPDATE_WORD.test(x) && !NOT_THE_UPDATE.test(x) && (!OTHER_MACHINE.test(x) || /\b(?:ps5|ps4|playstation)\b/i.test(x)))
+  for (const m of about.flatMap((x) => [...x.matchAll(STATED_DAY)])) {
     const mon = MONTH_KEYS.indexOf((m[2] ?? m[3]!).slice(0, 3).toLowerCase())
     const day = Number(m[1] ?? m[4])
     const years = m[5] ? [Number(m[5])] : [from.getUTCFullYear(), from.getUTCFullYear() + 1]
     for (const y of years) {
       const at = Date.UTC(y, mon, day)
-      if (new Date(at).getUTCDate() === day && at >= dayStart && at - dayStart <= 92 * 86400e3) return new Date(at + 20 * 3600e3).toISOString()
+      if (new Date(at).getUTCDate() === day && at >= dayStart && at - dayStart <= 92 * 86400e3) days.add(at)
     }
   }
-  return null
+  return days.size === 1 ? new Date([...days][0]! + 20 * 3600e3).toISOString() : null
 }
+const UPDATE_WORD = /\b(?:updates?|patch|hotfix|versions?|v?\d+\.\d+)\b/i
+const OTHER_MACHINE = /\b(?:pc|xbox|switch|steam|mac|mobile|ios|android)\b/i
+const NOT_THE_UPDATE = /\b(?:sales?|discount|showcase|awards|state of play|livestream|stream|tournament|concert|movie|film|series|beta|demo|pre-orders?|physical)\b/i
 const MONTH_KEYS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
 const STATED_DAY = new RegExp(`\\b(?:due|arriv(?:es|ing)|releas(?:es|ing)|launch(?:es|ing)|land(?:s|ing)|coming|set\\s+to|slated|will\\s+(?:be|get|launch|arrive|release|land|receive))\\b[^.!?\\n]{0,60}?\\bon\\s+(?:the\\s+)?(?:(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?(${MONTHS})|(${MONTHS})\\s+(\\d{1,2})(?:st|nd|rd|th)?)(?:,?\\s+(20\\d\\d))?\\b`, 'gi')
 
