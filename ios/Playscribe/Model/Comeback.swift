@@ -184,12 +184,12 @@ nonisolated struct ComebackSummary: Hashable {
         // Remy on #1156: a break whose only news is a content launch has no counted update, so nothing is said about updates.
         guard !updates.isEmpty, lead != .new else { return base }
         if (lead == .fixes ? fixedCount : balanceCount) > 0 { return base + moreAmongUnsorted(lead == .fixes ? "fixes" : "balance changes") }
-        if lead == .balance, unsortedCount > 0 { return base + " The notes aren’t sorted, so a balance change may be among them." }
+        if lead == .balance, unsortedCount > 0 { return base + " " + unsortedLine(kind: "a balance change") }
         if changeCount > 0 {
             let list = updates.count == 1 ? "This update lists" : "These updates list"
             // bug-224 (Ezra's count rule): unsorted notes say how many changes they list and that a fix may be among them.
             return base + " \(list) \(changeCount) \(changeCount == 1 ? "change" : "changes")."
-                + (unsortedCount > 0 ? " The notes aren’t sorted, so a fix may be among them." : "")
+                + (unsortedCount > 0 ? " " + unsortedLine(kind: "a fix") : "")
         }
         return noNotesLine.map { base + " " + $0 } ?? base
     }
@@ -201,6 +201,14 @@ nonisolated struct ComebackSummary: Hashable {
         if notesUnreadable { return HonestMiss.pageUnreadable }
         if updates.count == 1 { return HonestMiss.pageNoNotes }
         return likely == 0 ? HonestMiss.noNotesRunWords(updates.count) : nil
+    }
+
+    /// bug-319 (Nadia, Jun's Valhalla): "The notes aren’t sorted" was said when only some were (20 new things and 15 balance changes sorted, 126
+    /// not). It says so of all the notes only when every change is unsorted; otherwise it says how many.
+    func unsortedLine(kind: String) -> String {
+        if unsortedCount >= changeCount { return "The notes aren’t sorted, so \(kind) may be among them." }
+        if unsortedCount == 1 { return "1 of them isn’t sorted, so it may be \(kind)." }
+        return "\(unsortedCount) of them aren’t sorted, so \(kind) may be among those."
     }
 
     /// Mixed notes: what is counted is the sorted lines; the unsorted ones may hold more. Empty when every line is sorted.

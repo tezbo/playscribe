@@ -262,6 +262,30 @@ struct ComebackTests {
         #expect(s.unsortedCount == 1)
     }
 
+    /// bug-319 item 3 (Jun's Valhalla 1.8.0): 20 new things and 15 balance changes sorted, 126 not. The page said "The notes aren’t sorted"
+    /// over a sorted breakdown. It says so of all the notes only when every change is unsorted, and otherwise how many are.
+    @Test func theUnsortedLineMatchesHowManyAreUnsorted() {
+        func rel(new: Int, balance: Int, other: Int) -> Release {
+            var items: [NoteItem] = []
+            for n in 0..<new { items.append(Self.item("Added a new region to explore, number \(n) of many", "new")) }
+            for n in 0..<balance { items.append(Self.item("Reduced the health of enemy type \(n) by ten percent", "balance")) }
+            for n in 0..<other { items.append(Self.item("Adjusted the speed of the weapon animations a little \(n)", "other")) }
+            return Self.rel("Update 1.8.0", "2026-12-04", [NoteSection(title: "Changes", items: items)])
+        }
+        let bug = "You took a break because of a bug or crash."
+        let stuck = "You took a break because you got stuck."
+        let mixed = ComebackSummary(releases: [rel(new: 20, balance: 15, other: 126)], since: Self.at("2026-12-01"), now: Self.now)
+        #expect(mixed.changeCount == 161 && mixed.unsortedCount == 126)
+        #expect(mixed.reasonLine(bug, lead: .fixes) == bug + " This update lists 161 changes. 126 of them aren’t sorted, so a fix may be among those.")
+        #expect(mixed.reasonLine(bug, lead: .fixes)?.contains("The notes aren’t sorted") == false, "part of the notes are sorted")
+        let noBalance = ComebackSummary(releases: [rel(new: 20, balance: 0, other: 126)], since: Self.at("2026-12-01"), now: Self.now)
+        #expect(noBalance.reasonLine(stuck, lead: .balance) == stuck + " 126 of them aren’t sorted, so a balance change may be among those.")
+        let one = ComebackSummary(releases: [rel(new: 4, balance: 0, other: 1)], since: Self.at("2026-12-01"), now: Self.now)
+        #expect(one.reasonLine(bug, lead: .fixes) == bug + " This update lists 5 changes. 1 of them isn’t sorted, so it may be a fix.")
+        let sorted = ComebackSummary(releases: [rel(new: 4, balance: 2, other: 0)], since: Self.at("2026-12-01"), now: Self.now)
+        #expect(sorted.reasonLine(bug, lead: .fixes) == bug + " This update lists 6 changes.", "every change sorted: no line about sorting")
+    }
+
     /// bug-296 (was mf-04): a break for being stuck gives the count of changes when none is typed "balance", never "no balance changes".
     @Test func aStuckBreakWithNoBalanceChangeCountedGivesTheChanges() {
         let reason = "You took a break because you got stuck."
