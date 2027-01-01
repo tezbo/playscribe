@@ -3,7 +3,7 @@
 //  - no source names or credits in user-facing fields (Terry's rule: verification tags are the only provenance).
 import { timeProblems } from './igdbBasics.ts'
 import { isPlayerNote, isSizeLine } from './ingest/notes.ts'
-import { isSignOff, saysFixed } from './issues.ts'
+import { isNotAnIssue, isSignOff, saysFixed, splitNotes } from './issues.ts'
 import type { NoteSection } from './types.ts'
 import { gameNamesOf, launchOfOtherGame, type GameNames } from './launches.ts'
 import { readdirSync, readFileSync } from 'node:fs'
@@ -111,9 +111,21 @@ export const looseDateProblems = (files: { game?: { id: string; ps5Release?: str
     return ps5.filter((p) => p.verification === 'assumed').map((p) => `${p.id}: assumed on PS5, but the game is dated only to a ${f.game!.ps5ReleasePrecision}`)
   })
 
-/** bug-302: a published known issue that says it is fixed ("Fixed the issue where …") or is the post's goodbye ("See you soon!"). */
-export const issueProblems = (files: { game?: { id: string }; issues?: { text: string }[] }[]): string[] =>
-  files.flatMap((f) => (f.issues ?? []).flatMap((i) => (saysFixed(i.text) ? [`${f.game?.id}: known issue "${i.text.slice(0, 80)}" says it is fixed`] : isSignOff(i.text) ? [`${f.game?.id}: known issue "${i.text.slice(0, 80)}" is a sign-off`] : [])))
+/**
+ * bug-302: a published known issue that says it is fixed ("Fixed the issue where …") or is the post's goodbye ("See you soon!").
+ * bug-303: one that is a heading or a link's name ("FAQ", "Discord"), or reads as open when the last update to list it marks it "Fixed!".
+ */
+export const issueProblems = (files: { game?: { id: string }; issues?: { text: string; status?: string }[]; releases?: { announcedAt?: string; notes?: NoteSection[] }[] }[]): string[] =>
+  files.flatMap((f) => {
+    const say = (text: string, what: string) => `${f.game?.id}: known issue "${text.slice(0, 80)}" ${what}`
+    const lists = [...(f.releases ?? [])].sort((a, b) => ((a.announcedAt ?? '') < (b.announcedAt ?? '') ? 1 : -1)).map((r) => splitNotes(r.notes ?? [])).filter((r) => r.issues.length)
+    return (f.issues ?? []).flatMap((i) => {
+      if (saysFixed(i.text)) return [say(i.text, 'says it is fixed')]
+      if (isSignOff(i.text)) return [say(i.text, 'is a sign-off')]
+      if (isNotAnIssue(i.text)) return [say(i.text, 'is a heading or a link, not an issue')]
+      return i.status === 'open' && lists.find((r) => r.issues.includes(i.text))?.fixedHere.has(i.text) ? [say(i.text, 'is marked fixed on the next line but reads as open')] : []
+    })
+  })
 
 /** bug-317: a game whose newest PS5 update has read "announced" for more than 14 days, so either its day has passed or its date was missed. Listed for a person to read, never a failure. */
 export const stuckAnnounced = (files: { game?: { id: string }; releases?: { id: string; announcedAt: string; platforms: { platform: string; status: string }[] }[] }[], at = Date.now()): string[] =>
