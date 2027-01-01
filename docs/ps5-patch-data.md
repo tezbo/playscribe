@@ -192,7 +192,7 @@ The PS5 version is the console's `XX.YYY.ZZZ` string. A studio's "Ver. 1.005.000
 
 ## 0.7 faster checks for Library games (s-notes-faster-checks-library)
 
-- The hot set now also holds every game any device follows (the relay's follow lists, loaded at the start of each run), most followed first, after the pinned list and ahead of launching and recent games. The cap is 40 (`HOT_MAX`).
+- The hot set now also holds every game any device follows (the relay's follow lists, loaded at the start of each run), most followed first, after the pinned list and ahead of launching and recent games. The cap is 52 (`HOT_MAX`; 40 until 2 Jan 2027): pinned and followed games take up to 40, launching games up to 12 after them, and the rest of the room goes to further followed games and then recent patches (bug-309).
 - The relay Worker starts a hot run every 10 minutes (:02, :12, :32, :42, :52) and the full poll at :22 (docs/push-relay.md "Feed cron"). In a hot run a hot game's feed-type sources (Steam news, RSS, status pages) are due after 9 minutes (`FAST_POLL_MS`), so every hot run reads them; page sources (studio, publisher and Ubisoft pages) keep the 25-minute interval.
 - Budget: about 2 to 3 minutes a hot run, 6 an hour (5 from the Worker plus GitHub's :47): roughly 9,000 extra Actions minutes a month, about 300 a day, free on a public repository. The Feed workflow's guard job writes the day's Feed minutes to the job summary and skips hot runs past the `FEED_DAILY_MINUTES` repository variable (900 if unset); full polls always run.
 - Success measure: the median and p90 of notes lag (notes posted to notes in the feed) in `state/notes-lag.json`, before and after.

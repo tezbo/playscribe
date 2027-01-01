@@ -6,7 +6,10 @@ import { isPopular } from './popular.ts'
 
 export const HOT_WINDOW_DAYS = 14
 // s-notes-faster-checks-library: followed games join the hot set, so the cap makes room for them; the run stays short (about 2 min at 12).
-export const HOT_MAX = 40
+// bug-309: 52, the 40 from before and room for the launching games (HOT_LAUNCH_MAX), which followed games alone had crowded out.
+export const HOT_MAX = 52
+/** Pinned and followed games fill at most this many places before the launching games get theirs. */
+export const HOT_FIRST = 40
 /** r060-dayone-patch-watch: a game whose exact PS5 day is from 2 days before to 7 days after `at` is launching, so its
  *  day-one patch (ps5-patch-data.md: published within a day of the platform release) is caught at the hot cadence. */
 export const LAUNCH_BEFORE_DAYS = 2
@@ -47,9 +50,10 @@ const hotLaunchingIds = (db: DB, at: Date): string[] => {
   return [...ids].sort((a, b) => rank.get(a)! - rank.get(b)!).slice(0, HOT_LAUNCH_MAX)
 }
 
-/** Pinned games first, then followed games, then launching games, then the games with the newest patches in the last 14 days, up to HOT_MAX. */
+/** Pinned games first, then followed games (HOT_FIRST between them), then launching games, then the followed games left over, then the games with the newest patches in the last 14 days, up to HOT_MAX. */
 export const hotGameIds = (db: DB, at = new Date(), pin: string[] = pinned.games): Set<string> => {
   const since = new Date(at.getTime() - HOT_WINDOW_DAYS * 86400e3).toISOString()
   const recent = (db.prepare('SELECT game_id FROM releases WHERE announced_at >= ? GROUP BY game_id ORDER BY MAX(announced_at) DESC').all(since) as { game_id: string }[]).map((r) => r.game_id)
-  return new Set([...new Set([...pin, ...followedGameIds(db), ...hotLaunchingIds(db, at), ...recent])].slice(0, HOT_MAX))
+  const asked = [...new Set([...pin, ...followedGameIds(db)])]
+  return new Set([...new Set([...asked.slice(0, HOT_FIRST), ...hotLaunchingIds(db, at), ...asked.slice(HOT_FIRST), ...recent])].slice(0, HOT_MAX))
 }
