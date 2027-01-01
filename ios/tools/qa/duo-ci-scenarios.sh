@@ -1718,6 +1718,13 @@ genrepick) # bug-282: no genre chosen, open the Genre menu (tick on All genres),
   sl_tap "Adventure, " pick; snap genrepick "2-chosen"
   sl_tap "#libraryGenreMenu" again; snap genrepick "3-again"
   sim-use ui --device "$UDID" 2>/dev/null | grep -E 'genres|games|1 game|libraryGenreMenu' | cut -c1-170 ;;
+topedge311) # bug-311: Closed upright, scrolled a little at a time: no strip crosses the covers or text near the top edge (y 13 to 24), light and dark.
+  for v in library/playing:lib library/upcoming-seeded:upcoming many-updates/updates:updates library/playing:news gamepage/dawnwalker:game; do r=${v%%:*}; n=${v##*:}
+    for ap in light dark; do [ "$ap" = dark ] && case $n in (updates|news) continue;; esac
+      launch -qaRoute "$r" -qaAppearance "$ap"; sleep 5
+      [ "$n" = news ] && { sim-use tap --label News --device "$UDID" >/dev/null 2>&1; sleep 4; }
+      snap topedge311 "$n-$ap-0"
+      for k in 1 2 3; do sim-use swipe --from 200,500 --to 200,330 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap topedge311 "$n-$ap-$k"; done; done; done ;;
 sectionmenu) # bug-282: the game page's section menu open at AX5 in Closed: one tick, on the section in use, with What's new and then Companion in use.
   SLTOP=20; launch -qaRoute gamepage/dawnwalker -UIPreferredContentSizeCategoryName $AX5; sl_tap "section picker" sections; snap sectionmenu "1-whatsnew"
   sl_tap '"Companion"' pick; sleep 2; sl_tap "section picker" again; snap sectionmenu "2-companion"

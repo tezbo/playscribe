@@ -441,9 +441,11 @@ extension View {
 
     func tabletopChrome(_ duo: DuoContext) -> some View {
         let solid = StatusBarTone.hasSolidBar(pose: duo.pose, landscape: duo.isLandscape)
+        let edgeless = StatusBarTone.runsToTopEdge(pose: duo.pose, landscape: duo.isLandscape)
         return toolbarVisibility(duo.pose == .tabletop ? .hidden : .automatic, for: .navigationBar, .tabBar)
             .toolbarBackground(PlayscribeRole.bg, for: .navigationBar, .tabBar)
-            .toolbarBackgroundVisibility(solid ? .visible : .automatic, for: .navigationBar, .tabBar)
+            .toolbarBackgroundVisibility(solid ? .visible : edgeless ? .hidden : .automatic, for: .navigationBar)
+            .toolbarBackgroundVisibility(solid ? .visible : .automatic, for: .tabBar)
             .safeAreaInset(edge: .top, spacing: 0) {
                 LinearGradient(colors: [PlayscribeRole.bg, PlayscribeRole.bg.opacity(0)], startPoint: .top, endPoint: .bottom)
                     .frame(height: solid ? TopBarFade.height : 0)
