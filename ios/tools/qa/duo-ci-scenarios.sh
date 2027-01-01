@@ -2318,11 +2318,16 @@ fit82) # Quinn, #1204 (bug-289, bug-291): change lines keep words whole. Closed 
   launch -qaRoute add-via-search/135998/library -UIPreferredContentSizeCategoryName $L; sleep 25
   launch -qaRoute release/igdb-135998/warhammer-40-000-darktide-135998@1.14.3 -UIPreferredContentSizeCategoryName $AX5; sleep 15; grp "Known Issues" mixed-ax5; pg mixed-ax5 3
   for z in ax5:$AX5 std:$L; do n=${z%%:*}; launch -qaRoute many-updates -UIPreferredContentSizeCategoryName ${z#*:}; fold 120 landscape-left || { echo "fit82 book $n: FOLD FAILED"; continue; }; sleep 8; snap fit82 "book-$n"; done ;;
-list307) # Quinn, bug-307: the Library's list, old dates with their year. Closed, usual then largest text. Prints every line that carries a date.
-  for z in L AccessibilityXXXL; do
-    launch -qaRoute quick/wishlist -libraryLayout list -qaAppearance light -UIPreferredContentSizeCategoryName UICTContentSizeCategory$z; sleep 6
-    for q in 1 2 3 4 5 6; do sim-use swipe --from 200,580 --to 200,280 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 3; snap list307 "$z-$q"
-      sim-use ui --device "$UDID" 2>/dev/null | grep -E '(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)' | cut -c1-200 | sed "s/^/list307 $z-$q: /"; done; done ;;
+list307) # Quinn, bug-307: old dates with their year. Closed, usual then largest text. The Library's list (quick/wishlist), then two games known only to a quarter: Inzoi (tile, not out) and Dice Gambit (hero and tile). Prints every line with a date.
+  dl() { sim-use ui --device "$UDID" 2>/dev/null | grep -E '(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Q[1-4]|Released|Expected|released|expected)' | cut -c1-200 | sed "s/^/list307 $1: /"; }
+  for z in L AccessibilityXXXL; do t=UICTContentSizeCategory$z
+    launch -qaRoute quick/wishlist -libraryLayout list -qaAppearance light -UIPreferredContentSizeCategoryName $t; sleep 6
+    n=3; [ "$z" = L ] || n=6
+    for q in $(seq 1 $n); do sim-use swipe --from 200,580 --to 200,280 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap list307 "list-$z-$q"; dl "list $z-$q"; done
+    for id in 279051 211497; do
+      launch -qaRoute add-via-search/$id/library -libraryLayout tiles -qaAppearance light -UIPreferredContentSizeCategoryName $t; sleep 14; snap list307 "$id-$z-0"; dl "$id $z-0"
+      n=2; [ "$z" = L ] || n=4
+      for q in $(seq 1 $n); do sim-use swipe --from 200,580 --to 200,280 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap list307 "$id-$z-$q"; dl "$id $z-$q"; done; done; done ;;
 tags82b) # Quinn, #1205: the Library's own list, which tags82's single swipe did not reach. Light then dark, usual size.
   for a in light dark; do
     launch -qaRoute quick/wishlist -libraryLayout list -qaAppearance $a -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 6
