@@ -18,6 +18,8 @@ const NOT_THE_GAME: Record<string, RegExp> = {
   'among us': /\bwolf among us\b/,
   "marvel's wolverine": /\b(?:razer wolverine|deadpool (?:&|and) wolverine|marvel stars\b.*\bavengers)\b/,
 }
+const NEW_GAME = /\bis an? .* where\b|\b(?:brand-)?new (?:[a-z]+ ){0,2}(?:rpg|game|shooter|roguelike|metroidvania|soulslike|sim)\b|\bone of 20\d\d's\b|\bmeets [^'"]{3,40}['"] (?:shooter|rpg|game|sim|roguelike)\b|\bin [a-z0-9' ]+: [a-z0-9' ]+, a (?:[a-z0-9]+ ){0,3}(?:rpg|game|shooter)\b/
+const CROSSOVER = /\b(?:crossover|collab(?:oration)?|chapter|dlc|warbond|skins?|event|season|update|patch|expansion|bundle|character)\b/
 /** Later entries of a series that no store lists yet, so the longest-name rule can't know them. A story about one is not about the older game. */
 const LATER_ENTRIES = ['god of war laufey', 'god of war: laufey', 'stellar blade: blood rain']
 /** Games much written about that the feed has no page for, or not under the name headlines use; counted with `others`. */
@@ -30,16 +32,18 @@ const ALSO_KNOWN = ['The Witcher 4', 'Witcher 4', 'Devil May Cry 6', 'Crimson De
 export const isAboutAnotherGame = (names: string[], title: string, others: string[] = []): boolean => {
   const t = tidy(title)
   const own = names.map(tidy)
-  for (const n of own) if (NOT_THE_GAME[n]?.test(t)) return true
+  for (const n of own) if (NOT_THE_GAME[n]?.test(t) && !t.startsWith(n)) return true
   if (LATER_ENTRIES.some((e) => t.includes(e) && !own.includes(e))) return true
   const src = nameRe([...names, ...names.filter((n) => /^marvel['\u2019]s /i.test(n)).map((n) => n.replace(/^marvel['\u2019]s /i, ''))])
   if (!src) return false
   const G = `(?<![a-z0-9])(?:${src})(?![a-z0-9])`
   const has = (re: string) => new RegExp(re).test(t)
   // A comparison, or the game as a yardstick.
-  if (has(`\\bmeets ${G}(?=$| in\\b|[^a-z0-9 ])`) || has(`${G} meets\\b`) || has(`\\bforget ${G}`) || has(`\\bwhat if ${G} was\\b`) || has(`\\blooks? like another ${G}`)) return true
+  if (has(`\\bforget ${G}`) || has(`\\bwhat if ${G} was\\b`) || has(`\\blooks? like another ${G}`)) return true
+  // "X meets Y" is how a new game is described, and also how a crossover is told ("Tekken 8 Meets Final Fantasy in Clive DLC"): only the first is not this game's news.
+  if ((has(`\\bmeets ${G}`) || has(`${G} meets\\b`)) && NEW_GAME.test(t) && !CROSSOVER.test(t)) return true
   if (has(`${G}[- ]style\\b`) || has(`${G} comparisons?\\b`) || has(`${G} approach\\b`) || has(`\\b(?:is|will be|basically) ${G} (?:for|with)\\b`)) return true
-  if (has(`${G}(?:'s?)? (?:\\d+ )?(?:best )?(?:alternatives?|replacements?)\\b`) || has(`\\banother page from ${G}`) || has(`\\bwait for ${G}`)) return true
+  if (has(`${G}(?:'s?)? (?:\\d+ )?(?:best )?(?:alternatives?|replacements?)\\b`) || has(`\\banother page from ${G}`) || has(`\\bamid (?:the )?(?:long )?wait for ${G}`)) return true
   if (has(`${G} (?:fans|players) (?:will want|should|need) to (?:keep|watch|try|play)\\b`)) return true
   // A person known for the game, and something else they did.
   const named = t.match(new RegExp(G, 'g'))?.length ?? 0

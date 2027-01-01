@@ -23,6 +23,12 @@ test('bug-314: a headline that names the game and is about another one is not it
     ['subnautica-9254', 'Subnautica', 'Subnautica 2 is "deeply uncomfortable" on purpose, even if the horror comes naturally'],
     ['expedition-33', 'Clair Obscur: Expedition 33', "Actually, GTA 6 did beat Clair Obscur: Expedition 33's Game Awards record, just not in 1 night"],
     ['bg3', "Baldur's Gate 3", "YouTuber and comedian Ashens has 1,000 hours in Baldur's Gate 3 and reveals the worst retro game he's ever played"],
+    ['arc-raiders', 'ARC Raiders', 'Atomic Heart: The Cube is an extraction shooter RPG where Arc Raiders meets Stellar Blade'],
+    ['arc-raiders', 'ARC Raiders', 'Destiny Meets ARC Raiders in Atomic Heart: The Cube, a PS5 Online RPG'],
+    ['stardew-valley', 'Stardew Valley', "Stardew Valley Meets Night in the Woods in One of 2026's Scariest New Games"],
+    ['stardew-valley', 'Stardew Valley', 'Dungeons & Dragons Meets Stardew Valley In Brand-New Fantasy RPG'],
+    ['overwatch', 'Overwatch', "Capcom Is Officially Killing Its 'Jurassic World Meets Overwatch' Shooter"],
+    ['stardew-valley', 'Stardew Valley', 'Indie dev\'s new "cozy life sim RPG for animal lovers" is perfect amid wait for Stardew Valley 1.7'],
     ['palworld', 'Palworld', 'Palworld lead says Crimson Desert is "like Red Dead Redemption 2 on steroids"'],
   ]
   for (const [id, name, title] of away) assert.equal(isPassingMention(game(id, name), title, OTHERS), true, title)
@@ -44,6 +50,15 @@ test('bug-314: a story with the game as its subject stays, other names or not', 
     ['palworld', 'Palworld', '"Palworld fans want so much more content that they just want a new game at this point," lead says'],
     ['it-takes-two', 'It Takes Two', 'It Takes Two Sequel Officially Announced at The Game Awards'],
     ['bg3', "Baldur's Gate 3", "Baldur's Gate 3 Officially Returns This Month With a New D&D Adventure"],
+    // Quinn's lines on #1222: a crossover told as "meets", and a wait that is over, are the game's own news.
+    ['dead-by-daylight', 'Dead by Daylight', 'Dead by Daylight Meets Stranger Things in New Chapter'],
+    ['tekken-8', 'Tekken 8', 'Tekken 8 Meets Final Fantasy in Clive DLC'],
+    ['helldivers-2', 'Helldivers 2', 'Helldivers 2 Meets Halo in New Warbond'],
+    ['helldivers-2', 'Helldivers 2', 'Fortnite Meets Helldivers 2 in New Crossover'],
+    ['helldivers-2', 'Helldivers 2', 'Helldivers 2 Meets Dune'],
+    ['palworld', 'Palworld', 'The Wait for Palworld 1.0 Is Over'],
+    ['silksong', 'Hollow Knight: Silksong', "The Wait for Silksong's DLC Is Over"],
+    ['peak-349524', 'Peak', 'Peak Hits Its Peak: New Biome Out Now'],
   ]
   for (const [id, name, title] of stay) assert.equal(isPassingMention(game(id, name), title, OTHERS), false, title)
 })
