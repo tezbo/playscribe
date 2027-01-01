@@ -826,7 +826,23 @@ final class AppModel {
         var map = Dictionary(uniqueKeysWithValues: fixtures.games.map { ($0.id, $0) })
         for g in browsedGames.values { map[g.id] = g }
         for g in data.customGames { map[g.id] = g }
+        for (id, g) in map where g.hasVagueDate { map[id] = withProof(g) }
         return map
+    }
+
+    /// bug-308: what the app knows about a game dated only to a month, a quarter or a year. The Library keeps the game as it was added, so an
+    /// exact day that the index has since learnt is taken from there; a live PS5 update that isn't only likely proves the game is out.
+    private func withProof(_ game: CatalogGame) -> CatalogGame {
+        var g = game
+        if let n = g.igdbID, let e = PS5Index.shared.entry(igdb: n) {
+            let known = PS5Index.shared.game(e)
+            if known.releasePrecision == .day, known.releaseDate != nil {
+                g.releaseDate = known.releaseDate; g.releasePrecision = .day
+                return g
+            }
+        }
+        if releases(g.id).contains(where: { $0.ps5State == .onPS5 && !$0.isLikelyOnPS5 }) { g.seenOnPS5 = true }
+        return g
     }
 
     func game(_ id: String) -> CatalogGame? { games[id] }
@@ -1056,7 +1072,8 @@ final class AppModel {
         var reported: Release?
         var id: String { game.id }
         var updatedKey: UpdatedKey {
-            UpdatedKey(latest: [latest?.ps5Date, reported?.ps5Date].compactMap { $0 }.max(), releaseDate: game.releaseDate?.isoDay, name: game.name)
+            UpdatedKey(latest: [latest?.ps5Date, reported?.ps5Date].compactMap { $0 }.max(), releaseDate: game.releaseDate?.isoDay, name: game.name,
+                       periodPassed: game.releaseState() == .periodPassed)
         }
     }
 
@@ -1075,6 +1092,7 @@ final class AppModel {
         var latest: Date?      // the newest On PS5 update's date; nil when the game has none
         var releaseDate: Date? // the game's own release date, the one its tile pill shows when there is no update
         var name: String
+        var periodPassed = false   // bug-308: its month, quarter or year has ended and nothing says it is out: not out yet
     }
 
     /// Two groups (bug-145, Iris's call, Jun's beta 4 item 86). A game's date is its newest On PS5 update or, if it has none, its release
@@ -1083,7 +1101,7 @@ final class AppModel {
     /// The sort used to fall back to the date the game was ADDED (r053-sort-recent-updated); the three groups that replaced it put every
     /// no-update game under every updated one, so Silver Palace, out that day, sat below games updated in Feb 2025.
     static func updatedFirst(_ a: UpdatedKey, _ b: UpdatedKey, now: Date = .now) -> Bool {
-        func date(_ k: UpdatedKey) -> Date? { k.latest ?? k.releaseDate.flatMap { CatalogGame.releaseState(day: $0, precision: nil, now: now) != .upcoming ? $0 : nil } }
+        func date(_ k: UpdatedKey) -> Date? { k.latest ?? (k.periodPassed ? nil : k.releaseDate).flatMap { CatalogGame.releaseState(day: $0, precision: nil, now: now) != .upcoming ? $0 : nil } }
         let (da, db) = (date(a), date(b))
         switch (da, db) {
         case let (x?, y?): if x != y { return x > y }
