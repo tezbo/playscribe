@@ -421,7 +421,7 @@ const SPOILER_LABEL = /^(?!(?:can|fixed an?|added|removed|changed)\b)[^.!?()[\]]
 const SPOILER_INSIDE = /[([{](?![^)\]}]*\b(?:no|non|without|avoid\w*|avoiding|prevent\w*|with|name contains|for example|will not|warning|alert|contain)\b)[^)\]}]{0,90}\bspoilers?\b[^)\]}]{0,40}[)\]}]|^\W{0,3}(?:(?:end[- ]?game|story|plot)\s+)?spoilers?\s*[:!]\s*\S+\s+\S|\bspoilers?(?: (?:ahead|below|warning))?\s*:\s*\S+(?:\s+\S+){5}/i
 const SPOILER_BEFORE_NAME = /\bSpoiler\s+(?!Warning|Alert|Log|Boss|Level|Custom)(?=[A-Z][a-z])/
 const SPOILER_CAUTION = /\b(?:beware|be (?:wary|aware|warned|advised|careful)|watch out|caution|warning|alert)\b[^]{0,120}\bspoilers?\b|\bspoilers?\b(?:[\s!,.]{1,3}|[^.!?]{0,60}\s)(?:ahead|below|beware|alert|warning|follow|so be warned)\b|\bspoilers?\b[^.!?]{0,20}\bread at your own risk\b/i
-const SPOILER_HOLDS = /\b(?:notes?|changelog|section|fixes|changes|descriptions?|list|patch|update|following|below|these|part)\b[^]{0,80}\b(?:contains?|includes?|has|have|provides?|are)\b[^]{0,40}\bspoilers?\b|\bthere (?:are|will be)\b[^.]{0,40}\bspoilers?\b/i
+const SPOILER_HOLDS = /\b(?:notes?|changelog|section|fixes|changes|descriptions?|list|patch|update|following|below|these|part)\b[^]{0,80}\b(?:contains?|includes?|has|have|provides?|are)\b[^]{0,40}\bspoilers?\b|\b(?:there (?:are|will be)|contained (?:in )?here(?:in)? (?:are|is))\b[^.]{0,40}\bspoilers?\b/i
 const SPOILER_ELSEWHERE = /\b(?:without|no|avoid\w*|prevent\w*|free of|unnecessary)\s+(?:\w+\s+){0,2}spoilers?\b|\bspoiler[- ](?:free|filled|tag|less|log|boss|level)|,\s*spoilers?\s*(?:,|and\b)|\b(?:effects|details) are spoilers|\b(?:video|trailer|walkthrough|artbook|book|marked with|discord|photo mode|found here|changelog here|at the bottom|thank you|name contains|will show)\b|^(?:added|removed|fixed|improved|reworked)\b/i
 const SPOILER_HEDGE = /\b(?:some of|may|might|could|can|certain|a few|possibly|potentially|potential|occasionally)\b[^]*\bspoilers?\b|\bspoilers? (?:may|might|could)\b/i
 /** "…spoiler alert: you don’t want the eggs to hatch." is a tease about its own sentence; "Spoiler alert: if you haven’t finished…" is a warning. */
@@ -433,14 +433,20 @@ const SPOILER_END_LINE = /^\W*end (?:of )?(?:the )?spoilers?\W*$/i
 const FAULT_GROUP = /\b(?:sav(?:e|es|ing)|rollback|crash(?:es|ing)?|performance|stability|connection|server)\b.*\b(?:issues?|bugs?|problems?)\b/i
 /** A fault in keeping the player's own saves: nothing under a warning is more worth seeing, and it gives no story away. */
 const SAVE_FAULT = /\brollback\b|\bcorrupt(?:ed|ing|ion)?\b[^.]{0,30}\b(?:sav(?:e|es|ing)|data)\b|\bsav(?:e|ing) (?:files?|data)\b|\bsaving the game\b/i
+/** "(To prevent spoilers, details are listed in the dropdown menu below.)", Crimson Desert: the page hid what follows; the feed's copy has it in plain sight. */
+const SPOILER_DROPDOWN = /\bto (?:prevent|avoid) spoilers?,[^.]*\b(?:dropdown|drop-down|spoiler tag|listed|hidden)\b[^.]*\bbelow\b/i
+/** A look ahead at content still to come, which warns of itself ("…beware of spoilers! … sneak peek"). Only its story lines are spoilers. */
+const PREVIEW = /\b(?:sneak peek|deep dive|time to reveal|more detailed look|snippet|dlc will be released|utmost exciting announcement)\b/i
+/** "(Spoilers: Yes, but it sure is pretty)", "(spoiler: optimization and major fixes are included)", "Small spoiler: You can also…": a joke or an aside, no story. */
+const SPOILER_JOKE = /\(spoilers?:\s*(?:yes|no|it|we|they|optimi[sz]ation)\b|\bsmall spoiler:/i
 export const spoilerReach = (line: string, title = false): SpoilerReach | null => {
-  if (!SPOILER_WORD.test(line) || SPOILER_END_LINE.test(line)) return null
+  if (!SPOILER_WORD.test(line) || SPOILER_END_LINE.test(line) || (!title && SPOILER_JOKE.test(line))) return null
   if (SPOILER_BOX_LABEL.test(line)) return 'group'
   if (/^\W*spoilers? for\b[^.!?]{1,80}\bahead\b/i.test(line)) return 'group'
   if (BARE_SPOILER.test(line)) return /\b(?:warning|alert)\b/i.test(line) && !title ? 'post' : 'group'
   if (title) {
     if (SPOILER_ELSEWHERE.test(line) && !/\bspoiler-filled\b/i.test(line)) return null
-    if (HEDGED.test(line) && !/\bsection\b/i.test(line)) return null
+    if (HEDGED.test(line) && !/\bsome spoilers (?:are )?(?:included|contained)\b/i.test(line) && !/\bsection\b/i.test(line)) return null
     return /\b(?:ahead|below)\b|\b(?:patch notes|changelog)\b/i.test(line) ? 'post' : 'group'
   }
   if (SPOILER_LABEL.test(line)) return 'group'
@@ -459,6 +465,7 @@ export const spoilerReach = (line: string, title = false): SpoilerReach | null =
 export const isWarningLine = (text: string) => {
   if (!SPOILER_WORD.test(text) || !SPOILER_WORD.test(text.slice(0, 200)) || PLAIN_CHANGE.test(text)) return false
   if (/\bread on for\b[^.]{0,30}\bspoilers\b|\(\w+ spoiler alert\)/i.test(text)) return true
+  if (/^\W*to (?:prevent|avoid) spoilers?,/i.test(text) && SPOILER_DROPDOWN.test(text)) return true
   if (SPOILER_ELSEWHERE.test(text)) return false
   // A change that shares its line with the warning is still a change ("The epilogue now handles Renata's career correctly. The section below contains spoilers.", Suzerain 2).
   if (text.split(/(?<=[.!])\s+/).some((t) => !SPOILER_WORD.test(t) && /\b(?:now (?!is\b)|no longer |(?:has|have) been |was |were )\w+/i.test(t) && t.split(/\s+/).length > 4 && !/\b(?:changelog|notes|post|you|we|your|our)\b/i.test(t))) return false
@@ -472,9 +479,13 @@ export const isWarningLine = (text: string) => {
 export const flagWarned = <T extends { title: string; items: NoteItem[] }>(sections: T[]): T[] => {
   let rest = false
   let carried = false
+  let preview = false
+  let listed: false | 'open' | 'names' | 'changes' = false
   return sections.map((sec, at) => {
     const byTitle = spoilerReach(sec.title, true)
     if (SPOILER_END_LINE.test(sec.title)) rest = false
+    // The folded list can be the next group ("Mounts", 1.01.00), never one after it.
+    if (listed !== 'open') listed = false
     if (byTitle === 'post') rest = true
     // A warning title with nothing of its own under it covers the next group.
     let group = byTitle !== null || carried
@@ -488,7 +499,20 @@ export const flagWarned = <T extends { title: string; items: NoteItem[] }>(secti
         if (SPOILER_END_LINE.test(i.text)) rest = group = names = false
         // A warning inside a longer line, partway down a later group, is about that group ("…see below – light spoilers ahead!").
         if (reach === 'post' && at > 0 && n < sec.items.length - 1 && i.text.length > 100) reach = 'group'
-        if (reach === 'post') rest = true
+        if (reach === 'post') {
+          rest = true
+          preview = PREVIEW.test(i.text)
+        }
+        // A list the page folded away: what follows and names something, until a line that names nothing. A list of names ends at the first change.
+        const folds = SPOILER_DROPDOWN.test(i.text)
+        const marker = /^\[expand\b[^\]]*\]$/i.test(i.text)
+        if (listed && !folds && !marker) {
+          const change = PLAIN_CHANGE.test(i.text) || /^(?:added|moved|removed|changed|applied|increased)\b/i.test(i.text)
+          if (listed === 'open') listed = change ? 'changes' : 'names'
+          if (/^known issues\b|^\[[^\]]+\]/i.test(i.text) || (change ? listed === 'names' || !(namesSomething(i.text) || STORY_WORD.test(i.text)) : i.text.length > 60 && !namesSomething(i.text) && !STORY_WORD.test(i.text))) listed = false
+        }
+        const folded = !!listed && !folds && !marker
+        if (folds) listed = 'open'
         // "(Spoiler)" alone sits over a short list of names (Crimson Desert's three bosses): the next plain change ends it.
         if (reach === 'group' && /^\W*[([{]\s*spoiler\s*[)\]}]\W*$/i.test(i.text)) names = true
         else if (reach === 'group') group = true
@@ -498,7 +522,7 @@ export const flagWarned = <T extends { title: string; items: NoteItem[] }>(secti
         const label = SPOILER_BOX_LABEL.exec(text)
         if (label) text = text.slice(label[0].length).replace(/^[^A-Z]{0,40}(?=[A-Z])/, '') || text
         const own = reach === 'line' || (label && text !== i.text)
-        if (i.spoiler || (!own && (reach || !((rest && !open) || group || names))) || isTechnicalLine(text) || (SAVE_FAULT.test(text) && !STORY_WORD.test(text) && !namesSomething(text))) return text === i.text ? i : { ...i, text }
+        if (i.spoiler || (!own && (reach || folds || !((rest && !open && (!preview || STORY_WORD.test(i.text))) || group || names || folded))) || isTechnicalLine(text) || (SAVE_FAULT.test(text) && !STORY_WORD.test(text) && !namesSomething(text))) return text === i.text ? i : { ...i, text }
         return { ...i, text, spoiler: true as const }
       }),
     }
