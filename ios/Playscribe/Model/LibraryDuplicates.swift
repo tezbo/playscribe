@@ -46,7 +46,9 @@ enum LibraryDuplicates {
             // The kept copy's own settings first, then whatever only another copy has.
             let order = [source.gameID] + list.map(\.gameID).filter { $0 != source.gameID }
             func carry<V>(_ map: inout [String: V]) {
-                guard let v = order.lazy.compactMap({ map[$0] }).first else { return }
+                var found: V?
+                for id in order where found == nil { found = map[id] }
+                guard let v = found else { return }
                 for id in order { map[id] = nil }
                 map[keptID] = v
             }
