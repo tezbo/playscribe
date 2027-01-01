@@ -2293,6 +2293,13 @@ year81) # Quinn, #1209 (bug-305): December 2026 dates keep their day in January 
     for q in 1 2 3; do sim-use swipe --from 233,560 --to 233,280 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap year81 "closed-$n-$q"; dt "closed-$n-$q"; done; done
   launch -qaRoute library/playing -UIPreferredContentSizeCategoryName $L; fold 120 landscape-left || { echo "year81 book: FOLD FAILED"; continue; }; sleep 10; snap year81 book-std; dt book-std
   launch -qaRoute library/playing -UIPreferredContentSizeCategoryName $L; fold 180 landscape-left || { echo "year81 open: FOLD FAILED"; continue; }; sleep 12; snap year81 open-std; dt open-std ;;
+stuck82) # Quinn, #1220 (s-082, Iris's bar): a stuck break's page, Closed, usual then largest text, read from the top to its end. Invented line (difficulty, and alone), Control Resonant 1.5 (two lines lead), Dawnwalker 1.1 and 1.2 over a year. Every line the outline lists is printed once per page, to look for repeats.
+  sp() { : > /tmp/sp.txt; launch -qaRoute "comeback/$2" -UIPreferredContentSizeCategoryName "$3"; sleep 20; snap stuck82 "$1-0"; sim-use ui --device "$UDID" 2>/dev/null >> /tmp/sp.txt
+    for q in $(seq 1 "$4"); do sim-use swipe --from 200,580 --to 200,240 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap stuck82 "$1-$q"; sim-use ui --device "$UDID" 2>/dev/null >> /tmp/sp.txt; done
+    grep -oE '(StaticText|Heading|Button) +"[^"]*"' /tmp/sp.txt | awk '!s[$0]++' | cut -c1-240 | sed "s/^/stuck82 $1: /"; }
+  for z in std:UICTContentSizeCategoryL:4 ax5:$AX5:9; do IFS=: read -r n c k <<<"$z"
+    sp "invented-$n" dawnwalker/stuck/difficulty "$c" "$k"; sp "alone-$n" dawnwalker/stuck/difficulty/alone "$c" "$((k/2))"
+    sp "control-$n" control-resonant/stuck "$c" "$k"; sp "dawn-$n" dawnwalker/stuck/yearormore "$c" "$k"; done ;;
 fit82c) # Quinn, #1204 at daf7bff1 (Iris, bar 1): an open Known Issues group with its Follow buttons in BOOK at the largest text. Arc Raiders 2.12.0, then Darktide 1.14.3.
   bk() { # bk <route> <name>: launch, fold to Book, scroll the right page (then the left) until the group is on screen, open it, stills down it
     local r x y sx k; launch -qaRoute "$1" -UIPreferredContentSizeCategoryName $AX5; sleep 12; fold 120 landscape-left || { echo "fit82c $2: FOLD FAILED"; return; }; sleep 10; snap fit82c "$2-top"
