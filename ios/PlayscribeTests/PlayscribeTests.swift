@@ -503,8 +503,18 @@ struct DatePrecisionTests {
 
     @Test("GR-5: past imprecise dates never claim a day")
     func past() {
-        #expect(game("2025-12-31", .year).ps5DateLine == "Released 2025")
-        #expect(game("2025-09-30", .quarter).ps5DateLine == "Released Q3 2025")
+        // bug-308 (Nadia, Ezra): with nothing to say it came out, it was only expected; a live PS5 update proves it.
+        func plain(_ s: String?) -> String? { s?.replacingOccurrences(of: "\u{00A0}", with: " ") }
+        #expect(plain(game("2025-12-31", .year).ps5DateLine) == "Was expected 2025")
+        #expect(plain(game("2025-09-30", .quarter).ps5DateLine) == "Was expected Q3 2025")
+        #expect(plain(game("2025-09-30", .month).ps5AvailabilityLine) == "Was expected Sep 2025")
+        #expect(plain(game("2025-09-30", .quarter).ps5ShortLine) == "Was expected Q3 2025")
+        var proved = game("2025-12-31", .year)
+        proved.seenOnPS5 = true
+        #expect(proved.ps5DateLine == "Released 2025")
+        proved.releasePrecision = .quarter
+        #expect(proved.ps5DateLine == "Released Q4 2025")
+        #expect(proved.ps5AvailabilityLine == "Out on PS5 since Q4 2025")
         #expect(game("2025-03-15", .day).ps5DateLine == "Released 15 Mar 2025")
     }
 
@@ -1372,6 +1382,13 @@ struct RecentlyUpdatedSortTests {
         #expect(list == ["Out", "10 Nov", "31 Dec", "TBA"])
     }
 
+    @Test("bug-308: a game whose year only ended counts as not out: below every game that is out, above the ones still ahead")
+    func aPassedPeriodIsNotARelease() {
+        var passed = key("Was expected 2026", released: -1)
+        passed.periodPassed = true
+        #expect(order([passed, key("10 Nov", released: 2), key("Out", released: -400), key("TBA")]) == ["Out", "Was expected 2026", "10 Nov", "TBA"])
+    }
+
     @Test("a game with an update but no release date still sorts by its update, ahead of every game without one")
     func updateWithoutReleaseDate() {
         let list = order([key("Out, no update", released: -1), key("Dateless, patched long ago", updated: -90), key("Dateless, patched today", updated: 0), key("TBA")])
@@ -1581,7 +1598,17 @@ struct ReleaseStateTests {
         #expect(game("2026-12-14").releaseState(now: now) == .out)
         #expect(game(nil).releaseState(now: now) == nil)
         // a month is never "today"
-        #expect(game("2026-12-01", .month).releaseState(now: now) == .out)
+        // and its end doesn't make the game out (bug-308); the period's last day still belongs to it
+        for p in [DatePrecision.month, .quarter, .year] {
+            #expect(game("2026-12-01", p).releaseState(now: now) == .periodPassed)
+            #expect(game("2026-12-15", p).releaseState(now: now) == .upcoming)
+            #expect(game("2026-12-31", p).releaseState(now: now) == .upcoming)
+            var proved = game("2026-12-01", p)
+            proved.seenOnPS5 = true
+            #expect(proved.releaseState(now: now) == .out)
+        }
+        let text = "Buckshot Roulette is an upcoming tabletop horror game."
+        #expect(game("2026-12-01", .year).aboutText(text, now: now) == text, "bug-308: not known to be out, so the text stays")
     }
 
     @Test("the stage eyebrow, stage line and tile line agree on every state")
@@ -1597,6 +1624,7 @@ struct ReleaseStateTests {
         #expect(later.upcomingTileLine(now: now) != "Out today")
         #expect(past.upcomingStage(now: now).eyebrow == "Not out yet")   // never reached: the lists drop an out game
         #expect(!past.isOnUpcomingList)
+        #expect(game("2026-12-01", .year).upcomingStage(now: now).eyebrow == nil, "bug-308: nobody knows it isn't out (Ezra)")
     }
 }
 
