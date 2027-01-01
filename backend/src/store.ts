@@ -903,14 +903,12 @@ export const applyKnownBuilds = (db: DB, builds: Record<string, Record<string, s
 }
 
 /**
- * PS5 updates a person confirmed on the publisher's own page (registry `ps5Confirmed`, bug-342). The release's PS5 row turns official and links
- * the page; a version the feed lacks becomes a release, with our own list of its changes if the registry has one. A page gives a day, not a minute, so a time we hold within a day of it
+ * PS5 updates confirmed on the publisher's own page (registry `ps5Confirmed`, bug-342). The release's PS5 row turns official and links
+ * the page; a version the feed lacks becomes a release with no notes. A page gives a day, not a minute, so a time we hold within a day of it
  * stays. Every date is the update's own, so the 72-hour alert guard keeps old ones silent.
  */
 export const applyPs5Confirmed = (db: DB, confirmed: Record<string, Record<string, Ps5Confirmed>>): number => {
   const SOURCE = 'ps5-confirmed'
-  const notesOf = (c: Ps5Confirmed): NoteSection[] =>
-    Object.entries(c.changes ?? {}).map(([title, lines]) => ({ title, items: lines.map((text) => ({ text, ps5ProOnly: false, pcOnly: false, category: /\bfix/i.test(title) ? ('fixed' as const) : ('other' as const) })) }))
   let n = 0
   for (const [gameId, byKey] of Object.entries(confirmed)) {
     if (!db.prepare('SELECT 1 FROM games WHERE id = ?').get(gameId)) continue
@@ -920,7 +918,7 @@ export const applyPs5Confirmed = (db: DB, confirmed: Record<string, Record<strin
       const row = getPlatformRow(db, id, 'ps5')
       if (row?.verification === 'official' && row.status === 'live') continue
       if (!db.prepare('SELECT 1 FROM releases WHERE id = ?').get(id))
-        upsertRelease(db, { gameId, versionKey, displayName: `${c.hotfix ? 'Hotfix' : 'Patch'} ${versionKey}`, kind: c.hotfix ? 'hotfix' : 'patch', kindBasis: 'studio', announcedAt: at, notes: notesOf(c), sourceId: SOURCE })
+        upsertRelease(db, { gameId, versionKey, displayName: `${c.hotfix ? 'Hotfix' : 'Patch'} ${versionKey}`, kind: c.hotfix ? 'hotfix' : 'patch', kindBasis: 'studio', announcedAt: at, notes: [], sourceId: SOURCE })
       const held = json<Field<string> | null>(row?.live_at, null)?.value
       const liveAt = held && Math.abs(Date.parse(held) - Date.parse(at)) <= 86400e3 ? held : at
       upsertPlatform(db, id, 'ps5', { status: 'live', verification: 'official', liveAt: field(liveAt, 'official', SOURCE) })

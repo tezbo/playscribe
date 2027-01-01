@@ -49,8 +49,6 @@ test('a version the feed lacks becomes an update with no notes, and a later post
   store.applyPs5Confirmed(db, { 'elden-ring': { '9.3': { at: '2026-10-20T07:00:00Z', page }, '9.4': { at: '2026-10-21T07:00:00Z', page, hotfix: true } }, 'no-such-game': { '1': { at: '2026-10-20T07:00:00Z', page } } })
   const name = (id: string) => (db.prepare('SELECT display_name FROM releases WHERE id = ?').get(id) as { display_name: string }).display_name
   assert.deepEqual([name('elden-ring@9.3'), name('elden-ring@9.4')], ['Patch 9.3', 'Hotfix 9.4'])
-  store.applyPs5Confirmed(db, { 'elden-ring': { '9.5': { at: '2026-10-22T07:00:00Z', page, changes: { 'Bug fixes': ['Fixed a fall through the floor.'] } } } })
-  assert.deepEqual(JSON.parse((db.prepare("SELECT notes FROM releases WHERE id = 'elden-ring@9.5'").get() as { notes: string }).notes), [{ title: 'Bug fixes', items: [{ text: 'Fixed a fall through the floor.', ps5ProOnly: false, pcOnly: false, category: 'fixed' }] }])
   steam(db, '9.3', '2026-10-20T12:00:00.000Z')
   assert.match((db.prepare("SELECT notes FROM releases WHERE id = 'elden-ring@9.3'").get() as { notes: string }).notes, /Fixed a crash/)
   assert.equal(ps5(db, 'elden-ring@9.3').verification, 'official')
