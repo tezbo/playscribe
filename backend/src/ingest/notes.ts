@@ -140,7 +140,7 @@ const INSTRUCTION = new RegExp(
   'iu',
 )
 /** What a labelled line says after its label, when that is a change in itself. */
-const LABELLED_CHANGE = /^[^:：!]{0,30}[:：!)\]]+\s*(?:(?:we(?:['’]ve| have)?|this|it)\s+)?(?:re-?)?(?:fix(?:ed|es)?|add(?:ed|s)|remov(?:ed|es)|increas(?:ed|es)|decreas(?:ed|es)|reduc(?:ed|es)|chang(?:ed|es)|adjust(?:ed|s)|improv(?:ed|es)|resolv(?:ed|es)|disabl(?:ed|es)|enabl(?:ed|es)|implement(?:ed|s)|introduc(?:ed|es)|replac(?:ed|es)|updat(?:ed|es)|rework(?:ed|s))\b|^[^:：!]{0,30}[:：!]+\s*(?:now\b|(?:\S+ ){0,4}(?:no longer|can now)\b)[^.]{0,90}\.?\s*$|[.!]\s*Fixed\.?\s*$|[.!:]\s*•\s*\S/iu
+const LABELLED_CHANGE = /^[^:：!]{0,30}[:：!)\]]+\s*(?:(?:we(?:['’]ve| have)?|this|it)\s+)?(?:re-?)?(?:fix(?:ed|es)?|add(?:ed|s)|remov(?:ed|es)|increas(?:ed|es)|decreas(?:ed|es)|reduc(?:ed|es)|chang(?:ed|es)|adjust(?:ed|s)|improv(?:ed|es)|resolv(?:ed|es)|disabl(?:ed|es)|enabl(?:ed|es)|implement(?:ed|s)|introduc(?:ed|es)|replac(?:ed|es)|updat(?:ed|es)|rework(?:ed|s))\b|^[^:：!]{0,30}[:：!]+\s*(?:now\b|(?:\S+ ){0,4}(?:no longer|can now)\b)[^.]{0,90}\.?\s*$|(?:[.!]|\s[-–—])\s*Fixed\.?\s*$|^[^:：!]{0,30}[:：!]+\s*(?!.{0,40}\bfrom now\b|players now found)(?:\S+ ){1,6}now \S[^.]{0,90}\.?\s*$|^[^:：!]{0,30}[:：!]+\s*you (?:can|may) now\b[^.]{0,120}\.?\s*$|[.!:]\s*•\s*\S/iu
 export const isPlayerNote = (text: string) => (NOTE_LABEL.test(text) && !LABELLED_CHANGE.test(text)) || INSTRUCTION.test(text)
 
 /** bug-313: how big the download is ("PlayStation®5: 5.26 GB", "Patch Size: 12 MB") is not a change. Only a bare label and a size: "Reduced build size by 6.2 GB" is a change. */
