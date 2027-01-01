@@ -27,10 +27,14 @@ struct TappableWalkTests {
         }
     }
 
-    @Test(.timeLimit(.minutes(15)), arguments: Screen.allCases, ["std", "ax3", "ax5"])
+    /// Every pose and size takes about 15 minutes, so a normal run reads Closed and Book at the largest text, and the whole walk runs when
+    /// this suite is dispatched on its own (ios.yml, only_testing: PlayscribeTests/TappableWalkTests), which sets OVERLAP_WALK.
+    nonisolated static let whole = ProcessInfo.processInfo.environment["OVERLAP_WALK"] == "1"
+
+    @Test(.timeLimit(.minutes(15)), arguments: Screen.allCases, whole ? ["std", "ax3", "ax5"] : ["ax5"])
     func noTwoTappableFramesCross(_ screen: Screen, _ size: String) async throws {
         let type = try #require(HarnessStillsTests.sizes.first { $0.0 == size }?.1)
-        for pose in HarnessPose.catalog {
+        for pose in HarnessPose.catalog where Self.whole || ["closed", "book"].contains(pose.id) {
             let model = FoldHost.demoModel()
             let place = "\(screen.rawValue) \(pose.id) \(size)"
             let r: Rendered
@@ -55,7 +59,8 @@ struct TappableWalkTests {
             // A screen that reports nothing has not been tested, so it must not pass.
             let count = reads.map(\.count).reduce(0, +)
             HarnessRules.require(count >= 2, "SETUP \(place): only \(count) tappable frames found")
-            print("harness error: [info] t-081 \(place): \(reads.map(\.count)) frames read\(reads.count > Self.cap ? ", NOT TO THE END" : "")")
+            print("harness error: [info] t-081 \(place): \(reads.map(\.count)) frames read")
+            HarnessRules.require(reads.count <= Self.cap, "SETUP \(place): the page did not end within \(Self.cap) scrolls, so it was not all read")
 
             let problems = reads.enumerated().flatMap { n, frames in Self.crossings(frames, pose: pose).map { "screenful \(n + 1): \($0)" } }
             guard !problems.isEmpty else { continue }
@@ -67,7 +72,7 @@ struct TappableWalkTests {
     /// The frames at rest, then after each scroll of the page's vertical scroll views, up to `cap` scrolls. Each scrolled read is taken twice,
     /// 12 pt apart: a frame that has not moved is pinned (a bar, or a section header that has just stuck), the page is meant to run under
     /// it, so it is left out.
-    static let cap = 12
+    static let cap = 40
     static func readToTheEnd(_ r: Rendered) async -> [[CGRect]] {
         let origin = r.pose.safeArea
         func now() -> [CGRect] { (r.box?.frames ?? []).map { $0.offsetBy(dx: -origin.left, dy: -origin.top) } }
@@ -78,7 +83,8 @@ struct TappableWalkTests {
             for s in scrollViews(in: r.controller.view) {
                 let end = s.contentSize.height + s.adjustedContentInset.bottom - s.bounds.height
                 let next = min(s.contentOffset.y + s.bounds.height * 0.8, end)
-                guard next > s.contentOffset.y + 1 else { continue }
+                // The end has been read once the step left is no more than the 12 pt nudge back below.
+                guard next > s.contentOffset.y + 14 else { continue }
                 s.setContentOffset(CGPoint(x: s.contentOffset.x, y: next), animated: false)
                 moved.append(s)
             }
