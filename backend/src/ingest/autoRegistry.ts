@@ -6,7 +6,7 @@ import steamLinks from '../sources/steam-links.json' with { type: 'json' }
 import { registry, steamAppIdOf, type RegistryGame, type SourceDef } from '../registry.ts'
 import * as store from '../store.ts'
 
-export interface IndexGame { i: number; n: string; d?: string | null; p?: string | null; v?: string | null; c?: string | null; a?: string | null }
+export interface IndexGame { i: number; n: string; d?: string | null; q?: string | null; p?: string | null; v?: string | null; c?: string | null; a?: string | null }
 export interface InfoEntry { links?: { official?: string; patchNotes?: string } }
 
 export const steamAppIdFromUrl = (url: string | undefined) => url?.match(/store\.steampowered\.com\/(?:news\/)?app\/(\d+)/)?.[1]
@@ -19,7 +19,7 @@ export const nameKey = (n: string) => n.normalize('NFD').replace(/[\u0300-\u036f
 
 export const slugOf = (g: IndexGame) => `${g.n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${g.i}`
 
-export interface AutoGame extends RegistryGame { id: string; steamAppId: number; coverImageId?: string | null; artworkImageId?: string | null; ps5Release?: string | null }
+export interface AutoGame extends RegistryGame { id: string; steamAppId: number; coverImageId?: string | null; artworkImageId?: string | null; ps5Release?: string | null; ps5ReleasePrecision?: string | null }
 
 export interface AutoResult {
   games: AutoGame[]
@@ -43,7 +43,7 @@ export const buildAutoRegistry = (index: IndexGame[], info: Map<number, InfoEntr
     if (handAppIds.has(appId) || seen.has(appId)) { skipped.duplicateApp++; continue }
     seen.add(appId)
     const source: SourceDef = { id: `auto-${appId}-steam`, kind: 'steamNews', url: `https://store.steampowered.com/feeds/news/app/${appId}/`, platforms: ['pc'], trust: 'official', fetch: 'auto', ps5Signal: 'explicit' }
-    games.push({ id: slugOf(g), steamAppId: appId, name: g.n, igdbId: g.i, ps5TitleIds: [], coverImageId: g.c ?? null, artworkImageId: g.a ?? null, ps5Release: g.d ?? null, ...(looksLikeSonyPort(g) ? { steamIsPcPort: true } : {}), sources: [source] })
+    games.push({ id: slugOf(g), steamAppId: appId, name: g.n, igdbId: g.i, ps5TitleIds: [], coverImageId: g.c ?? null, artworkImageId: g.a ?? null, ps5Release: g.d ?? null, ...(g.q ? { ps5ReleasePrecision: g.q } : {}), ...(looksLikeSonyPort(g) ? { steamIsPcPort: true } : {}), sources: [source] })
   }
   return { games, skipped }
 }
@@ -75,7 +75,11 @@ export const seedAutoGames = (db: DB, games: AutoGame[]) => {
     if (held && held.id !== g.id && !held.auto) continue
     const id = held && held.id !== g.id ? String(held.id) : g.id
     keep.add(id)
-    if (store.upsertAutoGame(db, { id, name: g.name, igdbId: g.igdbId, steamAppId: g.steamAppId, coverImageId: g.coverImageId, artworkImageId: g.artworkImageId, ps5Release: g.ps5Release, ps5ReleasePrecision: g.ps5Release ? 'day' : null, steamIsPcPort: g.steamIsPcPort })) written++
+    if (store.upsertAutoGame(db, { id, name: g.name, igdbId: g.igdbId, steamAppId: g.steamAppId, coverImageId: g.coverImageId, artworkImageId: g.artworkImageId, ps5Release: g.ps5Release, ps5ReleasePrecision: g.ps5Release ? (g.ps5ReleasePrecision ?? 'day') : null, steamIsPcPort: g.steamIsPcPort })) {
+      written++
+      // The index withdrew the date (now "to be announced"): the one stored before must not stay and pass for a launch day (bug-308).
+      if (!g.ps5Release && g.ps5ReleasePrecision === 'tbd') store.clearPs5Date(db, id)
+    }
   }
   const retired = store.retireAutoGames(db, keep)
   return { written, retired }
