@@ -50,6 +50,9 @@ struct ShelfPullGuard: UIViewControllerRepresentable {
             other.view === g.view && other is UIPanGestureRecognizer
         }
         private func list(_ when: String, _ page: UIViewController) {
+            for v in [page.navigationController?.view].compactMap({ $0 }) + (page.navigationController?.view.subviews ?? []) {
+                Self.note("\(when) ground \(type(of: v)) \(String(describing: v.backgroundColor))")
+            }
             for (n, v) in [("page", page.view), ("nav", page.navigationController?.view)] {
                 for g in v?.gestureRecognizers ?? [] {
                     Self.note("\(when) \(n): \(type(of: g)) pan=\(g is UIPanGestureRecognizer) name=\(g.name ?? "-") on=\(g.isEnabled)")

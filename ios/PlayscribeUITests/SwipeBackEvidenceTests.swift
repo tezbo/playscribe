@@ -13,7 +13,7 @@ final class SwipeBackEvidenceTests: XCTestCase {
 
     private func walk(way: String, pose: String) {
         let app = XCUIApplication()
-        app.launchArguments = ["-qaRoute", "library/playing", "-qaShelfTrace", "YES", "-qaShelfPull", way] + (pose.isEmpty ? [] : ["-qaPose", pose])
+        app.launchArguments = ["-qaRoute", "library/playing", "-qaShelfTrace", "YES", "-qaShelfPull", way, "-qaAppearance", way == "blocker" ? "dark" : "light"] + (pose.isEmpty ? [] : ["-qaPose", pose])
         app.launch()
         let tile = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'tile-'")).firstMatch
         let back = app.descendants(matching: .any)["gameBack"]
