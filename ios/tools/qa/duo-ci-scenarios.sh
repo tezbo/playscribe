@@ -2333,6 +2333,23 @@ bug82) # Quinn, #1229 (bug-313, bug-316; Iris's bar): a break for a bug, Closed,
     [ -z "$y" ] || sim-use tap -x "$x" -y "$y" --device "$UDID" >/dev/null 2>&1; sleep 4; snap bug82 "gamepage-$n-0"
     for q in 1 2 3; do sim-use ui --device "$UDID" 2>/dev/null | grep -E "In the last year|Since your break" | sed "s/^/bug82 row $n-$((q-1)): /"; sim-use swipe --from 200,580 --to 200,300 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap bug82 "gamepage-$n-$q"; done; done
   bp silksong-std silksong/bug/yearormore UICTContentSizeCategoryL 2 25 ;;
+domedead|domedead-tab) # Quinn (Nadia, main fault 5, Sat 2 Jan): the other way in. REAL first run (fresh install, no -qaRoute), largest text, Dome Keeper by search as the only game: it has no update to open, so the Library's own offer "Know when your games update on PS5" must be whole on the first screen with no scroll. A still of each card, then the Library before anything is swiped; -tab folds to Tabletop there. Then a swipe at a time until the offer is whole.
+  app=$(xcrun simctl get_app_container "$UDID" $B app); rm -rf /tmp/domedead; mkdir -p /tmp/domedead; cp -R "$app" /tmp/domedead/App.app
+  xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; xcrun simctl uninstall "$UDID" $B; xcrun simctl install "$UDID" /tmp/domedead/App.app || { echo "$s: REINSTALL FAILED"; continue; }
+  ddline() { sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1; }
+  ddtap() { # $1 = egrep on the outline line, $2 = how many 2 s waits
+    local k ln x y; for k in $(seq 1 "${2:-15}"); do ln=$(ddline "$1"); [ -n "$ln" ] && break; sleep 2; done; echo "$s tap $1: ${ln:-NOT LISTED}" | cut -c1-200; [ -n "$ln" ] || return 1
+    read -r x y <<<"$(echo "$ln" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}')"; sim-use tap -x "$x" -y "$y" --device "$UDID" >/dev/null 2>&1; }
+  ddout() { sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button|Heading|StaticText|Group' | cut -c1-170 | head -45 | sed "s/^/$s $1: /"; }
+  launch -UIPreferredContentSizeCategoryName $AX5; ddtap 'Button +"Take the tour"' || { ddout welcome; continue; }; sleep 5
+  ddtap '#tourPickSearch' || { ddout pick; continue; }; sleep 3; sim-use type "dome keeper" --device "$UDID" >/dev/null 2>&1; sleep 8; snap "$s" 1-searched; ddout searched
+  ddtap 'Button +"Dome Keeper' 10 || continue; sleep 3; snap "$s" 2-picked; ddtap '#tourPickAdd' || { ddout picked; continue; }; sleep 8
+  for k in 1 2 3 4; do snap "$s" "3-card-$k"; ddout "card-$k"; ddline '#tourTipGotIt' | grep -q . && { echo "$s: it has an update after all, so this run proves nothing about the Library card"; break; }
+    ddtap 'Button +"(Next|Done)"' 3 || break; sleep 3; done
+  sleep 3; echo "$s: cards answered $(date -u +%H:%M:%SZ)"; snap "$s" 4-library-first; ddout library
+  if [ "$s" = domedead-tab ]; then fold 90 portrait || { echo "$s: FOLD FAILED"; continue; }; sleep 8; snap "$s" 5-tabletop-first; ddout tabletop
+    ddline '#poseTipButton' | grep -q . && { ddtap '#poseTipButton' 2; sleep 3; snap "$s" 5-tabletop-tip-answered; ddout tabletop-answered; }; fi
+  for q in 1 2 3; do y0=580; y1=420; [ "$s" = domedead-tab ] && { y0=640; y1=480; }; sim-use swipe --from 200,$y0 --to 200,$y1 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap "$s" "6-swipe-$q"; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Know when|Turn on alerts|"Not now"|alertsOffer' | sed "s/^/$s swipe-$q: /"; done ;;
 stuck82) # Quinn, #1220 (s-082, Iris's bar): a stuck break's page, Closed, usual then largest text, read from the top to its end. Invented line (difficulty, and alone), Control Resonant 1.5 (two lines lead), Dawnwalker 1.1 and 1.2 over a year. Every line the outline lists is printed once per page, to look for repeats.
   sp() { : > /tmp/sp.txt; launch -qaRoute "comeback/$2" -UIPreferredContentSizeCategoryName "$3"; sleep 20; snap stuck82 "$1-0"; sim-use ui --device "$UDID" 2>/dev/null >> /tmp/sp.txt
     for q in $(seq 1 "$4"); do sim-use swipe --from 200,580 --to 200,240 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap stuck82 "$1-$q"; sim-use ui --device "$UDID" 2>/dev/null >> /tmp/sp.txt; done
