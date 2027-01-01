@@ -125,3 +125,31 @@ test('bug-303: the feed check fails on a heading, and on an issue marked fixed t
   assert.equal(issueProblems(file('Discord', 'open')).length, 1)
   assert.deepEqual(issueProblems([{ game: { id: 'g' }, issues: issuesOf('g', [r]), releases: [r] }]), [])
 })
+
+const listed = (...l: string[]) => issuesOf('g', [rel('g@1', '2026-10-01T00:00:00Z', known(...l))]).map((i) => [i.text, i.status])
+
+test('bug-322: a lone "Fixed" heading marks nothing above it, and the lines under it are not open issues', () => {
+  const open = 'Loot bags fall through the floor in the trader area'
+  for (const head of ['Fixed:', 'Fixed', 'Resolved:']) {
+    const out = listed(open, head, 'Item background flickers when moving into storage', 'Vehicles lose their contents on pickup')
+    assert.deepEqual(out.find(([t]) => t === open), [open, 'open'], head)
+    assert.equal(out.length, 1, head)
+  }
+  // Nothing says which a lone bare word between two lines is, so the line above stays open.
+  assert.deepEqual(listed(open, 'Fixed', 'Vehicles lose their contents on pickup').find(([t]) => t === open), [open, 'open'])
+  // A marker with its own punctuation, or one the list repeats, still marks the line above.
+  assert.deepEqual(listed(open, 'Fixed!', 'Vehicles lose their contents on pickup'), [[open, 'addressed'], ['Vehicles lose their contents on pickup', 'open']])
+  assert.deepEqual(listed(open, 'Fixed', 'Vehicles lose their contents on pickup', 'Fixed').map(([, s]) => s), ['addressed', 'addressed'])
+  assert.deepEqual(listed('XSX, PS5, PC', open, 'S5P1', 'Resolved', 'S5P2'), [[open, 'addressed']])
+})
+
+test('bug-322: short faults in capitals stay in the list', () => {
+  for (const t of ['Screen Tearing', 'Game Hangs', 'Camera Jitter', 'Save Data Deleted', 'Long Loading Times']) assert.equal(isNotAnIssue(t), false, t)
+  for (const t of ['your Megagons', '🤖 Play UFO ROBOT GRENDIZER - The Feast of the Wolves now!', 'Twitter - Facebook - Instagram - TikTok - Discord', 'As always, please let us know if you encounter any issues or bugs.']) assert.ok(isNotAnIssue(t), t)
+  for (const t of ['Play button does not respond now and then', 'Discord link opens twice', 'Your mount disappears after fast travel']) assert.equal(isNotAnIssue(t), false, t)
+})
+
+test('bug-322: a heading about improvements ends the list only when what follows reads like changes', () => {
+  assert.deepEqual(listed('Quest marker missing in chapter two', 'Performance improvements', 'The game can crash when loading the harbour', 'Saves may fail to load').map(([t]) => t), ['Quest marker missing in chapter two', 'The game can crash when loading the harbour', 'Saves may fail to load'])
+  assert.deepEqual(listed('Quest marker missing in chapter two', 'Performance improvements', 'Reduced memory use in the harbour', 'Optimized shadows').map(([t]) => t), ['Quest marker missing in chapter two'])
+})
