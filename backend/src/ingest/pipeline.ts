@@ -4,6 +4,8 @@ import { now, tx, type DB } from '../db.ts'
 import { Blocked, allowedByRobots, type FetchFn } from '../http.ts'
 import { registry, type SourceDef } from '../registry.ts'
 import { isPopular } from '../popular.ts'
+import { isAboutAnotherGame } from '../newsAbout.ts'
+import { namesOtherGame } from '../launches.ts'
 import * as store from '../store.ts'
 import { exactPs5Day, hasLoosePs5Date } from '../ps5Day.ts'
 import type { PlatformStatus, Post } from '../types.ts'
@@ -107,7 +109,8 @@ export const namesAllGames = (db: DB) => {
 
 export const isAboutLongerName = (game: Record<string, any>, title: string, names: string[]) => {
   const reg = registry.games[game.id]
-  const t = norm(title)
+  // The possessive is taken off: "Path of Exile 2's 1.0 patch notes" reads "path of exile 2s" and hid the longer name (bug-314).
+  const t = norm(title.replace(/['\u2019]s\b/gi, ' '))
   const phrase = [game.name, ...(reg?.aliases ?? [])]
     .map(norm)
     .filter((n) => n.trim().length >= 3 && t.includes(n))
@@ -125,8 +128,12 @@ export const isAboutLongerName = (game: Record<string, any>, title: string, name
 // "with" and "and" count too: "Honkai: Star Rail Fills Time Before Major PS5 Update with Zenless Zone Zero Crossover" is Honkai's story, not Zenless's.
 const PASSING_BEFORE = /\b(since|like|than|unlike|inspired by|vs|versus|compared to|similar to|clone of|rivals?|with)\s*(the)?\s*$/
 const ROLE_AFTER = /^(crossover|collab|collaboration|lead|director|creator|developer|designer|artist|composer|dev|studio|boss|founder|ceo|animator|writer|veteran)(\s+(says?|said|is|are|was|thinks|believes|predicts|criticizes|calls)\b|\s*$)/
-export const isPassingMention = (game: Record<string, any>, title: string) => {
+/** A game that once carried a number it dropped: "Overwatch 2" in a headline is Overwatch, not a sequel. */
+const RENAMED = new Set(['overwatch'])
+export const isPassingMention = (game: Record<string, any>, title: string, others: string[] = []) => {
   const reg = registry.games[game.id]
+  // bug-314: names the game and is about another one, wherever the name stands; or is about a numbered sequel ("Subnautica 2 is…" on Subnautica).
+  if (isAboutAnotherGame([game.name, ...(reg?.aliases ?? [])], title, others) || (!RENAMED.has(game.id) && namesOtherGame(game.name, title))) return true
   const t = norm(title)
   const hits = [game.name, ...(reg?.aliases ?? [])]
     .map(norm)
@@ -140,13 +147,20 @@ export const isPassingMention = (game: Record<string, any>, title: string) => {
   return PASSING_BEFORE.test(before) || ROLE_AFTER.test(after)
 }
 
+/** Names and aliases of the games the press writes about: the hand-kept ones and the top 300. */
+const writtenAbout = (db: DB) =>
+  (db.prepare('SELECT id, name, igdb_id FROM games').all() as { id: string; name: string; igdb_id: number | null }[])
+    .filter((g) => registry.games[g.id] || isPopular(g.igdb_id))
+    .flatMap((g) => [g.name, ...((registry.games[g.id] as Record<string, any> | undefined)?.aliases ?? [])])
+
 /** Removes press news rows whose headline only mentions the game in passing (bug-216). */
 export const pruneMentionedNews = (db: DB) => {
   const press = Object.entries(newsSources.sources as Record<string, { newsOnly?: boolean }>).filter(([, v]) => v.newsOnly).map(([id]) => id)
   if (!press.length) return []
   const rows = db.prepare(`SELECT n.game_id AS gameId, n.url, n.title, g.name FROM news n JOIN games g ON g.id = n.game_id WHERE n.source_id IN (${press.map(() => '?').join(',')})`).all(...press) as { gameId: string; url: string; title: string; name: string }[]
   const del = db.prepare('DELETE FROM news WHERE game_id = ? AND url = ?')
-  const gone = rows.filter((r) => isPassingMention({ id: r.gameId, name: r.name }, r.title))
+  const others = writtenAbout(db)
+  const gone = rows.filter((r) => isPassingMention({ id: r.gameId, name: r.name }, r.title, others))
   for (const r of gone) del.run(r.gameId, r.url)
   return gone
 }
@@ -195,13 +209,54 @@ const datedAhead = (text: string, publishedAt?: string): boolean => {
 }
 const DATED_AHEAD = new RegExp(`\\b(?:due(?:\\s+out)?|set\\s+to\\s+(?:launch|release|arrive)|will\\s+(?:be\\s+released|launch|arrive|release)|arrives?|releases?|launch(?:es|ing)?)\\s+(?:on\\s+)?(?:the\\s+)?(?:\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?${MONTHS}|${MONTHS}\\s+\\d{1,2})`, 'i')
 
+/**
+ * bug-317: the day a press article says an update will reach PS5 ("due out on 10th December", "will get this major update on 14th October,
+ * 2026", "the PS5 update landing on 9th May 2024"), as an ISO time; null when it gives none, or only a past or far one. Only a sentence about
+ * the update counts: not one about another platform alone, a sale, a show or a beta; and two different days give none (Quinn on #1223). Without it the row
+ * read "announced" for ever: two Gran Turismo 7 updates stood that way long after their day. 20:00 UTC, so a row never goes live before the
+ * update has had its whole day to arrive.
+ */
+export const pressStatedDate = (text: string, publishedAt: string): string | null => {
+  const from = new Date(publishedAt)
+  const dayStart = Date.UTC(from.getUTCFullYear(), from.getUTCMonth(), from.getUTCDate())
+  const days = new Set<number>()
+  const about = text.split(/[.!?;](?:\s|$)|\n/).filter((x) => UPDATE_WORD.test(x) && !NOT_THE_UPDATE.test(x) && (!OTHER_MACHINE.test(x) || /\b(?:ps5|ps4|playstation)\b/i.test(x)))
+  for (const m of about.flatMap((x) => [...x.matchAll(STATED_DAY)])) {
+    const mon = MONTH_KEYS.indexOf((m[2] ?? m[3]!).slice(0, 3).toLowerCase())
+    const day = Number(m[1] ?? m[4])
+    const years = m[5] ? [Number(m[5])] : [from.getUTCFullYear(), from.getUTCFullYear() + 1]
+    for (const y of years) {
+      const at = Date.UTC(y, mon, day)
+      if (new Date(at).getUTCDate() === day && at >= dayStart && at - dayStart <= 92 * 86400e3) days.add(at)
+    }
+  }
+  return days.size === 1 ? new Date([...days][0]! + 20 * 3600e3).toISOString() : null
+}
+const UPDATE_WORD = /\b(?:updates?|patch|hotfix|versions?|v?\d+\.\d+)\b/i
+const OTHER_MACHINE = /\b(?:pc|xbox|switch|steam|mac|mobile|ios|android)\b/i
+const NOT_THE_UPDATE = /\b(?:sales?|discount|showcase|awards|state of play|livestream|stream|tournament|concert|movie|film|series|beta|demo|pre-orders?|physical)\b/i
+const MONTH_KEYS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
+const STATED_DAY = new RegExp(`\\b(?:due|arriv(?:es|ing)|releas(?:es|ing)|launch(?:es|ing)|land(?:s|ing)|coming|set\\s+to|slated|will\\s+(?:be|get|launch|arrive|release|land|receive))\\b[^.!?\\n]{0,60}?\\bon\\s+(?:the\\s+)?(?:(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?(${MONTHS})|(${MONTHS})\\s+(\\d{1,2})(?:st|nd|rd|th)?)(?:,?\\s+(20\\d\\d))?\\b`, 'gi')
+
+/**
+ * Press articles read before the rule above kept no date. Each date here is the article's own, read on 2 Jan 2027: the row takes it while it is still
+ * announced with no date. Final Fantasy XVI 1.33: "has landed … is now available for download", on the article's day.
+ */
+const PRESS_DATES: Record<string, string> = {
+  'gt7@major-2026-10-05': '2026-10-14T20:00:00.000Z',
+  'gt7@major-2026-12-05': '2026-12-10T20:00:00.000Z',
+  'honkai-star-rail@major-2026-12-14': '2026-12-23T20:00:00.000Z',
+  'ff16@patch-2024-05-02': '2024-05-09T20:00:00.000Z',
+  'ff16@1.33': '2024-06-06T20:00:00.000Z',
+}
+
 /** Registry games are always tracked (hourly). Any other game joins the hourly tier while a device that opted in to "Help keep
  *  my games up to date" (devices.hourly, the relay's flag) follows it; a push-only device's follows address alerts, nothing more.
  *  A derived game in its launch window (hot.ts) is tracked too, so its day-one patch does not wait for the auto slice. */
 export const trackedGames = (db: DB, at = new Date()) => {
   const launching = launchingGameIds(db, at)
   return db.prepare(`SELECT * FROM games WHERE id IN (${Object.keys(registry.games).map(() => '?').join(',') || "''"})
-    OR id IN (SELECT f.game_id FROM follows f JOIN devices d ON d.id = f.device_id WHERE d.hourly = 1)
+    OR id IN (${store.HOURLY_FOLLOWED})
     OR id IN (${launching.map(() => '?').join(',') || "''"})`).all(...Object.keys(registry.games), ...launching) as Record<string, any>[]
 }
 
@@ -399,8 +454,10 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
       sizeBytes: size ? store.field(size, 'reported', s.id) : null,
       liveAt: status === 'live' ? store.field(post.publishedAt, 'reported', s.id) : null,
     })
+    const due = status === 'announced' ? pressStatedDate(`${post.title}. ${post.body.slice(0, 700)}`, post.publishedAt) : null
     // A re-read that now says announced (a preview once taken as live) also clears the time the live reading gave, or promoteStated would make it live again.
-    if (status === 'announced') db.prepare("UPDATE platform_releases SET live_at = 'null' WHERE release_id = ? AND platform = 'ps5' AND verification = 'reported'").run(releaseId)
+    // The article's own date for it goes in its place, and promoteStated takes the row live once that day is over (bug-317).
+    if (status === 'announced') db.prepare("UPDATE platform_releases SET live_at = ? WHERE release_id = ? AND platform = 'ps5' AND verification = 'reported'").run(JSON.stringify(due ? store.field(due, 'reported', s.id) : null), releaseId)
     return releaseId
   }
 
@@ -609,11 +666,18 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
     for (const g of repair) (tracked.push(g), repairOnly.add(g.id))
   }
   const games = tracked
+  // bug-309: a derived game read only because it is launching keeps no news and matches no press headline, as in the auto slice: thousands of
+  // news files would swell the feed branch. A game a player added from search or follows, one named in this run, and one that already has news keep theirs.
+  const launching = new Set(launchingGameIds(deps.db))
+  const keepsNews = new Set([...store.hourlyFollowedIds(deps.db), ...store.newsKeepingIds(deps.db), ...(opts.games ?? [])])
+  const launchOnly = (g: Record<string, any>) => g.auto === 1 && launching.has(g.id) && !isPopular(g.igdb_id) && !keepsNews.has(g.id)
   // Press headlines (news only) also match the top-300 games that were onboarded automatically, so a big game whose own
   // publisher we may not read still shows what the press reports (bug-195). A one-word name under 9 letters ("Control",
   // "Journey") would match any headline, so those stay out.
-  const pressNewsGames = [...games, ...popularAutoGames(deps.db, new Set(games.map((g) => g.id)))]
+  const pressGames = games.filter((g) => !launchOnly(g))
+  const pressNewsGames = [...pressGames, ...popularAutoGames(deps.db, new Set(pressGames.map((g) => g.id)))]
   const allNames = namesAllGames(deps.db)
+  const others = writtenAbout(deps.db)
   lap('games')
 
   for (const game of games) {
@@ -629,10 +693,12 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
       for (const post of (posts ?? []).sort((a, b) => a.publishedAt.localeCompare(b.publishedAt))) {
         // A backfill re-reads official posts already seen, so new rules apply to old releases; reading
       // is idempotent. Press posts are not re-read (each costs a page at the site's Crawl-delay).
+      // A game being added now gets the news its earlier unasked reads saw and did not store (addNews ignores a url it has).
+      if (opts.named && !opts.until && post.news && s.kind === 'steamNews' && s.trust === 'official' && store.isSeen(deps.db, s.id, post.postId)) tx(deps.db, () => addNewsUnlessPromo(deps, summary, game.id, post))
       if (store.isSeen(deps.db, s.id, post.postId) && !(opts.until && s.trust === 'official')) continue
         if (post.news) {
           tx(deps.db, () => {
-            if (s.kind === 'steamNews' && s.trust === 'official' && 'steamNews' in newsSources.sources && !repairOnly.has(game.id) && !opts.noNewReleases) addNewsUnlessPromo(deps, summary, game.id, post)
+            if (s.kind === 'steamNews' && s.trust === 'official' && 'steamNews' in newsSources.sources && !repairOnly.has(game.id) && !launchOnly(game) && !opts.noNewReleases) addNewsUnlessPromo(deps, summary, game.id, post)
             // Backfill: an earlier rule made a release from this news-only post (a preview, a stream, an announcement): drop it.
             const old = deps.repairClaims ? (deps.db.prepare('SELECT release_id FROM seen_posts WHERE source_id = ? AND post_id = ?').get(s.id, post.postId) as { release_id: string | null } | undefined)?.release_id : null
             if (old) {
@@ -711,7 +777,7 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
       const newsOnly = (newsSources.sources as Record<string, { newsOnly?: boolean }>)[s.id]?.newsOnly === true
       if (s.id in newsSources.sources && (!looksLikePatch(post.title) || newsOnly)) {
         tx(deps.db, () => {
-          for (const g of pressNewsGames.filter((g) => matchesPost(g, post) && !isAboutLongerName(g, post.title, allNames) && !isPassingMention(g, post.title))) addNewsUnlessPromo(deps, summary, g.id, post)
+          for (const g of pressNewsGames.filter((g) => matchesPost(g, post) && !isAboutLongerName(g, post.title, allNames) && !isPassingMention(g, post.title, others))) addNewsUnlessPromo(deps, summary, g.id, post)
           store.markSeen(deps.db, s.id, post.postId, null)
         })
         continue
@@ -725,7 +791,7 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
       const playsOnPs5 = (g: Record<string, any>) => beforePs5(g, post.publishedAt)
       // Only the press path labels ps4; an official shared post (PlayStation Blog) is about PS5 or it is left alone.
       const ps4Ok = aboutPs4 && s.trust === 'secondary'
-      const matched = looksLikePatch(post.title) && (aboutPs5 || ps4Ok) ? games.filter((g) => matchesPost(g, post) && !isPassingMention(g, post.title) && (aboutPs5 || playsOnPs5(g))) : []
+      const matched = looksLikePatch(post.title) && (aboutPs5 || ps4Ok) ? pressGames.filter((g) => matchesPost(g, post) && !isPassingMention(g, post.title) && (aboutPs5 || playsOnPs5(g))) : []
       if (pressRecheck && seenBefore) {
         for (const g of games) if (!matched.includes(g) && store.dropUnmatchedPressRelease(deps.db, g.id, s.id, post.publishedAt)) deps.log?.(`backfill: dropped press row of ${g.id} dated ${post.publishedAt.slice(0, 10)}, the headline is not about it`)
         if (!recent && !store.seenWithoutRelease(deps.db, s.id, post.postId)) continue
@@ -753,8 +819,6 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
   const noPs5Date = ps5DatelessFromIndex()
   const undated = noPs5Date ? store.dropAssumedPs5Undated(deps.db, [...noPs5Date]) : 0
   if (undated) deps.log?.(`ingest: dropped ${undated} Steam-assumed PS5 rows of games the index gives no PS5 or PS4 date (bug-107)`)
-  const loose = store.dropAssumedPs5LooseDate(deps.db)
-  if (loose) deps.log?.(`ingest: dropped ${loose} Steam-assumed PS5 rows of games dated only to a month, quarter or year (bug-308)`)
   const dropped = store.dropPreLaunchPs5(deps.db)
   lap('dropPreLaunch')
   if (dropped) deps.log?.(`ingest: dropped ${dropped} Steam-assumed PS5 rows dated before the game's PS5 launch`)
@@ -764,6 +828,9 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
   const named = store.promoteAssumedNamedOnPs5(deps.db, ps5CoveredLine)
   lap('promoteNamed')
   if (named) deps.log?.(`ingest: ${named} Steam-assumed PS5 rows now official, their notes name PS5 as covered (bug-141)`)
+  // After the promotion: a row whose notes name PS5 is official by now, so it stays (Quinn on #1217).
+  const loose = store.dropAssumedPs5LooseDate(deps.db)
+  if (loose) deps.log?.(`ingest: dropped ${loose} Steam-assumed PS5 rows of games dated only to a month, quarter or year (bug-308)`)
   const ps4Since = ps4SinceFromIndex()
   if (ps4Since) {
     const relabelled = store.labelPreLaunchPs4(deps.db, ps4Since)
@@ -781,6 +848,7 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
   for (const r of pruned) deps.log?.(`news hidden (promo, pruned) ${r.gameId}: ${r.title}`)
   deps.log?.(`ingest: news hidden (promo) ${summary.newsHidden ?? 0} new, ${pruned.length} pruned`)
   store.applyKnownBuilds(deps.db, Object.fromEntries(Object.entries(registry.games).filter(([, g]) => g.ps5Builds).map(([id, g]) => [id, g.ps5Builds!])))
+  store.setPressDates(deps.db, PRESS_DATES)
   const promoted = store.promoteAnnounced(deps.db, new Date(), !!opts.until) + store.promoteStated(deps.db, new Date(), !!opts.until)
   lap('promote')
   const settled = store.settleOldAnnouncements(deps.db)
