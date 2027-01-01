@@ -195,7 +195,7 @@ addbreak|addbreak2|addorder|addorder2) # bug-235 (Jun's Aiko item 4; Iris): Add 
   # top is 8 pt or more below the summary's bottom. Iris's sign: Closed std and AX5 before and after the fold, one Book std.
   ab_check() { # step
     local ui fld sum bar h; ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2)
-    fld=$(echo "$ui" | grep -E '#addSearchField' | head -1 | grep -o '(-\{0,1\}[0-9.]*,-\{0,1\}[0-9.]* [0-9.]*x[0-9.]*)' | tail -1)
+    fld=$(echo "$ui" | grep -E '#addSearchField|#tabletopSearch' | head -1 | grep -o '(-\{0,1\}[0-9.]*,-\{0,1\}[0-9.]* [0-9.]*x[0-9.]*)' | tail -1)
     sum=$(echo "$ui" | grep -E '#playSummary ' | head -1 | grep -o '(-\{0,1\}[0-9.]*,-\{0,1\}[0-9.]* [0-9.]*x[0-9.]*)' | tail -1)
     bar=$(echo "$ui" | grep -E '#addPicked' | head -1 | grep -o '(-\{0,1\}[0-9.]*,-\{0,1\}[0-9.]* [0-9.]*x[0-9.]*)' | tail -1)
     echo "addbreak $1: screen h=$h field=$fld summary=$sum bar=$bar | $(echo "$ui" | grep -o '"Taking a break[^"]*"' | head -1)"
@@ -237,7 +237,7 @@ PY
         sx=$(ab_sx "$ui")
         sim-use swipe --from "$((sx+40)),$((h*4/10))" --to "$((sx+40)),$((h*7/10))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; y=""; continue
       fi
-      if [ -n "${y:-}" ] && python3 -c "import sys; sys.exit(0 if $y+$hh <= $h-60 and $y >= 100 else 1)"; then
+      if [ -n "${y:-}" ] && python3 -c "import sys; sys.exit(0 if $y+$hh <= $h-${AB_CLEAR:-60} and $y >= 100 else 1)"; then
         sim-use tap -x "$(python3 -c "print(int($x+$w/2))")" -y "$(python3 -c "print(int($y+$hh/2))")" --device "$UDID" >/dev/null 2>&1
         echo "addbreak tap $1 at ($x,$y) after $((i-1)) swipes"; return 0
       fi
@@ -276,6 +276,8 @@ PY
     ab_tap "playchip-A year or more"; sleep 2
     ab_top; snap addbreak "$1-2-folded"; ab_check "$1-2-folded"
     ab_tap addRow; sleep 3
+    # Tabletop's panel is too short for the row and a whole game: picking one scrolled the row off, so come back up to it.
+    [ "$3" = 90 ] && ab_top
     snap addbreak "$1-3-folded-picked"; ab_check "$1-3-folded-picked"
     # Unfolded (addorder): every stop date reachable above the Add bar with a game picked; the last one is the hardest.
     if [ "${AB_NOFOLD:-}" = 1 ] && [ "$3" != 90 ]; then ab_reach "$1-3b-reach-last" "playchip-A year or more"; fi
@@ -316,7 +318,8 @@ PY
     # Iris, 28 Dec: in Tabletop at AX3 to AX5, one answer ("Playing now") folds, and the first game shows without a flick.
     for v in ax3:UICTContentSizeCategoryAccessibilityXL "ax5:$AX5"; do n=${v%%:*}
       launch -qaRoute add/type -UIPreferredContentSizeCategoryName "${v#*:}"; sleep 5; fold 90 portrait; sleep 6; snap addbreak "tabletop-$n-playing-0-start"
-      ab_tap "playchip-Playing now"; sleep 2; ab_top; snap addbreak "tabletop-$n-playing-1-folded"
+      # The chip is whole on the panel at AX5, its bottom 53 pt from the screen's; a swipe for the usual 60 went past it (run 53107145985).
+      AB_CLEAR=50 ab_tap "playchip-Playing now"; sleep 2; ab_top; snap addbreak "tabletop-$n-playing-1-folded"
       sim-use ui --device "$UDID" 2>/dev/null | grep -E '#playSummary|#addRow|#addPicked' | head -4 | cut -c1-140 | sed "s/^/addbreak tabletop-$n-playing: /"; done
   fi ;;
 
