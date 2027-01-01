@@ -548,11 +548,9 @@ struct ComebackRow: View {
     var gameID: String
     var body: some View {
         if let c = model.comebackContent(gameID) {
-            let n = c.summary.updates.count
-            let what = c.summary.likely == 0 ? "PS5 update" : "update"
             Button { model.openComeback(gameID) } label: {
                 HStack {
-                    Text(n == 0 ? "\(c.summary.eyebrow): new content" : "\(c.summary.eyebrow): \(n) \(what)\(n == 1 ? "" : "s")").font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.action)
+                    Text(c.summary.rowLine).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.action)
                         .multilineTextAlignment(.leading)
                     Spacer(minLength: 8)
                     Image(systemName: "chevron.forward").foregroundStyle(PlayscribeRole.textSecondary).accessibilityHidden(true)

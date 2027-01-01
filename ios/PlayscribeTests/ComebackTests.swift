@@ -125,12 +125,14 @@ struct ComebackTests {
         #expect(one.countLine(lead: .fixes) == "Hotfix lists 7 changes.")
         let two = ComebackSummary(releases: [unsorted, Self.releases[1]], since: Self.at("2026-12-01"), now: Self.now)
         #expect(two.reasonLine(reason, lead: .fixes)?.contains("no fixes") == false, "a pair with unsorted notes claims nothing about fixes")
-        #expect(two.reasonLine(reason, lead: .fixes)?.contains("These updates list 8 changes. The notes aren’t sorted") == true)
+        // bug-319 (Ezra): only some are unsorted (the other update's one change is typed new), so the line says how many.
+        #expect(two.changeCount == 8 && two.unsortedCount == 7)
+        #expect(two.reasonLine(reason, lead: .fixes) == reason + " These updates list 8 changes. None is marked as a fix, but 7 aren’t sorted, so a fix may be among those.")
         // Mixed: sorted fixes count, and the unsorted update says more may be among its changes.
         let sortedFix = Self.rel("Fix", "2026-12-05", [NoteSection(title: "Fixes", items: [Self.item("Fixed a crash when opening the map on a new save file", "fixed")])])
         let mixed = ComebackSummary(releases: [unsorted, sortedFix], since: Self.at("2026-12-01"), now: Self.now)
         #expect(mixed.countLine(lead: .fixes) == "The 2 PS5 updates since your break list 1 fix.")
-        #expect(mixed.reasonLine(reason, lead: .fixes) == reason + " The notes for one update aren’t sorted, so more fixes may be among its 7 changes.")
+        #expect(mixed.reasonLine(reason, lead: .fixes) == reason + " 7 of the 8 changes aren’t sorted, so more fixes may be among those.")
         // The alert says the same, and "lists N fixes" only for sorted notes.
         #expect(ComebackAlertWords.body(label: "Dawnwalker Hotfix 1.2.1", ownFixed: 0, ownNew: 0, ownChanges: 7, hasNotes: true, count: 1,
                                         finished: false, reason: "bug") == "Dawnwalker Hotfix 1.2.1 lists 7 changes.")
@@ -170,10 +172,10 @@ struct ComebackTests {
     @Test func aBugBreakWithNoFixCountedGivesTheChangesInTheRightNumber() {
         let reason = "You took a break because of a bug or crash."
         let one = ComebackSummary(releases: [Self.releases[1]], since: Self.at("2026-12-01"), now: Self.now)
-        #expect(one.reasonLine(reason, lead: .fixes) == reason + " This update lists 1 change.")
+        #expect(one.reasonLine(reason, lead: .fixes) == reason + " This update lists 1 change. None is marked as a fix.")
         let two = ComebackSummary(releases: Self.releases.filter { ["Patch 2", "Mods"].contains($0.id) }, since: Self.at("2026-12-01"), now: Self.now)
         #expect(two.updates.count == 2 && two.fixedCount == 0)
-        #expect(two.reasonLine(reason, lead: .fixes) == reason + " These updates list 2 changes.")
+        #expect(two.reasonLine(reason, lead: .fixes) == reason + " These updates list 2 changes. None is marked as a fix.")
         #expect(two.reasonLine(reason, lead: .new) == reason, "only a bug break adds the sentence")
         let withFixes = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"), now: Self.now)
         #expect(withFixes.reasonLine(reason, lead: .fixes) == reason)
@@ -202,7 +204,7 @@ struct ComebackTests {
                   Self.rel("Patch 2", "2026-12-09", [NoteSection(title: "Fixes", items: [Self.item("Fixed the lighting in the harbour at night time", "fixed")])])]
         let s = ComebackSummary(releases: rs, since: Self.at("2026-12-01"), now: Self.now)
         #expect(s.unsortedCount == 5 && s.unsortedUpdates == 1 && s.fixedCount == 1)
-        #expect(s.reasonLine("You took a break because of a bug or crash.", lead: .fixes)?.contains("aren’t sorted, so more fixes may be among its 5 changes") == true)
+        #expect(s.reasonLine("You took a break because of a bug or crash.", lead: .fixes)?.contains("aren’t sorted, so more fixes may be among those") == true)
         let only = ComebackSummary(releases: [rs[0]], since: Self.at("2026-12-01"), now: Self.now)
         #expect(only.reasonLine("x", lead: .fixes)?.contains("a fix may be among them") == true)
     }
@@ -262,6 +264,34 @@ struct ComebackTests {
         #expect(s.unsortedCount == 1)
     }
 
+    /// bug-319 item 3 (Jun's Valhalla 1.8.0): 20 new things and 15 balance changes sorted, 126 not. The page said "The notes aren’t sorted"
+    /// over a sorted breakdown. It says so of all the notes only when every change is unsorted, and otherwise how many are.
+    @Test func theUnsortedLineMatchesHowManyAreUnsorted() {
+        func rel(new: Int, balance: Int, other: Int) -> Release {
+            var items: [NoteItem] = []
+            for n in 0..<new { items.append(Self.item("Added a new region to explore, number \(n) of many", "new")) }
+            for n in 0..<balance { items.append(Self.item("Reduced the health of enemy type \(n) by ten percent", "balance")) }
+            for n in 0..<other { items.append(Self.item("Adjusted the speed of the weapon animations a little \(n)", "other")) }
+            return Self.rel("Update 1.8.0", "2026-12-04", [NoteSection(title: "Changes", items: items)])
+        }
+        let bug = "You took a break because of a bug or crash."
+        let stuck = "You took a break because you got stuck."
+        let mixed = ComebackSummary(releases: [rel(new: 20, balance: 15, other: 126)], since: Self.at("2026-12-01"), now: Self.now)
+        #expect(mixed.changeCount == 161 && mixed.unsortedCount == 126)
+        #expect(mixed.reasonLine(bug, lead: .fixes) == bug + " This update lists 161 changes. None is marked as a fix, but 126 aren’t sorted, so a fix may be among those.")
+        #expect(mixed.reasonLine(bug, lead: .fixes)?.contains("The notes aren’t sorted") == false, "part of the notes are sorted")
+        let noBalance = ComebackSummary(releases: [rel(new: 20, balance: 0, other: 126)], since: Self.at("2026-12-01"), now: Self.now)
+        #expect(noBalance.reasonLine(stuck, lead: .balance) == stuck + " 126 of the 146 changes aren’t sorted, so a balance change may be among those.")
+        let one = ComebackSummary(releases: [rel(new: 4, balance: 0, other: 1)], since: Self.at("2026-12-01"), now: Self.now)
+        #expect(one.reasonLine(bug, lead: .fixes) == bug + " This update lists 5 changes. None is marked as a fix, but 1 isn’t sorted, so it may be one.")
+        let oneMore = ComebackSummary(releases: [rel(new: 4, balance: 0, other: 1), Self.rel("Fix", "2026-12-05", [NoteSection(title: "Fixes", items: [Self.item("Fixed a crash when opening the map on a new save file", "fixed")])])],
+                                      since: Self.at("2026-12-01"), now: Self.now)
+        #expect(oneMore.reasonLine(bug, lead: .fixes)?.hasSuffix(" 1 of the 6 changes isn’t sorted, so it may be another fix.") == true)
+        #expect(oneMore.reasonLine(bug, lead: .fixes)?.contains("The notes for") == false)
+        let sorted = ComebackSummary(releases: [rel(new: 4, balance: 2, other: 0)], since: Self.at("2026-12-01"), now: Self.now)
+        #expect(sorted.reasonLine(bug, lead: .fixes) == bug + " This update lists 6 changes. None is marked as a fix.", "every change sorted: no line about sorting, and none typed fixed says so")
+    }
+
     /// bug-296 (was mf-04): a break for being stuck gives the count of changes when none is typed "balance", never "no balance changes".
     @Test func aStuckBreakWithNoBalanceChangeCountedGivesTheChanges() {
         let reason = "You took a break because you got stuck."
@@ -292,7 +322,7 @@ struct ComebackTests {
         #expect(one.reasonLine("x", lead: .fixes) == "x No patch notes found for this update yet.")
         // One update with notes and one without: the count of changes, no claim about the other. An assumed update is never called a PS5 update.
         let mixed = ComebackSummary(releases: rs + [Self.releases[6]], since: Self.at("2026-12-01"), now: Self.now)
-        #expect(mixed.reasonLine("x", lead: .fixes) == "x These updates list 1 change.")
+        #expect(mixed.reasonLine("x", lead: .fixes) == "x These updates list 1 change. None is marked as a fix.")
         let assumed = ComebackSummary(releases: [rs[0], Self.releases[5]], since: Self.at("2026-12-01"), now: Self.now)
         #expect(assumed.likely == 1 && assumed.reasonLine("x", lead: .fixes) == "x")
     }
@@ -305,7 +335,7 @@ struct ComebackTests {
             NoteItem(text: "Reduced the health of boars and wolves on higher levels.", spoiler: nil)])])
         let s = ComebackSummary(releases: [sorted, plain], since: Self.at("2026-12-01"), now: Self.now)
         #expect(s.balanceCount == 1 && s.unsortedCount == 2)
-        #expect(s.reasonLine("x", lead: .balance) == "x The notes for one update aren’t sorted, so more balance changes may be among its 2 changes.")
+        #expect(s.reasonLine("x", lead: .balance) == "x 2 of the 3 changes aren’t sorted, so more balance changes may be among those.")
     }
 
     /// bug-296: PC-only lines are left out of the counts, and a fix can be filed under a "new" heading (Vampire Survivors 1.15). Neither
@@ -315,7 +345,7 @@ struct ComebackTests {
         let misfiled = Self.item("Fixed Arch Angle not being able to crit by default", "new")
         let both = ComebackSummary(releases: [Self.rel("Update 1.15", "2026-12-09", [NoteSection(title: "New", items: [pcFix, misfiled])])],
                                    since: Self.at("2026-12-01"), now: Self.now)
-        #expect(both.reasonLine("x", lead: .fixes) == "x This update lists 1 change.")
+        #expect(both.reasonLine("x", lead: .fixes) == "x This update lists 1 change. None is marked as a fix.")
         #expect(both.reasonLine("x", lead: .balance) == "x This update lists 1 change.")
         let pcOnly = ComebackSummary(releases: [Self.rel("Update 1.16", "2026-12-09", [NoteSection(title: "New", items: [pcFix])])],
                                      since: Self.at("2026-12-01"), now: Self.now)
@@ -328,7 +358,7 @@ struct ComebackTests {
         let launch = ContentLaunch(id: "a", name: "A", kind: .expansion, date: "2026-12-05")
         let s = ComebackSummary(releases: [Self.rel("Patch 2", "2026-12-09", [NoteSection(title: "Changes", items: [Self.item("Added a new region to explore in the north", "new")])])],
                                 since: Self.at("2026-12-01"), now: Self.now, launches: [launch])
-        #expect(s.reasonLine("x", lead: .fixes) == "x This update lists 1 change.")
+        #expect(s.reasonLine("x", lead: .fixes) == "x This update lists 1 change. None is marked as a fix.")
         #expect(s.reasonLine("x", lead: .balance) == "x This update lists 1 change.")
     }
 }
