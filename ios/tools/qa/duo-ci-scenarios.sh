@@ -220,6 +220,12 @@ PY
       ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2)
       l=$(echo "$ui" | grep -F "#$1  (" | head -1)
       x=""; y=""; read -r x y w hh <<<"$(echo "$l" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+      # "Playing now" dropped (run 53130758730, Open portrait): stacked, it sits right above "Taking a break".
+      if [ -z "$l" ] && [ "$1" = "playchip-Playing now" ]; then
+        l=$(echo "$ui" | grep -F "#playchip-Taking a break  (" | head -1)
+        read -r x y w hh <<<"$(echo "$l" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+        if [ -n "${x:-}" ] && [ "${w%.*}" -ge 200 ]; then y=$(python3 -c "print($y-48)"); hh=40; else l=""; x=""; y=""; fi
+      fi
       # sim-use's outline can drop a real chip (bug-129 lesson): "Taking a break" sits right of "Playing now" on its row.
       if [ -z "$l" ] && [ "$1" = "playchip-Taking a break" ]; then
         l=$(echo "$ui" | grep -F "#playchip-Playing now  (" | head -1)
@@ -247,10 +253,12 @@ PY
     done; echo "addbreak tap $1: NOT FOUND"; FAILED="$FAILED addbreak-tap:$1"; }
   ab_top() { # scroll the sheet back until the summary or the field shows; never swipe once either does (a swipe down at the top
     # dismissed the Closed landscape sheet, run 51999662512). Short swipes from the middle.
-    local i ui h sx; for i in 1 2 3 4; do ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2)
+    local i ui h sx a b; for i in 1 2 3 4; do ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2)
       echo "$ui" | grep -Eq '#playSummary |#addSearchField' && return 0
+      # In Tabletop the sheet is the lower half only: a swipe from 40% down starts above it and scrolls nothing (run 53130758730).
+      a=4; b=6; echo "$ui" | grep -q 'pose=tabletop' && { a=6; b=8; }
       sx=$(ab_sx "$ui")
-      sim-use swipe --from "$((sx+40)),$((h*4/10))" --to "$((sx+40)),$((h*6/10))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done; }
+      sim-use swipe --from "$((sx+40)),$((h*a/10))" --to "$((sx+40)),$((h*b/10))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done; }
   ab_reach() { # step id: with a game picked (Add bar up), scroll until the chip sits whole above the bar, then tap it (Jun: the bar
     # covered the stop dates). PASS only if it got clear of the bar; scrolls both ways.
     local i ui h l x y w hh bt dir=up; for i in 1 2 3 4 5 6 7 8 9 10; do
