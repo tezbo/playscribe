@@ -8,27 +8,25 @@ import Testing
 struct AddBreakSummaryTests {
     let now = ISO8601DateFormatter().date(from: "2026-12-26T12:00:00Z")!
 
-    @Test func aBreakWithAReasonAndAYearOrMoreReadsWhole() {
-        let p = PlayStatus.unset.toggling(.onBreak, now: now).choosing(.stuck).choosing(.yearOrMore, now: now)
-        #expect(p.answeredSummary(now: now) == "Taking a break, after getting stuck, a year or more ago")
-    }
-
-    @Test func aBreakWithNoReasonSkipsIt() {
-        let p = PlayStatus.unset.toggling(.onBreak, now: now).choosing(.threeMonths, now: now)
-        #expect(p.answeredSummary(now: now) == "Taking a break, about 3 months ago")
-    }
-
-    /// Ezra, 1 Jan: "Something else" is left out, as on the game page's status line.
-    @Test func somethingElseIsLeftOut() {
-        let p = PlayStatus.unset.toggling(.onBreak, now: now).choosing(.other).choosing(.threeMonths, now: now)
-        #expect(p.answeredSummary(now: now) == "Taking a break, about 3 months ago")
+    /// Every row the sheet can show (Ezra's finals, 1 Jan).
+    @Test func breaksReadWhenThenWhy() {
+        let whens: [(PlayStatus.StopEstimate, String)] = [(.month, "Taking a break for about a month"), (.threeMonths, "Taking a break for about 3 months"),
+                                                          (.sixMonths, "Taking a break for about 6 months"), (.yearOrMore, "Taking a break for a year or more")]
+        let whys: [(BreakReason, String)] = [(.bug, ", after a bug or crash"), (.waitingForContent, ", waiting for new content"),
+                                                        (.stuck, ", after getting stuck"), (.drifted, ", drifted off"), (.other, "")]
+        let onBreak = PlayStatus.unset.toggling(.onBreak, now: now)
+        for (e, when) in whens {
+            #expect(onBreak.choosing(e, now: now).answeredSummary(now: now) == when, "no reason given")
+            for (r, why) in whys { #expect(onBreak.choosing(r).choosing(e, now: now).answeredSummary(now: now) == when + why) }
+        }
     }
 
     @Test func finishedReadsItsWhen() {
-        let p = PlayStatus.unset.toggling(.finished, now: now).choosing(.month, now: now)
-        #expect(p.answeredSummary(now: now) == "Finished, about a month ago")
-        let long = PlayStatus.unset.toggling(.finished, now: now).choosing(.yearOrMore, now: now)
-        #expect(long.answeredSummary(now: now) == "Finished, a year or more ago")
+        let finished = PlayStatus.unset.toggling(.finished, now: now)
+        for (e, words) in [(PlayStatus.StopEstimate.month, "Finished about a month ago"), (.threeMonths, "Finished about 3 months ago"),
+                           (.sixMonths, "Finished about 6 months ago"), (.yearOrMore, "Finished a year or more ago")] {
+            #expect(finished.choosing(e, now: now).answeredSummary(now: now) == words)
+        }
     }
 
     @Test func nothingFoldsUntilWhenIsAnswered() {

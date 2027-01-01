@@ -191,7 +191,7 @@ addpicked) # bug-121: Type it with a game picked and a second search typed, keyb
   done ;;
 addbreak|addbreak2|addbreak3|addorder|addorder2) # bug-235 (Jun's Aiko item 4; Iris): Add with "Taking a break" chosen. All six poses at AX5, Closed and Book at std. After each step the
   # outline gives the search field, the folded summary and the Add bar frames. Pass bar: the field is on the first screen with the
-  # questions open and after they fold; the folded row "Taking a break, after getting stuck, a year or more ago" shows whole; the Add bar's
+  # questions open and after they fold; the folded row "Taking a break for a year or more, after getting stuck" shows whole; the Add bar's
   # top is 8 pt or more below the summary's bottom. Iris's sign: Closed std and AX5 before and after the fold, one Book std.
   ab_check() { # step
     local ui fld sum bar h; ui=$(sim-use ui --device "$UDID" 2>/dev/null); h=$(appsize "$ui" | cut -d' ' -f2)
@@ -279,6 +279,10 @@ PY
     # Tabletop's panel is too short for the row and a whole game: picking one scrolled the row off, so come back up to it.
     [ "$3" = 90 ] && ab_top
     snap addbreak "$1-3-folded-picked"; ab_check "$1-3-folded-picked"
+    # Iris, 1 Jan: in Closed landscape Change starts under the Add bar; the page must scroll far enough to clear it.
+    if [ "$1" = closedland-ax5 ] && [ "${AB_NOFOLD:-}" != 1 ]; then
+      sim-use swipe --from 300,260 --to 300,170 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap addbreak "$1-3c-change-clear"
+      sim-use ui --device "$UDID" 2>/dev/null | grep -E '#playSummaryChange|#addPicked' | cut -c1-130 | sed "s/^/addbreak $1-3c: /"; fi
     # Unfolded (addorder): every stop date reachable above the Add bar with a game picked; the last one is the hardest.
     if [ "${AB_NOFOLD:-}" = 1 ] && [ "$3" != 90 ]; then ab_reach "$1-3b-reach-last" "playchip-A year or more"; fi
     # Typing: the field leads with the keyboard up (bug-163 puts the questions aside while typing). Tabletop has no field.
@@ -318,11 +322,13 @@ PY
   else   # addbreak3: Tabletop, apart because addbreak2 alone takes 45 min
     ab_run tabletop-ax5 $AX5 90 portrait
     # Iris, 28 Dec: in Tabletop at AX3 to AX5, one answer ("Playing now") folds, and the first game shows without a flick.
-    for v in ax3:UICTContentSizeCategoryAccessibilityXL "ax5:$AX5"; do n=${v%%:*}
-      launch -qaRoute add/type -UIPreferredContentSizeCategoryName "${v#*:}"; sleep 5; fold 90 portrait; sleep 6; snap addbreak "tabletop-$n-playing-0-start"
+    # Iris, 1 Jan: the same rule in every pose from AX1.
+    for v in "tabletop-ax3 90 portrait UICTContentSizeCategoryAccessibilityXL" "tabletop-ax5 90 portrait $AX5" "closed-ax1 0 portrait UICTContentSizeCategoryAccessibilityM" \
+             "book-ax1 120 landscape-left UICTContentSizeCategoryAccessibilityM" "openport-ax1 180 portrait UICTContentSizeCategoryAccessibilityM"; do read -r n ang ori sz <<<"$v"
+      launch -qaRoute add/type -UIPreferredContentSizeCategoryName "$sz"; sleep 5; [ "$ang" = 0 ] || { fold "$ang" "$ori"; sleep 6; }; snap addbreak "$n-playing-0-start"
       # The chip is whole on the panel at AX5, its bottom 53 pt from the screen's; a swipe for the usual 60 went past it (run 53107145985).
-      AB_CLEAR=50 ab_tap "playchip-Playing now"; sleep 2; ab_top; snap addbreak "tabletop-$n-playing-1-folded"
-      sim-use ui --device "$UDID" 2>/dev/null | grep -E '#playSummary|#addRow|#addPicked' | head -4 | cut -c1-140 | sed "s/^/addbreak tabletop-$n-playing: /"; done
+      AB_CLEAR=50 ab_tap "playchip-Playing now"; sleep 2; ab_top; snap addbreak "$n-playing-1-folded"
+      sim-use ui --device "$UDID" 2>/dev/null | grep -E '#playSummary|#addRow|#addPicked' | head -4 | cut -c1-140 | sed "s/^/addbreak $n-playing: /"; [ "$ang" = 0 ] || fold 0 portrait; done
   fi ;;
 
 tabax) # bug-tabletop-ax5-add-panel-no-results (Iris spec): Tabletop Add panel, L and AX5, one game picked (route add/picked/co: keyboard up). Pass bar (written first): (1) keyboard up at AX5: pinned Back and Close, then the first result's top shows (an addRow frame whose top is inside the sheet, above the sheet bottom) and its title is readable; (2) a swipe up dismisses the keyboard, then at least one addRow frame lies WHOLE between the pinned row and the Add bar; (3) after tapping letter C the results header leads; (4) swiping down shows the menu, Search and the strip whole. Frames of addRow, addPicked, back, close, letters printed per step.
