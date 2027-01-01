@@ -52,8 +52,18 @@ const NOT_YET = /^(?:fixed|resolved|corrected)\s+(?:tomorrow|soon|in\s+(?:the|ou
  */
 export const saysFixed = (text: string) => {
   const t = text.replace(/^[^\p{L}\p{N}]+/u, '').replace(/^fix\s*:\s*/i, '')
-  return /^(?:fixed|resolved|corrected)\b/i.test(t) && PLAIN_FIX.test(t) && !NOT_YET.test(t)
+  return (/^(?:fixed|resolved|corrected)\b/i.test(t) && PLAIN_FIX.test(t) && !NOT_YET.test(t)) || (BEEN_FIXED.test(t) && !UNSURE.test(t.replace(FAULT_TOLD, '$1')) && !LATER.test(t))
 }
+
+/** The same, said further in: "The stuck spot at the Cotton Fields has been fixed". */
+const BEEN_FIXED = /\b(?:(?:has|have)\s+(?:now\s+|already\s+)?been|(?:is|are)\s+now)\s+(?:fixed|resolved|corrected)\b/i
+/** "… has been fixed where players could …": what follows "where" tells the old fault, so its "if" and "will" are no doubt about the fix. */
+const FAULT_TOLD = /(\bbeen\s+(?:fixed|resolved|corrected))(?:\s+in\s+[^.,;:]{1,40}?)?\s+(?:to\s+)?where\b.*$/i
+/** Anywhere in the line, these still say it isn't over. */
+const LATER = /\b(?:soon|yet|upcoming|however|next\s+(?:update|patch|hotfix|release|build)|future\s+(?:update|patch|hotfix|release|build)|we|we['’]\w+)\b/i
+/** Any doubt, condition, promise, part or single platform in the line keeps it open: "once it has been fixed", "has been fixed on PC, console soon", "most have been fixed". */
+const UNSURE =
+  /\b(?:not|never|yet|once|until|when|if|unless|after|may|might|should|could have|hope\w*|believe|think|will|soon|next|upcoming|future|later|still|remain(?:s|ing)?|however|but|except|although|though|some|most|many|several|part(?:s|ly|ially)?|temporar\w+|mostly|almost|nearly|continuing|investigat\w+|working|monitor\w*|pc|steam|epic|xbox|switch|console)\b|n['’]t\b/i
 
 const GOODBYE =
   /^(?:(?:once again|as always|and as always),?\s+(?:many\s+)?thank|(?:many\s+)?thank(?:s|\s+you)\b|see (?:you|ya)\b|(?:we )?(?:will )?speak (?:to you )?soon|cheers\s*[!.,]?$|(?:best|kind|warm)?\s*regards\b|sincerely\b|much love\b|all the best\b|take care\b|until next time\b|good ?night\b|good (?:hunting|luck)\b|happy (?:hunting|gaming|playing|driving|helldiving|trails)\b|enjoy\s*(?:!|the (?:update|new|game)\b)|(?:we )?hope you(?:'|’)?(?:ve| will| continue| all)?\b.*\benjoy|have an? (?:great|nice|good|wonderful|lovely|fun)\b|stay \w+(?: \w+)?[,!]$|that(?:'|’)?s (?:all\b.{0,12}\b(?:for (?:now|today)|folks|from us)|it!))/i
