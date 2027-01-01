@@ -33,11 +33,48 @@ const keyWords = (title: string, gameName: string): Set<string> => {
   return new Set(words(title).filter((w) => w.length >= 8 && !STOP.has(w) && !GENERIC.has(w) && !g.has(w)))
 }
 
+// bug-314 (Jun, 0.8.1: Steelslayer and Astro Bot on PS Plus each showed twice): outlets word one announcement so differently that no long
+// word is shared. So two headlines about one game, close together, of the same kind of event are the same news. Press headlines only: an
+// official post takes a press one's place, and two official posts are never merged by this. A guide, review or opinion is no event.
+const NOT_EVENT = /^(?:how to|where to|all |every |what |when |why |review|feature|guide|game of the year|explore|i |the key)|\b(?:review|walkthrough|guide|locations?|sleuths?|theor\w+|fans (?:swear|think|want|say)|players (?:are|say|think|stunned)|hopes?|rumou?rs?|leaks?|leaked|says?|won.t get|no plans)\b/i
+const TOLD = /\b(?:announc\w*|reveal\w*|confirm\w*|coming|arrives?|arriving|releas\w+|returns?|out (?:now|today|march|next)|next year|in (?:the )?works|focus|getting|gets?|joins?|adds?|unveil\w*|first|trailer)\b/i
+const EVENTS: { days: number; is: (t: string) => boolean }[] = [
+  { days: 1, is: (t) => /\b(?:dlc|expansion)\b/i.test(t) && TOLD.test(t) },
+  { days: 1, is: (t) => /\b(?:ps plus|playstation plus)\b/i.test(t) },
+  { days: 1, is: (t) => /\bgame pass\b/i.test(t) },
+  { days: 1, is: (t) => /\bsequel\b/i.test(t) && TOLD.test(t) },
+  { days: 1, is: (t) => /\b(?:trailer|screenshots?|first look)\b/i.test(t) },
+  { days: 1, is: (t) => /\b(?:film|movie|anime|animated|netflix|series)\b/i.test(t) && TOLD.test(t) },
+  { days: 1, is: (t) => /\b(?:sues?|sued|suing|lawsuit)\b/i.test(t) },
+  { days: 0, is: (t) => /\b(?:update|patch)\b/i.test(t) && /\b(?:adds?|gets|biggest|huge|major|out now|is out|officially|here|brings?)\b/i.test(t) },
+]
+/** Words two different announcements about one game can share on one day, so sharing one proves nothing. */
+const COMMON = new Set('season seasons character characters hero skin skins event events content mode modes story time times best biggest huge major big free final finally officially official launch launches release releases released releasing date feature features featuring details reveal revealed reveals shares show shows look looks gets getting game games player players fans studio studios devs developer developers director lead boss awards award year years week month today january february march april june july august september october november december next coming available bundle battle pass level levels weapon weapons map maps class classes boss bosses quest quests world with have that this they their about into over after before just like make makes more most than what when where which while only some even back open play playing console edition version title series playstation xbox steam crossover collab collaboration says plus adds joins gameplay trailer teaser screenshots million sales copies'.split(' '))
+const BROUGHT = /\b(?:bring\w*|launch\w*|joined|\d+(?:st|nd|rd|th)|january|february|april|june|july|august|september|october|november|december)\b/i
+const shared = (a: string, b: string, gameWords: Set<string>) => {
+  const pick = (t: string) => new Set(words(t.replace(/['\u2019]s\b/g, '')).filter((w) => w.length >= 4 && !STOP.has(w) && !GENERIC.has(w) && !COMMON.has(w) && !gameWords.has(w)))
+  const y = pick(b)
+  return [...pick(a)].filter((w) => y.has(w)).length
+}
+const isGuide = (t: string) => /^(?:how to|where to|all |every )|\b(?:guide|walkthrough|locations?|review)\b/i.test(t)
+const sameEvent = (a: string, b: string, apart: number, gameWords: Set<string>) => {
+  if (apart > 1.75 * 86400_000 || isGuide(a) || isGuide(b)) return false
+  const n = shared(a, b, gameWords)
+  if (n >= 3) return true
+  if (NOT_EVENT.test(a) || NOT_EVENT.test(b)) return false
+  if (EVENTS.some((e) => apart < (e.days + 0.75) * 86400_000 && e.is(a) && e.is(b))) return true
+  // A newcomer both name ("Tifa", "Doja Cat"), each headline telling its arrival, within a day.
+  const told = (t: string) => TOLD.test(t) || BROUGHT.test(t)
+  return n >= 1 && apart < 86400_000 && told(a) && told(b)
+}
+
 /**
  * One announcement shows once: stories within five days that share a distinctive word ("Steelslayer"), or most of their words, are the
- * same news. The first kept is the newest, official before reported on the same day; the rest drop. Items without a date are never merged.
+ * same news, and so are two press headlines of one kind of event (above). The first kept is the newest, official before reported on the same day; the rest drop. Items without a date are never merged.
  */
 export const oneStoryEach = <T extends { title: string; date?: string; verification?: string }>(items: T[], gameName: string): T[] => {
+  const name = words(gameName).join(' ')
+  const full = (t: string) => ` ${words(t.replace(/['\u2019]s\b/g, '')).join(' ')} `.includes(` ${name} `)
   const kept: { item: T; keys: Set<string>; all: Set<string>; at: number }[] = []
   for (const item of items) {
     if (!item.date) { kept.push({ item, keys: new Set(), all: new Set(), at: NaN }); continue }
@@ -48,12 +85,15 @@ export const oneStoryEach = <T extends { title: string; date?: string; verificat
     const dup = kept.find((k) => {
       if (Number.isNaN(k.at) || Math.abs(k.at - at) > 5 * 86400_000) return false
       if ([...keys].some((w) => k.keys.has(w))) return true
+      if ((item.verification === 'reported' || k.item.verification === 'reported') && sameEvent(item.title, k.item.title, Math.abs(k.at - at), gw)) return true
       const inter = [...all].filter((w) => k.all.has(w)).length
       return inter >= 5 && inter / Math.min(all.size, k.all.size) >= 0.8
     })
     if (!dup) { kept.push({ item, keys, all, at }); continue }
     // An official post replaces a reported one for the same announcement, in the same place.
     if (item.verification === 'official' && dup.item.verification !== 'official') dup.item = item
+    // Of two press headlines, the one that gives the game's name in full leads ("Hollow Knight: Silksong's 2nd Free Expansion, Steelslayer…").
+    else if (item.verification === dup.item.verification && item.verification === 'reported' && full(item.title) && !full(dup.item.title)) dup.item = item
   }
   return kept.map((k) => k.item)
 }
