@@ -125,7 +125,9 @@ struct ComebackTests {
         #expect(one.countLine(lead: .fixes) == "Hotfix lists 7 changes.")
         let two = ComebackSummary(releases: [unsorted, Self.releases[1]], since: Self.at("2026-12-01"), now: Self.now)
         #expect(two.reasonLine(reason, lead: .fixes)?.contains("no fixes") == false, "a pair with unsorted notes claims nothing about fixes")
-        #expect(two.reasonLine(reason, lead: .fixes)?.contains("These updates list 8 changes. The notes aren’t sorted") == true)
+        // bug-319 (Ezra): only some are unsorted (the other update's one change is typed new), so the line says how many.
+        #expect(two.changeCount == 8 && two.unsortedCount == 7)
+        #expect(two.reasonLine(reason, lead: .fixes) == reason + " These updates list 8 changes. None is marked as a fix, but 7 aren’t sorted, so a fix may be among those.")
         // Mixed: sorted fixes count, and the unsorted update says more may be among its changes.
         let sortedFix = Self.rel("Fix", "2026-12-05", [NoteSection(title: "Fixes", items: [Self.item("Fixed a crash when opening the map on a new save file", "fixed")])])
         let mixed = ComebackSummary(releases: [unsorted, sortedFix], since: Self.at("2026-12-01"), now: Self.now)
