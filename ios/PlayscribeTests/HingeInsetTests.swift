@@ -43,7 +43,7 @@ struct HingeInsetTests {
     @Test("Open's right-page panel starts where Book's does, measured from the window's centre")
     func openPanelStartsWhereBooksDoes() throws {
         let band = try #require(ctx("book").division)
-        #expect(951 / 2 + 24 == band.maxX + DuoContext.hingeGap)
+        #expect(951.0 / 2 + 24 == band.maxX + DuoContext.hingeGap)
     }
 
     @Test("Iris's stop rule: the wider pages fit the same number of Library tiles in a row")

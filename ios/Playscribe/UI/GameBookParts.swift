@@ -909,11 +909,11 @@ struct ContentsView: View {
                 LazyVStack(alignment: .leading, spacing: 14, pinnedViews: duo.pose == .book ? .sectionHeaders : []) {
                     // Book: the left page opens with the game's art, as the one-column page does.
                     // It ends on the same line as the text under it (Iris, hinge-gap spec 3).
-                    if duo.pose == .book {
-                        PageArtBand(gameID: gameID)
-                            .padding(.leading, duo.hingeInset(0, facingHinge: pageOnLeft))
-                            .padding(.trailing, duo.hingeInset(0, facingHinge: !pageOnLeft))
+                    Group {
+                        if duo.pose == .book { PageArtBand(gameID: gameID) }
                     }
+                    .padding(.leading, duo.hingeInset(0, facingHinge: pageOnLeft))
+                    .padding(.trailing, duo.hingeInset(0, facingHinge: !pageOnLeft))
                     if duo.pose == .tabletop, model.section(gameID) == .updates {
                         TabletopUpdateState(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing)
                     }
