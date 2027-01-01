@@ -54,6 +54,27 @@ struct ComebackRoutingTests {
         #expect(m.comebackContent(id) == nil, "the row goes once the status changes")
     }
 
+    /// s-082 (Nadia): a break whose only news is a content launch opens itself from the tile, once, and again for the next launch.
+    @Test func aLaunchOnlyBreakOpensItselfOncePerLaunch() throws {
+        let m = model()
+        let id = try onBreak(m)
+        m.setPlayStatus(id, .onBreak(reason: .waitingForContent, since: .now.addingTimeInterval(-3600)))
+        #expect(m.comebackContent(id)?.summary.updates.isEmpty != false, "SETUP: nothing counted since an hour ago")
+        #expect(!m.comebackDue(id), "no update and no launch: no page")
+        func day(_ back: Double) -> String { String(ISO8601DateFormatter().string(from: .now.addingTimeInterval(-back)).prefix(10)) }
+        m.gameLaunches[id] = [ContentLaunch(id: "\(id)-a", name: "Sea of Sorrow", kind: .freeUpdate, date: day(0))]
+        let c = try #require(m.comebackContent(id))
+        try #require(c.summary.updates.isEmpty && c.summary.launches.count == 1)
+        #expect(m.comebackDue(id), "a launch alone is something to open the page for")
+        m.openGame(id, chapter: .updates)
+        m.openComebackIfDue(id)
+        #expect(m.nav.comebackOpen == true && m.comebackPage != nil)
+        m.closeComeback()
+        #expect(!m.comebackDue(id), "shown once: only the game page row reopens it")
+        m.gameLaunches[id]?.insert(ContentLaunch(id: "\(id)-b", name: "Second", kind: .dlc, date: day(0)), at: 0)
+        #expect(m.comebackDue(id), "the next launch opens it again")
+    }
+
     /// bug-174 (Jun, Leah): "Still playing?" showed on none of six games on a fresh install. The rule is pure and tested in PlayscribeTests;
     /// this runs it through the model, with real demo games: a game set to Playing whose three newest live PS5 updates are unopened and
     /// at least 21 days old is due, and each condition (opened one, asked once, not Playing, too recent) takes it away again.

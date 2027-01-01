@@ -915,8 +915,16 @@ final class AppModel {
     /// The comeback page opens itself from the alert, tile or New update card once per new update: after it has shown (or "Still on a
     /// break"), only the game page's "Since your break" row reopens it until the next update.
     func comebackDue(_ gameID: String) -> Bool {
-        guard let c = comebackContent(gameID), let newest = c.summary.updates.first?.id else { return false }
+        guard let c = comebackContent(gameID), let newest = comebackKey(c) else { return false }
         return data.comebackSeen?[gameID] != newest
+    }
+
+    /// What the page has shown once it opens: its newest counted update, or, for a break whose only news is a content launch (s-082, R-7a),
+    /// its launches. A later update or launch is a new key, so the page opens itself again.
+    private func comebackKey(_ c: ComebackContent) -> String? {
+        if let newest = c.summary.updates.first?.id { return newest }
+        // Every launch id, so two launches on one day still tell a new one from the one shown.
+        return c.summary.launches.isEmpty ? nil : c.summary.launches.map(\.id).sorted().joined(separator: ",")
     }
 
     /// Opens the comeback page over the open game and records the newest update it covers.
@@ -925,7 +933,7 @@ final class AppModel {
         nav.detailReleaseID = nil
         comebackPage = c
         nav.comebackOpen = true
-        if let newest = c.summary.updates.first?.id { data.comebackSeen = (data.comebackSeen ?? [:]).merging([gameID: newest]) { $1 } }
+        if let newest = comebackKey(c) { data.comebackSeen = (data.comebackSeen ?? [:]).merging([gameID: newest]) { $1 } }
     }
 
     /// After an alert, tile or New update card opened a game: the comeback page instead, when one is due.
