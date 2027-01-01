@@ -116,8 +116,8 @@ struct UpdateRowLabel: View {
             // A PS4 patch that plays on PS5 says so in its PS5 line; the chip would only repeat it.
             if (release.ps4Label != nil && !release.isPS4PlayingOnPS5) || (release.simulated == true && release.ps5State == .onPS5) {
                 FlowLayout(spacing: 6) {
-                    if let l = release.ps4Label, !release.isPS4PlayingOnPS5 { Tag(text: l, tint: PlayscribeRole.textSecondary) }
-                    if release.simulated == true, release.ps5State == .onPS5 { Tag(text: "Simulated", tint: .simulated) }
+                    if let l = release.ps4Label, !release.isPS4PlayingOnPS5 { Tag(text: l, role: PlayscribeRole.textSecondarySpec) }
+                    if release.simulated == true, release.ps5State == .onPS5 { Tag(text: "Simulated", role: PlayscribeRole.tagSimulatedSpec) }
                 }
                 .padding(.top, 2)
             }
