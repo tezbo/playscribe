@@ -1621,9 +1621,8 @@ struct TileCaption: View {
             VStack(alignment: .leading, spacing: 1) {
                 statusMark(p)
                 ForEach(Array(lines.enumerated()), id: \.offset) {
-                    Text($0.element.phrases.joined(separator: " ").replacingOccurrences(of: "\u{00A0}", with: " "))
+                    Self.phrasesWrapped($0.element.phrases)
                         .foregroundStyle($0.element.action ? PlayscribeRole.action : PlayscribeRole.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .dynamicTypeSize(.xxxLarge)
@@ -1651,6 +1650,16 @@ struct TileCaption: View {
             .frame(height: 0, alignment: .top).clipped().hidden().accessibilityHidden(true)
             Text(phrases.joined(separator: " ")).fixedSize(horizontal: false, vertical: true)
                 .frame(minWidth: 0, idealWidth: 0, maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    /// The last resort in a tile too narrow for a phrase at xxxLarge: each phrase starts its own line and wraps between its own words, so
+    /// two phrases never mix on a line ("Was / expected / Q4 2026", not "Was / expected Q4 / 2026").
+    private static func phrasesWrapped(_ phrases: [String]) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(Array(phrases.enumerated()), id: \.offset) {
+                Text($0.element.replacingOccurrences(of: "\u{00A0}", with: " ")).fixedSize(horizontal: false, vertical: true)
+            }
         }
     }
 
