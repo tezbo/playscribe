@@ -84,3 +84,18 @@ test('bug-331: no warning is a change or quoted as one, hedged or not', () => {
   }
   for (const t of ['Fixed unintentional spoiler in mask inventory item description', 'Added new customization options: Bullbars, Lightbars, Rims, Spoilers, and Stickers', 'The Rock in the backyard can now be broken (No Spoilers)', "The epilogue now handles Renata's career correctly. The section below contains spoilers."]) assert.equal(isWarningLine(t), false, t)
 })
+
+test('bug-333: a list the page folded away "to prevent spoilers" is hidden, and the changes after it show (Crimson Desert)', () => {
+  const fold = '(To prevent spoilers, details are listed in the dropdown menu below.)'
+  assert.deepEqual(hidden([sec('Changes', `Added more bosses. ${fold}`, '[expand type=details]', 'Corrupted Caliburn', 'Goyen: Spire of the Sun', 'Summoned pets will now rest together with the character when resting in a bed.', 'Added the Sigil of Pywel.')]), ['Corrupted Caliburn', 'Goyen: Spire of the Sun'])
+  assert.deepEqual(hidden([sec('Others', `Applied bug fixes regarding specific bosses. ${fold}`, '[expand type=details]', 'Fixed an issue where Titan would stop moving.', 'Fixed an issue where the player would respawn at unnatural locations.', 'Fixed an issue with the Kuku Gardening Pack.')]), ['Fixed an issue where Titan would stop moving.'])
+  assert.deepEqual(hidden([sec('Content', 'Added 5 new mounts.', '(To prevent spoilers, mounts are listed in the dropdown menu below.)'), sec('Mounts', 'Legendary Animals: White Bear, Silver Fang', 'Added the "Refinement Token" item.'), sec('Controls', 'Kliff runs faster.')]), ['Legendary Animals: White Bear, Silver Fang'])
+  assert.ok(isWarningLine('(To prevent spoilers, mounts are listed in the dropdown menu below.)'))
+})
+
+test('bug-333: a warning title with "some spoilers included" hides its notes, and jokes hide nothing', () => {
+  assert.equal(spoilerReach('WARNING: SOME SPOILERS INCLUDED IN THE PATCH NOTES', true), 'post')
+  assert.equal(spoilerReach('Here they are. Contained in here are some spoilers for various story points'), 'post')
+  for (const t of ['Can there be a more romantic car? (Spoilers: Yes, but it sure is pretty)', 'An improvement patch is coming (spoiler: optimization and major fixes are included)', 'Small spoiler: You can also complete challenges by playing War Tales.']) assert.equal(spoilerReach(t), null, t)
+  assert.equal(spoilerReach('(SPOILER) The white page no longer appears from a marker switch.'), 'line')
+})
