@@ -100,6 +100,15 @@ export const registryCoverProblems = (index: { games: { id: string; name?: strin
 export const launchProblems = (files: { game?: { id: string; name: string }; contentLaunches?: { name: string }[] }[], known: GameNames): string[] =>
   files.flatMap((f) => (f.contentLaunches ?? []).filter((l) => f.game && launchOfOtherGame(f.game.name, l.name, known)).map((l) => `${f.game!.id}: content launch "${l.name}" names another game`))
 
+/** bug-308: a "likely on PS5" row on a game dated only to a month, quarter or year, when no source has a live PS5 update for it. */
+export const looseDateProblems = (files: { game?: { id: string; ps5Release?: string | null; ps5ReleasePrecision?: string }; releases?: { id: string; platforms?: { platform: string; status?: string; verification?: string }[] }[] }[]): string[] =>
+  files.flatMap((f) => {
+    if (!f.game?.ps5Release || (f.game.ps5ReleasePrecision ?? 'day') === 'day') return []
+    const ps5 = (f.releases ?? []).flatMap((r) => (r.platforms ?? []).filter((p) => p.platform === 'ps5').map((p) => ({ id: r.id, ...p })))
+    if (ps5.some((p) => p.verification !== 'assumed' && p.status === 'live')) return []
+    return ps5.filter((p) => p.verification === 'assumed').map((p) => `${p.id}: assumed on PS5, but the game is dated only to a ${f.game!.ps5ReleasePrecision}`)
+  })
+
 /** bug-302: a published known issue that says it is fixed ("Fixed the issue where …") or is the post's goodbye ("See you soon!"). */
 export const issueProblems = (files: { game?: { id: string }; issues?: { text: string }[] }[]): string[] =>
   files.flatMap((f) => (f.issues ?? []).flatMap((i) => (saysFixed(i.text) ? [`${f.game?.id}: known issue "${i.text.slice(0, 80)}" says it is fixed`] : isSignOff(i.text) ? [`${f.game?.id}: known issue "${i.text.slice(0, 80)}" is a sign-off`] : [])))
@@ -113,7 +122,7 @@ export const feedProblems = (root: string, opts: { plusGames?: boolean } = {}): 
     .filter((f) => f.endsWith('.json'))
     .flatMap((f) => {
       const file = JSON.parse(readFileSync(join(dir, f), 'utf8'))
-      return [...(file.releases ?? []).flatMap(releaseProblems), ...launchProblems([file], known), ...issueProblems([file])]
+      return [...(file.releases ?? []).flatMap(releaseProblems), ...launchProblems([file], known), ...issueProblems([file]), ...looseDateProblems([file])]
     })
   return [...games, ...timeProblems(join(root, 'v1')), ...feedContractProblems(root), ...plusCoverProblems(root), ...(opts.plusGames === false ? [] : plusGameProblems(root)), ...coverageProblems(index as Parameters<typeof coverageProblems>[0])]
 }

@@ -753,6 +753,8 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
   const noPs5Date = ps5DatelessFromIndex()
   const undated = noPs5Date ? store.dropAssumedPs5Undated(deps.db, [...noPs5Date]) : 0
   if (undated) deps.log?.(`ingest: dropped ${undated} Steam-assumed PS5 rows of games the index gives no PS5 or PS4 date (bug-107)`)
+  const loose = store.dropAssumedPs5LooseDate(deps.db)
+  if (loose) deps.log?.(`ingest: dropped ${loose} Steam-assumed PS5 rows of games dated only to a month, quarter or year (bug-308)`)
   const dropped = store.dropPreLaunchPs5(deps.db)
   lap('dropPreLaunch')
   if (dropped) deps.log?.(`ingest: dropped ${dropped} Steam-assumed PS5 rows dated before the game's PS5 launch`)

@@ -655,6 +655,23 @@ export const dropAssumedPs5Undated = (db: DB, igdbIds: number[]) =>
   )
 
 /**
+ * bug-308: a game dated only to a month, quarter or year, with no live PS5 row on a source's word, is not known to be out on PS5. A PS5 row
+ * assumed from its PC posts (Beyond Contact, "2022", four of them) has nothing behind it and goes. Safe to run every ingest.
+ */
+export const dropAssumedPs5LooseDate = (db: DB) =>
+  Number(
+    db
+      .prepare(
+        `DELETE FROM platform_releases WHERE platform = 'ps5' AND verification = 'assumed' AND EXISTS (
+           SELECT 1 FROM releases r JOIN games g ON g.id = r.game_id
+           WHERE r.id = platform_releases.release_id AND g.ps5_release IS NOT NULL AND COALESCE(g.ps5_release_precision, 'day') <> 'day'
+             AND NOT EXISTS (SELECT 1 FROM releases r2 JOIN platform_releases p2 ON p2.release_id = r2.id
+                             WHERE r2.game_id = g.id AND p2.platform = 'ps5' AND p2.verification <> 'assumed' AND p2.status = 'live'))`,
+      )
+      .run().changes,
+  )
+
+/**
  * Data trust audit (r050): a PS5 row that a press source reported for a post dated before the game's PS5 release (or
  * before the PS5 existed, when the game has no PS5 date) is a PS4-era patch when the game had a PS4 release by then
  * (`ps4Since`: IGDB id to the PS4 release day, from the bundled index's `b`). It plays on PS5 through backward
