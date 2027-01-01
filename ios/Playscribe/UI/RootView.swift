@@ -486,6 +486,7 @@ struct LibraryRoot: View {
         )) {
             LibraryView()
                 .environment(\.shelfNamespace, shelf)
+                .background { StackGround().allowsHitTesting(false).accessibilityHidden(true) }
                 .auditActive(model.nav.gameID == nil)
                 .tabletopChrome(duo)
                 .navigationDestination(for: String.self) { id in
