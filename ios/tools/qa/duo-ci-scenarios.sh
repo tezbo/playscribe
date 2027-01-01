@@ -2281,6 +2281,16 @@ breaklines) # Quinn, bug-295 and bug-296: the lines under the name on a break pa
   launch -qaRoute add-via-search/1905 -UIPreferredContentSizeCategoryName $L; sleep 25; snap breaklines fortnite-added
   sim-use tap --label "Companion" --device "$UDID" >/dev/null 2>&1; sleep 4; snap breaklines fortnite-companion; echo "breaklines fortnite-companion: $(sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'time to beat|at a glance|Modes' | cut -c1-160 | tr '\n' ';')" # bug-300: no Time to beat row, no gap
   one fortnite-bug igdb-1905/bug $L 1; one fortnite-stuck igdb-1905/stuck $L 0; one fortnite-bug-ax5 igdb-1905/bug $AX5 1 ;;
+year81) # Quinn, #1209 (bug-305): December 2026 dates keep their day in January 2027. Outer cover; Library in Closed (update card, then tiles) at the usual and largest size; Library in Book and Open; an older game's tile. Every date the outline holds is printed.
+  L=UICTContentSizeCategoryL
+  dt() { sim-use ui --device "$UDID" 2>/dev/null | grep -E '(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)' | cut -c1-200 | head -14 | sed "s/^/year81 $1: /"; }
+  launch -qaRoute cover -UIPreferredContentSizeCategoryName $L; sleep 6; snap year81 cover-std; dt cover-std
+  launch -qaRoute cover -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap year81 cover-ax5; dt cover-ax5
+  for z in std:$L ax5:$AX5; do n=${z%%:*}
+    launch -qaRoute many-updates -UIPreferredContentSizeCategoryName ${z#*:}; sleep 6; snap year81 "closed-$n-0"; dt "closed-$n-0"
+    for q in 1 2 3; do sim-use swipe --from 233,560 --to 233,280 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap year81 "closed-$n-$q"; dt "closed-$n-$q"; done; done
+  launch -qaRoute library/playing -UIPreferredContentSizeCategoryName $L; fold 120 landscape-left || { echo "year81 book: FOLD FAILED"; continue; }; sleep 10; snap year81 book-std; dt book-std
+  launch -qaRoute library/playing -UIPreferredContentSizeCategoryName $L; fold 180 landscape-left || { echo "year81 open: FOLD FAILED"; continue; }; sleep 12; snap year81 open-std; dt open-std ;;
 fit82b) # Quinn, #1204: what fit82 did not reach at the largest text: the break page's "What these updates bring" list to its end, Update 1.1's open "General" group (far down), and the break page in Book.
   launch -qaRoute comeback/dawnwalker/bug -UIPreferredContentSizeCategoryName $AX5; sleep 10
   for q in $(seq 1 16); do sim-use swipe --from 200,620 --to 200,180 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; [ "$q" -ge 4 ] && snap fit82b "brings-$q"; done
