@@ -2293,6 +2293,35 @@ year81) # Quinn, #1209 (bug-305): December 2026 dates keep their day in January 
     for q in 1 2 3; do sim-use swipe --from 233,560 --to 233,280 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap year81 "closed-$n-$q"; dt "closed-$n-$q"; done; done
   launch -qaRoute library/playing -UIPreferredContentSizeCategoryName $L; fold 120 landscape-left || { echo "year81 book: FOLD FAILED"; continue; }; sleep 10; snap year81 book-std; dt book-std
   launch -qaRoute library/playing -UIPreferredContentSizeCategoryName $L; fold 180 landscape-left || { echo "year81 open: FOLD FAILED"; continue; }; sleep 12; snap year81 open-std; dt open-std ;;
+uptap) # Quinn, bug-321 (Nadia, Theo): Upcoming tiles are listed far taller than they are drawn. Real taps on a tile that sits under a tall listed frame: which game opens? Closed, usual size, 0.8.1. Points: middle of the cover, its left edge, the start of its name, the gap above it, and the middle of the frame listed for the tile above.
+  launch -qaRoute library/upcoming -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 25
+  for k in 1 2 3 4 5 6 7 8; do sim-use swipe --from 233,560 --to 233,330 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 3; sim-use ui --device "$UDID" > /tmp/ut.txt 2>/dev/null
+    pick=$(python3 - <<'PY'
+import re
+t=[]
+for l in open('/tmp/ut.txt'):
+    m=re.search(r'Button\s+"([^"]*, Out [^"]*)".*?\((-?[\d.]+),(-?[\d.]+) ([\d.]+)x([\d.]+)\)',l)
+    if m: t.append((m[1],*[float(v) for v in m.groups()[1:]]))
+best=None
+for a in t:
+    for b in t:
+        if a[1]==b[1] and 190<b[2]-a[2]<300 and a[4]>=400 and a[2]>40 and b[2]+185<630 and b[2]<a[2]+a[4]-150:
+            best=best or (a,b)
+if best:
+    a,b=best; print('|'.join([a[0],b[0]]+[str(int(v)) for v in (a[1],a[2],a[4],b[2])]))
+PY
+)
+    [ -n "$pick" ] && break; done
+  echo "uptap pick (above|below|x|y above|listed height above|y below): ${pick:-NONE}"; snap uptap 0-list; [ -n "$pick" ] || continue
+  IFS='|' read -r an bn tx ay ah by <<<"$pick"
+  ut() { sim-use tap -x "$2" -y "$3" --device "$UDID" >/dev/null 2>&1; sleep 5; snap uptap "$1"; sim-use ui --device "$UDID" > /tmp/ut2.txt 2>/dev/null
+    echo "uptap $1 at $2,$3: $(grep -E 'Heading|#gameBack' /tmp/ut2.txt | cut -c1-110 | head -4 | tr '\n' ';')"
+    if grep -q '#gameBack' /tmp/ut2.txt; then local fr; fr=$(grep '#gameBack' /tmp/ut2.txt | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | head -1 | tr '()x,' '    ' | awk '{printf "%d %d",$1+$3/2,$2+$4/2}'); sim-use tap -x "${fr% *}" -y "${fr#* }" --device "$UDID" >/dev/null 2>&1; sleep 4; fi
+    echo "uptap after $1, tile below is listed: $(sim-use ui --device "$UDID" 2>/dev/null | grep -F "${bn:0:20}" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | head -1)"; }
+  ut 1-cover-middle $((tx+53)) $((by+70)); ut 2-cover-left-edge $((tx+4)) $((by+70)); ut 3-name-start $((tx+5)) $((by+156))
+  ut 4-gap-above $((tx+5)) $((by-6)); ut 5-listed-middle-of-tile-above $((tx+53)) $((ay+ah/2)) ;;
+fit82book) # Quinn, #1204: the Library in Book with many updates, largest text.
+  launch -qaRoute many-updates -UIPreferredContentSizeCategoryName $AX5; fold 120 landscape-left || { echo "fit82book: FOLD FAILED"; continue; }; sleep 8; snap fit82book ax5 ;;
 stuck82) # Quinn, #1220 (s-082, Iris's bar): a stuck break's page, Closed, usual then largest text, read from the top to its end. Invented line (difficulty, and alone), Control Resonant 1.5 (two lines lead), Dawnwalker 1.1 and 1.2 over a year. Every line the outline lists is printed once per page, to look for repeats.
   sp() { : > /tmp/sp.txt; launch -qaRoute "comeback/$2" -UIPreferredContentSizeCategoryName "$3"; sleep 20; snap stuck82 "$1-0"; sim-use ui --device "$UDID" 2>/dev/null >> /tmp/sp.txt
     for q in $(seq 1 "$4"); do sim-use swipe --from 200,580 --to 200,240 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap stuck82 "$1-$q"; sim-use ui --device "$UDID" 2>/dev/null >> /tmp/sp.txt; done
@@ -2312,7 +2341,7 @@ fit82c) # Quinn, #1204 at daf7bff1 (Iris, bar 1): an open Known Issues group wit
   bk release/arc-raiders/arc-raiders@2.12.0 arc
   launch -qaRoute add-via-search/135998/library -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 25
   bk release/igdb-135998/warhammer-40-000-darktide-135998@1.14.3 darktide ;;
-fit82b) # Quinn, #1204: what fit82 did not reach at the largest text: the break page's "What these updates bring" list to its end, Update 1.1's open "General" group (far down), and the break page in Book.
+fit82b|fit82bx) # fit82bx: without the Book part. Quinn, #1204: what fit82 did not reach at the largest text: the break page's "What these updates bring" list to its end, Update 1.1's open "General" group (far down), and the break page in Book.
   launch -qaRoute comeback/dawnwalker/bug -UIPreferredContentSizeCategoryName $AX5; sleep 10
   for q in $(seq 1 16); do sim-use swipe --from 200,620 --to 200,180 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; [ "$q" -ge 4 ] && snap fit82b "brings-$q"; done
   launch -qaRoute release/dawnwalker/dawnwalker@1.1 -UIPreferredContentSizeCategoryName $AX5; sleep 6; y=""
@@ -2321,9 +2350,10 @@ fit82b) # Quinn, #1204: what fit82 did not reach at the largest text: the break 
     [ -n "$y" ] && [ "$y" -gt 70 ] && [ "$y" -lt 560 ] && break; y=""; sim-use swipe --from 200,560 --to 200,260 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; done
   echo "fit82b general: ${r:-NOT LISTED} at ${y:-NOT TAPPED}" | cut -c1-200; [ -z "$y" ] || sim-use tap -x "$x" -y "$y" --device "$UDID" >/dev/null 2>&1; sleep 3; snap fit82b general-0
   for q in 1 2 3 4 5; do sim-use swipe --from 200,600 --to 200,200 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap fit82b "general-$q"; done
+  [ "$s" = fit82bx ] && continue
   launch -qaRoute comeback/dawnwalker/bug -UIPreferredContentSizeCategoryName $AX5; fold 120 landscape-left || { echo "fit82b book: FOLD FAILED"; continue; }; sleep 10; snap fit82b book-0
   for q in 1 2 3 4; do sim-use swipe --from 720,560 --to 720,200 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sim-use swipe --from 220,560 --to 220,200 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap fit82b "book-$q"; done ;;
-fit82) # Quinn, #1204 (bug-289, bug-291): change lines keep words whole. Closed at the largest text: Dawnwalker's break page; Update 1.1's open "General" group; Arc Raiders' Known Issues with Follow buttons; Darktide's mixed group. Then usual size for the same update and the Follow row, and the Library in Book with many updates.
+fit82|fit82x) # fit82x: without the Book part. Quinn, #1204 (bug-289, bug-291): change lines keep words whole. Closed at the largest text: Dawnwalker's break page; Update 1.1's open "General" group; Arc Raiders' Known Issues with Follow buttons; Darktide's mixed group. Then usual size for the same update and the Follow row, and the Library in Book with many updates.
   L=UICTContentSizeCategoryL
   pg() { for q in $(seq 1 "$2"); do sim-use swipe --from 233,560 --to 233,260 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap fit82 "$1-$q"; done; }
   grp() { # grp <pattern> <name>: scroll until the group's button is on screen, tap it, still
@@ -2338,6 +2368,7 @@ fit82) # Quinn, #1204 (bug-289, bug-291): change lines keep words whole. Closed 
     sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'follow' | cut -c1-200 | sed "s/^/fit82 follow-$n: /"; done
   launch -qaRoute add-via-search/135998/library -UIPreferredContentSizeCategoryName $L; sleep 25
   launch -qaRoute release/igdb-135998/warhammer-40-000-darktide-135998@1.14.3 -UIPreferredContentSizeCategoryName $AX5; sleep 15; grp "Known Issues" mixed-ax5; pg mixed-ax5 3
+  [ "$s" = fit82x ] && continue
   for z in ax5:$AX5 std:$L; do n=${z%%:*}; launch -qaRoute many-updates -UIPreferredContentSizeCategoryName ${z#*:}; fold 120 landscape-left || { echo "fit82 book $n: FOLD FAILED"; continue; }; sleep 8; snap fit82 "book-$n"; done ;;
 list307) # Quinn, bug-307: old dates with their year. Closed, usual then largest text. The Library's list (quick/wishlist), then two games known only to a quarter: Inzoi (tile, not out) and Dice Gambit (hero and tile). Prints every line with a date.
   dl() { sim-use ui --device "$UDID" 2>/dev/null | grep -E '(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Q[1-4]|Released|Expected|released|expected)' | cut -c1-200 | sed "s/^/list307 $1: /"; }
