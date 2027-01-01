@@ -82,6 +82,9 @@ export const upsertAutoGame = (db: DB, g: GameInput & { steamIsPcPort?: boolean 
   return true
 }
 
+/** An auto game's stored PS5 date goes, with its precision. */
+export const clearPs5Date = (db: DB, id: string) => db.prepare('UPDATE games SET ps5_release = NULL, ps5_release_precision = NULL WHERE id = ? AND auto = 1').run(id)
+
 /** A hand game takes its IGDB id over from an auto row (live or retired) that holds it under another id: that row is
  * retired and lets the id go, so the hand row can be written (games.igdb_id is unique). A hand row holding it is left alone. */
 export const releaseIgdbIdFromAuto = (db: DB, igdbId: number, handId: string) => {
@@ -900,6 +903,11 @@ export const sourceChecks = (db: DB, limit = 500) =>
     igdbId: r.igdb_id as number, gameId: (r.game_id as string | null) ?? null, status: r.status as SourceCheckStatus, releaseCount: r.releases as number, checkedAt: r.checked_at as string,
   }))
 
+/** The game is out on PS5 on a source's word: a live PS5 row that is not our own assumption. */
+export const hasStatedLivePs5 = (db: DB, gameId: string) =>
+  !!db
+    .prepare("SELECT 1 FROM releases r JOIN platform_releases p ON p.release_id = r.id WHERE r.game_id = ? AND p.platform = 'ps5' AND p.verification <> 'assumed' AND p.status = 'live' LIMIT 1")
+    .get(gameId)
 /** True when a game has a PS5 row that is someone's own word (official, pending, reported): it is on PS5 whatever the index says. */
 export const hasStatedPs5 = (db: DB, gameId: string) =>
   !!db
