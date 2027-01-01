@@ -2322,6 +2322,18 @@ PY
   ut 4-gap-above $((tx+5)) $((by-6)); ut 5-listed-middle-of-tile-above $((tx+53)) $((ay+ah/2)) ;;
 fit82book) # Quinn, #1204: the Library in Book with many updates, largest text.
   launch -qaRoute many-updates -UIPreferredContentSizeCategoryName $AX5; fold 120 landscape-left || { echo "fit82book: FOLD FAILED"; continue; }; sleep 8; snap fit82book ax5 ;;
+bug82b) # Quinn, #1229 again at its next head: bug-330 (the feed's typed notes win for Dawnwalker 1.1, its story lines stay hidden), five fixes lead and each update shows its own, no empty New group, Valhalla at the usual size (its first launch only loads the history), the game page's "In the last year" row after Back.
+  bq() { : > /tmp/bp.txt; launch -qaRoute "$2" -UIPreferredContentSizeCategoryName "$3"; sleep "$5"; snap bug82b "$1-00"; sim-use ui --device "$UDID" 2>/dev/null >> /tmp/bp.txt
+    for q in $(seq -w 1 "$4"); do sim-use swipe --from 200,530 --to 200,200 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap bug82b "$1-$q"; sim-use ui --device "$UDID" 2>/dev/null >> /tmp/bp.txt; done
+    grep -oE '(StaticText|Heading|Button) +"[^"]*"' /tmp/bp.txt | awk '!s[$0]++' | cut -c1-260 | sed "s/^/bug82b $1: /"; }
+  L=UICTContentSizeCategoryL; launch -qaRoute comeback/133004/bug -UIPreferredContentSizeCategoryName $L; sleep 45; bq valhalla-std comeback/133004/bug $L 03 25
+  bq dawn-std comeback/dawnwalker/bug $L 05 25; bq dawn-ax5 comeback/dawnwalker/bug $AX5 20 25
+  for z in std:$L ax5:$AX5; do IFS=: read -r n c <<<"$z"; launch -qaRoute comeback/dawnwalker/bug/yearormore -UIPreferredContentSizeCategoryName "$c"; sleep 20; snap bug82b "year-$n"
+    r=$(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 -E 'Button +"Back to'); echo "bug82b back $n: ${r:-NOT LISTED}"
+    read -r x y <<<"$(echo "$r" | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}')"
+    [ -z "$y" ] || sim-use tap -x "$x" -y "$y" --device "$UDID" >/dev/null 2>&1; sleep 5
+    for q in 0 1 2; do snap bug82b "row-$n-$q"; sim-use ui --device "$UDID" 2>/dev/null | grep -E "In the last year|Since your break" | sed "s/^/bug82b row $n-$q: /"; sim-use swipe --from 200,530 --to 200,270 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; done; done
+  bq page-std release/dawnwalker/dawnwalker@1.1 $L 12 20 ;;
 bug82) # Quinn, #1229 (bug-313, bug-316; Iris's bar): a break for a bug, Closed, usual then largest text, each page read from the top to its end, every listed line printed once. Then Back to the game page and its "In the last year" row. Valhalla (133004) needs the live feed.
   bp() { : > /tmp/bp.txt; launch -qaRoute "comeback/$2" -UIPreferredContentSizeCategoryName "$3"; sleep "$5"; snap bug82 "$1-0"; sim-use ui --device "$UDID" 2>/dev/null >> /tmp/bp.txt
     for q in $(seq 1 "$4"); do sim-use swipe --from 200,530 --to 200,200 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap bug82 "$1-$q"; sim-use ui --device "$UDID" 2>/dev/null >> /tmp/bp.txt; done
@@ -2348,7 +2360,8 @@ domedead|domedead-tab) # Quinn (Nadia, main fault 5, Sat 2 Jan): the other way i
     ddtap 'Button +"(Next|Done)"' 3 || break; sleep 3; done
   # Run 53167651697: a real first run shows the outer cover notice next, and it covered the Library to the end. Answer it ("Not now" is below its first screen here), then look.
   sleep 3; echo "$s: cards answered $(date -u +%H:%M:%SZ)"; snap "$s" 3-notice
-  for k in $(seq 1 12); do ddline '#outerNoticeNotNow' | grep -q . && break; sim-use swipe --from 180,480 --to 180,180 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; done
+  # Listed is not enough: in 53175893740 it was listed at y 669, below the 678 edge, and the tap hit nothing. Swipe until its bottom is above 640.
+  for k in $(seq 1 12); do ddline '#outerNoticeNotNow' | grep -o '([0-9.-]*,[0-9.-]* [0-9.]*x[0-9.]*)' | tail -1 | tr '()x,' '    ' | awk '{exit !($2+$4<640)}' && ddline '#outerNoticeNotNow' | grep -q . && break; sim-use swipe --from 180,480 --to 180,180 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; done
   sleep 2; snap "$s" 3-notice-end; ddtap '#outerNoticeNotNow' 2; sleep 5
   ddline '#outerNotice|Before you turn on' | grep -q . && { echo "$s: NOTICE STILL UP"; ddout notice; continue; }; snap "$s" 4-library-first; ddout library
   if [ "$s" = domedead-tab ]; then fold 90 portrait || { echo "$s: FOLD FAILED"; continue; }; sleep 8; snap "$s" 5-tabletop-first; ddout tabletop
