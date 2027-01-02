@@ -437,6 +437,11 @@ else: print("down")' "${H:-466}")
     else sim-use swipe --from 300,300 --to 300,150 --duration 0.5 --device "$UDID" >/dev/null 2>&1; fi; sleep 1
   done
   snap alertscard 2-alerts-card; echo "$ui" | grep -E "Turn on alerts|Not now" ;;
+touropen) # Evidence only (Theo, 2 Jan): the empty Library's "Open a game" with the feed loaded: what is lit, then open the first game offered, and step 1 goes on.
+  launch -qaRoute tour/1/empty; sleep 25; snap touropen 1-lit
+  g=$(sim-use ui --device "$UDID" 2>/dev/null | grep '#popularAdd' | head -1 | cut -d'"' -f2 | sed 's/^Add //'); echo "touropen: opens [$g]"
+  sim-use tap --label "$g" --device "$UDID"; sleep 2; snap touropen 2-opened; sleep 15; snap touropen 3-history
+  launch -qaRoute tour/1/empty; fold 90 landscape-left; sleep 20; snap touropen 4-book ;;
 tourover) # Evidence only: "That's the tour." lasts 4 s and a tap by sim-use can take as long, so Done is tapped in the background while stills run.
   tov() { local n=$1 z=$2 f x y w h d i; shift 2
     launch -qaRoute tour/2 -UIPreferredContentSizeCategoryName $z; [ $# -gt 0 ] && fold "$@"; sleep 6
