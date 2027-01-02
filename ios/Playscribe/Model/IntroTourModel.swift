@@ -41,6 +41,8 @@ extension AppModel {
     /// whose newest PS5 update has notes opens on that update, read, with the tip under its status block. With none to open
     /// (nothing picked, or no notes anywhere) the Library shows and the tour goes on at its first step.
     func finishTourPicking(adding games: [CatalogGame]) {
+        // bug-338: a pick the library already holds is that game, not a second copy of it.
+        let games = games.map(libraryGame)
         if !games.isEmpty { addGames(games, status: .owned) }
         tourPicking = false
         guard !games.isEmpty else { tourStep = .openGame; return }
@@ -244,7 +246,7 @@ extension AppModel {
     }
 
     /// The picker's tiles: up to `tourPickLimit` games whose newest PS5 update has notes, else plain Popular (never an empty grid).
-    func tourPickGames() -> [CatalogGame] { tourPopular(limit: Self.tourPickLimit) }
+    func tourPickGames() -> [CatalogGame] { tourPopular(limit: Self.tourPickLimit, skippingLibrary: true) }
     static let tourPickLimit = 12
 
     /// The primary button's words; nil with nothing picked, when "Skip for now" stays alone.
@@ -310,12 +312,15 @@ extension AppModel {
 
     /// The tour's row: Popular on PS5 in its own order, keeping the games whose newest PS5 update the app has, from the feed or
     /// the bundled data, has a notes body. A game with no update the app knows of is skipped, as is one only listed by IGDB.
-    func tourPopular(limit: Int) -> [CatalogGame] {
+    /// `skippingLibrary`: on a replay the picker does not offer games the library already holds, as Add's Popular doesn't (A-2, bug-338).
+    func tourPopular(limit: Int, skippingLibrary: Bool = false) -> [CatalogGame] {
         let known = Set((data.simulated + allReleasesMerged).map(\.gameID))
         var byIGDB: [Int: String] = [:]
         for g in feedIndexGames ?? [] { if let i = g.igdbId, byIGDB[i] == nil { byIGDB[i] = g.id } }
         for g in games.values { if let i = g.igdbID { byIGDB[i] = g.id } }   // the catalogue's own id wins
-        return Self.tourGames(PS5Index.shared.popular(limit: Self.tourSearchDepth), limit: limit) { g in
+        let held = skippingLibrary ? Set(data.collection.compactMap { game($0.gameID)?.igdbID }) : []
+        let offered = PS5Index.shared.popular(limit: Self.tourSearchDepth).filter { g in g.igdbID.map { !held.contains($0) } ?? true }
+        return Self.tourGames(offered, limit: limit) { g in
             guard let i = g.igdbID, let id = byIGDB[i], known.contains(id) else { return false }
             return Self.newestPS5HasNotes(releases(id))
         }

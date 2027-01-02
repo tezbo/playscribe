@@ -99,6 +99,7 @@ Decision: the native launch screen is a plain background colour matching the Lib
   - a search field
   - "Popular on PS5", which excludes games already in the library.
 - **A-3** Search starts at 2 characters, debounced 250 ms, and matches the IGDB PS5 catalogue. There is one row per IGDB id: no duplicates, and the record with art wins. Games already added show "In library" (disabled) and are listed after the others.
+  - One game, one tile, whichever way it is added: the sheet, the tour (and a replay of it), Popular, Upcoming, PS Plus or a link (bug-338). Adding a game the library has changes nothing about it. A library saved with two copies opens with one, keeping the player’s status, break answer, alerts, notes and bookmarks. A replayed tour does not offer games already in the library. Tests: LibraryDuplicatesTests.
 - **A-4** No results: "No PS5 game matches '<query>'" plus "Add '<query>' yourself", which opens custom entry with the name prefilled.
   - Typed names that are already a game (bug-157): in custom entry, a name (case, spacing and punctuation ignored) that the library already holds adds nothing and shows the toast "<Game> is already in your library." with that game's tile highlighted; a name that is one game in the catalogue adds that game, with its updates, never a custom copy; only a name that matches neither adds as typed. QA route `already-in-library` shows the toast.
 - **A-5** Add closes the sheet, scrolls the library to the new game, highlights it for 1 s, and shows the toast "Added <Game>" with an Undo button.
