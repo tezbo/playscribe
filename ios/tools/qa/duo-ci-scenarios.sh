@@ -443,6 +443,10 @@ bookright) # Evidence only (Iris, 2 Jan): Book at the largest text with the offe
   br 1-offer add-game-offer $AX5
   br 2-message quick/undo/hold $AX5
   br 3-offer-std add-game-offer UICTContentSizeCategoryL ;;
+updhead2) # Evidence only: step 1 on the page of a game with no notes; then "Updates" in Open upright, its tab tapped by hand from the Library and from an update's page.
+  launch -qaRoute tour/1/empty -qaNoFeed YES; sleep 10; sim-use tap -x 170 -y 375 --device "$UDID"; sleep 5; snap updhead2 0-game-page
+  launch -qaRoute two-update; fold 180 portrait; sleep 8; snap updhead2 1-library; sim-use tap --label "Updates" --device "$UDID"; sleep 4; snap updhead2 2-from-library
+  launch -qaRoute release/dawnwalker/dawnwalker@1.2.1; fold 180 portrait; sleep 8; snap updhead2 3-update; sim-use tap --label "Updates" --device "$UDID"; sleep 4; snap updhead2 4-from-update ;;
 updhead) # Evidence only (Quinn, 2 Jan): Updates in Open upright with no tour, its tab tapped by hand, then opened by route: is the "Updates" heading there?
   launch -qaRoute library/playing; fold 180 portrait; sleep 5; sim-use tap --label "Updates" --device "$UDID"; sleep 4; snap updhead 1-tapped
   launch -qaRoute two-update/updates; fold 180 portrait; sleep 5; snap updhead 2-route ;;
