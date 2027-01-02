@@ -1007,7 +1007,7 @@ final class AppModel {
     func timelineSplit(_ gameID: String, skipping: String? = nil) -> (ps5: [Release], pc: [Release]) {
         let all = ps5Releases(gameID).filter { $0.id != skipping }
         let ps5 = all.filter { $0.staleLikely() == nil }
-        let pc = (pcOnlyReleases(gameID) + all.filter { $0.staleLikely() != nil }).sorted { Self.newer($0, $1, by: \.listDate) }
+        let pc = (pcOnlyReleases(gameID).filter { $0.id != skipping } + all.filter { $0.staleLikely() != nil }).sorted { Self.newer($0, $1, by: \.listDate) }
         return (ps5, pc)
     }
 

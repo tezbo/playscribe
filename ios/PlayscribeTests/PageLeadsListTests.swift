@@ -40,7 +40,7 @@ struct PageLeadsListTests {
         var named = m.releases("t")
         named[0].displayName = "Patch 1.17"
         #expect(HonestMiss.seenOnPCLine(named) == "Patch 1.17 was seen on PC on \(day). It isn’t confirmed on PS5.")
-        #expect(HonestMiss.seenOnPCLine([release("1.17", daysAgo: 120, ps5: .assumed)]) == "The latest update was seen on PC on \(day). It isn’t confirmed on PS5.", "one update, and it isn't confirmed")
+        #expect(HonestMiss.seenOnPCLine([release("1.17", daysAgo: 500, ps5: .assumed)]) == "The latest update was seen on PC on \(day). It isn’t confirmed on PS5.", "one update, and it isn't confirmed")
     }
 
     @Test("The tour never opens a PC patch, a launch marker or an update with no notes")
