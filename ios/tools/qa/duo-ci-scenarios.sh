@@ -2376,8 +2376,8 @@ br324) # Quinn, #1243 (bug-324, bug-344) at 7488e412. Real games first: No Man's
   L=UICTContentSizeCategoryL
   bt() { sim-use ui --device "$UDID" 2>/dev/null | grep -E "#noPatchNotes|known only|seen on PC only|have the patch notes|No patch notes|Link|page on|Official news|#sourceLink|in the last year|in this count" | cut -c1-260 | sed "s/^/br324 $1: /"; }
   bc() { launch -qaRoute "$2" -UIPreferredContentSizeCategoryName "$3"; sleep "$5"; snap br324 "$1-0"; bt "$1-0"; local q; for q in $(seq 1 "$4"); do sim-use swipe --from 200,530 --to 200,230 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap br324 "$1-$q"; bt "$1-$q"; done; }
-  launch -qaRoute comeback/no-mans-sky/yearormore -UIPreferredContentSizeCategoryName $L; sleep 40
-  bc nms-std comeback/no-mans-sky/yearormore $L 2 20; bc nms-ax5 comeback/no-mans-sky/yearormore $AX5 4 20
+  launch -qaRoute comeback/3225/yearormore -UIPreferredContentSizeCategoryName $L; sleep 40
+  bc nms-std comeback/3225/yearormore $L 2 20; bc nms-ax5 comeback/3225/yearormore $AX5 4 20
   bc dawn-std comeback/dawnwalker/yearormore $L 1 20; bc dawn-ax5 comeback/dawnwalker/yearormore $AX5 4 15
   launch -qaRoute add-via-search/119133 -UIPreferredContentSizeCategoryName $L; sleep 30; snap br324 elden-std; bt elden-std
   bc held-std no-notes-update/dawnwalker/not-held $L 1 8; bc held-ax5 no-notes-update/dawnwalker/not-held $AX5 3 8
