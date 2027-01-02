@@ -138,12 +138,12 @@ struct IntroTourTests {
         let right = CGRect(x: 600, y: 100, width: 200, height: 44)
         let r = TourLayout.card(size: CGSize(width: 0, height: 140), target: right, container: size, pose: .book, division: fold,
                                 safeArea: EdgeInsets(), landscape: true, railWidth: 0)
-        #expect(r.minX >= fold.maxX + 24)
+        #expect(r.minX >= fold.maxX + DuoContext.hingeGap)
         #expect(r.width <= 320)
         let left = CGRect(x: 40, y: 100, width: 100, height: 133)
         let l = TourLayout.card(size: CGSize(width: 0, height: 140), target: left, container: size, pose: .book, division: fold,
                                 safeArea: EdgeInsets(), landscape: true, railWidth: 0)
-        #expect(l.maxX <= fold.minX - 24)
+        #expect(l.maxX <= fold.minX - DuoContext.hingeGap)
     }
 
     @Test func cardGoesBelowTheTargetThenAboveThenTop() {

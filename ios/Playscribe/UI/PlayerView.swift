@@ -774,6 +774,7 @@ struct WatchAlong: View {
     var controller: YouTubeController
     var release: Release
     var openNotes: () -> Void
+    @Environment(\.duo) private var duo
 
     var body: some View {
         ScrollView {
@@ -792,7 +793,8 @@ struct WatchAlong: View {
                     .hitTarget()
                     .tappableFrame()
             }
-            .padding(20)
+            // Book: the page starts at the fold, so its text starts on the same line as every other right page's.
+            .padding([.trailing, .vertical], 20).padding(.leading, duo.hingeInset(20, facingHinge: true))
         }
         .foregroundStyle(.white)
     }

@@ -85,7 +85,7 @@ struct LibraryTabPicker: View {
             }
         }
         // Book: exactly the left page wide, so the control never crosses the fold (AX3, 7fe84f4).
-        .frame(width: duo.pose == .book ? duo.division.map { max(0, $0.minX - 24 - 16) } : nil, alignment: .leading)
+        .frame(width: duo.pose == .book ? duo.division.map { max(0, $0.minX - DuoContext.hingeGap - 16) } : nil, alignment: .leading)
         // Never wider than LibraryControl.maxWidth, leading: in Open landscape it stretched to about 1750 px (Iris).
         .frame(maxWidth: LibraryControl.maxWidth, alignment: .leading)
         .tappableFrame()
@@ -189,9 +189,9 @@ struct UpcomingView: View {
         let spoken = count.map { "\(title), \($0) game\($0 == 1 ? "" : "s")" } ?? title
         if Self.usesRows(typeSize) {
             if duo.pose == .book, let fold = duo.division {
-                let leftWidth = max(0, fold.minX - 24 - 16)
-                let rightStart = fold.maxX + 24 - 16
-                let rightWidth = max(0, duo.size.width - railWidth - 16 - (fold.maxX + 24))
+                let leftWidth = max(0, fold.minX - DuoContext.hingeGap - 16)
+                let rightStart = fold.maxX + DuoContext.hingeGap - 16
+                let rightWidth = max(0, duo.size.width - railWidth - 16 - (fold.maxX + DuoContext.hingeGap))
                 let k = (games.count + 1) / 2
                 HStack(alignment: .top, spacing: 0) {
                     VStack(alignment: .leading, spacing: 12) {
@@ -211,9 +211,9 @@ struct UpcomingView: View {
             }
         } else if duo.pose == .book, let fold = duo.division {
             // Same page geometry as the Library's Book layout (the grids share its scroll origin).
-            let leftWidth = max(0, fold.minX - 24 - 16)
-            let rightStart = fold.maxX + 24 - 16
-            let rightWidth = max(0, duo.size.width - railWidth - 16 - (fold.maxX + 24))
+            let leftWidth = max(0, fold.minX - DuoContext.hingeGap - 16)
+            let rightStart = fold.maxX + DuoContext.hingeGap - 16
+            let rightWidth = max(0, duo.size.width - railWidth - 16 - (fold.maxX + DuoContext.hingeGap))
             let (left, right) = Self.bookFits(leftWidth: leftWidth, rightWidth: rightWidth)
             let k = Self.leftCount(of: games.count, leftColumns: left.count, rightColumns: right.count)
             HStack(alignment: .top, spacing: 0) {
@@ -327,7 +327,7 @@ struct UpcomingView: View {
                         .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary).multilineTextAlignment(.center)
                 }
                 // Book: the empty state stays on the left page, centred there, never across the spine (Quinn, #348).
-                .frame(width: duo.pose == .book ? duo.division.map { max(0, $0.minX - 24 - 16) } : nil)
+                .frame(width: duo.pose == .book ? duo.division.map { max(0, $0.minX - DuoContext.hingeGap - 16) } : nil)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, 20)
                 .accessibilityElement(children: .combine)

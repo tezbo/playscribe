@@ -22,8 +22,8 @@ struct UpdatesView: View {
             } else if duo.pose == .book, let fold = duo.division {
                 // TT-0: in the book pose the rows are cards on either page, never across the fold.
                 ScrollView {
-                    LazyVGrid(columns: [GridItem(.fixed(max(0, fold.minX - 32)), spacing: 0, alignment: .top),
-                                        GridItem(.fixed(fold.width + 32), spacing: 0),
+                    LazyVGrid(columns: [GridItem(.fixed(max(0, fold.minX - DuoContext.hingeGap - 16)), spacing: 0, alignment: .top),
+                                        GridItem(.fixed(fold.width + 2 * DuoContext.hingeGap), spacing: 0),
                                         GridItem(.flexible(), spacing: 0, alignment: .top)],
                               alignment: .leading, spacing: 12) {
                         ForEach(Array(items.enumerated()), id: \.element.id) { i, run in
@@ -371,7 +371,7 @@ struct SearchView: View {
         .contentMargins(.trailing, railWidth + (tabletop ? 0 : badgeExtra), for: .scrollContent)
         .clearsMessages()
         // Book: Search lives on the right page, never across the fold (0.2.0 gate: field and hint ran full width).
-        .padding(.leading, duo.pose == .book ? (duo.division.map { $0.maxX + 8 } ?? 0) : 0)
+        .padding(.leading, duo.pose == .book ? (duo.division.map { $0.maxX + DuoContext.hingeGap } ?? 0) : 0)
         // G-4, TT-0: in Tabletop the list lives on the flat half; the standing half only titles it.
         .frame(maxHeight: tabletop ? max(0, duo.size.height - (duo.division?.maxY ?? 0)) : .infinity)
         .frame(maxHeight: .infinity, alignment: .bottom)

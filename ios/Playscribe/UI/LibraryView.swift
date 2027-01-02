@@ -225,7 +225,7 @@ struct LibraryShelf: View {
     private var bookLayout: (perPage: Int, lead: CGFloat, gap: CGFloat)? {
         guard duo.pose == .book, let fold = duo.division else { return nil }
         let x0: CGFloat = 16, edge = duo.size.width - railWidth - 16
-        let leftPage = fold.minX - 8 - x0, rightStart = fold.maxX + 8, rightPage = edge - rightStart
+        let leftPage = fold.minX - DuoContext.hingeGap - x0, rightStart = fold.maxX + DuoContext.hingeGap, rightPage = edge - rightStart
         var k = max(1, Int((min(leftPage, rightPage) + 10) / (tileSize + 10)))
         while k > 1 && CGFloat(k) * tileSize + CGFloat(k - 1) * 10 > min(leftPage, rightPage) { k -= 1 }
         let group = CGFloat(k) * tileSize + CGFloat(k - 1) * 10
@@ -356,7 +356,7 @@ struct LibraryShelf: View {
     /// Catch-up, PS Plus and notification cards, after the tiles in every pose. In Book they are one page wide and never cross the fold (G-4).
     @ViewBuilder
     private func topCards(_ all: [AppModel.LibraryRow], tip: Bool = true) -> some View {
-        let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - 24 - 16) } : nil
+        let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - DuoContext.hingeGap - 16) } : nil
         VStack(alignment: .leading, spacing: 14) {
             // bug-120 (Iris, option A): the quick-actions tip sits right under the tiles, first of the cards, in every pose.
             if tip && !tipAboveChips(all) && model.pressTipVisible && !all.isEmpty { PressTipLine().transition(.opacity) }
@@ -456,7 +456,7 @@ struct LibraryShelf: View {
                     .background(PlayscribeRole.chipFill, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .controlBorder(.searchField, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     // Book: one page wide (like the chip row), and reported to the fold audit.
-                    .frame(width: duo.pose == .book ? duo.division.map { max(0, $0.minX - 24 - 16) } : nil, alignment: .leading)
+                    .frame(width: duo.pose == .book ? duo.division.map { max(0, $0.minX - DuoContext.hingeGap - 16) } : nil, alignment: .leading)
                     .frame(maxWidth: LibraryControl.maxWidth, alignment: .leading)
                     .tappableFrame()
                     .padding(.top, 4)
@@ -578,7 +578,7 @@ struct LibraryShelf: View {
                     // s-tour-b-04 (Iris, 24 Dec): the Tabletop tip is in the page, 12 pt under Previous and Next, above Playing/Upcoming.
                     if duo.pose == .tabletop && model.libraryTab == .playing { InFlowPoseTip(tip: .tabletop).padding(.top, -2) }
                     LibraryTabPicker()
-                        .frame(width: duo.pose == .book ? duo.division.map { max(0, $0.minX - 24 - 16) } : nil, alignment: .leading)
+                        .frame(width: duo.pose == .book ? duo.division.map { max(0, $0.minX - DuoContext.hingeGap - 16) } : nil, alignment: .leading)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .id("library-top")
                     if searchLeads && model.libraryTab == .playing && !all.isEmpty { searchField(binding: $model.libraryQuery) }
@@ -624,9 +624,9 @@ struct LibraryShelf: View {
                 // Book, any recent update (Iris, hero-wide-layouts): search, news and filters stay on
                 // the left page and the carousel spans the top of the RIGHT page; the tiles start below both.
                 if heroOnRightPage, let fold = duo.division {
-                    let leftWidth = max(0, fold.minX - 24 - 16)
-                    let rightStart = fold.maxX + 24 - 16
-                    let rightWidth = max(0, duo.size.width - railWidth - 16 - (fold.maxX + 24))
+                    let leftWidth = max(0, fold.minX - DuoContext.hingeGap - 16)
+                    let rightStart = fold.maxX + DuoContext.hingeGap - 16
+                    let rightWidth = max(0, duo.size.width - railWidth - 16 - (fold.maxX + DuoContext.hingeGap))
                     // Each page flows on its own (Iris, cf6c889): the left tiles start 16 pt under the filters, the
                     // right tiles under the deck; order is the left page top to bottom, then the right page. The
                     // tiles share each page's width equally (120 to 168 pt, 16 pt gaps).
@@ -699,10 +699,10 @@ struct LibraryShelf: View {
                     Group {
                         if !deck.isEmpty {
                             LatestUpdatesDeck(cards: deck)
-                                .frame(maxWidth: duo.pose == .book ? max(0, (duo.division?.minX ?? 0) - 24) : .infinity, alignment: .leading)
+                                .frame(maxWidth: duo.pose == .book ? max(0, (duo.division?.minX ?? 0) - DuoContext.hingeGap - 16) : .infinity, alignment: .leading)
                         } else if !model.data.collection.isEmpty {
                             CaughtUpCard()
-                                .frame(maxWidth: duo.pose == .book ? max(0, (duo.division?.minX ?? 0) - 24) : .infinity, alignment: .leading)
+                                .frame(maxWidth: duo.pose == .book ? max(0, (duo.division?.minX ?? 0) - DuoContext.hingeGap - 16) : .infinity, alignment: .leading)
                         }
                     }
                     .stepsAside(closedSearchCollapse)
@@ -713,7 +713,7 @@ struct LibraryShelf: View {
                     // accessibility frame never reaches the fold either.
                     Group {
                         if duo.pose == .book, let fold = duo.division {
-                            FilterBar().frame(width: max(0, fold.minX - 24 - 16), alignment: .leading)
+                            FilterBar().frame(width: max(0, fold.minX - DuoContext.hingeGap - 16), alignment: .leading)
                                 .clipped().contentShape(Rectangle())
                         } else if filterRowMerged {
                             // Closed landscape at standard size (Iris on #803): the chips and the Sort and Genre buttons share one
@@ -2513,7 +2513,7 @@ enum LibraryScroll {
 
 
 /// The first alerts offer (s-notes-offer-alerts-early, Iris): the N-1 card as a bottom inset of the Library, in view at any scroll
-/// position and in every pose. Closed and Open: full width above the bar. Book: under the Library page only, 24 pt clear of the hinge band.
+/// position and in every pose. Closed and Open: full width above the bar. Book: under the Library page only, clear of the hinge band by `DuoContext.hingeGap`.
 /// Tabletop: it rides the lower half's bottom, below the fold (G-4).
 private struct EarlyAlertsOffer: ViewModifier {
     @Environment(AppModel.self) private var model
@@ -2541,7 +2541,7 @@ struct EarlyOfferCard: View {
     var inPage: Bool
 
     var body: some View {
-        let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - 24) } : nil
+        let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - DuoContext.hingeGap) } : nil
         if inPage {
             NotificationInviteCard(gameName: nil, compact: true, leads: true)
                 .fixedSize(horizontal: false, vertical: true)
@@ -2552,7 +2552,7 @@ struct EarlyOfferCard: View {
         } else {
             NotificationInviteCard(gameName: nil, compact: true)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.leading, 16).padding(.trailing, 16 + railWidth).padding(.top, 8).padding(.bottom, 8)
+                .padding(.leading, 16).padding(.trailing, pageWidth == nil ? 16 + railWidth : 0).padding(.top, 8).padding(.bottom, 8)
                 .frame(maxWidth: pageWidth ?? .infinity, alignment: .leading)
                 .background(PlayscribeRole.bg.ignoresSafeArea(edges: .bottom))
                 // A line the card cuts off above it fades out instead of being sliced (Iris, Closed AX5).

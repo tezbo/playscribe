@@ -427,7 +427,8 @@ struct NewsView: View {
                 HStack(alignment: .top, spacing: 0) {
                     ScrollView {
                         if let lead = parts.lead {
-                            NewsLeadCard(gameID: lead.game, item: lead.item, touchable: true, book: true).padding(16)
+                            NewsLeadCard(gameID: lead.game, item: lead.item, touchable: true, book: true)
+                                .padding([.leading, .vertical], 16).padding(.trailing, DuoContext.hingeGap)
                         }
                     }
                     .frame(width: max(0, fold.minX))
@@ -436,7 +437,7 @@ struct NewsView: View {
                         LazyVStack(alignment: .leading, spacing: 12) {
                             ForEach(parts.rows, id: \.item.id) { post in NewsRow(gameID: post.game, item: post.item) }
                         }
-                        .padding(16)
+                        .padding([.trailing, .vertical], 16).padding(.leading, DuoContext.hingeGap)
                     }
                     .frame(maxWidth: .infinity)
                 }

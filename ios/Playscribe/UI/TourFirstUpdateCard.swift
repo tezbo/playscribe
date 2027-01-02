@@ -174,7 +174,7 @@ struct TourSkipButton: View {
 
 extension View {
     /// The intro tour's alerts offer as a bottom inset of the page that shows `releaseID` (mf-05, Jun as Leah: at the largest text it sat more than
-    /// two screens down). `hingeFacing`: Book's page side that faces the hinge, so the card keeps 24 pt clear of it like the page's text.
+    /// two screens down). `hingeFacing`: Book's page side that faces the hinge, so the card keeps `hingeGap` clear of it like the page's text.
     func tourAlertsPinned(gameID: String, releaseID: String?, leadingFacesHinge: Bool = false, trailingFacesHinge: Bool = false) -> some View {
         modifier(TourAlertsPinned(gameID: gameID, releaseID: releaseID, leadingFacesHinge: leadingFacesHinge, trailingFacesHinge: trailingFacesHinge))
     }

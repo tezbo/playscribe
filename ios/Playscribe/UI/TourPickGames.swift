@@ -176,9 +176,9 @@ struct TourPickGames: View {
         let rightW = max(0, duo.size.width - leftW - hingeW)
         return HStack(alignment: .top, spacing: 0) {
             VStack(alignment: .leading, spacing: 12) { titleBlock; searchField; Spacer(minLength: 0); buttonBar }
-                .padding(m).frame(width: leftW)
+                .padding([.leading, .vertical], m).frame(width: leftW)
             Color.clear.frame(width: hingeW)
-            grid(width: rightW - 2 * m).padding(m).frame(width: rightW)
+            grid(width: rightW - m).padding([.trailing, .vertical], m).frame(width: rightW)
         }
         .padding(.top, safe.top).padding(.bottom, typing ? 0 : max(safe.bottom, 0))
     }
