@@ -437,6 +437,16 @@ else: print("down")' "${H:-466}")
     else sim-use swipe --from 300,300 --to 300,150 --duration 0.5 --device "$UDID" >/dev/null 2>&1; fi; sleep 1
   done
   snap alertscard 2-alerts-card; echo "$ui" | grep -E "Turn on alerts|Not now" ;;
+tourover) # Evidence only: "That's the tour." lasts 4 s and a tap by sim-use can take as long, so Done is tapped in the background while stills run.
+  tov() { local n=$1 z=$2 f x y w h d i; shift 2
+    launch -qaRoute tour/2 -UIPreferredContentSizeCategoryName $z; [ $# -gt 0 ] && fold "$@"; sleep 6
+    f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#tourDone" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && { echo "tourover $n: no Done"; return 0; }
+    x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}; d=$(did)
+    sim-use tap -x $((${x%.*} + ${w%.*} / 2)) -y $((${y%.*} + ${h%.*} / 2)) --device "$UDID" >/dev/null 2>&1 &
+    for i in 01 02 03 04 05 06 07 08 09 10 11 12 13 14; do xcrun simctl io "$UDID" screenshot --display="$d" "$OUT/$SHA-tourover-$n-$i-shot.png" >/dev/null 2>&1; sleep 0.7; done; wait $!; }
+  tov open-std UICTContentSizeCategoryL 180 landscape-left
+  tov closed-ax5 $AX5
+  tov tabletop-ax5 $AX5 120 portrait ;;
 tt) # Tabletop/Open shots with an assertion: TT_ROUTE, TT_STEPS ("angle:orientation ..."), TT_AX5 (yes|no); pose line and tree per step
   extra=(); [ "${TT_AX5:-no}" = yes ] && extra=(-UIPreferredContentSizeCategoryName $AX5)
   launch -qaRoute "${TT_ROUTE:-library/playing}" -qaOverlay YES ${extra[@]+"${extra[@]}"}
