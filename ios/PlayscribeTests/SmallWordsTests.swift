@@ -84,8 +84,11 @@ struct SmallWordsTests {
         m.data.simulated = [release("feed-name")]
         #expect(m.tourOpens(tile))
 
+        m.data.collection = []
         m.startTour(picking: false)
+        #expect(m.tourHasGameToOpen)
         m.nav.gameID = tile.id
+        #expect(!m.tourHasGameToOpen, "on a game's own page there is no game to tap")
         m.tourNoticed(openedGame: true)
         #expect(m.tourStep == .openGame && !m.tourOpenedGameReady)
         m.data.simulated.append(release(tile.id))
