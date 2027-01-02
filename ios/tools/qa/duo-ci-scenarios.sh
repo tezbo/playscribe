@@ -440,14 +440,14 @@ else: print("down")' "${H:-466}")
 pageleads) # bug-320, bug-340: a game's page opens on its list's first row, with the live feed. Expedition 33 (305152, a likely row older than a
   # confirmed one) in four poses at std, Closed and Book at AX5; Elden Ring (119133) and the PC-only Mortal Kombat 11 (112916) in Open sideways.
   pl() { local n=$1 id=$2 z=$3; shift 3
-    launch -qaRoute add-via-search/$id -UIPreferredContentSizeCategoryName $z; [ $# -gt 0 ] && fold "$@"; sleep 25
+    launch -qaRoute add-via-search/$id -UIPreferredContentSizeCategoryName $z; sleep 8; [ $# -gt 0 ] && fold "$@"; sleep 20
     echo "pageleads $n: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#releaseTitle|#ps5Status|seen on PC|#timeline|PC only|Updates so far' | cut -c1-140 | tr '\n' ';')"
     snap pageleads "$n"; }
   L=UICTContentSizeCategoryL
+  pl 305152-closed-std 305152 $L
   pl 305152-open-std 305152 $L 180 landscape-left
   pl 305152-book-std 305152 $L 120 landscape-left
   pl 305152-tabletop-std 305152 $L 90 portrait
-  pl 305152-closed-std 305152 $L
   pl 305152-book-ax5 305152 $AX5 120 landscape-left
   pl 305152-closed-ax5 305152 $AX5
   pl 119133-open-std 119133 $L 180 landscape-left
