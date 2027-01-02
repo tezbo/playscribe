@@ -200,8 +200,9 @@ struct WhatsNewList: View {
                 ComebackRow(gameID: gameID)
                 // bug-156 item 22 (Iris, G-1): at AX3 and up the newest update leads, so its name, headline, date and PS5 status reach
                 // Closed's first screen; search and Mark n read follow it. A search in progress keeps the field first, with its results.
+                let searchable = model.hasNotesToSearch(gameID) || !model.noteQuery.isEmpty
                 let updateLeads = typeSize >= .accessibility3 && model.noteQuery.count < 2
-                if !updateLeads { NotesSearchField(gameID: gameID) }
+                if !updateLeads, searchable { NotesSearchField(gameID: gameID) }
                 if model.noteQuery.count >= 2 {
                     InlineNoteResults(gameID: gameID)
                 } else {
@@ -211,10 +212,10 @@ struct WhatsNewList: View {
                     if let r = model.selectedRelease(gameID), r.isPS5Listed {
                         ReleasePage(release: r, inPlace: true)
                             .accessibilityIdentifier("newestInPlace")
-                        if updateLeads { NotesSearchField(gameID: gameID); markRead }
+                        if updateLeads { if searchable { NotesSearchField(gameID: gameID) }; markRead }
                         ReleaseTimeline(gameID: gameID, skipping: r.id)
                     } else {
-                        if updateLeads { NotesSearchField(gameID: gameID); markRead }
+                        if updateLeads { if searchable { NotesSearchField(gameID: gameID) }; markRead }
                         ReleaseTimeline(gameID: gameID)
                     }
                 }

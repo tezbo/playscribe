@@ -123,8 +123,8 @@ struct TourGamesTests {
         m.offerBookPrompt(pose: .closed)
         #expect(m.poseTip == nil, "it never returns by itself")
         m.tourResumeUpdates = true
-        #expect(PoseTip.book.announcement == "You’re in Book. The game stays on this page and its update opens on the other page.")
-        #expect(PoseTip.tabletop.announcement == "You’re in Tabletop. The game art stays on top and what you read is below.")
+        #expect(PoseTip.book.announcement(onUpdate: true) == "You’re in Book. The game stays on this page and its update opens on the other page.")
+        #expect(PoseTip.tabletop.announcement(onUpdate: false) == "You’re in Tabletop. The game art stays on top and what you read is below.")
     }
 
     /// s-tour-b-05: the notice's words are Ezra's finals, and "Not now" leaves the camera switch off and unaccepted.

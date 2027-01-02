@@ -353,13 +353,25 @@ final class AppModel {
     var settingsOpen = false
     /// 6b intro tour: the welcome card is up, or the step showing (nil: no tour).
     var tourWelcome = false
-    var tourStep: TourStep?
+    var tourStep: TourStep? {
+        didSet {
+            if tourStep == .openGame { tourCounts = true }
+            if tourStep == nil { tourCounts = false }
+        }
+    }
+    /// bug-319 (Jun: "2 of 2" with no 1 before it): the step card counts only when this tour showed its first step.
+    private(set) var tourCounts = false
+    /// bug-338: a replay shows one of the player's own updates without reading it; the unread mark comes back when the tour moves on.
+    var tourKeepsUnread: String?
+    /// bug-339 (Iris): after Done the outer cover notice waits for "That’s the tour." to go, and for the player to be on the Library with
+    /// nothing open over it (`outerNoticeReady`).
+    var outerNoticeOwed = false
     /// s-tour-b-01: the pick-games screen is up (the tour's first screen, before step 1).
     var tourPicking = false
     /// s-tour-b-02: "Add N games" found the first picked game's newest update and is opening it (history may still be loading).
     var tourOpening = false
     /// s-tour-b-02: the release whose page shows the one-line tip "This is the newest PS5 update." (nil: none showing).
-    var tourTipRelease: String?
+    var tourTipRelease: String? { didSet { if tourTipRelease != nil { tourCounts = true } } }   // the tip is step 1 of 2 (bug-339)
     /// s-tour-b-02: the tour goes on once the person is back in the Library (Back from the page).
     var tourResumeUpdates = false
     /// mf-02: "Add N games" found no first update to open, so the tour had no tip, alerts card or pose prompt to give. Set then; when the tour
@@ -1039,6 +1051,12 @@ final class AppModel {
         let pc = all.filter { !$0.isPS5Listed }.map { (lead: "PC update", day: $0.latestDate) }
         let stale = all.compactMap { r in r.staleLikely().map { (lead: $0.lead, day: $0.day) } }
         return (pc + stale).max { $0.day < $1.day }
+    }
+
+    /// bug-319 (Jun, Gran Turismo 7): whether any of the game's updates has notes to search. With none there is no notes search field.
+    /// Key changes count: the page shows them as the update's notes and search finds them (Kingdom Come: Deliverance II has only those).
+    func hasNotesToSearch(_ gameID: String) -> Bool {
+        releases(gameID).contains { r in r.notes.contains { !$0.items.isEmpty } || !(r.keyChanges ?? []).isEmpty }
     }
 
     /// bug-318 (Jun: Hogwarts Legacy's tile spoke of January 2025 when its newest PC patch is December 2026): the one update behind a
@@ -1885,9 +1903,9 @@ final class AppModel {
             tourWelcome = false
             switch parts.first {
             case "welcome": tourStep = nil; tourWelcome = true
-            case "2": startTour(picking: false); tourStep = .updates
+            case "2": startTour(picking: false); showTourStepTwo()
             // s-tour-b-01: `tour/pick[/selected]` (`/empty` leaves the Library empty): the pick-games screen, with none picked or two.
-            case "pick": startTour(); if parts.contains("selected") { qaTourPicked = 2 }
+            case "pick": startTour(picking: false); tourStep = nil; tourPicking = true; if parts.contains("selected") { qaTourPicked = 2 }
             // s-tour-b-05: `tour/outer` shows the outer cover notice, as the tour's last step does.
             case "outer": outerNotice = .tour; outerNoticeDenied = parts.contains("denied")   // `tour/outer/denied`: the refused-camera words
             // s-tour-b-04: `tour/pose/<prompt|book|tabletop>` holds that pose prompt or tip on screen (fold the device to its pose).
@@ -1901,7 +1919,7 @@ final class AppModel {
             // notes by default), read, with the tip under its status block.
             case "first":
                 let id = parts.count > 1 ? parts[1] : (data.collection.first { Self.newestPS5HasNotes(tourReleases($0.gameID)) }?.gameID ?? "")
-                if let r = Self.firstTourRelease(releases(id)) { qaHoldTourTip = true; openRelease(gameID: id, releaseID: r.id); tourTipRelease = r.id; tourResumeUpdates = true; offerTourAlerts(r.id) }
+                if let r = Self.firstTourRelease(releases(id)) { qaHoldTourTip = true; openRelease(gameID: id, releaseID: r.id); tourTipRelease = r.id; tourResumeUpdates = true }
             // mf-02: `tour/deadend/<igdbID>[/done]` is "Add 1 game" through the real path with that PS5-index game (the CI feed has none of its
             // updates): the tour's dead end. `/done` finishes the tour at once, for the Library with the alerts offer and the Book prompt.
             case "deadend":
@@ -3034,7 +3052,8 @@ final class AppModel {
     /// The offer waits for the "Added … Undo" toast to go (Iris, #816): the toast sat on its buttons. The list card stays away meanwhile.
     /// s-tour-b-04 (Iris, 24 Dec): while a Book or Tabletop pose tip shows in the Library's page, the alerts cards wait, so one card shows at a time.
     var poseTipInFlow: Bool { poseTip == .book || poseTip == .tabletop }
-    var showsEarlyAlertsOffer: Bool { earlyAlertsOfferDue && toast == nil && !poseTipInFlow }
+    /// After the tour it waits for the outer cover notice too (bug-339): one thing at a time.
+    var showsEarlyAlertsOffer: Bool { earlyAlertsOfferDue && toast == nil && !poseTipInFlow && !outerNoticeOwed && outerNotice == nil }
     /// The pinned offer's height while it shows (measured by the offer), so the front cover can leave room for it. Not stored.
     var earlyOfferHeight: CGFloat = 0
     /// bug-136: the update whose notes arrived while it was on screen (see notesArrivedLanded).
