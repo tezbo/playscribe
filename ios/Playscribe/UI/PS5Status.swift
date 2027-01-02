@@ -69,6 +69,12 @@ struct PS5StatusLines: Equatable {
             }
         case .notPlanned: primary = "Not planned for PS5"
         // Not live and not announced: the page still says so in plain words (the list rows show nothing for it).
+        // bug-320: a PC patch with no PS5 row reads as its list row does, never "yet", which would promise it.
+        case .pending where r.isPCPatch:
+            let seen = Release.StaleLikely.outOnPC(r.latestDate)
+            primary = "\(seen.lead) \(seen.day.shortDay)"
+            note = seen.pageNote
+            return
         case .pending: primary = "Not on PS5 yet"
         }
         note = r.staleLikely(now: now) == nil ? (Self.note(r) ?? Self.unconfirmedNote(r, now: now)) : nil
