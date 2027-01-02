@@ -443,6 +443,9 @@ bookright) # Evidence only (Iris, 2 Jan): Book at the largest text with the offe
   br 1-offer add-game-offer $AX5
   br 2-message quick/undo/hold $AX5
   br 3-offer-std add-game-offer UICTContentSizeCategoryL ;;
+updhead) # Evidence only (Quinn, 2 Jan): Updates in Open upright with no tour, its tab tapped by hand, then opened by route: is the "Updates" heading there?
+  launch -qaRoute library/playing; fold 180 portrait; sleep 5; sim-use tap --label "Updates" --device "$UDID"; sleep 4; snap updhead 1-tapped
+  launch -qaRoute two-update/updates; fold 180 portrait; sleep 5; snap updhead 2-route ;;
 tourwords) # Evidence only (Quinn and Iris, 2 Jan): step 1 in the Library with no ring at the largest text, then on the page of a game with no notes.
   launch -qaRoute tour/1/empty -UIPreferredContentSizeCategoryName $AX5; sleep 20; snap tourwords 1-library-ax5
   launch -qaRoute tour/1/empty -qaNoFeed YES; sleep 12; snap tourwords 2-before
