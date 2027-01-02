@@ -7,7 +7,7 @@ import UIKit
 ///
 /// The Library's Playing/Upcoming picker is the first wide control under the title. On the real-hinge simulator (standard text,
 /// default route, main 4 Dec, /mnt/project-files/qa/harness-width/README.md) it starts at x 16 in every pose and is 350 pt wide in
-/// Closed portrait, 220 in Closed landscape, 416 in Book, 520 in Open landscape, Open portrait and Tabletop. The harness differs in
+/// Closed portrait, 220 in Closed landscape, 436 in Book (since the page gap was halved, s-082; Duo run 53261633405, 2 Jan; 416 before), 520 in Open landscape, Open portrait and Tabletop. The harness differs in
 /// known ways, recorded below as the expected difference (harness minus real). The test fails when ANY difference moves, in either
 /// direction: a fix to FoldHost must set the ledger entry to zero, and a regression shows up as a new difference. It asserts the
 /// harness against the real device's numbers; it never claims the harness is right.
@@ -27,7 +27,7 @@ struct HarnessRealWidthDriftTests {
     static let ledger: [String: Real] = [
         "closed": Real(x: 16, width: 350, dx: 0, dw: -4),
         "closedLandscape": Real(x: 16, width: 220, dx: 0, dw: 0),
-        "book": Real(x: 16, width: 416, dx: -44, dw: 0), // harness only, see above
+        "book": Real(x: 16, width: 436, dx: -44, dw: 0), // harness only, see above
         "open": Real(x: 16, width: 520, dx: 0, dw: 0),
         "tabletop": Real(x: 16, width: 520, dx: 0, dw: -23),
         "openPortrait": Real(x: 16, width: 520, dx: -44, dw: 0), // harness only, see above

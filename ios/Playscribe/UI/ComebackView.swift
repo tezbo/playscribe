@@ -122,7 +122,9 @@ struct ComebackView: View {
     private var stage: some View {
         VStack(alignment: .leading, spacing: 6) {
             PageArtBand(gameID: gameID, extendsUnderRail: false)
-                .padding(.horizontal, -20)
+                // Full bleed, except toward the fold in Book: there it ends on the same line as the text under it (Iris, hinge-gap spec 3).
+                .padding(.leading, -20)
+                .padding(.trailing, duo.pose == .book && duo.division != nil ? 0 : -20)
                 .padding(.bottom, 10)
             stageText
         }
