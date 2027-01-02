@@ -485,6 +485,12 @@ nonisolated extension Release {
 
     static let likelyDays = 30
 
+    /// bug-320: live on PC with no PS5 row at all. Never a PS5 update, and not a launch marker.
+    var isPCPatch: Bool { ps5 == nil && launch != true && platforms.contains { $0.platform == .pc && $0.status == .live } }
+
+    /// The day a row of the "PC updates" group is dated by, so the group sorts by the dates it shows.
+    var listDate: Date { isPS5Listed ? ps5Date : latestDate }
+
     func staleLikely(now: Date = .now) -> StaleLikely? {
         guard isLikelyOnPS5, let p = ps5, now.timeIntervalSince(ps5Date) >= Double(Self.likelyDays) * 86_400 else { return nil }
         // "Out on PC" only when a PC row is live (a PC release we saw); a pending post, or no PC sighting, is "Announced".
