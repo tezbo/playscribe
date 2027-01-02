@@ -321,19 +321,18 @@ struct LibraryShelf: View {
     /// lower half leads with the Checked line, Previous and Next, the switch and then the games.
     static func listControlsFollowTiles(pose: Pose) -> Bool { pose == .tabletop }
     /// bug-135 (Iris, 12 Dec): in Tabletop at accessibility sizes the first alerts offer is not pinned. Pinned, it left about 140 pt
-    /// between the fold and the card at AX5 and a tile is 262 pt, so no tile ever showed whole. It sits in the page after the first
-    /// row of tiles instead, before the chips (N-1). Std stays pinned; Closed, Open and Book are unchanged.
+    /// between the fold and the card at AX5 and a tile is 262 pt, so no tile ever showed whole. It sits in the page's flow instead. Std
+    /// stays pinned; Closed, Open and Book are unchanged. bug-341 (Quinn, 0.8.1): under the first row of tiles it was one or two swipes
+    /// down with nothing to hint at it, so it leads the lower half until it is answered, where "You’re in Tabletop" sits (Iris, 2 Jan).
     static func earlyOfferInPage(pose: Pose, accessibilitySize: Bool) -> Bool { pose == .tabletop && accessibilitySize }
-    /// How many tiles the adaptive Tabletop grid puts in a row (minimum tileSize, 10 pt spacing, between the 16 pt margins and the rail).
-    private var tabletopColumnCount: Int {
-        max(1, Int((max(0, duo.size.width - railWidth - 32) + 10) / (tileSize + 10)))
-    }
     private var offerInPage: Bool {
         Self.earlyOfferInPage(pose: duo.pose, accessibilitySize: typeSize.isAccessibilitySize) && model.showsEarlyAlertsOffer
     }
     private var chipsAfterTiles: Bool { Self.chipsFollowTiles(pose: duo.pose, accessibilitySize: typeSize.isAccessibilitySize) }
     /// bug-120 (Iris): where the chips follow the tiles (B-12), the hold tip goes between them, right under the tiles it is about.
     private func tipAboveChips(_ all: [AppModel.LibraryRow]) -> Bool { chipsAfterTiles && all.count >= 2 && layout == .tiles }
+
+    private var twoPages: Bool { duo.pose == .book && duo.division != nil }
 
     /// Book with any recent update: the hero carousel takes the right page's top; the left page keeps the controls, chips and grid.
     private var heroOnRightPage: Bool {
@@ -397,6 +396,7 @@ struct LibraryShelf: View {
     /// Plain reference boxes, not observed state, as in ReadingPlace.
     @State private var marks = ReadingPlace.Marks()
     @State private var insetTop: CGFloat = 0
+    @State private var coverUnderMessage = false
     private final class PlaceBox { var settling = false }
     @State private var placeBox = PlaceBox()
     // The place is kept in `model.libraryPlace`, not here: Tabletop and the other poses are different view trees, so local state would not cross.
@@ -528,6 +528,7 @@ struct LibraryShelf: View {
                     FrontCover(cards: model.latestDeck, railWidth: 56, safeAreaOverride: coverSafeArea)
                         .frame(height: coverHeight)
                         .namedFrame("frontCover")
+                        .reportsRunningUnderMessage($coverUnderMessage)
                         .padding(.leading, -(16 + duo.safeArea.leading))
                         .padding(.trailing, -(16 + duo.safeArea.trailing))
                         .padding(.top, -12)   // the page's own 12 pt top padding
@@ -567,6 +568,8 @@ struct LibraryShelf: View {
                         }
                     }
                 } else if !heroOnRightPage {
+                    // bug-341 (Iris, 2 Jan): the first alerts offer leads the lower half in Tabletop at accessibility sizes until it is answered.
+                    if offerInPage { EarlyOfferCard(inPage: true) }
                     // Tabletop: Previous and Next for the stage's card lead the lower half (Iris on #616).
                     if duo.pose == .tabletop && model.libraryTab == .playing && model.latestDeck.count > 1 {
                         let deck = model.latestDeck
@@ -750,27 +753,6 @@ struct LibraryShelf: View {
                         ForEach(rows) { row in GameTile(row: row, size: tileSize).readingMark("lib-\(row.id)") }
                     }
                     .namedFrame("libraryGames")
-                } else if offerInPage && layout == .tiles {
-                    // bug-135: the first row of tiles, the offer, then the rest (Iris). One grid per part, same columns and identity rule.
-                    let gridCells = cells(rows)
-                    let firstRow = Array(gridCells.prefix(max(1, tabletopColumnCount)))
-                    let rest = Array(gridCells.dropFirst(firstRow.count))
-                    LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
-                        ForEach(firstRow, id: \.id) { cell in
-                            if let row = cell.row { GameTile(row: row, size: tileSize).readingMark("lib-\(row.id)") }
-                        }
-                    }
-                    .id(poseKey)
-                    .namedFrame("libraryGames")
-                    EarlyOfferCard(inPage: true)
-                    if !rest.isEmpty {
-                        LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
-                            ForEach(rest, id: \.id) { cell in
-                                if let row = cell.row { GameTile(row: row, size: tileSize).readingMark("lib-\(row.id)") }
-                            }
-                        }
-                        .id(poseKey)
-                    }
                 } else {
                     LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
                         ForEach(cells(rows), id: \.id) { cell in
@@ -919,11 +901,13 @@ struct LibraryShelf: View {
                                   fixedFade: duo.pose == .flat ? 26 : nil))
         // bug-library-tabbar-edge-fade (R-7): tiles fade out where the page ends above the floating tab bar, as on the game page.
         // Not in Tabletop: its lower half keeps its own edges.
-        .fadesAtBottomEdge(active: duo.pose != .tabletop,
+        .fadesAtBottomEdge(active: duo.pose != .tabletop && !twoPages,
                          cap: typeSize.isAccessibilitySize && duo.pose == .closed && !duo.isLandscape ? EdgeFade.axLibraryClosedCap : EdgeFade.maxHeight)
         // The pill and toasts sit at the bottom edge; the page ends above them (0.5.1 spec 2, Iris). Shared by every page.
         // No soft-edge mask: it made the Open portrait large "Library" title vanish (354d15c, 9914a80), see MessageClearance.
-        .clearsMessages()
+        // Book: one scroll view under both pages, so the left page alone ends above the offer and the messages that sit on it (Iris, 2 Jan).
+        .modifier(BookPagesBottom(active: twoPages))
+        .clearsMessages(floats: coverUnderMessage || twoPages)
         .refreshable { await model.refreshFeed() }
         // bug-079: the switched-off PS Plus card shown for a notification tap goes when the visit ends.
         .onDisappear { model.plusCardForced = false }
@@ -1456,7 +1440,7 @@ struct GameRow: View {
             }
             .buttonStyle(.plain)
             .tappableFrame()
-            .tourAnchor(.openGame)
+            .tourAnchor(opening: row.game)
             .gameQuickActions(row.game)
             .background((model.highlight == row.id || model.highlightSet.contains(row.id)) ? PlayscribeRole.action.opacity(0.15) : .clear)
             .squeezePop(id: row.id, isNew: model.highlightSet.contains(row.id))
@@ -1528,7 +1512,7 @@ struct GameTile: View {
     }
 
     var body: some View {
-        tile.tourAnchor(.openGame)
+        tile.tourAnchor(opening: row.game)
     }
 
     private var tile: some View {
@@ -2122,7 +2106,10 @@ struct NotificationInviteCard: View {
     var gameName: String?
     /// The early offer's bottom inset: title and both buttons, no body line (Iris, alerts-offer spec).
     var compact = false
+    /// Tabletop at accessibility sizes: the card that leads the lower half (bug-341). Type stops at AX2 and the buttons share a row if they fit.
+    var leads = false
     @Environment(\.dynamicTypeSize) private var typeSize
+    private var stretches: Bool { typeSize.isAccessibilitySize && !leads }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private func snooze() {
@@ -2196,7 +2183,7 @@ struct NotificationInviteCard: View {
                         .accessibilityHidden(true)
                 }
                 // Accessibility sizes stack the buttons outright: ViewThatFits let a label squeeze to "Turn on al…" (AX3, Closed).
-                if typeSize.isAccessibilitySize {
+                if stretches {
                     VStack(alignment: .leading, spacing: 12) { buttons }.padding(.top, 6)
                 } else {
                     ViewThatFits(in: .horizontal) {
@@ -2213,7 +2200,7 @@ struct NotificationInviteCard: View {
         .fixedSize(horizontal: false, vertical: true)
         // The early offer is a pinned inset, so it keeps to AX3 text: at AX5 the title and two stacked buttons were taller than
         // Tabletop's lower half and ran off the bottom (#816). The in-list card scrolls and keeps AX5.
-        .dynamicTypeSize(...(compact ? DynamicTypeSize.accessibility3 : DynamicTypeSize.accessibility5))
+        .dynamicTypeSize(...(leads ? DynamicTypeSize.accessibility2 : compact ? DynamicTypeSize.accessibility3 : DynamicTypeSize.accessibility5))
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(PlayscribeRole.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         // A sideways swipe dismisses it; a vertical drag that starts on the card scrolls the page (SideSwipe, #635).
@@ -2237,7 +2224,7 @@ struct NotificationInviteCard: View {
             }
         } label: {
             Text(denied ? "Open Settings" : "Turn on alerts").multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true).frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil)
+                .fixedSize(horizontal: false, vertical: true).frame(maxWidth: stretches ? .infinity : nil)
         }
         .buttonStyle(.borderedProminent).buttonBorderShape(typeSize.isAccessibilitySize ? .roundedRectangle(radius: 14) : .capsule)
         .foregroundStyle(PlayscribeRole.onAction)
@@ -2245,7 +2232,7 @@ struct NotificationInviteCard: View {
         .tappableFrame()
         Button { snooze() } label: {
             Text("Not now").multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true).frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil)
+                .fixedSize(horizontal: false, vertical: true).frame(maxWidth: stretches ? .infinity : nil)
         }
             .buttonStyle(.bordered).buttonBorderShape(typeSize.isAccessibilitySize ? .roundedRectangle(radius: 14) : .capsule)
             .controlBorder(.outlinedButton, in: RoundedRectangle(cornerRadius: typeSize.isAccessibilitySize ? 14 : 999, style: .continuous))
@@ -2545,7 +2532,7 @@ private struct EarlyAlertsOffer: ViewModifier {
     }
 }
 
-/// The first alerts offer's card: pinned as the Library's bottom inset, or (Tabletop at accessibility sizes, bug-135) in the page.
+/// The first alerts offer's card: pinned as the Library's bottom inset, or (Tabletop at accessibility sizes, bug-135, bug-341) first in the lower half.
 struct EarlyOfferCard: View {
     @Environment(AppModel.self) private var model
     @State private var pinID = UUID()
@@ -2556,7 +2543,7 @@ struct EarlyOfferCard: View {
     var body: some View {
         let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - 24) } : nil
         if inPage {
-            NotificationInviteCard(gameName: nil, compact: true)
+            NotificationInviteCard(gameName: nil, compact: true, leads: true)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityElement(children: .contain)
@@ -2582,8 +2569,39 @@ struct EarlyOfferCard: View {
                 .accessibilityLabel("Alerts offer")
                 .accessibilityIdentifier("alertsOffer")
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { model.earlyOfferHeight = $0 }
-                .onDisappear { model.earlyOfferHeight = 0; if model.pinnedCard?.id == pinID { model.pinnedCard = nil } }
+                // The height too: cleared by a card already replaced, it read 0 in Book after an unfold and the right page was cut (bug-341).
+                .onDisappear { if model.pinnedCard?.id == pinID { model.pinnedCard = nil; model.earlyOfferHeight = 0 } }
         }
+    }
+}
+
+/// Book's Library is one scroll view under two pages, and the alerts offer, the pill and the toasts sit on the left page only. Their cream and
+/// fade ran across both, so the right page lost the foot of its card and the tops of its tiles (Iris, Book at the largest text). Here each
+/// page has a bottom edge of its own: the left one above whatever sits on it, the right one at the bottom of the screen. The scroll view
+/// keeps its size, and the room the messages take is added to the end of its scroll.
+struct BookPagesBottom: ViewModifier {
+    @Environment(AppModel.self) private var model
+    @Environment(\.duo) private var duo
+    var active: Bool
+    @State private var frame: CGRect = .zero
+
+    func body(content: Content) -> some View {
+        let pad = active ? MessageClearance.pad(page: frame, message: model.messageFrame) : 0
+        content
+            .safeAreaPadding(.bottom, pad)
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0 }
+            .overlay {
+                if active, let fold = duo.division {
+                    HStack(spacing: 0) {
+                        Color.clear.frame(width: max(0, fold.midX - frame.minX)).fadesAtBottomEdge().offset(y: -pad)
+                        // This frame ends above the pinned offer; the right page runs on to the bottom of the screen.
+                        Color.clear.fadesAtBottomEdge().offset(y: model.earlyOfferHeight)
+                    }
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+                }
+            }
+            .transaction(value: pad) { $0.animation = nil }
     }
 }
 
