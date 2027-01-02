@@ -2372,6 +2372,18 @@ domedead|domedead-tab|domedead-out|domedead-out-tab) # -out: as the outside-play
   for q in 1 2 3; do y0=580; y1=420; [[ "$s" == *-tab ]] && { y0=640; y1=480; }; sim-use swipe --from 200,$y0 --to 200,$y1 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap "$s" "6-swipe-$q"; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Know when|Turn on alerts|"Not now"|alertsOffer' | sed "s/^/$s swipe-$q: /"; done
   # bug-325 (Jun, Nadia): in Closed the offer lies over the search field and the Latest updates pager, which the list still lists. Does a tap on the card's own words reach what is under it?
   [ "$s" = domedead-out-tab ] && { launch -UIPreferredContentSizeCategoryName $AX5; sleep 10; snap "$s" 7-closed-before-tap; ddout before-tap; for p in "200 405" "200 482" "355 520"; do read -r x y <<<"$p"; sim-use tap -x "$x" -y "$y" --device "$UDID" >/dev/null 2>&1; sleep 3; snap "$s" "7-tap-$y"; echo "$s tap $p: $(ddline '#alertsOffer|Know when' | cut -c1-120) | keyboard: $(ddline '#Search|#shift' | cut -c1-60)"; done; } ;;
+br324) # Quinn, #1243 (bug-324, bug-344) at 7488e412. Real games first: No Man's Sky's and Dawnwalker's break pages over a year, Elden Ring 1.17.2. Then the invented update: notes not held (Closed, Tabletop) and the plain four-day-old line. The publisher's link is measured, never tapped (bug-343).
+  L=UICTContentSizeCategoryL
+  bt() { sim-use ui --device "$UDID" 2>/dev/null | grep -E "#noPatchNotes|known only|seen on PC only|have the patch notes|No patch notes|Link|page on|Official news|#sourceLink|in the last year|in this count" | cut -c1-260 | sed "s/^/br324 $1: /"; }
+  bc() { launch -qaRoute "$2" -UIPreferredContentSizeCategoryName "$3"; sleep "$5"; snap br324 "$1-0"; bt "$1-0"; local q; for q in $(seq 1 "$4"); do sim-use swipe --from 200,530 --to 200,230 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap br324 "$1-$q"; bt "$1-$q"; done; }
+  launch -qaRoute comeback/no-mans-sky/yearormore -UIPreferredContentSizeCategoryName $L; sleep 40
+  bc nms-std comeback/no-mans-sky/yearormore $L 2 20; bc nms-ax5 comeback/no-mans-sky/yearormore $AX5 4 20
+  bc dawn-std comeback/dawnwalker/yearormore $L 1 20; bc dawn-ax5 comeback/dawnwalker/yearormore $AX5 4 15
+  launch -qaRoute add-via-search/119133 -UIPreferredContentSizeCategoryName $L; sleep 30; snap br324 elden-std; bt elden-std
+  bc held-std no-notes-update/dawnwalker/not-held $L 1 8; bc held-ax5 no-notes-update/dawnwalker/not-held $AX5 3 8
+  bc old-std no-notes-update/dawnwalker/old $L 0 8; bc old-ax5 no-notes-update/dawnwalker/old $AX5 2 8
+  for z in std:$L ax5:$AX5; do launch -qaRoute no-notes-update/dawnwalker/not-held -UIPreferredContentSizeCategoryName "${z#*:}"; sleep 6; fold 90 portrait; sleep 8; snap br324 "tabletop-${z%%:*}-0"; bt "tabletop-${z%%:*}-0"
+    sim-use swipe --from 200,880 --to 200,620 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap br324 "tabletop-${z%%:*}-1"; bt "tabletop-${z%%:*}-1"; done ;;
 stuck82c) # Quinn, #1220 at e1011992, on top of #1229: real games first (a simulated update stays for later launches). Control Resonant is launched twice, because its first launch only loads the history; each page from its top, a still at every swipe.
   sr() { : > /tmp/sp.txt; launch -qaRoute "comeback/$2" -UIPreferredContentSizeCategoryName "$3"; sleep "$5"; snap stuck82c "$1-00"; sim-use ui --device "$UDID" 2>/dev/null >> /tmp/sp.txt
     for q in $(seq -w 1 "$4"); do sim-use swipe --from 200,530 --to 200,200 --duration 0.9 --device "$UDID" >/dev/null 2>&1; sleep 2; snap stuck82c "$1-$q"; sim-use ui --device "$UDID" 2>/dev/null >> /tmp/sp.txt; done
