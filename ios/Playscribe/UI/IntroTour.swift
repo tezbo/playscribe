@@ -283,6 +283,7 @@ struct TourOverlay: View {
     }
 
     private var covered: Bool { model.tourCovered }
+    private var cardUp: Bool { !covered && (model.tourWelcome || model.tourStep != nil || first != nil) }
     private var empty: Bool { model.data.collection.isEmpty }
     /// AX sizes with room for a wide card: Skip tour and Next sit side by side and the body gets the width.
     private var wide: Bool {
@@ -353,7 +354,7 @@ struct TourOverlay: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            if !covered, model.tourWelcome || model.tourStep != nil || first != nil {
+            if cardUp {
                 let step = model.tourStep
                 let aim = placed(by: step)
                 let docked = TourLayout.card(size: cardSize, target: aim, container: duo.size, pose: place.pose,
@@ -368,7 +369,7 @@ struct TourOverlay: View {
                     TourFade(lit: parts.lit, link: parts.link, open: step == .openGame ? parts.lit.first : nil,
                              key: "\(step?.rawValue ?? -1) \(first?.id ?? "") \(duo.pose.rawValue) \(duo.isLandscape) \(pageOnLeft)",
                              ready: spots.moving == 0 && cardSize != .zero)
-                        .transition(.opacity)
+                        .transition(TourFadeLeaves.transition)
                     // VoiceOver: the faded page is hidden whole, so the lit game is offered here (Iris, 2 Jan). A tap still lands on its tile.
                     if let game = litTile?.game, let hole = parts.lit.first {
                         Color.clear.frame(width: hole.width, height: hole.height)
@@ -382,14 +383,15 @@ struct TourOverlay: View {
                             .offset(x: hole.minX, y: hole.minY)
                     }
                 }
-                card(step: step, pointed: step == .openGame && aim != nil)
-                    .frame(width: frame.width)
-                    .onGeometryChange(for: CGSize.self) { $0.size } action: { cardSize = $0 }
-                    .offset(x: frame.minX, y: frame.minY)
-                    .opacity(cardSize == .zero ? 0 : 1)
-                    .onChange(of: cardSize == .zero ? nil : frame.minY + origin.y, initial: true) { _, y in spots.cardTop = y }
-                    .onDisappear { spots.cardTop = nil }
-                    .transition(.opacity)
+                TourCardPlace(frame: frame, placed: cardSize != .zero && !(aim == nil && step == .updates && !empty), onShown: { focused = true }) {
+                    card(step: step, pointed: step == .openGame && aim != nil)
+                        .onGeometryChange(for: CGSize.self) { $0.size } action: { cardSize = $0 }
+                }
+                .onChange(of: cardSize == .zero ? nil : frame.minY + origin.y, initial: true) { _, y in spots.cardTop = y }
+                // The next step's card is up before this one has faded out, and keeps its own top.
+                .onDisappear { if !cardUp { spots.cardTop = nil } }
+                .id(step.map { "step \($0.rawValue)" } ?? (first == nil ? "welcome" : "first"))
+                .transition(.asymmetric(insertion: .identity, removal: .opacity))
             }
         }
         .frame(width: duo.size.width, height: duo.size.height, alignment: .topLeading)
@@ -413,7 +415,7 @@ struct TourOverlay: View {
         .onChange(of: first?.id, initial: true) { _, id in
             guard id != nil else { return }
             AccessibilityNotification.Announcement("\(TourFirstUpdateCopy.spokenTitle(onPS5: TourFirstUpdateCopy.sayPS5(first))). \(firstLine)").post()
-            focused = true
+            focused = false   // the card takes it once it shows
         }
         // A history that loads late can move the game's newest update (bug-228b): the step follows it.
         .onChange(of: model.tourTipRelease.map { model.tourTipStillNewest($0) }) { _, still in if still == false { model.tourFollowsNewest() } }
@@ -421,7 +423,7 @@ struct TourOverlay: View {
             guard let step else { return }
             AccessibilityNotification.Announcement(step.announcement(emptyLibrary: empty, bottomBar: bottomBar, counts: model.tourCounts,
                                                                         hasGame: step != .openGame || model.tourHasGameToOpen)).post()
-            focused = true
+            focused = false
         }
     }
 
@@ -506,7 +508,6 @@ struct TourOverlay: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(model.tourWelcome ? "tourWelcome" : "tourCard")
         .accessibilityAction(.escape) { if step?.isLast == true { model.advanceTour() } else if !model.tourWelcome { model.skipTour() } }
-        .onAppear { if model.tourWelcome { focused = true } }
     }
 
     /// Points by word and picture: the tab's own glyph and label, and where it is in this pose.
@@ -555,12 +556,12 @@ struct TourOverlay: View {
             .accessibilityIdentifier("tourSkipTour")
     }
     private func next(_ step: TourStep) -> some View {
-        primary(step.primary) { model.advanceTour() }
+        primary(step.primary) { if model.tourStep == step { model.advanceTour() } }   // not from a card on its way out
             .accessibilityHint(step.isLast ? "Finishes the tour" : "Shows the next tip")
             .accessibilityIdentifier(step.isLast ? "tourDone" : "tourNext")
     }
     private var nextFromFirst: some View {
-        primary(TourStep.openGame.primary) { model.tourTipNext() }
+        primary(TourStep.openGame.primary) { if first != nil { model.tourTipNext() } }
             .accessibilityHint("Shows the next tip")
             .accessibilityIdentifier("tourNext")
     }

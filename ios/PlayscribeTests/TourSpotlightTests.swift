@@ -95,4 +95,14 @@ struct TourSpotlightTests {
         #expect(path.contains(CGPoint(x: 50, y: 50), eoFill: true))
         #expect(path.contains(CGPoint(x: -60, y: 300), eoFill: true))
     }
+
+    @Test("The fade leaves with no lit part: whole from the first moment, then gone")
+    func fadeLeaves() {
+        let showing = TourFadeLeaves.opacity(gone: 0)
+        #expect(showing.lit == 1 && showing.plain == 0)
+        let leaving = TourFadeLeaves.opacity(gone: 0.25)
+        #expect(leaving.lit == 0 && leaving.plain == 0.75)
+        let left = TourFadeLeaves.opacity(gone: 1)
+        #expect(left.lit == 0 && left.plain == 0)
+    }
 }

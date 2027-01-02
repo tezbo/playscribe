@@ -208,7 +208,8 @@ struct TourFade: View {
 
     /// On a faded cream page the brown ring is lost, so the light outline is the page's own cream.
     private var ink: Color { scheme == .dark ? PlayscribeRole.tourRing : PlayscribeRole.bg }
-    private var fade: Color {
+    private var fade: Color { Self.ground(scheme, contrast) }
+    static func ground(_ scheme: ColorScheme, _ contrast: ColorSchemeContrast) -> Color {
         let strength = contrast == .increased ? 0.8 : scheme == .dark ? 0.66 : 0.6
         return (scheme == .dark ? Color.black : Color(red: 9 / 255, green: 8 / 255, blue: 12 / 255)).opacity(strength)
     }
@@ -257,6 +258,59 @@ struct TourFade: View {
         }
         .onAppear { StatusBarTone.shared.setFaded(true) }
         .onDisappear { StatusBarTone.shared.setFaded(false) }
+    }
+}
+
+/// How the fade leaves: its lit parts close at once and the plain fade goes, so none of the next page is lit on the way out (Iris, #1244).
+struct TourFadeLeaves: ViewModifier, Animatable {
+    /// 0 while it shows, 1 once it has gone.
+    nonisolated var gone: Double
+    nonisolated var animatableData: Double { get { gone } set { gone = newValue } }
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    nonisolated static func opacity(gone: Double) -> (lit: Double, plain: Double) { gone <= 0 ? (1, 0) : (0, max(0, 1 - gone)) }
+
+    func body(content: Content) -> some View {
+        let o = Self.opacity(gone: gone)
+        ZStack {
+            content.opacity(o.lit)
+            TourFadeShape(holes: []).fill(TourFade.ground(scheme, contrast)).opacity(o.plain)
+                .allowsHitTesting(false).accessibilityHidden(true)
+        }
+    }
+
+    static var transition: AnyTransition {
+        .asymmetric(insertion: .opacity, removal: .modifier(active: TourFadeLeaves(gone: 1), identity: TourFadeLeaves(gone: 0)))
+    }
+}
+
+/// One step's card. Each step has its own (Iris, #1244: one card that slid and changed its words left its buttons behind on the page): it
+/// waits unseen until its place has held, then fades in there, and fades out whole where it was. Nothing slides.
+struct TourCardPlace<Card: View>: View {
+    var frame: CGRect
+    /// False while what the card points at has not been laid out yet.
+    var placed: Bool
+    var onShown: () -> Void
+    @ViewBuilder var card: Card
+    @State private var shown = false
+
+    private struct Look: Equatable { var frame: CGRect; var placed: Bool }
+
+    var body: some View {
+        card
+            .frame(width: frame.width)
+            .offset(x: frame.minX, y: frame.minY)
+            .opacity(shown ? 1 : 0)
+            .allowsHitTesting(shown)
+            .task(id: Look(frame: frame, placed: placed)) {
+                guard !shown else { return }
+                // A page with nothing to point at still gets its card, a little later.
+                try? await Task.sleep(for: .milliseconds(placed ? 100 : 700))
+                guard !Task.isCancelled else { return }
+                withAnimation(.easeOut(duration: 0.2)) { shown = true }
+                onShown()
+            }
     }
 }
 
