@@ -446,7 +446,18 @@ tourover) # Evidence only: "That's the tour." lasts 4 s and a tap by sim-use can
     for i in 01 02 03 04 05 06 07 08 09 10 11 12 13 14; do xcrun simctl io "$UDID" screenshot --display="$d" "$OUT/$SHA-tourover-$n-$i-shot.png" >/dev/null 2>&1; sleep 0.7; done; wait $!; }
   tov closed-ax5 $AX5
   tov closed-std UICTContentSizeCategoryL
-  ;;
+  # Iris, 2 Jan: a held Undo toast over the cover at the largest text: a still, a slow drag past the cover's end and back on video, the
+  # layout-loop watch's log, then Undo has to answer (a frozen app would not).
+  t0=$(date '+%Y-%m-%d %H:%M:%S')
+  launch -qaRoute quick/undo/hold -UIPreferredContentSizeCategoryName $AX5; sleep 5; snap tourover undo-1-cover
+  ud=$(did); xcrun simctl io "$UDID" recordVideo --display="$ud" --force "$OUT/$SHA-tourover-undo-drag.mov" >/dev/null 2>&1 & vp=$!; sleep 3
+  sim-use swipe --from "200,330" --to "200,60" --duration 5 --device "$UDID" >/dev/null 2>&1; sleep 1
+  sim-use swipe --from "200,330" --to "200,60" --duration 5 --device "$UDID" >/dev/null 2>&1; sleep 1; snap tourover undo-2-past
+  sim-use swipe --from "200,80" --to "200,340" --duration 5 --device "$UDID" >/dev/null 2>&1; sleep 1
+  sim-use swipe --from "200,80" --to "200,340" --duration 5 --device "$UDID" >/dev/null 2>&1; sleep 1
+  kill -INT $vp; wait $vp 2>/dev/null; snap tourover undo-3-back
+  echo "tourover loops: $(xcrun simctl spawn "$UDID" log show --start "$t0" --predicate 'eventMessage CONTAINS "qa-layout-loop"' --style compact 2>/dev/null | grep -c 'qa-layout-loop: ')"
+  sim-use tap --label "Undo" --device "$UDID"; sleep 3; snap tourover undo-4-undone ;;
 tt) # Tabletop/Open shots with an assertion: TT_ROUTE, TT_STEPS ("angle:orientation ..."), TT_AX5 (yes|no); pose line and tree per step
   extra=(); [ "${TT_AX5:-no}" = yes ] && extra=(-UIPreferredContentSizeCategoryName $AX5)
   launch -qaRoute "${TT_ROUTE:-library/playing}" -qaOverlay YES ${extra[@]+"${extra[@]}"}
