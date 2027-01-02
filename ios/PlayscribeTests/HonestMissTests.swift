@@ -64,8 +64,30 @@ struct HonestMissTests {
         #expect(!HonestMiss.notesOnTheWay(fresh, now: edge.addingTimeInterval(72 * 3600 + 60)))
     }
 
+    /// bug-344: Elden Ring 1.17.2 links the publisher's notes, which we don't hold. Fortnite's link goes to a status page with no notes.
+    @Test func notesWeKnowOfButDontHoldAreNeverNotFound() {
+        func linked(_ id: String, daysAgo: Double, source: String = "ps5-confirmed", notes: Bool = false) -> Release {
+            var r = release(id, "Patch 1.17.2", .ps5, daysAgo: daysAgo, notes: notes)
+            r.sourceIDs = [source]
+            r.links = Release.Links(steamNotes: nil, ps5Page: URL(string: "https://www.example.com/news/patch-1-17-2"))
+            return r
+        }
+        #expect(HonestMiss.pageLine(linked("a", daysAgo: 70)) == "Playscribe doesn’t have the patch notes for this update.")
+        #expect(HonestMiss.pageLine(linked("a", daysAgo: 1)) == HonestMiss.pageNotHeld, "nor does it say we are looking for them")
+        #expect(HonestMiss.pageLine(linked("f", daysAgo: 70, source: "fortnite-epic-status")) == HonestMiss.pageNoNotes)
+        #expect(!HonestMiss.notHeld(linked("n", daysAgo: 70, notes: true)), "the line goes when the notes arrive")
+        let plain = (1...3).map { release("p\($0)", "Update \($0)", .ps5, daysAgo: Double($0), notes: false) }
+        #expect(HonestMiss.noNotesRunLine(plain) != nil && HonestMiss.noNotesRunLine(plain + [linked("a", daysAgo: 9)]) == nil)
+
+        func reason(_ rs: [Release]) -> String? { ComebackSummary(releases: rs, since: .now.addingTimeInterval(-90 * day)).reasonLine("Base.", lead: .fixes) }
+        #expect(reason([linked("a", daysAgo: 70)]) == "Base. Playscribe doesn’t have the patch notes for this update.")
+        #expect(reason([linked("a", daysAgo: 70), linked("b", daysAgo: 80)]) == "Base. Playscribe doesn’t have the patch notes for these updates.")
+        #expect(reason([linked("a", daysAgo: 70), plain[0]]) == "Base.", "no one sentence is true of both")
+        #expect(reason([plain[0]]) == "Base. No patch notes found for this update yet.")
+    }
+
     @Test func copyHasNoPromisesAndCurlyApostrophes() {
-        for t in [HonestMiss.pageNoNotes, HonestMiss.pageNotesOnTheWay, HonestMiss.pcOnlyBand, HonestMiss.rowNoNotes] {
+        for t in [HonestMiss.pageNoNotes, HonestMiss.pageNotHeld, HonestMiss.pagesNotHeld, HonestMiss.notHeldLink, HonestMiss.pageNotesOnTheWay, HonestMiss.pcOnlyBand, HonestMiss.rowNoNotes] {
             for w in ["soon", "will", "we’ll", "'"] { #expect(!t.lowercased().contains(w)) }
         }
         #expect(HonestMiss.pcOnlyBand == "PC only. This update isn’t on PS5.")

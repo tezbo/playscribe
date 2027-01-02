@@ -2365,11 +2365,13 @@ final class AppModel {
         // "no-notes-update/<game>[/page]" adds a live PS5 update with no notes (state 1), likewise.
         // "/old" (s-notes-alert-app-copy): the update went live four days ago, outside the 72 hour window, so the page shows the plain
         // "No patch notes found" line instead of the "on the way" one.
+        // "/not-held" (bug-344): four days old too, with its notes on a publisher's page we link but don't hold.
         case "pc-only" where parts.count == 1 || parts.count == 2, "no-notes-update" where parts.count == 1 || parts.count == 2:
             let gameID = parts[0]
             let pc = url.host() == "pc-only"
             let now = Date.now
-            let old = parts.contains("old")
+            let notHeld = parts.contains("not-held")
+            let old = parts.contains("old") || notHeld
             let live = Field(value: old ? now.addingTimeInterval(-4 * 86_400) : now, verification: Verification.official, sourceID: "simulated", checkedAt: now)
             // A PC-only patch: live on PC, and the PS5 row says not planned (a release with no PS5 row at all is hidden from the
             // game's history; ps5State). A PS5 patch: live and official on PS5.
@@ -2377,11 +2379,12 @@ final class AppModel {
                 ? [PlatformRelease(platform: .pc, status: .live, version: nil, liveAt: live, bundles: [], verification: .official),
                    PlatformRelease(platform: .ps5, status: .notPlanned, version: nil, liveAt: nil, bundles: [], verification: .official)]
                 : [PlatformRelease(platform: .ps5, status: .live, version: nil, liveAt: live, bundles: [], verification: .official)]
-            let release = Release(
+            var release = Release(
                 id: "qa-\(url.host() ?? "x")-\(gameID)", gameID: gameID, displayName: pc ? "Patch 9.7" : "Update 9.6",
-                kind: .patch, kindBasis: .studio, announcedAt: now, notes: [], sourceIDs: [],
+                kind: .patch, kindBasis: .studio, announcedAt: now, notes: [], sourceIDs: notHeld ? ["ps5-confirmed"] : [],
                 platforms: platforms,
                 headline: nil, summary: nil, keyChanges: [], simulated: true, arrivesAt: now)
+            if notHeld { release.links = Release.Links(steamNotes: nil, ps5Page: URL(string: "https://www.bandainamcoent.com/news")) }
             data.simulated.removeAll { $0.id == release.id }
             data.simulated.insert(release, at: 0)
             tick()   // releases() hides anything arriving after the model's clock

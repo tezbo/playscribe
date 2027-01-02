@@ -23,7 +23,9 @@ enum HonestMiss {
     /// swipes straight to a row may never hear this line). "Yet", as N-12: Playscribe keeps looking. Nil for a shorter run.
     static func noNotesRunLine(_ newestFirst: [Release]) -> String? {
         let n = noNotesRun(newestFirst).count
-        return n >= noNotesRunMinimum ? noNotesRunWords(n) : nil
+        // bug-344: "found yet" isn't true of an update whose notes we know of, so such a run keeps "No notes" on each row instead.
+        guard n >= noNotesRunMinimum, !newestFirst.prefix(n).contains(where: notHeld) else { return nil }
+        return noNotesRunWords(n)
     }
     nonisolated static func noNotesRunWords(_ n: Int) -> String { "No patch notes found yet for the last \(n) PS5 updates." }
 
@@ -47,6 +49,18 @@ enum HonestMiss {
     /// The update page, where the notes would be.
     nonisolated static let pageNoNotes = "No patch notes found for this update yet."
 
+    /// bug-344 (Nadia): the publisher's own page lists this PS5 update and we link it, but we don't hold its notes (Elden Ring 1.17.2), so
+    /// "found yet" would be untrue. The feed marks each update confirmed by hand on such a page with this source (docs/ps5-patch-data.md,
+    /// `ps5Confirmed`). A link alone isn't enough: Fortnite's go to a status page that has no notes either.
+    nonisolated static func notHeld(_ r: Release) -> Bool {
+        hasNoNotes(r) && r.links?.ps5Page != nil && r.sourceIDs.contains("ps5-confirmed")
+    }
+    nonisolated static let pageNotHeld = "\(Brand.name) doesn’t have the patch notes for this update."
+    /// The second sentence, only where that link is on the same page below it (Ezra).
+    nonisolated static let notHeldLink = "The link below goes to the publisher’s page."
+    /// The break page, when every counted update is one of those.
+    nonisolated static let pagesNotHeld = "\(Brand.name) doesn’t have the patch notes for these updates."
+
     /// s-notes-alert-app-copy: the first 72 hours after a PS5 update goes live (the window the "patch notes added" alert uses), the
     /// page says what the app does, present tense, no promise (Ezra). After that it is `pageNoNotes`.
     static let pageNotesOnTheWay = "No patch notes found yet. \(Brand.name) looks for them every time it checks for updates."
@@ -58,7 +72,9 @@ enum HonestMiss {
     }
 
     /// The line the update page shows where the notes would be.
-    static func pageLine(_ r: Release, now: Date = .now) -> String { notesOnTheWay(r, now: now) ? pageNotesOnTheWay : pageNoNotes }
+    static func pageLine(_ r: Release, now: Date = .now) -> String {
+        notHeld(r) ? pageNotHeld : notesOnTheWay(r, now: now) ? pageNotesOnTheWay : pageNoNotes
+    }
 
     /// State 2, game page, above the update list. `releases` are one game's, newest first by any platform's date.
     /// Nil when the newest patch is on PS5 (or there are no patches at all).
