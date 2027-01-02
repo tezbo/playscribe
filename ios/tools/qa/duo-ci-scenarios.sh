@@ -1313,7 +1313,8 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     launch -qaRoute settings $TOURARGS
     [ $# -gt 0 ] && { fold "$@"; sleep 3; }; settled "$name" settings "$@" || return 0
     for i in $(seq 1 24); do
-      tapId replayTour && sim-use ui --device "$UDID" 2>/dev/null | grep -qE "Tour, step|tourWelcome" && break
+      # The replay opens one of the demo Library's own games once its history has loaded (bug-338), so give it up to 20 s.
+      if tapId replayTour; then for w in 1 2 3 4 5 6 7 8 9 10; do sleep 2; sim-use ui --device "$UDID" 2>/dev/null | grep -qE "Tour, step|tourWelcome" && break 2; done; fi
       ui=$(sim-use ui --device "$UDID" 2>/dev/null)
       pf=$(echo "$ui" | grep -E '"Settings"|Pause all' | head -2 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()' | tail -1)
       hf=$(echo "$ui" | grep 'Heading  "Settings"' | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()')
@@ -1328,22 +1329,47 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
       sleep 2; snap tourgate "$name-0-welcome"
       sim-use tap --label "Take the tour" --device "$UDID" >/dev/null 2>&1; sleep 4
     fi
-    # s-tour-b-01: Replay tour (and the welcome's Take the tour) opens on the pick-games screen; Skip for now leads on to step 1 (the picker
-    # itself is the -pick step below). Run 51797220258 (ax5 Tabletop): the old walk waited for a welcome that Replay never shows, so
-    # steps 1 to Done were all stills of the picker.
+    # bug-338: with games in the Library a replay skips the pick-games screen (the -pick step below shoots that).
     if sim-use ui --device "$UDID" 2>/dev/null | grep -q "tourPickSkip"; then
-      sim-use tap --label "Skip for now" --device "$UDID" >/dev/null 2>&1; sleep 4
-    else echo "FAIL tourgate $name: the pick-games screen was not on screen after Replay"; FAILED="$FAILED tourgate-$name-pick-first"; fi
+      echo "FAIL tourgate $name: a replay with games in the Library asked for games"; FAILED="$FAILED tourgate-$name-asked"; fi
     sleep 3; snap tourgate "$name-1"
     drag7 "$name-1drag"
-    sim-use tap --label "Next" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-2"
+    # Tapped by id: the update page under the card has its own "Next" (the notes pager), so a tap by label named two buttons
+    # and did nothing (run 53209113725). A step that doesn't follow its tap fails by name, with what the outline held.
+    tapId tourNext || echo "tourgate $name: no tourNext to tap"; sleep 1; snap tourgate "$name-2"
+    local after; after=$(sim-use ui --device "$UDID" 2>/dev/null)
+    echo "$after" | grep -q "#tourDone" || { echo "FAIL tourgate $name: step 2 did not follow Next: $(echo "$after" | grep -E 'Tour, step|#tour|"Next' | cut -c1-120 | tr '\n' ';')"; FAILED="$FAILED tourgate-$name-step2"; }
     drag7 "$name-2drag"
-    sim-use tap --label "Done" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-3-done"; }
+    tapId tourDone || echo "tourgate $name: no tourDone to tap"; sleep 1; snap tourgate "$name-3-done"
+    # Done says "That's the tour." for 4 s, then the outer cover notice comes (run 53216011799 shot it twice for the offer): Not now,
+    # scrolled to where it is below the screen, then the offer.
+    sleep 6; snap tourgate "$name-3b-notice"
+    local nu nf nW nH nx ny i was=
+    for i in 1 2 3 4 5 6 7 8 9; do
+      nu=$(sim-use ui --device "$UDID" 2>/dev/null); echo "$nu" | grep -q "#outerNoticeLine" || break
+      read -r nW nH <<<"$(appsize "$nu")"
+      nf=$(echo "$nu" | grep "#outerNoticeNotNow" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()')
+      ny=${nf#*,}; ny=${ny%% *}; ny=${ny%.*}
+      # Closed's sheet ends some 40 pt above the window's edge, so a button just inside the window can still be cut by it (run
+      # 53229344670 tapped it there and nothing happened): scroll on until it is well clear, or until the page stops moving.
+      if [ -n "$nf" ] && [ "$ny" -gt 0 ] && { [ $((ny + 110)) -le "${nH:-600}" ] || [ "$ny" = "$was" ]; }; then tapId outerNoticeNotNow; was=; continue; fi
+      was=$ny
+      nx=$(echo "$nu" | grep "#outerNoticeLine" | head -1 | grep -o '([0-9]*' | tr -d '('); nx=$(( ${nx:-28} + 100 ))
+      # Inside the sheet: in Book it ends at 85 % of the height, so a swipe from there missed it (run 53234535986). Tabletop scrolls below the fold.
+      local sy0=62 sy1=32; case "$name" in *tabletop*) sy0=85 sy1=60;; esac
+      sim-use swipe --from "$nx,$(( ${nH:-600} * sy0 / 100 ))" --to "$nx,$(( ${nH:-600} * sy1 / 100 ))" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1
+    done
+    # bug-339, bug-341: once those have gone, the Library's alerts offer is whole on the first screen, with no scroll.
+    sleep 3; snap tourgate "$name-4-offer"
+    local of; of=$(ls "$OUT/$SHA-tourgate-$name-4-offer-"*-ui.txt 2>/dev/null | head -1)
+    if grep -q '"Turn on alerts"' "$of" 2>/dev/null && grep -q '"Not now"' "$of"; then echo "PASS tourgate $name: the alerts offer is in the outline after Done: $(grep -E '"(Turn on alerts|Not now)"|Know when your' "$of" | grep -o '([0-9, x-]*)' | tr '\n' ' ')"
+    else echo "FAIL tourgate $name: no alerts offer on the first screen after Done"; FAILED="$FAILED tourgate-$name-offer"; fi; }
   skipgate() { local name=$1; shift
     launch -qaRoute settings $TOURARGS
     [ $# -gt 0 ] && { fold "$@"; sleep 3; }; settled "$name" settings "$@" || return 0
     for i in $(seq 1 24); do
-      tapId replayTour && sim-use ui --device "$UDID" 2>/dev/null | grep -qE "Tour, step|tourWelcome" && break
+      # The replay opens one of the demo Library's own games once its history has loaded (bug-338), so give it up to 20 s.
+      if tapId replayTour; then for w in 1 2 3 4 5 6 7 8 9 10; do sleep 2; sim-use ui --device "$UDID" 2>/dev/null | grep -qE "Tour, step|tourWelcome" && break 2; done; fi
       ui=$(sim-use ui --device "$UDID" 2>/dev/null)
       pf=$(echo "$ui" | grep -E '"Settings"|Pause all' | head -2 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()' | tail -1)
       hf=$(echo "$ui" | grep 'Heading  "Settings"' | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()')
@@ -1394,8 +1420,10 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
       # (y 450 to 170): run 51940988176's ten swipes from y 620 left the outer notice exactly where it was, so the diagnostic below prints where
       # its first lines sit before and after the swipes.
       local sw all before after; before=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#outerNoticeLine0|#tourAlertsTurnOn|Heading' | head -2 | cut -c1-140 | tr '\n' '|')
+      # The outer notice is on the right page in Book, so a swipe at x 200 scrolled nothing there (run 53234535986): start over its own words.
+      local sx; sx=$(grep "#outerNoticeLine" "$u" | head -1 | grep -o '([0-9]*' | tr -d '('); sx=$(( ${sx:-100} + 100 ))
       for sw in 1 2 3 4 5 6 7 8 9 10; do
-        sim-use swipe --from "200,380" --to "200,150" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
+        sim-use swipe --from "$sx,380" --to "$sx,150" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
         all=1; local o; o=$(sim-use ui --device "$UDID" 2>/dev/null); for id in $SCROLLREQ; do case "$id" in *"<"*) continue;; esac; echo "$o" | grep -q "#$id " || all=""; done
         [ -n "$all" ] && break
       done
@@ -1408,7 +1436,8 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     fi; }
   tourflow() { local name=$1; shift
     stepgate "$name-pick" tour/pick/selected "tourPickSearch tourPickAdd tourPickSkip tourPickSkipTour" "$@"
-    SCROLLREQ="tourAlertsTurnOn tourAlertsNotNow" stepgate "$name-first" tour/first "tourTipGotIt tourSkipTour" "$@"
+    stepgate "$name-first" tour/first "tourNext tourSkipTour" "$@"
+    stepgate "$name-second" tour/2 "tourDone" "$@"
     case "$name" in
       # bug-227: Not now is always inside the screen in Closed (a button at y 845 on a 678 pt screen cannot be tapped).
       *-closed-*) TOUR_WITHIN=1 stepgate "$name-posetip" tour/pose/prompt "poseTipButton" "$@" ;;

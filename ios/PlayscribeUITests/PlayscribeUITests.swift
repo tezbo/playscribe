@@ -1850,14 +1850,17 @@ final class IntroTourUITests: XCTestCase {
         app.buttons["tourPickSkip"].tap()
         let card = app.descendants(matching: .any)["tourCard"]
         XCTAssertTrue(card.waitForExistence(timeout: 5), "step 1 shows")
-        XCTAssertTrue(app.staticTexts["1 of 3"].exists || app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'step 1 of 3'")).count > 0)
-        for _ in 0..<2 {
-            XCTAssertTrue(app.buttons["Skip tour"].exists, "Skip tour on every step")
-            app.buttons["Next"].tap()
-            sleep(2)
-        }
-        XCTAssertTrue(app.buttons["Done"].waitForExistence(timeout: 5), "the last step says Done")
-        app.buttons["Done"].tap()
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'step 1 of 2'")).count > 0)
+        XCTAssertTrue(app.buttons["Skip tour"].exists, "Skip tour on step 1")
+        // By id: the notes pager on the update page under the card has a "Next" of its own.
+        let next = app.buttons["tourNext"]
+        XCTAssertEqual(next.label, "Next")
+        next.tap()
+        let done = app.buttons["tourDone"]
+        XCTAssertTrue(done.waitForExistence(timeout: 5), "the last step says Done")
+        XCTAssertEqual(done.label, "Done")
+        XCTAssertFalse(app.buttons["Skip tour"].exists, "Done alone on step 2 (bug-339)")
+        done.tap()
         sleep(1)
         XCTAssertFalse(card.exists, "Done ends the tour")
     }
@@ -1877,13 +1880,17 @@ final class IntroTourUITests: XCTestCase {
         tiles.element(boundBy: 1).tap()
         XCTAssertTrue(app.buttons["Add 2 games"].waitForExistence(timeout: 3), "two tiles picked reads Add 2 games")
         app.buttons["Add 2 games"].tap()
-        // s-tour-b-02: Add N games opens the first picked game on its newest update, with the one tip under its status block.
-        let tip = app.descendants(matching: .any)["tourFirstUpdateTip"]
-        XCTAssertTrue(tip.waitForExistence(timeout: 12), "the first update opens with the tour tip")
-        XCTAssertTrue(app.buttons["tourTipGotIt"].exists, "the tip has Got it")
-        app.buttons["tourTipGotIt"].tap()
-        sleep(1)
-        XCTAssertFalse(tip.exists, "Got it ends the tip")
+        // s-tour-b-02, bug-339: Add N games opens the first picked game on its newest update as step 1; Next goes on to step 2 by itself, and Done
+        // says the tour is over.
+        let next = app.buttons["tourNext"]
+        XCTAssertTrue(next.waitForExistence(timeout: 20), "the first update opens with the tour card")
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'step 1 of 2'")).count > 0)
+        next.tap()
+        let done = app.buttons["tourDone"]
+        XCTAssertTrue(done.waitForExistence(timeout: 5), "Next goes straight on to step 2")
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'step 2 of 2'")).count > 0)
+        done.tap()
+        XCTAssertFalse(done.waitForExistence(timeout: 2), "Done ends the tour")
     }
 
     func testSkipTourEndsIt() throws {
@@ -1893,7 +1900,7 @@ final class IntroTourUITests: XCTestCase {
         let card = app.descendants(matching: .any)["tourCard"]
         XCTAssertTrue(card.waitForExistence(timeout: 8), "step 1 shows")
         XCTAssertGreaterThanOrEqual(app.buttons["Skip tour"].frame.height, 44)
-        XCTAssertGreaterThanOrEqual(app.buttons["Next"].frame.height, 44)
+        XCTAssertGreaterThanOrEqual(app.buttons["tourNext"].frame.height, 44)
         app.buttons["Skip tour"].tap()
         sleep(1)
         XCTAssertFalse(card.exists, "Skip tour ends it")
