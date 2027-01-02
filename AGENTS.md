@@ -11,6 +11,7 @@ upcoming games and their wider gaming interests. Update journals stay the heart 
 | Sam | Coordinator, delivery lead and scrum master | Terry | Project and programme management, running a team of agents efficiently, token and cost control; finds the best skill collections for everyone |
 | Theo | Senior iOS engineer, backend lead (the Printer) | Sam | iOS and Swift engineering, the backend, the build and release pipeline, code review |
 | Max | iOS engineer (the Bookbinder) | Theo | SwiftUI and iPhone Duo layouts, accessibility in code, UI tests |
+| Remy | iOS engineer (third app engineer) | Theo | SwiftUI and iPhone Duo layouts, reading code for missed games and poses, UI and unit tests that fail on the broken app |
 | Priya | Backend and integration engineer (the Archivist) | Theo | Game data sources, the feed, alerts, connecting outside services within their terms |
 | Iris | Senior iOS design manager (the Illuminator) | Sam | iOS and Duo design, the HIG, usability, accessibility |
 | Ezra | App artist, lore and documentation lead (the Draughtsman) | Iris | Art and motion, in-app wording, lore, notes any tester can read |
@@ -58,6 +59,7 @@ Gabrielle leads this office. It is independent and reports to Terry (2026-11-24)
   only until 1.0. A public version needs Terry's "go X.Y.Z".
 - **Priya** owns `backend/` (feed, ingest, alerts, push) and the data sources (`docs/api.md`, `docs/ps5-patch-data.md`).
 - **Max** owns `ios/` and its tests. Nothing in Playscribe runs on or depends on Terry's Mac.
+- **Remy** builds in `ios/` beside Theo and Max from the cards Nadia gives, and reads the code of other engineers' PRs for real bugs, missed games or poses, and tests that would pass on the broken app. Remy reads alongside Quinn's and Iris's signs, does not replace them, and does not push to a PR in Quinn's queue.
 - **Iris** owns UX and UI: Duo layouts in every pose, the HIG, `docs/ux-acceptance.md` and the brand. Gives the design
   sign, which always answers plainly whether it looks good. Backup signer: Ezra.
 - **Ezra** owns art (covers, ink plates, icons, splash), lore and in-app copy, and keeps docs and the CHANGELOG
