@@ -302,15 +302,17 @@ struct ReleaseBody: View {
                 // Honest-miss state 1: said plainly, with the Checked time (state 4), as one element for VoiceOver.
                 // bug-169 (Ezra): a game whose notes no allowed source carries says two plain lines, never "found yet".
                 let unreadable = model.notesUnreadable(r.gameID)
+                let line = unreadable ? HonestMiss.pageUnreadable : HonestMiss.pageLine(r)
+                // bug-344: the update page draws its links right after this body; the list entry (no header of its own page) has none.
+                let detail = unreadable ? HonestMiss.pageUnreadableDetail : headerInPage && HonestMiss.notHeld(r) ? HonestMiss.notHeldLink : nil
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(unreadable ? HonestMiss.pageUnreadable : HonestMiss.pageLine(r))
-                    if unreadable { Text(HonestMiss.pageUnreadableDetail) }
+                    Text(line)
+                    if let detail { Text(detail) }
                     DateText(model.timeLine(r.gameID))
                 }
                 .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel(unreadable ? "\(HonestMiss.pageUnreadable) \(HonestMiss.pageUnreadableDetail) \(model.timeLineSpoken(r.gameID))"
-                                    : "\(HonestMiss.pageLine(r)) \(model.timeLineSpoken(r.gameID))")
+                .accessibilityLabel([line, detail, model.timeLineSpoken(r.gameID)].compactMap { $0 }.joined(separator: " "))
                 .accessibilityIdentifier("noPatchNotes")
                 NotesLinkRow(gameID: r.gameID)
             }
