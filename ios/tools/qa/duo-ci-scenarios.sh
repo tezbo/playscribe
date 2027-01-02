@@ -483,6 +483,11 @@ pagegap) # s-082, G-4a: every two-page screen in Book (std), the game page and t
   for r in library/playing gamepage/dawnwalker add; do
     launch -qaRoute "$r" -UIPreferredContentSizeCategoryName $AX5; fold 90 landscape-left; sleep 5; snap pagegap "book-ax5-$(echo "$r" | tr '/' '_')"
   done ;;
+pagegap2) # s-082, Iris's rest: a game's News, Companion and Gallery, the break page, Settings, the alerts offer and a message in Book; the break page in Open sideways.
+  for r in gamepage/dawnwalker/news gamepage/dawnwalker/companion gamepage/dawnwalker/gallery comeback/dawnwalker/bug settings add-game-offer quick/undo/hold; do
+    launch -qaRoute "$r"; fold 90 landscape-left; sleep 6; snap pagegap2 "book-std-$(echo "$r" | tr '/' '_')"
+  done
+  launch -qaRoute comeback/dawnwalker/bug; fold 180 landscape-left; sleep 6; snap pagegap2 open-std-comeback ;;
 pagegapgame) # s-082 before and after: the game page alone, run with app_ref main for the before
   for a in 90 180; do launch -qaRoute gamepage/dawnwalker; fold $a landscape-left; sleep 5; snap pagegapgame "a$a-std"; done ;;
 lane) # AX/VoiceOver lane (0.6.0): LANE_ROUTES (space list of -qaRoute values), each at AX5 in Closed portrait, Closed landscape and Tabletop;
