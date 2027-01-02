@@ -122,4 +122,27 @@ struct ComebackBug214Tests {
         let none = ComebackSummary(releases: [a, b], since: PlayStatus.openEnded, now: Self.now)
         #expect(none.leftOutLine == nil)
     }
+
+    /// bug-324: Dawnwalker's update of 21 September 2026 is known only from press reports. It isn't counted (bug-178), and the page says so.
+    @Test func theBreakPageSaysWhenItLeftOutAnUpdateKnownOnlyFromReports() {
+        func reported(_ day: String) -> Release {
+            var r = Self.rel("PS5 update", day, [], ver: .reported)
+            r.platforms.removeAll { $0.platform == .pc }   // no post on Steam either
+            return r
+        }
+        let counted = Self.rel("Update 1.2", "2026-11-17", [Self.item("Added a new region to explore in the north", "new")])
+        let pc = Self.rel("Patch 1.0", "2026-03-16", [Self.item("Added a bench beside the lake in the north", "new")], ver: .assumed)
+        func line(_ rs: [Release], since: Date = PlayStatus.openEnded) -> String? { ComebackSummary(releases: rs, since: since, now: Self.now).leftOutLine }
+        #expect(reported("2026-09-21").isPressOnlyPS5)
+        #expect(ComebackSummary(releases: [counted, reported("2026-09-21")], since: PlayStatus.openEnded, now: Self.now).updates.count == 1)
+        #expect(line([counted, reported("2026-09-21")]) == "1 update known only from reports isn’t in this count.")
+        #expect(line([counted, reported("2026-09-21"), reported("2026-10-09")]) == "2 updates known only from reports aren’t in this count.")
+        #expect(line([counted, reported("2026-09-21"), pc])
+                == "1 update seen on PC only isn’t in this count. 1 update known only from reports isn’t in this count.")
+        #expect(line([counted, reported("2026-09-21")], since: Self.at("2026-10-01")) == nil, "from before the break")
+        #expect(line([reported("2026-09-21")]) == nil, "no count, so nothing left out of it")
+        var ps4 = reported("2026-09-21")
+        ps4.ps4 = true
+        #expect(line([counted, ps4]) == nil, "a PS4 update is no PS5 update at all")
+    }
 }

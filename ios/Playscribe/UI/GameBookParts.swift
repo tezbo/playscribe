@@ -1017,17 +1017,21 @@ struct TabletopUpdateState: View {
             MissingUpdateView(gameID: gameID)
         } else if let r = model.readerRelease(gameID), HonestMiss.hasNoNotes(r) {
             let unreadable = model.notesUnreadable(gameID)
+            let line = unreadable ? HonestMiss.pageUnreadable : HonestMiss.pageLine(r)
+            let notHeld = !unreadable && HonestMiss.notHeld(r)
+            let detail = unreadable ? HonestMiss.pageUnreadableDetail : notHeld ? HonestMiss.notHeldLink : nil
             VStack(alignment: .leading, spacing: 2) {
                 // bug-169: two plain lines for a game whose notes we can never read, in place of the "found yet" one.
-                Text(unreadable ? HonestMiss.pageUnreadable : HonestMiss.pageLine(r))
-                if unreadable { Text(HonestMiss.pageUnreadableDetail) }
+                Text(line)
+                if let detail { Text(detail) }
                 DateText(model.timeLine(gameID))
             }
             .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(unreadable ? "\(HonestMiss.pageUnreadable) \(HonestMiss.pageUnreadableDetail) \(model.timeLineSpoken(gameID))"
-                                : "\(HonestMiss.pageLine(r)) \(model.timeLineSpoken(gameID))")
+            .accessibilityLabel([line, detail, model.timeLineSpoken(gameID)].compactMap { $0 }.joined(separator: " "))
             .accessibilityIdentifier("noPatchNotes")
+            // bug-344: the page's own links are on the view-only stage, so the one this line names is here too.
+            if notHeld { SourceLinks(release: r) }
             NotesLinkRow(gameID: gameID)
         } else if !model.ps5Releases(gameID).isEmpty {
             // Spec: the time line is on every update page. The stage is view only, so in Tabletop it leads the lower half; the list's

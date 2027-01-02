@@ -287,6 +287,9 @@ nonisolated struct ComebackSummary: Hashable {
     private var noNotesLine: String? {
         guard noNotesUpdates == updates.count else { return nil }
         if notesUnreadable { return HonestMiss.pageUnreadable }
+        // bug-344: notes we know of but don't hold are never "not found". Some held elsewhere and some not found: no sentence covers both.
+        let notHeld = updates.filter(HonestMiss.notHeld).count
+        if notHeld > 0 { return notHeld < updates.count ? nil : updates.count == 1 ? HonestMiss.pageNotHeld : HonestMiss.pagesNotHeld }
         if updates.count == 1 { return HonestMiss.pageNoNotes }
         return likely == 0 ? HonestMiss.noNotesRunWords(updates.count) : nil
     }
@@ -329,11 +332,18 @@ nonisolated struct ComebackSummary: Hashable {
     /// Updates in the window the page does not count because the game page files them under PC updates (30 days old, never confirmed on PS5).
     private(set) var pcOnlyLeftOut = 0
 
-    /// "1 update seen on PC only isn’t in this count." The tile's own words ("Seen on PC only"), never a claim about the player's PS5.
+    /// bug-324: updates in the window that only press reports name. The game page lists them, this page does not count them (bug-178).
+    private(set) var reportedLeftOut = 0
+
+    /// "1 update seen on PC only isn’t in this count." The tile's own words ("Seen on PC only"), never a claim about the player's PS5. Then
+    /// the same of updates known only from reports (bug-324); no source is named (V-3).
     var leftOutLine: String? {
-        guard pcOnlyLeftOut > 0, !updates.isEmpty else { return nil }
-        return pcOnlyLeftOut == 1 ? "1 update seen on PC only isn’t in this count."
-                                  : "\(pcOnlyLeftOut) updates seen on PC only aren’t in this count."
+        guard !updates.isEmpty else { return nil }
+        func line(_ n: Int, _ what: String) -> String? {
+            n == 0 ? nil : n == 1 ? "1 update \(what) isn’t in this count." : "\(n) updates \(what) aren’t in this count."
+        }
+        let lines = [line(pcOnlyLeftOut, "seen on PC only"), line(reportedLeftOut, "known only from reports")].compactMap { $0 }
+        return lines.isEmpty ? nil : lines.joined(separator: " ")
     }
 
     init(releases: [Release], since: Date, finished: Bool = false, now: Date = .now, launches: [ContentLaunch] = []) {
@@ -348,11 +358,14 @@ nonisolated struct ComebackSummary: Hashable {
         // "A year or more" has no date, but it is not "ever": an update older than a year, or one the game's page files under PC updates, is
         // not something the player has had since they left (Marcus, Hogwarts Legacy, c689dd1a). It counts the last year.
         let sinceDay = Self.day(since == PlayStatus.openEnded ? now.addingTimeInterval(-Self.yearOrMoreDays * 86_400) : since)
-        let inWindow = releases.filter { r in
-            // bug-178 (Quinn on #1051): a press-only row shows quietly on the game page, never as a reason to return or as "out on PS5".
-            r.ps4 != true && r.launch != true && !r.isPressOnlyPS5 && Self.day(r.announcedAt) >= sinceDay
+        let live = releases.filter { r in
+            r.ps4 != true && r.launch != true && Self.day(r.announcedAt) >= sinceDay
                 && r.platforms.contains { $0.platform == .ps5 && $0.status == .live }
         }
+        // bug-178 (Quinn on #1051): a press-only row shows quietly on the game page, never as a reason to return or as "out on PS5". The page
+        // says how many it left out (bug-324).
+        let inWindow = live.filter { !$0.isPressOnlyPS5 }
+        reportedLeftOut = live.count - inWindow.count
         // The same rule as the game page's two lists: a likely update 30 days old is a PC update there, never a PS5 one.
         updates = inWindow.filter { $0.staleLikely(now: now) == nil }.sorted { $0.announcedAt > $1.announcedAt }
         // Jun's Silksong, final candidate: "The 2 updates since your break" left out a third, 287 days old and only assumed. The page says
