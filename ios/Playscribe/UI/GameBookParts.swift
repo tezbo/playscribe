@@ -132,6 +132,8 @@ struct PageView: View {
     private var anchorKey: String { "page-\(gameID)-\(model.section(gameID).rawValue)" }
 
     private func restore() {
+        // The tour's step 1 is about this update's name, so the page starts there, not at the place the fold brought (run 53252175073).
+        if let id = model.nav.selected?[gameID], model.tourTipShowing(for: id) { position.scrollTo(edge: .top); return }
         let saved = model.nav.anchors[anchorKey]
         let mark = ReadingPlace.mark(saved)
         let y = (mark == nil ? saved : model.nav.anchors[ReadingPlace.offsetKey(anchorKey)]).flatMap(Double.init) ?? 0

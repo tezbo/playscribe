@@ -1789,7 +1789,10 @@ tourlook|tourlook-light|tourlook-dark|tourlook-ax5|tourlook-empty) # s-082 tour 
   tl_id() { sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()' | sed 's/[, x]/ /g' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}'; }
   tl_pose() { # name route fold-args...: step 1, Next, step 2
     local n=$1 r=$2 at k; shift 2
-    launch -qaRoute "$r" $TLARGS; [ $# -gt 0 ] && fold "$@"; sleep 5; snap tourlook "$n-1"
+    launch -qaRoute "$r" $TLARGS
+    # A fold the simulator can't make costs its own pose, not the poses after it (run 53252175073 stopped at Tabletop).
+    [ $# -gt 0 ] && { ( fold "$@" ) || { FAILED="$FAILED tourlook-$n-fold"; return 0; }; LASTFOLD="$1 ${2:-portrait}"; mark; }
+    sleep 5; snap tourlook "$n-1"
     # After a fold sim-use can read the old 466x678 scene for a while (run 53244870760: Next on the still, not in the tree).
     for k in 1 2 3 4 5 6 7 8; do at=$(tl_id tourNext); [ -n "$at" ] && break; sleep 3; done
     [ -n "$at" ] || { echo "FAIL tourlook $n: no Next on step 1"; FAILED="$FAILED tourlook-$n"; return 0; }

@@ -302,7 +302,7 @@ private struct TourBringsIntoView: ViewModifier {
                     guard !Task.isCancelled else { return }
                 }
                 // A fold brings the reading place with it, which can leave the update's name off the top: the page starts at its top.
-                if part == .pageName, offset > 1, let r = target(spots), r.minY < frame.minY + (duo.oneColumn ? 88 : TourSpotLayout.pad) {
+                if part == .pageName, offset > 1, let r = target(spots), !duo.oneColumn || r.minY < frame.minY + 88 {
                     position.scrollTo(y: 0)
                     try? await Task.sleep(for: .milliseconds(150))
                     guard !Task.isCancelled else { return }
@@ -342,13 +342,16 @@ extension View {
     }
 }
 
-/// Step 2 at the largest text: the whole first row is taller than the screen leaves beside the card, so its update's name goes to the top of the
+/// Step 2: the list comes up at its top. At the largest text the whole first row is taller than the screen leaves beside the card, so its update's name goes to the top of the
 /// list. A List has no scroll offset to set, so this finds the scroll view it sits in. Put it behind the name.
 struct TourNameToTop: UIViewRepresentable {
-    func makeUIView(context: Context) -> Probe { Probe() }
+    /// The largest text: the name itself goes to the top, not the list's first line.
+    var large: Bool
+    func makeUIView(context: Context) -> Probe { let p = Probe(); p.large = large; return p }
     func updateUIView(_ view: Probe, context: Context) {}
 
     final class Probe: UIView {
+        var large = false
         private var task: Task<Void, Never>?
         override init(frame: CGRect) { super.init(frame: frame); isUserInteractionEnabled = false }
         required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
@@ -365,7 +368,7 @@ struct TourNameToTop: UIViewRepresentable {
                     try? await Task.sleep(for: .milliseconds(wait))
                     guard !Task.isCancelled, let self, self.window != nil, let scroll = self.scrollView else { return }
                     let name = self.convert(self.bounds, to: scroll)
-                    let y = name.minY - scroll.adjustedContentInset.top - TourSpotLayout.pad - 4
+                    let y = self.large ? name.minY - scroll.adjustedContentInset.top - TourSpotLayout.pad - 4 : -scroll.adjustedContentInset.top
                     scroll.setContentOffset(CGPoint(x: scroll.contentOffset.x, y: max(-scroll.adjustedContentInset.top, y)), animated: false)
                 }
             }

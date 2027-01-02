@@ -15,7 +15,7 @@ struct UpdatesView: View {
             .map { max(0, duo.size.width - $0.minX) }.max() ?? 0
         // The tour's step 2 lights the first row: the list comes up at its top, with room under it for a name scrolled up to the top.
         let tour = model.tourStep == .updates
-        Group {
+        ScrollViewReader { proxy in Group {
             if ids.isEmpty {
                 ContentUnavailableView {
                     Label("Updates for your games show here", systemImage: "book.closed")
@@ -64,7 +64,15 @@ struct UpdatesView: View {
             }
         }
         .contentMargins(.bottom, tour && TourLayout.isLarge(typeSize) ? duo.size.height : nil, for: .scrollContent)
-        .id(tour)
+        // A list left scrolled far down has not built its first row: bring it back, then the row puts the list at its top. (A new identity
+        // for the list instead left Open upright without its title, run 53244870760.)
+        .task(id: tour) {
+            guard tour, let id = items.first?.id else { return }
+            try? await Task.sleep(for: .milliseconds(200))
+            guard !Task.isCancelled, TourSpots.shared.rect(.feedRow) == nil else { return }
+            proxy.scrollTo(id, anchor: .top)
+        }
+        }
         // G-4, TT-0: in Tabletop the list lives on the flat half; the standing half only titles it.
         .frame(maxHeight: duo.pose == .tabletop ? max(0, duo.size.height - (duo.division?.maxY ?? 0)) : .infinity)
         .frame(maxHeight: .infinity, alignment: .bottom)
@@ -110,7 +118,7 @@ struct FeedRow: View {
                     TitleWithTags(release: release) {
                         Text(versionsTogether: release.displayName).font(PlayscribeFont.subheadline.weight(unread ? .bold : .semibold))
                             .tourSpot(.feedName, when: tourFirst)
-                            .background { if tourFirst, TourLayout.isLarge(typeSize) { TourNameToTop().accessibilityHidden(true) } }
+                            .background { if tourFirst { TourNameToTop(large: TourLayout.isLarge(typeSize)).accessibilityHidden(true) } }
                     }
                     .overlay(alignment: Alignment(horizontal: .leading, vertical: .firstTextBaseline)) {
                         if unread {
