@@ -406,5 +406,5 @@ extension AppModel {
     }
     var tourFades: Bool { !tourCovered && !tourWelcome && (tourStep != nil || tourFirstRelease != nil) }
     /// VoiceOver reads only the card while the page is faded. "Open a game" keeps the page, as its lit game is there to be opened.
-    var tourHidesPage: Bool { tourFades && tourStep != .openGame }
+    var tourHidesPage: Bool { tourFades && (tourStep != .openGame || nav.gameID != nil) }
 }

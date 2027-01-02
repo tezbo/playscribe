@@ -356,9 +356,11 @@ extension AppModel {
         guard tourStep == .openGame, let id = nav.gameID, nav.detailReleaseID == nil else { return false }
         return Self.firstTourRelease(tourReleases(id)) != nil
     }
-    /// Whether the Library on screen has one: its own games, or its Popular row while it is empty.
+    /// Whether the Library on screen has one: its own games, or its Popular row while it is empty. Never on a game's own page, where the
+    /// step stays when that game has no notes or its history is still on its way: there is no game there to tap.
     var tourHasGameToOpen: Bool {
-        data.collection.isEmpty ? tourPopular(limit: 18).contains(where: tourOpens) : data.collection.contains { game($0.gameID).map(tourOpens) ?? false }
+        guard nav.gameID == nil else { return false }
+        return data.collection.isEmpty ? tourPopular(limit: 18).contains(where: tourOpens) : data.collection.contains { game($0.gameID).map(tourOpens) ?? false }
     }
 
     /// How far down Popular the tour looks for games with notes.
