@@ -332,6 +332,8 @@ struct LibraryShelf: View {
     /// bug-120 (Iris): where the chips follow the tiles (B-12), the hold tip goes between them, right under the tiles it is about.
     private func tipAboveChips(_ all: [AppModel.LibraryRow]) -> Bool { chipsAfterTiles && all.count >= 2 && layout == .tiles }
 
+    private var twoPages: Bool { duo.pose == .book && duo.division != nil }
+
     /// Book with any recent update: the hero carousel takes the right page's top; the left page keeps the controls, chips and grid.
     private var heroOnRightPage: Bool {
         // No recent update: the caught-up card takes the hero's place, so the two pages flow the same way (Iris, 41f0310).
@@ -899,11 +901,13 @@ struct LibraryShelf: View {
                                   fixedFade: duo.pose == .flat ? 26 : nil))
         // bug-library-tabbar-edge-fade (R-7): tiles fade out where the page ends above the floating tab bar, as on the game page.
         // Not in Tabletop: its lower half keeps its own edges.
-        .fadesAtBottomEdge(active: duo.pose != .tabletop,
+        .fadesAtBottomEdge(active: duo.pose != .tabletop && !twoPages,
                          cap: typeSize.isAccessibilitySize && duo.pose == .closed && !duo.isLandscape ? EdgeFade.axLibraryClosedCap : EdgeFade.maxHeight)
         // The pill and toasts sit at the bottom edge; the page ends above them (0.5.1 spec 2, Iris). Shared by every page.
         // No soft-edge mask: it made the Open portrait large "Library" title vanish (354d15c, 9914a80), see MessageClearance.
-        .clearsMessages(floats: coverUnderMessage)
+        // Book: one scroll view under both pages, so the left page alone ends above the offer and the messages that sit on it (Iris, 2 Jan).
+        .modifier(BookPagesBottom(active: twoPages))
+        .clearsMessages(floats: coverUnderMessage || twoPages)
         .refreshable { await model.refreshFeed() }
         // bug-079: the switched-off PS Plus card shown for a notification tap goes when the visit ends.
         .onDisappear { model.plusCardForced = false }
@@ -2567,6 +2571,36 @@ struct EarlyOfferCard: View {
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { model.earlyOfferHeight = $0 }
                 .onDisappear { model.earlyOfferHeight = 0; if model.pinnedCard?.id == pinID { model.pinnedCard = nil } }
         }
+    }
+}
+
+/// Book's Library is one scroll view under two pages, and the alerts offer, the pill and the toasts sit on the left page only. Their cream and
+/// fade ran across both, so the right page lost the foot of its card and the tops of its tiles (Iris, Book at the largest text). Here each
+/// page has a bottom edge of its own: the left one above whatever sits on it, the right one at the bottom of the screen. The scroll view
+/// keeps its size, and the room the messages take is added to the end of its scroll.
+struct BookPagesBottom: ViewModifier {
+    @Environment(AppModel.self) private var model
+    @Environment(\.duo) private var duo
+    var active: Bool
+    @State private var frame: CGRect = .zero
+
+    func body(content: Content) -> some View {
+        let pad = active ? MessageClearance.pad(page: frame, message: model.messageFrame) : 0
+        content
+            .safeAreaPadding(.bottom, pad)
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0 }
+            .overlay {
+                if active, let fold = duo.division {
+                    HStack(spacing: 0) {
+                        Color.clear.frame(width: max(0, fold.midX - frame.minX)).fadesAtBottomEdge().offset(y: -pad)
+                        // This frame ends above the pinned offer; the right page runs on to the bottom of the screen.
+                        Color.clear.fadesAtBottomEdge().offset(y: model.earlyOfferHeight)
+                    }
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+                }
+            }
+            .transaction(value: pad) { $0.animation = nil }
     }
 }
 
