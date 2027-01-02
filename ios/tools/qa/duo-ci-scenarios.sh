@@ -443,6 +443,12 @@ bookright) # Evidence only (Iris, 2 Jan): Book at the largest text with the offe
   br 1-offer add-game-offer $AX5
   br 2-message quick/undo/hold $AX5
   br 3-offer-std add-game-offer UICTContentSizeCategoryL ;;
+tourwords) # Evidence only (Quinn and Iris, 2 Jan): step 1 in the Library with no ring at the largest text, then on the page of a game with no notes.
+  launch -qaRoute tour/1/empty -UIPreferredContentSizeCategoryName $AX5; sleep 20; snap tourwords 1-library-ax5
+  launch -qaRoute tour/1/empty -qaNoFeed YES; sleep 12; snap tourwords 2-before
+  for g in $(seq 1 6); do n=$(sim-use ui --device "$UDID" 2>/dev/null | grep '#popularAdd' | sed -n ${g}p | cut -d'"' -f2 | sed 's/^Add //'); [ -z "$n" ] && break
+    echo "tourwords: opens [$n]"; sim-use tap --label "$n" --device "$UDID"; sleep 4
+    sim-use ui --device "$UDID" 2>/dev/null | grep -q "s page" && break; launch -qaRoute tour/1/empty -qaNoFeed YES; sleep 8; done; snap tourwords 3-game-page ;;
 touropen) # Evidence only (Theo, 2 Jan): the empty Library's "Open a game" with the feed loaded: what is lit, then open the first game offered, and step 1 goes on.
   launch -qaRoute tour/1/empty; sleep 25; snap touropen 1-lit
   g=$(sim-use ui --device "$UDID" 2>/dev/null | grep '#popularAdd' | head -1 | cut -d'"' -f2 | sed 's/^Add //'); echo "touropen: opens [$g]"
