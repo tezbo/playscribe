@@ -177,6 +177,10 @@ struct StatusBarToneWindowTests {
         #expect(StatusBarTone.hasSolidBar(pose: .flat, landscape: false))
         #expect(!StatusBarTone.hasSolidBar(pose: .flat, landscape: true))
         for pose in [Pose.closed, .book, .tabletop] { #expect(!StatusBarTone.hasSolidBar(pose: pose, landscape: false)) }
+        // bug-311: only Closed upright drops the bar's fill; every other pose keeps what it had.
+        #expect(StatusBarTone.runsToTopEdge(pose: .closed, landscape: false))
+        #expect(!StatusBarTone.runsToTopEdge(pose: .closed, landscape: true))
+        for pose in [Pose.book, .flat, .tabletop] { #expect(!StatusBarTone.runsToTopEdge(pose: pose, landscape: false)) }
     }
 
     /// bug-273: a Closed portrait band that runs under the rail must cover the clock and the Wi-Fi ring, or stop at the rail.

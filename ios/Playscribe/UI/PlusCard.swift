@@ -265,7 +265,7 @@ struct PlusCover: View {
                     // a fixed 72 pt tall in the compact row, so the text is also capped at four lines.
                     .overlay(Text(name).font(.system(size: 13, weight: .semibold)).multilineTextAlignment(.center)
                         .lineLimit(wide ? 4 : nil).minimumScaleFactor(wide ? 0.85 : 1)
-                        .fixedSize(horizontal: false, vertical: !wide).padding(wide ? 5 : 8).foregroundStyle(.white.opacity(0.92)))
+                        .fixedSize(horizontal: false, vertical: !wide).padding(wide ? 5 : 8).foregroundStyle(.white.opacity(0.92)))   // fixed-ground: the dark no-art plate
                     .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(.white.opacity(0.1), lineWidth: 1))
             }
         }

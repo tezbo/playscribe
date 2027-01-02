@@ -486,6 +486,8 @@ final class AppModel {
     var qaPS5Unreadable: Set<String> = []
     /// QA (route `no-notes-run/<game>/<n>/unreadable`): the game reads as notesReadable false (bug-169, Fortnite).
     var qaNotesUnreadable: Set<String> = []
+    /// QA (route `tile-lines`, bug-315): the caption each Library tile shows in place of its game's own.
+    var qaTileCaptions: [String: TileCaptionParts] = [:]
     /// QA (`.../link` on that route): the game's notesLink (s-notes-link-row-in-app), a fixed https page.
     var qaNotesLink: [String: URL] = [:]
     /// Source on add (s-07-source-on-add-app): games added this session that the feed had no page for, being read now.
@@ -620,6 +622,8 @@ final class AppModel {
             // bug-072: a cold launch never resumes on a section from an earlier session; an open game shows its newest update.
             data.nav.chapter = .updates
             data.nav.chapters = nil
+            // bug-338: a library saved with the same game twice shows it once.
+            LibraryDuplicates.mend(&data)
             // s-081-delete-my-data: after Delete my data the relay hears nothing until a game is added, across launches too.
             if storeURL == AppModel.defaultStoreURL { PushRegistrar.held = data.relayHeldAfterDelete == true }
         } else {
@@ -816,6 +820,7 @@ final class AppModel {
 
     /// Opens a game page without adding it to the library (opening is not a watchlist action).
     func browseGame(_ game: CatalogGame) {
+        let game = libraryGame(game)
         if entry(game.id) == nil { browsedGames[game.id] = game }
         openGame(game.id)
     }
@@ -845,7 +850,12 @@ final class AppModel {
 
     func game(_ id: String) -> CatalogGame? { games[id] }
 
-    func entry(_ gameID: String) -> CollectionEntry? { data.collection.first { $0.gameID == gameID } }
+    /// The library's entry for a game. An "igdb-<n>" id finds the bundled game's entry too: they are one game (bug-338).
+    func entry(_ gameID: String) -> CollectionEntry? {
+        if let e = data.collection.first(where: { $0.gameID == gameID }) { return e }
+        guard let id = LibraryDuplicates.bundledID(gameID) else { return nil }
+        return data.collection.first { $0.gameID == id }
+    }
 
     /// Every visible release for a game, newest first. Pending releases are never shown.
     /// s-09: what the comeback page shows for a game, from the player's own play status (we ask, never guess): a break or a finish,
@@ -980,7 +990,7 @@ final class AppModel {
     }
 
     func release(_ gameID: String, _ releaseID: String) -> Release? {
-        releases(gameID).first { $0.id == releaseID }
+        releases(gameID).first { $0.id == releaseID } ?? pcPatches(gameID).first { $0.id == releaseID }
     }
 
     func ps5Releases(_ gameID: String) -> [Release] {
@@ -999,9 +1009,28 @@ final class AppModel {
     func timelineSplit(_ gameID: String, skipping: String? = nil) -> (ps5: [Release], pc: [Release]) {
         let all = ps5Releases(gameID).filter { $0.id != skipping }
         let ps5 = all.filter { $0.staleLikely() == nil }
-        let pc = (pcOnlyReleases(gameID) + all.filter { $0.staleLikely() != nil }).sorted { Self.newer($0, $1, by: \.ps5Date) }
+        let pc = (pcOnlyReleases(gameID).filter { $0.id != skipping } + all.filter { $0.staleLikely() != nil }).sorted { Self.newer($0, $1, by: \.listDate) }
         return (ps5, pc)
     }
+
+    /// bug-320 (Quinn on the live feed, Iris 2 Jan: Destiny 2 opened on a PS4 update of 2018, Diablo IV on October 2023): once the newest
+    /// update only assumed on PS5, 30 days on, is more than a year newer than the newest row of the PS5 group, "PC updates" comes first and
+    /// the PS5 rows follow. Nothing shorter: a PC hotfix three days newer would displace Spider-Man 2's PS5 update. A patch with no PS5 row
+    /// never counts, however new: Ghost of Tsushima and Hogwarts Legacy keep their PS5 updates first (Iris and Quinn).
+    func pcUpdatesLead(_ gameID: String) -> Bool {
+        let split = timelineSplit(gameID)
+        guard let ps5 = split.ps5.first, let pc = split.pc.first(where: \.isPS5Listed) else { return false }
+        return pc.listDate.timeIntervalSince(ps5.ps5Date) > 365 * 86_400
+    }
+
+    /// The game's list from its first row down, in the order the page shows it.
+    func listOrder(_ gameID: String) -> [Release] {
+        let split = timelineSplit(gameID)
+        return pcUpdatesLead(gameID) ? split.pc + split.ps5 : split.ps5 + split.pc
+    }
+
+    /// What the tour may open a game on. Nothing where PC updates lead its list: the tour says "This is the newest update."
+    func tourReleases(_ gameID: String) -> [Release] { pcUpdatesLead(gameID) ? [] : releases(gameID) }
 
     /// bug-217: the newest update the app holds for a game with no confirmed PS5 update: a PC-only row ("Out on PC") or a likely row 30
     /// days old (its own stale words). One story for the tile, the list and the game page. Launch markers are history, not updates.
@@ -1012,9 +1041,33 @@ final class AppModel {
         return (pc + stale).max { $0.day < $1.day }
     }
 
-    func pcOnlyReleases(_ gameID: String) -> [Release] {
-        releases(gameID).filter { !$0.isPS5Listed }
+    /// bug-318 (Jun: Hogwarts Legacy's tile spoke of January 2025 when its newest PC patch is December 2026): the one update behind a
+    /// "Seen on PC only" tile, for its words and its VoiceOver label alike. `newestPCStory` decides whether the tile says so; this names
+    /// the newest such update, the one the game page's list puts first under it.
+    func tilePCStory(_ gameID: String) -> (lead: String, day: Date)? {
+        guard let listed = newestPCStory(gameID) else { return nil }
+        guard let unlisted = pcPatches(gameID).first?.latestDate, unlisted > listed.day else { return listed }
+        return (lead: "PC update", day: unlisted)
     }
+
+    /// bug-320: patches live on PC that the feed gives no PS5 row at all, newest first. `releases()` leaves them out, because they are not
+    /// PS5 updates and never count as new, alert or date a tile's PS5 line. The game page lists them under "PC updates" only.
+    func pcPatches(_ gameID: String) -> [Release] {
+        (data.simulated.filter { $0.gameID == gameID } + (mergedByGame[gameID] ?? []))
+            .filter { r in r.isPCPatch && (r.arrivesAt ?? .distantPast) <= clock && !qaLaunchOnly }
+            .sorted { Self.newer($0, $1, by: \.latestDate) }
+    }
+
+    /// Every update that is not a PS5 one: those `releases()` holds (not planned for PS5) and the PC patches with no PS5 row (bug-320).
+    func pcOnlyReleases(_ gameID: String) -> [Release] {
+        if qaNoReleases { return releases(gameID).filter { !$0.isPS5Listed } }
+        return (releases(gameID).filter { !$0.isPS5Listed } + pcPatches(gameID)).sorted { Self.newer($0, $1, by: \.latestDate) }
+    }
+
+    /// The update a game's page opens on: the first row of its list (bug-340: Elden Ring opened on Patch 1.17, seen on PC only, beside a
+    /// list that starts at 1.14). With no PS5 update to lead, the newest under "PC updates" where one of them was once thought likely on
+    /// PS5; nil for a game with PC patches alone, whose page leads with the game itself and the list.
+    func leadRelease(_ gameID: String) -> Release? { ps5Releases(gameID).isEmpty ? nil : listOrder(gameID).first }
 
     func isUnread(_ r: Release) -> Bool {
         // QA routes pick which updates start unread, and opening one still reads it (cover/kcd2 stayed "New update" after
@@ -1381,7 +1434,8 @@ final class AppModel {
         // A game the catalogue does not hold yet (a feed id from a route, an alert or a search hit) opens as the game the
         // app already keeps for it, or the PS5 index game browsed (never added), so its page has a title, basics and the
         // Add to library control instead of opening blank (Quinn, #442: gamepage/alan-wake-2 in Closed).
-        let gameID = game(gameID) == nil ? (canonicalGameID(gameID) ?? gameID) : gameID
+        // bug-338: an "igdb-<n>" id of a bundled game opens the bundled game.
+        let gameID = LibraryDuplicates.bundledID(gameID) ?? (game(gameID) == nil ? (canonicalGameID(gameID) ?? gameID) : gameID)
         var n = nav
         let sameGame = n.gameID == gameID
         // D-1 (0.5.6, Card D): Back from the game goes to where it was opened from. Sections are siblings, so switching one
@@ -1422,7 +1476,7 @@ final class AppModel {
             n.selected = (n.selected ?? [:]).merging([gameID: releaseID]) { $1 }
             n.expanded["rel:\(releaseID)"] = true
             n.anchors[Self.bookKey(gameID, .updates)] = "rel-\(releaseID)"
-        } else if !sameGame, let first = ps5Releases(gameID).first {
+        } else if !sameGame, let first = leadRelease(gameID) {
             // R-1 (Terry, 14 Nov: Cyberpunk opened on Patch 2.31, an earlier pick, not Update 2.5): a game opened afresh shows
             // its newest update; a pick only lasts for the visit.
             n.selected?[gameID] = nil
@@ -1469,7 +1523,7 @@ final class AppModel {
         if isMissingSelection(gameID) { return nil }
         if let id = nav.selected?[gameID], let r = release(gameID, id) { return r }
         // With no PS5 release the Page leads with the game's release and basics, not a PC patch.
-        return ps5Releases(gameID).first
+        return leadRelease(gameID)
     }
 
     /// D-4: picking a release in the Contents changes the Page in place; no navigation.
@@ -1846,7 +1900,7 @@ final class AppModel {
             // s-tour-b-02: `tour/first[/<game>]` is the page "Add N games" opens: that game's newest PS5 update (the first demo game with
             // notes by default), read, with the tip under its status block.
             case "first":
-                let id = parts.count > 1 ? parts[1] : (data.collection.first { Self.newestPS5HasNotes(releases($0.gameID)) }?.gameID ?? "")
+                let id = parts.count > 1 ? parts[1] : (data.collection.first { Self.newestPS5HasNotes(tourReleases($0.gameID)) }?.gameID ?? "")
                 if let r = Self.firstTourRelease(releases(id)) { qaHoldTourTip = true; openRelease(gameID: id, releaseID: r.id); tourTipRelease = r.id; tourResumeUpdates = true; offerTourAlerts(r.id) }
             // mf-02: `tour/deadend/<igdbID>[/done]` is "Add 1 game" through the real path with that PS5-index game (the CI feed has none of its
             // updates): the tour's dead end. `/done` finishes the tour at once, for the Library with the alerts offer and the Book prompt.
@@ -1907,6 +1961,18 @@ final class AppModel {
             // And a read Wishlist tile (Iris: the bookmark colour on a read pill).
             if let r = libraryRows.first(where: { $0.unread == 0 && $0.latest != nil && $0.status != .wishlist }) { setStatus(r.id, .wishlist) }
             nav.tab = .library; nav.gameID = nil
+        // QA (INTERNAL, bug-315): "tile-lines" is a Library with one tile for every line a tile can show, so a still proves how each breaks.
+        case "tile-lines":
+            resetToCaughtUpDemo()
+            data = PersistedState(collection: [])
+            for (i, p) in Self.everyTileLine.enumerated().reversed() {
+                let id = "qa-line-\(i)"
+                qaTileCaptions[id] = p
+                insertGame(CatalogGame(id: id, name: "Tile \(i + 1)", platforms: [.ps5], releasePrecision: .tbd, igdbID: 990200 + i, coverage: .none),
+                           status: .owned)
+            }
+            nav.sort = .added   // newest first: the order of the list
+            showLibrary()
         // QA (INTERNAL): "no-notes/<game>": only that game in the Library with its update history hidden from the deck, so the
         // hero is the no-release card ("No PS5 updates found yet", or the untracked line). The game needs a past release date.
         // QA (INTERNAL, PP-1 guard): "parity/<game>/<tracked|untracked>[/nonotes][/nofeed]" sets the library on purpose, then opens the
@@ -1965,8 +2031,11 @@ final class AppModel {
         // starting the day before its third newest live PS5 update (so three updates count). No reason given: no reason line.
         // bug-173: add "/major", "/hotfix" or "/mixed" for a simulated update of that kind arriving now (Simulate update's stand-in),
         // and "/3months" for a break back-dated three months (When did you stop?, #1018), in any order after the reason.
+        // bug-313: a number is a game of the PS5 index by its IGDB id (133004 is Assassin's Creed Valhalla), added as a search tap adds it.
         case "comeback" where !parts.isEmpty:
-            let gameID = parts[0]
+            let indexed = Int(parts[0]).flatMap { PS5Index.shared.entry(igdb: $0) }.map { PS5Index.shared.game($0) }
+            let gameID = indexed?.id ?? parts[0]
+            if let indexed, entry(gameID) == nil { addGames([indexed], status: .owned) }
             let extra = Array(parts.dropFirst())
             // `/unsorted` (bug-224): a hotfix whose notes are one unsorted group of 7 changes, as Dawnwalker's Hotfix 1.2.1 in the feed.
             let unsorted = extra.contains("unsorted")
@@ -1975,12 +2044,19 @@ final class AppModel {
                 let day = ISO8601DateFormatter.string(from: .now.addingTimeInterval(-40 * 86_400), timeZone: .gmt, formatOptions: [.withFullDate])
                 qaGameLaunches[gameID] = [ContentLaunch(id: "qa-\(gameID)@\(day)", name: "Sea of Sorrow (invented)", kind: .freeUpdate, date: day)]
             }
-            if let sim = extra.compactMap(SimKind.init(rawValue:)).first ?? (unsorted ? .hotfix : nil) {
+            if let sim = extra.compactMap(SimKind.init(rawValue:)).first ?? (unsorted || extra.contains("difficulty") ? .hotfix : nil) {
                 if entry(gameID) == nil, let g = fixtures.games.first(where: { $0.id == gameID }) { addGames([g], status: .owned) }
                 var r = simulatedRelease(gameID: gameID, kind: sim, arrives: .now.addingTimeInterval(-60))
                 if unsorted {
                     r.notes = [NoteSection(title: "Changes", items: (1...7).map {
                         NoteItem(text: "Multiple optimization changes to reduce Out of Memory crashes across all platforms (\($0))", spoiler: nil) })]
+                }
+                // s-082: `/difficulty` adds one line about difficulty at the end of the simulated hotfix, the shape no bundled game has.
+                // `/alone` starts the break yesterday, so only that hotfix counts and the line is its one new change.
+                if extra.contains("difficulty") {
+                    var easy = NoteItem(text: "Added an Easy difficulty, which you can choose at any time (invented)", spoiler: nil)
+                    easy.category = "new"
+                    r.notes.append(NoteSection(title: "Options", items: [easy]))
                 }
                 data.simulated.removeAll { $0.gameID == gameID }
                 data.simulated.insert(r, at: 0)
@@ -1990,6 +2066,7 @@ final class AppModel {
                 let live = releases(gameID).filter { $0.platforms.contains { $0.platform == .ps5 && $0.status == .live } && $0.ps4 != true }
                     .sorted { $0.announcedAt > $1.announcedAt }
                 return extra.contains("yearormore") ? PlayStatus.openEnded
+                    : extra.contains("alone") ? Date.now.addingTimeInterval(-86_400)
                     : extra.contains("3months") ? Date.now.addingTimeInterval(-90 * 86_400)
                     : (live.prefix(3).last?.announcedAt ?? .now).addingTimeInterval(-86_400)
             }
@@ -2693,7 +2770,9 @@ final class AppModel {
     /// GR-7: add one or more games with a single Undo. A future game defaults to Wishlist (GR-5).
     /// `play` (s-09-play-status): what the player said on the Add sheet; it sticks only to games that end up Owned (an upcoming game goes to Wishlist).
     func addGames(_ list: [CatalogGame], status: OwnershipStatus, play: PlayStatus = .unset) {
-        let new = list.filter { entry($0.id) == nil }
+        // bug-338: every way of adding lands here, so a game is matched by what it is, not by which id it came with.
+        var ids = Set<String>()
+        let new = list.map(libraryGame).filter { entry($0.id) == nil && ids.insert($0.id).inserted }
         guard !new.isEmpty else { return }
         #if INTERNAL
         // r053-tap-opens-tick-adds: the Mac saw ~1.5 s between a tick tap and the screen changing. Time each stage so a run says where.
@@ -2713,17 +2792,17 @@ final class AppModel {
         #if INTERNAL
         lap("markPastAsRead")
         #endif
-        let ids = new.map(\.id)
+        let added = new.map(\.id)
         nav.filter = .all
-        highlight = new.count == 1 ? ids[0] : nil
-        highlightSet = Set(ids)
-        addedOrder = ids
-        nav.anchors["library"] = "lib-\(ids[0])"
+        highlight = new.count == 1 ? added[0] : nil
+        highlightSet = Set(added)
+        addedOrder = added
+        nav.anchors["library"] = "lib-\(added[0])"
         for g in new { startSourceSearch(g) }
         for g in new where sourceSearches[g.id] == nil { startHistoryLoad(g) }
         let text = new.count == 1 ? "Added \(new[0].name)" : "Added \(new.count) games"
         // bug-240 (Marcus): the tour's own "Add N games" already says what happened, and the toast sat over the first update's "Got it".
-        if !tourPicking { show(Toast(text: text, undo: { [weak self] in ids.forEach { self?.removeGame($0, toast: false) } })) }
+        if !tourPicking { show(Toast(text: text, undo: { [weak self] in added.forEach { self?.removeGame($0, toast: false) } })) }
         #if INTERNAL
         lap("toast")
         #endif

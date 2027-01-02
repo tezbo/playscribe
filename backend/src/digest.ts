@@ -1,6 +1,6 @@
 // "Since you last looked" (roadmap item 6, catch-up): a short summary of one release, derived from its notes at read time,
 // so the app can tell a returning player what they missed without opening every update. Counts cover lines a PS5 player
-// can use (PC-only lines are left out). `topNew` (at most 3 lines) appears only when the headings are clean: the lines
+// can use (PC-only lines and notes to the player, bug-313, are left out). `topNew` (at most 3 lines) appears only when the headings are clean: the lines
 // sit under a heading that names new content, so they are really new, and each is short enough to read at a glance.
 // No download size: too few releases carry one.
 import { readFileSync } from 'node:fs'
@@ -28,7 +28,7 @@ export const digestOf = (notes: NoteSection[]): Digest => {
   for (const s of notes) {
     const byHeading = categoryOf(s.title) === 'new'
     for (const i of s.items) {
-      if (i.pcOnly) continue
+      if (i.pcOnly || i.note) continue
       const c: NoteCategory = i.category ?? 'other'
       d[c]++
       if (i.platforms?.includes('ps5') || i.ps5ProOnly) d.ps5++
@@ -115,7 +115,7 @@ const GENERIC_SECTION = /^(?:changes|patch notes|new|improvements?(?:\/additions
 
 const pickLines = (notes: NoteSection[], displayName = ''): { subtitle: string | null; keys: string[] } => {
   const rank: Record<string, number> = { new: 0, balance: 1, fixed: 2, other: 3 }
-  const picks: { text: string; r: number; order: number }[] = []
+  const picks: { text: string; r: number; order: number; balance?: boolean }[] = []
   let order = 0
   const standIns: { text: string; r: number; order: number }[] = []
   for (const s of notes) {
@@ -124,7 +124,7 @@ const pickLines = (notes: NoteSection[], displayName = ''): { subtitle: string |
     const picksBefore = picks.length
     for (const i of s.items) {
       order++
-      if (i.pcOnly || i.spoiler) continue
+      if (i.pcOnly || i.spoiler || i.note) continue
       // A leftover list marker or emoji from the post's own formatting is not part of the sentence.
       let t = i.text.replace(/\s+/g, ' ').replace(/^[\s\-\u2013\u2014\u2022*\u25cf\u25aa\u27a4>]+/, '').replace(/\s*[(\[][A-Z][A-Z0-9]{1,9}-\d{2,8}(?:[,\s]+[A-Z][A-Z0-9]{1,9}-\d{2,8})*[)\]]\.?\s*$/, '').trim()
       // bug-144: a long line is quoted by its first full sentence ("Fixed a softlock that could occur … on a door."), never dropped whole: Blue Prince
@@ -144,7 +144,7 @@ const pickLines = (notes: NoteSection[], displayName = ''): { subtitle: string |
       // A shop item (a bundle, a skin) is rarely what changed for a player, so it leads only when nothing else is usable.
       // An interface line leads only after every gameplay line of any kind (bug-102).
       const r = (c === 'other' && heading === 'new' ? 0 : rank[c] ?? 3) + (t.length > HEADLINE_MAX ? 0.5 : 0) + (SHOP.test(t) ? 2 : 0) + (INTERFACE.test(t) || CODE.test(t) ? 4 : 0) + longLine
-      picks.push({ text: t, r, order })
+      picks.push({ text: t, r, order, balance: c === 'balance' })
     }
     // bug-176: a named new-feature section none of whose lines can lead (long paragraphs cut to a first sentence, interface or shop words; Valhalla
     // 1.8.0's "New Game+") is remembered by its own title, the studio's word. It is used only when the line that would lead is a tuning figure
@@ -154,7 +154,8 @@ const pickLines = (notes: NoteSection[], displayName = ''): { subtitle: string |
     if (!picks.slice(picksBefore).some((p) => p.r < 1) && heading === 'new' && s.items.length > 0 && !GENERIC_SECTION.test(title) && !/\b(?:features?|content|changes|additions?|improvements?|updates?|updated|fixes)$/i.test(title) && FEATURE_NAME.test(title)) standIns.push({ text: title, r: 0.9, order: ++order })
   }
   picks.sort((a, b) => a.r - b.r || a.order - b.order)
-  if (standIns.length && picks[0] && TUNING.test(picks[0].text)) picks.unshift(standIns[0]!)
+  // bug-313: the same when a balance figure leads ("Skills that grant Evasion now correctly grant 4.2 per point instead of 4.17").
+  if (standIns.length && picks[0] && (TUNING.test(picks[0].text) || (picks[0].balance && /\d/.test(picks[0].text)))) picks.unshift(standIns[0]!)
   const seen = new Set<string>()
   const keys: string[] = []
   for (const p of picks) {

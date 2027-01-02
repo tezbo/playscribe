@@ -41,6 +41,8 @@ export interface SourceGap {
   since: string
 }
 
+export interface Ps5Confirmed { at: string; page: string; hotfix?: boolean }
+
 export interface RegistryGame {
   name: string
   /** Other names the press uses ("GTA 5", "Dawnwalker"); matched like the name. */
@@ -53,6 +55,10 @@ export interface RegistryGame {
   steamIsPcPort?: boolean
   /** Console builds known for a release, by its stored version key ("1.2": "01.007.000"). Filled as `reported` only where the PS5 row has no version yet; an official number from a post replaces it. */
   ps5Builds?: Record<string, string>
+  /** PS5 updates the publisher's own notes page names, checked once and entered here (bug-342). By version key: when the page is dated, and
+   * its address, which the feed links and never reads. Facts only: nothing the page says about the changes is stored. `hotfix` names an
+   * update the feed lacks. */
+  ps5Confirmed?: Record<string, Ps5Confirmed>
   /** Official site and patch-notes page for games with no Steam page or readable official feed; overrides IGDB's. `trophies` and
    * `maps`: a trophy-list and a map page a person opened and confirmed for the game (https only), for Companion's link rows. */
   links?: { official?: string; patchNotes?: string; trophies?: string; maps?: string }

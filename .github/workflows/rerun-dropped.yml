@@ -47,7 +47,7 @@ jobs:
   rerun:
     if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && (github.event.workflow_run.conclusion == 'cancelled' || github.event.workflow_run.conclusion == 'failure')) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 6   # up to three looks, a minute apart
     concurrency:
       group: rerun-dropped-${{ github.event.workflow_run.id || inputs.run_id }}
       cancel-in-progress: false

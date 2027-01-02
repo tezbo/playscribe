@@ -23,11 +23,11 @@ import { join, resolve, sep } from 'node:path'
 import { gunzipSync } from 'node:zlib'
 import { openDb } from '../src/db.ts'
 import { exportStatic, SHAPE_STAMP } from '../src/export.ts'
-import { runIngest, seedGames } from '../src/ingest/pipeline.ts'
+import { confirmPs5, runIngest, seedGames } from '../src/ingest/pipeline.ts'
 import { dropAssumedPs5LooseDate } from '../src/store.ts'
 import { goneLines, liveStamp, reshaped } from '../src/shape.ts'
 import { ps5Coverage } from './ps5-coverage.ts'
-import { feedProblems, plusGameProblems } from '../src/quality.ts'
+import { feedProblems, plusGameProblems, stuckAnnouncedIn } from '../src/quality.ts'
 
 type Release = { id: string; platforms: { platform: string }[]; notes?: { title: string; items: { text: string }[] }[]; headline?: string }
 
@@ -75,6 +75,7 @@ if (backfill.length) {
 //    change registers (or a new registry entry) is in the export the guards below read.
 const offline = (async () => { throw new Error('feed-state-check is offline') }) as unknown as typeof fetch
 await seedGames({ db: openDb(db), igdb: null, fetchFn: offline, log: () => {} })
+confirmPs5({ db: openDb(db), log: console.log })
 // The live Feed drops these before every export, and the guards fail on one that is left (bug-308).
 const loose = dropAssumedPs5LooseDate(openDb(db))
 if (loose) console.log(`Assumed PS5 rows dropped, games dated only to a month, quarter or year: ${loose}`)
@@ -134,6 +135,7 @@ const dataQuality = feedProblems(after, { plusGames: false })
 const plusGamesNote = plusGameProblems(after)
 if (plusGamesNote.length) console.log(`Not failing here (the live Feed registers them): ${plusGamesNote.join(' ')}`)
 for (const p of dataQuality.slice(0, 10)) console.log(`  data quality: ${p}`)
+for (const p of stuckAnnouncedIn(after)) console.log(`  still announced (not failing): ${p}`)
 const noFile = covA.rows.filter((r) => r.state === 'no feed file')
 for (const r of noFile) console.log(`  popular game with no feed file: ${r.name} (${r.igdbId})`)
 console.log(`Feed guards: data quality ${dataQuality.length}, popular games with no feed file ${noFile.length}`)

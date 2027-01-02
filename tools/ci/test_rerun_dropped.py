@@ -1,5 +1,5 @@
 import unittest
-from rerun_dropped import DROPPED, decide, together
+from rerun_dropped import DROPPED, LOOK_GAP, decide, look, together
 
 REPO = "tezbo/playscribe"
 
@@ -88,6 +88,35 @@ class Rerun(unittest.TestCase):
 
     def test_one_dropped_job_is_not_a_group(self):
         self.assertFalse(together([job(1)], [1]))
+
+    def looks(self, *reads):
+        """look() over one (run, jobs, notes) per look; returns its answer and the seconds it slept."""
+        slept, left = [], list(reads)
+
+        def read():
+            r, jobs, notes = left.pop(0)
+            return r, REPO, LATEST, jobs, ann(notes)
+        ids, why, _, log = look(read, slept.append)
+        return ids, why, slept, log
+
+    def test_a_note_that_comes_late_is_seen_on_the_next_look(self):   # run 53205974534
+        ids, _, slept, log = self.looks((run(), [job(1)], {}), (run(), [job(1)], {1: [DROPPED]}))
+        self.assertEqual((ids, slept, len(log)), ([1], [LOOK_GAP], 1))
+
+    def test_a_note_that_never_comes_is_not_a_drop(self):
+        ids, _, slept, log = self.looks(*[(run(), [job(1)], {})] * 3)
+        self.assertEqual((ids, slept, len(log)), ([], [LOOK_GAP] * 2, 3))
+
+    def test_no_second_look_when_the_answer_is_known(self):
+        ran = job(1, "failure", "GitHub Actions 7", [{"started_at": "t"}])
+        for r, jobs, notes in ((run(), [job(1)], {1: [DROPPED]}), (run(), [job(1)], {1: ["The operation was canceled."]}),
+                               (run(conclusion="failure"), [ran], {}), (run(head_sha="old"), [job(1)], {})):
+            self.assertEqual(self.looks((r, jobs, notes))[2], [])
+
+    def test_a_push_between_looks_stops_it(self):
+        ids, why, _, _ = self.looks((run(), [job(1)], {}), (run(head_sha="old"), [job(1)], {1: [DROPPED]}))
+        self.assertEqual(ids, [])
+        self.assertIn("latest", why)
 
 
 if __name__ == "__main__":
