@@ -287,7 +287,17 @@ struct TourOverlay: View {
     private let spots = TourSpots.shared
     /// A reported part in the overlay's own space.
     private func local(_ part: TourSpots.Part) -> CGRect? { spots.rect(part)?.offsetBy(dx: -origin.x, dy: -origin.y) }
-    private var litRow: CGRect? { local(large ? .rowName : .row).flatMap { TourSpotLayout.lit($0, in: duo.size) } }
+    private var litRow: CGRect? {
+        let part: TourSpots.Part = duo.pose == .tabletop ? (large ? .outlineName : .outlineRow) : large ? .rowName : .row
+        return local(part).flatMap { TourSpotLayout.lit($0, in: duo.size, pad: large ? TourSpotLayout.pad : TourSpotLayout.rowPad) }
+    }
+    /// `duo.size` already ends above the home indicator, so the steps' card does not leave that room a second time. With the tabs along the
+    /// bottom the reserve counts from the screen's edge, as before; the welcome keeps its place.
+    private var insets: EdgeInsets {
+        var i = duo.safeArea
+        if model.tourFades, !bottomBar { i.bottom = 0 }
+        return i
+    }
 
     /// What the card is placed by: the game of "Open a game", or the first row of Updates (its name alone from AX3, or where the whole row
     /// leaves no room for the card under it).
@@ -299,7 +309,7 @@ struct TourOverlay: View {
                 .flatMap { TourSpotLayout.lit($0, in: duo.size) }
         case .updates:
             guard let row = local(.feedRow), let name = local(.feedName) else { return nil }
-            let fits = row.maxY + TourSpotLayout.pad + TourLayout.gap + cardSize.height <= duo.size.height - duo.safeArea.bottom - TourLayout.gap
+            let fits = row.maxY + TourSpotLayout.pad + TourLayout.gap + cardSize.height <= duo.size.height - insets.bottom - TourLayout.gap
             return TourSpotLayout.lit(large || !fits ? name : row, in: duo.size)
         case nil: return nil
         }
@@ -322,11 +332,11 @@ struct TourOverlay: View {
                 let step = model.tourStep
                 let aim = placed(by: step)
                 let docked = TourLayout.card(size: cardSize, target: aim, container: duo.size, pose: place.pose,
-                                            division: place.division, safeArea: duo.safeArea, landscape: duo.isLandscape,
+                                            division: place.division, safeArea: insets, landscape: duo.isLandscape,
                                             railWidth: TabletopRail.width, wide: wide || large,
                                             lane: lane?.offsetBy(dx: -origin.x, dy: -origin.y), rightPage: first == nil ? nil : !pageOnLeft, sideTabs: !bottomBar)
                 let frame = first != nil && duo.pose == .tabletop
-                    ? TourSpotLayout.tabletopCard(docked, above: litRow, foldBottom: duo.division?.maxY ?? 0, bottom: duo.size.height - duo.safeArea.bottom - TourLayout.gap)
+                    ? TourSpotLayout.tabletopCard(docked, above: litRow, foldBottom: duo.division?.maxY ?? 0, bottom: duo.size.height - insets.bottom - TourLayout.gap)
                     : docked
                 if model.tourFades {
                     let parts = lit(target: aim, card: frame)

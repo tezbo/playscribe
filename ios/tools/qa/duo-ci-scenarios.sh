@@ -1788,13 +1788,17 @@ libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Clo
 tourlook|tourlook-light|tourlook-dark|tourlook-ax5|tourlook-empty) # s-082 tour highlight: the faded page, its lit part and the line to the notes, steps 1 and 2 in six poses (all light; -dark Closed and Open; -ax5; -empty: Open a game)
   tl_id() { sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()' | sed 's/[, x]/ /g' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}'; }
   tl_pose() { # name route fold-args...: step 1, Next, step 2
-    local n=$1 r=$2 at; shift 2
+    local n=$1 r=$2 at k; shift 2
     launch -qaRoute "$r" $TLARGS; [ $# -gt 0 ] && fold "$@"; sleep 5; snap tourlook "$n-1"
-    at=$(tl_id tourNext); [ -n "$at" ] || { echo "FAIL tourlook $n: no Next on step 1"; FAILED="$FAILED tourlook-$n"; return 0; }
+    # After a fold sim-use can read the old 466x678 scene for a while (run 53244870760: Next on the still, not in the tree).
+    for k in 1 2 3 4 5 6 7 8; do at=$(tl_id tourNext); [ -n "$at" ] && break; sleep 3; done
+    [ -n "$at" ] || { echo "FAIL tourlook $n: no Next on step 1"; FAILED="$FAILED tourlook-$n"; return 0; }
     sim-use tap -x "${at% *}" -y "${at#* }" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourlook "$n-2"
     sim-use ui --device "$UDID" 2>/dev/null | grep -q '#tourDone' || { echo "FAIL tourlook $n: step 2 did not follow Next"; FAILED="$FAILED tourlook-$n"; }; }
   want=${s#tourlook}; want=${want#-}
+  launch -qaRoute tour/first; sleep 10   # the route takes the newest update the phone holds: let the feed's arrive first
   case "$want" in ""|light) TLARGS="-qaAppearance light"
+    launch -qaRoute two-update/updates $TLARGS; fold 180 portrait; sleep 5; snap tourlook std-open-upright-plain-updates   # the same tab with no tour
     tl_pose std-book tour/first 90 landscape-left
     TLARGS="-qaAppearance light -pageOnLeft YES" tl_pose std-book-swapped tour/first 90 landscape-left
     tl_pose std-open tour/first 180 landscape-left

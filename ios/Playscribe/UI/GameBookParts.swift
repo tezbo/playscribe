@@ -1449,11 +1449,14 @@ struct TabletopOutline: View {
     var body: some View {
         let sections = model.readerRelease(gameID).map(model.readerSections) ?? []
         let index = min(model.readerIndex[gameID] ?? 0, max(0, sections.count - 1))
+        // The tour's step 1 lights the first heading, the update itself, with its plate on the stage.
+        let tour = model.readerRelease(gameID).map { model.tourTipShowing(for: $0.id) } ?? false
         VStack(spacing: 2) {
             ForEach(Array(sections.enumerated()), id: \.element.id) { i, s in
                 Button { model.readerIndex[gameID] = i } label: {
                     HStack {
                         Text(s.title).font(PlayscribeFont.subheadline.weight(i == index ? .semibold : .regular)).lineLimit(1)
+                            .tourSpot(.outlineName, when: i == 0 && tour)
                         Spacer()
                         Text("\(i + 1)").font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
                     }
@@ -1463,6 +1466,7 @@ struct TabletopOutline: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .tourSpot(.outlineRow, when: i == 0 && tour)
                 .tappableFrame()
             }
             // The stage caps long text (never mid-word); the whole of it is here, in the lower half.

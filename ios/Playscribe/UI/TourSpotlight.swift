@@ -13,6 +13,8 @@ import SwiftUI
     enum Part: Hashable {
         /// Step 1: the update's row in the list, and the name in it.
         case row, rowName
+        /// Step 1, Tabletop: the first heading of the outline in the lower half, which is the update itself, and the name in it.
+        case outlineRow, outlineName
         /// Step 1: the update's page: its name, then each block under it (a paragraph, a heading, a list row).
         case pageName, pageBlock
         /// Step 1, Tabletop: the text plate on the stage.
@@ -74,6 +76,8 @@ extension View {
 
 nonisolated enum TourSpotLayout {
     static let pad: CGFloat = 8
+    /// A row with its own filled ground brings its own room; 8 pt more cut the line above it (run 53244870760).
+    static let rowPad: CGFloat = 3
     static let corner: CGFloat = 14
     static let line: CGFloat = 2
     /// Between a lit part and the card.
@@ -84,7 +88,7 @@ nonisolated enum TourSpotLayout {
     static let nameLine: CGFloat = 22
 
     /// A lit part: 8 pt around its content, inside the window.
-    static func lit(_ r: CGRect, in size: CGSize) -> CGRect? {
+    static func lit(_ r: CGRect, in size: CGSize, pad: CGFloat = pad) -> CGRect? {
         let out = r.insetBy(dx: -pad, dy: -pad).intersection(CGRect(origin: .zero, size: size).insetBy(dx: line, dy: line))
         return out.isNull || out.width < 8 || out.height < 8 ? nil : out
     }
@@ -282,12 +286,25 @@ private struct TourBringsIntoView: ViewModifier {
                 spots.beginMove()
                 defer { spots.endMove() }
                 // After the page has laid out for this pose, and after the places a fold puts back (ContentsView.restoreList, 400 ms).
-                try? await Task.sleep(for: .milliseconds(part == .row ? 450 : 300))
+                try? await Task.sleep(for: .milliseconds(450))
                 guard !Task.isCancelled else { return }
-                if part == .row, spots.rect(.row) == nil {
+                if part == .row, duo.pose == .tabletop {
+                    // The outline is under the game's details, and at the largest text too far down to be built yet.
+                    for _ in 0..<5 where spots.rect(.outlineRow) == nil {
+                        position.scrollTo(y: offset + frame.height * 0.8)
+                        try? await Task.sleep(for: .milliseconds(150))
+                        guard !Task.isCancelled else { return }
+                    }
+                } else if part == .row, spots.rect(.row) == nil {
                     // A row far down a lazy list is not built yet.
                     position.scrollTo(id: "row-\(release)", anchor: .center)
                     try? await Task.sleep(for: .milliseconds(250))
+                    guard !Task.isCancelled else { return }
+                }
+                // A fold brings the reading place with it, which can leave the update's name off the top: the page starts at its top.
+                if part == .pageName, offset > 1, let r = target(spots), r.minY < frame.minY + (duo.oneColumn ? 88 : TourSpotLayout.pad) {
+                    position.scrollTo(y: 0)
+                    try? await Task.sleep(for: .milliseconds(150))
                     guard !Task.isCancelled else { return }
                 }
                 for _ in 0..<2 {
@@ -302,7 +319,9 @@ private struct TourBringsIntoView: ViewModifier {
     }
 
     private func target(_ spots: TourSpots) -> CGRect? {
-        part == .row && TourLayout.isLarge(typeSize) ? spots.rect(.rowName) : spots.rect(part)
+        guard part == .row else { return spots.rect(part) }
+        let name = TourLayout.isLarge(typeSize)
+        return duo.pose == .tabletop ? spots.rect(name ? .outlineName : .outlineRow) : spots.rect(name ? .rowName : .row)
     }
     private func distance(_ r: CGRect, _ spots: TourSpots) -> CGFloat {
         let margin = TourSpotLayout.pad + 4
