@@ -159,6 +159,11 @@ struct SmallWordsTests {
         }
         m.data.simulated = [release("Update 1.71", []), release("Update 1.70", [NoteSection(title: "Changes", items: [])])]
         #expect(!m.hasNotesToSearch("t"))
+        var keyOnly = release("Update 1.69.1", [])
+        keyOnly.keyChanges = ["New Jester quest"]
+        m.data.simulated.append(keyOnly)
+        #expect(m.hasNotesToSearch("t"), "Key changes are on the page and search finds them")
+        m.data.simulated.removeLast()
         m.data.simulated.append(release("Update 1.69", [NoteSection(title: "Changes", items: [NoteItem(text: "Fixed a crash", spoiler: nil)])]))
         #expect(m.hasNotesToSearch("t"))
     }

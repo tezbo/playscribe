@@ -310,7 +310,7 @@ Source: the gamer review of 2026-10-25, ranked. Apple basis, fetched 2026-10-25:
   - The "can’t see your console" line moves to the expanded facts.
   - Open keeps its Margin (O-4), with the same one-line summary at its top.
 - **GR-4 Search inside notes ("did they fix X?").**
-  - No notes, no search (bug-319): a game none of whose updates has notes shows no notes search field on its page, in any pose. Tests: SmallWordsTests.
+  - No notes, no search (bug-319): a game none of whose updates has notes or key changes shows no notes search field on its page, in any pose. Tests: SmallWordsTests.
   - The Search tab and an in-book search field use `.searchable`, with `searchScopes` "This game" and "All my games". The in-book field defaults to "This game", and the placeholder names the scope: "Search Dawnwalker’s notes".
   - Matching starts at 2 characters, is case- and accent-insensitive, and covers PS5 items' text and section names.
   - Results are grouped by release, newest first. Each shows the matching line with the term in bold, the release name, the date and the tag.
