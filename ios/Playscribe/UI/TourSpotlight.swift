@@ -29,6 +29,8 @@ import SwiftUI
     private(set) var moving = 0
     /// The card's top edge (global), so a page can bring the update's name clear of it. Nil while no card shows.
     var cardTop: CGFloat?
+    /// The game "Open a game" lights.
+    var litGame: String?
     /// Where the tour's layer ends, above the home indicator (global).
     var bottom: CGFloat?
 
@@ -192,7 +194,8 @@ nonisolated struct TourArrowhead: Shape {
 struct TourFade: View {
     @Environment(\.colorScheme) private var scheme
     @Environment(\.colorSchemeContrast) private var contrast
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    private var reduceMotion: Bool { systemReduceMotion || FrontCoverPage.qaReduceMotion }
     var lit: [CGRect]
     var link: [CGPoint] = []
     var open: CGRect?
@@ -391,6 +394,50 @@ struct TourNameToTop: UIViewRepresentable {
     }
 }
 
+/// "Open a game": scrolls the Library up until the lit tile is whole, as far as the page goes (at the largest text in Closed the screen's foot
+/// cut it). Put it behind the tile.
+struct TourTileIntoView: UIViewRepresentable {
+    /// The pose and the text size: a change looks again.
+    var key: String
+    func makeUIView(context: Context) -> Probe { Probe() }
+    func updateUIView(_ view: Probe, context: Context) { if view.key != key { view.key = key; view.look() } }
+
+    final class Probe: UIView {
+        var key = ""
+        private var task: Task<Void, Never>?
+        override init(frame: CGRect) { super.init(frame: frame); isUserInteractionEnabled = false }
+        required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
+        override func didMoveToWindow() { super.didMoveToWindow(); look() }
+
+        func look() {
+            task?.cancel()
+            guard window != nil else { return }
+            task = Task { @MainActor [weak self] in
+                TourSpots.shared.beginMove()
+                defer { TourSpots.shared.endMove() }
+                // A fold lays the page out more than once.
+                for _ in 0..<4 {
+                    try? await Task.sleep(for: .milliseconds(150))
+                    guard !Task.isCancelled, let self, let window = self.window, let scroll = self.page else { return }
+                    let over = self.convert(self.bounds, to: window).maxY + TourSpotLayout.pad + 4 - (window.bounds.maxY - window.safeAreaInsets.bottom)
+                    let end = scroll.contentSize.height - scroll.bounds.height + scroll.adjustedContentInset.bottom
+                    let y = min(scroll.contentOffset.y + over, end)
+                    if over > 1, y > scroll.contentOffset.y { scroll.setContentOffset(CGPoint(x: scroll.contentOffset.x, y: y), animated: false) }
+                }
+            }
+        }
+        /// The page's own scroll view, past the row of covers the tile sits in.
+        private var page: UIScrollView? {
+            var v = superview
+            while let s = v {
+                if let s = s as? UIScrollView, s.contentSize.height > s.bounds.height + 1 { return s }
+                v = s.superview
+            }
+            return nil
+        }
+    }
+}
+
 // MARK: - What shows
 
 extension AppModel {
@@ -405,6 +452,6 @@ extension AppModel {
             || keepCurrentDetailsOpen || player != nil || trailer != nil || shareReleaseID != nil
     }
     var tourFades: Bool { !tourCovered && !tourWelcome && (tourStep != nil || tourFirstRelease != nil) }
-    /// VoiceOver reads only the card while the page is faded. "Open a game" keeps the page, as its lit game is there to be opened.
-    var tourHidesPage: Bool { tourFades && (tourStep != .openGame || nav.gameID != nil) }
+    /// VoiceOver reads only the card while the page is faded, and the lit game of "Open a game", which TourOverlay offers itself.
+    var tourHidesPage: Bool { tourFades }
 }

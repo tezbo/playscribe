@@ -116,9 +116,15 @@ extension View {
     }
 }
 
+struct TourAnchor {
+    var rect: CGRect
+    /// The game a tile opens, for "Open a game".
+    var game: CatalogGame?
+}
+
 struct TourAnchorKey: PreferenceKey {
-    static let defaultValue: [TourStep: [CGRect]] = [:]
-    static func reduce(value: inout [TourStep: [CGRect]], nextValue: () -> [TourStep: [CGRect]]) {
+    static let defaultValue: [TourStep: [TourAnchor]] = [:]
+    static func reduce(value: inout [TourStep: [TourAnchor]], nextValue: () -> [TourStep: [TourAnchor]]) {
         value.merge(nextValue()) { $0 + $1 }
     }
 }
@@ -126,6 +132,8 @@ struct TourAnchorKey: PreferenceKey {
 private struct TourAnchorReporter: ViewModifier {
     @Environment(AppModel.self) private var model
     @Environment(\.auditActive) private var active
+    @Environment(\.duo) private var duo
+    @Environment(\.dynamicTypeSize) private var typeSize
     var step: TourStep?
     var game: CatalogGame?
 
@@ -134,7 +142,12 @@ private struct TourAnchorReporter: ViewModifier {
         if let step, model.tourStep == step, active, game.map(model.tourOpens) ?? true {
             content.background {
                 GeometryReader { g in
-                    Color.clear.preference(key: TourAnchorKey.self, value: [step: [g.frame(in: .global)]])
+                    Color.clear.preference(key: TourAnchorKey.self, value: [step: [TourAnchor(rect: g.frame(in: .global), game: game)]])
+                }
+            }
+            .background {
+                if let game, TourSpots.shared.litGame == game.id {
+                    TourTileIntoView(key: "\(duo.pose.rawValue) \(duo.isLandscape) \(typeSize)").accessibilityHidden(true)
                 }
             }
         } else {
@@ -254,7 +267,7 @@ struct TourOverlay: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
     var duo: DuoContext
-    var anchors: [TourStep: [CGRect]]
+    var anchors: [TourStep: [TourAnchor]]
     /// The Library's area (global), or nil away from it.
     var lane: CGRect? = nil
     @State private var cardSize: CGSize = .zero
@@ -305,14 +318,20 @@ struct TourOverlay: View {
         return i
     }
 
+    /// "Open a game": the tile it lights, and the game that tile opens.
+    private var litTile: TourAnchor? {
+        guard model.tourStep == .openGame, model.nav.gameID == nil else { return nil }
+        let all = (anchors[.openGame] ?? []).map { TourAnchor(rect: $0.rect.offsetBy(dx: -origin.x, dy: -origin.y), game: $0.game) }
+        let rect = TourLayout.target(all.map(\.rect), container: duo.size, pose: duo.pose, division: duo.division)
+        return rect.flatMap { r in all.first { $0.rect == r } }
+    }
+
     /// What the card is placed by: the game of "Open a game", or the first row of Updates (its name alone from AX3, or where the whole row
     /// leaves no room for the card under it).
     private func placed(by step: TourStep?) -> CGRect? {
         switch step {
         case .openGame:
-            guard let rects = anchors[.openGame] else { return nil }
-            return TourLayout.target(rects.map { $0.offsetBy(dx: -origin.x, dy: -origin.y) }, container: duo.size, pose: duo.pose, division: duo.division)
-                .flatMap { TourSpotLayout.lit($0, in: window) }
+            return litTile.flatMap { TourSpotLayout.lit($0.rect, in: window) }
         case .updates:
             guard let row = local(.feedRow), let name = local(.feedName) else { return nil }
             let fits = row.maxY + TourSpotLayout.pad + TourLayout.gap + cardSize.height <= duo.size.height - insets.bottom - TourLayout.gap
@@ -350,6 +369,18 @@ struct TourOverlay: View {
                              key: "\(step?.rawValue ?? -1) \(first?.id ?? "") \(duo.pose.rawValue) \(duo.isLandscape) \(pageOnLeft)",
                              ready: spots.moving == 0 && cardSize != .zero)
                         .transition(.opacity)
+                    // VoiceOver: the faded page is hidden whole, so the lit game is offered here (Iris, 2 Jan). A tap still lands on its tile.
+                    if let game = litTile?.game, let hole = parts.lit.first {
+                        Color.clear.frame(width: hole.width, height: hole.height)
+                            .allowsHitTesting(false)
+                            .accessibilityElement()
+                            .accessibilityLabel(game.name)
+                            .accessibilityHint("Opens the game")
+                            .accessibilityAddTraits(.isButton)
+                            .accessibilityAction { model.browseGame(game) }
+                            .accessibilityIdentifier("tourLitGame")
+                            .offset(x: hole.minX, y: hole.minY)
+                    }
                 }
                 card(step: step, pointed: step == .openGame && aim != nil)
                     .frame(width: frame.width)
@@ -375,6 +406,8 @@ struct TourOverlay: View {
         #endif
         .onGeometryChange(for: CGPoint.self) { $0.frame(in: .global).origin } action: { origin = $0 }
         .onChange(of: origin.y + duo.size.height, initial: true) { _, y in spots.bottom = y }
+        .onChange(of: model.tourFades ? litTile?.game?.id : nil, initial: true) { _, id in spots.litGame = id }
+        .onDisappear { spots.litGame = nil }
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : .easeOut(duration: 0.25), value: model.tourStep)
         .animation(.easeInOut(duration: 0.2), value: covered)
         .onChange(of: first?.id, initial: true) { _, id in

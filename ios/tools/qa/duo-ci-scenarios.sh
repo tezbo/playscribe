@@ -1812,7 +1812,7 @@ libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Clo
     sim-use tap --label "Back to Library" --device "$UDID" >/dev/null 2>&1; sleep 3
   else echo "no Dawnwalker tile on screen after the scroll"; fi
   state after-back; snap libplace 8-after-back ;;
-tourlook|tourlook-title|tourlook-light|tourlook-dark|tourlook-ax5|tourlook-empty) # s-082 tour highlight: the faded page, its lit part and the line to the notes, steps 1 and 2 in six poses (all light; -dark Closed and Open; -ax5; -empty: Open a game)
+tourlook|tourlook-film|tourlook-title|tourlook-light|tourlook-dark|tourlook-ax5|tourlook-empty) # s-082 tour highlight: the faded page, its lit part and the line to the notes, steps 1 and 2 in six poses (all light; -dark Closed and Open; -ax5; -empty: Open a game)
   tl_id() { sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()' | sed 's/[, x]/ /g' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}'; }
   tl_pose() { # name route fold-args...: step 1, Next, step 2
     local n=$1 r=$2 at k; shift 2
@@ -1827,6 +1827,15 @@ tourlook|tourlook-title|tourlook-light|tourlook-dark|tourlook-ax5|tourlook-empty
     sim-use ui --device "$UDID" 2>/dev/null | grep -q '#tourDone' || { echo "FAIL tourlook $n: step 2 did not follow Next"; FAILED="$FAILED tourlook-$n"; }; }
   want=${s#tourlook}; want=${want#-}
   launch -qaRoute tour/first; sleep 10   # the route takes the newest update the phone holds: let the feed's arrive first
+  case "$want" in ""|film) # Iris's sign: the line being drawn, then Next and Done, with Reduce Motion off and on; Increase Contrast in light
+    for m in NO YES; do launch -qaRoute tour/first -qaAppearance light -qaReduceMotion $m; fold 90 landscape-left; sleep 4
+      xcrun simctl io "$UDID" recordVideo --display=3 --force "$OUT/$SHA-tourlook-film-reducemotion-$m.mov" >/dev/null 2>&1 & fp=$!; sleep 3
+      fold 180 landscape-left; sleep 4
+      for id in tourNext tourDone; do at=$(tl_id $id); [ -n "$at" ] || { echo "FAIL tourlook film $m: no $id"; FAILED="$FAILED tourlook-film-$id"; continue; }
+        sim-use tap -x "${at% *}" -y "${at#* }" --device "$UDID" >/dev/null 2>&1; sleep 4; done
+      kill -INT $fp 2>/dev/null; wait $fp 2>/dev/null; done
+    xcrun simctl ui "$UDID" increase_contrast enabled; TLARGS="-qaAppearance light"; tl_pose contrast-open tour/first 180 landscape-left
+    xcrun simctl ui "$UDID" increase_contrast disabled ;; esac
   case "$want" in ""|title) TLARGS="-qaAppearance light"
     # The same tab with no tour, opened in Open upright: has it its title?
     launch -qaRoute two-update $TLARGS; fold 180 portrait; sleep 4; sim-use tap --label Updates --device "$UDID" >/dev/null 2>&1; sleep 3; snap tourlook std-open-upright-plain-updates
