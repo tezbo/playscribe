@@ -19,6 +19,16 @@ extension EnvironmentValues {
     }
 }
 
+/// Whether the tab a view belongs to is the one showing. Not `auditActive`, which means "its frames can be tapped": that is false for the whole
+/// Tabletop stage and under every sheet, where art is still on screen under the clock (Iris, 2 Jan).
+private struct TabShowingKey: EnvironmentKey { static let defaultValue = true }
+extension EnvironmentValues {
+    var tabShowing: Bool {
+        get { self[TabShowingKey.self] }
+        set { self[TabShowingKey.self] = newValue }
+    }
+}
+
 /// Tabletop: a sheet's controls must sit in the lower half (the upper half is view only), so
 /// sheets there are this panel, bottom-aligned under the division, instead of a presented sheet.
 private struct PanelCloseKey: EnvironmentKey { static let defaultValue: (() -> Void)? = nil }
@@ -376,7 +386,7 @@ struct TabRoot: View {
         @Bindable var model = model
         TabView(selection: $model.data.nav.tab) {
             Tab("Library", systemImage: "books.vertical", value: AppTab.library) {
-                LibraryRoot(duo: duo).reportsTabBarInsets(active: model.nav.tab != .updates).auditActive(model.nav.tab == .library).underLowerPanel(duo)
+                LibraryRoot(duo: duo).reportsTabBarInsets(active: model.nav.tab != .updates).auditActive(model.nav.tab == .library).environment(\.tabShowing, model.nav.tab == .library).underLowerPanel(duo)
                     .tourLane(model.nav.tab == .library && (model.tourWelcome || model.tourStep != nil || model.tourTipRelease != nil))
             }
             .badge(model.totalUnread)
@@ -392,6 +402,7 @@ struct TabRoot: View {
                 }
                 .reportsTabBarInsets(active: model.nav.tab == .updates)
                 .auditActive(model.nav.tab == .updates)
+                .environment(\.tabShowing, model.nav.tab == .updates)
                 .underLowerPanel(duo)
                 .tourLane(model.nav.tab == .updates && model.tourStep != nil)   // step 2 is on this tab (bug-339)
                 // J-1 (0.5.7 gate): an update the fold moved onto the game's Page comes back as this tab's push once the tab is
@@ -404,11 +415,11 @@ struct TabRoot: View {
             }
 
             Tab("News", systemImage: "megaphone", value: AppTab.news) {
-                NavigationStack { NewsView().tabletopChrome(duo) }.auditActive(model.nav.tab == .news).underLowerPanel(duo)
+                NavigationStack { NewsView().tabletopChrome(duo) }.auditActive(model.nav.tab == .news).environment(\.tabShowing, model.nav.tab == .news).underLowerPanel(duo)
             }
 
             Tab(value: AppTab.search, role: .search) {
-                NavigationStack { SearchView().tabletopChrome(duo) }.auditActive(model.nav.tab == .search).underLowerPanel(duo)
+                NavigationStack { SearchView().tabletopChrome(duo) }.auditActive(model.nav.tab == .search).environment(\.tabShowing, model.nav.tab == .search).underLowerPanel(duo)
             }
         }
         // J-1: a pushed update only exists where pushing is the layout (one column: Closed, Open portrait). Folding to Book or
