@@ -1814,6 +1814,7 @@ libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Clo
   state after-back; snap libplace 8-after-back ;;
 tourlook|tourlook-film|tourlook-title|tourlook-light|tourlook-dark|tourlook-ax5|tourlook-empty|tourlook-taps) # s-082 tour highlight: the faded page, its lit part and the line to the notes, steps 1 and 2 in six poses (all light; -dark Closed and Open; -ax5; -empty: Open a game)
   tl_id() { sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()' | sed 's/[, x]/ /g' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}'; }
+  tl_wait() { local k a; for k in 1 2 3 4 5 6 7 8; do a=$(tl_id "$1"); [ -n "$a" ] && { echo "$a"; return 0; }; sleep 3; done; }   # the list can read empty for a while after a fold or a push
   tl_pose() { # name route fold-args...: step 1, Next, step 2
     local n=$1 r=$2 at k; shift 2
     launch -qaRoute "$r" $TLARGS
@@ -1831,7 +1832,7 @@ tourlook|tourlook-film|tourlook-title|tourlook-light|tourlook-dark|tourlook-ax5|
     for m in NO YES; do launch -qaRoute tour/first -qaAppearance light -qaReduceMotion $m; fold 90 landscape-left; sleep 4
       xcrun simctl io "$UDID" recordVideo --display=3 --force "$OUT/$SHA-tourlook-film-reducemotion-$m.mov" >/dev/null 2>&1 & fp=$!; sleep 3
       fold 180 landscape-left; sleep 4
-      for id in tourNext tourDone; do at=$(tl_id $id); [ -n "$at" ] || { echo "FAIL tourlook film $m: no $id"; FAILED="$FAILED tourlook-film-$id"; continue; }
+      for id in tourNext tourDone; do at=$(tl_wait $id); [ -n "$at" ] || { echo "FAIL tourlook film $m: no $id"; FAILED="$FAILED tourlook-film-$id"; continue; }
         sim-use tap -x "${at% *}" -y "${at#* }" --device "$UDID" >/dev/null 2>&1; sleep 4; done
       kill -INT $fp 2>/dev/null; wait $fp 2>/dev/null; done
     xcrun simctl ui "$UDID" increase_contrast enabled; TLARGS="-qaAppearance light"; tl_pose contrast-open tour/first 180 landscape-left
@@ -1875,8 +1876,9 @@ tourlook|tourlook-film|tourlook-title|tourlook-light|tourlook-dark|tourlook-ax5|
     tl_tap settings 417 198 same; tl_tap faded-cover 170 420 same; tl_tap faded-plus 198 478 same
     tl_tap lit-game 93 478 opens; sleep 2; snap tourlook std-taps-opened   # where its + was
     # The list can read empty for a while after a page opens (run 53295024129), so each step waits for its button, and a miss prints the list.
-    for id in tourNext tourDone; do at=""; for k in 1 2 3 4 5 6 7 8; do at=$(tl_id $id); [ -n "$at" ] && break; sleep 3; done
+    for id in tourNext tourDone; do at=$(tl_wait $id)
       if [ -n "$at" ]; then sim-use tap -x "${at% *}" -y "${at#* }" --device "$UDID" >/dev/null 2>&1; else echo "tourlook tap: no $id"; tl_tree; fi; sleep 4; done
+    at=$(tl_wait outerNoticeNotNow); [ -n "$at" ] && { sim-use tap -x "${at% *}" -y "${at#* }" --device "$UDID" >/dev/null 2>&1; sleep 3; }   # the tour's last notice covers the Library
     a=""; for k in 1 2 3 4 5; do a=$(tl_tree); echo "$a" | grep -q 'Add your first game' && break; sleep 3; done
     snap tourlook std-taps-library
     if echo "$a" | grep -q 'Add your first game'; then echo "tourlook tap: the Library is still empty"
