@@ -19,12 +19,12 @@ enum TourStep: Int, CaseIterable, Codable {
     }
 
     /// The spec's copy; an empty Library gets the longer step 1 and 2 bodies. `hasGame`: a game with notes is there to open (Iris, 2 Jan).
-    func body(emptyLibrary: Bool, hasGame: Bool = true) -> String {
+    /// `pointed`: the ring is drawn on one. Without it (AX3 and up, or the tile is off the screen) no game is "this game" (Quinn, 2 Jan).
+    func body(emptyLibrary: Bool, hasGame: Bool = true, pointed: Bool = true) -> String {
         switch self {
         case .openGame:
             !hasGame ? "Each game has its own page of updates."
-                : emptyLibrary ? "Tap this game to read its newest update. Opening it does not add it to your Library."
-                : "Tap this game to read its newest update."
+                : "Tap \(pointed ? "this" : "a") game to read its newest update.\(emptyLibrary ? " Opening it does not add it to your Library." : "")"
         case .updates:
             emptyLibrary ? "Updates gathers every patch for your games, newest first. Add games and they appear here."
                 : "Updates lists every patch for your games, newest first."
@@ -40,14 +40,18 @@ enum TourStep: Int, CaseIterable, Codable {
         return bottomBar ? "Updates is in the bottom bar." : "Updates is in the sidebar."
     }
 
-    /// VoiceOver on each new step: "Tour, step 1 of 2. Open a game. Tap this game to read its newest update."
+    /// VoiceOver on each new step: "Tour, step 1 of 2. Open a game. Tap a game to read its newest update." The ring is not spoken, so
+    /// it never says "this game".
     func announcement(emptyLibrary: Bool, bottomBar: Bool = false, counts: Bool = true, hasGame: Bool = true) -> String {
-        let text = "\(spokenTitle(counts: counts)). \(body(emptyLibrary: emptyLibrary, hasGame: hasGame))"
+        let text = "\(spokenTitle(counts: counts)). \(body(emptyLibrary: emptyLibrary, hasGame: hasGame, pointed: false))"
         return place(bottomBar: bottomBar).map { "\(text) \($0)" } ?? text
     }
+    /// On a game's own page the player has just opened one, so the step names where they are (Iris, 2 Jan).
+    func title(onGamePage: Bool) -> String { self == .openGame && onGamePage ? "A game’s page" : title }
     /// "Tour, step 2 of 2. Everything new", or "Tour. Everything new" when it is the only step this tour shows (bug-319).
-    func spokenTitle(counts: Bool) -> String {
-        counts ? "Tour, step \(number) of \(Self.allCases.count). \(title)" : "Tour. \(title)"
+    func spokenTitle(counts: Bool, onGamePage: Bool = false) -> String {
+        let t = title(onGamePage: onGamePage)
+        return counts ? "Tour, step \(number) of \(Self.allCases.count). \(t)" : "Tour. \(t)"
     }
     /// The Updates tab's own glyph, as the tab bar and the rail draw it.
     static let updatesSymbol = "arrow.down.circle"
@@ -311,7 +315,7 @@ struct TourOverlay: View {
                                             division: place.division, safeArea: duo.safeArea, landscape: duo.isLandscape,
                                             railWidth: TabletopRail.width, wide: wide || large,
                                             lane: lane?.offsetBy(dx: -origin.x, dy: -origin.y), rightPage: first == nil ? nil : !pageOnLeft, sideTabs: !bottomBar)
-                card(step: step)
+                card(step: step, pointed: target != nil)
                     .frame(width: frame.width)
                     .onGeometryChange(for: CGSize.self) { $0.size } action: { cardSize = $0 }
                     .offset(x: frame.minX, y: frame.minY)
@@ -349,7 +353,9 @@ struct TourOverlay: View {
         }
     }
 
-    @ViewBuilder private func card(step: TourStep?) -> some View {
+    @ViewBuilder private func card(step: TourStep?, pointed: Bool) -> some View {
+        let hasGame = step != .openGame || model.tourHasGameToOpen
+        let onGamePage = model.nav.gameID != nil
         let maxHeight = large
             ? duo.size.height * TourLayout.largeCardShare
             : duo.pose == .tabletop
@@ -367,11 +373,12 @@ struct TourOverlay: View {
                             Text(step.counter).font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary)
                                 .accessibilityHidden(true)
                         }
-                        Text(step.title).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
-                            .accessibilityLabel(step.spokenTitle(counts: model.tourCounts))
+                        Text(step.title(onGamePage: onGamePage)).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
+                            .accessibilityLabel(step.spokenTitle(counts: model.tourCounts, onGamePage: onGamePage))
                             .accessibilityFocused($focused)
                         // The same order at every size: the body, then where the tab lives (Iris, #703).
-                        Text(step.body(emptyLibrary: empty, hasGame: step != .openGame || model.tourHasGameToOpen)).font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
+                        Text(step.body(emptyLibrary: empty, hasGame: hasGame, pointed: pointed)).font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
+                            .accessibilityLabel(step.body(emptyLibrary: empty, hasGame: hasGame, pointed: false))
                         placeLine(step)
                     } else if let r = first {
                         let title = TourFirstUpdateCopy.sayPS5(r)

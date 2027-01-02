@@ -17,7 +17,15 @@ struct IntroTourTests {
         #expect(TourStep.openGame.body(emptyLibrary: true, hasGame: false) == "Each game has its own page of updates.")
         #expect(TourStep.updates.body(emptyLibrary: true).hasSuffix("Add games and they appear here."))
         #expect(TourStep.openGame.announcement(emptyLibrary: false)
-                == "Tour, step 1 of 2. Open a game. Tap this game to read its newest update.")
+                == "Tour, step 1 of 2. Open a game. Tap a game to read its newest update.")
+        #expect(TourStep.openGame.title(onGamePage: true) == "A game’s page" && TourStep.openGame.title(onGamePage: false) == "Open a game")
+        #expect(TourStep.openGame.spokenTitle(counts: true, onGamePage: true) == "Tour, step 1 of 2. A game’s page")
+        #expect(TourStep.updates.title(onGamePage: true) == "Everything new")
+        // "This game" only while the ring is on one.
+        #expect(TourStep.openGame.body(emptyLibrary: false, pointed: true) == "Tap this game to read its newest update.")
+        #expect(TourStep.openGame.body(emptyLibrary: false, pointed: false) == "Tap a game to read its newest update.")
+        #expect(TourStep.openGame.body(emptyLibrary: true, pointed: false)
+                == "Tap a game to read its newest update. Opening it does not add it to your Library.")
         // V-3 and copy rules: no source names, no ellipsis, no dot separators.
         for s in TourStep.allCases {
             for text in [s.title, s.body(emptyLibrary: true), s.body(emptyLibrary: false)] {
