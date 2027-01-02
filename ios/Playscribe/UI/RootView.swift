@@ -641,7 +641,10 @@ struct TabletopRail: View {
 extension View {
     /// A scrolling page ends above the pill and toasts instead of under them (N-7, B-8, 0.5.1 spec 2): one mechanism for the
     /// Library, Updates, the game Page, Contents and release detail. Apply it to the scroll view.
-    func clearsMessages() -> some View { modifier(MessageClearance()) }
+    /// `floats`: full-bleed art runs under the message, so the page keeps its height and the message floats over the art.
+    func clearsMessages(floats: Bool = false) -> some View { modifier(MessageClearance(floats: floats)) }
+    /// Applied to the Library's front cover: whether the cover reaches down to where a page would end above the message.
+    func reportsRunningUnderMessage(_ under: Binding<Bool>) -> some View { modifier(RunsUnderMessage(under: under)) }
 }
 
 /// The page ends 12 pt above the pill (or toast) wherever it actually sits, and only where the pill overlaps the page sideways
@@ -651,6 +654,7 @@ extension View {
 struct MessageClearance: ViewModifier {
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
+    var floats = false
     @State private var pad: CGFloat = 0
     /// This view's frame in global coordinates. The pad sits inside it, so its bottom edge does not move with the pad.
     @State private var frame: CGRect = .zero
@@ -665,7 +669,7 @@ struct MessageClearance: ViewModifier {
     }
 
     private func update() {
-        var next = Self.pad(page: frame, message: model.messageFrame)
+        var next = floats ? 0 : Self.pad(page: frame, message: model.messageFrame)
         // Open portrait: the tab bar floats over the page and gives it no bottom inset, so the last row ended under it
         // (r053-open-portrait-tabbar-covers-last-row). Measured, not assumed: only what still reaches into the band the bar
         // occupies is padded, so a screen the system already insets gets nothing. The band is the one the pill sits above.
@@ -689,9 +693,26 @@ struct MessageClearance: ViewModifier {
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0; update() }
             .onChange(of: model.messageFrame) { _, _ in update() }
             .onChange(of: duo) { _, _ in update() }
+            .onChange(of: floats) { _, _ in update() }
             // The pad changes the moment the pill shows. It must not ride a running pose animation, or the old arrangement
             // lingers faintly under the new one (Book, ad54f44 stills).
             .transaction(value: pad) { $0.animation = nil }
+    }
+}
+
+/// bug-339 (Iris, Closed at the largest text): a tall toast reaches up over the Library's front cover. Ending the page above it drew the page's
+/// bottom fade and its cream across the art. While the cover runs under the message, the message floats over it instead.
+struct RunsUnderMessage: ViewModifier {
+    @Environment(AppModel.self) private var model
+    @Binding var under: Bool
+
+    nonisolated static func runsUnder(bottom: CGFloat, message: CGRect?) -> Bool { message.map { bottom > $0.minY - 12 } ?? false }
+
+    func body(content: Content) -> some View {
+        let message = model.messageFrame
+        content
+            .onGeometryChange(for: Bool.self) { Self.runsUnder(bottom: $0.frame(in: .global).maxY, message: message) } action: { under = $0 }
+            .onDisappear { under = false }
     }
 }
 
