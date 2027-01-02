@@ -1339,7 +1339,9 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
       if [ -n "$nf" ] && [ "$ny" -gt 0 ] && { [ $((ny + 110)) -le "${nH:-600}" ] || [ "$ny" = "$was" ]; }; then tapId outerNoticeNotNow; was=; continue; fi
       was=$ny
       nx=$(echo "$nu" | grep "#outerNoticeLine" | head -1 | grep -o '([0-9]*' | tr -d '('); nx=$(( ${nx:-28} + 100 ))
-      sim-use swipe --from "$nx,$(( ${nH:-600} * 85 / 100 ))" --to "$nx,$(( ${nH:-600} * 60 / 100 ))" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1
+      # Inside the sheet: in Book it ends at 85 % of the height, so a swipe from there missed it (run 53234535986). Tabletop scrolls below the fold.
+      local sy0=62 sy1=32; case "$name" in *tabletop*) sy0=85 sy1=60;; esac
+      sim-use swipe --from "$nx,$(( ${nH:-600} * sy0 / 100 ))" --to "$nx,$(( ${nH:-600} * sy1 / 100 ))" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1
     done
     # bug-339, bug-341: once those have gone, the Library's alerts offer is whole on the first screen, with no scroll.
     sleep 3; snap tourgate "$name-4-offer"
@@ -1402,8 +1404,10 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
       # (y 450 to 170): run 51940988176's ten swipes from y 620 left the outer notice exactly where it was, so the diagnostic below prints where
       # its first lines sit before and after the swipes.
       local sw all before after; before=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#outerNoticeLine0|#tourAlertsTurnOn|Heading' | head -2 | cut -c1-140 | tr '\n' '|')
+      # The outer notice is on the right page in Book, so a swipe at x 200 scrolled nothing there (run 53234535986): start over its own words.
+      local sx; sx=$(grep "#outerNoticeLine" "$u" | head -1 | grep -o '([0-9]*' | tr -d '('); sx=$(( ${sx:-100} + 100 ))
       for sw in 1 2 3 4 5 6 7 8 9 10; do
-        sim-use swipe --from "200,380" --to "200,150" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
+        sim-use swipe --from "$sx,380" --to "$sx,150" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
         all=1; local o; o=$(sim-use ui --device "$UDID" 2>/dev/null); for id in $SCROLLREQ; do case "$id" in *"<"*) continue;; esac; echo "$o" | grep -q "#$id " || all=""; done
         [ -n "$all" ] && break
       done
