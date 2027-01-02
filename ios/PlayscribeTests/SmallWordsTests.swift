@@ -66,6 +66,34 @@ struct SmallWordsTests {
         #expect(m.nav.gameID == "no-such-game" && m.tourStep == .openGame && m.tourTipRelease == nil)
     }
 
+    /// Theo, 2 Jan: with the feed loaded "Open a game" lit nothing. The row offers a game by the feed's id, the tile carries "igdb-N".
+    @Test("bug-339: a Popular game outside the catalogue can be opened, and step 1 goes on when its history arrives")
+    func openGameOutsideTheCatalogue() throws {
+        let m = model()
+        let taken = Set(m.games.values.compactMap(\.igdbID))
+        let tile = try #require(PS5Index.shared.popular(limit: 200).first { g in g.igdbID.map { !taken.contains($0) } ?? false })
+        let day = Date.now.addingTimeInterval(-86_400)
+        func release(_ gameID: String) -> Release {
+            Release(id: "\(gameID)@1", gameID: gameID, displayName: "Update 1", kind: .patch, kindBasis: .studio, announcedAt: day,
+                    notes: [NoteSection(title: "Fixed", items: [NoteItem(text: "Fixed a crash", spoiler: nil)])], sourceIDs: [],
+                    platforms: [PlatformRelease(platform: .ps5, status: .live, liveAt: Field(value: day, verification: .official, sourceID: "s", checkedAt: day),
+                                                verification: .official)], headline: nil)
+        }
+        m.feedIndexGames = [.init(id: "feed-name", igdbId: tile.igdbID)]
+        #expect(!m.tourOpens(tile))
+        m.data.simulated = [release("feed-name")]
+        #expect(m.tourOpens(tile))
+
+        m.startTour(picking: false)
+        m.nav.gameID = tile.id
+        m.tourNoticed(openedGame: true)
+        #expect(m.tourStep == .openGame && !m.tourOpenedGameReady)
+        m.data.simulated.append(release(tile.id))
+        #expect(m.tourOpenedGameReady)
+        m.tourNoticed(openedGame: true)
+        #expect(m.tourStep == nil && m.tourTipRelease == "\(tile.id)@1" && !m.tourOpenedGameReady)
+    }
+
     @Test("bug-339: Done says the tour is over, in the Library, before the outer cover notice")
     func doneSaysSo() {
         let m = onFirstUpdate()

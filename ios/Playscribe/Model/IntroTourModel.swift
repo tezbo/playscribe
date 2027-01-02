@@ -342,7 +342,20 @@ extension AppModel {
     }
 
     /// "Open a game" points at, and speaks of, only a game whose newest PS5 update has notes (Iris, 2 Jan).
-    func tourOpens(_ g: CatalogGame) -> Bool { Self.newestPS5HasNotes(tourReleases(canonicalGameID(g.id) ?? g.id)) }
+    func tourOpens(_ g: CatalogGame) -> Bool { Self.newestPS5HasNotes(tourReleases(of: g)) }
+    /// A game's updates, under its own id or, for a Popular tile outside the catalogue ("igdb-N", nothing held under it until it is opened),
+    /// under the feed's id, which is where `tourPopular` read them to offer it. Writes nothing: it runs while a view draws.
+    private func tourReleases(of g: CatalogGame) -> [Release] {
+        let own = tourReleases(g.id)
+        guard own.isEmpty, let i = g.igdbID,
+              let id = games.values.first(where: { $0.igdbID == i })?.id ?? feedIndexGames?.first(where: { $0.igdbId == i })?.id else { return own }
+        return tourReleases(id)
+    }
+    /// "Open a game" with a game open whose history came after it: step 1 can go on to its newest update (the player has opened nothing else).
+    var tourOpenedGameReady: Bool {
+        guard tourStep == .openGame, let id = nav.gameID, nav.detailReleaseID == nil else { return false }
+        return Self.firstTourRelease(tourReleases(id)) != nil
+    }
     /// Whether the Library on screen has one: its own games, or its Popular row while it is empty.
     var tourHasGameToOpen: Bool {
         data.collection.isEmpty ? tourPopular(limit: 18).contains(where: tourOpens) : data.collection.contains { game($0.gameID).map(tourOpens) ?? false }
