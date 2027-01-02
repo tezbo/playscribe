@@ -27,6 +27,10 @@ struct EdgeFade: ViewModifier {
     /// #664 (J-5d): the Library's Closed portrait AX fade, thinner, so the deck's page dots sit above it at rest with the lit dot at full colour.
     static let axLibraryClosedCap: CGFloat = 28
 
+    /// Below the page's end a page that isn't clipped (the Library behind its front cover) still draws its rows. At 120 pt a toast at the
+    /// largest text, 240 pt tall, let them show again beside and under it (bug-339 stills).
+    static let inkBelow: CGFloat = 360
+
     var fadeHeight: CGFloat { min(scaled, cap) }
 
     func body(content: Content) -> some View {
@@ -47,7 +51,7 @@ struct EdgeFade: ViewModifier {
                     if active {
                         gradient(from: ink.opacity(0), to: ink)
                             .frame(height: fadeHeight)
-                            .overlay(alignment: .bottom) { ink.frame(height: 120).offset(y: 120) }
+                            .overlay(alignment: .bottom) { ink.frame(height: Self.inkBelow).offset(y: Self.inkBelow) }
                             .allowsHitTesting(false)
                             .accessibilityHidden(true)
                     }
