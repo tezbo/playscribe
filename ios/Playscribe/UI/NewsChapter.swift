@@ -489,6 +489,7 @@ struct NewsView: View {
             }
         }
         .navigationTitle("News")
+        .tabTitleDisplay(duo)
         .task(id: ids) { await load() }
     }
 

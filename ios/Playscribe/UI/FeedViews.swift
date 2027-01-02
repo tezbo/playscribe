@@ -84,6 +84,7 @@ struct UpdatesView: View {
             }
         }
         .navigationTitle("Updates")
+        .tabTitleDisplay(duo)
     }
 }
 
@@ -404,7 +405,7 @@ struct SearchView: View {
             }
         }
         .navigationTitle("Search")
-        .navigationBarTitleDisplayMode(.large)
+        .tabTitleDisplay(duo, otherwise: .large)
         // Back to where Search was opened from: a visible button (the rail has its own in Tabletop) and the edge swipe.
         .toolbar {
             if !tabletop {

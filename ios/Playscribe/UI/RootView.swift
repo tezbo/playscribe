@@ -456,6 +456,12 @@ extension View {
     /// rail, which stays live (J-20).
     func underLowerPanel(_ duo: DuoContext) -> some View { modifier(UnderLowerPanel(duo: duo)) }
 
+    /// A tab's own title (Updates, News, Search). Open upright's solid bar leaves a large title laid out but not drawn over a list
+    /// (bug-351, run 53284889768: the heading is in the tree at y 86, and blank in the still), so there it sits in the bar, as on a game page.
+    func tabTitleDisplay(_ duo: DuoContext, otherwise: ToolbarTitleDisplayMode = .automatic) -> some View {
+        toolbarTitleDisplayMode(StatusBarTone.hasSolidBar(pose: duo.pose, landscape: duo.isLandscape) ? .inline : otherwise)
+    }
+
     func tabletopChrome(_ duo: DuoContext) -> some View {
         let solid = StatusBarTone.hasSolidBar(pose: duo.pose, landscape: duo.isLandscape)
         let edgeless = StatusBarTone.runsToTopEdge(pose: duo.pose, landscape: duo.isLandscape)

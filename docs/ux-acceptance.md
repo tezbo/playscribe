@@ -410,6 +410,7 @@ Open becomes Book, and Open portrait becomes Tabletop, with nothing moving excep
   - Open: 112 pt tiles.
   - Book: tiles in an even number of columns, so the fold falls between columns (Apple: "prefer an even number of columns").
   - Open portrait: a grid under the title.
+  - Updates, News and Search show their title in every pose. In Open portrait it is in the solid top bar, as a game's name is (bug-351).
   - Tabletop: the standing half shows the Continue art and title, display only. The grid and filters go on the flat half.
   - Add (+) is the pinned toolbar item on the rail, never in a sidebar header (A-1).
 - **D-6 The rail only holds actions that visibly do something.** In a game, from the top:

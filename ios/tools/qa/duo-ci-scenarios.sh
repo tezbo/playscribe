@@ -1840,6 +1840,7 @@ tourlook|tourlook-film|tourlook-title|tourlook-light|tourlook-dark|tourlook-ax5|
     # The same tab with no tour, opened in Open upright: has it its title?
     launch -qaRoute two-update $TLARGS; fold 180 portrait; sleep 4; sim-use tap --label Updates --device "$UDID" >/dev/null 2>&1; sleep 3; snap tourlook std-open-upright-plain-updates
     launch -qaRoute two-update/updates $TLARGS; fold 180 portrait; sleep 4; snap tourlook std-open-upright-plain-unfolded   # seen in Closed first
+    for t in News Search; do sim-use tap --label $t --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourlook "std-open-upright-plain-$t"; done   # the other two tabs with a title (bug-351)
     tl_pose std-open-upright tour/first 180 portrait ;; esac
   case "$want" in ""|light) TLARGS="-qaAppearance light"
     tl_pose std-book tour/first 90 landscape-left

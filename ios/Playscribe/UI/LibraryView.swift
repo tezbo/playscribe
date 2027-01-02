@@ -2411,8 +2411,7 @@ struct ScrolledTopEdge: ViewModifier {
         return (edgeBand * k, edgeFade * k)
     }
 
-    // One view whether active or not: with the modifier on one side of an `if`, a fold into Open upright swapped the Updates list for a new
-    // one, and the system left its large "Updates" title undrawn (run 53265410808, no tour).
+    // One view whether active or not, so a fold into or out of Open upright keeps the list and its scroll.
     func body(content: Content) -> some View {
         content
             .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > 1 } action: { _, now in scrolled = now }
