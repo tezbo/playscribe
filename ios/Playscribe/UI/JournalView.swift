@@ -259,7 +259,8 @@ struct ReleaseBody: View {
                 Text(read.text).font(PlayscribeFont.footnote.weight(.semibold)).foregroundStyle(PlayscribeRole.textSecondary)
                     .accessibilityLabel(read.spoken)
             }
-            if !ps5Page {
+            // A patch with no PS5 row says "Not confirmed on PS5" above; the band would claim more (bug-320).
+            if !ps5Page, !r.isPCPatch {
                 Text(HonestMiss.pcOnlyBand(for: r)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .accessibilityIdentifier("pcOnlyBand")
             }

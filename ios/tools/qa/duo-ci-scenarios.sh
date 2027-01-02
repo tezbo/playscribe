@@ -437,6 +437,26 @@ else: print("down")' "${H:-466}")
     else sim-use swipe --from 300,300 --to 300,150 --duration 0.5 --device "$UDID" >/dev/null 2>&1; fi; sleep 1
   done
   snap alertscard 2-alerts-card; echo "$ui" | grep -E "Turn on alerts|Not now" ;;
+pageleads) # bug-320, bug-340: a game's page opens on its list's first row, with the live feed. Expedition 33 (305152, a likely row older than a
+  # confirmed one) in four poses at std, Closed and Book at AX5; Elden Ring (119133) and the PC-only Mortal Kombat 11 (112916) in Open sideways.
+  pl() { local n=$1 id=$2 z=$3; shift 3
+    launch -qaRoute add-via-search/$id -UIPreferredContentSizeCategoryName $z; sleep 8; [ $# -gt 0 ] && fold "$@"; sleep 20
+    echo "pageleads $n: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#releaseTitle|#ps5Status|seen on PC|#timeline|PC only|Updates so far' | cut -c1-140 | tr '\n' ';')"
+    snap pageleads "$n"; }
+  L=UICTContentSizeCategoryL
+  pl 305152-closed-std 305152 $L
+  pl 305152-open-std 305152 $L 180 landscape-left
+  pl 305152-book-std 305152 $L 120 landscape-left
+  pl 305152-tabletop-std 305152 $L 90 portrait
+  pl 305152-book-ax5 305152 $AX5 120 landscape-left
+  pl 305152-closed-ax5 305152 $AX5
+  pl 119133-open-std 119133 $L 180 landscape-left
+  pl 112916-open-std 112916 $L 180 landscape-left
+  # The Division 2 (90099): PC updates lead, more than a year newer than its last PS5 row.
+  pl 90099-open-std 90099 $L 180 landscape-left
+  pl 90099-closed-std 90099 $L
+  pl 90099-closed-ax5 90099 $AX5
+  pl 90099-book-ax5 90099 $AX5 120 landscape-left ;;
 tt) # Tabletop/Open shots with an assertion: TT_ROUTE, TT_STEPS ("angle:orientation ..."), TT_AX5 (yes|no); pose line and tree per step
   extra=(); [ "${TT_AX5:-no}" = yes ] && extra=(-UIPreferredContentSizeCategoryName $AX5)
   launch -qaRoute "${TT_ROUTE:-library/playing}" -qaOverlay YES ${extra[@]+"${extra[@]}"}
@@ -1313,15 +1333,20 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     # Done says "That's the tour." for 4 s, then the outer cover notice comes (run 53216011799 shot it twice for the offer): Not now,
     # scrolled to where it is below the screen, then the offer.
     sleep 6; snap tourgate "$name-3b-notice"
-    local nu nf nW nH nx ny i
-    for i in 1 2 3 4 5 6; do
+    local nu nf nW nH nx ny i was=
+    for i in 1 2 3 4 5 6 7 8 9; do
       nu=$(sim-use ui --device "$UDID" 2>/dev/null); echo "$nu" | grep -q "#outerNoticeLine" || break
       read -r nW nH <<<"$(appsize "$nu")"
       nf=$(echo "$nu" | grep "#outerNoticeNotNow" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()')
       ny=${nf#*,}; ny=${ny%% *}; ny=${ny%.*}
-      if [ -n "$nf" ] && [ "$ny" -gt 0 ] && [ $((ny + 50)) -le "${nH:-600}" ]; then tapId outerNoticeNotNow; continue; fi
+      # Closed's sheet ends some 40 pt above the window's edge, so a button just inside the window can still be cut by it (run
+      # 53229344670 tapped it there and nothing happened): scroll on until it is well clear, or until the page stops moving.
+      if [ -n "$nf" ] && [ "$ny" -gt 0 ] && { [ $((ny + 110)) -le "${nH:-600}" ] || [ "$ny" = "$was" ]; }; then tapId outerNoticeNotNow; was=; continue; fi
+      was=$ny
       nx=$(echo "$nu" | grep "#outerNoticeLine" | head -1 | grep -o '([0-9]*' | tr -d '('); nx=$(( ${nx:-28} + 100 ))
-      sim-use swipe --from "$nx,$(( ${nH:-600} * 85 / 100 ))" --to "$nx,$(( ${nH:-600} * 60 / 100 ))" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1
+      # Inside the sheet: in Book it ends at 85 % of the height, so a swipe from there missed it (run 53234535986). Tabletop scrolls below the fold.
+      local sy0=62 sy1=32; case "$name" in *tabletop*) sy0=85 sy1=60;; esac
+      sim-use swipe --from "$nx,$(( ${nH:-600} * sy0 / 100 ))" --to "$nx,$(( ${nH:-600} * sy1 / 100 ))" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1
     done
     # bug-339, bug-341: once those have gone, the Library's alerts offer is whole on the first screen, with no scroll.
     sleep 3; snap tourgate "$name-4-offer"
@@ -1384,8 +1409,10 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
       # (y 450 to 170): run 51940988176's ten swipes from y 620 left the outer notice exactly where it was, so the diagnostic below prints where
       # its first lines sit before and after the swipes.
       local sw all before after; before=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#outerNoticeLine0|#tourAlertsTurnOn|Heading' | head -2 | cut -c1-140 | tr '\n' '|')
+      # The outer notice is on the right page in Book, so a swipe at x 200 scrolled nothing there (run 53234535986): start over its own words.
+      local sx; sx=$(grep "#outerNoticeLine" "$u" | head -1 | grep -o '([0-9]*' | tr -d '('); sx=$(( ${sx:-100} + 100 ))
       for sw in 1 2 3 4 5 6 7 8 9 10; do
-        sim-use swipe --from "200,380" --to "200,150" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
+        sim-use swipe --from "$sx,380" --to "$sx,150" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
         all=1; local o; o=$(sim-use ui --device "$UDID" 2>/dev/null); for id in $SCROLLREQ; do case "$id" in *"<"*) continue;; esac; echo "$o" | grep -q "#$id " || all=""; done
         [ -n "$all" ] && break
       done
