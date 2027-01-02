@@ -1874,9 +1874,14 @@ tourlook|tourlook-film|tourlook-title|tourlook-light|tourlook-dark|tourlook-ax5|
     launch -qaRoute tour/1/empty $TLARGS; sleep 5
     tl_tap settings 417 198 same; tl_tap faded-cover 170 420 same; tl_tap faded-plus 198 478 same
     tl_tap lit-game 93 478 opens; sleep 2; snap tourlook std-taps-opened   # where its + was
-    for id in tourNext tourDone; do at=$(tl_id $id); [ -n "$at" ] && sim-use tap -x "${at% *}" -y "${at#* }" --device "$UDID" >/dev/null 2>&1; sleep 4; done
-    tl_tree | grep -q 'Add your first game' && echo "tourlook tap: the Library is still empty" || { echo "FAIL tourlook taps: the Library is not empty"; FAILED="$FAILED tourlook-tap-library"; }
-    launch -qaRoute tour/deadend/17269 $TLARGS; sleep 6; snap tourlook std-deadend-closed ;; esac ;;
+    # The list can read empty for a while after a page opens (run 53295024129), so each step waits for its button, and a miss prints the list.
+    for id in tourNext tourDone; do at=""; for k in 1 2 3 4 5 6 7 8; do at=$(tl_id $id); [ -n "$at" ] && break; sleep 3; done
+      if [ -n "$at" ]; then sim-use tap -x "${at% *}" -y "${at#* }" --device "$UDID" >/dev/null 2>&1; else echo "tourlook tap: no $id"; tl_tree; fi; sleep 4; done
+    a=""; for k in 1 2 3 4 5; do a=$(tl_tree); echo "$a" | grep -q 'Add your first game' && break; sleep 3; done
+    snap tourlook std-taps-library
+    if echo "$a" | grep -q 'Add your first game'; then echo "tourlook tap: the Library is still empty"
+    else echo "FAIL tourlook taps: no empty Library; on screen:"; echo "$a"; FAILED="$FAILED tourlook-tap-library"; fi
+    launch -qaRoute tour/page/17269 $TLARGS; sleep 6; snap tourlook std-dark-no-notes-closed ;; esac ;;
 tourplace) # bug-081: tour steps 1 and 2 (the words, the card whole, no ring at AX3 and above) in every pose, standard and AX5 (#703: no spoiler step).
   tourpose() { # name fold-args... ; extra launch args come from $TOURARGS
     local name=$1; shift

@@ -369,7 +369,7 @@ struct TourOverlay: View {
                     TourFade(lit: parts.lit, link: parts.link, open: step == .openGame ? parts.lit.first : nil,
                              key: "\(step?.rawValue ?? -1) \(first?.id ?? "") \(duo.pose.rawValue) \(duo.isLandscape) \(pageOnLeft)",
                              ready: spots.moving == 0 && cardSize != .zero)
-                        .transition(TourFadeLeaves.transition)
+                        .transition(.asymmetric(insertion: .opacity, removal: .identity))   // TourFadeLeaving takes over
                     // VoiceOver: the faded page is hidden whole, so the lit game is offered here (Iris, 2 Jan). A tap still lands on its tile.
                     if let game = litTile?.game, let hole = parts.lit.first {
                         Color.clear.frame(width: hole.width, height: hole.height)
@@ -412,6 +412,7 @@ struct TourOverlay: View {
         .onDisappear { spots.litGame = nil }
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : .easeOut(duration: 0.25), value: model.tourStep)
         .animation(.easeInOut(duration: 0.2), value: covered)
+        .background { TourFadeLeaving(up: model.tourFades) }   // outside the animations above: it is there in full at once
         .onChange(of: first?.id, initial: true) { _, id in
             guard id != nil else { return }
             AccessibilityNotification.Announcement("\(TourFirstUpdateCopy.spokenTitle(onPS5: TourFirstUpdateCopy.sayPS5(first))). \(firstLine)").post()

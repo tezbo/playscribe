@@ -256,32 +256,43 @@ struct TourFade: View {
             guard !Task.isCancelled else { return }
             withAnimation(.easeInOut(duration: 0.35)) { drawn = true }
         }
-        .onAppear { StatusBarTone.shared.setFaded(true) }
-        .onDisappear { StatusBarTone.shared.setFaded(false) }
     }
 }
 
-/// How the fade leaves: its lit parts close at once and the plain fade goes, so none of the next page is lit on the way out (Iris, #1244).
-struct TourFadeLeaves: ViewModifier, Animatable {
-    /// 0 while it shows, 1 once it has gone.
-    nonisolated var gone: Double
-    nonisolated var animatableData: Double { get { gone } set { gone = newValue } }
+/// How the fade leaves (Iris, #1244): the fade with its lit parts goes at once, and this plain one, already in its place in the same frame,
+/// fades out. A closing that was animated came a frame late, and that frame lasts as long as the Library takes to build (run 53295024129:
+/// its Playing and Upcoming row was lit). It also holds the clock light until the page under it is light again.
+struct TourFadeLeaving: View {
     @Environment(\.colorScheme) private var scheme
     @Environment(\.colorSchemeContrast) private var contrast
+    /// The tour's own fade shows.
+    var up: Bool
+    @State private var gone = true
+    @State private var holdsClock = false
 
-    nonisolated static func opacity(gone: Double) -> (lit: Double, plain: Double) { gone <= 0 ? (1, 0) : (0, max(0, 1 - gone)) }
+    nonisolated static func opacity(up: Bool, gone: Bool) -> Double { up || gone ? 0 : 1 }
 
-    func body(content: Content) -> some View {
-        let o = Self.opacity(gone: gone)
-        ZStack {
-            content.opacity(o.lit)
-            TourFadeShape(holes: []).fill(TourFade.ground(scheme, contrast)).opacity(o.plain)
-                .allowsHitTesting(false).accessibilityHidden(true)
-        }
+    var body: some View {
+        TourFadeShape(holes: []).fill(TourFade.ground(scheme, contrast))
+            .opacity(Self.opacity(up: up, gone: gone))
+            .transaction(value: up) { $0.animation = nil }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+            .task(id: up) {
+                if up { gone = false; hold(true); return }
+                guard !gone else { return }
+                withAnimation(.easeOut(duration: 0.25)) { gone = true }
+                try? await Task.sleep(for: .milliseconds(120))
+                guard !Task.isCancelled else { return }
+                hold(false)
+            }
+            .onDisappear { hold(false) }
     }
 
-    static var transition: AnyTransition {
-        .asymmetric(insertion: .opacity, removal: .modifier(active: TourFadeLeaves(gone: 1), identity: TourFadeLeaves(gone: 0)))
+    private func hold(_ on: Bool) {
+        guard holdsClock != on else { return }
+        holdsClock = on
+        StatusBarTone.shared.setFaded(on)
     }
 }
 
