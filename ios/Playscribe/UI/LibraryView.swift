@@ -389,6 +389,7 @@ struct LibraryShelf: View {
     /// Plain reference boxes, not observed state, as in ReadingPlace.
     @State private var marks = ReadingPlace.Marks()
     @State private var insetTop: CGFloat = 0
+    @State private var coverUnderMessage = false
     private final class PlaceBox { var settling = false }
     @State private var placeBox = PlaceBox()
     // The place is kept in `model.libraryPlace`, not here: Tabletop and the other poses are different view trees, so local state would not cross.
@@ -520,6 +521,7 @@ struct LibraryShelf: View {
                     FrontCover(cards: model.latestDeck, railWidth: 56, safeAreaOverride: coverSafeArea)
                         .frame(height: coverHeight)
                         .namedFrame("frontCover")
+                        .reportsRunningUnderMessage($coverUnderMessage)
                         .padding(.leading, -(16 + duo.safeArea.leading))
                         .padding(.trailing, -(16 + duo.safeArea.trailing))
                         .padding(.top, -12)   // the page's own 12 pt top padding
@@ -896,7 +898,7 @@ struct LibraryShelf: View {
                          cap: typeSize.isAccessibilitySize && duo.pose == .closed && !duo.isLandscape ? EdgeFade.axLibraryClosedCap : EdgeFade.maxHeight)
         // The pill and toasts sit at the bottom edge; the page ends above them (0.5.1 spec 2, Iris). Shared by every page.
         // No soft-edge mask: it made the Open portrait large "Library" title vanish (354d15c, 9914a80), see MessageClearance.
-        .clearsMessages()
+        .clearsMessages(floats: coverUnderMessage)
         .refreshable { await model.refreshFeed() }
         // bug-079: the switched-off PS Plus card shown for a notification tap goes when the visit ends.
         .onDisappear { model.plusCardForced = false }
