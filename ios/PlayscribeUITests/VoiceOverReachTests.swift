@@ -70,8 +70,10 @@ final class VoiceOverReachTests: XCTestCase {
             XCTAssertTrue(done.waitForExistence(timeout: 15), "Done not in the tree (ax5 \(ax5))")
             XCTAssertTrue(done.isHittable, "Done not hittable (ax5 \(ax5)), frame \(done.frame)")
             done.tap()
-            let notice = app.buttons["Not now"]   // the outer cover notice first, where the simulator offers the outer display
-            if app.staticTexts["Before you turn on the outer cover"].waitForExistence(timeout: 3) { notice.firstMatch.tap() }
+            // "That’s the tour." for 4 s, then the outer cover notice, where the simulator offers the outer display (Iris, 2 Jan).
+            XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH 'That’s the tour.'")).firstMatch.waitForExistence(timeout: 4), "Done says it is over (ax5 \(ax5))")
+            let notice = app.buttons["Not now"]
+            if app.staticTexts["Before you turn on the outer cover"].waitForExistence(timeout: 9) { notice.firstMatch.tap() }
             let turnOn = app.buttons["Turn on alerts"]
             XCTAssertTrue(turnOn.waitForExistence(timeout: 15), "no alerts offer after Done (ax5 \(ax5))")
             XCTAssertTrue(app.staticTexts["Know when your games update on PS5"].exists, "the heading (ax5 \(ax5))")

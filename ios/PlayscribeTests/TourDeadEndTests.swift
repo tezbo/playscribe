@@ -42,7 +42,7 @@ struct TourDeadEndTests {
         m.tourDeadEnd = true
         m.tourStep = .updates
         m.advanceTour()
-        m.outerNotice = nil   // the tour's last step, where the simulator offers the outer display
+        m.outerNoticeOwed = false   // the tour's last step, where the simulator offers the outer display
         m.toast = nil
         return m
     }

@@ -99,7 +99,7 @@ extension AppModel {
     /// outer cover notice left (one at a time, as bug-240). The Add sheet hides the offer without answering it, so it does not count.
     var bookPromptReady: Bool {
         let offerUnanswered = alertsOfferPending && showsNotificationCard && !alertsAnsweredThisSession
-        return bookPromptAfterTour && !offerUnanswered && !alertsPromptUp && toast == nil && outerNotice == nil && !tourActive
+        return bookPromptAfterTour && !offerUnanswered && !alertsPromptUp && toast == nil && !outerNoticeOwed && outerNotice == nil && !tourActive
     }
 
     /// 1 s after its turn came (Iris on #1143): shown only on the Library in Closed; anywhere else it is dropped, not kept for later.
@@ -259,20 +259,29 @@ extension AppModel {
         guard let step = tourStep else { return }
         guard step.next != nil else {
             finishTour()
-            // The ending is one for every route (bug-339), one thing at a time: the outer cover notice, where the system offers the outer
-            // display (s-tour-b-05), then "That’s the tour.", then the Library's own alerts offer, then the Closed Book prompt.
+            // The ending is one for every route (bug-339), one thing at a time: "That’s the tour." first, where the
+            // player lands, then the outer cover notice, where the system offers the outer display (s-tour-b-05), then the Library's own
+            // alerts offer, then the Closed Book prompt.
             offerBookPromptAfterDeadEnd()
             if showsNotificationCard, data.collection.contains(where: { c in game(c.gameID).map { !cantGetUpdates($0) } ?? false }) { alertsOfferPending = true }
-            tourDoneOwed = true
-            if offersOuterCoverStep { outerNotice = .tour } else { sayTourDone() }
+            outerNoticeOwed = offersOuterCoverStep
+            show(Toast(text: TourCopy.done, seconds: 4))
             return
         }
         showTourStepTwo()
     }
 
-    func sayTourDone() {
-        tourDoneOwed = false
-        show(Toast(text: TourCopy.done, seconds: 4))
+    /// The owed notice's turn: the message gone, and the player on the Library with nothing open over it. Moved on, it waits for them there.
+    var outerNoticeReady: Bool {
+        outerNoticeOwed && outerNotice == nil && toast == nil && !tourActive && !alertsPromptUp
+            && nav.tab == .library && nav.gameID == nil && !addSheetOpen && !settingsOpen && !linksSheetOpen && tagExplainer == nil
+            && !keepCurrentDetailsOpen && player == nil && trailer == nil && shareReleaseID == nil
+    }
+
+    func showOwedOuterNotice() {
+        guard outerNoticeReady else { return }
+        outerNoticeOwed = false
+        outerNotice = .tour
     }
 
     /// "Skip tour" on a step: the player stays on the page they are on, and is told where the tour is.
@@ -288,7 +297,7 @@ extension AppModel {
         tourOpening = false
         tourTipRelease = nil
         tourKeepsUnread = nil
-        tourDoneOwed = false
+        outerNoticeOwed = false
         endTourAlerts()
         tourResumeUpdates = false
         tourDeadEnd = false

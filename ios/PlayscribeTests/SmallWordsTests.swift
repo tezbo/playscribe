@@ -66,21 +66,38 @@ struct SmallWordsTests {
         #expect(m.nav.gameID == "no-such-game" && m.tourStep == .openGame && m.tourTipRelease == nil)
     }
 
-    @Test("bug-339: Done says the tour is over, in the Library, once the outer cover notice has gone")
+    @Test("bug-339: Done says the tour is over, in the Library, before the outer cover notice")
     func doneSaysSo() {
         let m = onFirstUpdate()
         m.tourTipNext()
         m.advanceTour()
         #expect(!m.tourActive && m.nav.tab == .library && m.nav.gameID == nil)
-        if m.outerNotice != nil {
-            #expect(m.toast == nil, "one at a time")
-            m.dismissOuterNotice()
-        }
-        #expect(m.toast?.text == "That’s the tour. You can replay it in Settings.")
-        m.outerNotice = .settings
+        #expect(m.toast?.text == "That’s the tour. You can replay it in Settings." && m.outerNotice == nil)
+    }
+
+    @Test("bug-339: the outer cover notice waits for the message, and for the player to be on the Library with nothing open")
+    func noticeWaits() {
+        let m = onFirstUpdate()
+        m.tourTipNext()
+        m.advanceTour()
+        m.outerNoticeOwed = true   // where the system offers the outer display
+        #expect(!m.outerNoticeReady, "one at a time")
         m.toast = nil
-        m.outerNotice = nil
-        #expect(m.toast == nil, "said once")
+        #expect(m.outerNoticeReady && !m.showsEarlyAlertsOffer && !m.bookPromptReady)
+        let away: [(AppModel) -> Void] = [{ $0.nav.tab = .updates }, { $0.nav.gameID = "dawnwalker" }, { $0.addSheetOpen = true }, { $0.settingsOpen = true }]
+        let back: [(AppModel) -> Void] = [{ $0.nav.tab = .library }, { $0.nav.gameID = nil }, { $0.addSheetOpen = false }, { $0.settingsOpen = false }]
+        for (leave, comeBack) in zip(away, back) {
+            leave(m)
+            #expect(!m.outerNoticeReady)
+            m.showOwedOuterNotice()
+            #expect(m.outerNotice == nil && m.outerNoticeOwed, "it waits for the player to be back")
+            comeBack(m)
+            #expect(m.outerNoticeReady)
+        }
+        m.showOwedOuterNotice()
+        #expect(m.outerNotice == .tour && !m.outerNoticeOwed && !m.showsEarlyAlertsOffer)
+        m.dismissOuterNotice()
+        #expect(!m.outerNoticeReady, "once")
     }
 
     @Test("bug-339: Skip tour leaves the player on the page and says where the tour is")

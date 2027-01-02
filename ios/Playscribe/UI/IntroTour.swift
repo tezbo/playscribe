@@ -197,9 +197,11 @@ enum TourLayout {
 
     /// The card's frame. Tabletop: a bottom card in the lower half, clear of the rail. Book: on the page that holds the target
     /// (the left page when there is none), 25 pt clear of the hinge. Elsewhere: below the target when it fits, else above it,
-    /// else at the top; with no target (the text-only card), above the tab bar.
+    /// else at the top; with no target (the text-only card), above the tab bar, or at the bottom where the tabs are down the side (Closed
+    /// upright: room kept for a bar that isn't there put the card over the update's name at the largest text, bug-339).
     static func card(size: CGSize, target: CGRect?, container: CGSize, pose: Pose, division: CGRect?, safeArea: EdgeInsets,
-                     landscape: Bool, railWidth: CGFloat, wide: Bool = false, lane: CGRect? = nil, rightPage: Bool? = nil) -> CGRect {
+                     landscape: Bool, railWidth: CGFloat, wide: Bool = false, lane: CGRect? = nil, rightPage: Bool? = nil,
+                     sideTabs: Bool = false) -> CGRect {
         var minX = margin, maxX = container.width - margin
         if pose != .tabletop, let lane, lane.width > 2 * margin {
             minX = max(minX, lane.minX + margin); maxX = min(maxX, lane.maxX - margin)
@@ -231,7 +233,7 @@ enum TourLayout {
         }
         let x = min(max(minX, (target?.midX ?? (minX + maxX) / 2) - width / 2), maxX - width)
         let top = safeArea.top + 8
-        let bottom = container.height - (landscape ? safeArea.bottom + margin : max(safeArea.bottom, 0) + tabBarReserve)
+        let bottom = container.height - (landscape || sideTabs ? safeArea.bottom + margin : max(safeArea.bottom, 0) + tabBarReserve)
         guard let t = target else { return CGRect(x: x, y: max(top, bottom - height), width: width, height: height) }
         if t.maxY + gap + height <= bottom { return CGRect(x: x, y: t.maxY + gap, width: width, height: height) }
         if t.minY - gap - height >= top { return CGRect(x: x, y: t.minY - gap - height, width: width, height: height) }
@@ -308,7 +310,7 @@ struct TourOverlay: View {
                 let frame = TourLayout.card(size: cardSize, target: target, container: duo.size, pose: place.pose,
                                             division: place.division, safeArea: duo.safeArea, landscape: duo.isLandscape,
                                             railWidth: TabletopRail.width, wide: wide || large,
-                                            lane: lane?.offsetBy(dx: -origin.x, dy: -origin.y), rightPage: first == nil ? nil : !pageOnLeft)
+                                            lane: lane?.offsetBy(dx: -origin.x, dy: -origin.y), rightPage: first == nil ? nil : !pageOnLeft, sideTabs: !bottomBar)
                 card(step: step)
                     .frame(width: frame.width)
                     .onGeometryChange(for: CGSize.self) { $0.size } action: { cardSize = $0 }

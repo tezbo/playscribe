@@ -363,8 +363,9 @@ final class AppModel {
     private(set) var tourCounts = false
     /// bug-338: a replay shows one of the player's own updates without reading it; the unread mark comes back when the tour moves on.
     var tourKeepsUnread: String?
-    /// bug-339: Done's message waits for the outer cover notice, where that one shows.
-    var tourDoneOwed = false
+    /// bug-339 (Iris): after Done the outer cover notice waits for "That’s the tour." to go, and for the player to be on the Library with
+    /// nothing open over it (`outerNoticeReady`).
+    var outerNoticeOwed = false
     /// s-tour-b-01: the pick-games screen is up (the tour's first screen, before step 1).
     var tourPicking = false
     /// s-tour-b-02: "Add N games" found the first picked game's newest update and is opening it (history may still be loading).
@@ -393,7 +394,7 @@ final class AppModel {
     /// QA (INTERNAL, mf-02): `tour/deadend/…` lets the dead-end tour's Book prompt show in a QA launch, which holds back every prompt otherwise.
     var qaTourDeadEnd = false
     /// s-tour-b-05: the outer cover notice sheet, and where it was opened from (nil: closed).
-    var outerNotice: OuterNoticeSource? { didSet { if outerNotice == nil, tourDoneOwed { sayTourDone() } } }
+    var outerNotice: OuterNoticeSource?
     /// s-tour-b-05: the camera was refused, so the notice reads Ezra's refused-camera words instead (the switch is off).
     var outerNoticeDenied = false
     /// QA (INTERNAL, `tour/pick/selected`): how many tiles start picked, for the "Add N games" stills.
@@ -2993,7 +2994,8 @@ final class AppModel {
     /// The offer waits for the "Added … Undo" toast to go (Iris, #816): the toast sat on its buttons. The list card stays away meanwhile.
     /// s-tour-b-04 (Iris, 24 Dec): while a Book or Tabletop pose tip shows in the Library's page, the alerts cards wait, so one card shows at a time.
     var poseTipInFlow: Bool { poseTip == .book || poseTip == .tabletop }
-    var showsEarlyAlertsOffer: Bool { earlyAlertsOfferDue && toast == nil && !poseTipInFlow }
+    /// After the tour it waits for the outer cover notice too (bug-339): one thing at a time.
+    var showsEarlyAlertsOffer: Bool { earlyAlertsOfferDue && toast == nil && !poseTipInFlow && !outerNoticeOwed && outerNotice == nil }
     /// The pinned offer's height while it shows (measured by the offer), so the front cover can leave room for it. Not stored.
     var earlyOfferHeight: CGFloat = 0
     /// bug-136: the update whose notes arrived while it was on screen (see notesArrivedLanded).

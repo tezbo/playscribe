@@ -1310,8 +1310,9 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     echo "$after" | grep -q "#tourDone" || { echo "FAIL tourgate $name: step 2 did not follow Next: $(echo "$after" | grep -E 'Tour, step|#tour|"Next' | cut -c1-120 | tr '\n' ';')"; FAILED="$FAILED tourgate-$name-step2"; }
     drag7 "$name-2drag"
     tapId tourDone || echo "tourgate $name: no tourDone to tap"; sleep 1; snap tourgate "$name-3-done"
-    # Done puts the outer cover notice up first (run 53216011799 shot it twice for the offer): Not now, scrolled to where it is below the
-    # screen, then "That's the tour." and the offer.
+    # Done says "That's the tour." for 4 s, then the outer cover notice comes (run 53216011799 shot it twice for the offer): Not now,
+    # scrolled to where it is below the screen, then the offer.
+    sleep 6; snap tourgate "$name-3b-notice"
     local nu nf nW nH nx ny i
     for i in 1 2 3 4 5 6; do
       nu=$(sim-use ui --device "$UDID" 2>/dev/null); echo "$nu" | grep -q "#outerNoticeLine" || break
@@ -1322,9 +1323,8 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
       nx=$(echo "$nu" | grep "#outerNoticeLine" | head -1 | grep -o '([0-9]*' | tr -d '('); nx=$(( ${nx:-28} + 100 ))
       sim-use swipe --from "$nx,$(( ${nH:-600} * 85 / 100 ))" --to "$nx,$(( ${nH:-600} * 60 / 100 ))" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1
     done
-    snap tourgate "$name-3b-over"
-    # bug-339, bug-341: once "That's the tour." has gone, the Library's alerts offer is whole on the first screen, with no scroll.
-    sleep 5; snap tourgate "$name-4-offer"
+    # bug-339, bug-341: once those have gone, the Library's alerts offer is whole on the first screen, with no scroll.
+    sleep 3; snap tourgate "$name-4-offer"
     local of; of=$(ls "$OUT/$SHA-tourgate-$name-4-offer-"*-ui.txt 2>/dev/null | head -1)
     if grep -q '"Turn on alerts"' "$of" 2>/dev/null && grep -q '"Not now"' "$of"; then echo "PASS tourgate $name: the alerts offer is in the outline after Done: $(grep -E '"(Turn on alerts|Not now)"|Know when your' "$of" | grep -o '([0-9, x-]*)' | tr '\n' ' ')"
     else echo "FAIL tourgate $name: no alerts offer on the first screen after Done"; FAILED="$FAILED tourgate-$name-offer"; fi; }

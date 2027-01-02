@@ -272,6 +272,9 @@ private struct StatusBarArt: ViewModifier {
     /// the window changes size, and re-reported itself after a fold, so a hidden cover held the clock white over the cream update
     /// page. Art counts only while its view is on screen.
     @State private var onScreen = false
+    /// bug-339 (Iris, Closed still): the tour's Next closes a game in the Library and opens Updates at once. The Library's cover came back on
+    /// its own hidden tab, said it had appeared, and held the clock white on the cream list. Art on a tab that isn't showing never counts.
+    @Environment(\.auditActive) private var tabShowing
     @State private var frame: CGRect = .zero
     /// bug-286: the part of `frame` a sideways pager shows. The Library's next update card waits past the pager's trailing edge, still reporting
     /// its frame there; where one card fills the pager (Open at the largest text) that frame reached the clock and held it white on cream.
@@ -319,6 +322,7 @@ private struct StatusBarArt: ViewModifier {
                 publish()
             }
             .onChange(of: underSolidBar) { publish() }
+            .onChange(of: tabShowing) { publish() }
             .onAppear { onScreen = true; publish() }
             .onDisappear { onScreen = false; if reports { StatusBarTone.shared.report(id, frame: nil) } }
     }
@@ -330,7 +334,7 @@ private struct StatusBarArt: ViewModifier {
     private func publish() {
         let tone = StatusBarTone.shared
         guard reports else { return }
-        guard onScreen, !underSolidBar else {
+        guard onScreen, tabShowing, !underSolidBar else {
             tone.report(id, frame: nil)
             if scrim != 0 { scrim = 0 }
             if pocketScrim != 0 { pocketScrim = 0 }

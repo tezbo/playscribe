@@ -93,6 +93,16 @@ struct IntroTourTests {
         #expect(r.maxY <= size.height - 96, "\(r)")
     }
 
+    /// bug-339 (Iris, Closed upright at AX5): with the tabs down the side no room is kept for a bottom bar, so the card sits lower and clear
+    /// of the update's name.
+    @Test func withSideTabsTheLargeCardGoesToTheBottom() {
+        let size = CGSize(width: 466, height: 678)
+        let r = TourLayout.card(size: CGSize(width: 0, height: 247), target: nil, container: size, pose: .closed, division: nil,
+                                safeArea: EdgeInsets(top: 0, leading: 0, bottom: 34, trailing: 0), landscape: false, railWidth: 0, wide: true, sideTabs: true)
+        #expect(r.maxY == size.height - 34 - TourLayout.margin, "\(r)")
+        #expect(r.minY >= 274 + 12, "the name ends at 274 in the still: \(r)")
+    }
+
     @Test func tabletopCardNeverCoversItsTarget() {
         let size = CGSize(width: 951, height: 678), fold = CGRect(x: 0, y: 374, width: 951, height: 40)
         for tile in [CGRect(x: 16, y: 430, width: 100, height: 60), CGRect(x: 16, y: 560, width: 100, height: 100),

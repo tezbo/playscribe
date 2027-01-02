@@ -38,6 +38,22 @@ struct BookPromptAfterTour: ViewModifier {
     }
 }
 
+/// bug-339 (Iris): the outer cover notice a finished tour still owes, a moment after "That’s the tour." has gone.
+struct OuterNoticeAfterTour: ViewModifier {
+    @Environment(AppModel.self) private var model
+    @Environment(\.scenePhase) private var scenePhase
+
+    func body(content: Content) -> some View {
+        let ready = model.outerNoticeReady && scenePhase == .active
+        content.task(id: ready) {
+            guard ready else { return }
+            try? await Task.sleep(for: .milliseconds(400))
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeInOut(duration: 0.2)) { model.showOwedOuterNotice() }
+        }
+    }
+}
+
 /// The Book tip (left page, under the Library title and Checked line, above Playing/Upcoming) and the Tabletop tip (lower half, 12 pt
 /// under Previous/Next, above Playing/Upcoming), placed in the Library's own flow. It collapses on Got it or the time-out
 /// (a fade under Reduce Motion). A stale tip (the device changed pose) draws nothing while the model catches up.
