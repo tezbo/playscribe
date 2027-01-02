@@ -2411,27 +2411,24 @@ struct ScrolledTopEdge: ViewModifier {
         return (edgeBand * k, edgeFade * k)
     }
 
+    // One view whether active or not, so a fold into or out of Open upright keeps the list and its scroll.
     func body(content: Content) -> some View {
-        if active {
-            content
-                .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > 1 } action: { _, now in scrolled = now }
-                .onScrollGeometryChange(for: CGFloat.self) { $0.visibleRect.height } action: { _, h in visibleHeight = h }
-                .overlay(alignment: .top) {
-                    if scrolled {
-                        VStack(spacing: 0) {
-                            Rectangle().fill(PlayscribeRole.textSecondary.opacity(0.25)).frame(height: 0.5).background(ink)
-                            if heights.band > 0 { ink.frame(height: heights.band) }
-                            LinearGradient(stops: [.init(color: ink, location: 0), .init(color: ink.opacity(0.85), location: 0.35),
-                                                   .init(color: ink.opacity(0), location: 1)], startPoint: .top, endPoint: .bottom)
-                                .frame(height: heights.fade)
-                        }
-                        .allowsHitTesting(false)
-                        .accessibilityHidden(true)
+        content
+            .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > 1 } action: { _, now in scrolled = now }
+            .onScrollGeometryChange(for: CGFloat.self) { $0.visibleRect.height } action: { _, h in visibleHeight = h }
+            .overlay(alignment: .top) {
+                if active, scrolled {
+                    VStack(spacing: 0) {
+                        Rectangle().fill(PlayscribeRole.textSecondary.opacity(0.25)).frame(height: 0.5).background(ink)
+                        if heights.band > 0 { ink.frame(height: heights.band) }
+                        LinearGradient(stops: [.init(color: ink, location: 0), .init(color: ink.opacity(0.85), location: 0.35),
+                                               .init(color: ink.opacity(0), location: 1)], startPoint: .top, endPoint: .bottom)
+                            .frame(height: heights.fade)
                     }
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
                 }
-        } else {
-            content
-        }
+            }
     }
 }
 

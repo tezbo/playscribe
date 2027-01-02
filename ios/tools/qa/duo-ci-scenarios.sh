@@ -1812,6 +1812,78 @@ libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Clo
     sim-use tap --label "Back to Library" --device "$UDID" >/dev/null 2>&1; sleep 3
   else echo "no Dawnwalker tile on screen after the scroll"; fi
   state after-back; snap libplace 8-after-back ;;
+tourlook|tourlook-film|tourlook-title|tourlook-light|tourlook-dark|tourlook-ax5|tourlook-empty|tourlook-taps) # s-082 tour highlight: the faded page, its lit part and the line to the notes, steps 1 and 2 in six poses (all light; -dark Closed and Open; -ax5; -empty: Open a game)
+  tl_id() { sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()' | sed 's/[, x]/ /g' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}'; }
+  tl_wait() { local k a; for k in 1 2 3 4 5 6 7 8; do a=$(tl_id "$1"); [ -n "$a" ] && { echo "$a"; return 0; }; sleep 3; done; }   # the list can read empty for a while after a fold or a push
+  tl_pose() { # name route fold-args...: step 1, Next, step 2
+    local n=$1 r=$2 at k; shift 2
+    launch -qaRoute "$r" $TLARGS
+    # A fold the simulator can't make costs its own pose, not the poses after it (run 53252175073 stopped at Tabletop).
+    [ $# -gt 0 ] && { ( fold "$@" ) || { FAILED="$FAILED tourlook-$n-fold"; return 0; }; LASTFOLD="$1 ${2:-portrait}"; mark; }
+    sleep 5; snap tourlook "$n-1"
+    # After a fold sim-use can read the old 466x678 scene for a while (run 53244870760: Next on the still, not in the tree).
+    for k in 1 2 3 4 5 6 7 8; do at=$(tl_id tourNext); [ -n "$at" ] && break; sleep 3; done
+    [ -n "$at" ] || { echo "FAIL tourlook $n: no Next on step 1"; FAILED="$FAILED tourlook-$n"; return 0; }
+    sim-use tap -x "${at% *}" -y "${at#* }" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourlook "$n-2"
+    sim-use ui --device "$UDID" 2>/dev/null | grep -q '#tourDone' || { echo "FAIL tourlook $n: step 2 did not follow Next"; FAILED="$FAILED tourlook-$n"; }; }
+  want=${s#tourlook}; want=${want#-}
+  launch -qaRoute tour/first; sleep 10   # the route takes the newest update the phone holds: let the feed's arrive first
+  case "$want" in ""|film) # Iris's sign: the line being drawn, then Next and Done, with Reduce Motion off and on; Increase Contrast in light
+    for m in NO YES; do launch -qaRoute tour/first -qaAppearance light -qaReduceMotion $m; fold 90 landscape-left; sleep 4
+      xcrun simctl io "$UDID" recordVideo --display=3 --force "$OUT/$SHA-tourlook-film-reducemotion-$m.mov" >/dev/null 2>&1 & fp=$!; sleep 3
+      fold 180 landscape-left; sleep 4
+      for id in tourNext tourDone; do at=$(tl_wait $id); [ -n "$at" ] || { echo "FAIL tourlook film $m: no $id"; FAILED="$FAILED tourlook-film-$id"; continue; }
+        sim-use tap -x "${at% *}" -y "${at#* }" --device "$UDID" >/dev/null 2>&1; sleep 4; done
+      kill -INT $fp 2>/dev/null; wait $fp 2>/dev/null; done
+    xcrun simctl ui "$UDID" increase_contrast enabled; TLARGS="-qaAppearance light"; tl_pose contrast-open tour/first 180 landscape-left
+    xcrun simctl ui "$UDID" increase_contrast disabled ;; esac
+  case "$want" in ""|title) TLARGS="-qaAppearance light"
+    # The same tab with no tour, opened in Open upright: has it its title?
+    launch -qaRoute two-update $TLARGS; fold 180 portrait; sleep 4; sim-use tap --label Updates --device "$UDID" >/dev/null 2>&1; sleep 3; snap tourlook std-open-upright-plain-updates
+    launch -qaRoute two-update/updates $TLARGS; fold 180 portrait; sleep 4; snap tourlook std-open-upright-plain-unfolded   # seen in Closed first
+    for t in News Search; do sim-use tap --label $t --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourlook "std-open-upright-plain-$t"; done   # the other two tabs with a title (bug-351)
+    tl_pose std-open-upright tour/first 180 portrait ;; esac
+  case "$want" in ""|light) TLARGS="-qaAppearance light"
+    tl_pose std-book tour/first 90 landscape-left
+    TLARGS="-qaAppearance light -pageOnLeft YES" tl_pose std-book-swapped tour/first 90 landscape-left
+    tl_pose std-open tour/first 180 landscape-left
+    tl_pose std-tabletop tour/first 120 portrait
+    tl_pose std-closed tour/first
+    tl_pose std-closed-sideways tour/first 0 landscape-left
+    # Folded while step 1 shows: the lit parts and the line are drawn again for the new pose.
+    launch -qaRoute tour/first $TLARGS; sleep 4; fold 90 landscape-left; sleep 5; snap tourlook std-fold-closed-book-1 ;; esac
+  case "$want" in ""|dark) TLARGS="-qaAppearance dark"
+    tl_pose dark-open tour/first 180 landscape-left
+    tl_pose dark-closed tour/first ;; esac
+  case "$want" in ""|ax5) TLARGS="-qaAppearance light -UIPreferredContentSizeCategoryName $AX5"
+    tl_pose ax5-book tour/first 90 landscape-left
+    tl_pose ax5-tabletop tour/first 120 portrait
+    tl_pose ax5-closed tour/first ;; esac
+  case "$want" in ""|empty) for z in std ax5; do TLARGS="-qaAppearance light"; [ $z = ax5 ] && TLARGS="$TLARGS -UIPreferredContentSizeCategoryName $AX5"
+    tl_pose $z-empty-closed tour/1/empty
+    tl_pose $z-empty-tabletop tour/1/empty 120 portrait; done ;; esac
+  # Quinn on #1244: nothing behind the fade takes a tap, the lit game does; and a dark page with no notes (Roblox) keeps a light clock.
+  case "$want" in ""|taps) TLARGS="-qaAppearance light"
+    tl_tree() { sim-use ui --device "$UDID" 2>/dev/null | grep -E '^ *@[0-9]+' | grep -vE '#(qa|poseProbe|foldAudit|tourTabBar)|:[0-9][0-9]' | sed 's/^ *@[0-9]* *\(#[0-9]* \)*//'; }
+    tl_tap() { # what x y same|opens
+      local b a; b=$(tl_tree); sim-use tap -x "$2" -y "$3" --device "$UDID" >/dev/null 2>&1; sleep 2; a=$(tl_tree)
+      echo "tourlook tap: $1 at $2,$3; then on screen:"; echo "$a" | sed 's/^/    /'
+      if [ "$a" = "$b" ]; then echo "tourlook tap: $1: nothing changed"; [ "$4" = same ] || { echo "FAIL tourlook taps: $1 did nothing"; FAILED="$FAILED tourlook-tap-$1"; }
+      else echo "tourlook tap: $1: changed"; [ "$4" = opens ] || { echo "FAIL tourlook taps: $1 was taken"; FAILED="$FAILED tourlook-tap-$1"; }; fi; }
+    launch -qaRoute tour/first $TLARGS; sleep 5
+    tl_tap share 340 277 same; tl_tap updates-tab 417 523 same; tl_tap back 43 48 same; snap tourlook std-taps-step1
+    launch -qaRoute tour/1/empty $TLARGS; sleep 5
+    tl_tap settings 417 198 same; tl_tap faded-cover 170 420 same; tl_tap faded-plus 198 478 same
+    tl_tap lit-game 93 478 opens; sleep 2; snap tourlook std-taps-opened   # where its + was
+    # The list can read empty for a while after a page opens (run 53295024129), so each step waits for its button, and a miss prints the list.
+    for id in tourNext tourDone; do at=$(tl_wait $id)
+      if [ -n "$at" ]; then sim-use tap -x "${at% *}" -y "${at#* }" --device "$UDID" >/dev/null 2>&1; else echo "tourlook tap: no $id"; tl_tree; fi; sleep 4; done
+    at=$(tl_wait outerNoticeNotNow); [ -n "$at" ] && { sim-use tap -x "${at% *}" -y "${at#* }" --device "$UDID" >/dev/null 2>&1; sleep 3; }   # the tour's last notice covers the Library
+    a=""; for k in 1 2 3 4 5; do a=$(tl_tree); echo "$a" | grep -q 'Add your first game' && break; sleep 3; done
+    snap tourlook std-taps-library
+    if echo "$a" | grep -q 'Add your first game'; then echo "tourlook tap: the Library is still empty"
+    else echo "FAIL tourlook taps: no empty Library; on screen:"; echo "$a"; FAILED="$FAILED tourlook-tap-library"; fi
+    launch -qaRoute tour/page/17269 $TLARGS; sleep 6; snap tourlook std-dark-no-notes-closed ;; esac ;;
 tourplace) # bug-081: tour steps 1 and 2 (the words, the card whole, no ring at AX3 and above) in every pose, standard and AX5 (#703: no spoiler step).
   tourpose() { # name fold-args... ; extra launch args come from $TOURARGS
     local name=$1; shift

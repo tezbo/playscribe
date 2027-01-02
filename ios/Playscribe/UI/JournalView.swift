@@ -231,6 +231,7 @@ struct ReleaseBody: View {
             }   // No headline in the feed: no subtitle, never a filler (bug-078)
             if let note = dayOneNote {
                 Text(note).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.newText)
+                    .tourSpot(.pageBlock, update: r.id)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("dayOneNote")
             }
@@ -252,6 +253,7 @@ struct ReleaseBody: View {
                             .tappableFrame()
                     }
                 }
+                .tourSpot(.pageBlock, update: r.id)
             }
             if !headerInPage, let read = r.readTimeLabel(ps5Page: ps5Page) {
                 Text(read.text).font(PlayscribeFont.footnote.weight(.semibold)).foregroundStyle(PlayscribeRole.textSecondary)
@@ -266,11 +268,13 @@ struct ReleaseBody: View {
             if !keys.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("What’s new").font(PlayscribeFont.headline).accessibilityAddTraits(.isHeader)
+                        .tourSpot(.pageBlock, update: r.id)
                     ForEach(keys, id: \.self) { k in
                         HStack(alignment: .firstTextBaseline, spacing: 10) {
                             Circle().fill(PlayscribeRole.action).frame(width: 6, height: 6)
                             Text(k).font(PlayscribeFont.subheadline)
                         }
+                        .tourSpot(.pageBlock, update: r.id)
                     }
                 }
             }
@@ -291,6 +295,7 @@ struct ReleaseBody: View {
                 .buttonStyle(.plain)
                 .accessibilityHint(factsOpen ? "Hides the PS5 facts" : "Shows the PS5 facts")
                 .tappableFrame()
+                .tourSpot(.pageBlock, update: r.id)
                 if factsOpen { FactsCard(release: r) }
             }
             if HonestMiss.hasNoNotes(r) {
@@ -321,8 +326,10 @@ struct ReleaseBody: View {
                 Text(g.kind.rawValue).font(PlayscribeFont.title3).padding(.top, 6)
                     .accessibilityAddTraits(.isHeader)
                     .readingMark("mark-\(r.id)-\(g.kind.rawValue)")
+                    .tourSpot(.pageBlock, update: r.id)
                 ForEach(Array(g.sections.enumerated()), id: \.offset) { i, section in
                     NoteSectionView(release: r, section: section, key: sectionKeys[gi][i], kindName: g.kind.rawValue).readingMark("mark-\(r.id)-\(g.kind.rawValue)-\(i)")
+                        .tourSpot(.pageBlock, update: r.id)
                 }
             }
             // Accessibility sizes: the Bookmark and Mark as read buttons stack, each the full width, so a label wraps on

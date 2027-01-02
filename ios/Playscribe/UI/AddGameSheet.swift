@@ -1217,6 +1217,8 @@ struct PopularCover: View {
             .accessibilityHint("Opens the game")
             .tappableFrame()
 
+            // The tour's lit game only opens: its card says that opening it does not add it (Iris, 2 Jan).
+            if TourSpots.shared.litGame != game.id {
             Button(action: tick) {
                 Image(systemName: marked ? "checkmark.circle.fill" : "plus.circle.fill")
                     // A fixed-size glyph in a fixed 44 pt plate: Dynamic Type must not grow it past the plate (Quinn, #431).
@@ -1238,6 +1240,7 @@ struct PopularCover: View {
             .accessibilityAddTraits(marked ? .isStaticText : [])
             .accessibilityIdentifier("popularAdd")
             .tappableFrame()
+            }
         }
         .frame(width: width, height: height)
         .onChange(of: marked) { _, now in if now { logPressToCheck() } }

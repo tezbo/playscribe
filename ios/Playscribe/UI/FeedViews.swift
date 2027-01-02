@@ -5,6 +5,7 @@ struct UpdatesView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.railWidth) private var railWidth
     @Environment(\.duo) private var duo
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let openPortrait = duo.pose == .flat && !duo.isLandscape
@@ -12,7 +13,9 @@ struct UpdatesView: View {
         let items = UpdateRun.runs(ids.flatMap { model.ps5Releases($0) }.filter { !$0.isPressOnlyPS5 }.sorted { $0.ps5Date > $1.ps5Date })
         let badgeExtra = duo.occlusions.filter { $0.minY < 190 && $0.maxY > 40 }
             .map { max(0, duo.size.width - $0.minX) }.max() ?? 0
-        Group {
+        // The tour's step 2 lights the first row: the list comes up at its top, with room under it for a name scrolled up to the top.
+        let tour = model.tourStep == .updates
+        ScrollViewReader { proxy in Group {
             if ids.isEmpty {
                 ContentUnavailableView {
                     Label("Updates for your games show here", systemImage: "book.closed")
@@ -27,9 +30,10 @@ struct UpdatesView: View {
                                         GridItem(.flexible(), spacing: 0, alignment: .top)],
                               alignment: .leading, spacing: 12) {
                         ForEach(Array(items.enumerated()), id: \.element.id) { i, run in
-                            FeedRow(release: run.lead, earlier: run.earlier)
+                            FeedRow(release: run.lead, earlier: run.earlier, tourFirst: tour && i == 0)
                                 .padding(12)
                                 .background(PlayscribeRole.chipFill.opacity(0.5), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                .tourSpot(.feedRow, when: tour && i == 0)
                             if i.isMultiple(of: 2) { Color.clear.frame(height: 1).accessibilityHidden(true) }
                         }
                     }
@@ -40,7 +44,10 @@ struct UpdatesView: View {
                 .frame(width: duo.size.width)
             } else {
                 List {
-                    ForEach(items) { run in FeedRow(release: run.lead, earlier: run.earlier) }
+                    ForEach(items) { run in
+                        FeedRow(release: run.lead, earlier: run.earlier, tourFirst: tour && run.id == items.first?.id)
+                            .tourSpot(.feedRow, when: tour && run.id == items.first?.id)
+                    }
                     // Open portrait: the end of the list comes clear of the bottom fade (bug-open-library-top-edge-slice).
                     if openPortrait { EdgeFadeClearance().listRowBackground(Color.clear).listRowSeparator(.hidden) }
                 }
@@ -56,6 +63,16 @@ struct UpdatesView: View {
                 .clearsMessages()
             }
         }
+        .contentMargins(.bottom, tour && TourLayout.isLarge(typeSize) ? duo.size.height : nil, for: .scrollContent)
+        // A list left scrolled far down has not built its first row: bring it back, then the row puts the list at its top. (A new identity
+        // for the list instead left Open upright without its title, run 53244870760.)
+        .task(id: tour) {
+            guard tour, let id = items.first?.id else { return }
+            try? await Task.sleep(for: .milliseconds(200))
+            guard !Task.isCancelled, TourSpots.shared.rect(.feedRow) == nil else { return }
+            proxy.scrollTo(id, anchor: .top)
+        }
+        }
         // G-4, TT-0: in Tabletop the list lives on the flat half; the standing half only titles it.
         .frame(maxHeight: duo.pose == .tabletop ? max(0, duo.size.height - (duo.division?.maxY ?? 0)) : .infinity)
         .frame(maxHeight: .infinity, alignment: .bottom)
@@ -67,6 +84,7 @@ struct UpdatesView: View {
             }
         }
         .navigationTitle("Updates")
+        .tabTitleDisplay(duo)
     }
 }
 
@@ -78,6 +96,8 @@ struct FeedRow: View {
     var release: Release
     /// bug-202: this game's older updates that sit right under this one in the list, folded into the row (Iris).
     var earlier: [Release] = []
+    /// The row the intro tour's step 2 lights.
+    var tourFirst = false
 
     var body: some View {
         let unread = model.isUnread(release) || earlier.contains { model.isUnread($0) }
@@ -98,6 +118,8 @@ struct FeedRow: View {
                     // line), so read and unread rows share one title edge (Iris, Quinn).
                     TitleWithTags(release: release) {
                         Text(versionsTogether: release.displayName).font(PlayscribeFont.subheadline.weight(unread ? .bold : .semibold))
+                            .tourSpot(.feedName, when: tourFirst)
+                            .background { if tourFirst { TourNameToTop(large: TourLayout.isLarge(typeSize)).accessibilityHidden(true) } }
                     }
                     .overlay(alignment: Alignment(horizontal: .leading, vertical: .firstTextBaseline)) {
                         if unread {
@@ -383,7 +405,7 @@ struct SearchView: View {
             }
         }
         .navigationTitle("Search")
-        .navigationBarTitleDisplayMode(.large)
+        .tabTitleDisplay(duo, otherwise: .large)
         // Back to where Search was opened from: a visible button (the rail has its own in Tabletop) and the edge swipe.
         .toolbar {
             if !tabletop {

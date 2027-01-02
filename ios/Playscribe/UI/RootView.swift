@@ -225,6 +225,8 @@ struct RootView: View {
                         .zIndex(10)
                 }
             }
+            // VoiceOver reads only the tour's card while it fades the page.
+            .accessibilityHidden(model.tourHidesPage)
             // bug-247: always present, so the tree keeps its identity; outside Add in Tabletop they are the live size and no edges.
             .environment(\.duo, duo)
             .frame(width: duo.size.width, height: duo.size.height, alignment: .topLeading)
@@ -453,6 +455,12 @@ extension View {
     /// act on the page beneath it. Applied inside each tab, so the hiding reaches the tab's hosted content, and never to the
     /// rail, which stays live (J-20).
     func underLowerPanel(_ duo: DuoContext) -> some View { modifier(UnderLowerPanel(duo: duo)) }
+
+    /// A tab's own title (Updates, News, Search). Open upright's solid bar leaves a large title laid out but not drawn over a list
+    /// (bug-351, run 53284889768: the heading is in the tree at y 86, and blank in the still), so there it sits in the bar, as on a game page.
+    func tabTitleDisplay(_ duo: DuoContext, otherwise: ToolbarTitleDisplayMode = .automatic) -> some View {
+        toolbarTitleDisplayMode(StatusBarTone.hasSolidBar(pose: duo.pose, landscape: duo.isLandscape) ? .inline : otherwise)
+    }
 
     func tabletopChrome(_ duo: DuoContext) -> some View {
         let solid = StatusBarTone.hasSolidBar(pose: duo.pose, landscape: duo.isLandscape)

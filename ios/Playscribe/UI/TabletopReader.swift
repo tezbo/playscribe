@@ -327,6 +327,7 @@ struct TabletopReaderStage: View {
         .padding(12)
         .frame(maxWidth: 560, alignment: .leading)
         .artLabel(in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .tourSpot(.plate, when: release.map { model.tourTipShowing(for: $0.id) } ?? false)
     }
 
     var body: some View {

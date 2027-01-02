@@ -1904,6 +1904,10 @@ final class AppModel {
             switch parts.first {
             case "welcome": tourStep = nil; tourWelcome = true
             case "2": startTour(picking: false); showTourStepTwo()
+            // bug-352: `tour/page/<igdbID>` is "Open a game" still up over that PS5-index game's own page (17269 Roblox: dark header, no notes).
+            case "page":
+                startTour(picking: false)
+                if let id = parts.dropFirst().first.flatMap({ Int($0) }), let e = PS5Index.shared.entry(igdb: id) { browseGame(PS5Index.shared.game(e)) }
             // s-tour-b-01: `tour/pick[/selected]` (`/empty` leaves the Library empty): the pick-games screen, with none picked or two.
             case "pick": startTour(picking: false); tourStep = nil; tourPicking = true; if parts.contains("selected") { qaTourPicked = 2 }
             // s-tour-b-05: `tour/outer` shows the outer cover notice, as the tour's last step does.
