@@ -141,17 +141,17 @@ struct ReleaseTag: View {
         // (9d8c3e2, Witcher). Each tag stays one unbroken word group.
         FlowLayout(spacing: 6) {
             // Every PS4 patch says so, whatever its state; the patch name stays the title (R-2).
-            if let l = release.ps4Label { Tag(text: l, tint: PlayscribeRole.textSecondary) }
+            if let l = release.ps4Label { Tag(text: l, role: PlayscribeRole.textSecondarySpec) }
             state
         }
     }
 
     @ViewBuilder private var state: some View {
         switch release.ps5State {
-        case .onPS5: if release.simulated == true { Tag(text: "Simulated", tint: .simulated) }
-        case .announced: Tag(text: "Announced", tint: PlayscribeRole.tagText)
+        case .onPS5: if release.simulated == true { Tag(text: "Simulated", role: PlayscribeRole.tagSimulatedSpec) }
+        case .announced: Tag(text: "Announced", role: PlayscribeRole.tagTextSpec)
         case .reported: EmptyView()   // a PS4 patch's PS5 line says "PS4 update, plays on PS5" (the PS4 tag stays with the title)
-        case .notPlanned: Tag(text: "Not planned for PS5", tint: PlayscribeRole.textSecondary)
+        case .notPlanned: Tag(text: "Not planned for PS5", role: PlayscribeRole.textSecondarySpec)
         case .pending: EmptyView()
         }
     }
@@ -257,7 +257,8 @@ struct ReleaseBody: View {
                 Text(read.text).font(PlayscribeFont.footnote.weight(.semibold)).foregroundStyle(PlayscribeRole.textSecondary)
                     .accessibilityLabel(read.spoken)
             }
-            if !ps5Page {
+            // A patch with no PS5 row says "Not confirmed on PS5" above; the band would claim more (bug-320).
+            if !ps5Page, !r.isPCPatch {
                 Text(HonestMiss.pcOnlyBand(for: r)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .accessibilityIdentifier("pcOnlyBand")
             }
@@ -529,6 +530,8 @@ struct NoteSectionView: View {
         // A group whose every line is a spoiler hides its name too: a sub-heading can name a character or a reveal (R-5).
         let titleHidden = !ps5Items.isEmpty && hidden == ps5Items.count && !model.isRevealed(key, gameID: release.gameID)
         let title = titleHidden ? "Hidden for spoilers" : LinkedText.clean(section.title)
+        // One size for every line of the open group, shown yet or not, so "Show more" does not resize the lines above it (bug-289).
+        let fit = LineFit(open ? shown.map { LinkedText.clean($0.text) } : [], face: .subheadline, bullet: true, from: typeSize)
         let count = Self.countWords(Self.countLine(total: ps5Items.count, hidden: hidden, spoilersShown: model.spoilersShown(release.gameID), titleHidden: titleHidden))
         VStack(alignment: .leading, spacing: 8) {
             Button { model.setExpanded(key, !open) } label: {
@@ -583,6 +586,7 @@ struct NoteSectionView: View {
                 }
             }
         }
+        .lineFitList(fit)
         .padding(.horizontal, 10)
         .background(PlayscribeRole.surface.opacity(0.6), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
     }
@@ -593,17 +597,25 @@ struct NoteItemView: View {
     var item: NoteItem
     var gameID: String
     var key: String
+    /// The player's own size: the Follow button keeps it where the line steps down.
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
+        let issue = model.knownIssue(for: item, in: gameID)
         HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Text("•").foregroundStyle(PlayscribeRole.textSecondary)
-            VStack(alignment: .leading, spacing: 4) {
-                if item.spoiler == true { SpoilerText(text: item.text, gameID: gameID, key: key) } else { LinkedTextView(text: item.text) }
-                if item.ps5ProOnly { Tag(text: "PS5 Pro") }
+            HStack(alignment: .firstTextBaseline, spacing: LineFit.bulletGap) {
+                Text("•").foregroundStyle(PlayscribeRole.textSecondary)
+                VStack(alignment: .leading, spacing: 4) {
+                    if item.spoiler == true { SpoilerText(text: item.text, gameID: gameID, key: key) } else { LinkedTextView(text: item.text) }
+                    if item.ps5ProOnly { Tag(text: "PS5 Pro") }
+                    // Accessibility sizes: under its line, from the text's edge, so every line of the group has the whole width (Iris, #1204).
+                    if let issue, typeSize.isAccessibilitySize { FollowIssueButton(issue: issue).dynamicTypeSize(typeSize) }
+                }
             }
-            if let issue = model.knownIssue(for: item, in: gameID) {
-                Spacer(minLength: 0)
-                FollowIssueButton(issue: issue)
+            .lineFitRow()
+            if let issue, !typeSize.isAccessibilitySize {
+                // The line fills the column, so the button sits at its trailing edge with the 16 pt gap it always had.
+                FollowIssueButton(issue: issue).padding(.leading, 8)
             }
         }
         .font(PlayscribeFont.subheadline)

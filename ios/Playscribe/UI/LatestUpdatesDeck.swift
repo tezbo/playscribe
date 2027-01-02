@@ -23,8 +23,12 @@ struct DeckCard: Identifiable, Hashable {
     /// The no-release chip and sub-line: "Can’t get PS5 updates", or "Released 23 Oct".
     var noReleaseWhen: String? {
         if cantGet { return AppModel.cantGetCaption }
-        return date.map { "Released " + AppModel.tileDay($0) }
+        return dayText.map { releaseWord + " " + $0 }
     }
+    /// "Released", or "Was expected" for a game whose month, quarter or year ended with nothing to say it is out (bug-308).
+    var releaseWord: String { game.releaseState() == .periodPassed ? CatalogGame.ReleaseWord.wasExpected : CatalogGame.ReleaseWord.released }
+    /// The card's date: the update's day, or, with no release, the game's release date as far as it is known (bug-307).
+    var dayText: String? { date.map { (release == nil ? game.vagueRelease : nil) ?? AppModel.tileDay($0) } }
 
     /// The line under a hero headline for a card with no release: the headline is already the game name, so the line
     /// never repeats it (r053-hero-duplicate-title-no-notes). A game the feed does not follow says so, as the Page does.
@@ -63,7 +67,11 @@ extension AppModel {
                 guard let g = game(c.gameID), let d = g.releaseDate?.isoDay, g.releaseState() != .upcoming else { return nil }
                 return DeckCard(game: g, release: nil, unread: false, date: d, cantGet: cantGetUpdates(g))
             }
-            return info.sorted { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) }
+            // Games that are out lead; one whose period only ended (bug-308) never takes the hero from them.
+            return info.sorted {
+                let (a, b) = ($0.game.releaseState() == .periodPassed, $1.game.releaseState() == .periodPassed)
+                return a != b ? b : ($0.date ?? .distantPast) > ($1.date ?? .distantPast)
+            }
         }
         // QA (route one-update): only the one fresh update, so the deck is a single hero.
         if qaSingleUpdate { cards = cards.filter(\.unread) }
@@ -120,6 +128,12 @@ struct LatestUpdatesDeck: View {
     private static let dotsRowSlack: CGFloat = 24
     /// Accessibility sizes: room for the "+N more updates" chip on its own row (two wrapped lines and a gap).
     private static let chipRowAX: CGFloat = 96
+    /// The chip's measured height. Two lines at AX5 need more than `chipRowAX`, and Book's deck, which has an exact height, offered it no
+    /// more than that: it fell back to one line cut inside a word ("+7 more upd…", bug-291). Its width is the column's, so growing the
+    /// deck by this never changes it.
+    @State private var chipH: CGFloat = 0
+    /// The chip's row in the exact-height deck: the chip and the 4 pt under it, never less than before.
+    private var chipRow: CGFloat { max(Self.chipRowAX, chipH + 4) }
 
     private var perScreen: CGFloat {
         if compact { return 1 }
@@ -207,7 +221,7 @@ struct LatestUpdatesDeck: View {
             // The wrapped chip at accessibility sizes sits on its own row under the dots: the deck grows by that row.
             // The page-edge row is reserved only when it shows (several cards, or the "+N more" chip): a lone update has
             // no dots, so the deck ends at the card and nothing is left empty under it (0.5.3, Iris: dead space under the hero).
-            .frame(height: maxHeight > 0 ? compactArt + edgeHeight + (typeSize.isAccessibilitySize && more > 0 ? Self.chipRowAX : 0) : nil)
+            .frame(height: maxHeight > 0 ? compactArt + edgeHeight + (typeSize.isAccessibilitySize && more > 0 ? chipRow : 0) : nil)
         } else if typeSize.isAccessibilitySize && !(duo.pose == .closed && duo.isLandscape) {
             // Accessibility sizes: one card per screen at an explicit height. The unsized pager let the card fill the
             // screen (7fe84f4, AX3).
@@ -270,6 +284,8 @@ struct LatestUpdatesDeck: View {
     Button { model.nav.tab = .updates } label: {
         HStack(spacing: 4) {
             Text("+\(more) more updates").multilineTextAlignment(.trailing)
+                // Every line it needs, whatever height it is offered: never cut with "…" (bug-291).
+                .fixedSize(horizontal: false, vertical: true)
             Image(systemName: "chevron.right").accessibilityHidden(true)
         }
         // The action role, not the raw accent: the chip sits on the page, and the light accent on cream was about 2:1
@@ -280,6 +296,7 @@ struct LatestUpdatesDeck: View {
     }
     .buttonStyle(.plain)
     .tappableFrame()
+    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { chipH = $0 }
     .accessibilityLabel("\(more) more updates, opens the Updates list")
     }
 
@@ -434,18 +451,18 @@ struct DeckCardView: View {
         .accessibilityAddTraits(.isButton)
     }
 
-    private var dateText: String { card.date.map(AppModel.tileDay) ?? "" }
+    private var dateText: String { card.dayText ?? "" }
     private var label: String { Self.label(card, tracked: model.feedTracksGame(card.game.id), noSource: model.hasNoPatchSource(card.game.id)) }
 
     /// The card's one VoiceOver element. It never reads the type size: at AX3 and above the visible summary is dropped (Iris: by
     /// design), and this label is where the summary stays (r054-deck-card-voiceover-label-ax3, Iris's condition).
     static func label(_ card: DeckCard, tracked: Bool, noSource: Bool? = nil) -> String {
-        let dateText = card.date.map(AppModel.tileDay) ?? ""
+        let dateText = card.dayText ?? ""
         if let r = card.release {
             let summary = (r.summary?.isEmpty == false) ? ", \(r.summary!)" : ""
             return "\(card.unread ? card.chipText + ", " : "")\(r.ps5Headline ?? r.displayName), \(card.game.name), \(r.deckVersionChip.map { $0.spokenVersion + ", " } ?? "")\(dateText)\(summary)"
         }
-        return "\(card.game.name), released \(dateText), \(DeckCard.noReleaseLine(tracked: tracked, addedByYou: noSource ?? card.game.isAddedByYou).lowercased())"
+        return "\(card.game.name), \(card.releaseWord.lowercased()) \(dateText), \(DeckCard.noReleaseLine(tracked: tracked, addedByYou: noSource ?? card.game.isAddedByYou).lowercased())"
     }
 }
 
@@ -540,7 +557,7 @@ struct CompactCaption: View {
     /// too short to hold three lines below the chip row on its top edge (Pro Max landscape, Iris).
     var headlineLines = 3
     @Environment(\.dynamicTypeSize) private var typeSize
-    private var dateText: String { card.date.map(AppModel.tileDay) ?? "" }
+    private var dateText: String { card.dayText ?? "" }
 
     /// The summary cut at a word boundary (never mid-word, Iris 2026-11-06): the first sentence if it is short
     /// enough, else whole words up to `limit` characters, then an ellipsis.
@@ -1068,7 +1085,7 @@ struct DeckStage: View {
     /// Upcoming tab: the stage fronts the soonest unreleased game, so it carries an eyebrow and the date line, not an update.
     var upcomingLine: String? = nil
     /// The eyebrow over the Upcoming stage: "Not out yet", or "Out today" on the release day (bug-149).
-    var upcomingEyebrow: String = "Not out yet"
+    var upcomingEyebrow: String? = "Not out yet"
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -1076,7 +1093,7 @@ struct DeckStage: View {
 
     var body: some View {
         let headline = card.release.map { $0.ps5Headline ?? $0.displayName } ?? card.game.name
-        let dateText = card.date.map { AppModel.tileDay($0) }
+        let dateText = card.dayText
         // The stage's own size comes only from its parent: art and scrim are a background and the caption an overlay,
         // so neither the caption's height nor the clearance can change what the split layout measures. (A caption
         // that set the stage's ideal size let ArrangementView re-pick its arrangement every pass at AX5: a hang.)
@@ -1101,7 +1118,7 @@ struct DeckStage: View {
             VStack(alignment: .leading, spacing: 6) {
                 // Wraps instead of squeezing "New update" away at accessibility sizes (28c6063 Tabletop AX3).
                 FlowLayout(spacing: 8) {
-                    if upcomingLine != nil { Text(upcomingEyebrow).foregroundStyle(PlayscribeColor.accent) }
+                    if upcomingLine != nil, let upcomingEyebrow { Text(upcomingEyebrow).foregroundStyle(PlayscribeColor.accent) }
                     if card.unread { Text(card.chipText).foregroundStyle(PlayscribeColor.accent) }
                     if let v = card.release?.deckVersionChip { Text(v.keepingVersionsTogether).monospacedDigit().accessibilityLabel(v.spokenVersion).foregroundStyle(PlayscribeColor.textPrimary.opacity(0.9)) }
                 }
@@ -1125,10 +1142,10 @@ struct DeckStage: View {
                             if typeSize.isAccessibilitySize {
                                 VStack(alignment: .leading, spacing: 2) {
                                     WholeWordText(text: line, font: PlayscribeFont.subheadline, lines: 3, color: PlayscribeColor.textPrimary)
-                                    Text("Released " + dateText).foregroundStyle(PlayscribeColor.vellum100)
+                                    Text(card.releaseWord + " " + dateText).foregroundStyle(PlayscribeColor.vellum100)
                                 }
                             } else {
-                                Text("\(Text(line).foregroundStyle(PlayscribeColor.textPrimary))  \(Text("Released " + dateText).foregroundStyle(PlayscribeColor.vellum100))")
+                                Text("\(Text(line).foregroundStyle(PlayscribeColor.textPrimary))  \(Text(card.releaseWord + " " + dateText).foregroundStyle(PlayscribeColor.vellum100))")
                                     .lineLimit(1).minimumScaleFactor(0.85)
                             }
                         } else {

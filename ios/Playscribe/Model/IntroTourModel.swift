@@ -28,6 +28,8 @@ extension AppModel {
     /// whose newest PS5 update has notes opens on that update, read, with the tip under its status block. With none to open
     /// (nothing picked, or no notes anywhere) the Library shows and the tour goes on at its first step.
     func finishTourPicking(adding games: [CatalogGame]) {
+        // bug-338: a pick the library already holds is that game, not a second copy of it.
+        let games = games.map(libraryGame)
         if !games.isEmpty { addGames(games, status: .owned) }
         tourPicking = false
         guard !games.isEmpty else { tourStep = .openGame; return }
@@ -42,7 +44,7 @@ extension AppModel {
             await refreshHistories([g.id])
             // bug-228b: "newest" is only said of a history the feed served this session. A bundled or cached list can end at an older
             // update (Update 1.1 where the feed's newest is Hotfix 1.2.1), so a game whose history did not load is skipped, never named.
-            guard tourOpening, historyStamps[g.id] != nil, let r = Self.firstTourRelease(releases(g.id)) else { continue }
+            guard tourOpening, historyStamps[g.id] != nil, let r = Self.firstTourRelease(tourReleases(g.id)) else { continue }
             openRelease(gameID: g.id, releaseID: r.id)
             tourTipRelease = r.id
             tourResumeUpdates = true
@@ -66,7 +68,7 @@ extension AppModel {
     }
 
     private func tourWithoutFirstUpdate(among games: [CatalogGame]) {
-        let plan = Self.tourNoUpdatePlan(hasPS5Update: games.contains { g in releases(g.id).contains(where: \.isPS5Listed) },
+        let plan = Self.tourNoUpdatePlan(hasPS5Update: games.contains { g in !Self.tourListed(tourReleases(g.id)).isEmpty },
                                          anyReadable: games.contains { !cantGetUpdates($0) })
         if plan.offersAlerts, showsNotificationCard { alertsOfferPending = true }
         tourDeadEnd = true
@@ -100,13 +102,19 @@ extension AppModel {
     func tourTipStillNewest(_ releaseID: String) -> Bool {
         if qaHoldTourTip { return true }
         guard let gid = nav.gameID else { return false }
-        return Self.firstTourRelease(releases(gid))?.id == releaseID
+        return Self.firstTourRelease(tourReleases(gid))?.id == releaseID
+    }
+
+    /// bug-340: the PS5 rows of the game's list, newest first, as `timelineSplit` has them. Never one the list puts under "PC updates"
+    /// (Elden Ring's Patch 1.17: PS5 only assumed, more than 30 days ago), and never a launch marker.
+    static func tourListed(_ releases: [Release]) -> [Release] {
+        releases.filter { $0.isPS5Listed && $0.staleLikely() == nil && $0.launch != true }.sorted { newer($0, $1, by: \.ps5Date) }
     }
 
     /// A game's newest PS5 update when it has a notes body; nil otherwise (a game with no notes is never the first one opened, bug-077).
     static func firstTourRelease(_ releases: [Release]) -> Release? {
         guard newestPS5HasNotes(releases) else { return nil }
-        return releases.filter(\.isPS5Listed).sorted { newer($0, $1, by: \.ps5Date) }.first
+        return tourListed(releases).first
     }
 
     // MARK: - Pose prompts (s-tour-b-04)
@@ -195,7 +203,7 @@ extension AppModel {
     }
 
     /// The picker's tiles: up to `tourPickLimit` games whose newest PS5 update has notes, else plain Popular (never an empty grid).
-    func tourPickGames() -> [CatalogGame] { tourPopular(limit: Self.tourPickLimit) }
+    func tourPickGames() -> [CatalogGame] { tourPopular(limit: Self.tourPickLimit, skippingLibrary: true) }
     static let tourPickLimit = 12
 
     /// The primary button's words; nil with nothing picked, when "Skip for now" stays alone.
@@ -252,14 +260,17 @@ extension AppModel {
 
     /// The tour's row: Popular on PS5 in its own order, keeping the games whose newest PS5 update the app has, from the feed or
     /// the bundled data, has a notes body. A game with no update the app knows of is skipped, as is one only listed by IGDB.
-    func tourPopular(limit: Int) -> [CatalogGame] {
+    /// `skippingLibrary`: on a replay the picker does not offer games the library already holds, as Add's Popular doesn't (A-2, bug-338).
+    func tourPopular(limit: Int, skippingLibrary: Bool = false) -> [CatalogGame] {
         let known = Set((data.simulated + allReleasesMerged).map(\.gameID))
         var byIGDB: [Int: String] = [:]
         for g in feedIndexGames ?? [] { if let i = g.igdbId, byIGDB[i] == nil { byIGDB[i] = g.id } }
         for g in games.values { if let i = g.igdbID { byIGDB[i] = g.id } }   // the catalogue's own id wins
-        return Self.tourGames(PS5Index.shared.popular(limit: Self.tourSearchDepth), limit: limit) { g in
+        let held = skippingLibrary ? Set(data.collection.compactMap { game($0.gameID)?.igdbID }) : []
+        let offered = PS5Index.shared.popular(limit: Self.tourSearchDepth).filter { g in g.igdbID.map { !held.contains($0) } ?? true }
+        return Self.tourGames(offered, limit: limit) { g in
             guard let i = g.igdbID, let id = byIGDB[i], known.contains(id) else { return false }
-            return Self.newestPS5HasNotes(releases(id))
+            return Self.newestPS5HasNotes(tourReleases(id))
         }
     }
 
@@ -279,7 +290,7 @@ extension AppModel {
 
     /// Whether the newest PS5 update among `releases` (newest by its PS5 date, any order in) has a notes body.
     static func newestPS5HasNotes(_ releases: [Release]) -> Bool {
-        guard let newest = releases.filter(\.isPS5Listed).sorted(by: { newer($0, $1, by: \.ps5Date) }).first else { return false }
+        guard let newest = tourListed(releases).first else { return false }
         return newest.notes.contains { !$0.items.isEmpty }
     }
 

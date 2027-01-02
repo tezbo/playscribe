@@ -1212,7 +1212,11 @@ test('a backfill reads again a press post that made no release; a normal run doe
   assert.equal((db.prepare("SELECT COUNT(*) AS n FROM releases WHERE game_id = 'gt7'").get() as { n: number }).n, 0, 'a normal run leaves a seen post alone')
   await runIngest(deps, { until: '2026-11-01T00:00:00.000Z', force: true })
   const row = db.prepare("SELECT p.status FROM releases r JOIN platform_releases p ON p.release_id = r.id AND p.platform = 'ps5' WHERE r.game_id = 'gt7'").get() as { status: string } | undefined
-  assert.equal(row?.status, 'announced')
+  // bug-317: the article gives the day (10 December), so the row keeps it: announced until that day is over, live after it.
+  const due = Date.parse('2026-12-10T20:00:00.000Z')
+  assert.equal(row?.status, Date.now() >= due ? 'live' : 'announced')
+  const at = db.prepare("SELECT p.live_at FROM releases r JOIN platform_releases p ON p.release_id = r.id AND p.platform = 'ps5' WHERE r.game_id = 'gt7'").get() as { live_at: string }
+  assert.equal(JSON.parse(at.live_at).value, '2026-12-10T20:00:00.000Z')
 })
 
 test('a crossover headline is the lead game\'s story, and "before a major update" is announced (Zenless Zone Zero and Honkai: Star Rail, 14 Dec)', async () => {
@@ -1235,7 +1239,8 @@ test('a backfill drops the press row of a game the headline only mentions in pas
   const url = 'https://www.pushsquare.com/news/2026/12/crossover'
   const db = openDb(':memory:')
   const fetchFn = fakeFetch({
-    [url]: pressArticle(title, 'Both cars will headline v4.8, coming on 23rd December.'),
+    // A day still ahead whenever the test runs: once it has passed the row would rightly be live (bug-317).
+    [url]: pressArticle(title, `Both cars will headline v4.8, coming on ${new Date(Date.now() + 5 * 86400e3).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' })}.`),
     'https://www.pushsquare.com/tags/updates': pressIndexPage([{ title, path: 'news/2026/12/crossover', date: at, tags: ['PS5', 'Updates'] }]),
   })
   const deps = { db, fetchFn, igdb: null }

@@ -182,7 +182,8 @@ struct LibraryShelf: View {
     /// Book: an even column count across both pages (Apple: prefer an even number of columns).
     private var columns: [GridItem] {
         if duo.pose == .closed {
-            return Array(repeating: GridItem(.flexible(), spacing: 10, alignment: .top), count: 3)
+            return Array(repeating: GridItem(.flexible(), spacing: 10, alignment: .top),
+                         count: Self.closedColumns(typeSize, landscape: duo.isLandscape))
         }
         if let book = bookLayout {
             // A spacer column before each page's tiles centres them on their page; the fold
@@ -195,6 +196,10 @@ struct LibraryShelf: View {
         }
         return [GridItem(.adaptive(minimum: tileSize, maximum: tileSize + 24), spacing: 10, alignment: .top)]
     }
+
+    /// Closed shows three tiles to a row; upright from AX3, two: a third of that width left 106 pt for the words, and "Reported", "PS5
+    /// updates" and "Was expected" each shrank or broke one word to a line there (bug-315, Jun's replay of 0.8.1).
+    nonisolated static func closedColumns(_ size: DynamicTypeSize, landscape: Bool) -> Int { !landscape && size >= .accessibility3 ? 2 : 3 }
 
     /// The one tile metric for Library and Upcoming (Iris, #287): tiles 120 to 168 pt, 16 pt gaps, at least
     /// 3 columns (about 6 in Open landscape), the leftover shared equally, never stretched past 168.
@@ -946,18 +951,21 @@ struct LibraryShelf: View {
 }
 
 extension AppModel {
+    /// "Update 1.3, May 2025": the tile's date rule, so an older year is never left out (bug-307).
+    static func updateLine(_ name: String, _ d: Date, now: Date = .now) -> String { "\(name), \(tileDay(d, now: now))" }
+
     /// GR-1: one line under a game in the Library, tile or row: the newest PS5 release, else
     /// what is known about the game on PS5.
     /// The tile's shorter caption (D-12): the chip carries Unconfirmed, and the availability line
     /// drops the day.
     func tileLine(_ row: LibraryRow) -> String {
-        if let r = row.latest { return "\(r.displayName), \(r.ps5Date.dayMonth)" }
+        if let r = row.latest { return Self.updateLine(r.displayName, r.ps5Date) }
         if let r = ps5Releases(row.id).first { return "\(r.displayName), announced" }
         return "\(row.game.ps5ShortLine). No notes yet"
     }
 
     func shelfLine(_ row: LibraryRow) -> String {
-        if let r = row.latest { return "\(r.displayName), \(r.ps5Date.dayMonth)" }
+        if let r = row.latest { return Self.updateLine(r.displayName, r.ps5Date) }
         if let r = ps5Releases(row.id).first { return "\(r.displayName), announced" }
         return "\(row.game.ps5AvailabilityLine). No notes yet"
     }
@@ -1570,8 +1578,10 @@ struct TileCaption: View {
         VStack(alignment: .leading, spacing: 1) {
             // Source on add, AX3 and up: the tile is too narrow for the words, so a still magnifying glass stands in the date's
             // slot (VoiceOver still reads "looking for PS5 updates"). Words at standard sizes through AX2 (Iris, #732).
-            if model.sourceSearches[row.id]?.isSearching == true, typeSize >= .accessibility3 {
+            if parts.searching, typeSize >= .accessibility3 {
                 Image(systemName: "magnifyingglass").padding(.top, 4)
+            } else if typeSize.isAccessibilitySize {
+                phraseLines(parts)
             } else {
                 // A status word that does not fit its column whole is not cut ("Watc…" at AX5): its symbol stands in, in the same grey,
                 // hidden from VoiceOver (the tile's label says it). There is no circle on tiles, so dropping it would leave no cue (Iris).
@@ -1590,6 +1600,67 @@ struct TileCaption: View {
         .font(font)
         .frame(maxWidth: width ?? .infinity, alignment: .leading)
         .padding(.horizontal, 2)
+    }
+
+    /// Accessibility sizes (bug-315): the whole caption in one size, the largest at which the mark and every phrase fit on a line. Short
+    /// phrases share a line where they fit; a phrase never breaks. Never below xxxLarge (Iris): a tile too narrow for a phrase even there wraps
+    /// between whole words, and nothing is cut.
+    private func phraseLines(_ p: AppModel.TileCaptionParts) -> some View {
+        let lines = p.phraseLines
+        return ViewThatFits(in: .horizontal) {
+            ForEach(Self.captionSizes(typeSize) + [.xxxLarge], id: \.self) { size in
+                VStack(alignment: .leading, spacing: 1) {
+                    statusMark(p)
+                    ForEach(Array(lines.enumerated()), id: \.offset) {
+                        Self.phraseSafe($0.element.phrases)
+                            .foregroundStyle($0.element.action ? PlayscribeRole.action : PlayscribeRole.textSecondary)
+                    }
+                }
+                .dynamicTypeSize(size)
+            }
+            VStack(alignment: .leading, spacing: 1) {
+                statusMark(p)
+                ForEach(Array(lines.enumerated()), id: \.offset) {
+                    Self.phrasesWrapped($0.element.phrases)
+                        .foregroundStyle($0.element.action ? PlayscribeRole.action : PlayscribeRole.textSecondary)
+                }
+            }
+            .dynamicTypeSize(.xxxLarge)
+        }
+    }
+
+    /// Wishlist or Watching: the word, or its symbol where the word does not fit whole.
+    @ViewBuilder private func statusMark(_ p: AppModel.TileCaptionParts) -> some View {
+        if let status = p.status {
+            ViewThatFits(in: .horizontal) {
+                Text(status).lineLimit(1).fixedSize(horizontal: true, vertical: true)
+                if let symbol = p.statusSymbol { Image(systemName: symbol).accessibilityHidden(true) }
+            }
+            .foregroundStyle(PlayscribeRole.textSecondary)
+            .frame(minWidth: 0, idealWidth: 0, maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    /// Wraps between phrases only, and asks, as its ideal width, for its longest phrase, so ViewThatFits takes it only where each one fits.
+    private static func phraseSafe(_ phrases: [String]) -> some View {
+        ZStack(alignment: .topLeading) {
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(phrases.enumerated()), id: \.offset) { Text($0.element).lineLimit(1).fixedSize() }
+            }
+            .frame(height: 0, alignment: .top).clipped().hidden().accessibilityHidden(true)
+            Text(phrases.joined(separator: " ")).fixedSize(horizontal: false, vertical: true)
+                .frame(minWidth: 0, idealWidth: 0, maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    /// The last resort in a tile too narrow for a phrase at xxxLarge: each phrase starts its own line and wraps between its own words, so
+    /// two phrases never mix on a line ("Was / expected / Q4 2026", not "Was / expected Q4 / 2026").
+    private static func phrasesWrapped(_ phrases: [String]) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(Array(phrases.enumerated()), id: \.offset) {
+                Text($0.element.replacingOccurrences(of: "\u{00A0}", with: " ")).fixedSize(horizontal: false, vertical: true)
+            }
+        }
     }
 
     private static func word(_ text: String, action: Bool) -> some View {
@@ -1729,14 +1800,14 @@ struct StatusCircle: View {
         if status == .wishlist {
             Image(systemName: Self.symbol(status))
                 .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(PlayscribeColor.ink950)
+                .foregroundStyle(PlayscribeColor.ink950)   // fixed-ground: the yellow disc behind it
                 .offset(y: 0.5)
                 .frame(width: 20, height: 20)
                 .background(Circle().fill(Color.wishlist))
         } else {
             Image(systemName: Self.symbol(status))
                 .font(.system(size: 11, weight: .bold))
-                .foregroundStyle(.white)
+                .foregroundStyle(.white)   // fixed-ground: the ink label behind it
                 .frame(width: 20, height: 20)
                 // A label on art, not a control: ink, never glass (Iris, over-art-materials).
                 .artLabel(in: Circle())
@@ -1760,7 +1831,7 @@ extension AppModel {
         // Source on add: one secondary line under the title while the feed is being read (found, nothing found and failed show the date).
         if sourceSearches[row.id]?.isSearching == true { return (.none, SourceCopy.searching) }
         // The date follows the sort, so the order explains itself (library-sorts spec): the day added or the release day, with the year.
-        if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay) {
+        if let line = sortDateLine(row) {
             return (row.latest.map { isUnread($0) ? .unread : .none } ?? .none, line)
         }
         if let rep = row.reported { return (.reported, Self.tileDay(rep.ps5Date)) }
@@ -1769,12 +1840,12 @@ extension AppModel {
             if isUnread(r) { return (.unread, Self.tileDay(d)) }
             // bug-217 (Priya's data answers: Stardew Valley read "Updated Feb 2021" over assumed 2024 rows, 82 games like it): the tile
             // never gives an old confirmed date alone while the app holds a newer PC-only or assumed update. It says what the page says.
-            if let s = newestPCStory(row.id), s.day > d { return (.pcOnly, s.day.shortDay.replacingOccurrences(of: " ", with: "\u{00A0}")) }
+            if let s = newestPCStory(row.id), s.day > d { return (.pcOnly, (tilePCStory(row.id) ?? s).day.shortDay.replacingOccurrences(of: " ", with: "\u{00A0}")) }
             if r.isLikelyOnPS5 { return (.likely, Self.tileDay(d)) }
             return (d > .now.addingTimeInterval(-7 * 86400) ? .recent : .older, Self.tileDay(d))
         }
-        if let s = newestPCStory(row.id), row.game.releaseDate?.isoDay.map({ s.day > $0 }) ?? true { return (.pcOnly, s.day.shortDay.replacingOccurrences(of: " ", with: "\u{00A0}")) }
-        if let d = row.game.releaseDate?.isoDay { return (.none, Self.tileDay(d)) }
+        if let s = newestPCStory(row.id), row.game.releaseDate?.isoDay.map({ s.day > $0 }) ?? true { return (.pcOnly, (tilePCStory(row.id) ?? s).day.shortDay.replacingOccurrences(of: " ", with: "\u{00A0}")) }
+        if let d = row.game.releaseDate?.isoDay { return (.none, row.game.vagueRelease ?? Self.tileDay(d)) }
         if row.game.notOnPS5Line != nil { return (.notOnPS5, "Not on PS5") }
         if row.game.playsOnPS5AsPS4 { return (.playsOnPS5, "Plays on PS5") }
         return (.none, "TBA")
@@ -1793,7 +1864,18 @@ extension AppModel {
         /// The lead is a PS5 status ("Likely on PS5"), not a verb: it wraps on whole words above its date and is never dropped.
         var statusLead = false
         var date: String
+        /// Source on add: the words say Playscribe is looking; from AX3 a magnifying glass stands in for them.
+        var searching = false
         var newUpdateText: String { "New\u{00A0}update" }
+        /// What the caption says under the status mark at accessibility sizes, in phrases that never break: the "New update" cue, then the
+        /// words and their date. The cue is a line of its own, because it alone is amber (bug-315).
+        var phraseLines: [(phrases: [String], action: Bool)] {
+            var lines: [(phrases: [String], action: Bool)] = newUpdate ? [([newUpdateText], true)] : []
+            let lead = newUpdate && newUpdateInline ? nil : lead
+            let rest = (lead.map(AppModel.tilePhrases) ?? []) + AppModel.tilePhrases(date)
+            if !rest.isEmpty { lines.append((rest, false)) }
+            return lines
+        }
         /// The words as shown, for tests: "Wishlist / New update 10 Dec".
         var plain: String {
             var lines: [String] = []
@@ -1805,20 +1887,64 @@ extension AppModel {
         }
     }
 
+    /// bug-315: where a tile's words may break at accessibility sizes, every caption with more than one word listed, so none puts a lone
+    /// short word on a line ("Reported / on / PS5"). Words inside a phrase are joined by a no-break space. Dates and anything not listed
+    /// stay whole.
+    static let tilePhraseTable: [String: [String]] = [
+        PS5StatusLines.likelyWords: ["Likely", "on PS5"],
+        "Reported on PS5": ["Reported", "on PS5"],
+        pcOnlyTileLine: ["Seen on", "PC only"],
+        announcedTileLine: ["Announced", "only"],
+        cantGetCaption: ["Can’t get", "PS5 updates"],
+        "Release date TBA": ["Release", "date TBA"],
+        "Plays on PS5": ["Plays", "on PS5"],
+        SourceCopy.searching: ["Looking for", "PS5 updates…"],
+    ]
+    static func tilePhrases(_ text: String) -> [String] {
+        let plain = text.replacingOccurrences(of: "\u{00A0}", with: " ")
+        guard !plain.isEmpty else { return [] }
+        return (tilePhraseTable[plain] ?? [plain]).map { $0.replacingOccurrences(of: " ", with: "\u{00A0}") }
+    }
+
+    #if INTERNAL
+    /// Every line a Library tile can show, for the `tile-lines` route and the tests: each state, each date form, and the marks above them.
+    static var everyTileLine: [TileCaptionParts] {
+        func p(_ lead: String?, _ date: String, new: Bool = false, inline: Bool = false, status: OwnershipStatus? = nil) -> TileCaptionParts {
+            var c = TileCaptionParts(status: status?.label, statusSymbol: status.map { StatusCircle.symbol($0) }, lead: lead,
+                                     date: date.replacingOccurrences(of: " ", with: "\u{00A0}"))
+            c.newUpdate = new; c.newUpdateInline = inline
+            return c
+        }
+        let released = CatalogGame.ReleaseWord.released, expected = CatalogGame.ReleaseWord.expected, was = CatalogGame.ReleaseWord.wasExpected
+        return [
+            p("Reported on PS5", "19 Aug"), p("Reported on PS5", "May 2026"), p(PS5StatusLines.likelyWords, "23 Dec"),   // copy-lint: ok, invented dates on an internal QA route, in the tile's own forms
+            p(was, "Q4 2026"), p(was, "Nov 2026"), p(was, "2026"),   // copy-lint: ok, invented dates on an internal QA route, in the tile's own forms
+            p("Updated", "5 Nov"), p("Updated", "May 2026"), p(nil, "16 Dec", new: true, inline: true),   // copy-lint: ok, invented dates on an internal QA route, in the tile's own forms
+            p(released, "14 Dec"), p(released, "14 Jan 2027"), p(expected, "28 Feb"), p(expected, "Q4 2027"),   // copy-lint: ok, invented dates on an internal QA route, in the tile's own forms
+            p("Added", "30 Nov 2026"), p(released, "14 Jan 2027", new: true), p(nil, "Release date TBA"),   // copy-lint: ok, invented dates on an internal QA route, in the tile's own forms
+            p(nil, CatalogGame.addedByYou), p(nil, cantGetCaption), p(pcOnlyTileLine, ""), p(announcedTileLine, ""),
+            p(nil, "Plays on PS5"), p(nil, "Not on PS5"), p(pcOnlyTileLine, "", status: .watching), p(was, "Q4 2026", status: .wishlist),   // copy-lint: ok, invented dates on an internal QA route, in the tile's own forms
+            TileCaptionParts(date: SourceCopy.searching, searching: true),
+        ]
+    }
+    #endif
+
     /// bug-234: the visible tile words, 16 characters or fewer so they wrap whole in the narrowest tile at AX5.
     static let pcOnlyTileLine = "Seen on PC only"
     static let announcedTileLine = "Announced only"
 
     func tileCaption(_ row: LibraryRow) -> TileCaptionParts {
+        #if INTERNAL
+        if let p = qaTileCaptions[row.id] { return p }
+        #endif
         let state = tileDate(row)
         var p = TileCaptionParts(date: state.text)
         if row.status != .owned { p.status = row.status.label; p.statusSymbol = StatusCircle.symbol(row.status) }
-        if sourceSearches[row.id]?.isSearching == true { p.status = nil; p.statusSymbol = nil; return p }
+        if sourceSearches[row.id]?.isSearching == true { p.status = nil; p.statusSymbol = nil; p.searching = true; return p }
         // bug-165 (Iris): a game Playscribe can't get PS5 updates for says so in place of its date, under every sort.
         if state.kind == .none, cantGetUpdates(row.game) { p.date = Self.cantGetCaption; return p }
-        if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay) {
-            let words = line.split(separator: " ", maxSplits: 1).map(String.init)
-            p.lead = words.first; p.date = words.count > 1 ? words[1] : ""
+        if let line = sortDateLine(row) {
+            (p.lead, p.date) = Self.leadAndDate(line)
             p.newUpdate = state.kind == .unread
             return p
         }
@@ -1829,12 +1955,11 @@ extension AppModel {
         case .reported: p.lead = "Reported on PS5"; p.statusLead = true
         case .none:
             if state.text == "TBA" { p.date = row.game.isAddedByYou ? CatalogGame.addedByYou : "Release date TBA" }
-            else if row.game.releaseState().map({ $0 != .upcoming }) ?? false { p.lead = "Released" }
-            else { p.lead = "Expected" }
+            else { p.lead = CatalogGame.ReleaseWord.of(row.game.releaseState()) }
         case .pcOnly:
             // bug-234 (Iris, 26 Dec, on the Book AX5 still): the tile line is short, whole words, no date: "Seen on PC only"
             // ("Announced only" when no platform is named). The full "PC update, 28 July 2026, not confirmed on PS5" is its VoiceOver label.
-            if let l = newestPCStory(row.id)?.lead { p.lead = l == "PC update" ? Self.pcOnlyTileLine : Self.announcedTileLine; p.date = "" }
+            if let l = tilePCStory(row.id)?.lead { p.lead = l == "PC update" ? Self.pcOnlyTileLine : Self.announcedTileLine; p.date = "" }
         case .playsOnPS5, .notOnPS5: break
         }
         return p
@@ -1842,13 +1967,31 @@ extension AppModel {
 
     /// "Added 3 Nov 2026" or "Released 14 Jan 2027" under the Date added and Release date sorts; nil for the other two (the update date
     /// shows as always) and for a release date that is not known. No-break spaces keep a date whole across a wrap.
-    static func sortDateLine(_ sort: LibrarySort, addedAt: Date, releaseDate: Date?) -> String? {
+    /// A game not out yet reads "Expected 1 Feb 2027", and one with only a year or a quarter says just that, never a day (bug-307).
+    static func sortDateLine(_ sort: LibrarySort, addedAt: Date, releaseDate: Date?, precision: DatePrecision? = nil, seenOnPS5: Bool = false,
+                             now: Date = .now) -> String? {
         func full(_ d: Date) -> String { d.shortDay.replacingOccurrences(of: " ", with: "\u{00A0}") }
         switch sort {
         case .added: return "Added " + full(addedAt)
-        case .released: return releaseDate.map { "Released " + full($0) }
+        case .released:
+            return releaseDate.map {
+                CatalogGame.ReleaseWord.of(CatalogGame.releaseState(day: $0, precision: precision, seenOnPS5: seenOnPS5, now: now)) + " "
+                    + (CatalogGame.vague($0, precision) ?? full($0))
+            }
         case .updated, .name: return nil
         }
+    }
+
+    private func sortDateLine(_ row: LibraryRow) -> String? {
+        Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay, precision: row.game.releasePrecision,
+                          seenOnPS5: row.game.seenOnPS5 == true)
+    }
+
+    /// The line's word and its date: "Was expected" and "Q4 2026", never "Was" and the rest (Iris). A date holds only no-break spaces, so
+    /// the last plain space is the one between them.
+    static func leadAndDate(_ line: String) -> (lead: String?, date: String) {
+        guard let space = line.lastIndex(of: " ") else { return (line, "") }
+        return (String(line[..<space]), String(line[line.index(after: space)...]))
     }
 
     /// Accessibility sizes: the tile shows the date alone ("1 May 2027") under the Date added and Release date sorts. A tile column
@@ -1894,7 +2037,7 @@ extension AppModel {
         if sourceSearches[row.id]?.isSearching == true { return "\(row.game.name), looking for PS5 updates, \(row.status.label.lowercased())" }
         if state.kind == .none, cantGetUpdates(row.game) { return "\(row.game.name), can’t get PS5 updates, \(row.status.label.lowercased())" }
         // Under Date added and Release date the caption is that date, so VoiceOver says it (and the new-update cue the spark carries).
-        if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay) {
+        if let line = sortDateLine(row) {
             let words = line.prefix(1).lowercased() + line.dropFirst()
             return "\(row.game.name), \(words), \(row.status.label.lowercased())" + (state.kind == .unread ? ", new update" : "")
         }
@@ -1908,7 +2051,7 @@ extension AppModel {
             when = (state.kind == .likely ? "likely on PS5 " : "reported on PS5 ") + state.text
         case .pcOnly:
             // Ezra: VoiceOver gets the month in full, as the update row's spoken date does ("5 June 2026"), never "Jun".
-            let story = newestPCStory(row.id)
+            let story = tilePCStory(row.id)
             let lead = story?.lead ?? "PC update"
             let said = story?.day.spokenDay ?? state.text
             return "\(row.game.name), \(lead), \(said), not confirmed on PS5, \(row.status.label.lowercased())"
@@ -1917,8 +2060,7 @@ extension AppModel {
         case .none:
             // The pill is the short form; VoiceOver gets the full words (Iris, 6589abf).
             if state.text == "TBA" { when = row.game.isAddedByYou ? "added by you" : "release date to be announced" }
-            else if row.game.releaseState().map({ $0 != .upcoming }) ?? false { when = "released \(state.text)" }
-            else { when = "expected \(state.text)" }
+            else { when = "\(CatalogGame.ReleaseWord.of(row.game.releaseState()).lowercased()) \(state.text)" }
         }
         return "\(row.game.name), \(when), \(row.status.label.lowercased())"
     }

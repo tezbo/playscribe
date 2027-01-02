@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { checkOneGame } from '../src/ingest/checkOne.ts'
 import assert from 'node:assert/strict'
 import { buildAutoRegistry, nameKey, steamAppIdFromUrl } from '../src/ingest/autoRegistry.ts'
 
@@ -47,6 +48,7 @@ import { openDb } from '../src/db.ts'
 import { exportStatic } from '../src/export.ts'
 import { runIngest, seedGames } from '../src/ingest/pipeline.ts'
 import { seedAutoGames, type AutoGame } from '../src/ingest/autoRegistry.ts'
+import { looseDateProblems } from '../src/quality.ts'
 import { registry } from '../src/registry.ts'
 import * as store from '../src/store.ts'
 import { fakeFetch, steamNews } from './helpers.ts'
@@ -246,4 +248,62 @@ test('bug-308: when the index withdraws a date, the stored one goes; a game the 
   seedAutoGames(db, [auto('alpha-1', 111, { ps5Release: null, ps5ReleasePrecision: 'tbd' }), auto('beta-2', 222, { ps5Release: null })])
   assert.deepEqual([store.getGameRow(db, 'alpha-1')!.ps5_release, store.getGameRow(db, 'alpha-1')!.ps5_release_precision], [null, null])
   assert.equal(store.getGameRow(db, 'beta-2')!.ps5_release, '2026-09-30')
+})
+
+test('bug-308: assumed PS5 rows a loosely dated game already has are dropped, and the feed check fails on one', () => {
+  const db = openDb(':memory:')
+  seedAutoGames(db, [auto('year-1', 111, { ps5Release: '2022-12-31', ps5ReleasePrecision: 'year' }), auto('stated-2', 222, { ps5Release: '2022-12-31', ps5ReleasePrecision: 'year' }), auto('exact-3', 333, { ps5Release: '2022-12-31' }), auto('none-4', 444, { ps5Release: null })])
+  const add = (game: string, v: string, verification: 'assumed' | 'reported') => {
+    const r = store.upsertRelease(db, { gameId: game, versionKey: v, displayName: `Update ${v}`, kind: 'patch', kindBasis: 'inferred', announcedAt: '2023-04-12T00:00:00.000Z', notes: [], sourceId: 'steam' })
+    store.upsertPlatform(db, r.id, 'pc', { status: 'live', verification: 'official' })
+    store.upsertPlatform(db, r.id, 'ps5', { status: 'live', verification })
+  }
+  for (const g of ['year-1', 'stated-2', 'exact-3', 'none-4']) add(g, '1.1', 'assumed')
+  add('stated-2', '1.2', 'reported')
+  const files = () => ['year-1', 'stated-2', 'exact-3', 'none-4'].map((id) => ({ game: store.gameFromRow(store.getGameRow(db, id)!), releases: store.listReleases(db, [id], { limit: 10 }) }))
+  assert.deepEqual(looseDateProblems(files()), ['year-1@1.1: assumed on PS5, but the game is dated only to a year'])
+  assert.equal(store.dropAssumedPs5LooseDate(db), 1)
+  assert.deepEqual(store.getRelease(db, 'year-1@1.1')!.platforms.map((p) => p.platform), ['pc'])
+  assert.deepEqual(looseDateProblems(files()), [])
+  assert.equal(store.dropAssumedPs5LooseDate(db), 0)
+})
+
+test('bug-308, bug-309: an ingest run drops assumed PS5 rows of a loosely dated game, after the ones whose notes name PS5 have turned official', async () => {
+  const db = openDb(':memory:')
+  seedAutoGames(db, [auto('named-1', 111, { ps5Release: '2022-12-31', ps5ReleasePrecision: 'year' }), auto('silent-2', 222, { ps5Release: '2022-12-31', ps5ReleasePrecision: 'year' })])
+  for (const [id, text] of [['named-1', 'Fixed a crash that stopped PS5 players opening the map screen'], ['silent-2', 'Fixed a crash']] as const) {
+    const r = store.upsertRelease(db, { gameId: id, versionKey: '1.1', displayName: 'Update 1.1', kind: 'patch', kindBasis: 'inferred', announcedAt: '2023-04-12T00:00:00.000Z', notes: [{ title: 'Fixes', items: [{ text }] }] as never, sourceId: 'steam' })
+    store.upsertPlatform(db, r.id, 'pc', { status: 'live', verification: 'official' })
+    store.upsertPlatform(db, r.id, 'ps5', { status: 'live', verification: 'assumed' })
+  }
+  await runIngest({ db, igdb: null, fetchFn: fakeFetch({}) }, {})
+  const ps5 = (id: string) => store.getRelease(db, `${id}@1.1`)!.platforms.find((p) => p.platform === 'ps5')?.verification
+  assert.deepEqual([ps5('named-1'), ps5('silent-2')], ['official', undefined])
+})
+
+test('bug-309: a launching derived game gets its patch on a full poll and no news rows; once a player adds it, its news is kept', async () => {
+  const day = (n: number) => new Date(Date.now() + n * 86400e3).toISOString().slice(0, 10)
+  const db = openDb(':memory:')
+  seedAutoGames(db, [auto('launching-1', 111, { ps5Release: day(0) }), auto('quiet-2', 222, { ps5Release: '2024-01-01' })])
+  const posts = (k: string) => [
+    { gid: `${k}a`, title: 'Version 1.2', date: new Date(Date.now() - 3600e3).toISOString(), contents: 'Version 1.2 is live.[list][*]Fixed a crash[/list]', tags: ['patchnotes'] },
+    { gid: `${k}b`, title: 'Meet the team behind the music', date: new Date(Date.now() - 7200e3).toISOString(), contents: 'An interview.' },
+  ]
+  const url = (id: string) => `https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=${store.getGameRow(db, id)!.steam_app_id}`
+  const deps = { db, igdb: null, fetchFn: fakeFetch({ [url('launching-1')]: steamNews(posts('l')), [url('quiet-2')]: steamNews(posts('q')) }) }
+  const news = (id: string) => (db.prepare('SELECT COUNT(*) n FROM news WHERE game_id = ?').get(id) as { n: number }).n
+  await runIngest(deps, {})
+  assert.ok(store.getRelease(db, 'launching-1@1.2'))
+  assert.equal(news('launching-1'), 0)
+
+  // Added from search: the read the relay asks for (checkOne.ts), for a game in its launch week and for one that is not.
+  for (const [id, igdbId] of [['launching-1', 1], ['quiet-2', 2]] as const) {
+    await checkOneGame(deps, igdbId)
+    assert.ok(store.getRelease(db, `${id}@1.2`), id)
+    assert.equal(news(id), 1, id)
+  }
+  // And later full polls in its launch week go on storing its news.
+  deps.fetchFn = fakeFetch({ [url('launching-1')]: steamNews([{ gid: 'lc', title: 'A look at the art of the harbour', date: new Date().toISOString(), contents: 'Art.' }, ...posts('l')]) })
+  await runIngest(deps, { force: true })
+  assert.equal(news('launching-1'), 2)
 })

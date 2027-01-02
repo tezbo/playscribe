@@ -31,8 +31,8 @@ export interface PushOutcome {
  * bug-225: notes in one single group with no line typed new, fixed or balance say nothing about what kind of changes they are, so the app
  * must not claim "no fixes". `unsorted: true` and `other` (the count of lines, PC-only not counted) go in the digest only then.
  */
-export const unsortedDigest = (release: { notes: { items: { pcOnly?: boolean }[] }[]; digest: Digest }): { unsorted?: true; other?: number } => {
-  const groups = release.notes.filter((sec) => sec.items.some((i) => !i.pcOnly))
+export const unsortedDigest = (release: { notes: { items: { pcOnly?: boolean; note?: boolean }[] }[]; digest: Digest }): { unsorted?: true; other?: number } => {
+  const groups = release.notes.filter((sec) => sec.items.some((i) => !i.pcOnly && !i.note))
   const d = release.digest
   return groups.length === 1 && d.new + d.fixed + d.balance === 0 && d.other > 0 ? { unsorted: true, other: d.other } : {}
 }

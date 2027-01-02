@@ -208,7 +208,7 @@ struct CaughtUpCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text("You’re all caught up").font(PlayscribeFont.headline)
-            DateText(lastUpdate.map { "Last update \($0.dayMonth)" } ?? "Nothing new in 90 days")
+            DateText(lastUpdate.map { "Last update \(AppModel.tileDay($0))" } ?? "Nothing new in 90 days")
                 .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

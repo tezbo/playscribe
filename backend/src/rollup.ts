@@ -78,6 +78,7 @@ export const rollupSince = (gameId: string, releases: Release[], since: string):
       for (const i of s.items) {
         if (i.pcOnly) continue
         lines++
+        if (i.note) continue // bug-313: shown in the notes, never counted as a change
         const c: NoteCategory = i.category ?? 'other'
         out.counts[c]++
         if (i.spoiler || s.title === CREATOR_GROUP) continue

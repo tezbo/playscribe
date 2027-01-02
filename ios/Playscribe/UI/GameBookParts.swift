@@ -542,6 +542,7 @@ struct GameLinks: View {
                         .fixedSize()
                         .hidden()
                         .accessibilityHidden(true)
+                        .auditActive(false)  // a measure, not a control: its frames must not reach the overlap check
                         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { needed = $0 }
                 )
                 .font(PlayscribeFont.subheadline)
@@ -839,7 +840,7 @@ struct TrailerView: View {
                     .overlay { InlineVideoSurface(controller: controller, title: name) }
                     .overlay { VideoStartCover(controller: controller, posterAsset: nil, game: gameID.flatMap { model.game($0) }) }
                     .frame(maxWidth: .infinity)
-                Text(name).font(PlayscribeFont.headline).foregroundStyle(.white)
+                Text(name).font(PlayscribeFont.headline).foregroundStyle(.white)   // fixed-ground: the black player screen
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 16).padding(.top, 12)
                 Spacer(minLength: 0)
@@ -1295,40 +1296,56 @@ struct ReleaseTimeline: View {
                 if pc.isEmpty, duo.pose == .tabletop { NoUpdatesLine(gameID: gameID, showsSource: false).padding(.top, 2) }
             }
             // Honest-miss state 2: the newest patch is PC only, said above the list, in secondary text (spec: all poses).
-            if let line = HonestMiss.pcOnlyLine(model.releases(gameID)) {
+            // PC patches with no PS5 row count here too (bug-320).
+            let known = (model.releases(gameID) + model.pcPatches(gameID)).sorted { AppModel.newer($0, $1, by: \.latestDate) }
+            if let line = HonestMiss.aboveListLine(known) {
                 DateText(line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.bottom, 8)
-                    .accessibilityLabel(HonestMiss.pcOnlyLine(model.releases(gameID), spoken: true) ?? line)
+                    .accessibilityLabel(HonestMiss.aboveListLine(known, spoken: true) ?? line)
                     .accessibilityIdentifier("pcOnlyLine")
             }
-            // One column pushes the update, so no row stands for an open page: plain rows, as in s3.png. Book and Tabletop
-            // keep the selected row filled, beside the page that shows it.
-            let first = (ps5.first ?? pc.first)?.id
-            // bug-143: a run of three or more newest updates with no notes is said once, here; those rows drop their own "No notes".
-            // bug-169: a game whose notes we can never read says so from one update up, in place of "found yet".
-            let runLine = model.notesUnreadable(gameID) ? HonestMiss.unreadableRunLine(ps5All) : HonestMiss.noNotesRunLine(ps5All)
-            let run = runLine == nil ? Set<String>() : Set(HonestMiss.noNotesRun(ps5All).map(\.id))
-            if let line = runLine {
-                Text(line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.bottom, 8)
-                    .accessibilityIdentifier("noNotesRunLine")
-            }
-            ForEach(ps5) { r in
-                row(r, selected: !duo.oneColumn && r.id == selected, divided: r.id != first, noNotesSaid: run.contains(r.id))
-                // Honest-miss state 4: "Checked 12 min ago." always, on the heading's row above (bug-194), not repeated where a state already gives a time.
-            }
-            if !pc.isEmpty, !ps5.isEmpty {
-                Text("PC updates").font(PlayscribeFont.caption).tracking(1).foregroundStyle(PlayscribeRole.textTertiary)
-                    .padding(.top, 14).padding(.bottom, 4)
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityIdentifier("pcUpdatesHeading")
-            }
-            // The "PC updates" heading is the separator above the first PC row (Iris, #1065).
-            ForEach(pc) { row($0, selected: !duo.oneColumn && $0.id == selected, divided: $0.id != pc.first?.id) }
+            // Iris, 2 Jan (bug-320): the PS5 updates lead, unless a likely one 30 days old is more than a year newer. The group that follows
+            // has its heading; "PC updates" has it in both places, so a PC row never reads as a PS5 one.
+            let pcFirst = model.pcUpdatesLead(gameID)
+            if pcFirst { pcRows(pc, selected: selected, heading: !pc.isEmpty) }
+            if pcFirst, !ps5.isEmpty { groupHeading("PS5 updates", id: "ps5UpdatesHeading") }
+            ps5Rows(ps5, all: ps5All, selected: selected)
+            if !pcFirst { pcRows(pc, selected: selected, heading: !pc.isEmpty && !ps5.isEmpty) }
             }
         }
+    }
+
+    private func groupHeading(_ title: String, id: String) -> some View {
+        Text(title).font(PlayscribeFont.caption).tracking(1).foregroundStyle(PlayscribeRole.textTertiary)
+            .padding(.top, 14).padding(.bottom, 4)
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityIdentifier(id)
+    }
+
+    // One column pushes the update, so no row stands for an open page: plain rows, as in s3.png. Book and Tabletop keep the selected
+    // row filled, beside the page that shows it.
+    @ViewBuilder private func ps5Rows(_ ps5: [Release], all: [Release], selected: String?) -> some View {
+        // bug-143: a run of three or more newest updates with no notes is said once, here; those rows drop their own "No notes".
+        // bug-169: a game whose notes we can never read says so from one update up, in place of "found yet".
+        let runLine = model.notesUnreadable(gameID) ? HonestMiss.unreadableRunLine(all) : HonestMiss.noNotesRunLine(all)
+        let run = runLine == nil ? Set<String>() : Set(HonestMiss.noNotesRun(all).map(\.id))
+        if let line = runLine {
+            Text(line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.bottom, 8)
+                .accessibilityIdentifier("noNotesRunLine")
+        }
+        ForEach(ps5) { r in
+            row(r, selected: !duo.oneColumn && r.id == selected, divided: r.id != ps5.first?.id, noNotesSaid: run.contains(r.id))
+            // Honest-miss state 4: "Checked 12 min ago." always, on the heading's row above (bug-194), not repeated where a state already gives a time.
+        }
+    }
+
+    @ViewBuilder private func pcRows(_ pc: [Release], selected: String?, heading: Bool) -> some View {
+        if heading { groupHeading("PC updates", id: "pcUpdatesHeading") }
+        // The "PC updates" heading is the separator above the first PC row (Iris, #1065).
+        ForEach(pc) { row($0, selected: !duo.oneColumn && $0.id == selected, divided: $0.id != pc.first?.id) }
     }
 
     private var checkedLine: some View {
@@ -1433,7 +1450,7 @@ struct TabletopGalleryList: View {
                 .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
                 .overlay {
                     if let badge {
-                        Image(systemName: badge).font(.system(size: 11, weight: .bold)).foregroundStyle(.white)
+                        Image(systemName: badge).font(.system(size: 11, weight: .bold)).foregroundStyle(.white)   // fixed-ground: the black disc behind it
                             .frame(width: 24, height: 24).background(.black.opacity(0.6), in: Circle())
                     }
                 }
@@ -1666,7 +1683,7 @@ struct GameTitleWithStatus: View {
             // bug-198 (Iris): the status is a word under the title, nothing to tap (the rail's Status button changes it). Owned shows
             // no word; its play status line below says more.
             if let status = model.entry(gameID)?.status, status != .owned {
-                let upcoming = model.game(gameID).map { $0.isUpcoming || $0.releasePrecision == .tbd } ?? false
+                let upcoming = model.game(gameID).map { $0.isUpcoming || $0.releasePrecision == .tbd || $0.releaseState() == .periodPassed } ?? false
                 Text(status == .wishlist && upcoming ? "On your watchlist" : status.label)
                     .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .dynamicTypeSize(...DynamicTypeSize.accessibility3)
@@ -1842,7 +1859,7 @@ struct TrailerRow: View {
                 AsyncImage(url: URL(string: "https://i.ytimg.com/vi/\(video.youtubeId)/mqdefault.jpg")) { $0.resizable().scaledToFill() } placeholder: { PlayscribeRole.surface }
                     .frame(width: 112, height: 63)
                     .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                    .overlay { Image(systemName: "play.fill").foregroundStyle(.white) }
+                    .overlay { Image(systemName: "play.fill").foregroundStyle(.white) }   // fixed-ground: a video thumbnail
                 // Whole words only (G-8): a plain lineLimit cut "E3 2018 Open Be…" mid-word (The Crew 2, Closed AX5).
                 WholeWordText(text: video.name.gluingTrailingNumeral, font: PlayscribeFont.subheadline, lines: typeSize.isAccessibilitySize ? 4 : 2)
                 if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }

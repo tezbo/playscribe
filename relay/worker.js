@@ -471,38 +471,6 @@ const adminDevices = async (env, request) => {
   return json({ devices, cursor: page.list_complete ? null : page.cursor })
 }
 
-/** bug-279, one time: before 0.8.1 a phone could lose the key of its record without alerts, so "Delete my data" could never reach that record.
- *  Terry approved deleting at most OLD_LISTS_MAX records with hourly checks on and alerts off, last written before Sat 2 Jan 2027, 12 AM AEDT.
- *  POST /admin/devices/old {} counts them; { "delete": true } deletes them, once that moment has passed. More than that many: nothing is deleted.
- *  Only .github/workflows/relay-clear-old.yml calls it, started by hand. A phone still using a record that went gets a 401 on its next call and
- *  makes a new one. Remove this route and that workflow once it has run. */
-export const OLD_LISTS_BEFORE = '2027-01-01T13:00:00.000Z'
-export const OLD_LISTS_MAX = 5
-const isOldList = (d) => !!d && !d.token && d.hourly === true && Date.parse(d.updated) < Date.parse(OLD_LISTS_BEFORE)
-const adminOld = async (env, request) => {
-  if (!(await isAdmin(env, request))) return bad('not allowed', 401)
-  const parsed = await readJson(request)
-  const remove = parsed.body?.delete === true
-  if (remove && Date.now() < Date.parse(OLD_LISTS_BEFORE)) return bad('too early', 409)
-  // One request must see every record, or the limit means nothing: a list and 30 reads, then 3 operations for each of 5, stay under 50.
-  const page = await env.KV.list({ prefix: 'd:', limit: 30 })
-  if (!page.list_complete) return bad('too many records for one request', 409)
-  const old = []
-  for (const k of page.keys) if (isOldList(await getJson(env.KV, k.name))) old.push(k.name)
-  if (!remove) return json({ matched: old.length, removed: 0 })
-  if (old.length > OLD_LISTS_MAX) return json({ error: 'more than approved', matched: old.length, removed: 0 }, 409)
-  let removed = 0
-  for (const name of old) {
-    // Read again: the phone may have turned alerts on, or sent its list, since the count.
-    const d = await getJson(env.KV, name)
-    if (!isOldList(d)) continue
-    await env.KV.delete(name)
-    removed++
-    await env.KV.delete(`k:${await sha(d.key)}`)
-  }
-  return json({ matched: old.length, removed })
-}
-
 /** r071-relay-dead-tokens: the Feed job reports devices whose APNs token came back dead (410, or 400 BadDeviceToken or
  *  DeviceTokenNotForTopic). Body { devices: [{ id, tokenSha }] }, tokenSha = sha256 hex of the lower-case token that failed.
  *  A record acts only while it still holds that token, so a device that registered a new token since the run loaded is left
@@ -810,7 +778,6 @@ export default {
       if (pathname === '/v1/webhooks/limrun' && m === 'POST') return await limrunWebhook(env, request)
       if (pathname === '/admin/limrun' && m === 'GET') return await adminLimrun(env, request)
       if (pathname === '/admin/devices' && m === 'GET') return await adminDevices(env, request)
-      if (pathname === '/admin/devices/old' && m === 'POST') return await adminOld(env, request)
       if (pathname === '/admin/devices/dead' && m === 'POST') return await adminDead(env, request)
       return bad('not found', 404)
     } catch (e) {

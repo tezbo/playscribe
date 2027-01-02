@@ -70,6 +70,9 @@ struct CatalogGame: Codable, Hashable, Identifiable {
     /// Scene 2 (docs/cover-motion-open.md): the official trailer the OPEN-pose outer cover loops, and the part of it to loop.
     /// Separate from `coverLoop` so the Closed cover is unchanged by it (Terry, 15 Dec). Nil: the outer cover uses `coverLoop`.
     var outerLoop: OuterLoop? = nil
+    /// bug-308: true when the app holds a live PS5 update for a game whose own date is only a month, a quarter or a year, which proves
+    /// the game is out (`AppModel.games` sets it). Nil for every other game.
+    var seenOnPS5: Bool? = nil
 
     struct OuterLoop: Codable, Hashable {
         /// The publisher's official trailer (https), streamed from its source only, like `coverLoop`.
@@ -115,6 +118,7 @@ struct CatalogGame: Codable, Hashable, Identifiable {
         if releasePrecision == .tbd || releaseDate == nil && playableSince == nil { return "Release date TBA" }
         // GR-5: a future date never says "Released", and says only as much as is known.
         if releaseState() == .upcoming, let d = releaseDate?.isoDay { return Self.outLine(d, precision: releasePrecision ?? .day) }
+        if let line = wasExpectedLine { return line }
         if let d = releaseDate?.isoDay, let p = releasePrecision, p != .day, d >= Self.ps5Launch {
             return "Released " + Self.period(d, p)
         }
@@ -209,24 +213,62 @@ struct CatalogGame: Codable, Hashable, Identifiable {
         }
     }
 
+    /// "Nov\u{00A0}2026", "Q4\u{00A0}2026" or "2026" for a date known only to its month, quarter or year; nil for an exact day. Such a date is stored as the
+    /// period's last day, so a place that prints a day asks this first: 31 Dec is not when the game came out (bug-307).
+    static func vague(_ d: Date, _ p: DatePrecision?) -> String? {
+        switch p {
+        case .month, .quarter, .year: return period(d, p ?? .day).replacingOccurrences(of: " ", with: "\u{00A0}")
+        case .day, .tbd, nil: return nil
+        }
+    }
+    var hasVagueDate: Bool { releasePrecision == .month || releasePrecision == .quarter || releasePrecision == .year }
+    var vagueRelease: String? { releaseDate?.isoDay.flatMap { Self.vague($0, releasePrecision) } }
+
     /// bug-149: the one rule for "is the game out", read by the stage eyebrow, the tile line, the date line, the Upcoming lists and
     /// the sorts, so no place says "Not out yet" while another says "Out today". A release date is a UTC calendar day (r060-utc-day-labels):
     /// the day is out from its UTC midnight, and `outToday` for the rest of that UTC day (day precision only; a month, quarter or year
     /// is never "today"). nil when the game has no date.
-    nonisolated enum ReleaseState: Equatable { case upcoming, outToday, out }
+    /// bug-308 (Nadia): time passing never makes a game out. One known only to a month, a quarter or a year is `periodPassed` once that
+    /// period ends, "Was expected Q4 2026", until it has a live PS5 update or an exact day.
+    nonisolated enum ReleaseState: Equatable { case upcoming, outToday, out, periodPassed }
 
     func releaseState(now: Date = .now) -> ReleaseState? {
-        releaseDate?.isoDay.map { Self.releaseState(day: $0, precision: releasePrecision, now: now) }
+        releaseDate?.isoDay.map { Self.releaseState(day: $0, precision: releasePrecision, seenOnPS5: seenOnPS5 == true, now: now) }
+    }
+
+    /// "Was expected Q4 2026" (Ezra); nil for every other state.
+    var wasExpectedLine: String? {
+        guard releaseState() == .periodPassed, let when = vagueRelease else { return nil }
+        return "\(ReleaseWord.wasExpected) \(when)"
+    }
+
+    /// The word before a release date, on tiles, cards and in VoiceOver.
+    nonisolated enum ReleaseWord {
+        static let released = "Released", expected = "Expected", wasExpected = "Was expected"
+        static func of(_ s: ReleaseState?) -> String {
+            switch s {
+            case .out, .outToday: released
+            case .periodPassed: wasExpected
+            case .upcoming, nil: expected
+            }
+        }
     }
 
     /// The rule itself, for a caller that already holds the day (the Library's sort key).
-    nonisolated static func releaseState(day d: Date, precision: DatePrecision?, now: Date) -> ReleaseState {
+    nonisolated static func releaseState(day d: Date, precision: DatePrecision?, seenOnPS5: Bool = false, now: Date) -> ReleaseState {
         // A date is held at 12:00 UTC (isoDay), so compare UTC days, not instants: the whole release day is out from its UTC midnight.
         // 86 400 s from the epoch, no calendar: this runs in the sort, off the main actor.
         let day = (d.timeIntervalSince1970 / 86_400).rounded(.down), today = (now.timeIntervalSince1970 / 86_400).rounded(.down)
         if day > today { return .upcoming }
-        if day == today, (precision ?? .day) == .day { return .outToday }
-        return .out
+        switch precision ?? .day {
+        case .day:
+            return day == today ? .outToday : .out
+        case .month, .quarter, .year:
+            if seenOnPS5 { return .out }
+            return day == today ? .upcoming : .periodPassed   // the period's last day still belongs to it
+        case .tbd:
+            return .out
+        }
     }
 
     var isUpcoming: Bool { releaseState() == .upcoming }
@@ -243,8 +285,10 @@ struct CatalogGame: Codable, Hashable, Identifiable {
 
     /// The Upcoming stage's eyebrow and date line: "Not out yet" with the date, or "Out today" over the title and then the day itself
     /// ("15 Dec", the short form used elsewhere; Iris on #985) on the release day, never "Out today" twice (bug-149).
-    func upcomingStage(now: Date = .now) -> (eyebrow: String, line: String) {
+    /// "Was expected Q4 2026" stands alone (Ezra, bug-308): "Not out yet" is more than anyone knows.
+    func upcomingStage(now: Date = .now) -> (eyebrow: String?, line: String) {
         if releaseState(now: now) == .outToday { return ("Out today", releaseDate?.isoDay?.dayMonthOrYear(now: now) ?? "Out today") }
+        if releaseState(now: now) == .periodPassed { return (nil, ps5DateLine ?? "Date to be announced") }
         return ("Not out yet", ps5DateLine ?? "Date to be announced")
     }
 
@@ -258,7 +302,8 @@ struct CatalogGame: Codable, Hashable, Identifiable {
         // A PS4-only game that plays on PS5 has no PS5 date, and is not "TBA" (Terry: PS4 games on PS5 count).
         if playsOnPS5AsPS4, let b = playableSince?.isoDay { return Self.playsLine(since: b) }
         guard releasePrecision != .tbd, let d = releaseDate?.isoDay else { return "Release date TBA" }
-        if d > .now { return Self.outLine(d, precision: releasePrecision ?? .day) }
+        if d > .now || releaseState() == .upcoming { return Self.outLine(d, precision: releasePrecision ?? .day) }
+        if let line = wasExpectedLine { return line }
         if let p = releasePrecision, p != .day, d >= Self.ps5Launch { return "Out on PS5 since " + Self.period(d, p) }
         let since = max(d, Self.ps5Launch)
         return "Out on PS5 since \(since.shortDay)"
@@ -268,7 +313,8 @@ struct CatalogGame: Codable, Hashable, Identifiable {
     /// reads wrong under "Out on PS5 since …". Once the game is out, only the word "upcoming" goes, in the first sentence only;
     /// "an upcoming" becomes "a" or "an" by the next word. Everything else is the text as served.
     func aboutText(_ summary: String, now: Date = .now) -> String {
-        guard !isAddedByYou, releasePrecision != .tbd, let d = releaseDate?.isoDay, d <= now else { return summary }
+        guard !isAddedByYou, releasePrecision != .tbd, let d = releaseDate?.isoDay, d <= now,
+              releaseState(now: now) != .upcoming, releaseState(now: now) != .periodPassed else { return summary }
         return Self.withoutUpcoming(summary)
     }
 
@@ -296,7 +342,8 @@ struct CatalogGame: Codable, Hashable, Identifiable {
         if notOnPS5Line != nil { return "Not on PS5" }
         if playsOnPS5AsPS4 { return "Plays on PS5" }
         guard releasePrecision != .tbd, let d = releaseDate?.isoDay else { return "Date TBA" }
-        if d > .now { return Self.outLine(d, precision: releasePrecision ?? .day) }
+        if d > .now || releaseState() == .upcoming { return Self.outLine(d, precision: releasePrecision ?? .day) }
+        if let line = wasExpectedLine { return line }
         let since = max(d, Self.ps5Launch)
         return "On PS5 since " + since.formatted(Date.FormatStyle(locale: Locale(identifier: "en_GB")).month(.abbreviated).year())
     }

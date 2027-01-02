@@ -109,6 +109,8 @@ jobs:
           HIT: ${{ steps.pre.outputs.hit }}
           SCHEME: ${{ vars.IOS_SCHEME }}
           ONLY: ${{ inputs.only_testing }}
+          # TappableWalkTests reads every pose and size only when it is dispatched on its own (t-081).
+          TEST_RUNNER_OVERLAP_WALK: ${{ contains(inputs.only_testing, 'TappableWalkTests') && '1' || '0' }}
           ITER: ${{ inputs.iterations }}
       # The UI-test compile used to be its own job (ui-build). A second job took a second macOS runner per push, and the runner
       # queue (median wait 1.6 min before #355, 8.1 min after) cost more than the ~1.5 min this step adds. Same command, same

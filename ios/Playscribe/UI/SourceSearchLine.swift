@@ -53,7 +53,7 @@ struct SourceSearchLine: View {
             }
         }
         .font(PlayscribeFont.subheadline)
-        .foregroundStyle(onArt ? PlayscribeColor.textPrimary.opacity(0.9) : PlayscribeRole.textSecondary)
+        .foregroundStyle(onArt ? PlayscribeColor.textPrimary.opacity(0.9) : PlayscribeRole.textSecondary)   // fixed-ground: art when `onArt`, a role otherwise
         .shadow(color: onArt ? .black.opacity(0.5) : .clear, radius: onArt ? 2 : 0)
         .frame(maxWidth: .infinity, alignment: .leading)
         // One element per state, with its whole sentence (the failed state keeps Retry as its own button).
