@@ -446,7 +446,12 @@ tourover) # Evidence only: "That's the tour." lasts 4 s and a tap by sim-use can
     for i in 01 02 03 04 05 06 07 08 09 10 11 12 13 14; do xcrun simctl io "$UDID" screenshot --display="$d" "$OUT/$SHA-tourover-$n-$i-shot.png" >/dev/null 2>&1; sleep 0.7; done; wait $!; }
   tov open-std UICTContentSizeCategoryL 180 landscape-left
   tov closed-ax5 $AX5
-  tov tabletop-ax5 $AX5 120 portrait ;;
+  tov tabletop-ax5 $AX5 120 portrait
+  # The clock (Iris, 2 Jan), light mode: a game page in Tabletop outside the tour, and the Library in Closed before, under and after Settings.
+  launch -qaRoute gamepage/dawnwalker; fold 120 portrait; sleep 5; snap clock 1-gamepage-tabletop
+  launch -qaRoute library/playing; sleep 4; snap clock 2-library-closed
+  sim-use tap "#settingsButton" --wait-timeout 5 --device "$UDID"; sleep 3; snap clock 3-settings-closed
+  sim-use tap --label "Close" --device "$UDID" || sim-use tap --label "Done" --device "$UDID"; sleep 3; snap clock 4-library-after-settings ;;
 tt) # Tabletop/Open shots with an assertion: TT_ROUTE, TT_STEPS ("angle:orientation ..."), TT_AX5 (yes|no); pose line and tree per step
   extra=(); [ "${TT_AX5:-no}" = yes ] && extra=(-UIPreferredContentSizeCategoryName $AX5)
   launch -qaRoute "${TT_ROUTE:-library/playing}" -qaOverlay YES ${extra[@]+"${extra[@]}"}
