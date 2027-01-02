@@ -6,14 +6,23 @@ import Foundation
 struct TourFirstUpdateWordsTests {
     @Test func liveOfficialSaysPS5() {
         #expect(TourFirstUpdateCopy.title(onPS5: true) == "This is the newest PS5 update.")
-        #expect(TourFirstUpdateCopy.tabletopLine(onPS5: true).contains("PS5"))
-        #expect(TourFirstUpdateCopy.announcement(onPS5: true).contains("PS5"))
+        #expect(TourFirstUpdateCopy.spokenTitle(onPS5: true) == "Tour, step 1 of 2. This is the newest PS5 update.")
     }
 
     @Test func likelyOrReportedNeverSaysPS5() {
         #expect(TourFirstUpdateCopy.title(onPS5: false) == "This is the newest update.")
-        #expect(!TourFirstUpdateCopy.tabletopLine(onPS5: false).contains("PS5"))
-        #expect(!TourFirstUpdateCopy.announcement(onPS5: false).contains("PS5"))
+        #expect(TourFirstUpdateCopy.spokenTitle(onPS5: false) == "Tour, step 1 of 2. This is the newest update.")
+        for one in [true, false] { for table in [true, false] { for left in [true, false] {
+            #expect(!TourFirstUpdateCopy.line(oneColumn: one, tabletop: table, pageOnLeft: left).contains("PS5"))
+        } } }
+    }
+
+    /// Iris's tour-082 spec: the line says how the page in this pose links to its update, and turns round with swapped sides.
+    @Test func theLineFitsThePose() {
+        #expect(TourFirstUpdateCopy.line(oneColumn: true, tabletop: false, pageOnLeft: false) == "Everything it changed is on this page.")
+        #expect(TourFirstUpdateCopy.line(oneColumn: false, tabletop: true, pageOnLeft: false) == "Each heading below shows its notes above.")
+        #expect(TourFirstUpdateCopy.line(oneColumn: false, tabletop: false, pageOnLeft: false) == "Each update on the left opens its notes on the right.")
+        #expect(TourFirstUpdateCopy.line(oneColumn: false, tabletop: false, pageOnLeft: true) == "Each update on the right opens its notes on the left.")
     }
 
     private func release(_ status: PlatformStatus, _ v: Verification, daysOld: Double = 1) -> Release {

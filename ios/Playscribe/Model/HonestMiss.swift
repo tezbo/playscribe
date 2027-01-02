@@ -81,11 +81,45 @@ enum HonestMiss {
     static func pcOnlyLine(_ releases: [Release], spoken: Bool = false) -> String? {
         func day(_ d: Date) -> String { spoken ? d.spokenDay : d.shortDay }
         guard let newest = releases.first, !newest.isPS5Listed else { return nil }
-        let ps5 = releases.filter(\.isPS5Listed).sorted { AppModel.newer($0, $1, by: \.ps5Date) }
+        // An update only assumed on PS5, 30 days on, is not "Latest on PS5" (bug-340).
+        let ps5 = releases.filter { $0.isPS5Listed && $0.staleLikely() == nil }.sorted { AppModel.newer($0, $1, by: \.ps5Date) }
         guard let latest = ps5.first else { return "Updates so far are PC only. None found on PS5 yet." }
         let name = latest.displayName.trimmingCharacters(in: .whitespacesAndNewlines)
         let on = name.isEmpty ? "Latest on PS5: \(day(latest.ps5Date))." : "Latest on PS5: \(name), \(day(latest.ps5Date))."
         return "The latest update (\(day(newest.latestDate))) is PC only. \(on)"
+    }
+
+    /// The one line above the list when the newest update isn't a PS5 one. "PC only" is said only of an update its studio keeps off PS5 (a
+    /// PS5 row that says so). A patch with no PS5 row was only seen on PC (Quinn on the live feed, 2 Jan: 18 games with a PS5 update, and
+    /// some 1,600 without, would have read "PC only" on no more than that).
+    static func aboveListLine(_ known: [Release], spoken: Bool = false) -> String? {
+        if known.first(where: { $0.launch != true })?.isPCPatch == true { return seenOnPCLine(known, spoken: spoken) }
+        return pcOnlyLine(known, spoken: spoken) ?? seenOnPCLine(known, spoken: spoken)
+    }
+
+    /// bug-320 (Iris, Nadia: Elden Ring's 1.17): the newest update was seen on PC and nothing confirms it on PS5: a patch with no PS5 row, or
+    /// one only assumed on PS5, 30 days on. One line above the list says so, and no more than we know: never "PC only", and no "latest on
+    /// PS5". With no PS5 update at all it speaks of them all, or naming one would say the others are on PS5 (Ezra, 2 Jan).
+    static func seenOnPCLine(_ releases: [Release], spoken: Bool = false, now: Date = .now) -> String? {
+        /// The day it was seen on PC; nil for a PS5 update, and for an announcement that names no platform.
+        func seenOnPC(_ r: Release) -> Date? {
+            if r.isPCPatch { return r.latestDate }
+            if case .outOnPC(let day)? = r.staleLikely(now: now) { return day }
+            return nil
+        }
+        let updates = releases.filter { $0.launch != true }
+        guard let newest = updates.first, let day = seenOnPC(newest) else { return nil }
+        // Test Drive Unlimited Solar Crown (Quinn): a row can sort first by its assumed PS5 day while its PC day is older than the newest PS5
+        // update, and then nothing newer was seen on PC.
+        let newestPS5 = updates.filter { $0.isPS5Listed && $0.staleLikely(now: now) == nil }.map(\.ps5Date).max()
+        if let newestPS5, day <= newestPS5 { return nil }
+        if updates.count > 1, newestPS5 == nil {
+            return updates.allSatisfy { seenOnPC($0) != nil } ? "These updates were seen on PC. None is confirmed on PS5 yet." : nil
+        }
+        // Ezra's words, 2 Jan. The update is named where its name is a version ("Patch 1.17"); any other title would read as part of the sentence.
+        let name = newest.displayName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let versioned = name.wholeMatch(of: /(?i)(?:patch|update|hotfix|version|title update)\s+v?\d[\w.\-]*/) != nil
+        return "\(versioned ? name : "The latest update") was seen on PC on \(spoken ? day.spokenDay : day.shortDay). It isn’t confirmed on PS5."
     }
 
     /// State 2, update page for a PC-only patch: the band under the header.

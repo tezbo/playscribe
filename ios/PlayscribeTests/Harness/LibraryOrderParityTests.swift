@@ -87,7 +87,7 @@ struct LibraryOrderParityTests {
     }
 
     /// bug-135 (Iris, 12 Dec), N-1: pinned at AX5 in Tabletop the first alerts offer left about 140 pt above it for 262 pt tiles, so
-    /// it goes in the page after the first row of tiles there. Every other pose and size keeps it pinned.
+    /// it goes in the page there, first in the lower half (bug-341). Every other pose and size keeps it pinned.
     @Test func firstAlertsOfferIsInThePageOnlyInTabletopAtAccessibilitySizes() {
         #expect(LibraryShelf.earlyOfferInPage(pose: .tabletop, accessibilitySize: true))
         #expect(!LibraryShelf.earlyOfferInPage(pose: .tabletop, accessibilitySize: false), "Tabletop std stays pinned")

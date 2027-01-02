@@ -35,6 +35,14 @@ struct MessageClearanceTests {
         #expect(MessageClearance.pad(page: closed, message: nil) == 0)
     }
 
+    /// bug-339 (Iris): "That’s the tour." at the largest text reaches over the front cover, so it floats there; a short pill below it doesn't.
+    @Test func aTallToastFloatsOverTheFrontCover() {
+        #expect(RunsUnderMessage.runsUnder(bottom: 506, message: CGRect(x: 16, y: 393, width: 294, height: 235)))
+        #expect(!RunsUnderMessage.runsUnder(bottom: 506, message: CGRect(x: 16, y: 584, width: 294, height: 44)))
+        #expect(!RunsUnderMessage.runsUnder(bottom: 200, message: CGRect(x: 16, y: 393, width: 294, height: 235)), "Scrolled past the cover the page ends above it")
+        #expect(!RunsUnderMessage.runsUnder(bottom: 506, message: nil))
+    }
+
     /// bug-284: messages taller than the screen never grow their layer.
     @Test func theMessageLayerIsTheSizeItIsGiven() {
         let tall = UIHostingController(rootView: Color.clear.frame(height: 900).modifier(MessageLayer()))

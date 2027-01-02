@@ -353,13 +353,25 @@ final class AppModel {
     var settingsOpen = false
     /// 6b intro tour: the welcome card is up, or the step showing (nil: no tour).
     var tourWelcome = false
-    var tourStep: TourStep?
+    var tourStep: TourStep? {
+        didSet {
+            if tourStep == .openGame { tourCounts = true }
+            if tourStep == nil { tourCounts = false }
+        }
+    }
+    /// bug-319 (Jun: "2 of 2" with no 1 before it): the step card counts only when this tour showed its first step.
+    private(set) var tourCounts = false
+    /// bug-338: a replay shows one of the player's own updates without reading it; the unread mark comes back when the tour moves on.
+    var tourKeepsUnread: String?
+    /// bug-339 (Iris): after Done the outer cover notice waits for "That’s the tour." to go, and for the player to be on the Library with
+    /// nothing open over it (`outerNoticeReady`).
+    var outerNoticeOwed = false
     /// s-tour-b-01: the pick-games screen is up (the tour's first screen, before step 1).
     var tourPicking = false
     /// s-tour-b-02: "Add N games" found the first picked game's newest update and is opening it (history may still be loading).
     var tourOpening = false
     /// s-tour-b-02: the release whose page shows the one-line tip "This is the newest PS5 update." (nil: none showing).
-    var tourTipRelease: String?
+    var tourTipRelease: String? { didSet { if tourTipRelease != nil { tourCounts = true } } }   // the tip is step 1 of 2 (bug-339)
     /// s-tour-b-02: the tour goes on once the person is back in the Library (Back from the page).
     var tourResumeUpdates = false
     /// mf-02: "Add N games" found no first update to open, so the tour had no tip, alerts card or pose prompt to give. Set then; when the tour
@@ -990,7 +1002,7 @@ final class AppModel {
     }
 
     func release(_ gameID: String, _ releaseID: String) -> Release? {
-        releases(gameID).first { $0.id == releaseID }
+        releases(gameID).first { $0.id == releaseID } ?? pcPatches(gameID).first { $0.id == releaseID }
     }
 
     func ps5Releases(_ gameID: String) -> [Release] {
@@ -1009,9 +1021,28 @@ final class AppModel {
     func timelineSplit(_ gameID: String, skipping: String? = nil) -> (ps5: [Release], pc: [Release]) {
         let all = ps5Releases(gameID).filter { $0.id != skipping }
         let ps5 = all.filter { $0.staleLikely() == nil }
-        let pc = (pcOnlyReleases(gameID) + all.filter { $0.staleLikely() != nil }).sorted { Self.newer($0, $1, by: \.ps5Date) }
+        let pc = (pcOnlyReleases(gameID).filter { $0.id != skipping } + all.filter { $0.staleLikely() != nil }).sorted { Self.newer($0, $1, by: \.listDate) }
         return (ps5, pc)
     }
+
+    /// bug-320 (Quinn on the live feed, Iris 2 Jan: Destiny 2 opened on a PS4 update of 2018, Diablo IV on October 2023): once the newest
+    /// update only assumed on PS5, 30 days on, is more than a year newer than the newest row of the PS5 group, "PC updates" comes first and
+    /// the PS5 rows follow. Nothing shorter: a PC hotfix three days newer would displace Spider-Man 2's PS5 update. A patch with no PS5 row
+    /// never counts, however new: Ghost of Tsushima and Hogwarts Legacy keep their PS5 updates first (Iris and Quinn).
+    func pcUpdatesLead(_ gameID: String) -> Bool {
+        let split = timelineSplit(gameID)
+        guard let ps5 = split.ps5.first, let pc = split.pc.first(where: \.isPS5Listed) else { return false }
+        return pc.listDate.timeIntervalSince(ps5.ps5Date) > 365 * 86_400
+    }
+
+    /// The game's list from its first row down, in the order the page shows it.
+    func listOrder(_ gameID: String) -> [Release] {
+        let split = timelineSplit(gameID)
+        return pcUpdatesLead(gameID) ? split.pc + split.ps5 : split.ps5 + split.pc
+    }
+
+    /// What the tour may open a game on. Nothing where PC updates lead its list: the tour says "This is the newest update."
+    func tourReleases(_ gameID: String) -> [Release] { pcUpdatesLead(gameID) ? [] : releases(gameID) }
 
     /// bug-217: the newest update the app holds for a game with no confirmed PS5 update: a PC-only row ("Out on PC") or a likely row 30
     /// days old (its own stale words). One story for the tile, the list and the game page. Launch markers are history, not updates.
@@ -1022,9 +1053,39 @@ final class AppModel {
         return (pc + stale).max { $0.day < $1.day }
     }
 
-    func pcOnlyReleases(_ gameID: String) -> [Release] {
-        releases(gameID).filter { !$0.isPS5Listed }
+    /// bug-319 (Jun, Gran Turismo 7): whether any of the game's updates has notes to search. With none there is no notes search field.
+    /// Key changes count: the page shows them as the update's notes and search finds them (Kingdom Come: Deliverance II has only those).
+    func hasNotesToSearch(_ gameID: String) -> Bool {
+        releases(gameID).contains { r in r.notes.contains { !$0.items.isEmpty } || !(r.keyChanges ?? []).isEmpty }
     }
+
+    /// bug-318 (Jun: Hogwarts Legacy's tile spoke of January 2025 when its newest PC patch is December 2026): the one update behind a
+    /// "Seen on PC only" tile, for its words and its VoiceOver label alike. `newestPCStory` decides whether the tile says so; this names
+    /// the newest such update, the one the game page's list puts first under it.
+    func tilePCStory(_ gameID: String) -> (lead: String, day: Date)? {
+        guard let listed = newestPCStory(gameID) else { return nil }
+        guard let unlisted = pcPatches(gameID).first?.latestDate, unlisted > listed.day else { return listed }
+        return (lead: "PC update", day: unlisted)
+    }
+
+    /// bug-320: patches live on PC that the feed gives no PS5 row at all, newest first. `releases()` leaves them out, because they are not
+    /// PS5 updates and never count as new, alert or date a tile's PS5 line. The game page lists them under "PC updates" only.
+    func pcPatches(_ gameID: String) -> [Release] {
+        (data.simulated.filter { $0.gameID == gameID } + (mergedByGame[gameID] ?? []))
+            .filter { r in r.isPCPatch && (r.arrivesAt ?? .distantPast) <= clock && !qaLaunchOnly }
+            .sorted { Self.newer($0, $1, by: \.latestDate) }
+    }
+
+    /// Every update that is not a PS5 one: those `releases()` holds (not planned for PS5) and the PC patches with no PS5 row (bug-320).
+    func pcOnlyReleases(_ gameID: String) -> [Release] {
+        if qaNoReleases { return releases(gameID).filter { !$0.isPS5Listed } }
+        return (releases(gameID).filter { !$0.isPS5Listed } + pcPatches(gameID)).sorted { Self.newer($0, $1, by: \.latestDate) }
+    }
+
+    /// The update a game's page opens on: the first row of its list (bug-340: Elden Ring opened on Patch 1.17, seen on PC only, beside a
+    /// list that starts at 1.14). With no PS5 update to lead, the newest under "PC updates" where one of them was once thought likely on
+    /// PS5; nil for a game with PC patches alone, whose page leads with the game itself and the list.
+    func leadRelease(_ gameID: String) -> Release? { ps5Releases(gameID).isEmpty ? nil : listOrder(gameID).first }
 
     func isUnread(_ r: Release) -> Bool {
         // QA routes pick which updates start unread, and opening one still reads it (cover/kcd2 stayed "New update" after
@@ -1433,7 +1494,7 @@ final class AppModel {
             n.selected = (n.selected ?? [:]).merging([gameID: releaseID]) { $1 }
             n.expanded["rel:\(releaseID)"] = true
             n.anchors[Self.bookKey(gameID, .updates)] = "rel-\(releaseID)"
-        } else if !sameGame, let first = ps5Releases(gameID).first {
+        } else if !sameGame, let first = leadRelease(gameID) {
             // R-1 (Terry, 14 Nov: Cyberpunk opened on Patch 2.31, an earlier pick, not Update 2.5): a game opened afresh shows
             // its newest update; a pick only lasts for the visit.
             n.selected?[gameID] = nil
@@ -1480,7 +1541,7 @@ final class AppModel {
         if isMissingSelection(gameID) { return nil }
         if let id = nav.selected?[gameID], let r = release(gameID, id) { return r }
         // With no PS5 release the Page leads with the game's release and basics, not a PC patch.
-        return ps5Releases(gameID).first
+        return leadRelease(gameID)
     }
 
     /// D-4: picking a release in the Contents changes the Page in place; no navigation.
@@ -1842,9 +1903,9 @@ final class AppModel {
             tourWelcome = false
             switch parts.first {
             case "welcome": tourStep = nil; tourWelcome = true
-            case "2": startTour(picking: false); tourStep = .updates
+            case "2": startTour(picking: false); showTourStepTwo()
             // s-tour-b-01: `tour/pick[/selected]` (`/empty` leaves the Library empty): the pick-games screen, with none picked or two.
-            case "pick": startTour(); if parts.contains("selected") { qaTourPicked = 2 }
+            case "pick": startTour(picking: false); tourStep = nil; tourPicking = true; if parts.contains("selected") { qaTourPicked = 2 }
             // s-tour-b-05: `tour/outer` shows the outer cover notice, as the tour's last step does.
             case "outer": outerNotice = .tour; outerNoticeDenied = parts.contains("denied")   // `tour/outer/denied`: the refused-camera words
             // s-tour-b-04: `tour/pose/<prompt|book|tabletop>` holds that pose prompt or tip on screen (fold the device to its pose).
@@ -1857,8 +1918,8 @@ final class AppModel {
             // s-tour-b-02: `tour/first[/<game>]` is the page "Add N games" opens: that game's newest PS5 update (the first demo game with
             // notes by default), read, with the tip under its status block.
             case "first":
-                let id = parts.count > 1 ? parts[1] : (data.collection.first { Self.newestPS5HasNotes(releases($0.gameID)) }?.gameID ?? "")
-                if let r = Self.firstTourRelease(releases(id)) { qaHoldTourTip = true; openRelease(gameID: id, releaseID: r.id); tourTipRelease = r.id; tourResumeUpdates = true; offerTourAlerts(r.id) }
+                let id = parts.count > 1 ? parts[1] : (data.collection.first { Self.newestPS5HasNotes(tourReleases($0.gameID)) }?.gameID ?? "")
+                if let r = Self.firstTourRelease(releases(id)) { qaHoldTourTip = true; openRelease(gameID: id, releaseID: r.id); tourTipRelease = r.id; tourResumeUpdates = true }
             // mf-02: `tour/deadend/<igdbID>[/done]` is "Add 1 game" through the real path with that PS5-index game (the CI feed has none of its
             // updates): the tour's dead end. `/done` finishes the tour at once, for the Library with the alerts offer and the Book prompt.
             case "deadend":
@@ -2994,7 +3055,8 @@ final class AppModel {
     /// The offer waits for the "Added … Undo" toast to go (Iris, #816): the toast sat on its buttons. The list card stays away meanwhile.
     /// s-tour-b-04 (Iris, 24 Dec): while a Book or Tabletop pose tip shows in the Library's page, the alerts cards wait, so one card shows at a time.
     var poseTipInFlow: Bool { poseTip == .book || poseTip == .tabletop }
-    var showsEarlyAlertsOffer: Bool { earlyAlertsOfferDue && toast == nil && !poseTipInFlow }
+    /// After the tour it waits for the outer cover notice too (bug-339): one thing at a time.
+    var showsEarlyAlertsOffer: Bool { earlyAlertsOfferDue && toast == nil && !poseTipInFlow && !outerNoticeOwed && outerNotice == nil }
     /// The pinned offer's height while it shows (measured by the offer), so the front cover can leave room for it. Not stored.
     var earlyOfferHeight: CGFloat = 0
     /// bug-136: the update whose notes arrived while it was on screen (see notesArrivedLanded).

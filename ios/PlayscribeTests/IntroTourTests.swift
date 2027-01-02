@@ -13,10 +13,19 @@ struct IntroTourTests {
         #expect(TourStep.openGame.primary == "Next")
         #expect(TourStep.updates.primary == "Done")
         #expect(TourStep.updates.next == nil)
-        #expect(TourStep.openGame.body(emptyLibrary: true).hasSuffix("Opening one does not add it to your Library."))
+        #expect(TourStep.openGame.body(emptyLibrary: true).hasSuffix("Opening it does not add it to your Library."))
+        #expect(TourStep.openGame.body(emptyLibrary: true, hasGame: false) == "Each game has its own page of updates.")
         #expect(TourStep.updates.body(emptyLibrary: true).hasSuffix("Add games and they appear here."))
         #expect(TourStep.openGame.announcement(emptyLibrary: false)
-                == "Tour, step 1 of 2. Open a game. Tap any game to read its latest update.")
+                == "Tour, step 1 of 2. Open a game. Tap a game to read its newest update.")
+        #expect(TourStep.openGame.title(onGamePage: true) == "A game’s page" && TourStep.openGame.title(onGamePage: false) == "Open a game")
+        #expect(TourStep.openGame.spokenTitle(counts: true, onGamePage: true) == "Tour, step 1 of 2. A game’s page")
+        #expect(TourStep.updates.title(onGamePage: true) == "Everything new")
+        // "This game" only while the ring is on one.
+        #expect(TourStep.openGame.body(emptyLibrary: false, pointed: true) == "Tap this game to read its newest update.")
+        #expect(TourStep.openGame.body(emptyLibrary: false, pointed: false) == "Tap a game to read its newest update.")
+        #expect(TourStep.openGame.body(emptyLibrary: true, pointed: false)
+                == "Tap a game to read its newest update. Opening it does not add it to your Library.")
         // V-3 and copy rules: no source names, no ellipsis, no dot separators.
         for s in TourStep.allCases {
             for text in [s.title, s.body(emptyLibrary: true), s.body(emptyLibrary: false)] {
@@ -90,6 +99,16 @@ struct IntroTourTests {
                                 safeArea: EdgeInsets(top: 59, leading: 0, bottom: 34, trailing: 0), landscape: false, railWidth: 0, wide: true)
         #expect(r.minX == 16 && r.maxX == size.width - 16, "\(r)")
         #expect(r.maxY <= size.height - 96, "\(r)")
+    }
+
+    /// bug-339 (Iris, Closed upright at AX5): with the tabs down the side no room is kept for a bottom bar, so the card sits lower and clear
+    /// of the update's name.
+    @Test func withSideTabsTheLargeCardGoesToTheBottom() {
+        let size = CGSize(width: 466, height: 678)
+        let r = TourLayout.card(size: CGSize(width: 0, height: 247), target: nil, container: size, pose: .closed, division: nil,
+                                safeArea: EdgeInsets(top: 0, leading: 0, bottom: 34, trailing: 0), landscape: false, railWidth: 0, wide: true, sideTabs: true)
+        #expect(r.maxY == size.height - 34 - TourLayout.margin, "\(r)")
+        #expect(r.minY >= 274 + 12, "the name ends at 274 in the still: \(r)")
     }
 
     @Test func tabletopCardNeverCoversItsTarget() {
