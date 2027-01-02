@@ -93,7 +93,11 @@ enum HonestMiss {
         }
         let updates = releases.filter { $0.launch != true }
         guard let newest = updates.first, let day = seenOnPC(newest) else { return nil }
-        if updates.count > 1, !updates.contains(where: { $0.isPS5Listed && $0.staleLikely(now: now) == nil }) {
+        // Test Drive Unlimited Solar Crown (Quinn): a row can sort first by its assumed PS5 day while its PC day is older than the newest PS5
+        // update, and then nothing newer was seen on PC.
+        let newestPS5 = updates.filter { $0.isPS5Listed && $0.staleLikely(now: now) == nil }.map(\.ps5Date).max()
+        if let newestPS5, day <= newestPS5 { return nil }
+        if updates.count > 1, newestPS5 == nil {
             return updates.allSatisfy { seenOnPC($0) != nil } ? "These updates were seen on PC. None is confirmed on PS5 yet." : nil
         }
         // Ezra's words, 2 Jan. The update is named where its name is a version ("Patch 1.17"); any other title would read as part of the sentence.

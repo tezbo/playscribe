@@ -91,6 +91,12 @@ struct PageLeadsListTests {
         var kept = seen
         kept.platforms.append(PlatformRelease(platform: .ps5, status: .notPlanned, verification: .official))
         #expect(HonestMiss.aboveListLine([kept, ps5])?.hasPrefix("The latest update (\(kept.latestDate.shortDay)) is PC only. Latest on PS5: ") == true)
+        // Solar Crown: seen on PC on 30 Oct, assumed on PS5 from 12 Nov, beside an official PS5 update of 12 Nov.
+        var late = release("late", daysAgo: 64, ps5: .assumed)
+        let assumedDay = Date.now.addingTimeInterval(-50 * 86_400)
+        late.platforms[1].liveAt = Field(value: assumedDay, verification: .assumed, sourceID: "s", checkedAt: assumedDay)
+        #expect(late.staleLikely() != nil && late.latestDate > ps5.latestDate)
+        #expect(HonestMiss.aboveListLine([late, release("official", daysAgo: 51, ps5: .official)]) == nil, "its PC day is older than the PS5 update")
         #expect(HonestMiss.aboveListLine([ps5, release("old on PC", daysAgo: 90, ps5: nil)]) == nil, "nothing newer, nothing said")
     }
 

@@ -455,6 +455,7 @@ pageleads) # bug-320, bug-340: a game's page opens on its list's first row, with
   # The Division 2 (90099): PC updates lead, more than a year newer than its last PS5 row.
   pl 90099-open-std 90099 $L 180 landscape-left
   pl 90099-closed-std 90099 $L
+  pl 90099-closed-ax5 90099 $AX5
   pl 90099-book-ax5 90099 $AX5 120 landscape-left ;;
 tt) # Tabletop/Open shots with an assertion: TT_ROUTE, TT_STEPS ("angle:orientation ..."), TT_AX5 (yes|no); pose line and tree per step
   extra=(); [ "${TT_AX5:-no}" = yes ] && extra=(-UIPreferredContentSizeCategoryName $AX5)
