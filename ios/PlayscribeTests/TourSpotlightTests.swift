@@ -80,11 +80,12 @@ struct TourSpotlightTests {
     }
 
     @Test("A part scrolls only as far as it needs to be whole; a tall one shows its top")
-    func scroll() {
-        #expect(TourSpotLayout.scroll(CGRect(x: 0, y: 200, width: 10, height: 80), top: 84, bottom: 600) == 0)
-        #expect(TourSpotLayout.scroll(CGRect(x: 0, y: 560, width: 10, height: 80), top: 84, bottom: 600) == 40)
-        #expect(TourSpotLayout.scroll(CGRect(x: 0, y: 40, width: 10, height: 80), top: 84, bottom: 600) == -44)
-        #expect(TourSpotLayout.scroll(CGRect(x: 0, y: 200, width: 10, height: 700), top: 84, bottom: 600) == 116)
+    func place() {
+        #expect(TourSpotLayout.place(CGRect(x: 0, y: 200, width: 10, height: 80), top: 84, bottom: 600) == 0)
+        #expect(TourSpotLayout.place(CGRect(x: 0, y: 560, width: 10, height: 80), top: 84, bottom: 600) == 40)
+        // A page whose part is near its top stays at its top; a part taller than the room keeps its own top in view.
+        #expect(TourSpotLayout.place(CGRect(x: 0, y: 40, width: 10, height: 80), top: 84, bottom: 600) == 0)
+        #expect(TourSpotLayout.place(CGRect(x: 0, y: 200, width: 10, height: 700), top: 84, bottom: 600) == 116)
     }
 
     @Test("The fade covers past its frame and leaves only the lit parts open")

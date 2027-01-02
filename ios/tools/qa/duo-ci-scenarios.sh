@@ -1828,7 +1828,8 @@ tourlook|tourlook-light|tourlook-dark|tourlook-ax5|tourlook-empty) # s-082 tour 
   want=${s#tourlook}; want=${want#-}
   launch -qaRoute tour/first; sleep 10   # the route takes the newest update the phone holds: let the feed's arrive first
   case "$want" in ""|light) TLARGS="-qaAppearance light"
-    launch -qaRoute two-update/updates $TLARGS; fold 180 portrait; sleep 5; snap tourlook std-open-upright-plain-updates   # the same tab with no tour
+    # The same tab with no tour, opened in Open upright: has it its title?
+    launch -qaRoute two-update $TLARGS; fold 180 portrait; sleep 4; sim-use tap --label Updates --device "$UDID" >/dev/null 2>&1; sleep 3; snap tourlook std-open-upright-plain-updates
     tl_pose std-book tour/first 90 landscape-left
     TLARGS="-qaAppearance light -pageOnLeft YES" tl_pose std-book-swapped tour/first 90 landscape-left
     tl_pose std-open tour/first 180 landscape-left

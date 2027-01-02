@@ -289,8 +289,10 @@ struct TourOverlay: View {
     private func local(_ part: TourSpots.Part) -> CGRect? { spots.rect(part)?.offsetBy(dx: -origin.x, dy: -origin.y) }
     private var litRow: CGRect? {
         let part: TourSpots.Part = duo.pose == .tabletop ? (large ? .outlineName : .outlineRow) : large ? .rowName : .row
-        return local(part).flatMap { TourSpotLayout.lit($0, in: duo.size, pad: large ? TourSpotLayout.pad : TourSpotLayout.rowPad) }
+        return local(part).flatMap { TourSpotLayout.lit($0, in: window, pad: large ? TourSpotLayout.pad : TourSpotLayout.rowPad) }
     }
+    /// The whole screen: a lit part may run on under the home indicator, as the page does.
+    private var window: CGSize { CGSize(width: duo.size.width, height: duo.size.height + duo.safeArea.bottom) }
     /// `duo.size` already ends above the home indicator, so the steps' card does not leave that room a second time. With the tabs along the
     /// bottom the reserve counts from the screen's edge, as before; the welcome keeps its place.
     private var insets: EdgeInsets {
@@ -306,11 +308,11 @@ struct TourOverlay: View {
         case .openGame:
             guard let rects = anchors[.openGame] else { return nil }
             return TourLayout.target(rects.map { $0.offsetBy(dx: -origin.x, dy: -origin.y) }, container: duo.size, pose: duo.pose, division: duo.division)
-                .flatMap { TourSpotLayout.lit($0, in: duo.size) }
+                .flatMap { TourSpotLayout.lit($0, in: window) }
         case .updates:
             guard let row = local(.feedRow), let name = local(.feedName) else { return nil }
             let fits = row.maxY + TourSpotLayout.pad + TourLayout.gap + cardSize.height <= duo.size.height - insets.bottom - TourLayout.gap
-            return TourSpotLayout.lit(large || !fits ? name : row, in: duo.size)
+            return TourSpotLayout.lit(large || !fits ? name : row, in: window)
         case nil: return nil
         }
     }
@@ -318,10 +320,10 @@ struct TourOverlay: View {
     /// The lit parts of the step showing, and the line between them on two pages.
     private func lit(target: CGRect?, card: CGRect) -> (lit: [CGRect], link: [CGPoint]) {
         guard first != nil else { return ([target].compactMap { $0 }, []) }
-        if duo.pose == .tabletop { return ([local(.plate).flatMap { TourSpotLayout.lit($0, in: duo.size) }, litRow].compactMap { $0 }, []) }
+        if duo.pose == .tabletop { return ([local(.plate).flatMap { TourSpotLayout.lit($0, in: window) }, litRow].compactMap { $0 }, []) }
         guard let name = local(.pageName) else { return ([], []) }
         let blocks = large ? [] : spots.rects(.pageBlock).map { $0.offsetBy(dx: -origin.x, dy: -origin.y) }
-        guard let page = TourSpotLayout.page(name: name, blocks: blocks, cardTop: card.minY, in: duo.size) else { return ([], []) }
+        guard let page = TourSpotLayout.page(name: name, blocks: blocks, cardTop: card.minY, in: window) else { return ([], []) }
         guard !duo.oneColumn, let row = litRow else { return ([page], []) }
         return ([row, page], large ? [] : TourSpotLayout.link(row: row, page: page, name: name, division: place.division))
     }
@@ -368,6 +370,7 @@ struct TourOverlay: View {
         }
         #endif
         .onGeometryChange(for: CGPoint.self) { $0.frame(in: .global).origin } action: { origin = $0 }
+        .onChange(of: origin.y + duo.size.height, initial: true) { _, y in spots.bottom = y }
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : .easeOut(duration: 0.25), value: model.tourStep)
         .animation(.easeInOut(duration: 0.2), value: covered)
         .onChange(of: first?.id, initial: true) { _, id in

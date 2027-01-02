@@ -29,6 +29,8 @@ import SwiftUI
     private(set) var moving = 0
     /// The card's top edge (global), so a page can bring the update's name clear of it. Nil while no card shows.
     var cardTop: CGFloat?
+    /// Where the tour's layer ends, above the home indicator (global).
+    var bottom: CGFloat?
 
     func set(_ id: UUID, _ part: Part, _ rect: CGRect) {
         if spots[id] == nil { order += 1 }
@@ -137,11 +139,10 @@ nonisolated enum TourSpotLayout {
         return out
     }
 
-    /// How far to scroll so `part` sits whole between `top` and `bottom` (positive: the content moves up). When it is taller than the
-    /// room its top wins.
-    static func scroll(_ part: CGRect, top: CGFloat, bottom: CGFloat) -> CGFloat {
-        if part.minY < top || part.height > bottom - top { return part.minY - top }
-        return part.maxY > bottom ? part.maxY - bottom : 0
+    /// The scroll offset that brings `part` whole above `bottom`, given its frame with the page at its top. The page stays at its top when the
+    /// part already fits, and the part's own top never goes above `top`.
+    static func place(_ part: CGRect, top: CGFloat, bottom: CGFloat) -> CGFloat {
+        max(0, min(part.maxY - bottom, part.minY - top))
     }
 }
 
@@ -258,7 +259,7 @@ struct TourFade: View {
 
 // MARK: - Bringing the lit part into view
 
-/// Scrolls a page so the part step 1 lights is whole: the update's row in the list, or its name on its page. Once per step and pose; the
+/// Scrolls a page so the part step 1 lights is whole: the update's row in the list, or its name on its page. Again for each pose; the
 /// page does not scroll by hand while it is faded.
 private struct TourBringsIntoView: ViewModifier {
     @Environment(AppModel.self) private var model
@@ -270,7 +271,7 @@ private struct TourBringsIntoView: ViewModifier {
     @Binding var offset: CGFloat
     @State private var frame: CGRect = .zero
 
-    private struct Key: Equatable { var release: String?; var pose: Pose; var landscape: Bool; var size: DynamicTypeSize }
+    private struct Key: Equatable { var release: String?; var pose: Pose; var landscape: Bool; var size: DynamicTypeSize; var cardTop: Int?; var frame: [Int] }
     /// The update step 1 is about, while this page is the one it is on.
     private var release: String? {
         guard model.nav.gameID == gameID, let id = model.tourTipRelease, model.tourTipShowing(for: id) else { return nil }
@@ -280,59 +281,68 @@ private struct TourBringsIntoView: ViewModifier {
     func body(content: Content) -> some View {
         content
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0 }
-            .task(id: Key(release: release, pose: duo.pose, landscape: duo.isLandscape, size: typeSize)) {
+            .task(id: Key(release: release, pose: duo.pose, landscape: duo.isLandscape, size: typeSize,
+                          cardTop: release == nil ? nil : TourSpots.shared.cardTop.map { Int($0) },
+                          frame: release == nil ? [] : [frame.minY, frame.maxY].map { Int($0) })) {
                 guard let release else { return }
                 let spots = TourSpots.shared
                 spots.beginMove()
                 defer { spots.endMove() }
-                // After the page has laid out for this pose, and after the places a fold puts back (ContentsView.restoreList, 400 ms).
-                try? await Task.sleep(for: .milliseconds(450))
-                guard !Task.isCancelled else { return }
-                if part == .row, duo.pose == .tabletop {
-                    // The outline is under the game's details, and at the largest text too far down to be built yet.
-                    for _ in 0..<5 where spots.rect(.outlineRow) == nil {
-                        position.scrollTo(y: offset + frame.height * 0.8)
-                        try? await Task.sleep(for: .milliseconds(150))
-                        guard !Task.isCancelled else { return }
+                // A fold lays the page out more than once and puts its old reading place back along the way, so one scroll after a wait could
+                // be worked out from a pose it was only passing through (run 53259442804: Book kept Closed's 48 pt). The place is worked out
+                // from the page's top each time, until it has held for three looks.
+                var held = 0, last: (to: CGFloat, from: CGFloat)?
+                for look in 0..<25 {
+                    try? await Task.sleep(for: .milliseconds(120))
+                    guard !Task.isCancelled else { return }
+                    guard let r = target(spots) else {
+                        held = 0
+                        // Not built yet: Tabletop's outline is under the game's details, and a row can be far down a lazy list.
+                        if part == .row, look >= 2, look.isMultiple(of: 2) {
+                            if duo.pose == .tabletop { position.scrollTo(y: offset + frame.height * 0.6) }
+                            else { position.scrollTo(id: "row-\(release)", anchor: .center) }
+                        }
+                        continue
                     }
-                } else if part == .row, spots.rect(.row) == nil {
-                    // A row far down a lazy list is not built yet.
-                    position.scrollTo(id: "row-\(release)", anchor: .center)
-                    try? await Task.sleep(for: .milliseconds(250))
-                    guard !Task.isCancelled else { return }
+                    let y = place(r.offsetBy(dx: 0, dy: offset), spots)
+                    // There, or as far as the page goes.
+                    if abs(y - offset) <= 1 || last.map({ $0.to == y && $0.from == offset }) == true { held += 1 } else {
+                        held = 0
+                        last = (y, offset)
+                        position.scrollTo(y: y)
+                    }
+                    // Not before the reading place a fold puts back after 400 ms (ContentsView.restoreList).
+                    guard held >= 3, look >= 5 else { continue }
+                    log("held at \(Int(offset)) for \(Int(y)), look \(look)")
+                    return
                 }
-                // A fold brings the reading place with it, which can leave the update's name off the top: the page starts at its top.
-                if part == .pageName, offset > 1, let r = target(spots), !duo.oneColumn || r.minY < frame.minY + 88 {
-                    position.scrollTo(y: 0)
-                    try? await Task.sleep(for: .milliseconds(150))
-                    guard !Task.isCancelled else { return }
-                }
-                for _ in 0..<2 {
-                    guard let r = target(spots) else { return }
-                    let move = distance(r, spots)
-                    guard abs(move) > 1 else { return }
-                    position.scrollTo(y: max(0, offset + move))
-                    try? await Task.sleep(for: .milliseconds(150))
-                    guard !Task.isCancelled else { return }
-                }
+                log("never held: offset \(Int(offset)), part \(target(spots).map { "\($0)" } ?? "none")")
             }
     }
 
+    /// QA: where step 1 left the page, for the scenario's screen dump.
+    private func log(_ text: String) {
+        #if INTERNAL
+        NotificationService.shared.qaScheduleLog += "; tour \(part) \(duo.pose) \(text)"
+        #endif
+    }
     private func target(_ spots: TourSpots) -> CGRect? {
         guard part == .row else { return spots.rect(part) }
         let name = TourLayout.isLarge(typeSize)
         return duo.pose == .tabletop ? spots.rect(name ? .outlineName : .outlineRow) : spots.rect(name ? .rowName : .row)
     }
-    private func distance(_ r: CGRect, _ spots: TourSpots) -> CGFloat {
+    /// The scroll offset that shows the part, from where it sits with the page at its top.
+    private func place(_ r: CGRect, _ spots: TourSpots) -> CGFloat {
         let margin = TourSpotLayout.pad + 4
+        let foot = min(frame.maxY, spots.bottom ?? .infinity)
         if part == .row {
-            // Tabletop: at the foot of the lower half, so the card fits directly above it. Two pages: under the pinned section bar and
-            // above the page's faded foot.
-            if duo.pose == .tabletop { return r.maxY - (frame.maxY - duo.safeArea.bottom - margin) }
-            return TourSpotLayout.scroll(r, top: frame.minY + 84, bottom: frame.maxY - duo.safeArea.bottom - 40)
+            // Tabletop: no lower than the foot of the lower half, so the card fits directly above it. Two pages: under the pinned section bar
+            // and above the page's faded foot.
+            return duo.pose == .tabletop ? TourSpotLayout.place(r, top: frame.minY + margin, bottom: foot - margin)
+                : TourSpotLayout.place(r, top: frame.minY + 84, bottom: foot - 40)
         }
         guard let card = spots.cardTop else { return 0 }
-        return TourSpotLayout.scroll(r, top: min(r.minY, frame.minY + margin), bottom: card - TourSpotLayout.cardGap - margin)
+        return TourSpotLayout.place(r, top: frame.minY + margin, bottom: card - TourSpotLayout.cardGap - margin)
     }
 }
 
