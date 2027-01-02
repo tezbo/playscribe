@@ -1,0 +1,2155 @@
+{
+ "game": {
+  "id": "lost-skies-250163",
+  "igdbId": 250163,
+  "name": "Lost Skies",
+  "cover": {
+   "imageId": "co9ory",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9ory.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar494y",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar494y.jpg"
+  },
+  "ps5Release": "2026-12-31",
+  "ps5ReleasePrecision": "year",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "lost-skies-250163@major-2026-06-16",
+   "gameId": "lost-skies-250163",
+   "displayName": "Update: Storage Fixes, Save Backups & QoL Tweaks",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-16T16:05:52.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dearest Awoken",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We're pushing a new small update today focused heavily on securing your progress, squashing some frustrating storage bugs and adding a few QOL adjustments.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please restart Steam to ensure you download the latest update. Below is a detailed breakdown of the changes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "note": true
+      },
+      {
+       "text": "Critical Fixes & Save Data Protection",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ship Storage Fix: We've rolled back a cleanup process on world load from the previous update that was incorrectly removing needed data and causing ship storage loss.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ship Containers: Containers should now correctly assign ownership. This should resolve issues that primarily occurred with ships you weren't registered to.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character Save Double-Buffering: If you happen to encounter a crash mid-save, your old data will no longer be overwritten.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Hourly Save Backups: We now auto-backup your data every hour. In the worst-case scenario you should never lose more than one hour of progress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Auto Restore: If a character save does become damaged or unrecoverable the game will automatically pull from your latest backup and notify you with a UI popup.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Quality of Life & Balance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cooking Stats: Cooking stations now display recipe stats! You can finally see exactly how tasty and beneficial that omelette is before you use up your eggs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More Horn: We've adjusted horn drop rates and amounts and simultaneously reduced the cost of explosive powder. Island Exploring: Island storage reveals are now much faster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Respawns: Tweaked the respawn timers for both Island loot and AI encounters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "1 fix and 11 other changes",
+   "keyChanges": [
+    "Character Save Double-Buffering: If you happen to encounter a crash mid-save, your old data will no longer be overwritten",
+    "Respawns: Tweaked the respawn timers for both Island loot and AI encounters",
+    "Ship Storage Fix: We've rolled back a cleanup process on world load from the previous update that was incorrectly removing needed data and…"
+   ],
+   "sourceIds": [
+    "steam-1931180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1931180/view/1835236783574861"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-16T16:05:52.000Z",
+      "verification": "official",
+      "sourceId": "steam-1931180",
+      "checkedAt": "2026-12-31T00:24:08.747Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:08.747Z"
+  },
+  {
+   "id": "lost-skies-250163@major-2026-06-03",
+   "gameId": "lost-skies-250163",
+   "displayName": "Update: Ship Scanning, Skill Revamp & Loot Overhaul",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-03T16:30:08.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Following testing in our Open Dev community, we are pleased to announce that our latest Lost Skies update is currently rolling out to all players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you to everyone who jumped into testing and provided feedback. We’ve made several adjustments based on your time and efforts alongside a handful of brand-new additions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please restart Steam to ensure you download the latest update. Below is a detailed breakdown of the changes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "note": true
+      },
+      {
+       "text": "Exploration & Environment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Island Loading Improvements: We have optimized how islands load into memory. You should notice faster load times and a less pronounced stall when entering or leaving an island’s air space.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Environmental Hazards: Watch your step! Barbed wire has been updated and will now slow your progress as you move through it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ship Wrecks on Compass: If your ship is destroyed, the wreck will now appear properly on your compass regardless of distance, provided you were registered to the ship at the time of its destruction.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ship & Resource Management",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ship Part Scanning: You can now use the Gall Disc to scan ship parts. This provides a full readout of stats, level, and the materials used in construction.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Loot Chest Overhaul: We have addressed the \"loot vomit\" issue. Chests now behave like ship storage containers, holding their contents securely until the island loot respawns, at which point any remaining items inside are cleared.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Inventory Logic: We've improved \"Quick Move\" functionality and updated \"Inventory Full\" notifications for a smoother UI experience. Additionally, inventory items placed on your toolbar will no longer be moved when using \"Move All\" or \"Refill Stacks.\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ore Color Tinting: To help you identify resources at a distance, metal deposits now feature color tinting that matches their actual ore type, moving away from the uniform orange tint used previously.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Repair Drones: Repair Drones have been fixed and are now repairing as intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Gameplay, Combat & Progression",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Skill System Revamp: You will find additional skills to level up, complete with new tooltips describing their benefits. [WIP]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Drift Rewards: Combat is now more rewarding, as killing enemies will award Drift. Furthermore, Drift acquisition now triggers when adding compendium entries, opening chests for the first time, and defeating bosses.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Databank Drift Scaling: Databank drift now scales with the island level. While earlier islands will award slightly less, it will be much more generous as you progress into the mid-to-late game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Weapon Ammo Persistence: Weapons now properly persist their ammo You will see the ammo count on dropped weapons and the weapon tooltip will display both the ammo count and type. Important note on reloading: When you reload a full magazine is now deducted from your inventory at once (instead of shot-by-shot). Since you can't currently unload weapons when ammo type is shared, reloading fully consumes that ammo.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Priority Interaction: The interaction system has been refined. The object you are directly looking at will now reliably appear at the top of the interaction list.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Systems, Stability & Audio",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Unity Version Update: We have upgraded the underlying Unity engine version. While this is mostly behind-the-scenes, it is a highly meaningful update for the long-term stability and future development of the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ship Physics: Implemented a fix for a multiplayer-specific issue that caused ship-bucking physics.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Audio Fix: The Cutter \"ringing\" SFX no longer stacks at the scene origin.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "General Maintenance: A number of other smaller miscellaneous fixes and backend improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 1,
+    "balance": 0,
+    "other": 21,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 1 fix and 21 other changes",
+   "keyChanges": [
+    "Ship Physics: Implemented a fix for a multiplayer-specific issue that caused ship-bucking physics",
+    "Repair Drones: Repair Drones have been fixed and are now repairing as intended",
+    "Audio Fix: The Cutter \"ringing\" SFX no longer stacks at the scene origin"
+   ],
+   "sourceIds": [
+    "steam-1931180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1931180/view/1834602721185304"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-03T16:30:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-1931180",
+      "checkedAt": "2026-12-31T00:24:08.746Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:08.747Z"
+  },
+  {
+   "id": "lost-skies-250163@patch-2025-10-16",
+   "gameId": "lost-skies-250163",
+   "displayName": "Lost Skies Day 30 Patch Now Live!",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-16T17:15:57.000Z",
+   "notes": [
+    {
+     "title": "Technical Fixes & Stability",
+     "items": [
+      {
+       "text": "Storage container stability improvement",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixes for a number of ship parts which would go missing, such as the Energy Focuser core upgrade.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Massive impacts which cause death should no longer result in the player being uncontrollable after reviving",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "World auto saves are now backed up, with the past 5 saves being kept in player data.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Unity runtime updated (6000.0.58f2) as per Unity’s recent security fix changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for sinking ships when the core is under capacity",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ship crafting should now consistently use the correct resources rather than subsequent builds defaulting to basic materials, like iron.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Potential fix for “half docked” ships",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for “The Sixth Tenet” rifle not dealing the appropriate damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for non-authority players seeing storage contents on first interaction",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Art & Visual fixes",
+     "items": [
+      {
+       "text": "Engine VFX tweaks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ship core upgrade texture fixes, ship cores should be colour appropriately now",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Another batch of localisation updates & fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Manta Lamp wooden board now takes on the material colour again",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Balancing",
+     "items": [
+      {
+       "text": "Shotgun turrets have had their aim speed reduced",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Melee stamina cost has been increased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The following islands have been updated by their creators and re-exported",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Dryftwood River",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Hermit Hideaway",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Hidden Valley",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "New Redusa",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Saborian Training Ground",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Seraph Fortress",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Crown of Solace",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Rings of Sabilitan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Known issues",
+     "items": [
+      {
+       "text": "Missing ships, possible for larger and more complex ships to disappear on re-log for clients. Host relaunching the game often resolves this.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "These fixes continue our dedicated work to implement fixes to bugs and ensure that your journey through the skies is as smooth as possible! This latest round of fixes adds to our previous ones since launch, which can be found here and here",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 14,
+    "balance": 11,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "11 balance changes, 14 fixes and 2 other changes",
+   "keyChanges": [
+    "Shotgun turrets have had their aim speed reduced",
+    "Melee stamina cost has been increased",
+    "Storage container stability improvement"
+   ],
+   "sourceIds": [
+    "steam-1931180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1931180/view/1813674388944226"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-16T17:15:57.000Z",
+      "verification": "official",
+      "sourceId": "steam-1931180",
+      "checkedAt": "2026-12-31T00:24:08.745Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:08.745Z"
+  },
+  {
+   "id": "lost-skies-250163@1",
+   "gameId": "lost-skies-250163",
+   "displayName": "Hotfix 1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-09-25T16:40:01.000Z",
+   "notes": [
+    {
+     "title": "Here's a full list of what's been updated",
+     "items": [
+      {
+       "text": "Gameplay & Balance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted aggro ranges for bosses to improve combat encounters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed an issue causing incorrect Drift costs when upgrading schematics.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Corrected the stats on certain wings that were displaying and functioning incorrectly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various loot tables and drops leading to incorrect or no items dropping",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Addressed a visual bug that could cause sails to become massively distorted. Side sails now fill based on sideways wind.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The notorious Herald \"wiggle\" has been removed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Herald loot drops should now be visible to clients as well as the host.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hip lamps are now brighter and more effective in dark areas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ships are now fully repaired when docking to a shipyard",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shipyards and holograms now correctly lower intensity at night",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Island Physics objects now buoyant on death clouds if they roll off an island",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "UI & Controls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a major bug where the crafting queue was not interactable with mouse and keyboard.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Gamepad navigation in the Crafting Queue and after Learning/Salvaging schematics has been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Important on-screen messages like \"Fuel tank missing\" have been re-introduced and fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where UI prompts for actions requiring multiple buttons (e.g., rotating ship parts on a gamepad) were not displaying both input icons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ship Cores that are not yet registered will now correctly show the \"Register\" prompt instead of \"Deconstruct\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The 'H' key for hiding the HUD can now be successfully remapped in the keybinding menu.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed a rare issue where the input system could break if multiple keys were pressed at the exact same moment during rebinding.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Technical Fixes & Stability",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Implemented a fix for the infinite loading screen that could occur during unexpected connection errors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed a critical bug where worlds could go missing for a host after an unexpected disconnection.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Joining and inviting friends via the Steam friends list is now working correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game will now correctly set texture quality and resolution upon the first launch to prevent performance issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some fixes for naked island bugs - we are monitoring this closely and are aware there are still some lurking.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "AI entities occasionally entering un-simulated state for a good few seconds fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Audio",
+     "items": [
+      {
+       "text": "Numerous audio fixes and tweaks have been implemented.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where sub-biome audio, such as cave and forest ambience, was missing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Heralds should no longer play their audio SFX after they have been defeated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ship Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ships sometimes disappearing on first load",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Loading ships on a shipyard could cause dock state desync",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ship Undo/discard now works correctly across all clients",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issues when destroying/deconstructing hull panels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The ship you are registered to and your death loot bags can no longer be unloaded after a save event",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Loot bags and dropped loot items can no longer affect ships negatively",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issues with ship parts going missing or desyncing when reloading/respawning on a ship",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 14,
+    "balance": 1,
+    "other": 20,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 1 balance change, 14 fixes and 20 other changes",
+   "keyChanges": [
+    "Implemented a fix for the infinite loading screen that could occur during unexpected connection errors",
+    "Adjusted aggro ranges for bosses to improve combat encounters",
+    "Fixed an issue causing incorrect Drift costs when upgrading schematics"
+   ],
+   "sourceIds": [
+    "steam-1931180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1931180/view/1811772772249274"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-25T16:40:01.000Z",
+      "verification": "official",
+      "sourceId": "steam-1931180",
+      "checkedAt": "2026-12-31T00:24:08.743Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:08.743Z"
+  },
+  {
+   "id": "lost-skies-250163@major-2025-07-22",
+   "gameId": "lost-skies-250163",
+   "displayName": "Lost Skies Early Access Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-07-22T14:14:57.000Z",
+   "notes": [
+    {
+     "title": "Key changes in this Early Access Update",
+     "items": [
+      {
+       "text": "Stability & Polish First: Our top priority is improving the core experience. This update squashes dozens of bugs and addresses key stability issues to make your journey smoother. We are committed to continuing this focus as we push towards our 1.0 launch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Full Key Rebinding: Customise your controls to climb, glide, and grapple your way through the skies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "NEW Community-Crafted Islands: Explore a dozen new islands in the Outskirts region, all built by our awesome community in the F2P Lost Skies Island Creator.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "NEW Map Table (V1): The first version of our map table is here! Get a bird's-eye view of all islands to help you chart your course and make navigation easier than ever.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "NEW Comfort System: Ship layout now matters! Place furniture and decor to increase your crew's comfort, but keep them clear of discomfort sources like engines and other machinery. A happy crew will earn a powerful ‘rested’ bonus for their travels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "NEW Quality of Life Improvements: We've added highly-requested features like the ability to name storage chests.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Patch Notes",
+     "items": [
+      {
+       "text": "[NEW] Full Key Rebinding",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[NEW] Comfort System",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[NEW] Balance pass on combat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[NEW] Map Table (V1)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[NEW] Added a dozen new islands to the Outskirts map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "[QOL] Added storage naming.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "[QOL] Added a potential fix for the ship disappearance - more info on the core tech work we're doing to fully prevent any progress loss HERE.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reexported several islands created by the community with some tweaks from creators.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where the client couldn't see parts of a ship if the host built the ship on a different island than where the client is.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where items added to chest by host would be visible to clients upon joining a session.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where splitting stacks in ship storage/makeshift storage sometimes would make it lose resources.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where discovery popups would keep appearing on the screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several instances of chests not unlocking correctly after solving puzzles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where players couldn't navigate through the crafting queue if there were 2 or more stations that have items in the queue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed multiple issues with object colliders across Outskirts region islands.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where schematic or weapon level would sometimes not display correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where placing Founder DLC Schematics onto the hotbar would soft-lock the toolbar.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where item level would sometimes reset on dropped items.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several instances of SFX cutting out.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several issues with inventory management where items wouldn't move correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where players could move items into their Stash tab from their inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Storage containers would in rare cases duplicate their content.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Addressed several potential causes of occasional game crashes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "Crash on First Load",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have had a report from our amazing Open Development community regarding a new crash on first load, after the starting splash screens. We’ve not been able to internally reproduce exactly, but a potential fix for such issues would be manually removing the game data files, and re-installing via Steam. This is opposed to uninstalling via Steam as in some circumstances not all of the game data is removed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please note. This will not affect your game saves.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "note": true
+      },
+      {
+       "text": "After uninstalling, ensure the “Wild Skies” install directory is empty, especially the “LostSkies_Data” folder here:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Where this does not fix the issue, please reach out with “crash.dmp” and “Player.log” files from the “%localappdata%\\Temp\\Bossa Games\\LostSkies\\Crashes” if you have them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Alternatively if there’s no log there, please grab your “Player.log” file from “%localappdata%low\\Bossa Games\\LostSkies”",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Existing Crashes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve also had reports and limited internal reproduction of potentially 2 other crash bugs;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The first and most frequent is players returning to the main menu. We have some leads on the cause of this issue, but investigation is still ongoing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The second is a rarer crash during gameplay which is much more elusive.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Controller Support",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Controller users are currently unable to access their stash or assign items to the toolbar. Although gamepad and controller aren't officially supported right now, we have a hotfix coming in the next few days.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Full PlayStation controller support is WIP, not currently available.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "Other/Misc",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Players might see what other people are doing on other distant islands.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "‘Save to menu’ can be sometimes unreliable when re-joining worlds, it's recommended to fully restart the client before rejoining the world.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 7,
+    "fixed": 16,
+    "balance": 0,
+    "other": 21,
+    "ps5": 1
+   },
+   "headline": "7 new things, 16 fixes and 21 other changes",
+   "keyChanges": [
+    "[NEW] Added a dozen new islands to the Outskirts map",
+    "[QOL] Added storage naming",
+    "NEW Community-Crafted Islands: Explore a dozen new islands in the Outskirts region, all built by our awesome community in the F2P Lost…"
+   ],
+   "sourceIds": [
+    "steam-1931180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1931180/view/1805431065499551"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-22T14:14:57.000Z",
+      "verification": "official",
+      "sourceId": "steam-1931180",
+      "checkedAt": "2026-12-31T00:24:08.741Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:08.741Z"
+  },
+  {
+   "id": "lost-skies-250163@major-2025-07-08",
+   "gameId": "lost-skies-250163",
+   "displayName": "Early Access Update! Expected 21st July.",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-07-08T14:26:25.000Z",
+   "notes": [
+    {
+     "title": "The Elephant in the room - Lost Progress",
+     "items": [
+      {
+       "text": "The biggest thing our tech team is solving is definitely the potential loss of progress that affects some players, this has been a really tough egg to crack, with many variables at play. Of course we are working to resolve this completely before launch, but we'd like to go into a bit more detail so you can understand what is involved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As the problem is such a complex challenge, it’s best to hear this info from the Developer’s POV. Here are Tom’s Dev notes on the issue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lost Skies has a few problem areas that need to be addressed in order to become robust at scale (for larger worlds / entity counts / higher player numbers).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "These are the issues that present some form of instability or excessive network traffic :",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All players are always checked out for everyone playing. This means everything players are up to no matter where they are on the map, is synchronised over the network. This creates excessive state sync for players that could be on other islands so the data is not relevant to you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ships have a similar issue, they are always checked out for everyone, but one reason for that is their initial state is quite large so accepting a minor spike in network traffic once per ship spawn was preferred. However, they are expensive to have around on the CPU as they are made of hundreds of objects, especially when players start experimenting with multiple ships.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "World Save data: This is a big one. There have been reports of data loss, corruption and worlds ending up in a volatile state when reloading from saves. As it stands, saving of all world data is handled by the host of the session, which makes sense. But save data for individual entities is grouped per island. So when a save event is raised, clients on islands the host is not on have to send huge amounts of data back to the host including every entity on the island, even if 90% of it has not changed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Island-based checkouts: All network entities on an island are permanently checked out when you are on that island. We have the concept of an 'island authority' client. That is the person who is in charge of all the entities spawned by the island. Some areas do utilise distributed authority like trees, certain puzzle elements, etc, but AI for example, is all controlled by the client chosen as that island's authority. The main reason for this is data consistency, as all buildables, AI, critters, loot etc, is part of the island data that is saved, it all needs to be maintained by a single owner that then sends back the data to the host (or just saves locally if they are host). We suspect these large multiple packet sends of save data from multiple people all coming back to the host can be problematic, especially on an exit game event. As clients may disconnect before the save data has been sent completely due to it taking multiple frames to send everything.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There's some other miscellaneous things, like large message service sending ship data to every player regardless if they already have the ship checked out, so by the time the 6th player has joined, the ship data is getting sent from the host to 6 players, even though only 1 needs it this becomes pretty detrimental, imagine a 6th player joining a world that has 10 ships, that would be a long time without state sync while the commands are being sent/received.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The solution for all of these has taken a while because they all touch on low-level systems that affect each other. You can't make AI selectively despawned or distributed authority on the island without first changing how the island data is saved for example.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The work is ongoing but I can share with you the work in progress and the plan for 1.0",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Players now have a moving live query so they can inform the replication server which objects it cares about that it does not have authority over. (Such as other players) and their state will not be sent over the network if they are outside the query.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The more entities that get moved over to a distributed freeform model (rather than all things attached to an island having authority by a single client), the more benefit from this live query change. AI is largely working, but ships have the issue of large data within their save data so having them despawn and respawn regularly would use more bandwidth than we want, so we are actively working on optimizing ship data sizes at the moment to make this feasible (certain things like Heralds and sky whales will stay as global entities so you can see them from afar and are part of the skyscape. Bandwidth optimization will happen where it can at large distances)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I am currently moving all of our save-data from our large per-island data storage to a KVP database where each entity is its own entry. The idea of this is that all entities can be stored for every island as individual database entries, we can easily have 200,000 entities or more in a single world without any data issue and the best part is we don't need to update everything as the world save is not this gigantic blob of data. We can just update small batches of entities as we need.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The next video shows a simulation of a 50 km-sized world split into 750-meter cells and entities are loaded straight from the database, and saved when the cells are unpopulated by players. Entities are only simulated when they are in a populated cell, else authority is dropped and their state is written to the database on the fly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Viewing and debugging world data is now much simpler thanks to tools like LiteDB Explorer:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For 1.0 the plan is for all world-data to be moved to a database model, and generalised into these tables :",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "World meta-data",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Generic Entity Data (ore spawners, ai, death loot, buildables, critters, etc now no longer linked to an 'island')",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ships",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shipwrecks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Island-specific data (1 entry per island : Loot seed, removed trees, puzzles state, etc)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Boss Data",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Once this is handled, the host will be responsible for all spawning based on cell queries into the database from all remote players, these will then be authority switched to the player that requested them. when they drop into unpopulated they will be abandoned, then at a regular interval, the host will loop over the abandoned entities and save their state to the database. This fixes many of the issues with players leaving before sending the save data they are authoritative over, it will also be more incremental and because of the database structure, any corruption in a single entity will not destroy the whole world.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Further more, I also plan to utilise the state sync within the replication server (rather than relying on remote players to send data of everything on an island back to the host when they exit the game or leave the island), as the replication server is aware of entities and the state it can use that to augment the saving and reduce bandwidth further. This will be applicable for 90% of entities, but a few have non state synced data that will still need to be sent (Inventories of storage and ship data for 2 examples) we either have to find a way to fit the data into state sync for these things, or still keep large messages for those. - Tom",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thanks for reading. Expect a new Skywatch later this week.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 26,
+    "ps5": 0
+   },
+   "headline": "26 changes",
+   "keyChanges": [
+    "The work is ongoing but I can share with you the work in progress and the plan for 1.0",
+    "Island-specific data (1 entry per island : Loot seed, removed trees, puzzles state, etc)",
+    "As the problem is such a complex challenge, it’s best to hear this info from the Developer’s POV. Here are Tom’s Dev notes on the issue"
+   ],
+   "sourceIds": [
+    "steam-1931180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1931180/view/1803527891898026"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-08T14:26:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-1931180",
+      "checkedAt": "2026-12-31T00:24:08.740Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:08.740Z"
+  },
+  {
+   "id": "lost-skies-250163@major-2025-06-17",
+   "gameId": "lost-skies-250163",
+   "displayName": "Craft the Perfect Island with the Island Creator Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-06-17T14:02:05.000Z",
+   "notes": [
+    {
+     "title": "Shape Your Island to Your Liking",
+     "items": [
+      {
+       "text": "Explore A New Biome: The Midlands region brings with it a beautiful autumnal palette with over 200 new assets that include ruins and temples with mysterious inscriptions to use on your island.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Design New Challenges: A new puzzle type comes to the game so you can devise even more intricate quests for your island visitors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improvements All Around: The Lost Skies Island Creator has been upgraded to Unity 6, bringing better overall performance and stability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Never Lose Progress: The new auto-save feature activates every 15 minutes. You’ll never have to worry about being so locked in that you forget to save your island.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The community-made islands are what makes the world of Lost Skies truly unique. With over 500+ beautiful islands designed by players already available via Steam Workshop, there is plenty there to inspire your own creations or explore to your heart’s content. Level design, puzzles, player challenges, or even little narrative drops are entirely in the hands of the community creators.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "After becoming one of Steam’s Top 25 best-selling games in April upon its Early Access launch, the Lost Skies community is thriving in Discord where Bossa is in regular communication with their fans and showcases user-created islands every week on their social media. In Lost Skies, you never know where your next adventure will take you as the PvE survival elements test your mettle. You’ll need to be an explorer, architect, and warrior all wrapped into one if you plan to conquer the breathtaking world of Lost Skies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "5 changes",
+   "keyChanges": [
+    "Explore A New Biome: The Midlands region brings with it a beautiful autumnal palette with over 200 new assets that include ruins and…",
+    "Design New Challenges: A new puzzle type comes to the game so you can devise even more intricate quests for your island visitors",
+    "Improvements All Around: The Lost Skies Island Creator has been upgraded to Unity 6, bringing better overall performance and stability"
+   ],
+   "sourceIds": [
+    "steam-1931180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1931180/view/1802354289725252"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-17T14:02:05.000Z",
+      "verification": "official",
+      "sourceId": "steam-1931180",
+      "checkedAt": "2026-12-31T00:24:08.738Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:08.738Z"
+  },
+  {
+   "id": "lost-skies-250163@4",
+   "gameId": "lost-skies-250163",
+   "displayName": "Hotfix 4",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-06-03T13:25:46.000Z",
+   "notes": [
+    {
+     "title": "Release Notes for Hotfix #4",
+     "items": [
+      {
+       "text": "Fixed several instances where joining the old world would result in a black screen.: Note: After investigation, we discovered this occurred when players took damage from AI or other objects while loading in, causing them to die during the loading screen. Players can no longer take damage until loading is complete.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added 2 new weapons and 20+ ship decorations to discover in the Outskirts region.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Design pass on all chest loot drops, which should result in more consistent rewards and a more even spread of ship parts, components, and resources.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optimisation pass on AI bindings - potential performance boost for when there's a lot of AI enemies around.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Another round of audio optimisation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed several instances where the world wouldn't save correctly, resulting in progress loss.: Note: If issues occur when saving the world, the save data will now roll back to the last \"safe\" state automatically. This issue is quite sporadic. If the problem arises we would love to hear more about it. Please report the issue on Discord.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where some schematics didn't level up correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where shotguns didn't level up correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "For a list of other known issues, please CLICK HERE",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A Big Thank You! - We're continually amazed by your dedication and the invaluable feedback you provide. It's instrumental in shaping Lost Skies, and we truly appreciate every report and suggestion. Keep them coming – your voices are being heard!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A quick reminder on what's coming to Lost Skies Early Access!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 4,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 4 fixes and 6 other changes",
+   "keyChanges": [
+    "Added 2 new weapons and 20+ ship decorations to discover in the Outskirts region",
+    "Fixed an issue where some schematics didn't level up correctly",
+    "Fixed an issue where shotguns didn't level up correctly"
+   ],
+   "sourceIds": [
+    "steam-1931180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1931180/view/1800991756473992"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-03T13:25:46.000Z",
+      "verification": "official",
+      "sourceId": "steam-1931180",
+      "checkedAt": "2026-12-31T00:24:08.737Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:08.737Z"
+  },
+  {
+   "id": "lost-skies-250163@3",
+   "gameId": "lost-skies-250163",
+   "displayName": "Hotfix 3",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-05-02T16:13:44.000Z",
+   "notes": [
+    {
+     "title": "Fixes & Improvements",
+     "items": [
+      {
+       "text": "Resolved excessive camera shake (toggle to disable coming in a future update)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed weapon recoil and FOV issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Increased maximum mouse sensitivity",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Resolved freezing caused by buffs/debuffs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed ship and storage loss on reconstruction: Note: Storage can now only be placed while docked at a shipyard: Known Issue: On reconstructed ships, only the host can see stored items. Hosts can drop items for other players to pick up. We're working on a proper fix.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed ship brakes not functioning properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Shipwrecks now show on the compass",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "No more duplicated grapple boost SFX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Dismantled ship parts now return correct materials",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Resolved missing icons batch",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed coral flare duplication bug",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved ship damage edge-case calculations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Datapads no longer show \"Someone else is using this\" unnecessarily",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Balance pass: food stats, stack sizes, weights, and resources",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed upgraded weapons not dealing increased damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed player IK on helm/cannons (no more twisted poses)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Island Re-Exports",
+     "items": [
+      {
+       "text": "The following islands received updates and fixes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "At Journeys End",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Atlas Isles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Atlas Palace",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Crystalline Mausoleum",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Data Research Facility",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Geode Factory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Harbored Saborian Citadel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lode Vein",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Saborian Central Park",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Saborian Training Ground",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "THE WELL",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Verdent Valley",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For a list of other known issues, please CLICK HERE",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 15,
+    "balance": 0,
+    "other": 14,
+    "ps5": 0
+   },
+   "headline": "15 fixes and 14 other changes",
+   "keyChanges": [
+    "Resolved excessive camera shake (toggle to disable coming in a future update)",
+    "Fixed weapon recoil and FOV issues",
+    "Resolved freezing caused by buffs/debuffs"
+   ],
+   "sourceIds": [
+    "steam-1931180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1931180/view/1798454487641234"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-05-02T16:13:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-1931180",
+      "checkedAt": "2026-12-31T00:24:08.736Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:08.737Z"
+  },
+  {
+   "id": "lost-skies-250163@2",
+   "gameId": "lost-skies-250163",
+   "displayName": "Hotfix 2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-04-26T17:28:33.000Z",
+   "notes": [
+    {
+     "title": "Here are the release notes",
+     "items": [
+      {
+       "text": "Fixed an issue with disconnects causing ships to disappear (keeping an eye on this issue, please report any ship disappearances if it still happens to you!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the first shipyard upgrade not increasing the amount of available blocks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed screen stuttering when moving the camera",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Steam rooms should now appear correctly (public and friends-only)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue when a player failing to join a world would disconnect everyone",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed 2 island desync issues when travelling between different islands",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Respawn timer reduced to 5 seconds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Potential fix for \"Journey begins\" quest not triggering when you travel in certain directions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Potential fix for islands and resources not spawning correctly, until you travel to a different island",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with deathbags duplicating after they've already been collected after a reload",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where ships sometimes didn't align with scaffolding correctly, causing Gizmo to be nonfunctional when you edit the ship shape",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted some player guide quest descriptions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed uncommon aluminium not being craftable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Multiple fixes for keybindings. The remaining keybinding issues we'd like to tackle:",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Allow players to rebind WASD individually",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Implement a full list of UI Prompts for all the possible keys",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Continue looking into grappling hook binding reports",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where lower level weapons had their damage reduced too much against higher level AI",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved placement of some ship decorations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Dynamic strings in localised languages should now appear correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "We're also looking into",
+     "items": [
+      {
+       "text": "Excessive screen shake in certain scenarios with low FPS (the plan is to add an option to switch it off or adjust via settings) as well as other known issues we shared earlier in the week.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We recommend verifying game files on Steam before playing the new update.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 11,
+    "balance": 1,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 1 balance change, 11 fixes and 7 other changes",
+   "keyChanges": [
+    "Improved placement of some ship decorations",
+    "Adjusted some player guide quest descriptions",
+    "Fixed an issue with the first shipyard upgrade not increasing the amount of available blocks"
+   ],
+   "sourceIds": [
+    "steam-1931180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1931180/view/1797820624531661"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-04-26T17:28:33.000Z",
+      "verification": "official",
+      "sourceId": "steam-1931180",
+      "checkedAt": "2026-12-31T00:24:08.735Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:08.735Z"
+  }
+ ],
+ "issues": [
+  {
+   "id": "be8e1d9cc613",
+   "text": "Crash on First Load",
+   "status": "open",
+   "firstReleaseId": "lost-skies-250163@major-2025-07-22"
+  },
+  {
+   "id": "80aa3801d225",
+   "text": "We have had a report from our amazing Open Development community regarding a new crash on first load, after the starting splash screens. We’ve not been able to internally reproduce exactly, but a potential fix for such issues would be manually removing the game data files, and re-installing via Steam. This is opposed to uninstalling via Steam as in some circumstances not all of the game data is removed.",
+   "status": "open",
+   "firstReleaseId": "lost-skies-250163@major-2025-07-22"
+  },
+  {
+   "id": "b06075423d77",
+   "text": "Please note. This will not affect your game saves.",
+   "status": "open",
+   "firstReleaseId": "lost-skies-250163@major-2025-07-22"
+  },
+  {
+   "id": "39d2711b5dd5",
+   "text": "After uninstalling, ensure the “Wild Skies” install directory is empty, especially the “LostSkies_Data” folder here:",
+   "status": "open",
+   "firstReleaseId": "lost-skies-250163@major-2025-07-22"
+  },
+  {
+   "id": "5c95b4ab83f6",
+   "text": "Where this does not fix the issue, please reach out with “crash.dmp” and “Player.log” files from the “%localappdata%\\Temp\\Bossa Games\\LostSkies\\Crashes” if you have them.",
+   "status": "open",
+   "firstReleaseId": "lost-skies-250163@major-2025-07-22"
+  },
+  {
+   "id": "a64160d1fe03",
+   "text": "Alternatively if there’s no log there, please grab your “Player.log” file from “%localappdata%low\\Bossa Games\\LostSkies”",
+   "status": "open",
+   "firstReleaseId": "lost-skies-250163@major-2025-07-22"
+  },
+  {
+   "id": "b8b4554abb0d",
+   "text": "Existing Crashes",
+   "status": "open",
+   "firstReleaseId": "lost-skies-250163@major-2025-07-22"
+  },
+  {
+   "id": "172f28535f03",
+   "text": "We’ve also had reports and limited internal reproduction of potentially 2 other crash bugs;",
+   "status": "open",
+   "firstReleaseId": "lost-skies-250163@major-2025-07-22"
+  },
+  {
+   "id": "6f5222d32598",
+   "text": "The first and most frequent is players returning to the main menu. We have some leads on the cause of this issue, but investigation is still ongoing.",
+   "status": "open",
+   "firstReleaseId": "lost-skies-250163@major-2025-07-22"
+  },
+  {
+   "id": "c8df317c15cb",
+   "text": "The second is a rarer crash during gameplay which is much more elusive.",
+   "status": "open",
+   "firstReleaseId": "lost-skies-250163@major-2025-07-22"
+  },
+  {
+   "id": "28f1f0e41086",
+   "text": "Controller users are currently unable to access their stash or assign items to the toolbar. Although gamepad and controller aren't officially supported right now, we have a hotfix coming in the next few days.",
+   "status": "open",
+   "firstReleaseId": "lost-skies-250163@major-2025-07-22"
+  },
+  {
+   "id": "f5c9848da5ff",
+   "text": "Full PlayStation controller support is WIP, not currently available.",
+   "status": "open",
+   "firstReleaseId": "lost-skies-250163@major-2025-07-22"
+  },
+  {
+   "id": "91727bce8eec",
+   "text": "Players might see what other people are doing on other distant islands.",
+   "status": "open",
+   "firstReleaseId": "lost-skies-250163@major-2025-07-22"
+  },
+  {
+   "id": "5f121771735a",
+   "text": "‘Save to menu’ can be sometimes unreliable when re-joining worlds, it's recommended to fully restart the client before rejoining the world.",
+   "status": "open",
+   "firstReleaseId": "lost-skies-250163@major-2025-07-22"
+  },
+  {
+   "id": "b3158f14c76d",
+   "text": "Missing ships, possible for larger and more complex ships to disappear on re-log for clients. Host relaunching the game often resolves this.",
+   "status": "open",
+   "firstReleaseId": "lost-skies-250163@patch-2025-10-16"
+  },
+  {
+   "id": "4241ab33e9f0",
+   "text": "These fixes continue our dedicated work to implement fixes to bugs and ensure that your journey through the skies is as smooth as possible! This latest round of fixes adds to our previous ones since launch, which can be found here and here",
+   "status": "open",
+   "firstReleaseId": "lost-skies-250163@patch-2025-10-16"
+  }
+ ]
+}

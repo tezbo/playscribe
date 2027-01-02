@@ -1,0 +1,713 @@
+{
+ "game": {
+  "id": "titanic-escape-simulator-411584",
+  "igdbId": 411584,
+  "name": "Titanic Escape Simulator",
+  "cover": {
+   "imageId": "cocm0l",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocm0l.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar6hbu",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar6hbu.jpg"
+  },
+  "ps5Release": "2026-12-31",
+  "ps5ReleasePrecision": "year",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "titanic-escape-simulator-411584@1.0.5",
+   "gameId": "titanic-escape-simulator-411584",
+   "displayName": "Patch 1.0.5",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-08T14:52:45.000Z",
+   "notes": [
+    {
+     "title": "Graphics and Performance",
+     "items": [
+      {
+       "text": "Added AMD FSR upscaling and AMD FSR 2X frame generation.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added an in-game restart prompt when switching between AMD and NVIDIA frame generation.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed frame-generation settings not saving correctly between sessions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prioritized supported NVIDIA frame-generation options on NVIDIA hardware.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Improved illumination from rose and reception light fixtures.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed lights remaining illuminated in the Level 3 flashlight corridor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved combination-lock number readability under texture-streaming pressure.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removed the freezing screen overlay while retaining cold-weather gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Movement and Progression",
+     "items": [
+      {
+       "text": "Fixed movement becoming locked after the first Guggenheim conversation in the bath house.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed dialogue and notebook transitions leaving movement unresponsive or stuck walking forward.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved doorway and threshold collision throughout the bath house, cargo area, Scotland Road, and several story locations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reduced snagging on narrow passages and raised door sills.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed floor clipping when standing after certain scripted sequences.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved spiral-stair clearance in Level 7.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed Level 7 objectives and interactions failing to start.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the player incorrectly starting with an axe instead of collecting it during the story.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed crouched players becoming stuck on objects and railings when trying to walk off an edge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Characters and Animation",
+     "items": [
+      {
+       "text": "Fixed Pumball jittering, clipping through the bath-house floor, and appearing to sit on an invisible chair.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several characters appearing partially embedded in the floor during scripted scenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reduced stuttering in character animations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed missing or disappearing player eyebrows.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed an unintended pistol from a seated NPC in Level 2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Free Roam",
+     "items": [
+      {
+       "text": "Added a day and night cycle to Free Roam.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Restored missing walls, floors, ceilings, and furnishings around the third-class forward and aft stairs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed visible gaps around the lower stairs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved clearance when walking up and down the aft stairs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed NPC clothing, hats, and facial hair failing to follow character animations correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved rendering compatibility to reduce the risk of a crash when loading Free Roam.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Story and Dialogue",
+     "items": [
+      {
+       "text": "Revised the opening dialogue for improved story accuracy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Corrected “Capitan” to “Captain” in dialogue and objectives.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Clarified the Level 6 objective directing players to shoot the red box near the door.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Stability",
+     "items": [
+      {
+       "text": "Addressed startup crashes related to frame-generation initialization.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved stability when ending play sessions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Thank You",
+     "items": [
+      {
+       "text": "We know the game still has areas that need improvement, and we are continuing to work through player feedback step by step.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Patch 1.0.5 is a major part of that process, and we will keep monitoring reports as more players update and continue their voyage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Patch 1.0.5 is available now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 7,
+    "fixed": 16,
+    "balance": 1,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "7 new things, 1 balance change, 16 fixes and 9 other changes",
+   "keyChanges": [
+    "Improved illumination from rose and reception light fixtures",
+    "Improved combination-lock number readability under texture-streaming pressure",
+    "Improved spiral-stair clearance in Level 7"
+   ],
+   "sourceIds": [
+    "steam-4645360"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4645360/view/1842846814455881"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-08T14:52:45.000Z",
+      "verification": "official",
+      "sourceId": "steam-4645360",
+      "checkedAt": "2026-12-31T00:24:14.461Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:14.461Z"
+  },
+  {
+   "id": "titanic-escape-simulator-411584@1.0.3",
+   "gameId": "titanic-escape-simulator-411584",
+   "displayName": "Patch 1.0.3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-31T18:25:56.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "This is a smaller update focused on fixing several minor bugs reported by players after the previous patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed several small bugs across the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved general stability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Made minor polish improvements based on player feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are continuing to monitor the game and work on further improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Titanic Escape Simulator™ Patch 1.0.3 is available now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 1,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 1 fix and 4 other changes",
+   "keyChanges": [
+    "Fixed several small bugs across the game",
+    "Made minor polish improvements based on player feedback"
+   ],
+   "sourceIds": [
+    "steam-4645360"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4645360/view/1842212951311147"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-31T18:25:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-4645360",
+      "checkedAt": "2026-12-31T00:24:14.460Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:14.460Z"
+  },
+  {
+   "id": "titanic-escape-simulator-411584@1.0.2",
+   "gameId": "titanic-escape-simulator-411584",
+   "displayName": "Patch 1.0.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-31T13:40:20.000Z",
+   "notes": [
+    {
+     "title": "Free Roam Mode",
+     "items": [
+      {
+       "text": "Many players asked for a way to explore the Titanic without always following the main story path, investigation objectives, or survival sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "With Free Roam Mode, you can now spend more time walking through the ship, revisiting locations, taking screenshots, exploring the atmosphere, and experiencing the Titanic at your own pace.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is the first version of Free Roam, and we will continue listening to feedback as we improve the feature in future updates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Patch 1.0.2 also adds support for more languages",
+     "items": [
+      {
+       "text": "Russian",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Korean",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ukrainian",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Turkish",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Movement Improvements",
+     "items": [
+      {
+       "text": "We have improved player movement and responsiveness across the game. Exploration and navigation should now feel smoother and more comfortable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue where selecting Continue could return players to the main menu instead of loading Level 5.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed numerous collision issues across the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed female NPCs from the First Class Smoking Room for historical accuracy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Thank You",
+     "items": [
+      {
+       "text": "Thank you to everyone who has played Titanic Escape Simulator™, shared feedback, reported bugs, posted reviews, and supported the game after launch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are continuing to review player feedback and work on improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your reports help us make the game better.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Titanic Escape Simulator™ Patch 1.0.2 is available now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 3,
+    "balance": 0,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 3 fixes and 11 other changes",
+   "keyChanges": [
+    "Fixed numerous collision issues across the game",
+    "Removed female NPCs from the First Class Smoking Room for historical accuracy",
+    "Your reports help us make the game better"
+   ],
+   "sourceIds": [
+    "steam-4645360"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4645360/view/1842212951310239"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-31T13:40:20.000Z",
+      "verification": "official",
+      "sourceId": "steam-4645360",
+      "checkedAt": "2026-12-31T00:24:14.459Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:14.459Z"
+  },
+  {
+   "id": "titanic-escape-simulator-411584@1.0.1",
+   "gameId": "titanic-escape-simulator-411584",
+   "displayName": "Patch 1.0.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-26T05:57:00.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "This update addresses several reported progression, collision, NPC placement, and accessibility issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue in the mansion where players could glitch into the attic by jumping and crouching, exposing an NPC standing idle outside the intended playable area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an NPC placement issue in the First Class Seating and Writing Room where an NPC could appear sitting on or floating above the table to the left of the entrance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the First Class Lounge door after inspecting the crate in the cargo hold. Players can no longer walk through the closed door.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing collision on several objects in the First Class Lounge, including pillars that players could previously walk through.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a progression-blocking issue in Sinclair's Room where inspecting the doorknob could lock the player in place and prevent further movement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where toggling the flashlight during the Sinclair's Room doorknob sequence could restore camera movement while movement controls remained disabled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed the incorrect chess board.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Accessibility & Controls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added support for rebinding movement controls to the Arrow Keys.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved keyboard control customization so players who cannot comfortably use the default W, A, S, D layout can configure alternative movement keys.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Updated keyboard control options with accessibility in mind, including support for one-handed control setups.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 9,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "9 fixes and 1 other change",
+   "keyChanges": [
+    "Removed the incorrect chess board",
+    "Added support for rebinding movement controls to the Arrow Keys",
+    "Fixed an issue in the mansion where players could glitch into the attic by jumping and crouching, exposing an NPC standing idle outside the…"
+   ],
+   "sourceIds": [
+    "steam-4645360"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4645360/view/1842212951295880"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-26T05:57:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-4645360",
+      "checkedAt": "2026-12-31T00:24:14.458Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:14.458Z"
+  }
+ ],
+ "issues": []
+}

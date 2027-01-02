@@ -1,0 +1,814 @@
+{
+ "game": {
+  "id": "unpetrified-echoes-of-nature-203925",
+  "igdbId": 203925,
+  "name": "Unpetrified: Echoes of Nature",
+  "cover": {
+   "imageId": "co9puh",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9puh.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar47g4",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar47g4.jpg"
+  },
+  "ps5Release": "2026-12-31",
+  "ps5ReleasePrecision": "quarter",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "unpetrified-echoes-of-nature-203925@major-2026-11-10",
+   "gameId": "unpetrified-echoes-of-nature-203925",
+   "displayName": "Anniversary Update Out Now!!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-10T12:12:56.000Z",
+   "notes": [
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "Increased player energy from 3 to 5.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added visual feedback to the Golem when running out of energy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reworked the entire Grassland Waterway Area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removed several items that weren't necessary to solve the puzzles in the Canyon Dam.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved the visibility of the glowing dots (puzzle solutions) in the Shattered Capital.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved overall performance and loading times, including the Canyon, trees, shaders and clouds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Clouds are now lit and look more natural.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removed unnecessary plants, flowers and grass in several areas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Cleaned up several cutscenes and Places of Tranquility.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a save game migration so existing saves are updated automatically at startup.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed several situations where the game could get stuck: in the Waterway Puzzle, the Rock Ball in the Monoliths area, the Forest puzzle and the Pitfall puzzle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Rock Ball not exiting automatically in some situations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Aura Impulse pushing objects through floors and walls.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the timings of the Aura Impulse for some animals and plants, and the cooldown of the Rainbow Iguana.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several issues with the \"Out of Energy\" state, including the Golem running out of energy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "before the Aura Impulse was unlocked and missing feedback after starting a New Game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several Happy Flower issues: it was briefly visible or grew twice on the Golem's back, was not visible after loading a save game, did not snap to the Golem when picked up, was floating on a Stone Tower and had the wrong color.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing or wrong audio: the bees were too quiet, the Forest Mushroom had no sound, the ending cutscene had no rain, and too many waterfall sounds played at the Unicorn place.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several issues in the Waterway Puzzle, including an invisible blocker at a door, the wrong water level, a missing activator, visual glitches and footsteps heard in an unreachable area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing or misplaced objects: a floating rock, a rock blocking the Crystal Cave entrance, a missing beehive in the Forest, glowing dots in the Shattered Capital, the fountain water, the Water Fountain Plant and the Ravens.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several cutscene issues, including looping cutscenes at the Baby Bird Introduction and the Place of Meditation, the ending rainbow showing too early, and the Big Tree Introduction cutscene not triggering correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the small doors not opening together with the elevator in the Fox Pitfall.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a wrong skybox movement when zooming and wrong grass being shown on the \"Medium\" graphics setting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed it not raining after loading the Pitfall save game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Golem's pointing animation in the Frightened state.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Golem being able to walk over a barricade.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several collision problems throughout the game, including the Grasslands, Cave of Awakening, Oasis, Canyon, Crystal Cave and Shattered Capital.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several places in the Canyon and Shattered Capital where objects were missing, double or",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "flickering.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Aura Impulse Cube in the Canyon Dam being movable to the broken canal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed plants growing on palm trees near the Stone Towers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed wrong grass and low-quality terrain in some places of the Grasslands.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the language not being selected correctly at game start.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 10,
+    "fixed": 23,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "Increased player energy from 3 to 5.",
+     "Added visual feedback to the Golem when running out of energy.",
+     "Reworked the entire Grassland Waterway Area."
+    ]
+   },
+   "headline": "10 new things and 23 fixes",
+   "keyChanges": [
+    "Increased player energy from 3 to 5",
+    "Added visual feedback to the Golem when running out of energy",
+    "Reworked the entire Grassland Waterway Area"
+   ],
+   "sourceIds": [
+    "steam-1989720"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1989720/view/1848664643359178"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-10T12:12:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-1989720",
+      "checkedAt": "2026-12-31T00:24:15.686Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:15.686Z"
+  },
+  {
+   "id": "unpetrified-echoes-of-nature-203925@patch-2026-01-14",
+   "gameId": "unpetrified-echoes-of-nature-203925",
+   "displayName": "New Patch Available Now!",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-01-14T09:54:05.000Z",
+   "notes": [
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed a bug where the Knotted Roots would softlock the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the Dik-Dik at the Pitfall puzzle was not accessible in The Grasslands.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the bush leaves explosion was triggered even if the player had no energy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the values for playtime and travel distances where not correctly rounded in the save game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where some credits were incorrect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where some Bellflowers would disappear when moving closer in the passageway after",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "the Dandelion Field.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where a bush was floating in the Canyon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where a raven was floating in the Shattered Capital Mountain Top.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "Added the Switch Pro controller image to the settings menu, if a Switch Pro Controller is plugged in.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved the lighting performance in the title screen and in various cutscenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 9,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "Added the Switch Pro controller image to the settings menu, if a Switch Pro Controller is plugged in.",
+     "Improved the lighting performance in the title screen and in various cutscenes."
+    ]
+   },
+   "headline": "2 new things and 9 fixes",
+   "keyChanges": [
+    "Improved the lighting performance in the title screen and in various cutscenes",
+    "Fixed a bug where the Knotted Roots would softlock the game",
+    "Fixed a bug where the Dik-Dik at the Pitfall puzzle was not accessible in The Grasslands"
+   ],
+   "sourceIds": [
+    "steam-1989720"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1989720/view/1821922921810109"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-01-14T09:54:05.000Z",
+      "verification": "official",
+      "sourceId": "steam-1989720",
+      "checkedAt": "2026-12-31T00:24:15.685Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:15.685Z"
+  },
+  {
+   "id": "unpetrified-echoes-of-nature-203925@1.0.0.3",
+   "gameId": "unpetrified-echoes-of-nature-203925",
+   "displayName": "Patch 1.0.0.3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-04T12:12:00.000Z",
+   "notes": [
+    {
+     "title": "v1.0.0.3",
+     "items": [
+      {
+       "text": "With the help of wonderful feedback by players we were able to further improve the game and fix most of the bugs that were reported. The game players even better than before. Enjoy!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed a bug where the Dik-Dik level in The Grasslands would not be loaded when backtracking a certain way.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the Tree Bridge tutorial cutscene would not trigger.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the \"Leave\" prompt for the Knotted Roots would not stop spinning when holding it while changing cameras.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the visual effects of some puzzle elements had the wrong texture.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the Waterway Puzzle completion cutscene would behave incorrectly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the mipmap streaming settings for \"Medium\" and \"Low\" quality were not correct.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the \"Petrified\" achievement would trigger in the main menu and not in gameplay as intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the first audio reaction of the Fox was negative instead of positive when a Pressure Plate was in range.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where not all abilities were correctly deactivated when respawning at a checkpoint after falling out of the map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where some rocks in the Crystal Cave had the incorrect size.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the grass was not culled on \"High\" quality settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the fountain in the Horse Valley water puzzle was saved incorrectly when closing the game without progressing through the next checkpoint, causing a soft lock.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the buttons were not resized when changing the language in the main menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the Geckos in the Quarry mining area could get stuck on the wall.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "Localized the game logo.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Optimized memory usage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated the game icon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 14,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "Localized the game logo.",
+     "Optimized memory usage.",
+     "Updated the game icon."
+    ]
+   },
+   "headline": "3 new things, 14 fixes and 1 other change",
+   "keyChanges": [
+    "Fixed a bug where the Tree Bridge tutorial cutscene would not trigger",
+    "Fixed a bug where the visual effects of some puzzle elements had the wrong texture",
+    "Fixed a bug where the Waterway Puzzle completion cutscene would behave incorrectly"
+   ],
+   "sourceIds": [
+    "steam-1989720"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1989720/view/1818118366172782"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-04T12:12:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-1989720",
+      "checkedAt": "2026-12-31T00:24:15.684Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:15.685Z"
+  },
+  {
+   "id": "unpetrified-echoes-of-nature-203925@major-2025-10-31",
+   "gameId": "unpetrified-echoes-of-nature-203925",
+   "displayName": "Demo Update & Launch Countdown",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-31T12:09:41.000Z",
+   "notes": [
+    {
+     "title": "This patch includes",
+     "items": [
+      {
+       "text": "An increase for the Golem's movement speed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Small graphical improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved performance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixes for 100+ minor issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We can't wait to hear what you think of these changes!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In the meantime, we'll be counting down the days until November 11. Thanks for all your support and continuing on this journey with us!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 1,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 1 fix and 4 other changes",
+   "keyChanges": [
+    "Fixes for 100+ minor issues",
+    "An increase for the Golem's movement speed",
+    "In the meantime, we'll be counting down the days until November 11. Thanks for all your support and continuing on this journey with us!"
+   ],
+   "sourceIds": [
+    "steam-1989720"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1989720/view/1815034432902757"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-31T12:09:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-1989720",
+      "checkedAt": "2026-12-31T00:24:15.683Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:15.683Z"
+  },
+  {
+   "id": "unpetrified-echoes-of-nature-203925@major-2025-06-05",
+   "gameId": "unpetrified-echoes-of-nature-203925",
+   "displayName": "Demo Update!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-06-05T15:30:22.000Z",
+   "notes": [
+    {
+     "title": "Patch Notes",
+     "items": [
+      {
+       "text": "Fixed an issue where some plants and animals could display a pink texture",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reduced asset pop-ins in the Cave of Awakening",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed an issue where Monuments would not properly save the game progress",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Region Map could not be completed for the Cave of Awakening",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved player collision boundaries for all levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Minor UI improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Minor endscreen adjustments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added new puzzle introduction cutscene for the first puzzle in Cave of Awakening",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added visual feedback for when the player has no energy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved lighting in all levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where an incorrect amount of bunnies was displayed during cutscenes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where music didn't play when skipping the Rock Ball cutscene",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved game stability",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "It has been amazing to read all your feedback. The team is hard at work on finishing the final version of the game, so your input is incredibly valuable!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We can't wait to hear what you think of these changes!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 5,
+    "balance": 1,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "5 new things, 1 balance change, 5 fixes and 4 other changes",
+   "keyChanges": [
+    "Improved player collision boundaries for all levels",
+    "Added new puzzle introduction cutscene for the first puzzle in Cave of Awakening",
+    "Added visual feedback for when the player has no energy"
+   ],
+   "sourceIds": [
+    "steam-1989720"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1989720/view/1801617199395735"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-05T15:30:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-1989720",
+      "checkedAt": "2026-12-31T00:24:15.682Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:15.682Z"
+  }
+ ],
+ "issues": []
+}

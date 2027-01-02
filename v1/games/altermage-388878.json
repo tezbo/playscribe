@@ -1,0 +1,1979 @@
+{
+ "game": {
+  "id": "altermage-388878",
+  "igdbId": 388878,
+  "name": "AlterMage",
+  "cover": {
+   "imageId": "cobgxw",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobgxw.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar58ly",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar58ly.jpg"
+  },
+  "ps5Release": "2026-12-31",
+  "ps5ReleasePrecision": "year",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "altermage-388878@1.1.3",
+   "gameId": "altermage-388878",
+   "displayName": "Update 1.1.3",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2027-01-02T00:52:23.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Pushing a patch live today to fix a variety of issues that are related to framerate dependent behaviors. The biggest change reworks the functionality of teleport to ensure consistent teleport distance across framerates by making it a truly instantaneous movement instead of simply moving the player really, really fast over a short timeframe.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Huge thanks to the players who have been reporting these issues and helping to create a better experience for everyone. You are greatly appreciated!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "AlterMage v1.1.3 Patch Details",
+     "items": [
+      {
+       "text": "Fix for Rock n Roll not triggering additional spell stages against some enemies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various behaviors being affected by framerate: -- Total Teleport distance: -- Duration holding Dash is required to trigger Teleport: -- Controller look sensitivity: -- Status effects’ rate of increase and decrease: -- Catalyst Attunement Rune Menu grow and shrink rate: -- Sword Status Menu grow and shrink rate: -- Phylactery charge rate",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "2 fixes and 2 other changes",
+   "keyChanges": [
+    "Fix for Rock n Roll not triggering additional spell stages against some enemies",
+    "Huge thanks to the players who have been reporting these issues and helping to create a better experience for everyone. You are greatly…",
+    "Pushing a patch live today to fix a variety of issues that are related to framerate dependent behaviors"
+   ],
+   "sourceIds": [
+    "steam-4085920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4085920/view/1852363463786680"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2027-01-02T00:52:23.000Z",
+      "verification": "official",
+      "sourceId": "steam-4085920",
+      "checkedAt": "2027-01-02T06:24:36.660Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2027-01-02T06:24:36.661Z"
+  },
+  {
+   "id": "altermage-388878@1.1.2",
+   "gameId": "altermage-388878",
+   "displayName": "Hotfix 1.1.2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-19T21:09:28.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Apologies for the frequent updates, but I hate to leave players hanging while a critical bug exists that impacts their experience. This update resolves one such issue affecting the new Gauntlet challenge level, and includes some other minor fixes as well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you face any issues yourself, please let me know via the forums, email, or social media, and I'll be happy to get them fixed as soon as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "note": true
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fix to resolve some spells triggering infinite counterspell loops that crash the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for incorrect spell description on Wind Shear",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for wave 100 of the Gauntlet not giving memory cores as a reward",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "3 fixes and 1 other change",
+   "keyChanges": [
+    "Fix to resolve some spells triggering infinite counterspell loops that crash the game",
+    "Fix for incorrect spell description on Wind Shear",
+    "Fix for wave 100 of the Gauntlet not giving memory cores as a reward"
+   ],
+   "sourceIds": [
+    "steam-4085920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4085920/view/1852363463742613"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-19T21:09:28.000Z",
+      "verification": "official",
+      "sourceId": "steam-4085920",
+      "checkedAt": "2026-12-31T00:24:00.810Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:00.810Z"
+  },
+  {
+   "id": "altermage-388878@1.1",
+   "gameId": "altermage-388878",
+   "displayName": "Update 1.1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-17T18:16:22.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "I am excited to announce the release of AlterMage v1.1!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This update includes an all new Gauntlet challenge mode that allows high-level mages to put their combat skills to the test! Delve into the depths of the Citadel as you face increasingly harder waves of enemies to earn new equipment, greater potions, and unlimited memory cores! You can access the Gauntlet from a new set of doors in the Citadel once at least 1 of your Elements has reached level 20.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Additionally, new game plus has been improved to allow players to carry over a portion of their memory cores each playthrough. Obtain greater power more quickly with each playthrough to take on the challenging enemies found in higher new game plus cycles!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Check out the patch notes below to get the complete details on all changes included in this version, and thanks to all the players who have helped support and improve the game with their feedback!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Justin",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Gauntlet challenge level added to the game - accessed via new doors found in the Citadel (requires level 20 in at least 1 element to access)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Game Plus Updates",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Start New Game Plus with +25 Memory Cores per NG+ cycle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Carry over 10% of Memory Cores collected in previous playthrough",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Carry over 25% of current skill levels instead of 20%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed flat ⅓ damage taken increase to player in NewGame Plus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enemies now gain 25% life and damage per newgame plus cycle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Traps deal +25% damage per new game cycle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Buffed player’s base energy regeneration rate by 20%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Buffed regen bonus when not moving or moving slowly from 25% to 50%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Forbidden Fortress - Improved enemy pathfinding and fixed for some long falling deaths",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Crucible - Fix for Hunter clipping through floor during drop in animation of boss fight",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 1,
+    "balance": 2,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "3 new things, 2 balance changes, 1 fix and 11 other changes",
+   "keyChanges": [
+    "Forbidden Fortress - Improved enemy pathfinding and fixed for some long falling deaths",
+    "New Gauntlet challenge level added to the game - accessed via new doors found in the Citadel…",
+    "Buffed player’s base energy regeneration rate by 20%"
+   ],
+   "sourceIds": [
+    "steam-4085920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4085920/view/1852363463732612"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-17T18:16:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-4085920",
+      "checkedAt": "2026-12-31T00:24:00.809Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:00.809Z"
+  },
+  {
+   "id": "altermage-388878@1.0.10",
+   "gameId": "altermage-388878",
+   "displayName": "Update 1.0.10",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-11-30T07:02:54.000Z",
+   "notes": [
+    {
+     "title": "Bug Fixes & Improvements",
+     "items": [
+      {
+       "text": "Updated Lake Connector with additional platforms to make hidden catalyst component reachable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added invisible walls around a certain npc to prevent players from getting stuck in their rooms",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Lightning AlterStone begins higher up to prevent accessing without defeating boss",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added escape mechanisms to some areas on Cerulean Lake, Forest Crossroads, and Wind Temple to prevent player from getting stuck",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for memory core outside of level on Cerulean Lake (now found on front bridge by 2 turrets)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 5,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "5 fixes",
+   "keyChanges": [
+    "Updated Lake Connector with additional platforms to make hidden catalyst component reachable",
+    "Added invisible walls around a certain npc to prevent players from getting stuck in their rooms",
+    "Lightning AlterStone begins higher up to prevent accessing without defeating boss"
+   ],
+   "sourceIds": [
+    "steam-4085920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4085920/view/1850460852997843"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-30T07:02:54.000Z",
+      "verification": "official",
+      "sourceId": "steam-4085920",
+      "checkedAt": "2026-12-31T00:24:00.808Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:00.808Z"
+  },
+  {
+   "id": "altermage-388878@1.0.9",
+   "gameId": "altermage-388878",
+   "displayName": "Update 1.0.9",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-11-28T22:27:51.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Another small hotfix to address an issue with some levels not getting marked completed after collecting all the items. Apologies for the overly frequent updates, but please let me know if you face any issues, and I'll be happy to address them. Cheers!!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Justin",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Resolved a race condition preventing levels from being marked completed on load",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "1 fix and 2 other changes",
+   "keyChanges": [
+    "Resolved a race condition preventing levels from being marked completed on load",
+    "Another small hotfix to address an issue with some levels not getting marked completed after collecting all the items"
+   ],
+   "sourceIds": [
+    "steam-4085920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4085920/view/1850460852994311"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-28T22:27:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-4085920",
+      "checkedAt": "2026-12-31T00:24:00.808Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:00.808Z"
+  },
+  {
+   "id": "altermage-388878@1.0.8",
+   "gameId": "altermage-388878",
+   "displayName": "Update 1.0.8",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-11-28T01:12:56.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Just pushing out a mini update with a couple fixes and adjustments. Hope everyone had a nice Thanksgiving! Cheers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for levels with AlterStones sometimes not getting marked completed when all collectibles found (if this happened to you, simply return to the level and it will be marked completed if you already have everything there)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed 26th memory core from Spirit Temple",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Moved some memory cores on Ravine level to better highlight boss room entrance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "1 fix and 3 other changes",
+   "keyChanges": [
+    "Removed 26th memory core from Spirit Temple",
+    "Moved some memory cores on Ravine level to better highlight boss room entrance",
+    "Just pushing out a mini update with a couple fixes and adjustments. Hope everyone had a nice Thanksgiving! Cheers!"
+   ],
+   "sourceIds": [
+    "steam-4085920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4085920/view/1850460852991859"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-28T01:12:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-4085920",
+      "checkedAt": "2026-12-31T00:24:00.807Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:00.807Z"
+  },
+  {
+   "id": "altermage-388878@1.0.7",
+   "gameId": "altermage-388878",
+   "displayName": "Update 1.0.7",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-11-25T06:43:35.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey all, this update is focused on improving and fixing various issues with swimming affecting some players. If you face any issues yourself, feel free to let me know and I'll get them addressed as soon as I can. Thanks!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Updates",
+     "items": [
+      {
+       "text": "Reduced health drain rate when drowning, and adjusted damage to trigger periodically to avoid hurt sound spam",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fix for slow swimming speed affecting some players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for energy and health draining too fast for some players when underwater or drowning",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 1,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 balance change, 2 fixes and 1 other change",
+   "keyChanges": [
+    "Reduced health drain rate when drowning, and adjusted damage to trigger periodically to avoid hurt sound spam",
+    "Fix for slow swimming speed affecting some players",
+    "Fix for energy and health draining too fast for some players when underwater or drowning"
+   ],
+   "sourceIds": [
+    "steam-4085920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4085920/view/1850460852979995"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-25T06:43:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-4085920",
+      "checkedAt": "2026-12-31T00:24:00.807Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:00.807Z"
+  },
+  {
+   "id": "altermage-388878@1.0.5",
+   "gameId": "altermage-388878",
+   "displayName": "Update 1.0.5",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-11-23T03:51:41.000Z",
+   "notes": [
+    {
+     "title": "Updates",
+     "items": [
+      {
+       "text": "Added new endgame cut scenes and updated final terminal text",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated dialog for some endings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced Dark One attack speed and movement speed slightly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "20% of attribute & element levels are now kept when entering new game plus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a few more enemies to Initiation for new game plus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New music added for big levels in fire region",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated look of Great Eye boss",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fix for Phylactery artifact not descending if Wind Serpent is defeated, but player leaves and returns to Wind Temple without picking it up initially",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for players being able to jump extremely high if jumping before hitting a levitation booster",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for players being able to go extremely high with glide when entering a water booster",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the following spells causing infinite counterspell loops with the interactable counterspell devices: Fire Nova, Tsunami, Static Field, Sundering Field, Whirlwind",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for player being hurt when grappling various enemies with on collision damage effects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix For for incorrect Earth element description - now correctly states earth is strong against Lightning",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for final boss dialog able to be played again after defeating them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for incorrect rune on boss’s staff",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for final boss still attacking during defeat animation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 9,
+    "balance": 1,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "3 new things, 1 balance change, 9 fixes and 3 other changes",
+   "keyChanges": [
+    "Added new endgame cut scenes and updated final terminal text",
+    "Added a few more enemies to Initiation for new game plus",
+    "New music added for big levels in fire region"
+   ],
+   "sourceIds": [
+    "steam-4085920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4085920/view/1849827110440289"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-23T03:51:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-4085920",
+      "checkedAt": "2026-12-31T00:24:00.806Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:00.806Z"
+  },
+  {
+   "id": "altermage-388878@1.0.4",
+   "gameId": "altermage-388878",
+   "displayName": "Update 1.0.4",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-11-19T19:01:14.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "I'm continuing to address any major bugs or pain points for players as they come in. Cheers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased player’s base swim speed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Buffed swim speed boost from blue robes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased energy drain rate while underwater to compensate for speed boost",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added additional switch in Wind Temple maze to allow players to escape from center room if stuck",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reduced Wind Serpent’s movement speed to prevent it from getting too close to players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added collision wall in Water Temple to prevent players from getting stuck in an area with a certain NPC",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fix for bad kill box on final level killing players on the ride up to the final boss (whoops)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 1,
+    "balance": 4,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "2 new things, 4 balance changes, 1 fix and 1 other change",
+   "keyChanges": [
+    "Added additional switch in Wind Temple maze to allow players to escape from center room if stuck",
+    "Added collision wall in Water Temple to prevent players from getting stuck in an area with a certain NPC",
+    "Increased player’s base swim speed"
+   ],
+   "sourceIds": [
+    "steam-4085920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4085920/view/1849827110429572"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-19T19:01:14.000Z",
+      "verification": "official",
+      "sourceId": "steam-4085920",
+      "checkedAt": "2026-12-31T00:24:00.805Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:00.805Z"
+  },
+  {
+   "id": "altermage-388878@1.0.3",
+   "gameId": "altermage-388878",
+   "displayName": "Hotfix 1.0.3",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-19T13:39:14.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey all, just another mini hot-fix here to address some post launch issues. If you run into any issues yourself, please reach out and I'll be happy to address them too. Cheers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for lava on Forge level lowering without requiring both valves to be activated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reduced volume on a couple of lava animations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "1 fix and 2 other changes",
+   "keyChanges": [
+    "Fix for lava on Forge level lowering without requiring both valves to be activated",
+    "Reduced volume on a couple of lava animations"
+   ],
+   "sourceIds": [
+    "steam-4085920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4085920/view/1849827110428365"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-19T13:39:14.000Z",
+      "verification": "official",
+      "sourceId": "steam-4085920",
+      "checkedAt": "2026-12-31T00:24:00.804Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:00.804Z"
+  },
+  {
+   "id": "altermage-388878@1.0.2",
+   "gameId": "altermage-388878",
+   "displayName": "Hotfix 1.0.2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-19T04:27:26.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone, just pushing out a couple of quick bug fixes. If you run into any bugs or issues yourself, please let me know and I'll be happy to get them fixed. Cheers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issue with new game plus interactable not being accessible if after defeating the boss the player leaves the level and returns",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for switch in Marshlands level not working, preventing progression to boss",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "2 fixes and 1 other change",
+   "keyChanges": [
+    "Fix for switch in Marshlands level not working, preventing progression to boss",
+    "Fixed issue with new game plus interactable not being accessible if after defeating the boss the player leaves the level and returns"
+   ],
+   "sourceIds": [
+    "steam-4085920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4085920/view/1849827110427002"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-19T04:27:26.000Z",
+      "verification": "official",
+      "sourceId": "steam-4085920",
+      "checkedAt": "2026-12-31T00:24:00.804Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:00.804Z"
+  },
+  {
+   "id": "altermage-388878@0.18.5",
+   "gameId": "altermage-388878",
+   "displayName": "Update 0.18.5",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-28T22:41:15.000Z",
+   "notes": [
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "Improved contrast of player's aiming reticle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated Wind Catalyst Crown to provide 25% damage reduction while airborne, instead of prior 10% Wind damage boost",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated Initiation level to improve Blazing Disc tutorial",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Increased build up of Stunned status effect from Lightning Beam traps",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New sound effects during dialog sequences",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reduced waterfall sound effect range",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removed wishlist button from main menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fix for map incorrectly showing Energy Greater Potions as found before they actually were",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for Spirit Rift failing to appear when re-entering rooms via doorway transitions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for bosses not always seeing the player immediately when fight starts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 7,
+    "fixed": 3,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "Improved contrast of player's aiming reticle",
+     "Updated Wind Catalyst Crown to provide 25% damage reduction while airborne, instead of prior 10% Wind damage boost",
+     "Updated Initiation level to improve Blazing Disc tutorial"
+    ]
+   },
+   "headline": "7 new things and 3 fixes",
+   "keyChanges": [
+    "Improved contrast of player's aiming reticle",
+    "Updated Initiation level to improve Blazing Disc tutorial",
+    "Increased build up of Stunned status effect from Lightning Beam traps"
+   ],
+   "sourceIds": [
+    "steam-4085920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4085920/view/1847920302232803"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-28T22:41:15.000Z",
+      "verification": "official",
+      "sourceId": "steam-4085920",
+      "checkedAt": "2026-12-31T00:24:00.802Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:00.802Z"
+  },
+  {
+   "id": "altermage-388878@0.17.5",
+   "gameId": "altermage-388878",
+   "displayName": "Update 0.17.5",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-18T21:47:15.000Z",
+   "notes": [
+    {
+     "title": "Minor Improvements",
+     "items": [
+      {
+       "text": "Added Steel Catalyst Body as a findable upgrade in the demo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved Catalyst passive/charging particle effects for water",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fix for spell alteration UI incorrectly showing a stage assigned when inputting a single rune and then trying to clear the stage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for level music resuming too quickly after boss first person cutscenes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Attempted fix for tutorial hunter cutscene not always rotating player to face hunter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for Wind Boosters launching player when touching them from behind",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 4,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "Added Steel Catalyst Body as a findable upgrade in the demo",
+     "Improved Catalyst passive/charging particle effects for water"
+    ]
+   },
+   "headline": "2 new things and 4 fixes",
+   "keyChanges": [
+    "Added Steel Catalyst Body as a findable upgrade in the demo",
+    "Improved Catalyst passive/charging particle effects for water",
+    "Fix for level music resuming too quickly after boss first person cutscenes"
+   ],
+   "sourceIds": [
+    "steam-4085920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4085920/view/1846651706688111"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-18T21:47:15.000Z",
+      "verification": "official",
+      "sourceId": "steam-4085920",
+      "checkedAt": "2026-12-31T00:24:00.802Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:00.802Z"
+  },
+  {
+   "id": "altermage-388878@0.17.3",
+   "gameId": "altermage-388878",
+   "displayName": "Update 0.17.3",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-16T03:03:58.000Z",
+   "notes": [
+    {
+     "title": "Updates & Improvements",
+     "items": [
+      {
+       "text": "New fly over camera when entering first major area of a region for the first time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved visual effects on Rune symbols",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved visual effects on Terminal text",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Can now immediately warp when respawning at spirit beacon without needing to walk away first",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added screenshake and vibration for various spells when they trigger or impact near player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Lowered pitch for all defensive spells trigger sounds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Initiation Level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated to make section with all elements more interesting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Shrunk size of Rusted Knight boss",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Forest Perimeter - Reworked level flow to shorten it and make future paths more prominent",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Tweaks to some cutscene's and terminal's text",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fix for Lightning Arrow impact sound not respecting SFX Volume setting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for multi-interact switches being able to be triggered again before animation finishes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevent Hunter from enraging multiple times due to regen bring them above 50% life again",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 11,
+    "fixed": 3,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "New fly over camera when entering first major area of a region for the first time",
+     "Improved visual effects on Rune symbols",
+     "Improved visual effects on Terminal text"
+    ]
+   },
+   "headline": "11 new things and 3 fixes",
+   "keyChanges": [
+    "New fly over camera when entering first major area of a region for the first time",
+    "Improved visual effects on Rune symbols",
+    "Improved visual effects on Terminal text"
+   ],
+   "sourceIds": [
+    "steam-4085920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4085920/view/1846651706679939"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-16T03:03:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-4085920",
+      "checkedAt": "2026-12-31T00:24:00.801Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:00.801Z"
+  },
+  {
+   "id": "altermage-388878@0.17.1",
+   "gameId": "altermage-388878",
+   "displayName": "Update 0.17.1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-10T02:51:54.000Z",
+   "notes": [
+    {
+     "title": "General",
+     "items": [
+      {
+       "text": "Difficulty options have been removed and Hard is the new default. Characters created on lower difficulties will be transitioned to Hard automatically.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Intro text during cut scene in the Ocean",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fire and Poison status effects now accumulate more quickly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "World",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Completely new tutorial and redesign of the Initiation level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Forest Perimeter Level - New and improved Wind Booster puzzles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Forest Crossroads - Swapped locations of demo complete Terminal and Warpstone",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Water Boosters are stronger and no longer oscillate up and down",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Quality of Life Changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Game now automatically switches Input Mode between Gamepad or Mouse & Keyboard while at the main menu and while in-game. Will include in-game pause menus in the future.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Swapped default E & R uses for M&K so that E is now the default Interact button, and R attunes the Catalyst in order to align with more common M&K controls. Players can still remap any button as they see fit.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Wet status effect no longer slows the player as much",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased range of Daggers and Shortswords",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased collision detection width of all melee weapons (easier to hit with glancing blows)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Leveling Agility no longer increases lateral wall jump distance, only the vertical distance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced base lateral walljump strength and increased vertical jump strength",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "New Messages screen available on the Reliquary at the Citadel to guide new players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Player can now attune their Catalyst even when only a single rune is unlocked",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Performance improvements for water and Spirit Rift particles on Low+Medium graphic quality",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Graphics",
+     "items": [
+      {
+       "text": "Updated and added new textures throughout the demo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Citadel has been given a makeover",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved the look of Spider enemies and added new arm raising animation when attacking",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved melee weapon swing trails to not glow while in the dark",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Enemies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced Rolluli enemy max life from 200 to 150",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased forward chop range on Knight's sword swings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Spells",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Buffed duration of Wind Sprites summoned via the Orbital Stabilizer Catalyst component",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Improved accuracy when altered spells cast another spell that targets a nearby enemy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Lowered Firestorm's projectile spawn locations to reduce chance of impacting ceilings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Sound",
+     "items": [
+      {
+       "text": "Reduced volume of explosion sounds when parts of defeated enemies disappear",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced volume of boss defeat animation explosions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced volume of sound effect that plays when opening a capsule chest",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spirit Rifts and Warpstones now play a sound when warping",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "World is now unveiled as it is explored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fully completing a level by collecting all items and defeating any bosses now turns the level gold on the map and shows 'Completed' text",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fix for AI pathfinding sometimes getting stuck on opened doors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for music getting stuck at 0 volume if set to 0 with M&K",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fix for switch on Forest Crossroad rotating too far when activated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for slow time effect on death stopping too early",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix or enemies that fire projectiles firing one last shot if defeated after priming attack",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for footstep effects playing rapidly when walking into certain low hanging ceilings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for Wind Sprites not firing at target dummies at the Citadel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for gamepad joysticks being able to trigger skip cut scenes attempts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Knight NPCs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for sword swing animations not transitioning properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix to stop sword swings if they are defeated mid swing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix to prevent attacking or dodging when stunned by Lightning",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 11,
+    "balance": 7,
+    "other": 22,
+    "ps5": 0
+   },
+   "headline": "6 new things, 7 balance changes, 11 fixes and 22 other changes",
+   "keyChanges": [
+    "New Intro text during cut scene in the Ocean",
+    "Forest Perimeter Level - New and improved Wind Booster puzzles",
+    "New Messages screen available on the Reliquary at the Citadel to guide new players"
+   ],
+   "sourceIds": [
+    "steam-4085920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4085920/view/1846018067935239"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-10T02:51:54.000Z",
+      "verification": "official",
+      "sourceId": "steam-4085920",
+      "checkedAt": "2026-12-31T00:24:00.800Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:00.800Z"
+  },
+  {
+   "id": "altermage-388878@0.15.3",
+   "gameId": "altermage-388878",
+   "displayName": "Update 0.15.3",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-10T22:58:15.000Z",
+   "notes": [
+    {
+     "title": "General Updates",
+     "items": [
+      {
+       "text": "Improvements to player movement while sprinting to provide better control",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced excess glossiness on various metal surfaces throughout the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Shield visual effect now fades smoothly when intersecting other objects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bigger splash when landing in water at high speeds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Minor buff to the strength of Water Boosters that raise player up",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Improvements made to Blazing Disc to prevent it from hitting Elemental Crystals multiple times",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for lightning artifacts impacting various objects across levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Settings Menu - Fix for dynamic resolution changes not being persisted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Settings Menu - Fix for Back & Controls buttons being usable while confirming resolution change",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Settings Menu - Fix for Default button setting Window Mode to 'Fullscreen' instead of 'Windowed Fullscreen'",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 1,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "1 balance change, 4 fixes and 4 other changes",
+   "keyChanges": [
+    "Reduced excess glossiness on various metal surfaces throughout the game",
+    "Improvements made to Blazing Disc to prevent it from hitting Elemental Crystals multiple times",
+    "Fix for lightning artifacts impacting various objects across levels"
+   ],
+   "sourceIds": [
+    "steam-4085920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4085920/view/1843481262693594"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-10T22:58:15.000Z",
+      "verification": "official",
+      "sourceId": "steam-4085920",
+      "checkedAt": "2026-12-31T00:24:00.798Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:00.798Z"
+  },
+  {
+   "id": "altermage-388878@0.14.4",
+   "gameId": "altermage-388878",
+   "displayName": "Update 0.14.4",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-02T10:37:57.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "0.14.4 Patch Notes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "note": true
+      },
+      {
+       "text": "Fix for burning status effect not attaching properly to spawning entity for duration",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Wet status effect particles now spawn gradually over time attached to spawning entity",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 fix and 1 other change",
+   "keyChanges": [
+    "Fix for burning status effect not attaching properly to spawning entity for duration",
+    "Wet status effect particles now spawn gradually over time attached to spawning entity"
+   ],
+   "sourceIds": [
+    "steam-4085920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4085920/view/1842846814439952"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-02T10:37:57.000Z",
+      "verification": "official",
+      "sourceId": "steam-4085920",
+      "checkedAt": "2026-12-31T00:24:00.797Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:00.797Z"
+  }
+ ],
+ "issues": []
+}

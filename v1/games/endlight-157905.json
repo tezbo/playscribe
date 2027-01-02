@@ -1,0 +1,272 @@
+{
+ "game": {
+  "id": "endlight-157905",
+  "igdbId": 157905,
+  "name": "Endlight",
+  "cover": {
+   "imageId": "co3p69",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3p69.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar21hw",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar21hw.jpg"
+  },
+  "ps5Release": "2026-12-31",
+  "ps5ReleasePrecision": "year",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "endlight-157905@post-2026-06-26",
+   "gameId": "endlight-157905",
+   "displayName": "Updates for ALL my FRIENDS!",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-06-26T21:00:14.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Well would you look at that?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We done gone and updated Endlight... again!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I was playing through Endlight on HARD which is a very very different ballgame. You have less shields, there are less hoops, you need more hoops, and you move faster. I die all the time ... it's brilliant! I'm currently twittering about this on BlueSky.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thanks to the Unstuck Guarantee I made it to Season 7 Episode 3 \"Slalom Sweet\" ... when I encountered... a bug! A bug that's not possible. A bug that can't exist. A bug that I couldn't have missed considering I playtested each level (all 600+ of them) multiple times over the years. I tried to reproduce the bug and ... after many attempts ... did it once more. Shattered I spent the rest of the month inside an empty cardboard box, unable to urinate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "What stopped me from killing myself? I knew that's what the bug wanted. Leaving my dignity behind I opened Unity and after many ... many ... attempts was finally able to duplicate the bug within the editor. No error messages of course, younger me fixed all of those.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This level was tested 2 years ago, and GPUs have grown much faster since then. Combine that with the faster movement of playing on Hard, AND the extra performance newer versions of Unity provide, AND the large gaps between walls that \"Slalom Sweet\" features (filled with sweet obstacles inbetween), AND some unlucky RNG ... then you have the perfect storm of conditions that sometimes allows the player to briefly touch the end of the tunnel, a situation that should never happen and the cause of the bug. Obvious, really.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "My initial fix was convoluted and touched a lot of code, meaning I would have to retest 600+ levels (at least 60 hours). After thinking about things for a few days, and going through the code I discovered I had ALREADY created a fix that handles cases somewhat similar to this. I rolled back my changes and made a very isolated 2 line tweak to that fix (a fix of a fix). That tweak would only impact a handful of levels, and those were easily testable. After doing that I played through the first 4 Seasons again (7+ hours), and tested some random levels because I'm not an idiot. And man-o-man let me tell you, this game is balls out strange.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "While I was it I ...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "tweaked some of the Sweet & Sour levels - they were great, but now they're great",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "tweaked the faster movement of playing on Hard - it was sometimes unfair especially on the surreal Tunnel Hunt tributes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fixed a few spelling errors - not that you'll have time to read anything",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "it's taking all of my might to stop myself from making Season 21 (it's half complete)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "every single one of these updates makes it to the optimized Steam Deck Linux build, which Valve has yet to verify",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "in Toronto they're turning our waterfront into a giant airport",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And don't worry, all of this will make it to the console version. Assuming the console version makes it to consoles of course!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have to pray just to make it today - MC Hammer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 14,
+    "ps5": 0
+   },
+   "headline": "1 fix and 14 other changes",
+   "keyChanges": [
+    "fixed a few spelling errors - not that you'll have time to read anything",
+    "While I was it I",
+    "tweaked some of the Sweet & Sour levels - they were great, but now they're great"
+   ],
+   "sourceIds": [
+    "steam-1299860"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1299860/view/1836506165555197",
+    "ps5Page": "https://www.eastasiasoft.com/games/ENDLIGHT"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-26T21:00:14.000Z",
+      "verification": "official",
+      "sourceId": "steam-1299860",
+      "checkedAt": "2026-12-31T00:24:06.244Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:06.244Z"
+  },
+  {
+   "id": "endlight-157905@patch-2025-10-07",
+   "gameId": "endlight-157905",
+   "displayName": "When Unity tells you to patch, you patch",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-07T01:38:44.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "For the love of god, update Endlight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A few days ago, Major Nelson announced \"Take Immediate Action to Protect Your Games and Apps\" and so we did... and SO WE DID. He states that \"There is no evidence of any exploitation of the vulnerability nor has there been any impact on users or customers.\" but we all know that he's lying (unlike Trump). Because we love you, we fixed it. Just kidding, we only love ourselves - the greatest love ... of ALLLLLLLL is easy to achieeeevveee lurrrrning to love, yourself is the greatest love of THE GREATEST LOVE, OF ALLLLLLLLLL 💖💖💖",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hackers will need to find a different way into your machine, because Endlight continues to keep that door closed. Did we patch the Steam Deck Linux version as well? Do you even NEED to ask? You do? That was a rhetorical question, you know what rhetorical means, right? You don't? THAT WAS ALSO RHETORICAL 😠😠😠",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "As a bonus, we upgraded from Unity 2023.2.15f1 to Unity 6000.0.58f2 and tested the bejesus out of it. Appears to be neither faster nor slower, making me wonder what Unity has been doing these last 2 years. ZING! Truth Time: It was less a \"bonus\" and more \"we didn't have much choice\" because we already upgraded for the upcoming console edition. The Zaratustra factor prevented us from simply patching the binary (the coward's way out). 🚬🚬🚬",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "During testing I also found a bug in the Super Secret Menu. Luckily, no-one has discovered the Super Secret Menu. One day, I may tell you the secret that uncovers the Super Secret Menu, but then I would have to change the name of the Super Secret Menu which is really the best part about the Super Secret Menu. 🤫🤫🤫",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "FACT: This all started with a Slap Chop",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "STATEMENT: Buy Endlight, it's no longer on sale!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "6 changes",
+   "keyChanges": [
+    "For the love of god, update Endlight",
+    "FACT: This all started with a Slap Chop",
+    "STATEMENT: Buy Endlight, it's no longer on sale!"
+   ],
+   "sourceIds": [
+    "steam-1299860"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1299860/view/1811772772623699",
+    "ps5Page": "https://www.eastasiasoft.com/games/ENDLIGHT"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-07T01:38:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-1299860",
+      "checkedAt": "2026-12-31T00:24:06.242Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:06.242Z"
+  }
+ ],
+ "issues": []
+}

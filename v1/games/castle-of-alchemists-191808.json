@@ -1,0 +1,1913 @@
+{
+ "game": {
+  "id": "castle-of-alchemists-191808",
+  "igdbId": 191808,
+  "name": "Castle of Alchemists",
+  "cover": {
+   "imageId": "co9nij",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9nij.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar1gpp",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar1gpp.jpg"
+  },
+  "ps5Release": "2026-12-31",
+  "ps5ReleasePrecision": "year",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "castle-of-alchemists-191808@major-2026-05-19",
+   "gameId": "castle-of-alchemists-191808",
+   "displayName": "Localization Improvements Update & See You at BitSummit",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-19T11:55:59.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We’re getting very close to the console release of Castle of Alchemists, and as we approach this exciting milestone, we’re happy to be together with you at BitSummit!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Based on your feedback, we’ve refreshed all language localizations, and an updated build with improved language support will be available for you today.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ll continue listening to your feedback for Castle of Alchemists, and stay tuned for our upcoming new titles as well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "3 changes",
+   "keyChanges": [
+    "Based on your feedback, we’ve refreshed all language localizations, and an updated build with improved language support will be available…"
+   ],
+   "sourceIds": [
+    "steam-1724770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1724770/view/1832700592800754"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-19T11:55:59.000Z",
+      "verification": "official",
+      "sourceId": "steam-1724770",
+      "checkedAt": "2026-12-31T00:24:02.962Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:02.962Z"
+  },
+  {
+   "id": "castle-of-alchemists-191808@1.05",
+   "gameId": "castle-of-alchemists-191808",
+   "displayName": "Patch 1.05",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-08-07T14:51:47.000Z",
+   "notes": [
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "We have finally managed to track down and fix the infamous \"Freeze Bug\" on Old Mines and Crossroads.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A certain enemy type (Stone Knight) was the culprit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If the situation continues please feel free to report to us.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Old Mines",
+     "items": [
+      {
+       "text": "Starting Resource is increased to 600 and reward for waves increased to 400 at minimum.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Crossroads",
+     "items": [
+      {
+       "text": "Starting Resource is increased to 1200 and reward for waves increased to 800 at minimum.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Points for the level are increased from 35 to 40.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Arboreal Shaman",
+     "items": [
+      {
+       "text": "Hp is increased from 550 to 650.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rock Summon damage is increased from 175 to 225.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Poison Flower summon's active duration is decreased from 6 seconds to 2.5 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Poison Flower summon's radius is decreased from 2.5 to 2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Stone Knight",
+     "items": [
+      {
+       "text": "Hp is reduced from 2500 to 2250.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stone Knight takes 250% damage from melee attacks (previously it was 200%).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Royal Guard",
+     "items": [
+      {
+       "text": "Hp is reduced from 400 to 350.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Resistance to melee attacks reduced from 25% to 0%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Resistance to explosion attacks increased from 50% to 75%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Brass Golem",
+     "items": [
+      {
+       "text": "Hp is reduced from 1000 to 500.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Armor is increased from 1250 to 2000.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Wolf Rider",
+     "items": [
+      {
+       "text": "Move speed is decreased from 7 to 6.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Wolf Banner Rider",
+     "items": [
+      {
+       "text": "Move speed is decreased from 7 to 6.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Lantern Magus",
+     "items": [
+      {
+       "text": "Lantern summon's life time in Normal Difficulty is reduced from 45 seconds to 12 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lantern summon's life time in Challenging Difficulty is reduced from 45 seconds to 24 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Ballista Tower",
+     "items": [
+      {
+       "text": "Damage is increased from 175 to 200.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Damage hit radius is decreased from 2 to 1.5.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Carpet Tower",
+     "items": [
+      {
+       "text": "Damage per carpet bomb is changed from 325-375 to 275-400.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Barrel Trap - Explosive",
+     "items": [
+      {
+       "text": "Damage is increased from 150-250 to 225-300.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Barrel Trap - Chill",
+     "items": [
+      {
+       "text": "Explosion radius is increased from 3 to 4.25.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 23,
+    "ps5": 0
+   },
+   "headline": "3 fixes and 23 other changes",
+   "keyChanges": [
+    "A certain enemy type (Stone Knight) was the culprit",
+    "If the situation continues please feel free to report to us",
+    "Starting Resource is increased to 600 and reward for waves increased to 400 at minimum"
+   ],
+   "sourceIds": [
+    "steam-1724770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1724770/view/1807332909573307"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-07T14:51:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-1724770",
+      "checkedAt": "2026-12-31T00:24:02.961Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:02.961Z"
+  },
+  {
+   "id": "castle-of-alchemists-191808@1.0",
+   "gameId": "castle-of-alchemists-191808",
+   "displayName": "UPDATE 1.0",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-04-10T15:38:20.000Z",
+   "notes": [
+    {
+     "title": "TECHNICAL",
+     "items": [
+      {
+       "text": "Since we have revamped a lot of systems at the background and the progression, you will require a brand new save.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Cloud Saves",
+     "items": [
+      {
+       "text": "Game now supports cloud saves, tested on Steam Deck too.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "NEW ENEMY FACTION : DRUIDS!",
+     "items": [
+      {
+       "text": "We finalize our enemy line up with earth themed faction, druids, with 13 new monsters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "NEW BOSSES : BALOR & YMIR!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New faction comes with its new boss, Balor the Evil Eye with its heavy ranged attacks and summons across the arena.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "And Arctic Faction finally gets its boss, Ymir, Lord of Jotun, raining down ice and bringing pain with its fists!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "We are adding 4 completely new levels",
+     "items": [
+      {
+       "text": "Crystal Mines, populated by Druids.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "South Warehouse, populated by Druids and Arctics.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Old Mines, populated by Druids.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Crossroads, populated by all the factions coming at once, final doorstep before Ymir!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We have also added 2 new endless maps for West Warehouse and Crossroads.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Finally, 2 more boss arenas, for Balor and Ymir.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "All the unlock progression has been revamped through new levels with new challenges. Mine tilesets are now populated by Druid factions alone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "ENEMY POWERUP: DEBUFFS",
+     "items": [
+      {
+       "text": "Enemies now can apply certain debuffs to Bellator as follows:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Impairment : Heavily reduces vision of Bellator.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Weakness : Reduces weapon damage of Bellator by 50%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Blaze : Burns and deals 20 damage per second to Bellator, bypassing absorption.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Frostbite : Reduces movement speed and increases stamina consumption by 50%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Curse : Increases the damage Bellator takes by 50%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some of the existing enemies are modified to apply these debuffs as well as new ones.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "XP & SKILL REVAMPS",
+     "items": [
+      {
+       "text": "XP progression system has been revamped to make it more clear. It starts with 1000 xp requirement at level 3, and increases on certain intervals by 500 points at 11th and 21th levels making them 1500 XP and 2000 XP per level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All regular challenges now give extra 75 XP.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All difficult challenges now give extra 150 XP.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Revamped Skills",
+     "items": [
+      {
+       "text": "Majority of the skill are revamped with their Level 5 Mutation and Advanced Trainings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Eyes Mutation : Reduces the effects and duration of Impairment on Bellator by 50 percent.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bones : Grants 4 damage absorption per level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bones Mutation : Reduces the effects and duration of Frostbite on Bellator by 50 percent.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lung Capacity : Increases Stamina by 10 percent per level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lung Capacity Mutation : Reduces the effects and duration of Weakness on Bellator by 50 percent.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reflexes : Increases Dodge chance by 8 percent per level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reflexes Mutation : Reduces the duration of Blaze on Bellator by 50 percent.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Muscle Density Mutation : Reducing your weight increases your Melee Damage, up 50 percent at half weight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Vial Training : Reduces cooldown 7 percent per level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Clockwork Training : Increases duration 10 percent per level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Turret Training : Increases radius by 10 percent per level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Booby Trap Training : Increases damage by 10 percent per level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Booby Trap Advanced Training : You longer play an animation while deploying booby traps.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Alchemical Training : Increases elemental damage of weapons by 10 percent per level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Alchemical Advanced Training : Dealing elemental damage with weapon grants 1 charge. At 10 charge, an elemental explosion occurs on the enemy same as the weapon element.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mechanical Training : Increases physical damage of weapons by 10 percent per level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mechanical Advanced Training : Reduces your active cooldowns by 0.5 second per critical strike.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Melee Weapon Training : Reduces stamina cost of the melee weapons by 10 percent per rank.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Melee Weapon Advanced Training : Killing enemies in melee increases melee damage by 5 percent, stacks up to 5 times seperately.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ranged Weapon Training : Increases crit chance of the ranged weapons by flat 2 percent per rank.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Aside from these we made numerous small changes for both QoL, backend systems and more.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 11,
+    "fixed": 0,
+    "balance": 0,
+    "other": 33,
+    "ps5": 0,
+    "topNew": [
+     "We finalize our enemy line up with earth themed faction, druids, with 13 new monsters.",
+     "NEW BOSSES : BALOR & YMIR!",
+     "New faction comes with its new boss, Balor the Evil Eye with its heavy ranged attacks and summons across the arena."
+    ]
+   },
+   "headline": "11 new things and 33 other changes",
+   "keyChanges": [
+    "NEW BOSSES : BALOR & YMIR!",
+    "Crystal Mines, populated by Druids",
+    "South Warehouse, populated by Druids and Arctics"
+   ],
+   "sourceIds": [
+    "steam-1724770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1724770/view/1796631172249165"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-04-10T15:38:20.000Z",
+      "verification": "official",
+      "sourceId": "steam-1724770",
+      "checkedAt": "2026-12-31T00:24:02.960Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:02.960Z"
+  },
+  {
+   "id": "castle-of-alchemists-191808@major-2024-11-12",
+   "gameId": "castle-of-alchemists-191808",
+   "displayName": "vEA_09b Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-11-12T13:24:17.000Z",
+   "notes": [
+    {
+     "title": "Quality of Life Updates",
+     "items": [
+      {
+       "text": "Trap Selection section of the Workshop now displays what the trap does with a video when you hover over type selection for the trap.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now skip tutorials indivually at main base. You still need to play the movement tutorials and introduction level at the beginning. We are working on a way that you can skip whole tutorials when you start a new save file.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Win Screen at the end of the level now shows how many Dual Mix, Triad and Elemental Flux combos you got. Hovering over the combo symbols now shows a small description for what you need to do to achieve these combo types.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hovering over Victory Skulls at the Win Screen now displays a small information screen right below, showing what needs to be done for Flawless Victory and your score compared to that.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Bug where you cannot sell traps after building a tower; unless you right click, has been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Bug where Bird Clockwork - Electric does not apply conditions have been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Bug where Acid Tower's range is not shown correctly through ground layers have been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some localization has been fixed for items.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "This will be all for this patch. Patch will be live for main game, demo and prologue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 5,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "5 fixes and 4 other changes",
+   "keyChanges": [
+    "Bug where you cannot sell traps after building a tower; unless you right click, has been fixed",
+    "Bug where Bird Clockwork - Electric does not apply conditions have been fixed",
+    "Bug where Acid Tower's range is not shown correctly through ground layers have been fixed"
+   ],
+   "sourceIds": [
+    "steam-1724770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1724770/view/6148070194801756981"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-12T13:24:17.000Z",
+      "verification": "official",
+      "sourceId": "steam-1724770",
+      "checkedAt": "2026-12-31T00:24:02.959Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:02.959Z"
+  },
+  {
+   "id": "castle-of-alchemists-191808@hotfix-2024-11-04",
+   "gameId": "castle-of-alchemists-191808",
+   "displayName": "vEA_09a - Hotfix",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-11-04T15:09:46.000Z",
+   "notes": [
+    {
+     "title": "Here are the notes for small hotfix for the new patch",
+     "items": [
+      {
+       "text": "Ironworks Storage wave balance has been adjusted. It no longer has Lantern Magus (lantern summoning mages), instead Veiled Magus (fire ball throwing mage).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Iron grates on the ground that are present in the levels (Warehouse Floors, West Warehouse, Blacksmith Wings and Magma Reserves) now conduct electiricity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A bug where the new levels do not count towards finished levels for 2nd scroll has been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Main menu visuals have been updated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "4 new things",
+   "keyChanges": [
+    "A bug where the new levels do not count towards finished levels for 2nd scroll has been fixed",
+    "Ironworks Storage wave balance has been adjusted. It no longer has Lantern Magus (lantern summoning mages), instead Veiled Magus…",
+    "Iron grates on the ground that are present in the levels (Warehouse Floors, West Warehouse, Blacksmith Wings and Magma Reserves) now…"
+   ],
+   "sourceIds": [
+    "steam-1724770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1724770/view/6146943657174031989"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-04T15:09:46.000Z",
+      "verification": "official",
+      "sourceId": "steam-1724770",
+      "checkedAt": "2026-12-31T00:24:02.958Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:02.958Z"
+  },
+  {
+   "id": "castle-of-alchemists-191808@major-2024-11-03",
+   "gameId": "castle-of-alchemists-191808",
+   "displayName": "vEA_09 - SULTAN UPDATE",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-11-03T13:01:01.000Z",
+   "notes": [
+    {
+     "title": "NEW BOSS : GRINNING SULTAN",
+     "items": [
+      {
+       "text": "Our second boss has been added to the game, Grinning Sultan, leading the flame faction. You can reach him after Magma Reserves and defeating him is required to unlock 3rd scroll if you haven't already.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Ice Faction Enemies",
+     "items": [
+      {
+       "text": "Added a new enemy, Arctic Jotun Warlord. Armored version of the Jotun with a devastating area of effect ice attack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "NEW LEVELS",
+     "items": [
+      {
+       "text": "Added a new level to the 2nd scroll, Iron Mines, as a branch for Blacksmith Wings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new level to the 2nd scroll, Magma Chambers, as the arena of the new boss.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Trap Bases",
+     "items": [
+      {
+       "text": "Brand new trap type, Impaler Trap, has been added to the game. Hits a single enemy for massive damage, if it kills a non-heavy unit, its corpse is impaled on the trap. After a brief moment, it fills the corpse with chemicals and primes itself. Default version explodes the corpse dealing massive damage around with pieces of it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Brand new trap type, Peg Top Trap, has been added to the game. It is a ceiling trap, releasing a giant peg top, which can bounce off the walls. Default version releases a knocking peg top, which pushes enemies back with each hit and can bounce more than other versions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Variant Traps",
+     "items": [
+      {
+       "text": "Impaler - Poison, variant for Impaler trap. Fills the corpse with toxic fumes, when primed explodes the corpse, releasing poisonous gasses.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Impaler - Marking, variant for Impaler trap. Fills the corpse with fluids which increases the blood viscosity, when primed explodes the corpse, applying Marked condition in a large area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Peg Top Trap - Blades, variant for Peg Top trap. Giant peg top applies bleed as it passes through enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Peg Top Trap - Dynamo, variant for Peg Top trap. Giant peg top that gains electri charge as it gains momentum, and shocks nearby enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cannon Shooter, variant for Shooter Trap. A giant cannon with a trigger area further from the trap. Bombards the area when triggered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Iron Fist, variant for Mechanical Ceiling Trap. A giant iron fist, pounds the ground with extreme force, dealing massive damage directly below and applies Slow condition to enemies in large area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cyro Bellows, variant for Furnace Trap. Instead of burning enemies, it applies heavy chill to them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "NEW CANNONS & CONSUMABLES",
+     "items": [
+      {
+       "text": "Added a new shoulder cannon, Gatherer Shot. Gathers enemies in front of you and stuns them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new shoulder cannon, Toxic Blast. A heavy blast that deals acid damage, leaves acid puddles and poison clouds behind.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new consumable, Focus Pellets. Consuming one allows you to crit every ranged hit for 8 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new consumable, Iron Skin Syringe. Using one grants damage reduction, fast healing and immunity to poise break for 20 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "All of the versions have been reworked",
+     "items": [
+      {
+       "text": "Alchemical Greatsword Poison, has been reworked to apply Poison all the time for 2 seconds. When charge is activated, it applies Poison for 8 seconds and leaves behind small poison clouds with each swing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Alchemical Greatsword Corrade, has been reworked to apply Corrade all the time for 2 seconds. When charge is activated, it applies Corrade for 8 seconds and leaves behind small acid puddles with each swing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Alchemical Greatsword Frost, has been reworked to apply Chill all the time for 2 seconds. When charge is activated, it applies Chill for 8 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Alchemical Greatsword Marking, has been reworked into Slayer Sword. It has now very strong physical stats with an increased weight. When charge is activated, it drains health by 35 per second but increases the damage it deals by 50%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Spider Clockwork",
+     "items": [
+      {
+       "text": "Spider Clockwork Acid has been rework to work like shooter turret. It targets the furthest enemy within range. While it travels towards to target, it deals acid damage around. When it reaches target and explodes, applies Corrade to enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spider Clockwork Oil has been rework to work like shooter turret. It targets the furthest enemy within range. While it travels towards to target, it applies Oiled to enemies. When it reaches target and explodes, leaves behind an oil puddle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Shooter Turret",
+     "items": [
+      {
+       "text": "Shooter Turret Piercing has been reworked into Shooting Turret Saws. Now it sends out saws that travels on the ground till it hits a wall. See the saw rework below.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Core Hammer",
+     "items": [
+      {
+       "text": "Furnace Hammer's final hit while its charge is active now sends out flames that deals damage and can ignite flammables.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Shoulder Cannons",
+     "items": [
+      {
+       "text": "Heavy Blast cooldown has been reduced from 90 seconds to 60 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Freezing Blast cooldown has been reduced from 60 seconds to 45 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "SKILL REWORKS",
+     "items": [
+      {
+       "text": "This is the first touch on the skill we have made for a long time, expect more to come.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tough Skin's level 5 mutation has been reworked. Previously it granted damage reduction on certain conditions. Now it directly increases the number of consumables you can use by 2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "CONDITON REWORKS",
+     "items": [
+      {
+       "text": "Poison condition now doubles the effects of bleed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bleed condition now deals damage according to movespeed of the enemy, while they move. You can apply multiple stacks of Bleed, up to 5. Applying Bleed refreshes the duration for all stacks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Saws that travel on the ground now apply Bleed condition. This works for Saw Shooter Trap, Shooter Turret Saws & Mechanical Trap Saws. It does not work for Saw Trap and its variants.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Marked condition now effects turrets too.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Wet condition now amplifies the applied Chill by 100 percent rather than immediately freezing chilled enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Caltrops no longer applies Bleed, only Slow.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "QoL OPTIONS",
+     "items": [
+      {
+       "text": "We have added a new option to both main menu and pause menu, Aimed Camera. You can now toggle between the current aim system where the camera moves towards your aim in combat mode, or a static one where the camera is fixed to keep Bellator at the center.: This has been request to reduce the amount of motion sickness. We are still working on that.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This will be all for this patch notes. Patch will go online for both main game and prologue version.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As we mentioned in earlier updates, localization for new updates are not present yet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 8,
+    "fixed": 0,
+    "balance": 0,
+    "other": 30,
+    "ps5": 0
+   },
+   "headline": "8 new things and 30 other changes",
+   "keyChanges": [
+    "Added a new level to the 2nd scroll, Iron Mines, as a branch for Blacksmith Wings",
+    "Added a new level to the 2nd scroll, Magma Chambers, as the arena of the new boss",
+    "Added a new shoulder cannon, Gatherer Shot. Gathers enemies in front of you and stuns them"
+   ],
+   "sourceIds": [
+    "steam-1724770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1724770/view/6146943657173997133"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-03T13:01:01.000Z",
+      "verification": "official",
+      "sourceId": "steam-1724770",
+      "checkedAt": "2026-12-31T00:24:02.958Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:02.958Z"
+  },
+  {
+   "id": "castle-of-alchemists-191808@major-2024-08-22",
+   "gameId": "castle-of-alchemists-191808",
+   "displayName": "vEA_08d - Gauntlet Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-08-22T13:15:25.000Z",
+   "notes": [
+    {
+     "title": "New Melee Weapon - Power Gauntlets",
+     "items": [
+      {
+       "text": "A fast hitting weapon with a 7 hit combo.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Gathers charge by hitting enemies. You can spend gathered charge for alternative attacks. Variants as follows:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Power Gauntlets - Quake: Alternative hits pounds the ground, dealing damage in a large radius. Each hit requires 25% charge, and can be alternated withouth breaking your attack combo.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Power Gauntlets - Smash: Alternative hits smashes the ground, slowing enemies in a large radius for 10 seconds at 50% charge, stunning them at 100% charge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Power Gauntlets - Haymaker: At 100% charge, alternative hit kills the first non-heavy enemy it connects, sending its corpse flying back damaging any enemy it hits for 350 physical damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Power Gauntlets unlocks after you beat Magma Reserves. If you already beat it, it comes already unlocked on the craft screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Quality of Life Updates",
+     "items": [
+      {
+       "text": "All Crank Gun versions now go into reload when you hold down the attack button and have no steam pressure (ammo) left. Meaning, you can hold down the attack button and you will attack-reload without interruption.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Frozen Kills not registering properly has been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Team Machiavelli intro video sound now is tied to Music Volume slider.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "On Hop Cluster bombs not working for Repeater Crossbow has been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Update will go through for both main game and prologue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "That will be all for this patch now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 5,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "6 new things, 5 fixes and 1 other change",
+   "keyChanges": [
+    "A fast hitting weapon with a 7 hit combo",
+    "Power Gauntlets - Quake: Alternative hits pounds the ground, dealing damage in a large radius. Each hit requires 25% charge, and can be…",
+    "Power Gauntlets - Smash: Alternative hits smashes the ground, slowing enemies in a large radius for 10 seconds at 50% charge, stunning them…"
+   ],
+   "sourceIds": [
+    "steam-1724770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1724770/view/5875595438688197564"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-08-22T13:15:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-1724770",
+      "checkedAt": "2026-12-31T00:24:02.956Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:02.957Z"
+  },
+  {
+   "id": "castle-of-alchemists-191808@major-2024-07-18",
+   "gameId": "castle-of-alchemists-191808",
+   "displayName": "vEA_08c Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-07-18T11:23:21.000Z",
+   "notes": [
+    {
+     "title": "New Traps",
+     "items": [
+      {
+       "text": "We reworked the Ceiling Acid Trap and brought its variants in.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Ceiling Acid Trap has been renamed to Ceiling Liquid Trap - Acid. It is now a 2x2 instead of 3x2 placement, and it's damage has been reduced from 1800 acid damage over 3 seconds to 1600 acid damage in 4 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New variant for the Ceiling Liquid Trap, Water Jet - Deals 100 physical damage per second, and wets enemies underneath, lasting 6 seconds. While hitting, it is conductive and travels electricity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New variant for the Ceiling Liquid Trap, Burning Oil - Applies oiled condition to enemeis and immediately ignites them. It can also ignite other ignitables.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Changes",
+     "items": [
+      {
+       "text": "Small balance changes for Crank Gun and a rework for one of the Mechanical Booby Trap variants.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Crank gunk reload system has been changed from constantly increasing to an instant increase at the end of animation. A full animation fills 1/5 of the full charge (1/2 for the Bolt Gun). This fastens reload system roughly by 50% (almost double for Bolt Gun).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Maximum number of shots at full charge for Bolt Gun has been increased from 10 to 15 at base.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Bolt Gun no longer shoots immediately at the beginning of shooting animation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "We are aware of Bolt Gun is the most underperforming ranged weapon right now. We will monitor the effects of these changes and will make adjustments in the future updates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Mechanical Booby Trap - Caltrop has been reworked into Mechanical Booby Trap - Gatherer. It now sends out chains and pulls them back, gathering enemies on itself in the process.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Quality of Life Updates",
+     "items": [
+      {
+       "text": "Ceiling traps now become transparent when Bellator is underneath or when you move the cursor around them while in the combat phase. They also become transparent when you move cursor directly on them while in placement phase.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "A bug where Lanterns can still shoot and kill you after you win the game has been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Numerous wrong texts for English Localization has been fixed, including infamous text for Health Burst ability on weapons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "This update will go live for both main game and prologue versions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 3,
+    "balance": 6,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "4 new things, 6 balance changes, 3 fixes and 1 other change",
+   "keyChanges": [
+    "Ceiling Acid Trap has been renamed to Ceiling Liquid Trap - Acid. It is now a 2x2 instead of 3x2 placement, and it's damage has been…",
+    "New variant for the Ceiling Liquid Trap, Water Jet - Deals 100 physical damage per second, and wets enemies underneath, lasting 6 seconds…",
+    "Small balance changes for Crank Gun and a rework for one of the Mechanical Booby Trap variants"
+   ],
+   "sourceIds": [
+    "steam-1724770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1724770/view/5969041959964514353"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-18T11:23:21.000Z",
+      "verification": "official",
+      "sourceId": "steam-1724770",
+      "checkedAt": "2026-12-31T00:24:02.955Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:02.956Z"
+  },
+  {
+   "id": "castle-of-alchemists-191808@major-2024-06-27",
+   "gameId": "castle-of-alchemists-191808",
+   "displayName": "vEA_08b Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-06-27T13:58:53.000Z",
+   "notes": [
+    {
+     "title": "New Visual Effects",
+     "items": [
+      {
+       "text": "New effects are added for aura buffs on the enemies for the following enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Wolf Banner Rider",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Slave Giant",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Armored Slave Giant",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "These enemies provide aura effect buffs, making allies near them immune to Chill (Slave Giant) or Slow (Wolf Banner Rider).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Another effect is ready for an unannounced enemy, providing Fire Immunity to allies nearby.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Updated \"On Trigger\" Properties",
+     "items": [
+      {
+       "text": "Updates mentioned here applies to all similar abilities on different \"Triggers\", such as \"On Acrobatics\", \"On Reload\" etc.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On \"Trigger\" Flame Explosion area is increased by 200%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On \"Trigger\" Flame Explosion damage is increased from 100-120 to 300-360.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On \"Trigger\" Chill Explosion area is increased by 200%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On \"Trigger\" Cluster Bombs' damage per bomb increased from 75-85 to 175-275.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On \"Trigger\" Cluster Bombs' number of bombs are increased from 4 to 6.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On \"Trigger\" Cluster Bombs area increased by 40%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We will continue to explore and adjust underwhelming properties in future updates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Challenges",
+     "items": [
+      {
+       "text": "Over 20 new challenges has been added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Difficulty Mode challenges has been adjusted. Now you can do Regular Mode and Difficulty Mode challenges seperately, meaning there are more ways to farm resources.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Changes for Levels",
+     "items": [
+      {
+       "text": "Central Chamber starting resource is increased from 650 to 750.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Central Chamber minimum resource per wave increased from 300 to 375, maximum resource per wave increased from 480 to 600.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "This update will go live for both main game and prologue versions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 8,
+    "fixed": 0,
+    "balance": 3,
+    "other": 8,
+    "ps5": 0,
+    "topNew": [
+     "New effects are added for aura buffs on the enemies for the following enemies.",
+     "Wolf Banner Rider",
+     "Slave Giant"
+    ]
+   },
+   "headline": "8 new things, 3 balance changes and 8 other changes",
+   "keyChanges": [
+    "New effects are added for aura buffs on the enemies for the following enemies",
+    "Another effect is ready for an unannounced enemy, providing Fire Immunity to allies nearby",
+    "Over 20 new challenges has been added"
+   ],
+   "sourceIds": [
+    "steam-1724770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1724770/view/5842939267309662816"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-27T13:58:53.000Z",
+      "verification": "official",
+      "sourceId": "steam-1724770",
+      "checkedAt": "2026-12-31T00:24:02.955Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:02.955Z"
+  },
+  {
+   "id": "castle-of-alchemists-191808@hotfix-2024-06-08",
+   "gameId": "castle-of-alchemists-191808",
+   "displayName": "vEA_08a - Hotfix",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-06-08T18:57:48.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed a bug which prevents continuing after Endless Wave Break at endless levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "1 fix",
+   "keyChanges": [
+    "Fixed a bug which prevents continuing after Endless Wave Break at endless levels"
+   ],
+   "sourceIds": [
+    "steam-1724770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1724770/view/5746109972557031790"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-08T18:57:48.000Z",
+      "verification": "official",
+      "sourceId": "steam-1724770",
+      "checkedAt": "2026-12-31T00:24:02.954Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:02.954Z"
+  },
+  {
+   "id": "castle-of-alchemists-191808@major-2024-06-08",
+   "gameId": "castle-of-alchemists-191808",
+   "displayName": "Pause Menu Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-06-08T15:42:22.000Z",
+   "notes": [
+    {
+     "title": "UPDATED PAUSE MENU",
+     "items": [
+      {
+       "text": "Pause menu now includes your equipment. You can check the stats on them by simply hovering over them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pause menu now includes options for Music Volume, SFX Volume, Shake Amount, Windowed Mode, and CRT effects.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Pause menu now includes the Challenges for the given map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "BALANCE CHANGES",
+     "items": [
+      {
+       "text": "Deadly Blow effect reduced from \"25% of Current Health as damage\" to \"2.5% of Current Health as damage\" for bosses only.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Culling Blow deals flat +500 unrestricted damage to bosses instead of instantly killing them if they are below 35% of maximum hit points.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "BUG FIXES",
+     "items": [
+      {
+       "text": "Fixed a minor bug where the boss gets stuck in an animation after killing the main character.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a couple of minor visual bugs in the UI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the tileset of Ironworks level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the wave info for Ironworks level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The update will be available for both the prologue version and the main game version.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We are aware of other issues you reported too, and are working on them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 6,
+    "balance": 2,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "2 balance changes, 6 fixes and 2 other changes",
+   "keyChanges": [
+    "Deadly Blow effect reduced from \"25% of Current Health as damage\" to \"2.5% of Current Health as damage\" for bosses only",
+    "Culling Blow deals flat +500 unrestricted damage to bosses instead of instantly killing them if they are below 35% of maximum hit points",
+    "Fixed a minor bug where the boss gets stuck in an animation after killing the main character"
+   ],
+   "sourceIds": [
+    "steam-1724770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1724770/view/5746109972556536884"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-08T15:42:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-1724770",
+      "checkedAt": "2026-12-31T00:24:02.953Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:02.953Z"
+  }
+ ],
+ "issues": []
+}

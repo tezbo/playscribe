@@ -1,0 +1,1209 @@
+{
+ "game": {
+  "id": "relic-abyss-307089",
+  "igdbId": 307089,
+  "name": "Relic Abyss",
+  "cover": {
+   "imageId": "coal79",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coal79.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar4c13",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar4c13.jpg"
+  },
+  "ps5Release": "2026-12-31",
+  "ps5ReleasePrecision": "year",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "relic-abyss-307089@0.5.16",
+   "gameId": "relic-abyss-307089",
+   "displayName": "Update 0.5.16",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-10T01:47:50.000Z",
+   "notes": [
+    {
+     "title": "Effect Visibility Graphic Option",
+     "items": [
+      {
+       "text": "This is one of the most requested things. Been postponing it for a while because I had to modify every single relic and skill in the game just to implement it. But I'm glad it's finally done! Hope this helps with everyone suffering from too much shit happening on the screen haha.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New HUB Buttons",
+     "items": [
+      {
+       "text": "Another main complaint everyone is having is that the NPCs are too far apart in the HUB. This causes players to lose a lot of time traversing it between runs. While some players enjoy immersive experiences, majority thinks it's a waste of time. We can't actually remake the whole HUB to be smaller, so I think this will be a better solution.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Perks Rework (Dexterity is back baby!)",
+     "items": [
+      {
+       "text": "Perks system has been reworked so that there will be a guaranteed Stats placement every 5 levels. It is randomized between the 7 base stat types in the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When we first launched our demo one of the main features of the game are the stats system. It let you place stats manually whenever you leveled up. While this helped with making the game easier, it made it seem that all runs felt the same. Which is why we changed the system to have the advancements instead. While it's a great step in the right direction for the game, some players hated it because dexterity was nerfed to the ground. Hopefully this change will help dexterity to be back again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mildred's basic attack is now changed to rely on Dexterity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "25 Minute Run option",
+     "items": [
+      {
+       "text": "Another thing I've changed this patch is that we have made 25 minutes as the default run mode of the game. This will help beginners learn it better vs the current 20 minute runs which was is too brutal. But don't worry, 20 minute runs are also here to stay. We have made a toggle for it on the level select screen so people who want to do 20 minute Turbo mode runs can still do them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Below are the full patch notes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Patch Notes",
+     "items": [
+      {
+       "text": "Added invulnerability to dash.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "You can now select between a 25 minute standard run or a 20 minute turbo run on level select.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Perks Rework: Every 5 levels will now spawn a guaranteed Stat Upgrade.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added new Quick HUB Buttons: Smithing, Enchanting, Shop, Training, Magic Training, Abyss, and Bug Report.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed: HUB Buttons appearing in front of level select UI after closing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed: Last training level cannot be achieved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed: Golden Edge dealing 2x of intended damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed: Card rewards displaying as x0 on Level Select Rewards screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made Face Tank advancement single copy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made projectile increasing advancements more rare.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed Mildred's basic attacks to rely on Dexterity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed: Cursor is now locked within the window on windowed mode.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Again, really sorry for taking this long to fix this, everyone. To be honest, the negative reviews really took a toll on my mental health and it also took a lot of potential sales we could have had during our release month. It has also made me slower as a result.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But I know it's your right as the customer to voice your frustrations and I don't want to take that away from you. A lot of game developers these days really take gamers for granted. I just want to let everyone know that no matter what, I'm fully committed on completing this game. And I'm always happy to hear feedback and bug reports based off your experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is why I have also added a bug report tool that you can use in the game. It's found on the HUB buttons. If you find any bugs or want to give some feedback, we would appreciate if you use that tool to report it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have a lot of cool people there now. And some of the mare even already making mods for the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Again, thank you everyone for playing the game and for supporting us since the release! See you next week for the Chapter 3 rework and possibly some new cards!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 4,
+    "balance": 0,
+    "other": 16,
+    "ps5": 0
+   },
+   "headline": "3 new things, 4 fixes and 16 other changes",
+   "keyChanges": [
+    "Added invulnerability to dash",
+    "Fixed: Last training level cannot be achieved",
+    "Fixed: Golden Edge dealing 2x of intended damage"
+   ],
+   "sourceIds": [
+    "steam-3017760"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3017760/view/1832065502818545"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-10T01:47:50.000Z",
+      "verification": "official",
+      "sourceId": "steam-3017760",
+      "checkedAt": "2026-12-31T00:24:12.280Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:12.280Z"
+  },
+  {
+   "id": "relic-abyss-307089@0.5.15",
+   "gameId": "relic-abyss-307089",
+   "displayName": "Hotfix 0.5.15",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-06T10:12:20.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Just wanted to do a quick hotfix for the final dungeon of the caves diff 1-5. It has been reported that it disappears but leaves the colliders intact. Also did a fix on the chest opening hard locking people again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Patch Notes",
+     "items": [
+      {
+       "text": "Fixed: Last dungeon on the Overgrown Caves difficulty 1-5 disappearing leaving colliders.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed: No localization text on shop.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed: Getting stuck on chest opening UI with 0 gold (fixed again and added a new layer of checking)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "3 fixes and 1 other change",
+   "keyChanges": [
+    "Fixed: Last dungeon on the Overgrown Caves difficulty 1-5 disappearing leaving colliders",
+    "Just wanted to do a quick hotfix for the final dungeon of the caves diff 1-5. It has been reported that it disappears but leaves the…",
+    "Fixed: Getting stuck on chest opening UI with 0 gold (fixed again and added a new layer of checking)"
+   ],
+   "sourceIds": [
+    "steam-3017760"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3017760/view/1832065502808429"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-06T10:12:20.000Z",
+      "verification": "official",
+      "sourceId": "steam-3017760",
+      "checkedAt": "2026-12-31T00:24:12.280Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:12.280Z"
+  },
+  {
+   "id": "relic-abyss-307089@0.5.14",
+   "gameId": "relic-abyss-307089",
+   "displayName": "Update 0.5.14",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-04T11:15:27.000Z",
+   "notes": [
+    {
+     "title": "Overgrown Caves Difficulty 2-5 now available",
+     "items": [
+      {
+       "text": "In case you haven't been keeping up with our discord / social media, we've released the Overgrown Caves update on the public beta branch on Saturday. We did so because we needed some early data from our discord players regarding if the caves difficulties were optimized enough before we release it in the live build.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "We did a lot of optimizations and difficulty 5 should be able to run at a 60 fps on most mid end devices. But we'll be further optimizing it for lower end devices in the future!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "To access it, click the gear icon -> Properties -> Game Versions & Betas -> publicbeta branch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "I honestly wanted to have the Crimson Glass Forest difficulties too on this patch, but optimization and testing took a lot of time. So sorry for that! But it's gonna be our focus for the next major update!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "55 new items have been added in the game",
+     "items": [
+      {
+       "text": "It's been a long time coming, but we finally added all of the equipment meant to be in all of the current levels!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "These are the sets",
+     "items": [
+      {
+       "text": "Adventurer Set",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Forged Set",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Magic Set",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Runic Set",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enchanted Set",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Each of this sets can now be found on specific levels of the game. Higher difficulties will yield more defined loot. For example difficulty 1 on the Outer Layer will have a 1:3 chance to spawn a Worn Out Equipment and 1:4 chance to spawn an Adventurer Equipment. If you play on Difficulty 5, the odds of Adventurer Set will be 1:2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The lower level you are in the Abyss, the better the loot will be!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Equipment Smithing changes",
+     "items": [
+      {
+       "text": "With the addition of a lot of new equipment sets. Inventory management and smithing will be harder. This is why we have changed the smithing requirements to no longer be set-specific. Meaning you can mix and match different equipments from different sets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rarity and Smithing level (+) are still required to make a smitthing happen. We will add more features to make life easier in the future!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Major Bug fixes and balancing",
+     "items": [
+      {
+       "text": "We've also done a lot of major bug fixes like the game freezing if you interact with too many items/chests or a but that will hard lock you to a dialogue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Added new Equipment Sets",
+     "items": [
+      {
+       "text": "Adventurer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Forged",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Magic",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Runic",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Enchanted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Equipment stats quality has been decreased by a tiny bit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Overgrown Caves Difficulty 2-5 has been implemented",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Optimized Frost and Lava Puddles on Caves Level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removed Hitstop on Lava Puddles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Nerfed Lava Puddle initial damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Optimized Aeryn - Arrow Rain",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed: bug that prevented Bladefall from sometimes not shooting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed: Higher difficulty levels unlocking even if just playing on difficulty 1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed: Level name not localized on unlocking new difficulty level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed: Rewards Received not localized",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed: Bladefall not shooting when projectile count exceeds 14",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Nerfed all Distle Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Nerfed Grunla projectile count",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed: Game freezing with only dialogue box active when interacting with a shrine. (Happens when you interact with items/chests/relics really fast then interact with a shrine.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed: Hard lock with chest opening UI after interacting with two chests really fast.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Changed: After defeating the level boss, all enemies, shrines, and exp shards will be cleared.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Next goal",
+     "items": [
+      {
+       "text": "Our goal for the next patch is to finish up the dungeons and the difficulty levels of the Crimson Glass Forest and the 42 new cards that we will be adding in the game. The cards might take a while because each of those cards will have a special effect. That will need a lot of testing and also localization work that's why I haven't included it yet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But rest assured, we're continually doing a lot of progress everyday! Our artist will also finally start doing the art for Chapter 4 starting this month so please look forward to more cool stuff in the future!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 15,
+    "fixed": 8,
+    "balance": 4,
+    "other": 11,
+    "ps5": 0,
+    "topNew": [
+     "It's been a long time coming, but we finally added all of the equipment meant to be in all of the current levels!",
+     "Adventurer",
+     "Forged"
+    ]
+   },
+   "headline": "15 new things, 4 balance changes, 8 fixes and 11 other changes",
+   "keyChanges": [
+    "Equipment stats quality has been decreased by a tiny bit",
+    "Overgrown Caves Difficulty 2-5 has been implemented",
+    "Removed Hitstop on Lava Puddles"
+   ],
+   "sourceIds": [
+    "steam-3017760"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3017760/view/1831432155577174"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-04T11:15:27.000Z",
+      "verification": "official",
+      "sourceId": "steam-3017760",
+      "checkedAt": "2026-12-31T00:24:12.279Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:12.279Z"
+  },
+  {
+   "id": "relic-abyss-307089@0.5.10",
+   "gameId": "relic-abyss-307089",
+   "displayName": "Update 0.5.10",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-04-24T15:28:04.000Z",
+   "notes": [
+    {
+     "title": "Storage System Update",
+     "items": [
+      {
+       "text": "We've been hearing your complaints about how hard it is to store items in the game. So one of the major things we've made this patch is a major storage update!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The storage UI now has an equipment section so you will be able to swap equipment on the fly using this screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now also Swap Characters in the Storage UI! This makes it easy to access the rest of your character's inventory and equipment all in one screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A quick transfer button has also been implemented to make transfering items lightning fast!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There might be more storage updates in the future, but for now we're leaving it at this so we can make more new content.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More fixes have also been made from known nasty bugs reported by the community. See the patch notes below.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Patch Notes",
+     "items": [
+      {
+       "text": "Added new Feature: Swap Characters on the Storage Chest UI",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed: Able to get unlimited perks when you go over the relic level limit after interacting with two Relic Combobulators before finishing it's animation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed: Relic name for Relic Level IV not appearing properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed: all Skills and Relics viewer issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Increased scrollwheel sensitivity on Storage Chest scrollbar",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Updated Main Quest System - Localization",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tooltip now disables when picking up an item leaving an empty slot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Able to click on background UI when notifier is active",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added black BG to Notifier UI",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed: Character Stats UI displaying old Character stats in Crimson Glass Forest",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed: No Advancements shown after opening Character Stats a second time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed: Can't click character icon on Caves and Forest levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted Mage Explosion SFX and Screenshake",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted Enchanter's Ultimate SFX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted Grunla SFX and removed rock explosion screenshake",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Again, thank you for the patience and thank for for reporting the bugs! We will be fixing more on the upcoming days and adding more quality of life features.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We also have a cool content update coming this weekend. So please look forward to it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 8,
+    "balance": 4,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "2 new things, 4 balance changes, 8 fixes and 9 other changes",
+   "keyChanges": [
+    "Adjusted Grunla SFX and removed rock explosion screenshake",
+    "Fixed: Relic name for Relic Level IV not appearing properly",
+    "Fixed: all Skills and Relics viewer issues"
+   ],
+   "sourceIds": [
+    "steam-3017760"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3017760/view/1830797770236523"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-24T15:28:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-3017760",
+      "checkedAt": "2026-12-31T00:24:12.278Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:12.278Z"
+  },
+  {
+   "id": "relic-abyss-307089@0.5.9",
+   "gameId": "relic-abyss-307089",
+   "displayName": "Update 0.5.9",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-04-20T10:49:31.000Z",
+   "notes": [
+    {
+     "title": "Check out the patch notes here",
+     "items": [
+      {
+       "text": "Added Main Quest System",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed Floating Dungeons from partially animating",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Game Hard Lock after completing Overgrown Caves Mission - Defeat Amolagolicus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Amolagolicus objects remaining even after death",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed enemies still spawning projectiles even on death",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made Jupenyan's Feast Pre-requisites to main quest",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added cutscene block to Amelia scenes post Chapter 3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed Maeris default sprite on end screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added Early Access notice on Main Menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We'll be doing more fixes soon! And a HUGE content update maybe on Friday or Saturday!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 5,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "3 new things, 5 fixes and 2 other changes",
+   "keyChanges": [
+    "Added cutscene block to Amelia scenes post Chapter 3",
+    "Fixed Floating Dungeons from partially animating",
+    "Fixed Game Hard Lock after completing Overgrown Caves Mission - Defeat Amolagolicus"
+   ],
+   "sourceIds": [
+    "steam-3017760"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3017760/view/1830163047265642"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-20T10:49:31.000Z",
+      "verification": "official",
+      "sourceId": "steam-3017760",
+      "checkedAt": "2026-12-31T00:24:12.277Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:12.277Z"
+  },
+  {
+   "id": "relic-abyss-307089@0.5.8",
+   "gameId": "relic-abyss-307089",
+   "displayName": "Update 0.5.8",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-04-16T12:28:23.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi gang! Turns out the Wilson fix kinda broke the Chapter 2 end progression. So we did a quick fix for it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Special thanks to Averiel from the forums for reporting it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Patch notes",
+     "items": [
+      {
+       "text": "Fixed Chapter 2 End cutscene not playing due to Wilson's fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Spoiler alert: Chapter 2 end cutscene plays after Sorvil Confrontation and Jupenyan's Feast",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "spoiler": true
+      },
+      {
+       "text": "Added more fixes to localization in Spanish, German, and Russian",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Will do some more fixes today. Just wanted to get this out because it's a very important fix because it blocked Chapter 3 from being played!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 2,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 2 fixes and 3 other changes",
+   "keyChanges": [
+    "Fixed Chapter 2 End cutscene not playing due to Wilson's fix",
+    "Special thanks to Averiel from the forums for reporting it!",
+    "Will do some more fixes today. Just wanted to get this out because it's a very important fix because it blocked Chapter 3 from being played!"
+   ],
+   "sourceIds": [
+    "steam-3017760"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3017760/view/1830163047257324"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-16T12:28:23.000Z",
+      "verification": "official",
+      "sourceId": "steam-3017760",
+      "checkedAt": "2026-12-31T00:24:12.276Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:12.277Z"
+  },
+  {
+   "id": "relic-abyss-307089@0.5.7",
+   "gameId": "relic-abyss-307089",
+   "displayName": "Update 0.5.7",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-04-15T21:10:41.000Z",
+   "notes": [
+    {
+     "title": "With that said here's what we fixed on this patch",
+     "items": [
+      {
+       "text": "Fixed Item deletion bug that happens when you click an item from your storage and swap it to one of your inventory items.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Wilson not appearing for some players. Made him guaranteed to appear after your first time seeing him.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed upon dropping an upgraded item, it resets to +0 and rerolls its stats.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed being able to place a consumable on your helmet, bugging it out and deletes the item after leaving a scene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added the missing Russian Language dialogue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Note that the Russian Localization in general is still under review so there might still be some missing things.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "note": true
+      },
+      {
+       "text": "We just want to let everyone know that we are committed to making the game one of the best Survivors-like experiences out there. And that the game is still an Early Access title so we're truly sorry and",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 6,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "6 fixes",
+   "keyChanges": [
+    "Fixed upon dropping an upgraded item, it resets to +0 and rerolls its stats",
+    "Added the missing Russian Language dialogue",
+    "Fixed Item deletion bug that happens when you click an item from your storage and swap it to one of your inventory items"
+   ],
+   "sourceIds": [
+    "steam-3017760"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3017760/view/1830163047256000"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-15T21:10:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-3017760",
+      "checkedAt": "2026-12-31T00:24:12.276Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:12.276Z"
+  },
+  {
+   "id": "relic-abyss-307089@0.4.82",
+   "gameId": "relic-abyss-307089",
+   "displayName": "Update 0.4.82",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-01-22T21:29:08.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Just made a quick fix for another item duplication glitch one of our Japanese players found.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "This is the reason why we will reset items once we release the game on EA haha.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Would like to give a shout out LEOPON_SSSS on twitter for letting me know about it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Let me know if you guys found any more game breaking bugs!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "1 fix and 3 other changes",
+   "keyChanges": [
+    "Just made a quick fix for another item duplication glitch one of our Japanese players found",
+    "Would like to give a shout out LEOPON_SSSS on twitter for letting me know about it!",
+    "Let me know if you guys found any more game breaking bugs!"
+   ],
+   "sourceIds": [
+    "steam-3017760"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3017760/view/1822556746160320"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-01-22T21:29:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-3017760",
+      "checkedAt": "2026-12-31T00:24:12.274Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:12.274Z"
+  }
+ ],
+ "issues": []
+}

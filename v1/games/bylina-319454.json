@@ -1,0 +1,1612 @@
+{
+ "game": {
+  "id": "bylina-319454",
+  "igdbId": 319454,
+  "name": "Bylina",
+  "cover": {
+   "imageId": "co8xed",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8xed.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar35h8",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar35h8.jpg"
+  },
+  "ps5Release": "2026-12-31",
+  "ps5ReleasePrecision": "year",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "bylina-319454@8",
+   "gameId": "bylina-319454",
+   "displayName": "Update 8",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-19T12:05:29.000Z",
+   "notes": [
+    {
+     "title": "Performance & Optimization",
+     "items": [
+      {
+       "text": "Improved performance for many abilities and visual effects, including geysers, falling leaves, locks, torches, lightning stones, fog, fireflies, blood effects, gates, floating targets, wisp, fire projectiles, Koschei’s lasers, Ghoul effects, Stomp, Fire Breath, Ice Strike, Dash, Shuriken, Tornado, Skorokhod, Mega Shot, and Worm.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved performance in several location regions, especially areas with fog",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reduced overall VRAM usage",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Improved shadow rendering",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed visual artifacts when rendering the hero in the inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay & Progression",
+     "items": [
+      {
+       "text": "Fixed a spot in Alaborg, Reeking Forest where the player could get stuck near the brewing cauldrons during the “The Missing Children” quest",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing quest guidance for the “Find the master’s daughter” step in A Place to Call Your Own in Alaborg",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved interaction detection for the training spot in the Alaborg inn yard",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added missing route guidance on the map for returning to the Herbalist in the Kodok & Vorosha underground",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed incorrect map routes for “Bogatyr Business” and “A Job for a Bogatyr” in Alaborg",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added autosaves in Woodsy Lair between the cave section and the Grimwood boss fight",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Combat & Mechanics",
+     "items": [
+      {
+       "text": "Fixed an issue where Worm did not properly interrupt archer aiming",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed spinning blades dealing damage with their rear side instead of only the dangerous edge",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted trap damage in the Golden Fish cave in Alaborg’s underground",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed Tornado not damaging flying demons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Grimwood not properly following the player around the arena",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "UI & Interface",
+     "items": [
+      {
+       "text": "Fixed ability cards slightly extending beyond the top golden border in the ability menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect scrollbar hit detection in the inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the right arrow remaining active in the quick-use menu when there were not enough items for a second page",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed default quest icons appearing on many Alaborg and 3/9 Finale quests",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an interaction marker appearing in the house before Kuzya is available there",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Audio, Dialogue & Cutscenes",
+     "items": [
+      {
+       "text": "Fixed Old Man with Honey’s line being skipped before the voiceover finished in Kodok & Vorosha",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the player being moved too far back when triggering the cutscene with Olaf in Alaborg",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect placement of Enlightened characters in the prologue cutscene",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed mugs floating in the air in the prologue if the player reached the frog before Vasili",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed repeated camera movement for the chest cutscene on the way to Alaborg",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Visual & Environment Fixes",
+     "items": [
+      {
+       "text": "Fixed the fire prompt remaining after ice melts in Kodok & Vorosha",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Firebird armor visual glitches in the inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed cabbage plants giving turnips when gathered in Alaborg",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a broken texture in the The Missing Caravan quest area where the player could get stuck",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We’re continuing to improve performance with each update. Some optimization tasks take time to implement properly, so more changes will continue to arrive gradually in upcoming patches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 23,
+    "balance": 1,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "6 new things, 1 balance change and 23 fixes",
+   "keyChanges": [
+    "Improved performance in several location regions, especially areas with fog",
+    "Improved interaction detection for the training spot in the Alaborg inn yard",
+    "Added autosaves in Woodsy Lair between the cave section and the Grimwood boss fight"
+   ],
+   "sourceIds": [
+    "steam-2461440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2461440/view/1832700592800780"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-19T12:05:29.000Z",
+      "verification": "official",
+      "sourceId": "steam-2461440",
+      "checkedAt": "2026-12-31T00:24:02.620Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:02.620Z"
+  },
+  {
+   "id": "bylina-319454@7",
+   "gameId": "bylina-319454",
+   "displayName": "Update 7",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-13T10:23:02.000Z",
+   "notes": [
+    {
+     "title": "Gameplay & Exploration",
+     "items": [
+      {
+       "text": "Fixed an issue in Kodok & Vorosha where an unnecessary interaction icon appeared above a blacksmith who only provides trading services",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed collision issues on the collapsing bridge in Devil’s Teeth, where the player could continue standing or running after falling",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect sitting behavior near the campfire in the Kodok & Vorosha underground area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an NPC movement issue in Alaborg after sitting on the log near the fight sequence",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem where interaction prompts near Kuzi in the swamp could flicker at certain angles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a case where players could obtain two copies of the Seven-League Boots ability",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Tornado could stop dealing damage to enemies it carried",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect camera movement during the cutscene where Knyaginya steals the hand",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the “kill all enemies” challenge in the Woodsy Lair would not complete after reaching 100% progress",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed repeated playback of a guard voice line in Kodok & Vorosha after returning",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue preventing players from speaking with Kuzi in the Somber Forest to receive an upgrade",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed progression issues in the “A Place to Call Your Own” quest in the Rotten Forest area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Stability & Performance",
+     "items": [
+      {
+       "text": "Fixed a Fatal Error crash that could occur in Alaborg during conversations with Vasiliy and Knyaginya",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed cases where character flips/rolls could launch in incorrect directions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where some player settings and save data would fail to persist correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Combat & Mechanics",
+     "items": [
+      {
+       "text": "Fixed incorrect behavior of the “Source” stat in equipment descriptions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where two boss health phases could be removed at once during the Koschei encounter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Audio & Localization",
+     "items": [
+      {
+       "text": "Fixed a case in Alaborg where English and Russian voice lines could play simultaneously during child dialogue scenes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing audio in the cutscene after defeating Ataman",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed EN/ZH localization issues in notifications about possible upgrades",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Visual & UI Fixes",
+     "items": [
+      {
+       "text": "Fixed visible gray textures beneath pillars in the cannon mini-game (3/9 finale)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed flickering shadows and visual artifacts during the Koschei finishing cutscene",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed frequent graybox textures appearing on the ground in the Kodok & Vorosha underground area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues with UI interaction indicators and pop-ups in several locations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We’re continuing to improve stability, polish gameplay flow, and address issues reported during longer playthroughs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 25,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "25 fixes",
+   "keyChanges": [
+    "Fixed incorrect sitting behavior near the campfire in the Kodok & Vorosha underground area",
+    "Fixed an NPC movement issue in Alaborg after sitting on the log near the fight sequence",
+    "Fixed a problem where interaction prompts near Kuzi in the swamp could flicker at certain angles"
+   ],
+   "sourceIds": [
+    "steam-2461440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2461440/view/1832700592785894"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-13T10:23:02.000Z",
+      "verification": "official",
+      "sourceId": "steam-2461440",
+      "checkedAt": "2026-12-31T00:24:02.619Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:02.619Z"
+  },
+  {
+   "id": "bylina-319454@6",
+   "gameId": "bylina-319454",
+   "displayName": "Update 6",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-07T10:54:28.000Z",
+   "notes": [
+    {
+     "title": "Gameplay & World",
+     "items": [
+      {
+       "text": "Fixed an issue where the frog could get stuck in a leash while following the player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed multiple issues in Kodok & Vorosha where NPC interaction or movement could behave incorrectly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed cases where the player could reach unintended areas (including climbing NPCs or attacking enemies through geometry)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where enemies near the Stone Pillar would not react or engage in combat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect collision on terrain (including hill areas and missing collision zones)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed cases where players could fall out of bounds or get stuck in the environment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues with moving platforms and interaction points in specific locations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Combat & Mechanics",
+     "items": [
+      {
+       "text": "Fixed an issue where Kestrel could behave incorrectly during stance transitions (e.g. stepping backward when switching from sprint to combat)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect behavior of certain buffs (including resistance bonuses not applying properly)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where enemies could attack the player from unintended positions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Quests & Progression",
+     "items": [
+      {
+       "text": "Fixed issues with quest tracking and incorrect quest switching in certain scenarios",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing or incorrect quest markers in several situations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed cases where side quests in Alaborg would not update correctly upon reaching the 3/9 finale",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where progression could break after defeating a boss in specific conditions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "UI & Interface",
+     "items": [
+      {
+       "text": "Fixed an issue where UI menus could not be closed with ESC after opening multiple menus in sequence",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed cases where HUD could disappear after certain actions (e.g. starting a mini-game)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed long text descriptions not fitting properly within UI elements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing icons and images in the journal",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Audio & Dialogue",
+     "items": [
+      {
+       "text": "Fixed multiple cases where audio cues could overlap or repeat incorrectly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect audio playback in interactions (including Alaborg gates)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues where dialogue could behave incorrectly or not trigger properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Visual & Camera",
+     "items": [
+      {
+       "text": "Fixed camera issues in Alaborg where it could clip through walls or behave incorrectly near obstacles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed missing animations (including summon animations in certain quest scenarios)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed visual glitches such as incorrect textures and UI elements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Economy & Interaction",
+     "items": [
+      {
+       "text": "Fixed incorrect trading behavior with the blacksmith in the 3/9 finale (gold display inconsistencies)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues with item descriptions and quest-related text",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Optimization",
+     "items": [
+      {
+       "text": "Simplified the Eastern Merchant armor set, reducing its performance impact",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optimized master materials for characters, some environment surfaces, and vegetation to improve overall performance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rebalanced shadow settings, slightly improved quality with fewer issues related to draw distance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Simplified rendering of Koschei’s snakes on low and medium settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Applied additional optimizations to visual effects to reduce FPS drops in heavy scenes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’re continuing to work on performance improvements with each update. Some of these changes take time to implement properly, so they will be rolled out gradually in upcoming patches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 25,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "25 fixes and 7 other changes",
+   "keyChanges": [
+    "Fixed an issue where the frog could get stuck in a leash while following the player",
+    "Fixed multiple issues in Kodok & Vorosha where NPC interaction or movement could behave incorrectly",
+    "Fixed an issue where enemies near the Stone Pillar would not react or engage in combat"
+   ],
+   "sourceIds": [
+    "steam-2461440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2461440/view/1832065502811634"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-07T10:54:28.000Z",
+      "verification": "official",
+      "sourceId": "steam-2461440",
+      "checkedAt": "2026-12-31T00:24:02.618Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:02.618Z"
+  },
+  {
+   "id": "bylina-319454@5",
+   "gameId": "bylina-319454",
+   "displayName": "Update 5",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-04T15:03:58.000Z",
+   "notes": [
+    {
+     "title": "Gameplay & Progression",
+     "items": [
+      {
+       "text": "Fixed an issue in Alaborg where the quest marker near the Stone Pillar could behave incorrectly or not appear on the map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the search area circle for quest \"Lost in the Somber Forest\" would remain visible even when tracking a different quest",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where completing the \"The Missing Caravan\" quest would not remove quest items from the inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a case where the player could fall through the ground near a jump in the Somber Forest (Alaborg)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the player could not reach a chest from a moving platform in the Somber Forest (Alaborg) due to missing collision",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue in the 3/9 finale where interacting with the levitating log did not show a quest marker on the map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where a riddle-related item would not appear correctly in the Kodok and Vorosha area after returning",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Combat & Mechanics",
+     "items": [
+      {
+       "text": "Fixed an issue where Kestrel would step backward when switching from sprinting to combat stance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a major FPS drop during the cannon mini-game (3/9 finale) when pillars explode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "UI & Dialogue",
+     "items": [
+      {
+       "text": "Fixed an issue where long ability descriptions would not fit properly within the UI text block",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing or placeholder text in several quest descriptions (including \"A Place to Call Your Own\" and \"The Missing Caravan\")",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved quest tracking behavior in certain edge cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Audio & Visual Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue where HP bars could appear incorrectly during the Koschei boss cutscene",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where quest tracking UI appeared during the final cutscene",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed untranslated text for the composite bow description",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Quality of Life",
+     "items": [
+      {
+       "text": "Added autosave at the start of the \"The Missing Caravan\" quest",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We’re continuing to review feedback and improve stability, quest flow, and overall polish.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 14,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "2 new things, 14 fixes and 1 other change",
+   "keyChanges": [
+    "Improved quest tracking behavior in certain edge cases",
+    "Added autosave at the start of the \"The Missing Caravan\" quest",
+    "Fixed an issue where Kestrel would step backward when switching from sprinting to combat stance"
+   ],
+   "sourceIds": [
+    "steam-2461440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2461440/view/1831432155577639"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-04T15:03:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-2461440",
+      "checkedAt": "2026-12-31T00:24:02.617Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:02.617Z"
+  },
+  {
+   "id": "bylina-319454@4.1",
+   "gameId": "bylina-319454",
+   "displayName": "Update 4.1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-30T14:32:19.000Z",
+   "notes": [
+    {
+     "title": "Critical Fix",
+     "items": [
+      {
+       "text": "Fixed a progression-blocking issue introduced in Update #4",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Additional Fixes & Improvements",
+     "items": [
+      {
+       "text": "Fixed several gameplay issues affecting enemy behavior and quest flow in specific situations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed additional edge cases where players could get stuck or encounter unintended behavior",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved stability in certain gameplay scenarios",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed minor UI, dialogue, and localization issues reported after the update",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We’ll continue monitoring feedback and improving the game with further updates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 6,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "6 fixes",
+   "keyChanges": [
+    "Fixed a progression-blocking issue introduced in Update #4",
+    "Fixed several gameplay issues affecting enemy behavior and quest flow in specific situations",
+    "Fixed additional edge cases where players could get stuck or encounter unintended behavior"
+   ],
+   "sourceIds": [
+    "steam-2461440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2461440/view/1831432155568400"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-30T14:32:19.000Z",
+      "verification": "official",
+      "sourceId": "steam-2461440",
+      "checkedAt": "2026-12-31T00:24:02.616Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:02.616Z"
+  },
+  {
+   "id": "bylina-319454@4",
+   "gameId": "bylina-319454",
+   "displayName": "Update 4",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-29T10:29:31.000Z",
+   "notes": [
+    {
+     "title": "Performance & Stability",
+     "items": [
+      {
+       "text": "Fixed multiple crashes that could occur in Alaborg, including during key quest moments and exploration",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Resolved issues causing severe FPS drops in certain gameplay situations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved overall stability in heavier scenes and combat scenarios",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay & Progression",
+     "items": [
+      {
+       "text": "Fixed several issues in Koschei’s Castle where enemies would stop reacting to the player, potentially breaking quest flow",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing quest path indicators for key objectives, restoring proper navigation on the map and minimap",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed edge cases where player movement or enemy behavior could lead to getting stuck or falling unintentionally",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Combat & Mechanics",
+     "items": [
+      {
+       "text": "Fixed a critical issue where the Cozy Set could cause extreme FPS drops, excessive visual effects, and loud audio",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Dialogue & UI",
+     "items": [
+      {
+       "text": "Fixed dialogue issues in Alaborg where conversations could freeze or skip lines",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Increased display time for pop-up messages and dialogue notifications for better readability",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Audio & Localization",
+     "items": [
+      {
+       "text": "Fixed multiple cases where Russian voice lines were playing in the English version, particularly in Alaborg",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect subtitle language in the final Koschei boss cutscene",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Visual Fixes",
+     "items": [
+      {
+       "text": "Fixed minor visual issues, including incorrect textures in specific mini-game scenes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We know some of these issues made parts of the game frustrating or even impossible to complete, and this update is an important step toward resolving them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We’re continuing to monitor feedback and work on further improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 13,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "13 fixes and 1 other change",
+   "keyChanges": [
+    "Resolved issues causing severe FPS drops in certain gameplay situations",
+    "Improved overall stability in heavier scenes and combat scenarios",
+    "Fixed dialogue issues in Alaborg where conversations could freeze or skip lines"
+   ],
+   "sourceIds": [
+    "steam-2461440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2461440/view/1831432155564656"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-29T10:29:31.000Z",
+      "verification": "official",
+      "sourceId": "steam-2461440",
+      "checkedAt": "2026-12-31T00:24:02.615Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:02.616Z"
+  },
+  {
+   "id": "bylina-319454@3",
+   "gameId": "bylina-319454",
+   "displayName": "Update 3",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-24T09:12:35.000Z",
+   "notes": [
+    {
+     "title": "Performance & Stability",
+     "items": [
+      {
+       "text": "Improved overall game performance, especially in previously problematic areas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved performance in Alaborg",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several cases of heavy FPS drops during gameplay",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue where invisible collision on stairs could launch the player upward",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug allowing Dash to bypass intended collision boundaries",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where a ghoul could repeat its last movement after being affected by Speedster",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed stuttering sound during the Ice Strike ability",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Equipment & Mechanics",
+     "items": [
+      {
+       "text": "Fixed an issue where bonus health from equipment was not applied correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect stacking of identical bonuses from multiple gear pieces",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "UI & Quality of Life",
+     "items": [
+      {
+       "text": "Added an option to disable screen shake",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Increased font sizes in dialogue windows, character speech bubbles, and selected UI elements at high resolutions, especially 4K.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Localization",
+     "items": [
+      {
+       "text": "Fixed Russian text appearing in EN and ZH versions of the “A Place of One’s Own” quest",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 10,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 10 fixes and 1 other change",
+   "keyChanges": [
+    "Added an option to disable screen shake",
+    "Improved overall game performance, especially in previously problematic areas",
+    "Improved performance in Alaborg"
+   ],
+   "sourceIds": [
+    "steam-2461440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2461440/view/1830797770235402"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-24T09:12:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-2461440",
+      "checkedAt": "2026-12-31T00:24:02.615Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:02.615Z"
+  },
+  {
+   "id": "bylina-319454@2",
+   "gameId": "bylina-319454",
+   "displayName": "Update 2",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-22T09:17:04.000Z",
+   "notes": [
+    {
+     "title": "What’s fixed in Update #2",
+     "items": [
+      {
+       "text": "Fixed incorrect control prompts during the cannon mini-game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the unconscious status did not properly prevent bow usage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved inventory performance to reduce heavy FPS drops when opening it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Kestrel could repeatedly turn in place in certain situations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing staircase geometry in Koschei’s Castle that could cause players to fall out of bounds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved text readability on 4K resolutions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "English localization and voiceover fixes",
+     "items": [
+      {
+       "text": "Fixed Russian voice lines playing in the English version in several scenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Brazen’s voice lines playing in Russian in English audio.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Russian voice lines during the gorodki mini-game in the English version.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a mixed-language dialogue issue where one character spoke Russian while another spoke English.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Russian voice lines for mushroom characters in the English version, including dialogue in the 3/9 finale.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Russian voice lines in the English version of the “Lost Children” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thank you again for sticking with us and continuing to share feedback. We’re reading it carefully and will keep working on additional fixes and improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 13,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "13 fixes",
+   "keyChanges": [
+    "Fixed incorrect control prompts during the cannon mini-game",
+    "Fixed an issue where the unconscious status did not properly prevent bow usage",
+    "Improved inventory performance to reduce heavy FPS drops when opening it"
+   ],
+   "sourceIds": [
+    "steam-2461440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2461440/view/1830797770230128"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-22T09:17:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-2461440",
+      "checkedAt": "2026-12-31T00:24:02.614Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:02.614Z"
+  },
+  {
+   "id": "bylina-319454@1",
+   "gameId": "bylina-319454",
+   "displayName": "Update 1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-21T11:47:07.000Z",
+   "notes": [
+    {
+     "title": "Fixes and improvements",
+     "items": [
+      {
+       "text": "Fixed an issue where players could get stuck near the blacksmith area in Vorosha.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where Grimwood could become stuck in the air after a dash attack, making the fight impossible to finish.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Localization",
+     "items": [
+      {
+       "text": "Fixed missing English and Chinese translations for the Toad equipment set.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing Chinese localization for the Firebird armor description.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed placeholder text appearing in Spark Companion notifications in Chinese.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed English text appearing in the Save Game / Load Game menu in Chinese localization.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed placeholder text appearing in Tornado notifications across Russian, English, and Chinese.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Audio",
+     "items": [
+      {
+       "text": "Fixed an issue in the English version where the Firefly spoke Russian in an early cutscene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a dialogue timing issue in the English version of the conversation with Darena, where the voiceover did not match the displayed text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 9,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "9 fixes",
+   "keyChanges": [
+    "Fixed an issue where players could get stuck near the blacksmith area in Vorosha",
+    "Fixed placeholder text appearing in Spark Companion notifications in Chinese",
+    "Fixed placeholder text appearing in Tornado notifications across Russian, English, and Chinese"
+   ],
+   "sourceIds": [
+    "steam-2461440"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2461440/view/1830163047268285"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-21T11:47:07.000Z",
+      "verification": "official",
+      "sourceId": "steam-2461440",
+      "checkedAt": "2026-12-31T00:24:02.613Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:02.613Z"
+  }
+ ],
+ "issues": []
+}

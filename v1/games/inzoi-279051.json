@@ -1,0 +1,2410 @@
+{
+ "game": {
+  "id": "inzoi-279051",
+  "igdbId": 279051,
+  "name": "Inzoi",
+  "cover": {
+   "imageId": "co8pfe",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8pfe.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar3mjw",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar3mjw.jpg"
+  },
+  "ps5Release": "2027-03-31",
+  "ps5ReleasePrecision": "quarter",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "inzoi-279051@0.12.3",
+   "gameId": "inzoi-279051",
+   "displayName": "Hotfix 0.12.3",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-17T02:01:29.000Z",
+   "notes": [
+    {
+     "title": "◽️ Build Version",
+     "items": [
+      {
+       "text": "Windows PC Steam: 20261215.18070.W",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Mac Steam: 20261215.18069.M",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay",
+     "items": [
+      {
+       "text": "Fixed an issue where roommate Zois would occasionally be separated from their family",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where moving to another city would not work properly after loading save data from before July 2025",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Zois' arms would move abnormally when they lay down while holding food",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where some NPCs' hair would display abnormally depending on the distance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved the issue where the Hunger need could decrease rapidly depending on the type of food.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where facial expressions would not play during certain singing and acting interactions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the powder puff would not be displayed during the \"Get Makeup Done\" interaction on filming sets",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Build Mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where placed objects would disappear after saving in certain save files",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "After the update, newly placed objects in affected save files will be saved properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "However, please understand that objects that had already disappeared before the update were not recorded in the save file and cannot be recovered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where handrail designs could not be changed on curved walls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Canvas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where certain objects would disappear when placing existing Canvas Property Presets",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the texture position of existing Canvas Outfit Presets would change",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Crash Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed certain Mac crash issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Other Issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a user cheat to unlock outfits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "UnlockCAZCatalog [true/false]: Allows all Zois to use locked outfits and hair during Character Customization.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This only applies while the cheat is enabled. Disabling the cheat will re-lock any outfits and hair used with the cheat. (Already unlocked outfits and hair will remain available.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For game stability, all mods will be automatically disabled when updates or patches are applied.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can reactivate them afterwards, so please keep this in mind.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can check the issues we’re currently investigating on the Known Issues Page.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As always, you can also share issues through the following channels:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "inZOI Official Support Page / Official Discord Channel / Steam Discussions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ll continue working to make inZOI more stable and enjoyable for everyone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The inZOI Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 12,
+    "balance": 0,
+    "other": 15,
+    "ps5": 0
+   },
+   "headline": "2 new things, 12 fixes and 15 other changes",
+   "keyChanges": [
+    "Improved the issue where the Hunger need could decrease rapidly depending on the type of food",
+    "Added a user cheat to unlock outfits",
+    "Fixed an issue where roommate Zois would occasionally be separated from their family"
+   ],
+   "sourceIds": [
+    "steam-2456740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2456740/view/1852363463727223"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-17T02:01:29.000Z",
+      "verification": "official",
+      "sourceId": "steam-2456740",
+      "checkedAt": "2027-01-01T05:16:25.056Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2027-01-01T05:16:25.056Z"
+  },
+  {
+   "id": "inzoi-279051@0.12.2",
+   "gameId": "inzoi-279051",
+   "displayName": "Hotfix 0.12.2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-08T09:06:13.000Z",
+   "notes": [
+    {
+     "title": "◽️ Game Version",
+     "items": [
+      {
+       "text": "Windows PC Steam: 20261208.17895.W",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Mac Steam: 20261208.17894.M",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "◆ Additional Notice (Added on December 9)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The following details were omitted from the December 8 hotfix notes and have been added for your information.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The appearances of limited-time collab NPCs are protected by copyright and have been updated so they can no longer be uploaded to or downloaded from Canvas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Accordingly, any previously saved presets of these appearances (including presets downloaded from Canvas and presets manually saved to your PC) have been deleted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Zois that were previously played using these NPC appearances will have their faces changed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay",
+     "items": [
+      {
+       "text": "Fixed an issue where only a Zoi's animation would play without the swing set moving",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where fan Zois would move to the property entrance and return during a fan meetup event",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where interactions would occasionally not start immediately when a star starts a conversation with a fan during a fan meetup event",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where babysitters would not properly care for toddlers feeling Uncomfortable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Zois would not appear in the partner Zoi list when using the \"Create a Child with Medical Help\" interaction",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the \"Guest\" role name would still be displayed even after moving in together through marriage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where some items would not be applied when applying a saved stage preset to another team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "CAZ",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where some preset thumbnails would take a long time to load in CAZ",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Build Mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where the \"Makeup Kit\" furniture could not be rotated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "UI/UX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where some text in the Smart Zoi \"Give Prompt\" pop-up was not translated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Nova Agency Bubbly icon was displayed incorrectly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the description for the \"Put in Fish\" interaction on the fish tank appeared awkward when the interaction was unavailable due to not holding a fish",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added an info message regarding employment in other cities next to the filter in the Career app.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Canvas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where My Texture was applied rotated on the \"Dried Flower Vertical Canvas Frame\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Crash Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where crashes occurred when installing multiple mods on Mac",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where crashes occurred due to certain UI mods",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Other Issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where Windows rendering options were displayed on Mac",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated the CONNECT mods menu on Mac to be temporarily disabled",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Support is planned for a future update",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved an issue where loading on a black screen lasted for an extended period when starting a new game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "For game stability, all mods will be automatically disabled when updates or patches are applied.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can reactivate them afterwards, so please keep this in mind.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "※ You can check the issues we’re currently investigating on the Known Issues Page.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As always, you can also share issues through the following channels:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "inZOI Support Page / Official Discord / Steam Discussions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ll continue working to make inZOI more stable and enjoyable for everyone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The inZOI Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 17,
+    "balance": 0,
+    "other": 20,
+    "ps5": 0
+   },
+   "headline": "2 new things, 17 fixes and 20 other changes",
+   "keyChanges": [
+    "Added an info message regarding employment in other cities next to the filter in the Career app",
+    "Improved an issue where loading on a black screen lasted for an extended period when starting a new game",
+    "Fixed an issue where only a Zoi's animation would play without the swing set moving"
+   ],
+   "sourceIds": [
+    "steam-2456740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2456740/view/1851095567590503"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-08T09:06:13.000Z",
+      "verification": "official",
+      "sourceId": "steam-2456740",
+      "checkedAt": "2027-01-01T05:16:25.053Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2027-01-01T05:16:25.053Z"
+  },
+  {
+   "id": "inzoi-279051@0.12.1",
+   "gameId": "inzoi-279051",
+   "displayName": "Hotfix 0.12.1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-04T06:12:24.000Z",
+   "notes": [
+    {
+     "title": "◽️ Build Version",
+     "items": [
+      {
+       "text": "Windows PC Steam: 20261203.17797.W",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Mac Steam: 20261203.17795.M",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay",
+     "items": [
+      {
+       "text": "Fixed an issue where certain affair conversations could occur as group conversations during autonomy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved autonomy conversations to flow more naturally when Smart Zoi is enabled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where items held in a Zoi's hand could disappear during an Award Ceremony",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the \"Kiss at the Desk\" animation could play facing an awkward direction",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where cities would occasionally become rundown automatically",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If your Save Data has already become rundown, you can fix it in Edit City (M) - City Appearance - Adjust Environment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where a school schedule could be created on a holiday during relocation for a Zoi attending school",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Zois attending school would go to school without wearing their school uniform after relocation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where uploading to Bubbly was unavailable when playing as a family in the new city after relocation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where stage requests could be canceled when teaming up with a Zoi living in another city",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the audience would stop moving during the latter part of THE SQUAD Concert",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Building",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where the EnableFreeEditMode (Free Editing Mode) cheat was not applied to certain furniture",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "UI/UX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issues related to the Edit Stage UI",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Stage Concept settings could not be configured when UI Size was set to Medium or higher",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the feature for adding Custom Music would not work",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some other issues where certain features behaved awkwardly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where an awkward UI was displayed when registering a Social Event in the original city while traveling",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Mission icon was displayed incorrectly for Artists employed at Nova Agency",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Canvas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where Canvas profile photos might not be displayed in the in-game browser",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Crash",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed certain crash issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Miscellaneous",
+     "items": [
+      {
+       "text": "Issue where it becomes impossible to enter the game when DX11 is set in Options - Graphics - Rendering Mode",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "You can resolve this issue by going to the inZOI page on Steam, navigating to Manage - Properties - General - Launch Options, and entering \" -d3d12\".",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "For game stability, all mods are automatically disabled when an update or patch is applied.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please note that you can re-enable and use them afterward.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "note": true
+      },
+      {
+       "text": "You can check the issues we are currently investigating on the Known Issues Page.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can also share issues through the following channels as usual:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "inZOI Official Support Page / Official Discord Channel / Steam Discussions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The inZOI Team remains committed to providing our Creators with a more stable and enjoyable gameplay experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The inZOI Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 18,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 18 fixes and 12 other changes",
+   "keyChanges": [
+    "Improved autonomy conversations to flow more naturally when Smart Zoi is enabled",
+    "Fixed an issue where certain affair conversations could occur as group conversations during autonomy",
+    "Fixed an issue where items held in a Zoi's hand could disappear during an Award Ceremony"
+   ],
+   "sourceIds": [
+    "steam-2456740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2456740/view/1851095567576566"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-04T06:12:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-2456740",
+      "checkedAt": "2027-01-01T05:16:25.050Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2027-01-01T05:16:25.050Z"
+  },
+  {
+   "id": "inzoi-279051@0.12.0",
+   "gameId": "inzoi-279051",
+   "displayName": "Patch 0.12.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-02T08:44:07.000Z",
+   "notes": [
+    {
+     "title": "◽️ Build Version",
+     "items": [
+      {
+       "text": "Windows PC Steam: 20261201.17726.W",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Mac Steam: 20261201.17724.M",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "■ DLC",
+     "items": [
+      {
+       "text": "[inZOI: Spotlight]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A new DLC titled “inZOI: Spotlight” is now available and can be downloaded for free during inZOI’s Early Access period.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For more information on the DLC and its included content, please refer to the dedicated post here.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "■ Gameplay",
+     "items": [
+      {
+       "text": "[Career]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pop idol career at Dowon’s Adam Entertainment has been updated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Zois can become trainees by applying for an audition or by getting scouted in public.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Trainees spend their workdays preparing for performance reviews held every week.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After making their debut, pop idols receive income after events and face various crises and opportunities.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New interactions with coaches, producers, team members and other pop idols have been added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Pop idols can receive experience boost by showing friends and household members a practiced song or dance as well as by receiving lessons as a trainee.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you do not have inZOI: Spotlight DLC, performances will be simulated in a rabbit hole.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Bubbly]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The in-game social media app, Bubbly, has been added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Occurrences of certain events can be selected to be posted to Bubbly’s feed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Posts can also be manually created using custom text and images.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Posts by other Zois in the city can be viewed from the feed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "News regarding famous Zois can also be found in the feed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Using certain hashtags in a post can cause the Zoi to receive related direct messages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Business]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Zois can apply for a job at small businesses.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Recruitment and My Information tabs have been added to the Business mobile app.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Unlike careers, jobs at small businesses can be applied through the Business app’s Recruitment tab.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Salary for these jobs are determined by the Zoi’s current level of the preferred skill for that position.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Employees are expected to complete given missions specific to their jobs during work hours.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pressing the play button next to missions automatically prompts the Zoi to initiate that interaction.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Business owners can adjust their own work schedule.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Firing an employee lowers the business owner’s business relationship with that former employee and may restrict hiring that Zoi again in the future.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Business owners can give a tip to an employee once per day.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In restaurants, business owners can decide whether to not accept any more customers for that day.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Washing hair interaction has been added for hair salons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Travel]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Even when traveling to another city, the Zoi will move back to the original city if a schedule or social event needs to be attended to there.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Schedule at a different city in the family calendar can be accessed instantly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A Zoi in a foreign city who is homesick may take public transportation to return to their home city.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Even when in another city, outstanding expenses and career-related events (like salary, promotion, and business income) from the original city are transacted according to schedule.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Zois can communicate with Zois from other cities via phone calls and text messages as well as invite them to the controlling Zoi’s city and vice-versa.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Music]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Music playlist can be used on a speaker to view and edit playlists of all available genres as well as upload local MP3 files to any playlist.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Music currently playing can be stopped using a remote controller.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "inZOI’s official soundtrack can be listened to through speakers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some natively provided track titles and genre names have been changed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Vehicles]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The driving quality of advanced driving mode has been improved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Auto-move via vehicle can be done with all vehicle types.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Driving quality and simulation of NPC-driven vehicles have been improved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Map]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A search bar has been added to the map screen to make it easier to find properties.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A residential property’s name, description, image, and visiting Zois can be edited.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Households with baby Zois can also move to a different property.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Abandoned properties still retain all the previous furniture and layout.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Others]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A holiday-inspired theme has been applied to the in-game lobby.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hovering the mouse over an item for sale displays the item’s name and selling price.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Items not for sale only display the name and not the price.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The price of medicines have been reduced to 20 Mew and vitamins to 10 Mew.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Appearances of ghosts have been improved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "■ Simulation",
+     "items": [
+      {
+       "text": "[Fame & Reputation]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fame and reputation have been added for Zois.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fame determines how recognizable the Zoi is, and reputation determines if the Zoi is rated by others positively or negatively.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "However, famous Zois and Zois working in the entertainment industry do not react to other famous Zois.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New interaction categories for famous Zois and interacting with famous Zois have been added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Famous Zois receive different reactions depending on whether their reputation is positive or negative.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Common daily occurrences affect fame and reputation by small amounts, but major occurrences have much greater effects on these values.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Urges connected to the Zoi’s current level of fame and reputation may appear.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rewards are given when reaching a new level of fame, and these can be viewed from the Zoi card.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Zois that reach a high level of fame are designated as a famous Zoi with a special badge, and Famous Zois can acquire fans.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fans immediately recognize their celebrity Zoi and react differently based on their traits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Famous Zois can receive gifts from anonymous fans that appear in front of their home.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If a famous Zoi appears in open public areas, fans may start gathering around that Zoi.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Famous Zois can take a selfie with a fan they’ve known for a long time and store that photo on a picture frame.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "VIP zones in lounges located in Dowon and Bliss Bay are only accessible by Zois with a very high level of fame.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "However, Zois with not enough fame can still enter these VIP zones if they are accompanied by the famous Zoi.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If an ineligible Zoi tries to enter a VIP zone, they will be restricted by the security guard.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A donut can be purchased from the Meow Store that lowers a Zoi’s fame level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Skill]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Performance skill has been divided into singing and dancing skills.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reading performance-related books raises the related skill to a certain level, but reaching higher levels requires actual practicing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Higher singing skill levels unlock new songs and singing-related interactions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dancing skill level can be raised by practicing in front of full-length mirrors and on cheerleading mats, with more routines unlocked at higher levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reaching higher levels can lead to more incentive opportunities.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Receiving more applause while busking gives more skill experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Interaction]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Using romantic interactions on another Zoi while in another romantic relationship is deemed as cheating and can be negatively reacted by Zois nearby who witness these behaviors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Previous interactions with another Zoi impact future interactions with that Zoi to a greater extent.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Missing objects needed to complete an interaction or cook a dish are displayed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Items can be dragged from the inventory to a desired location on the screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Using the right mouse button while holding the item rotates it.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Ghosts can also use active mode to punch and throw held objects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Money can be given to a Zoi not from the same household.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Knocking on a door of a Zoi that the knocking Zoi has no relationship with still prompts the other Zoi to answer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Talk on the phone interaction that has no targeted Zoi but can still raise social needs has been added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rest on the sunbed and do yoga interactions have been added as group activities.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cancelling a repeating interaction stops the Zoi’s animation quicker.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Computers can be used on dining tables as well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Wash face interaction has been removed from kitchen sinks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Eat snack and drink beverage interaction has been added for while laying on a bean bag.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Simple athletic interactions like stretching and playing with a ball does not automatically change the Zoi’s outfit to sportswear.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Practice dribble continues the animation without stopping in the middle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Zois awaiting their turn in a group activity cheers on the other Zoi that’s currently in their turn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Autonomy]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Autonomy behaviors have been improved to provide more variety and better express each Zoi’s traits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "NPC Zoi crowds can include entire households, not just individuals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All households in the city can be viewed from the map screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "These households can be edited from this menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Zois spawn at a more natural rate and roam around the city more naturally.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Zois select other Zois for group activities with whom they have better relationships with.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Certain multitasking interactions are performed autonomously.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Autonomous Zois with needs to be met stop their current interaction to resolve their most immediate needs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Autonomy plans that cannot be performed are skipped rather than it terminating the entire script.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Multi-select has been added for setting business object permissions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Zois with the single-hearted trait who are currently in a relationship do not initiate romantic interactions with another Zoi.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Child Zois autonomously gather at the playground to play with other children.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Babysitting has been improved for babysitters to behave more naturally.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Zois autonomously line up when needing to wait their turn on a kiosk.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Needs deplete in rabbit hole events at the same rate as they do for live events.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hunger is automatically recovered during lunch time at school or work, and bathroom need is automatically recovered when it gets too low.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sleep need only recovers when selecting to go to sleep.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Permission]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Doors can be set to remain opened or closed and must be manually interacted with to change its open/close status.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Doors can be designated as main entrance door and entrance door, and Zois arriving at that property will prioritize their movements to the main entrance then the entrance door.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Zois that knock on a door and enter are designated as guests.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If the home owner asks the guest Zoi to leave, they lose their guest designation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Social Event]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In create schedule, the schedule’s title, duration, location, and recommended actions can be set.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A single social event is divided into multiple phases to invoke dramatic scene changes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More situations have been added to be asked out on a date.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Minor details have been improved for test taking and wedding social events.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Memory]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Emotional records are stored in the dedicated memory interface.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The latest 200 memories for each household of a save file can be viewed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Memories with another Zoi can be viewed from that Zoi’s profile card.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Zois who have important memories with another Zoi will be displayed with a special marker when hovered with the mouse.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "What another Zoi thinks of the controlling Zoi can also be viewed from that other Zoi’s profile card.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Others]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The number of in-game days played is displayed on the respective save file and its manage city screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "■ Create a Zoi",
+     "items": [
+      {
+       "text": "[New Items]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Face Presets (Female): 9",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Face Presets (Male): 7",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hairstyles: 5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tops: 2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bottoms: 2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shoes: 2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[New Items - Unlockable]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cool Casual Pop Idol Outfit Sets (Male): 5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Squad Pop Idol Outfit Sets (Female): 6",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Improvements]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Odd eyes (heterochromia) have been added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "My texture can have repetitions turned off, background removed, and rotated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All spaces required are automatically filled in when creating a new Zoi.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A select all button has been added to multi-selectable instances.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "■ Build Mode",
+     "items": [
+      {
+       "text": "[New Items]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Objects (Interaction): 106",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Objects (Build Mode): 13",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tiles & Textures: 51",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Curved Walls & Rounded Rooms",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Improvements]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Empty properties can be edited from the map screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The change in property value as a result of the edit is applied and incurred to the next purchaser of the property.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Resizing walls automatically adjust any connected walls to allow for easier edits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Multiple objects of certain same categories can be moved simultaneously.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Alt can be held to move one piece of a connected furniture individually.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If snap is turned off, holding the rotate button causes the object to rotate continuously.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When outside a property, the entire property is shown even when in top camera view.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A select all button has been added to multi-selectable instances.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Doors and windows can be placed vertically on top of each other.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Exposed doors can be placed on partial walls.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The width and height of wall textures can be adjusted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sort feature has been added for furniture and craft tabs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3D printers can be used outside of home in other properties.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Confiscated furniture can be clicked to be easily removed, repaying any outstanding debt with the sold amount.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Eight types of floor tile objects can be placed 1 meter outside the property.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "123 types of objects can be placed via free placement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Certain objects have been grouped into categories for easier navigation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adam Entertainment (Dowon) has been modified and has two floors added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Concert venues in Dowon and Bliss Bay have been modified to allow stage performing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "An option can be turned on to hide walls that block the walking views during shoulder camera view.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "WASD movement can be used while walking up and down stairs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "■ System",
+     "items": [
+      {
+       "text": "[Smart Zoi]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When Smart Zoi is enabled, Zois can be commanded to do certain tasks by entering the desired task in natural language.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Smart Zoi’s understanding of context and behavior has been improved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Simplified Chinese language support for Smart Zoi has been added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Prompt application quality for English has been improved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[Improvements]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Continue button in the in-game lobby has been changed to load the latest save file.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The previous continue button has been renamed to load game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Snap feet to ground can be used when creating AI emotes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Maximum frame rates for the in-game lobby and Create a Zoi can be adjusted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "AMD FSR support has been updated to 4.1.1.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Ray traced shadows have been turned off for the in-game lobby to improve performance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "■ Canvas",
+     "items": [
+      {
+       "text": "Accessing Canvas from in-game opens the page within the client and no longer opens an external browser.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "CurseForge account can be linked to a Canvas account to be displayed on the Canvas page.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "■ Mod",
+     "items": [
+      {
+       "text": "[Asset Library]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "inZOI Asset Library has been added to allow modders to download only the assets they need, reducing the overall installation size of the ModKit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After this patch, previously installed sample mods, original resources, and DCC plugins will be deleted from the installation directory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If any sample file was modified to be used in projects, please backup those files to a different folder before updating.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Custom mod projects unassociated with provided assets will not be deleted after the patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As previously connected Maya plugins may not work correctly after the update, please redownload the Maya plugin from inZOI Asset Library to reconnect it to the ModKit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[macOS]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In-game mod support for macOS has been added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Downloaded mods can be used in-game on macOS versions of inZOI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mods downloaded from CONNECT are not currently supported on the Mac App Store version of inZOI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "MCP (in-game version) can be utilized to connect an LLM directly to the client to create and package mods.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "inZOI ModKit is not supported on macOS.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[In-Game]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Zoi presets and attached data from in-game can be extracted as a preset file.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mods that contain no graphic or audio assets can be freely enabled and disabled while playing a save and without needing to restart the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mod control overlay interface has been added to enable and disable mod UI panels and key mappings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mod manager and save files display which save files certain mods and mod items are being used in.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The local file directory of a selected mod can be opened from the mod manager.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The current mod list can be refreshed to show newly added mods without needing to restart the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[ModKit]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The API has been updated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you previously used the API or any related features in your created mods or features, changes may be required to match the applied updates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Zoi Preset Wizard has been added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Use extracted Zoi preset data to easily create a custom Zoi preset.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The furniture workspace state panel has been added to the furniture workspace.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When changing meshes for individual states, the corresponding StateVariation data is now automatically linked and synchronized.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New CLI commands for UI mods have been added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Control character movement and vehicle speed multipliers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Retrieve detailed lot information",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Add and control world map markers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pause and control visual effects (FX)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Expanded trigger types have been added to allow in-game smartphone mod apps to respond to a wider variety of situations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New CLI commands for viewing and changing global game keybindings by category have been added.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Reassign or unbind configurable keys, or reset them to their default values.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Modified keybindings are saved to the user's settings and remain in effect even if the mod is disabled.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "A new “key layer” system for mod-specific controls without overwriting existing keybindings has been added.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Mod-specific keybindings can be defined through a keylayers.json file, while CLI commands can be used to activate, deactivate, or switch layers.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "If layers from multiple mods overlap, the higher-priority layer takes precedence. When a mod is unmounted, its corresponding layer is automatically deactivated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When a mod is created or edited through MCP (Model Context Protocol), a tag identifying the mod as having been created using AI is automatically recorded in the mod settings and plugin metadata.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When packaging a local mod through ModKit, the build output is now automatically saved to inZOI/Mods, ensuring that it is always placed in the game's recognized mod directory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The default mesh scale in the preview viewport has been increased to make editing more convenient.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dragging and dropping textures into the Asset Browser is now enabled by default as an officially supported feature, and unnecessary configuration options have been removed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The slot editing workflow within the Workspace has been improved for greater usability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Toilet04 has been added to the asset whitelist available for mod creation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "■ Bug Fixes",
+     "items": [
+      {
+       "text": "A detailed list of bug fixes is available on the official inZOI Forum.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Your feedback greatly helps us improve the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 2,
+    "balance": 0,
+    "other": 225,
+    "ps5": 0
+   },
+   "headline": "3 new things, 2 fixes and 225 other changes",
+   "keyChanges": [
+    "New interactions with coaches, producers, team members and other pop idols have been added",
+    "New interaction categories for famous Zois and interacting with famous Zois have been added",
+    "Your feedback greatly helps us improve the game"
+   ],
+   "sourceIds": [
+    "steam-2456740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2456740/view/1851095567567535"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-02T08:44:07.000Z",
+      "verification": "official",
+      "sourceId": "steam-2456740",
+      "checkedAt": "2027-01-01T05:16:25.041Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2027-01-01T05:16:25.042Z"
+  }
+ ],
+ "issues": [],
+ "contentLaunches": [
+  {
+   "id": "inzoi-279051@2026-12-02",
+   "name": "\"inZOI: Spotlight\" DLC",
+   "kind": "dlc",
+   "date": "2026-12-02"
+  }
+ ]
+}

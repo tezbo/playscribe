@@ -1,0 +1,1022 @@
+{
+ "game": {
+  "id": "breathedge-2-252870",
+  "igdbId": 252870,
+  "name": "Breathedge 2",
+  "cover": {
+   "imageId": "coct26",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coct26.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2ck5",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2ck5.jpg"
+  },
+  "ps5Release": "2026-12-31",
+  "ps5ReleasePrecision": "year",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "breathedge-2-252870@0.8.11",
+   "gameId": "breathedge-2-252870",
+   "displayName": "Patch 0.8.11",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-29T14:29:37.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dialogue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dying during an active dialogue interrupted it and blocked progression. Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Dying during the jammer's dialogue caused the dialogue to play back with the processing effect afterwards. Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Baby's dialogue when activating the relax room now starts with a delay instead of immediately.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Quests",
+     "items": [
+      {
+       "text": "The 10g antenna petals now count toward the quest once they're opened 80%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On Easy difficulty, the quest to raise cold resistance to 100 wouldn't complete until you reached 130. It now completes at 100 as well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue in the quest with plugging in the wires at the station.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The taxi inspection quest could be completed by opening and closing the same element over and over. Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the display of resources required to repair the 10g antenna hinge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Flying far away from the engine right as it exploded didn't count toward the quest. Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Items & Interface",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Leaving the recycler processing food and going to sleep didn't speed up the processing. Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The bone handle on the crowbar didn't visually update when broken or replaced until you returned to the crafting bench. Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the item stack display in the quick access slot when changing its amount by splitting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Debuff statuses weren't displayed on the panel after loading a save. Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Other",
+     "items": [
+      {
+       "text": "Cop robots now respawn after being killed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 10,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "10 fixes and 6 other changes",
+   "keyChanges": [
+    "Dying during an active dialogue interrupted it and blocked progression. Fixed",
+    "Fixed an issue in the quest with plugging in the wires at the station",
+    "Fixed the display of resources required to repair the 10g antenna hinge"
+   ],
+   "sourceIds": [
+    "steam-2412960"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2412960/view/1844751498234425"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-29T14:29:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-2412960",
+      "checkedAt": "2026-12-31T00:24:01.867Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:01.867Z"
+  },
+  {
+   "id": "breathedge-2-252870@0.8.10",
+   "gameId": "breathedge-2-252870",
+   "displayName": "Patch 0.8.10",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-23T04:42:48.000Z",
+   "notes": [
+    {
+     "title": "Quests",
+     "items": [
+      {
+       "text": "The mud statue now shows 3 markers instead of one; markers disappear as the sculpture is completed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The trajectory path for the mud ball now points to the center of the sculpture instead of the head.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The snowman could have both the carrot and the cigarette as a nose at the same time, and both counted toward the quest. Now only one nose item counts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue with placing the alphabet letters on the taxi sign in Spanish (Latin America). Regular Spanish worked correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Getting stuck",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed getting stuck in the Station Caretaker while installing parts — if it happens, the character is now moved up and out.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed getting stuck while installing antenna parts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed getting stuck in the niche of Chuck's taxi.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The white toilet door no longer shifts after loading, so you can't get stuck in it anymore.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved collisions for the training dummies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Interface & Encyclopedia",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Steam Deck UI buttons that required pressing the right trackpad.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The fried worm is now correctly categorized as food instead of a consumable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added an encyclopedia entry for the fried worm.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removed some encyclopedia entries about characters you'll only meet in upcoming chapters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Opening the encyclopedia by examining a collectible now takes you to the collectibles entry instead of the start page.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The journal scrollbar was missing with 5 tasks (it only appeared from 6), so in some languages you could only scroll with the mouse wheel or gamepad. Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed the character window — resistances weren't being displayed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Sleep can now be interrupted with Esc or the Cancel button on gamepad.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the stabilization hint staying on screen forever after getting past the turret at the ticket office.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Other",
+     "items": [
+      {
+       "text": "Reduced movement speed penalties from the fatigue, overeating and overload debuffs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed respawning of moles after they're destroyed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 8,
+    "balance": 1,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "2 new things, 1 balance change, 8 fixes and 9 other changes",
+   "keyChanges": [
+    "Improved collisions for the training dummies",
+    "Added an encyclopedia entry for the fried worm",
+    "Reduced movement speed penalties from the fatigue, overeating and overload debuffs"
+   ],
+   "sourceIds": [
+    "steam-2412960"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2412960/view/1844751498217375"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-23T04:42:48.000Z",
+      "verification": "official",
+      "sourceId": "steam-2412960",
+      "checkedAt": "2026-12-31T00:24:01.866Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:01.866Z"
+  },
+  {
+   "id": "breathedge-2-252870@0.8.9",
+   "gameId": "breathedge-2-252870",
+   "displayName": "Hotfix 0.8.9",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-13T08:55:53.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Suit's English voiceover has been fully re-recorded and replaced, with the actor who voiced the first part of the game. Breathedge was written and voiced in Russian first, and Suit carries most of the game's humor — which also makes him the hardest part to carry over into another language. This work was about bringing the English performance closer to the character as he was originally written.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed errors in the encyclopedia texts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed hyperlinks in the encyclopedia.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved optimization for Steam Deck.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an issue where putting the dummy in the locker wasn't counted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the marker wasn't placed on the chief's head after his body exploded.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "4 fixes and 1 other change",
+   "keyChanges": [
+    "Fixed errors in the encyclopedia texts",
+    "Fixed hyperlinks in the encyclopedia",
+    "Fixed an issue where putting the dummy in the locker wasn't counted"
+   ],
+   "sourceIds": [
+    "steam-2412960"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2412960/view/1843481262699040"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-13T08:55:53.000Z",
+      "verification": "official",
+      "sourceId": "steam-2412960",
+      "checkedAt": "2026-12-31T00:24:01.863Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:01.864Z"
+  },
+  {
+   "id": "breathedge-2-252870@0.8.8",
+   "gameId": "breathedge-2-252870",
+   "displayName": "Hotfix 0.8.8",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-09T16:39:33.000Z",
+   "notes": [
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Alt + Enter once again toggles fullscreen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed getting stuck while installing the loudspeaker on the station roof.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "After breaking the ice off the Zarya engines, the starter handle didn't respond and still reported that ice was present. Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you saved and quit to the menu right after killing the 5 larvae that come out of the WTF, the quest wouldn't advance after loading. Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Knocking the ice off the pump in the taxi complex didn't always start it. Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "In certain cases the quest wouldn't advance after knocking the lock off the intercom — the stage about finding the battery on the roof wasn't given. Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed getting stuck near the \"Police\" sign.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed getting stuck in the jammer when the WTF spat you out, if you jumped at the moment it landed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you saved during the station chief's explosion before the head appeared on the scene, the head would never appear. Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "It was possible to save at the very start of the intro scene, before the suit appeared on the locker left by the kid — loading such a save would lock up the game. Saving in the starting scene is now only available after the kid leaves the train car.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The grate inside the Pornhubble could be broken with the crowbar — now only the cutter works.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The train door with the coffinbot and the drillers' round door could be opened with the crowbar — now only the screwdriver works.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Pitpackomats no longer shift out of place from shaking while in use.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Intel Core Ultra crash",
+     "items": [
+      {
+       "text": "We fixed a FatalError caused by an outdated Intel(R) AI Boost driver on Intel Core Ultra processors (Core Ultra 5 / 7 / 9, both H and HX series). If you still run into this after updating to 0.8.8, please write to us at",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "info@breathedge.com",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "As a reminder, the most common issues are covered in our FAQ:",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 13,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "13 fixes",
+   "keyChanges": [
+    "Alt + Enter once again toggles fullscreen",
+    "Fixed getting stuck while installing the loudspeaker on the station roof",
+    "Knocking the ice off the pump in the taxi complex didn't always start it. Fixed"
+   ],
+   "sourceIds": [
+    "steam-2412960"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2412960/view/1843481262689645"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-09T16:39:33.000Z",
+      "verification": "official",
+      "sourceId": "steam-2412960",
+      "checkedAt": "2026-12-31T00:24:01.863Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:01.863Z"
+  },
+  {
+   "id": "breathedge-2-252870@0.8.7",
+   "gameId": "breathedge-2-252870",
+   "displayName": "Hotfix 0.8.7",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-04T16:23:08.000Z",
+   "notes": [
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed 5120×1440 resolution not applying — it used to reset back to 3840×1080.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reworked door open/close logic for multiple objects: previously, when one object left the doorway, the doors could close on the character and trap them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "It was possible to save at the very end of the shuttle flight, before the character got up from the couch — loading that save broke the game (the character would get stuck). Saving is now only available after fully exiting the flight scene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The detachable yoke at the depot could break saving and loading in some cases. Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Attendant's mechanics when body parts got stuck inside it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The train crate, lamp shades, robots and doors could be dismantled with the crowbar — these objects can now only be unscrewed with the Twister.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The \"Debug Pornhubble\" task had no marker until the grate was cut. Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "About the taxi letters",
+     "items": [
+      {
+       "text": "Just to be clear: there is no bug with the taxi letters. We've received an endless number of messages saying the alphabet letters are placed differently than in the demo — yes, they are. They're now scattered within a 20-meter radius instead of sitting in one pile.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "About broken saves",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've also received a few tickets about saves not working after the update, with the character falling through the world. We checked every save that was sent to us and they all load correctly on our end. If you've run into this, please write to us at info@breathedge.com — we'd like to look into it properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 7,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "7 fixes and 3 other changes",
+   "keyChanges": [
+    "Fixed 5120×1440 resolution not applying — it used to reset back to 3840×1080",
+    "The detachable yoke at the depot could break saving and loading in some cases. Fixed",
+    "Fixed the Attendant's mechanics when body parts got stuck inside it"
+   ],
+   "sourceIds": [
+    "steam-2412960"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2412960/view/1842846814447145"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-04T16:23:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-2412960",
+      "checkedAt": "2026-12-31T00:24:01.862Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:01.862Z"
+  },
+  {
+   "id": "breathedge-2-252870@0.8.6",
+   "gameId": "breathedge-2-252870",
+   "displayName": "Hotfix 0.8.6",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-02T14:22:52.000Z",
+   "notes": [
+    {
+     "title": "Balance",
+     "items": [
+      {
+       "text": "Reduced food, water and fatigue drain rates by 15% in standard mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "We received a lot of feedback about how fast hunger and thirst drain, and based on it we decided to slow things down — in our view this should make the game feel better to play. As a reminder, if the game still feels too demanding, there are Easy and Story difficulties, and you can switch at any point without starting a new game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "DIY upgrades installed into a food or water machine no longer reset to 100 durability when removed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the gamepad would switch on and stay locked, making it impossible to switch back to keyboard.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed the invisible mouse cursor in menus for players with a yoke, wheel or pedals connected.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed the robot at the station not coming out of the door if you died next to it during the first dialogue and respawned on the train.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Battery on the hatch: the quest no longer requires breaking ice if the battery was found somewhere else — any battery from any location now works.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Knocking the ice off the 10g antenna very quickly sometimes didn't count toward the stage and blocked further progress. Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Breaking the ice on the station door didn't always advance the quest. Fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Steam Trading Cards",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Steam Trading Cards have been added to the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 7,
+    "balance": 2,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "2 balance changes and 7 fixes",
+   "keyChanges": [
+    "Reduced food, water and fatigue drain rates by 15% in standard mode",
+    "DIY upgrades installed into a food or water machine no longer reset to 100 durability when removed",
+    "Breaking the ice on the station door didn't always advance the quest. Fixed"
+   ],
+   "sourceIds": [
+    "steam-2412960"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2412960/view/1842846814440485"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-02T14:22:52.000Z",
+      "verification": "official",
+      "sourceId": "steam-2412960",
+      "checkedAt": "2026-12-31T00:24:01.861Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:01.861Z"
+  },
+  {
+   "id": "breathedge-2-252870@0.8.5",
+   "gameId": "breathedge-2-252870",
+   "displayName": "Hotfix 0.8.5",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-01T11:23:22.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Huge thanks to everyone who sent in bug reports and detailed descriptions — almost every fix in this hotfix exists because of you. Please keep them coming, it really helps.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Gravity & Physics",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The yellow training dummy no longer keeps falling in space after being carried out of a gravity zone — gravity now switches off correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The guy's items no longer fall through his model when he dies inside a gravity zone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Doors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Single and double doors now react to carried physics objects (anime figurine, mattress, etc.) — items should no longer get stuck in doorways.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Increased the activation range of the train doors: they now start opening earlier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Removed the incorrect wrench icon from double doors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Quests",
+     "items": [
+      {
+       "text": "Clay balls can no longer get stuck inside already-installed parts of the clay statue: once a part is placed in a slot, that slot is locked for further pieces. If you already have stuck pieces, look for them 1 meter above their intended position. We added an extra check so existing save files aren't broken.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Repairing the Zarya shuttle antenna: the character no longer gets stuck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "\"Repair the speaker\" quest: markers now work correctly. The speaker is highlighted on the HUD when you look at it during the repair stage, and the marker was moved to the oxygen terminal instead of the station hatch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Controls",
+     "items": [
+      {
+       "text": "Fixed controls getting stuck when clicking the train lamp from a certain angle — the camera is no longer locked to horizontal rotation only.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Known issues",
+     "items": [
+      {
+       "text": "We're aware of the problems with AZERTY keyboard layouts and are currently looking into it. A fix will come in one of the upcoming updates — thanks for your patience.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 1,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "1 balance change, 4 fixes and 7 other changes",
+   "keyChanges": [
+    "Increased the activation range of the train doors: they now start opening earlier",
+    "The guy's items no longer fall through his model when he dies inside a gravity zone",
+    "Repairing the Zarya shuttle antenna: the character no longer gets stuck"
+   ],
+   "sourceIds": [
+    "steam-2412960"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2412960/view/1842212951313108"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-01T11:23:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-2412960",
+      "checkedAt": "2026-12-31T00:24:01.860Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:01.860Z"
+  }
+ ],
+ "issues": []
+}

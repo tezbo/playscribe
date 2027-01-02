@@ -1,0 +1,800 @@
+{
+ "game": {
+  "id": "thick-as-thieves-224511",
+  "igdbId": 224511,
+  "name": "Thick as Thieves",
+  "cover": {
+   "imageId": "coc2gk",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc2gk.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar5vgc",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar5vgc.jpg"
+  },
+  "ps5Release": "2026-12-31",
+  "ps5ReleasePrecision": "year",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "thick-as-thieves-224511@hotfix-2026-09-14",
+   "gameId": "thick-as-thieves-224511",
+   "displayName": "Desync Hotfix",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-14T09:39:26.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "A small update to fix some desyncs whilst playing P2P.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 change",
+   "keyChanges": [
+    "A small update to fix some desyncs whilst playing P2P"
+   ],
+   "sourceIds": [
+    "steam-3341000"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3341000/view/1843481262701189"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-14T09:39:26.000Z",
+      "verification": "official",
+      "sourceId": "steam-3341000",
+      "checkedAt": "2026-12-31T00:24:14.035Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:14.035Z"
+  },
+  {
+   "id": "thick-as-thieves-224511@4",
+   "gameId": "thick-as-thieves-224511",
+   "displayName": "Update 4",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-23T15:27:44.000Z",
+   "notes": [
+    {
+     "title": "Changelist",
+     "items": [
+      {
+       "text": "Pickpocket Fairy ammunition increased from 2 to 3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added Slithertaps",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added alarms on stationary vehicles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added breakable glass panes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added difficulty-based game and exit timers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Novice allows much more match and more exit time, and Master Thief allows less",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a bunch of new cosmetic items to the Black Market",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Re-tuned the cost of items in the Black Market",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Already purchased items will not be affected",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where Reset to Defaults incorrectly displayed Space as an input",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where some specialized keys would display in large overlapping text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "There are some new icons, and still-missing icons should use an appropriate font for the space.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a few more keybinds that didn’t work correctly as certain commands, such as left-alt and enter",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed a few places where collectible items would spawn inside of assets in Elway Manor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved guard VO to better distinguish between visual detections and sound investigations, and added new \"vigilant\" state VO to communicate their heightened alertness.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved Gramophone music playback with better playlist randomization, additional tracks and styles, rebalanced volume levels, and disabled auto-shutdown in the Thief's Den so players can choose their own background music.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved environmental audio responsiveness, allowing player tools and interactive objects to react more dynamically to environment acoustics, reflections, and reverb.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjusted AI Sound Stim object audio ranges to better align with AI detection behavior and player expectations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added new sound effect suites for interactive and breakable objects, including unique glass break and shard impacts, truck interactions and alarms, and Slither Sap pipe audio.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "Contract 12, the Contract of Oberon, does not show on map or compass",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Many of the new cosmetic items do not yet have localization into other languages",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 9,
+    "fixed": 3,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "9 new things, 3 fixes and 8 other changes",
+   "keyChanges": [
+    "Added alarms on stationary vehicles",
+    "Added breakable glass panes",
+    "Added difficulty-based game and exit timers"
+   ],
+   "sourceIds": [
+    "steam-3341000"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3341000/view/1835871199315886"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-23T15:27:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-3341000",
+      "checkedAt": "2026-12-31T00:24:14.032Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-31T00:24:14.034Z"
+  },
+  {
+   "id": "thick-as-thieves-224511@3",
+   "gameId": "thick-as-thieves-224511",
+   "displayName": "Update 3",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-10T13:11:58.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Samantha & the Thick As Thieves team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changelist",
+     "items": [
+      {
+       "text": "Added markers for Set Collection mission objectives and Contract objectives",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "They will now appear on the map after gathering a clue that reveals their location",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Revealed items will be visible on the compass when within 20m of them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added Stormy weather variant in Elway Manor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added security device layouts to both maps in Novice mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added more variety and distinctive security device layouts to both maps in Thief mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Chameleon now unlocks after Contract 3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Master Thief difficulty now unlocks after Level 8",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added more loot items to the minor and major loot pool",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue that would cause the camera to jitter when Disguised and having higher FOV",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a handful of return-to-thief's den crashes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reduced distance for the Compass to detect items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed a rare issue where client could become out of sync with matchmaker, preventing matches",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added some more keyboard icons for remapped keys",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Removed operating-system-provided default language from settings when it is not included in our available supported languages list",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where sometimes the mission lobby would display an incorrect mission briefing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that would allow Constables to become alerted while being taken down",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Hauntstable could wander off and not return to his post after being drawn away by an Insult Fairy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where sometimes, the Interact prompt could become unavailable after certain takedowns (The infamous “Hold F” bug)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The intro cinematic is now affected by volume level settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed incorrect character VO when entering main building for the first time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the aerial takedown did not play any takedown related music stingers or VO",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Metal entrance gate to Guildhall now has properly synchronized SFX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved room reverb spatial audio all around to better match room size, wall materials and shape",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added additional audio emitters for pipes, water and cave related objects in Elway Manor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Tristan Fairy will now play VO to better lead the player to the next step of a tutorial phase",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you are enjoying Thick As Thieves, please consider leaving a review here on Steam - it makes a huge difference in supporting the game!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 7,
+    "fixed": 9,
+    "balance": 1,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "7 new things, 1 balance change, 9 fixes and 9 other changes",
+   "keyChanges": [
+    "Added markers for Set Collection mission objectives and Contract objectives",
+    "Added Stormy weather variant in Elway Manor",
+    "Added security device layouts to both maps in Novice mode"
+   ],
+   "sourceIds": [
+    "steam-3341000"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3341000/view/1835236783557519"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-10T13:11:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-3341000",
+      "checkedAt": "2026-12-31T00:24:14.030Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-31T00:24:14.031Z"
+  },
+  {
+   "id": "thick-as-thieves-224511@2.5",
+   "gameId": "thick-as-thieves-224511",
+   "displayName": "Update 2.5",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-05T17:54:24.000Z",
+   "notes": [
+    {
+     "title": "Changelist",
+     "items": [
+      {
+       "text": "Fixed ladder climbing to use rebound key inputs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that prevented the lockpick minigame from using the rebound interact key",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added glyphs for more mouse keybinds",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Mouse sensitivity will apply to ladder climbing",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "If the mouse in question has more than 2 side-buttons, bound side buttons greater than 2 will use text instead of glyphs.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Please note that we’re prioritizing keybinding for gameplay at the moment; most UI navigation will not change. We are evaluating that feature for future patches, alongside all the other stuff we are reviewing. Thanks as always for your feedback, we hope to see you in Kilcairn soon!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ],
+       "note": true
+      },
+      {
+       "text": "~ The Thick As Thieves Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "2 fixes and 1 other change",
+   "keyChanges": [
+    "Fixed ladder climbing to use rebound key inputs",
+    "Fixed an issue that prevented the lockpick minigame from using the rebound interact key",
+    "~ The Thick As Thieves Team"
+   ],
+   "sourceIds": [
+    "steam-3341000"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3341000/view/1834602721191631"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-05T17:54:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-3341000",
+      "checkedAt": "2026-12-31T00:24:14.029Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:14.029Z"
+  },
+  {
+   "id": "thick-as-thieves-224511@2",
+   "gameId": "thick-as-thieves-224511",
+   "displayName": "Update 2",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-29T17:09:13.000Z",
+   "notes": [
+    {
+     "title": "Changelist",
+     "items": [
+      {
+       "text": "Added remappable keybinding for Keyboard and Mouse",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Updated the intro video to fix compatibility issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed some areas of Elway Manor where players were getting stuck",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Once “Thief” difficulty is purchased, it becomes the default difficulty",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Players can change to Novice (or Master Thief, once unlocked) at the map table before entering the mission lobby",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a mission timer to the map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reduced the Thief Respawn wait timer from 10 to 5 seconds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Thieves now play idle animations in the match setup screen and Wardrobe",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Replaced temporary assets on a variant in the Guildhall where a safe was dragged around the location; these should now look better and direct players to the Safe better",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Partially mitigated an issue that would sometimes launch players in to the air while trying to mantle over ledges taller than them. This should occur less often, and be less severe if it does occur",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue that prevented difficulty choice from saving properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Many localization fixes across all languages",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "There’s a missing glyph for “lean” when using the gamepad in the Tutorial",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Vistara Diamond description is still using Slithersap in languages other than English",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’re continuing to read every review, comment and thread, and build your feedback into our plans for future patches (more on those in the coming week).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thanks for playing so far! Keep sharing your thoughts, and we’ll see you in the Shadows",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "~ Samantha, Lead Producer & the Thick As Thieves team!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 3,
+    "balance": 1,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "1 new thing, 1 balance change, 3 fixes and 11 other changes",
+   "keyChanges": [
+    "Added a mission timer to the map",
+    "Reduced the Thief Respawn wait timer from 10 to 5 seconds",
+    "Fixed some areas of Elway Manor where players were getting stuck"
+   ],
+   "sourceIds": [
+    "steam-3341000"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3341000/view/1833968530891801"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-29T17:09:13.000Z",
+      "verification": "official",
+      "sourceId": "steam-3341000",
+      "checkedAt": "2026-12-31T00:24:14.027Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-31T00:24:14.028Z"
+  }
+ ],
+ "issues": [
+  {
+   "id": "dd318da3b64f",
+   "text": "There’s a missing glyph for “lean” when using the gamepad in the Tutorial",
+   "status": "open",
+   "firstReleaseId": "thick-as-thieves-224511@2"
+  },
+  {
+   "id": "0b8c08640e6b",
+   "text": "Vistara Diamond description is still using Slithersap in languages other than English",
+   "status": "open",
+   "firstReleaseId": "thick-as-thieves-224511@2"
+  },
+  {
+   "id": "02cfa481be48",
+   "text": "We’re continuing to read every review, comment and thread, and build your feedback into our plans for future patches (more on those in the coming week).",
+   "status": "open",
+   "firstReleaseId": "thick-as-thieves-224511@2"
+  },
+  {
+   "id": "2c5dc1137e01",
+   "text": "Contract 12, the Contract of Oberon, does not show on map or compass",
+   "status": "open",
+   "firstReleaseId": "thick-as-thieves-224511@4"
+  },
+  {
+   "id": "1857560c3e16",
+   "text": "Many of the new cosmetic items do not yet have localization into other languages",
+   "status": "open",
+   "firstReleaseId": "thick-as-thieves-224511@4"
+  }
+ ]
+}

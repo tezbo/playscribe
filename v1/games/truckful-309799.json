@@ -1,0 +1,1974 @@
+{
+ "game": {
+  "id": "truckful-309799",
+  "igdbId": 309799,
+  "name": "Truckful",
+  "cover": {
+   "imageId": "co8qbv",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8qbv.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar31gd",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar31gd.jpg"
+  },
+  "ps5Release": "2026-12-31",
+  "ps5ReleasePrecision": "year",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "truckful-309799@hotfix-2026-12-22",
+   "gameId": "truckful-309799",
+   "displayName": "Linux Hotfix",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-22T09:35:26.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "This is just a small hotfix but should help everyone playing the game natively on Linux. Here are the patch notes 👇",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed a bug where a map would disappear from the notebook and block other UI elements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed couple animation related bugs on Linux where some of the animations would not load correctly",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Minor optimisations to performance and client compatibility",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 fix and 1 other change",
+   "keyChanges": [
+    "Minor optimisations to performance and client compatibility",
+    "Fixed a bug where a map would disappear from the notebook and block other UI elements"
+   ],
+   "sourceIds": [
+    "steam-3090810"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3090810/view/1852363463750729"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-22T09:35:26.000Z",
+      "verification": "official",
+      "sourceId": "steam-3090810",
+      "checkedAt": "2026-12-31T00:24:15.164Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:15.164Z"
+  },
+  {
+   "id": "truckful-309799@major-2026-12-17",
+   "gameId": "truckful-309799",
+   "displayName": "Content Update Part 2 is OUT NOW!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-17T15:00:22.000Z",
+   "notes": [
+    {
+     "title": "New Content & Features",
+     "items": [
+      {
+       "text": "Added new side quests featuring new cargo types, new environmental props and a greater impact on the world around you that comes from completing these missions. Help the Valley’s residents in their everyday lives, including animal relocation missions (boars) that improve further transportation across the Valley.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New side quest system that allows players to choose between available side quests.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved side quest progression, with more missions available simultaneously and a greater variety of objectives to meet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Three new skills",
+     "items": [
+      {
+       "text": "Shock Absorber: Reduces the impact of bumps and uneven terrain on transported cargo.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Sticky Dynamic: Provides a shorter cargo adhesion duration with a faster recharge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Sticky Ultra: Provides a significantly longer cargo adhesion duration at the cost of a slower recharge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Two new truck bed types specialized in transporting larger cargo.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New category of Valley upgrades available in the Garages: Introducing additional infrastructure improvements and conveniences, such as improved Scrap Machine conversion rates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New collectibles to discover throughout the Valley.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Quality of Life Improvements",
+     "items": [
+      {
+       "text": "Added new navigation landmarks throughout the Valley: Military Antenna and Gas Station.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved environmental object colliders in many places.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Various camera improvements and fixes based on rotation and scene entries/exits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved visibility of incomplete medal objectives in both the Journal and gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved money counter animation, with its duration and intensity reflecting the amount of money received.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes and optimisations",
+     "items": [
+      {
+       "text": "Minor performance optimisations across macOS and Linux",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Further fixes to typos and translation errors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixes to couple glitched textures",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "New shots from the Valley",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 14,
+    "fixed": 3,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "New side quest system that allows players to choose between available side quests.",
+     "Shock Absorber: Reduces the impact of bumps and uneven terrain on transported cargo.",
+     "Sticky Dynamic: Provides a shorter cargo adhesion duration with a faster recharge."
+    ]
+   },
+   "headline": "14 new things and 3 fixes",
+   "keyChanges": [
+    "New side quest system that allows players to choose between available side quests",
+    "Shock Absorber: Reduces the impact of bumps and uneven terrain on transported cargo",
+    "Sticky Dynamic: Provides a shorter cargo adhesion duration with a faster recharge"
+   ],
+   "sourceIds": [
+    "steam-3090810"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3090810/view/1852363463729997"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-17T15:00:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-3090810",
+      "checkedAt": "2026-12-31T00:24:15.163Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:15.163Z"
+  },
+  {
+   "id": "truckful-309799@major-2026-12-03",
+   "gameId": "truckful-309799",
+   "displayName": "Truckful Content Update Part 1 is OUT NOW!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-03T17:00:05.000Z",
+   "notes": [
+    {
+     "title": "Fast Travel Stations",
+     "items": [
+      {
+       "text": "Upon your popular request - fast travel arrives to Truckful! We're introducing 8 train stations that opened across the Valley. You can drive onto the locomotive 'bed' and visit other stations that are already discovered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Interact with the motorcar driver (The Boy) to unlock it and make your deliveries even faster!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Here is the map of all fast travel stations scattered throughout the Valley 👇",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Currency Exchange Machines",
+     "items": [
+      {
+       "text": "You asked for an option to exchange both currencies - money and scrap - we listened, and delivered! From now on, you can visit the Currency Exchange Machine located near The Scrapyard.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Here is the exact location - just drive up to the old TV, Interact and exchange currencies as you like. There will be more machines and mechanics associated with them in the upcoming Content Update Part 2, scheduled for this winter but feel free to exchange you stuff straight away!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There are many more other fixes and gameplay updates related to missions such as 'Repairing the Scrapmachine II', changes in level design (ramp in Western Meadows), performance and localization fixes and more of the stuff you were kind enough to report on our Discord. Many thanks from our whole team and stay tuned for Part 2 - arriving in 2 weeks!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Content Update Part 1 - Patch Notes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added Fast Travel: Eight train stations have opened across the Valley. Drive onto the locomotive at any station and ride to any other station you have already discovered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added option to improve time of fast travel: race the train to another station against the clock. Beating your best time on a route makes train rides on that route faster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fast travel also works during missions. Your best time on the route is added to the mission time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Currency exchange machine: Added near The Scrapyard and lets you trade coins for scrap and vice versa.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Side mission \"Repairing the Scrapmachine II\" is easier as the distance limit has moved to the medal goal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The \"Handling\" stat in the garage is now called \"Steering\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a ramp in Western Meadows.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the capacity shown in the name of the Basket XL truck bed (36+, not 26+).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Corrections and improvements in the English, Polish texts and Korean translations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Smaller text and typos fixes in other languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A bit faster rendering of lights, volumetric lights, foliage, particles and water.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Animals no longer animate while off screen to spare CPU time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More performant shadows and reflections on the Low and Very Low quality settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Minor optimisations on lower-end devices and macOS compatibility",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 2,
+    "balance": 0,
+    "other": 16,
+    "ps5": 0
+   },
+   "headline": "3 new things, 2 fixes and 16 other changes",
+   "keyChanges": [
+    "Added Fast Travel: Eight train stations have opened across the Valley. Drive onto the locomotive at any station and ride to any other…",
+    "Added option to improve time of fast travel: race the train to another station against the clock. Beating your best time on a route makes…",
+    "Currency exchange machine: Added near The Scrapyard and lets you trade coins for scrap and vice versa"
+   ],
+   "sourceIds": [
+    "steam-3090810"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3090810/view/1851095567573970"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-03T17:00:05.000Z",
+      "verification": "official",
+      "sourceId": "steam-3090810",
+      "checkedAt": "2026-12-31T00:24:15.162Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:15.162Z"
+  },
+  {
+   "id": "truckful-309799@1.2.1",
+   "gameId": "truckful-309799",
+   "displayName": "Update 1.2.1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-19T14:37:01.000Z",
+   "notes": [
+    {
+     "title": "Patch 1.2.1 Notes",
+     "items": [
+      {
+       "text": "Your truck now stays visible when it drives behind trees, buildings and other obstacles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The camera now lifts automatically on steep downhill sections, so you can see the road ahead",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved camera behaviour in several locations with less manual camera spots",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new details to the world: beehives with buzzing bees, birdhouses, a miniature train and refreshed hay fields",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed collisions in the mansion gardens and a misplaced barrier in the forest",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Various environment fixes in the city",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Performance improvements for grass, volumetric lights and on-screen interaction markers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 1,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "2 new things, 1 fix and 4 other changes",
+   "keyChanges": [
+    "Improved camera behaviour in several locations with less manual camera spots",
+    "Added new details to the world: beehives with buzzing bees, birdhouses, a miniature train and refreshed hay fields",
+    "Fixed collisions in the mansion gardens and a misplaced barrier in the forest"
+   ],
+   "sourceIds": [
+    "steam-3090810"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3090810/view/1849827110428597"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-19T14:37:01.000Z",
+      "verification": "official",
+      "sourceId": "steam-3090810",
+      "checkedAt": "2026-12-31T00:24:15.161Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:15.161Z"
+  },
+  {
+   "id": "truckful-309799@1.2.0",
+   "gameId": "truckful-309799",
+   "displayName": "Patch 1.2.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-10T16:51:59.000Z",
+   "notes": [
+    {
+     "title": "Patch 1.2.0 Notes",
+     "items": [
+      {
+       "text": "Rebalanced vehicle parts: brakes, engines, suspensions, tires and bodies have new values, even some paints now give small bonuses",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Extremely heavy overloads are now handled more gracefully by the truck",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The truck is no longer auto-leveled in the air at low speeds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed \"It Won't All Fit\" achievement requirements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reworked the mansion area, stations, the city and the scrapyard",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reworked basic and medal goals in many missions: more objectives based on the percentage of cargo delivered, new time and distance limits for medals",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added new coal dumps, station signs, mushrooms, minerals in the walls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Smoother ride over the city ramps",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed mouse support on Linux and macOS",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed a case where a completed mission did not have its basic goal marked as met",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The cargo bed bar in the garage now shows bed quality, and a warning icon appears next to risky low or high stats",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New engine icons in the garage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The packing view camera has a wider rotation range and is better framed for each cargo bed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The stamp in the mission summary now only appears when the goal is met",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "December Content Update",
+     "items": [
+      {
+       "text": "We're now focused on a major patch scheduled for December with many big updates and changes related to scrap collection, currency economics, physics, missions and more - stay tuned!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 2,
+    "balance": 3,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "3 new things, 3 balance changes, 2 fixes and 6 other changes",
+   "keyChanges": [
+    "Added new coal dumps, station signs, mushrooms, minerals in the walls",
+    "Reworked the mansion area, stations, the city and the scrapyard",
+    "Rebalanced vehicle parts: brakes, engines, suspensions, tires and bodies have new values, even some paints now give small bonuses"
+   ],
+   "sourceIds": [
+    "steam-3090810"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3090810/view/1848664643360370"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-10T16:51:59.000Z",
+      "verification": "official",
+      "sourceId": "steam-3090810",
+      "checkedAt": "2026-12-31T00:24:15.160Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:15.160Z"
+  },
+  {
+   "id": "truckful-309799@1.1.0",
+   "gameId": "truckful-309799",
+   "displayName": "Patch 1.1.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-22T16:57:39.000Z",
+   "notes": [
+    {
+     "title": "Patch 1.1.0. Notes",
+     "items": [
+      {
+       "text": "Added \"Explore the Valley\" mode: after finishing the story, start it from the main menu to return to the Valley before the disaster, finish side jobs and replay any mission from the Journal. It uses a separate \"peak\" save, so story progress stays intact",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "GPS route guidance now works for side missions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mission replay fix: aborting a replayed mission now returns you to the checkpoint you started it from",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New car stat: Cargo Protection which shows how much damage packages take from impacts using the given cargo bed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Garage stat bars now show the car's computed values instead of hand-set numbers, so part upgrades are reflected accurately",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mouse camera control: hold the right mouse button and drag to rotate the driving camera",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Medal timing fix: time and distance are truncated before comparison, so finishing at 1:10.99 now counts for a 1:10 requirement",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the truck launching into the air when the rear suspension bottomed out on bumps and curbs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Further wheel collision fixes to reduce snags and jolts on terrain edges",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a lost package not being saved correctly, and packages that ended up outside the cargo bed while still counted as loaded",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Journal: the end-of-mission summary now uses the same sections as the regular Journal (Ongoing Mission, Revealed, Revealed Side Missions, Completed)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Map: railway tunnels and bunkers now have their own map sheets in the journal",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New sound effect and adjusted volume for the return to Westfields",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Baron and Hotelier dialogue bubbles have a new text colors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Water reflections updated in a few places",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed the second GPS tutorial popup at Teresa's hub",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Minor localization fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Minor performance improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "December Content Update",
+     "items": [
+      {
+       "text": "More patches are already scheduled for this week as we're carefuly monitoring every feedback. However, major updates on scrap collection, currency economics are coming in December - with a Major Content Update scheduled!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 3,
+    "balance": 0,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "4 new things, 3 fixes and 11 other changes",
+   "keyChanges": [
+    "New sound effect and adjusted volume for the return to Westfields",
+    "New car stat: Cargo Protection which shows how much damage packages take from impacts using the given cargo bed",
+    "More patches are already scheduled for this week as we're carefuly monitoring every feedback. However, major updates on scrap collection…"
+   ],
+   "sourceIds": [
+    "steam-3090810"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3090810/view/1847286114033503"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-22T16:57:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-3090810",
+      "checkedAt": "2026-12-31T00:24:15.159Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:15.159Z"
+  },
+  {
+   "id": "truckful-309799@1.0.8",
+   "gameId": "truckful-309799",
+   "displayName": "Patch 1.0.8",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-19T15:51:38.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Patch 1.0.8. is now out on Steam, check out patch notes below:",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Journal now lists upcoming orders in the Revealed Missions section before the conversation that unlocks them, so you can see what's next",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Navigation arrow now looks further ahead and lets you stray further from the suggested route before it redraws it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rebalanced six side missions: their Standard Delivery goals and Express Delivery and Clocked Mileage medal limits were adjusted to make the medals fairer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Western Meadows: improved camera behavior and fixed a stray green surface",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Visual polish around Rustmire and the northern road out of it, and in Northern Deepstone",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "December Content Update",
+     "items": [
+      {
+       "text": "More patches are already scheduled for this week as we're carefuly monitoring every feedback. However, major updates on scrap collection, currency economics are coming in December - with a Major Content Update scheduled!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 1,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "2 new things, 1 balance change and 3 other changes",
+   "keyChanges": [
+    "Western Meadows: improved camera behavior and fixed a stray green surface",
+    "More patches are already scheduled for this week as we're carefuly monitoring every feedback. However, major updates on scrap collection…",
+    "Rebalanced six side missions: their Standard Delivery goals and Express Delivery and Clocked Mileage medal limits were adjusted to make the…"
+   ],
+   "sourceIds": [
+    "steam-3090810"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3090810/view/1846651706690880"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-19T15:51:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-3090810",
+      "checkedAt": "2026-12-31T00:24:15.158Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:15.158Z"
+  },
+  {
+   "id": "truckful-309799@1.0.7",
+   "gameId": "truckful-309799",
+   "displayName": "Patch 1.0.7",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-16T16:09:12.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Patch 1.0.7. is now out on Steam, check out patch notes below:",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Journal: missions are now split into three lists (Completed Missions, Revealed Missions and Revealed Side Missions), so it's easier to see what's left to do",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Journal: mission medals are now shown grayed out until you actually earn them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated medal and stamp artwork",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the haystacks turning blue on Very Low graphics settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed car sounds staying muted or cutting back in at the wrong time when cutscenes, the pause menu and area transitions tried to mute the engine at the same time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed music volume fighting between cutscene fades and the pause menu – music now fades smoothly and respects the pause volume",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed UI focus sounds playing when menus opened on their own; they now play only when you navigate. Added sounds to the settings dropdowns",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Side missions: fixed wrong map markers and contractors in Sven's Stray Sheep IV and Mai's Stray Sheep II, and Valley Under Construction VII no longer demands every package up front",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Switching Station Tunnels: reworked the train near the Northern Deepstone exit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Western Meadows: fixed camera zones, added a spawn point at the garage and missing collision",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Northern Deepstone: adjusted spawn points",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Westfields (Theresa's Workshop): added missing collision in two spots",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "December Content Update",
+     "items": [
+      {
+       "text": "More patches are already scheduled for this week as we're carefuly monitoring every feedback. However, major updates on scrap collection, currency economics are coming in December - with a Major Content Update scheduled!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 5,
+    "balance": 2,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "2 new things, 2 balance changes, 5 fixes and 4 other changes",
+   "keyChanges": [
+    "Westfields (Theresa's Workshop): added missing collision in two spots",
+    "More patches are already scheduled for this week as we're carefuly monitoring every feedback. However, major updates on scrap collection…",
+    "Switching Station Tunnels: reworked the train near the Northern Deepstone exit"
+   ],
+   "sourceIds": [
+    "steam-3090810"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3090810/view/1846651706682162"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-16T16:09:12.000Z",
+      "verification": "official",
+      "sourceId": "steam-3090810",
+      "checkedAt": "2026-12-31T00:24:15.157Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:15.158Z"
+  },
+  {
+   "id": "truckful-309799@1.0.6",
+   "gameId": "truckful-309799",
+   "displayName": "Patch 1.0.6",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-15T16:48:50.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We're back with another patch - this time focused around",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We greatly appreciate it and happy to share the list of all the new updates in Patch 1.0.6.:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Endgame Exploration Mode Teaser: \"Explore the Valley\" button added to the main menu, shown once the game has been completed (also when completion is recorded in the story peak save); pressing it shows a popup saying a free-roam / mission-replay mode is coming soon, localized in all languages",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Journal now shows the \"missing recommended skill\" warning for 16 more missions (Boost, Winch, Sticky Cargo, Ram, Snorkel, modded Horn), suggesting which car part to buy before accepting the commission",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "PlayStation button glyphs are now shown when a DualShock 4 is connected through Steam Input (previously it was treated as an Xbox pad and showed Xbox glyphs)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5",
+        "pc",
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "Western Railway Tunnel: added a killzone (falling out of the level now respawns the truck instead of leaving it stuck)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Eastern Railway Tunnel: vines are now controlled by a scripted event (they open/clear when the Forest Heart area becomes available in mission „Albin’s Redemption”)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Northern Deepstone: Environmental fixes and adjusted camera zones",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Underground Shaft : Updated snorkel zone",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Polish and Japanese dialogue text fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "December Content Update",
+     "items": [
+      {
+       "text": "More patches are already scheduled for this week as we're carefuly monitoring every feedback. However, major updates on scrap collection, currency economics are coming in December - with a Major Content Update scheduled!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 0,
+    "other": 9,
+    "ps5": 1
+   },
+   "headline": "2 new things and 9 other changes",
+   "keyChanges": [
+    "Western Railway Tunnel: added a killzone (falling out of the level now respawns the truck instead of leaving it stuck)",
+    "More patches are already scheduled for this week as we're carefuly monitoring every feedback. However, major updates on scrap collection…",
+    "Northern Deepstone: Environmental fixes and adjusted camera zones"
+   ],
+   "sourceIds": [
+    "steam-3090810"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3090810/view/1846651706678548"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-15T16:48:50.000Z",
+      "verification": "official",
+      "sourceId": "steam-3090810",
+      "checkedAt": "2026-12-31T00:24:15.157Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:15.157Z"
+  },
+  {
+   "id": "truckful-309799@1.0.5",
+   "gameId": "truckful-309799",
+   "displayName": "Patch 1.0.5",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-14T15:08:19.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Another day, another patch!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We greatly appreciate it and happy to share the list of all the new updates in Patch 1.0.5.:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added Direction overlay: Arrows on the truck show which way the wheels will carry you, including when reversing. It can be switched On or Off in Settings and is turned on automatically when you start a new game in Story Mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Story Mode: Missions no longer require you to deliver cargo to complete them, so you can enjoy the story at your own pace",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added tutorials for camera rotation and the GPS skill",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed wrong PlayStation controller icons in tutorials and added a keyboard numpad icon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed",
+       "platforms": [
+        "ps5",
+        "pc"
+       ]
+      },
+      {
+       "text": "Game version is now displayed in the Settings menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Settings menu layout polished",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The first encounter with the Zombie truck in the Western Forest Zone is now less aggressive: shorter and less frequent charges",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added extra fences in the Western Forest Zone",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated UI button icons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved localizations (especially Korean and Chinese)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "December Content Update",
+     "items": [
+      {
+       "text": "More patches are already scheduled for this week as we're carefuly monitoring every feedback. However, major updates on scrap collection, currency economics are coming in December - with a Major Content Update scheduled!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 1,
+    "balance": 0,
+    "other": 7,
+    "ps5": 1
+   },
+   "headline": "5 new things, 1 fix and 7 other changes",
+   "keyChanges": [
+    "Added tutorials for camera rotation and the GPS skill",
+    "Added extra fences in the Western Forest Zone",
+    "More patches are already scheduled for this week as we're carefuly monitoring every feedback. However, major updates on scrap collection…"
+   ],
+   "sourceIds": [
+    "steam-3090810"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3090810/view/1846651706674606"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-14T15:08:19.000Z",
+      "verification": "official",
+      "sourceId": "steam-3090810",
+      "checkedAt": "2026-12-31T00:24:15.156Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:15.156Z"
+  },
+  {
+   "id": "truckful-309799@1.0.4",
+   "gameId": "truckful-309799",
+   "displayName": "Patch 1.0.4",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-13T15:54:32.000Z",
+   "notes": [
+    {
+     "title": "Truckful 1.0.4. Patch Notes",
+     "items": [
+      {
+       "text": "Added Manual Camera Control: While driving, move the camera with the right stick on a gamepad, or with Numpad 4/6 (left/right) and Numpad 8/2 (up/down) on a keyboard. Left/right swings the camera around the truck, up to the view you'd get after turning around. Up/down raises the camera by up to 15° for a better look from above; it can't go lower than the default view. Press the right stick (R3) or Numpad 5 to go back to the automatic camera.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Camera Reset: Your camera stays where you put it until you press R3/Numpad 5, turn the truck around (the camera then goes back to automatic) or return to the main menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Camera: In some places the level sets a fixed camera view. There your manual setting is paused and the location's view is used. Once you leave the area, your setting comes back.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added Camera Mode Indicator: An icon next to the speedometer shows whether the camera is Automatic, Manual, or Manual but paused by the current location.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added option to replay the last story mission from the Journal: open the Journal, go to the Missions tab and select your most recently completed story mission. Press Y (gamepad) or R (keyboard), or click the Replay button, then confirm. You'll be taken to the start of that mission and it will begin again. If you're on another delivery, that delivery is cancelled. Replay isn't available while you're on a mission that can't be interrupted.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Camouflage Talisman Rework: it's no longer a random roll at half the normal chance. Each time you pass a spot where a demon could appear, half of that spot's chance is added to a counter, and the demon only shows up once the counter goes over 100%. For example, on a route where the demon always appears, Camouflage now gives you two safe passes and the demon appears on the third. The counter resets when a demon appears and when you change location.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added Talisman Animations: the Camouflage and Runes buttons now show an animated magic wave when the talisman is working. For Camouflage, the wave plays for about 2 seconds each time it stops a demon from appearing. For Runes, the wave stays on while a demon is chasing you and the Runes are slowing it down.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Lower scrap prices: Boost 5 → 4, Snorkel 15 → 10, Metal Detector 25 → 18, Ram 40 → 20, Howler 50 → 25.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Map shows scrap: Scrap that falls off your truck now has its own map icon, so you can tell it apart from lost packages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Demon Train: Train encounters on the railway were reworked so the train is easier to dodge or scare off with the Howler.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Engines: the 75hp and 108hp engines had each other's 3D models. Each now shows its own.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "GPS hints: the tutorial hints about your position on the map were reworded. They now remind you that the red dot on the Journal map shows where you are.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Journal cheat changed: open the Journal and quickly click or tap the pin on the right page 10 times, with less than 0.8 seconds between taps. A popup appears with three choices: $100, Scrap x100 or Nothing. The Scrap x100 option replaces the old \"Go to Theresa\" teleport.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Visual fixes in the railway area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Further stability improvements when loading scenes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Further typos and translation errors in Turkish/Dutch etc.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "December Content Update",
+     "items": [
+      {
+       "text": "More patches are scheduled for this week as we're carefuly monitoring every feedback. However, major updates on scrap collection, currency economics are coming in December - with a Major Content Update scheduled!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 0,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "3 new things and 12 other changes",
+   "keyChanges": [
+    "More patches are scheduled for this week as we're carefuly monitoring every feedback. However, major updates on scrap collection, currency…",
+    "Engines: the 75hp and 108hp engines had each other's 3D models. Each now shows its own",
+    "Visual fixes in the railway area"
+   ],
+   "sourceIds": [
+    "steam-3090810"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3090810/view/1846018067944556"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-13T15:54:32.000Z",
+      "verification": "official",
+      "sourceId": "steam-3090810",
+      "checkedAt": "2026-12-31T00:24:15.155Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:15.155Z"
+  },
+  {
+   "id": "truckful-309799@1.0.3",
+   "gameId": "truckful-309799",
+   "displayName": "Patch 1.0.3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-12T19:38:21.000Z",
+   "notes": [
+    {
+     "title": "Truckful 1.0.3. Patch Notes",
+     "items": [
+      {
+       "text": "Map now also opens with TAB/Select and arrow keys can move it, not just WSAD",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player position is now shown on the map even without the GPS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added safe travel to Theresa with a new safe respawn zone at her hub",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an endgame popup screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Journal now remembers the last tab you opened and returns to it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optional mission start points are hidden while the main story mission is active",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The area for picking up lost cargo is bigger",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Terrain adjusted to fit the new camera angles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Collision and geometry fixes in Theresa's hub",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Polished settings for train spawning",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ghost Train balancing and bug fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Easier packing order in the third mission",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a potential blur lock when closing the game during packing within auto-activated missions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some typos and translation errors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved stability on the Steam Deck and SteamOS devices",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "We have a number of fixes lined up already that include quality of life updates and tweaks and they're going to be introduced this week, along with some major updates on camera work, scrap collecting, currencies, endgame and missions. We're looking forward to your continued",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 2,
+    "balance": 0,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "2 new things, 2 fixes and 11 other changes",
+   "keyChanges": [
+    "Added safe travel to Theresa with a new safe respawn zone at her hub",
+    "Fixed a potential blur lock when closing the game during packing within auto-activated missions",
+    "Player position is now shown on the map even without the GPS"
+   ],
+   "sourceIds": [
+    "steam-3090810"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3090810/view/1846018067942121"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-12T19:38:21.000Z",
+      "verification": "official",
+      "sourceId": "steam-3090810",
+      "checkedAt": "2026-12-31T00:24:15.154Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:15.154Z"
+  },
+  {
+   "id": "truckful-309799@1.0.2",
+   "gameId": "truckful-309799",
+   "displayName": "Patch 1.0.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-10T13:55:17.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone! We just pushed another patch (1.0.2, build 56) fixing the most important issue right now - softlocks. Now you should be able to progress freely. Here are the patch notes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hotel Hub now includes an emergency escape route",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed the Continue game option after completing the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a simple keyboard remapping solution (the bindings file will appear after 1st run as %USERPROFILE%\\AppData\\LocalLow\\MythicOwl\\Truckful\\keyboard.txt)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Removed unused button assignments in the Packing View",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Localization improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added cheat menu which allows to teleport to Theresa which may be helpful if you got stuck for good or receive some money (press X or click the green pine 10 times in the journal to enter)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "1 new thing and 5 other changes",
+   "keyChanges": [
+    "Hotel Hub now includes an emergency escape route",
+    "Removed the Continue game option after completing the game",
+    "Added cheat menu which allows to teleport to Theresa which may be helpful if you got stuck for good or receive some money…"
+   ],
+   "sourceIds": [
+    "steam-3090810"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3090810/view/1846018067936337"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-10T13:55:17.000Z",
+      "verification": "official",
+      "sourceId": "steam-3090810",
+      "checkedAt": "2026-12-31T00:24:15.153Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:15.154Z"
+  },
+  {
+   "id": "truckful-309799@1.0.1",
+   "gameId": "truckful-309799",
+   "displayName": "Patch 1.0.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-10T09:49:06.000Z",
+   "notes": [
+    {
+     "title": "Patch 1.0.1. notes",
+     "items": [
+      {
+       "text": "Fixed double input bug that limited rotating cargo and installing skills",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added support for Playstation controllers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "Enabled mouse control in the main menu (cursor dissapears after couple seconds of inactivity)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed some dialogues where text was flickering",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Turkish translation bug",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Slightly improved UI performance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Known issues to be fixed soon and features to be added",
+     "items": [
+      {
+       "text": "Issue: Softlock in some areas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "To add: keyboard rebinding, controller schemes",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 4,
+    "balance": 0,
+    "other": 1,
+    "ps5": 1
+   },
+   "headline": "1 new thing, 4 fixes and 1 other change",
+   "keyChanges": [
+    "Added support for Playstation controllers",
+    "Fixed double input bug that limited rotating cargo and installing skills",
+    "Fixed some dialogues where text was flickering"
+   ],
+   "sourceIds": [
+    "steam-3090810"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3090810/view/1846018067935839"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-10T09:49:06.000Z",
+      "verification": "official",
+      "sourceId": "steam-3090810",
+      "checkedAt": "2026-12-31T00:24:15.152Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:15.153Z"
+  },
+  {
+   "id": "truckful-309799@major-2026-10-06",
+   "gameId": "truckful-309799",
+   "displayName": "Steam Deck Support Update ✅",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-06T12:27:07.000Z",
+   "notes": [],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-3090810"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3090810/view/1845383656396271"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-06T12:27:07.000Z",
+      "verification": "official",
+      "sourceId": "steam-3090810",
+      "checkedAt": "2026-12-31T00:24:15.151Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:15.151Z"
+  }
+ ],
+ "issues": [
+  {
+   "id": "7ad7d51517ab",
+   "text": "Issue: Softlock in some areas",
+   "status": "open",
+   "firstReleaseId": "truckful-309799@1.0.1"
+  }
+ ]
+}

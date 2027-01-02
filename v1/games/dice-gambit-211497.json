@@ -1,0 +1,2402 @@
+{
+ "game": {
+  "id": "dice-gambit-211497",
+  "igdbId": 211497,
+  "name": "Dice Gambit",
+  "cover": {
+   "imageId": "coaaen",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaaen.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar40wf",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar40wf.jpg"
+  },
+  "ps5Release": "2026-12-31",
+  "ps5ReleasePrecision": "quarter",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "dice-gambit-211497@patch-2026-09-12",
+   "gameId": "dice-gambit-211497",
+   "displayName": "Portuquese Translation Patch",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-12T14:12:35.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We're happy to announce Full Portuguese Translations are now live in Dice Gambit! :D",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A huge shout out to: Jonathans Yuri F. M. Costa, who did the entire translation effort by themselves!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "2 changes",
+   "keyChanges": [
+    "A huge shout out to: Jonathans Yuri F. M. Costa, who did the entire translation effort by themselves!"
+   ],
+   "sourceIds": [
+    "steam-1812860"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1812860/view/1843481262697535"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-12T14:12:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-1812860",
+      "checkedAt": "2026-12-31T00:24:04.135Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:04.135Z"
+  },
+  {
+   "id": "dice-gambit-211497@post-2026-08-20",
+   "gameId": "dice-gambit-211497",
+   "displayName": "Patch Notes 20 Aug 2026",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-08-20T13:04:01.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Small new patch!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Gamepad | Steam Deck",
+     "items": [
+      {
+       "text": "Fix issues with naming in Big Picture Mode / Steam Deck",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fix not being able to select drop down items with gamepad",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fix being able to click on the screen with steam deck(and subsequently getting stuck)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Balance",
+     "items": [
+      {
+       "text": "Final boss phases from 6 -> 4. This should make the fight a bit less tedious for those who are overpowered at this point. HP remains the same so the fight is still a challenge!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 1,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 balance change and 1 other change",
+   "keyChanges": [
+    "Final boss phases from 6 -> 4. This should make the fight a bit less tedious for those who are overpowered at this point. HP remains the…"
+   ],
+   "sourceIds": [
+    "steam-1812860"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1812860/view/1841579228665450"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-20T13:04:01.000Z",
+      "verification": "official",
+      "sourceId": "steam-1812860",
+      "checkedAt": "2026-12-31T00:24:04.134Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:04.134Z"
+  },
+  {
+   "id": "dice-gambit-211497@2",
+   "gameId": "dice-gambit-211497",
+   "displayName": "Hotfix 2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-29T13:06:10.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed issue where the options menu dropdowns would not work with gamepads",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added RB shortcut for ending turn on gamepad",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed tooltips not showing up in the modifier menu in new game creation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed menu bar sometimes not showing up after using the delay action",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed gamepad sometimes selecting End Turn after rolling dice in world inspection mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added input hints for inspection of keywords in abilities(both the ability icons and the \"pick a new ability\" menu)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 4,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "2 new things and 4 fixes",
+   "keyChanges": [
+    "Added RB shortcut for ending turn on gamepad",
+    "Fixed gamepad sometimes selecting End Turn after rolling dice in world inspection mode",
+    "Added input hints for inspection of keywords in abilities(both the ability icons and the \"pick a new ability\" menu)"
+   ],
+   "sourceIds": [
+    "steam-1812860"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1812860/view/1839676055882502"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-29T13:06:10.000Z",
+      "verification": "official",
+      "sourceId": "steam-1812860",
+      "checkedAt": "2026-12-31T00:24:04.133Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:04.134Z"
+  },
+  {
+   "id": "dice-gambit-211497@hotfix-2026-07-24",
+   "gameId": "dice-gambit-211497",
+   "displayName": "Gamepad Hotfix Patch",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-24T10:51:37.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Sorry for everyone who experienced this bug!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue where if you rolled automatically, the dice would roll with too little torque, resulting in all the dice rolling the same face.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "1 fix and 1 other change",
+   "keyChanges": [
+    "Fixed an issue where if you rolled automatically, the dice would roll with too little torque, resulting in all the dice rolling the same…",
+    "Sorry for everyone who experienced this bug!"
+   ],
+   "sourceIds": [
+    "steam-1812860"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1812860/view/1839041357029181"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-24T10:51:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-1812860",
+      "checkedAt": "2026-12-31T00:24:04.133Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:04.133Z"
+  },
+  {
+   "id": "dice-gambit-211497@1",
+   "gameId": "dice-gambit-211497",
+   "displayName": "Update 1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-20T10:14:26.000Z",
+   "notes": [
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue where Dialogue Options could not be selected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the new OST tracks couldn't be accessed via the OST DLC.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "2 fixes",
+   "keyChanges": [
+    "Fixed an issue where Dialogue Options could not be selected",
+    "Fixed an issue where the new OST tracks couldn't be accessed via the OST DLC"
+   ],
+   "sourceIds": [
+    "steam-1812860"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1812860/view/1827626365757071"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-20T10:14:26.000Z",
+      "verification": "official",
+      "sourceId": "steam-1812860",
+      "checkedAt": "2026-12-31T00:24:04.132Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:04.132Z"
+  },
+  {
+   "id": "dice-gambit-211497@major-2026-03-19",
+   "gameId": "dice-gambit-211497",
+   "displayName": "Dice Gambit Spanish Language and OST Update patch!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-19T10:35:59.000Z",
+   "notes": [
+    {
+     "title": "Hello all!",
+     "items": [
+      {
+       "text": "It's time for another patch and the steam spring sale i almost here! Today we are happy to be launching:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Full language support for Spanish",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "20 new Music Tracks across the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dice Gambit Point Shop items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A large slew of balance and bug fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Spanish Translation",
+     "items": [
+      {
+       "text": "Thanks to an absolutely wonderful and amazing translation team, Dice Gambit is now playable in Spanish!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Huge shoutout to these lovely folks for making this happen",
+     "items": [
+      {
+       "text": "Neolaris - Jeremy Yeraiser Chacón Telles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shadowmaty - Ríos Matias Exequiel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "tama2477 - Haveidy Yeizyre Moreno",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Yeizika Moreno",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2D_monkey(getulio) - Jonathans Yuri F. M. Costa",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "OST Update!",
+     "items": [
+      {
+       "text": "20 new tracks have been added to the OST many of which will also now appear in-game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some of the highlights include, new music tracks for Portal Herald missions, the gift shop and the spa! Along with even more combat tracks for the regular pool.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please send all the love to Paulo Cunha (KV Music Beats) our fantastic composer, and check out their twitter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "note": true
+      }
+     ]
+    },
+    {
+     "title": "Dice Gambit Point Shop",
+     "items": [
+      {
+       "text": "The point shop is here featuring a bunch of items which can used to really bling out your steam profile, including this sick profile background! Go check it out!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Balance and Bug Fixes",
+     "items": [
+      {
+       "text": "One of the main balance goals for this patch was to address the ludicrously powerful Might Builds which have been tearing the game apart. While it has been such a joy seeing everyone screenshots of them dealing millions of damage in one hit, it isn't really healthy for the game. Especially for the more severe cases where it can cause the game to crash.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "As such, we have decided to add a 400 cap to might, meaning you can at most deal 400% damage from it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We have also tackled a lot of other more degenerate loops which has been problematic in the past.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Anyway, here are the full notes",
+     "items": [
+      {
+       "text": "Might Buff: now has a maximum cap of 400, meaning it will at most 4x your damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Translocationalist",
+     "items": [
+      {
+       "text": "Dead On Arrival: base might gained reduced from 17 -> 12",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Unstable Vortex: base damage increased from 5 -> 10",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Operator",
+     "items": [
+      {
+       "text": "Pavlovian Conditioning: base might and weakness applied reduced from 30 -> 25",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Alchemist",
+     "items": [
+      {
+       "text": "Vitamin X: base might applied reduced from 30 -> 20",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Transmutation: bonus base might and armor reduced from 10 -> 5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Transmutation: dice cost increased from [Sword + Move] -> [Sword + Move + Move]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Elixir of Strength: base might reduced from 10 -> 5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bottled Bravery: base might and base armor reduced from 5 -> 3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Director",
+     "items": [
+      {
+       "text": "Training Montage: base might reduced from 30 -> 15",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Vanguard",
+     "items": [
+      {
+       "text": "Fearless Provocation: can now be used without any valid enemy targets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sharesies: Base armor gained increased from 13 -> 15",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Sharesies: Damage dealt and armor gained is no longer affected by Attack and Armor Power respectively",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Berserker",
+     "items": [
+      {
+       "text": "Onslaught: Damage threshold for dice increased from 250 -> 350",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Bloodlust: Armor gain percentage increased from 25% -> 33%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Bloodlust: Armor gain no longer scales with Armor Power",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reckless Charge: will now highlight all possible targets, making it clear who is being considered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Sniper",
+     "items": [
+      {
+       "text": "The Best Defense: armor to might ratio reduced from 1.25 to 1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Best Defense: might applied no longer scaled with buff power.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Explosive Rounds: damage ratio increased from 20% -> 40%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Explosive Rounds can no longer trigger of other instance of Explosive Rounds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Explosive Rounds will no longer trigger of Unpredictable Static triggers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Misc",
+     "items": [
+      {
+       "text": "Added a minor screen shake whenever dice bounce while rolling",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Reckless Charge: Fixed a bug causing the player to sometimes attack enemies from a distance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reckless Charge: Fixed a bug causing the player to sometimes move 1 step randomly when no valid path existed to its target.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Protocol Attack: Fixed a bug causing the player to sometimes attack enemies from a distance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Protocol Attack: Fixed a bug causing the player to sometimes move 1 step randomly when no valid path existed to its target.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed infinite damage loop softlock when dealing damage to invulnerable enemies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where losing your spouse during the tutorial before child incubation was introduced with the gone but not forgotten campaign mod, would cause a soft-lock",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Chromatic Ink (Josh, Nina & Nicos)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 10,
+    "balance": 7,
+    "other": 28,
+    "ps5": 0
+   },
+   "headline": "2 new things, 7 balance changes, 10 fixes and 28 other changes",
+   "keyChanges": [
+    "Might Buff: now has a maximum cap of 400, meaning it will at most 4x your damage",
+    "Added a minor screen shake whenever dice bounce while rolling",
+    "Unstable Vortex: base damage increased from 5 -> 10"
+   ],
+   "sourceIds": [
+    "steam-1812860"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1812860/view/1827626365752752"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-19T10:35:59.000Z",
+      "verification": "official",
+      "sourceId": "steam-1812860",
+      "checkedAt": "2026-12-31T00:24:04.131Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:04.131Z"
+  },
+  {
+   "id": "dice-gambit-211497@major-2026-01-29",
+   "gameId": "dice-gambit-211497",
+   "displayName": "New Game+ Content Update!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-01-29T10:11:56.000Z",
+   "notes": [
+    {
+     "title": "New Game Plus",
+     "items": [
+      {
+       "text": "You can now enter New Game+ on any save file that you've completed the game with!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "In New Game+ you will get to embark on a new playthrough with the same family and characters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The NG+ campaign will cont feature stronger enemies, larger party sizes and a chance for you to update your Starting Conditions. All relations and academy unlocks will be reset.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Multiple New Game+ playthroughs can be started with the same family. So don't be afraid to start multiple runs to experiment with different difficulties and modifiers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Additive Presets",
+     "items": [
+      {
+       "text": "We've added some presets that can be added on top of others to encourage different kinds of playthroughs while streamlining the starting conditions process! Like always you can still mix and match to build your own combinations. They are:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "NG+ Suggestions - A set of suggested modifiers for New Game+ which introduces more variety early in the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Roguelike-like - A set of modifiers which rabidly speeds up the campaign and progression. Almost like a roguelike!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Randomizer - A set of modifiers which randomizes all of your academies and starting tools, to spice up future runs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Chaos Gremlin - A set of modifiers for those of you who want more chaos and less control over your dice.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Content",
+     "items": [
+      {
+       "text": "Added a new ability \"Reckless Attack\" designed by a community member who beat one of the devs in a bet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new modifier \"Gamba Enjoyer\" which disables the ability to gain re-rolls at the start of your turn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Misc",
+     "items": [
+      {
+       "text": "Due to popular demand, \"Mute In Background\" will now be a setting in the options menu. Defaulting to Off.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fix bug where Bloodlust could trigger on invulnerable units",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix bug where game would softlock early in Act 3 if Aurelia was downed in the Alexi Confrontation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix bug where class title would not always show on jp/cn/kr translations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "That is it for today folks! We do have a few more things cooking in the pipeline which we cannot wait to share more on soon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 4,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0,
+    "topNew": [
+     "You can now enter New Game+ on any save file that you've completed the game with!",
+     "In New Game+ you will get to embark on a new playthrough with the same family and characters.",
+     "Added a new ability \"Reckless Attack\" designed by a community member who beat one of the devs in a bet."
+    ]
+   },
+   "headline": "6 new things, 4 fixes and 6 other changes",
+   "keyChanges": [
+    "You can now enter New Game+ on any save file that you've completed the game with!",
+    "In New Game+ you will get to embark on a new playthrough with the same family and characters",
+    "The NG+ campaign will cont feature stronger enemies, larger party sizes and a chance for you to update your Starting Conditions. All…"
+   ],
+   "sourceIds": [
+    "steam-1812860"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1812860/view/1823191198601827"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-01-29T10:11:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-1812860",
+      "checkedAt": "2026-12-31T00:24:04.130Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:04.130Z"
+  },
+  {
+   "id": "dice-gambit-211497@patch-2025-11-26",
+   "gameId": "dice-gambit-211497",
+   "displayName": "Major November Balance Patch",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-26T11:50:05.000Z",
+   "notes": [
+    {
+     "title": "Quality Of Life",
+     "items": [
+      {
+       "text": "Audio is now muted when game is not in focus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now inspect your current class when picking a class in the academy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your current class is now displayed on the academy character card",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now cycle between characters in the academy screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now Fast Forward the mission recap",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Picking characters in random encounters will now use the expedition roster instead of the family tree",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Translocationalist",
+     "items": [
+      {
+       "text": "Reposition base damage increased from 10 -> 13",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reposition base range increased from 5 -> 6",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mass Teleport dice cost reduced from Sword + Shield + Haste + Signature -> Shield + Haste + Signature.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Technofobia aoe size increased from 2 -> 3.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Beam Out base plasma burn increased from 14 -> 18.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Armory Detours armor gained increased from 9 -> 11",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Unstable vortex damage dealt increased from 4 -> 5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Dead on arrival might gained increased from 15 -> 17",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Scorcher",
+     "items": [
+      {
+       "text": "Plasma Wave base plasma burn increased from 6 -> 9",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Plasma Wave now correctly pushes enemies up to 3 tiles instead of 2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Plasma Wave now stretches 1 tiles behind the initial location allowing it to more easily grab enemies behind or around the target. It's total targeting length has been extended to keep it's original range in tact.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Scorched Plasma base plasma burn increased from 16 -> 23",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Magnetizing Chains base plasma burn increased from 15 -> 22",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Far Fetched Precision base plasma burn increased from 12 -> 15",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Calculate Eruption base plasma burn increased from 25 -> 32",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fusion Smash base damage increased from 6 -> 9",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Demoralizing Presence damage reduction increased from 15% -> 20%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Director",
+     "items": [
+      {
+       "text": "Spotlight base expose increased from 11 -> 15",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Verbal Assault base damage increased from 11 -> 15",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Strawman base damage and expose increased from 10 -> 11",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Friendship Is Power damage bonus increased from 60% -> 75%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Direct cast range increased from 7 -> 8",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Direct movement range increased from 4 -> 5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Megaphone base damage increased from 8 -> 9",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Sniper",
+     "items": [
+      {
+       "text": "Sharpshooter damage decrease and damage increased changed from 30% -> 35%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Sentinel's Watch dodge to trigger ratio increased from 200% -> 250%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sentinel's Watch base damage increased from 18 -> 20",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Sentinel's Watch max shooting distance increased from 10 -> 20",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Best Defence armor to might ration decreased from 200% -> 125%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Hold the line base damage increased from 20 -> 26",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Recuperate dice gain increased from 3 -> 4",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Two for one / Designate Target cast range increased from 6 -> 10",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Explosive Rounds damage percent decreased from 25% -> 20%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Snipe base max damage increased from 75 -> 100",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Round Up base damage increased from 11 -> 14",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Round Up base slow increased from 30% -> 40%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sniper's Next damage increase changed from 40% -> 50%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Bouncing Bomb base damage increased from 16 -> 17",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Bombardment base damage increased from 9 -> 10",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Bombardment base stagger increased from 5 -> 6",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Bombardment number of rounds increased from 12 -> 15",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Piercing Shot base damage per target pierced increased from 10 -> 11",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Premeditated Shot base damage increased from 31 -> 40",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Gunblade",
+     "items": [
+      {
+       "text": "Blade Tear base rupture increased from 3 -> 5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Leg Breaker base slow increased from 35% -> 50%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bloodied Chains max range increased from 4 -> 6 tiles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Windbreaker base damage increased from 13 -> 16",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Hurricane Echo base damage increased from 9 -> 20",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Pursuit base damage increased from 12 -> 16",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Hook base damage increased from 18 -> 21",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Punt base damage increased from 17 -> 19",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Leap Slam base damage increased from 20 -> 23",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Shutterbug",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Overkill range decreased from 6 tiles -> 3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cancelled base expose increased from 11 -> 12",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Scandal base might per target increased from 2 -> 3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Scandal base expose increased from 9 -> 11",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Throw Under The Bus base stagger increased from 30 -> 35",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Surprising Evidence base expose increased from 24 -> 30",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sweet Talker base stagger increased from 10 -> 12",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Berserker",
+     "items": [
+      {
+       "text": "Onslaught attack dice gained decreased from 3 -> 2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Onslaught will no longer count excess damage for stacks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Onslaught damage required per stack decreased from 300 -> 250",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Operator",
+     "items": [
+      {
+       "text": "Coordinated Fire base damage increased from 15 -> 20",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Coordinated Fire base stagger increased from 20 -> 25",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Essence Extractions base armor gained increased from 9 -> 12",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Essence Extractions armor apply radius increased from 3 -> 7",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "All Command type abilities now have a targeting range of 7 instead of 4",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Command Engage base damage increased from 15 -> 19",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Command Engage charge distance increased from 6 -> 8",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Command Grab base damage increased from 14 -> 16",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Command Self Destruct base damage increased from 50 -> 70",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Technical Combo base damage increased from 15 -> 17",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Technical Combo trigger range increased from 6 -> 7",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Re-Prioritisation trigger range increased from 5 -> 8",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pavlovian Conditioning base buff amount increased from 25 -> 30.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Enemies",
+     "items": [
+      {
+       "text": "Anchor base damage taken upon broken increased from 13 -> 20",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Enemy health scaling per level increased from 10% -> 15%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue where Magnetizing Chains would sometime crit even though it deals no damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Analyze Weakness would only give 1 dice instead of 3.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Game will no longer crash when entering a combat with only Sprites(can happen in some expedition ending fights)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Protocol Attack will now properly give credit to player for Silvia's encounter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Corrupted Delivery Units will now properly spawn a drip on death if Dripping Remains mutation is active.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Corrupted Delivery Units now need to be eliminated for elimination missions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "(End of Act 2 Spoilers) Fix Adicia boss fight sometimes skipping if Silvia was downed before Aurelia could spawn",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed",
+       "spoiler": true
+      },
+      {
+       "text": "That is it for today folks, we are planning another content update sometime early next year, so stay tuned for that!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 8,
+    "balance": 41,
+    "other": 43,
+    "ps5": 0
+   },
+   "headline": "41 balance changes, 8 fixes and 43 other changes",
+   "keyChanges": [
+    "Reposition base damage increased from 10 -> 13",
+    "Armory Detours armor gained increased from 9 -> 11",
+    "Unstable vortex damage dealt increased from 4 -> 5"
+   ],
+   "sourceIds": [
+    "steam-1812860"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1812860/view/1817483467033287"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-26T11:50:05.000Z",
+      "verification": "official",
+      "sourceId": "steam-1812860",
+      "checkedAt": "2026-12-31T00:24:04.129Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:04.129Z"
+  },
+  {
+   "id": "dice-gambit-211497@post-2025-10-09",
+   "gameId": "dice-gambit-211497",
+   "displayName": "Delayed and Already Shipped Patch Notes",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-10-09T12:02:31.000Z",
+   "notes": [
+    {
+     "title": "CAMPAIGN MODIFIERS",
+     "items": [
+      {
+       "text": "All Campaign Modifiers have been sorted into new categories to make browsing easier, these are:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Campaign",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Game Changers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Academy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Combat Easier",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Combat Harder",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Management Easier",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Management Harder",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Campaign Category Additions",
+     "items": [
+      {
+       "text": "Long Inquisition increases all campaign deadline by 2 weeks. Can be added up to 5 times.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Rabid Deadline decreased all campaign deadlines by 1 week. Can be added up to 3 times.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "note these campaign deadline modifiers, should not have a big impact on the games difficulty, as all mission levels are based on their respective campaign week.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Game Changer Category Additions",
+     "items": [
+      {
+       "text": "Added Hacker Lineage: \"Swaps all your characters Basic Attack and Basic Defend for Protocol: Attack & Protocol: Defend respectively.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Circus Performers: \"Swap all your characters Basic Attack for Throwing Dagger.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Political Commentators: \"Swap all your characters Basic Attack for Straw Man.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Leg Day Trainers: \"Swap all your characters Basic Attack for Kick.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Micro Managers: \"Swap all your characters Basic Movement for Direct.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Potion Sellers: \"Swap all your characters Basic Defend for Brew Elixir.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Sharpshooters: \"All your characters have Best Defense and Sharpshooter\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Vengeful Pacifists: \"Swap all your characters Basic Attack for Basic Defend, all your characters also have Retaliate\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Con Artists: Swaps your Basic Defend with Evade.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Academy Category Additions",
+     "items": [
+      {
+       "text": "Reformed Schooling System: All academy unlocks are shuffled between the relations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Spoiled For Choice can now be picked up to 3 times, allowing for even more class unlocks at the start of the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Combat Easier",
+     "items": [
+      {
+       "text": "Undying: Whenever a character would be killed, they are instead returned to the estate with 1hp.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stone Armor Players and allies armor now block 100% of incoming damage instead of 80%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Combat Harder",
+     "items": [
+      {
+       "text": "Chromatic Strength max stacks increased from 5 -> 10",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In Media Res all enemies appear on expeditions from Act 1. (Portal Heralds a still locked by act)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Paper Armor Players and allies armor now block 20% of incoming damage instead of 80%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Management Easier",
+     "items": [
+      {
+       "text": "Debt Free: You family has no debt and can keep gold between expeditions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Good Form: Reduce all stamina lost after missions by 25% (Can be picked 3 times)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Management Harder",
+     "items": [
+      {
+       "text": "Bad Form: Increase all stamina lost after mission by 25% (Can be picked up to 10 times),",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Gone but not forgotten: Dead and Retired characters still take up family capacity.,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Many have suggested the ability to change modifiers mid run, and while we think this is an exceptional idea, unfortunately we did not have time to do it this time around. Sorry!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Quality of Life",
+     "items": [
+      {
+       "text": "You can now delete your saves ingame!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Audio",
+     "items": [
+      {
+       "text": "Silvia attack sound implementation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Aurelia attack sounds implementation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fix issue where day would tick if you closed the game after reading the letter at the end of the first act.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix many issues related to goo spawning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix case where splatter swarm could softlock.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Alexi Protection mission dialogue sometimes not starting properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix expedition map scrolling having odd interactions with rare input devices.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prediction of Overkill has been disabled, as the prediction can become complicated enough to cause a stack overflow.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Silvia Kill Race sometimes breaking if you kill her.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Reckless Swings increasing damage marked as nonscaling(e.g Explosive Rounds).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Potential fix for expeditions not showing up in Act 2/Act 3.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Supply being reset to 8 if you close the game before moving to any node.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Incubator dialogue repeating.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A litany of typos have been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix the Stecchi Rescue mission repeating the first time dialogue instead of a shorter one on subsequent encounters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "(End game spoilers)Fix Alexi fight sometimes breaking when destroying his crystal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed",
+       "spoiler": true
+      },
+      {
+       "text": "Fix case where combat would crash if you had more experience than needed to level up(can happen when we tweak xp curves).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "PATCH NOTES FROM YESTERDAYS PATCH",
+     "items": [
+      {
+       "text": "Unity send out a notice of a security breach affected all games made with Unity last Friday. Yesterday we shipped an update to the exe including Unity's fix of this breach.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "That's it for today! Sorry for the silence and slow patch notes!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Nicos, Nina & Joshua - The Chromatic Ink Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 14,
+    "fixed": 15,
+    "balance": 0,
+    "other": 24,
+    "ps5": 0,
+    "topNew": [
+     "Long Inquisition increases all campaign deadline by 2 weeks. Can be added up to 5 times.",
+     "Rabid Deadline decreased all campaign deadlines by 1 week. Can be added up to 3 times.",
+     "Added Circus Performers: \"Swap all your characters Basic Attack for Throwing Dagger."
+    ]
+   },
+   "headline": "14 new things, 15 fixes and 24 other changes",
+   "keyChanges": [
+    "Long Inquisition increases all campaign deadline by 2 weeks. Can be added up to 5 times",
+    "Rabid Deadline decreased all campaign deadlines by 1 week. Can be added up to 3 times",
+    "Added Circus Performers: \"Swap all your characters Basic Attack for Throwing Dagger"
+   ],
+   "sourceIds": [
+    "steam-1812860"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1812860/view/1813041031205912"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-09T12:02:31.000Z",
+      "verification": "official",
+      "sourceId": "steam-1812860",
+      "checkedAt": "2026-12-31T00:24:04.126Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:04.127Z"
+  },
+  {
+   "id": "dice-gambit-211497@patch-2025-08-23",
+   "gameId": "dice-gambit-211497",
+   "displayName": "Campaign Modifier Beta Patch Annoucment",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-08-23T10:42:48.000Z",
+   "notes": [
+    {
+     "title": "CAMPAIGN MODIFIERS",
+     "items": [
+      {
+       "text": "All Campaign Modifiers have been sorted into new categories to make browsing easier, these are:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Campaign",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Game Changers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Academy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Combat Easier",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Combat Harder",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Management Easier",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Management Harder",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Campaign Category Additions",
+     "items": [
+      {
+       "text": "Long Inquisition increases all campaign deadline by 2 weeks. Can be added up to 5 times.,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Rabid Deadline decreased all campaign deadlines by 1 week. Can be added up to 3 times.,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "note these campaign deadline modifiers, should not have a big impact on the games difficulty, as all mission levels are based on their respective campaign week.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Game Changer Category Additions",
+     "items": [
+      {
+       "text": "Added Hacker Lineage: \"Swaps all your characters Basic Attack and Basic Defend for Protocol: Attack & Protocol: Defend respectively.,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Circus Performers: \"Swap all your characters Basic Attack for Throwing Dagger.,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Political Commentators: \"Swap all your characters Basic Attack for Straw Man.,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Leg Day Trainers: \"Swap all your characters Basic Attack for Kick.,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Micro Managers: \"Swap all your characters Basic Movement for Direct.,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Potion Sellers: \"Swap all your characters Basic Defend for Brew Elixir.,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Sharpshooters: \"All your characters have Best Defense and Sharpshooter\",",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Vengeful Pacifists: \"Swap all your characters Basic Attack for Basic Defend, all your characters also have Retaliate\",",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Con Artists: Swaps your Basic Defend with Evade.,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Academy Category Additions",
+     "items": [
+      {
+       "text": "Reformed Schooling System: All academy unlocks are shuffled between the relations.,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Spoiled For Choice can now be picked up to 3 times, allowing for even more class unlocks at the start of the game.,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Combat Easier",
+     "items": [
+      {
+       "text": "Undying: Whenever a character would be killed, they are instead returned to the estate with 1hp.,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stone Armor Players and allies armor now block 100% of incoming damage instead of 80%,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Combat Harder",
+     "items": [
+      {
+       "text": "Chromatic Strength max stacks increased from 5 -> 10,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In Media Res all enemies appear on expeditions from Act 1. (Portal Heralds a still locked by act),",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Paper Armor Players and allies armor now block 20% of incoming damage instead of 80%,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Management Easier",
+     "items": [
+      {
+       "text": "Debt Free: You family has no debt and can keep gold between expeditions.,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Good Form: Reduce all stamina lost after missions by 25% (Can be picked 3 times),",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Management Harder",
+     "items": [
+      {
+       "text": "Bad Form: Increase all stamina lost after mission by 25% (Can be picked up to 10 times),",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Gone but not forgotten: Dead and Retired characters still take up family capacity.,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Many have suggested the ability to change modifiers mid run, and while we think this is an exceptional idea, unfortunately we did not have time to do it this time around. Sorry!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Studio Vacation",
+     "items": [
+      {
+       "text": "Now that the launch rush is behind us, the team will be winding down and going on vacation soon. Next week most of the team will already be gone, so only expect minor bug fixes and the eventual shipping of the full modifier patch once we deem it stable. After that the team will take some time off for approximately 1 month. We may still decide to fix some critical bugs, but don't expect anything really.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As you can imagine, the Dice Gambit launch and the last many months where quite rough, so we long for a bit of a distance away from game development.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Future Plans",
+     "items": [
+      {
+       "text": "Once we are back we will be taking stock of the situation and where we are at. I think it is unlikely that we are completely done with Dice Gambit, but I also won't promise you the world. There is a none zero chance that we have to move towards game 2 in a fairly short order. Time will tell, expect more updates when we a back in action!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As always we try to be as transparent as possible, if you have any questions leave them on this post or preferably ping us on the community discord. Always open to chat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you so much for the incredibly launch week, your amazing support and your patience as fix all last weeks issues!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Nicos, Nina & Joshua - The Chromatic Ink Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 14,
+    "fixed": 0,
+    "balance": 0,
+    "other": 24,
+    "ps5": 0,
+    "topNew": [
+     "Long Inquisition increases all campaign deadline by 2 weeks. Can be added up to 5 times.,",
+     "Rabid Deadline decreased all campaign deadlines by 1 week. Can be added up to 3 times.,",
+     "Added Circus Performers: \"Swap all your characters Basic Attack for Throwing Dagger.,"
+    ]
+   },
+   "headline": "14 new things and 24 other changes",
+   "keyChanges": [
+    "Long Inquisition increases all campaign deadline by 2 weeks. Can be added up to 5 times",
+    "Rabid Deadline decreased all campaign deadlines by 1 week. Can be added up to 3 times",
+    "Added Circus Performers: \"Swap all your characters Basic Attack for Throwing Dagger"
+   ],
+   "sourceIds": [
+    "steam-1812860"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1812860/view/1808601382507744"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-23T10:42:48.000Z",
+      "verification": "official",
+      "sourceId": "steam-1812860",
+      "checkedAt": "2026-12-31T00:24:04.124Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-31T00:24:04.124Z"
+  }
+ ],
+ "issues": []
+}
