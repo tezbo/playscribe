@@ -437,6 +437,12 @@ else: print("down")' "${H:-466}")
     else sim-use swipe --from 300,300 --to 300,150 --duration 0.5 --device "$UDID" >/dev/null 2>&1; fi; sleep 1
   done
   snap alertscard 2-alerts-card; echo "$ui" | grep -E "Turn on alerts|Not now" ;;
+bookright) # Evidence only (Iris, 2 Jan): Book at the largest text with the offer up and with a message up: the right page stays whole.
+  br() { local n=$1 r=$2 z=$3 i; launch -qaRoute $r -UIPreferredContentSizeCategoryName $z; sleep 5; fold 90 landscape-left
+    for i in 1 2 3 4 5 6; do sleep 5; sim-use ui --device "$UDID" 2>/dev/null | grep -E 'qaBookBottom|qa-layout' && break; done; sleep 4; snap bookright $n; }
+  br 1-offer add-game-offer $AX5
+  br 2-message quick/undo/hold $AX5
+  br 3-offer-std add-game-offer UICTContentSizeCategoryL ;;
 touropen) # Evidence only (Theo, 2 Jan): the empty Library's "Open a game" with the feed loaded: what is lit, then open the first game offered, and step 1 goes on.
   launch -qaRoute tour/1/empty; sleep 25; snap touropen 1-lit
   g=$(sim-use ui --device "$UDID" 2>/dev/null | grep '#popularAdd' | head -1 | cut -d'"' -f2 | sed 's/^Add //'); echo "touropen: opens [$g]"

@@ -2599,6 +2599,7 @@ struct BookPagesBottom: ViewModifier {
                     }
                     .allowsHitTesting(false)
                     .accessibilityHidden(true)
+                    Text("f\(Int(frame.minY))-\(Int(frame.maxY)) p\(Int(pad)) o\(Int(model.earlyOfferHeight)) c\(Int(model.pinnedCard?.frame.minY ?? -1))").font(.system(size: 1)).opacity(0.01).accessibilityIdentifier("qaBookBottom")
                 }
             }
             .transaction(value: pad) { $0.animation = nil }
