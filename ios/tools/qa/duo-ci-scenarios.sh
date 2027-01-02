@@ -1313,13 +1313,16 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     # Done says "That's the tour." for 4 s, then the outer cover notice comes (run 53216011799 shot it twice for the offer): Not now,
     # scrolled to where it is below the screen, then the offer.
     sleep 6; snap tourgate "$name-3b-notice"
-    local nu nf nW nH nx ny i
-    for i in 1 2 3 4 5 6; do
+    local nu nf nW nH nx ny i was=
+    for i in 1 2 3 4 5 6 7 8 9; do
       nu=$(sim-use ui --device "$UDID" 2>/dev/null); echo "$nu" | grep -q "#outerNoticeLine" || break
       read -r nW nH <<<"$(appsize "$nu")"
       nf=$(echo "$nu" | grep "#outerNoticeNotNow" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()')
       ny=${nf#*,}; ny=${ny%% *}; ny=${ny%.*}
-      if [ -n "$nf" ] && [ "$ny" -gt 0 ] && [ $((ny + 50)) -le "${nH:-600}" ]; then tapId outerNoticeNotNow; continue; fi
+      # Closed's sheet ends some 40 pt above the window's edge, so a button just inside the window can still be cut by it (run
+      # 53229344670 tapped it there and nothing happened): scroll on until it is well clear, or until the page stops moving.
+      if [ -n "$nf" ] && [ "$ny" -gt 0 ] && { [ $((ny + 110)) -le "${nH:-600}" ] || [ "$ny" = "$was" ]; }; then tapId outerNoticeNotNow; was=; continue; fi
+      was=$ny
       nx=$(echo "$nu" | grep "#outerNoticeLine" | head -1 | grep -o '([0-9]*' | tr -d '('); nx=$(( ${nx:-28} + 100 ))
       sim-use swipe --from "$nx,$(( ${nH:-600} * 85 / 100 ))" --to "$nx,$(( ${nH:-600} * 60 / 100 ))" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1
     done
