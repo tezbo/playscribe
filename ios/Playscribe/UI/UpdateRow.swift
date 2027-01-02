@@ -86,6 +86,7 @@ struct UpdateRowLabel: View {
         VStack(alignment: .leading, spacing: 3) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 WholeWordText(text: t.title, font: Self.nameFont, lines: ax ? 3 : 2, color: PlayscribeRole.textPrimary)
+                    .tourSpot(.rowName, update: release.id)
                 Spacer(minLength: 0)
                 if unread {
                     Text("New").font(Self.newFont).foregroundStyle(PlayscribeRole.newText)

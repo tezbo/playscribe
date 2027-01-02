@@ -1773,6 +1773,35 @@ libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Clo
     sim-use tap --label "Back to Library" --device "$UDID" >/dev/null 2>&1; sleep 3
   else echo "no Dawnwalker tile on screen after the scroll"; fi
   state after-back; snap libplace 8-after-back ;;
+tourlook|tourlook-light|tourlook-dark|tourlook-ax5|tourlook-empty) # s-082 tour highlight: the faded page, its lit part and the line to the notes, steps 1 and 2 in six poses (all light; -dark Closed and Open; -ax5; -empty: Open a game)
+  tl_id() { sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()' | sed 's/[, x]/ /g' | awk '{printf "%d %d", $1+$3/2, $2+$4/2}'; }
+  tl_pose() { # name route fold-args...: step 1, Next, step 2
+    local n=$1 r=$2 at; shift 2
+    launch -qaRoute "$r" $TLARGS; [ $# -gt 0 ] && fold "$@"; sleep 5; snap tourlook "$n-1"
+    at=$(tl_id tourNext); [ -n "$at" ] || { echo "FAIL tourlook $n: no Next on step 1"; FAILED="$FAILED tourlook-$n"; return 0; }
+    sim-use tap -x "${at% *}" -y "${at#* }" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourlook "$n-2"
+    sim-use ui --device "$UDID" 2>/dev/null | grep -q '#tourDone' || { echo "FAIL tourlook $n: step 2 did not follow Next"; FAILED="$FAILED tourlook-$n"; }; }
+  want=${s#tourlook}; want=${want#-}
+  case "$want" in ""|light) TLARGS="-qaAppearance light"
+    tl_pose std-book tour/first 90 landscape-left
+    TLARGS="-qaAppearance light -pageOnLeft YES" tl_pose std-book-swapped tour/first 90 landscape-left
+    tl_pose std-open tour/first 180 landscape-left
+    tl_pose std-tabletop tour/first 120 portrait
+    tl_pose std-open-upright tour/first 180 portrait
+    tl_pose std-closed tour/first
+    tl_pose std-closed-sideways tour/first 0 landscape-left
+    # Folded while step 1 shows: the lit parts and the line are drawn again for the new pose.
+    launch -qaRoute tour/first $TLARGS; sleep 4; fold 90 landscape-left; sleep 5; snap tourlook std-fold-closed-book-1 ;; esac
+  case "$want" in ""|dark) TLARGS="-qaAppearance dark"
+    tl_pose dark-open tour/first 180 landscape-left
+    tl_pose dark-closed tour/first ;; esac
+  case "$want" in ""|ax5) TLARGS="-qaAppearance light -UIPreferredContentSizeCategoryName $AX5"
+    tl_pose ax5-book tour/first 90 landscape-left
+    tl_pose ax5-tabletop tour/first 120 portrait
+    tl_pose ax5-closed tour/first ;; esac
+  case "$want" in ""|empty) for z in std ax5; do TLARGS="-qaAppearance light"; [ $z = ax5 ] && TLARGS="$TLARGS -UIPreferredContentSizeCategoryName $AX5"
+    tl_pose $z-empty-closed tour/1/empty
+    tl_pose $z-empty-tabletop tour/1/empty 120 portrait; done ;; esac ;;
 tourplace) # bug-081: tour steps 1 and 2 (the words, the card whole, no ring at AX3 and above) in every pose, standard and AX5 (#703: no spoiler step).
   tourpose() { # name fold-args... ; extra launch args come from $TOURARGS
     local name=$1; shift

@@ -157,7 +157,7 @@ enum TourLayout {
     /// The card goes wide at AX sizes when the free width is at least this (landscape, Tabletop, Book's page).
     static let wideFrom: CGFloat = 520
 
-    /// At AX3 and above the tour is a plain card in every pose (Nadia and Iris, #703): no ring, full content width, docked low, its
+    /// At AX3 and above the tour's card takes the full content width in every pose (Nadia and Iris, #703), its
     /// type capped at AX2, growing to its text and scrolling inside past 60% of the screen with its buttons pinned.
     static func isLarge(_ size: DynamicTypeSize) -> Bool { size >= .accessibility3 }
     static let largeCardShare: CGFloat = 0.8
@@ -243,7 +243,7 @@ enum TourLayout {
 
 // MARK: - Overlay
 
-/// The ring on the target and the step card (or the welcome). Lives over the whole app in RootView; hidden while any sheet or
+/// The fade with the step's lit parts (TourSpotlight) and the step card (or the welcome). Lives over the whole app in RootView; hidden while any sheet or
 /// panel is open, and back on the same step when it closes.
 struct TourOverlay: View {
     @Environment(AppModel.self) private var model
@@ -258,20 +258,14 @@ struct TourOverlay: View {
     @AppStorage(ReadingSide.key) private var pageOnLeft = false
 
     /// Step 1's update (bug-339): the one the tour opened, while its page is open and it is still the game's newest.
-    private var first: Release? {
-        guard model.tourStep == nil, let id = model.tourTipRelease, let gid = model.nav.gameID, model.tourTipStillNewest(id) else { return nil }
-        return model.release(gid, id)
-    }
+    private var first: Release? { model.tourFirstRelease }
     /// The pose the card is placed in. On a game's page Open sideways is two pages, as Book is, so step 1's card sits on the update's page.
     private var place: DuoContext { first == nil ? duo : duo.gamePageContext() }
     private var firstLine: String {
         TourFirstUpdateCopy.line(oneColumn: duo.oneColumn, tabletop: duo.pose == .tabletop, pageOnLeft: pageOnLeft)
     }
 
-    private var covered: Bool {
-        model.addSheetOpen || model.settingsOpen || model.linksSheetOpen || model.tagExplainer != nil
-            || model.keepCurrentDetailsOpen || model.player != nil || model.trailer != nil || model.shareReleaseID != nil
-    }
+    private var covered: Bool { model.tourCovered }
     private var empty: Bool { model.data.collection.isEmpty }
     /// AX sizes with room for a wide card: Skip tour and Next sit side by side and the body gets the width.
     private var wide: Bool {
@@ -290,32 +284,64 @@ struct TourOverlay: View {
     @State private var moreAbove = false
     @State private var moreBelow = false
 
+    private let spots = TourSpots.shared
+    /// A reported part in the overlay's own space.
+    private func local(_ part: TourSpots.Part) -> CGRect? { spots.rect(part)?.offsetBy(dx: -origin.x, dy: -origin.y) }
+    private var litRow: CGRect? { local(large ? .rowName : .row).flatMap { TourSpotLayout.lit($0, in: duo.size) } }
+
+    /// What the card is placed by: the game of "Open a game", or the first row of Updates (its name alone from AX3, or where the whole row
+    /// leaves no room for the card under it).
+    private func placed(by step: TourStep?) -> CGRect? {
+        switch step {
+        case .openGame:
+            guard let rects = anchors[.openGame] else { return nil }
+            return TourLayout.target(rects.map { $0.offsetBy(dx: -origin.x, dy: -origin.y) }, container: duo.size, pose: duo.pose, division: duo.division)
+                .flatMap { TourSpotLayout.lit($0, in: duo.size) }
+        case .updates:
+            guard let row = local(.feedRow), let name = local(.feedName) else { return nil }
+            let fits = row.maxY + TourSpotLayout.pad + TourLayout.gap + cardSize.height <= duo.size.height - duo.safeArea.bottom - TourLayout.gap
+            return TourSpotLayout.lit(large || !fits ? name : row, in: duo.size)
+        case nil: return nil
+        }
+    }
+
+    /// The lit parts of the step showing, and the line between them on two pages.
+    private func lit(target: CGRect?, card: CGRect) -> (lit: [CGRect], link: [CGPoint]) {
+        guard first != nil else { return ([target].compactMap { $0 }, []) }
+        if duo.pose == .tabletop { return ([local(.plate).flatMap { TourSpotLayout.lit($0, in: duo.size) }, litRow].compactMap { $0 }, []) }
+        guard let name = local(.pageName) else { return ([], []) }
+        let blocks = large ? [] : spots.rects(.pageBlock).map { $0.offsetBy(dx: -origin.x, dy: -origin.y) }
+        guard let page = TourSpotLayout.page(name: name, blocks: blocks, cardTop: card.minY, in: duo.size) else { return ([], []) }
+        guard !duo.oneColumn, let row = litRow else { return ([page], []) }
+        return ([row, page], large ? [] : TourSpotLayout.link(row: row, page: page, name: name, division: place.division))
+    }
+
     var body: some View {
         ZStack(alignment: .topLeading) {
             if !covered, model.tourWelcome || model.tourStep != nil || first != nil {
                 let step = model.tourStep
-                let target = large ? nil : step.flatMap { anchors[$0] }.flatMap {
-                    TourLayout.target($0.map { $0.offsetBy(dx: -origin.x, dy: -origin.y) }, container: duo.size, pose: duo.pose,
-                                      division: duo.division)
-                }
-                if let target {
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .strokeBorder(PlayscribeRole.tourRing, lineWidth: 2)
-                        .frame(width: target.width + 8, height: target.height + 8)
-                        .offset(x: target.minX - 4, y: target.minY - 4)
-                        .allowsHitTesting(false)
-                        .accessibilityHidden(true)
-                        .transition(.opacity)
-                }
-                let frame = TourLayout.card(size: cardSize, target: target, container: duo.size, pose: place.pose,
+                let aim = placed(by: step)
+                let docked = TourLayout.card(size: cardSize, target: aim, container: duo.size, pose: place.pose,
                                             division: place.division, safeArea: duo.safeArea, landscape: duo.isLandscape,
                                             railWidth: TabletopRail.width, wide: wide || large,
                                             lane: lane?.offsetBy(dx: -origin.x, dy: -origin.y), rightPage: first == nil ? nil : !pageOnLeft, sideTabs: !bottomBar)
+                let frame = first != nil && duo.pose == .tabletop
+                    ? TourSpotLayout.tabletopCard(docked, above: litRow, foldBottom: duo.division?.maxY ?? 0, bottom: duo.size.height - duo.safeArea.bottom - TourLayout.gap)
+                    : docked
+                if model.tourFades {
+                    let parts = lit(target: aim, card: frame)
+                    TourFade(lit: parts.lit, link: parts.link, open: step == .openGame ? parts.lit.first : nil,
+                             key: "\(step?.rawValue ?? -1) \(first?.id ?? "") \(duo.pose.rawValue) \(duo.isLandscape) \(pageOnLeft)",
+                             ready: spots.moving == 0 && cardSize != .zero)
+                        .transition(.opacity)
+                }
                 card(step: step)
                     .frame(width: frame.width)
                     .onGeometryChange(for: CGSize.self) { $0.size } action: { cardSize = $0 }
                     .offset(x: frame.minX, y: frame.minY)
                     .opacity(cardSize == .zero ? 0 : 1)
+                    .onChange(of: cardSize == .zero ? nil : frame.minY + origin.y, initial: true) { _, y in spots.cardTop = y }
+                    .onDisappear { spots.cardTop = nil }
                     .transition(.opacity)
             }
         }

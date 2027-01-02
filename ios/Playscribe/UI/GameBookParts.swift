@@ -80,6 +80,7 @@ struct PageView: View {
         // D-2, T-5, D-10: the reading position is model state. Closing, opening, rotating or
         // swapping sides rebuilds this view; it comes back where the reader was.
         .scrollPosition($position)
+        .tourBringsIntoView(.pageName, gameID: gameID, position: $position, offset: $liveOffset)
         .tourAlertsPinned(gameID: gameID, releaseID: model.section(gameID) == .updates ? model.selectedRelease(gameID)?.id : nil,
                           leadingFacesHinge: !pageOnLeft, trailingFacesHinge: pageOnLeft)
         .accessibilityIdentifier("pageScroll")
@@ -321,6 +322,7 @@ struct ReleasePage: View {
             // r054-release-title-cap-std: at most 6 lines at standard sizes, 4 at accessibility sizes (a 40 pt title is tall); whole words
             // and "…", the full title stays in the VoiceOver label (WholeWordText keeps it).
             WholeWordText(text: r.displayName, font: inPlace || typeSize.isAccessibilitySize ? Self.inPlaceNameFont : Self.nameFont, lines: typeSize.isAccessibilitySize ? 4 : 6, color: nil)
+                .tourSpot(.pageName, update: r.id)
                 .accessibilityAddTraits(.isHeader).accessibilityIdentifier("releaseTitle")
             if unread {
                 Text("New").font(PlayscribeFont.caption.weight(.bold)).foregroundStyle(PlayscribeRole.newText)
@@ -353,8 +355,10 @@ struct ReleasePage: View {
                 Spacer(minLength: 0)
                 if r.isPS5Listed && shareBesideTitle { ShareUpdateButton(release: r) }
             }
+            .tourSpot(.pageBlock, update: r.id)
             if let h = ps5Page ? r.ps5Headline : r.headline {
                 WholeWordText(text: h, font: PlayscribeFont.title2, lines: typeSize.isAccessibilitySize ? 5 : 3, color: nil)
+                    .tourSpot(.pageBlock, update: r.id)
             }
             }
             .dynamicTypeSize(...DynamicTypeSize.accessibility2)
@@ -377,6 +381,7 @@ struct ReleasePage: View {
                     ShareUpdateButton(release: r)
                 }
             }
+            .tourSpot(.pageBlock, update: r.id)
             // Closed's update page is a pushed page with no More: the copy glyph sits inline at the end of the version line, beside the
             // number it copies (Iris, #731). Other poses carry Copy PS5 version in More.
             if duo.pose == .closed, status.version != nil, r.copyablePS5Version != nil {
@@ -407,6 +412,7 @@ struct ReleasePage: View {
                     }
                 }
                 .copyablePS5Version(r, model: model)
+                .tourSpot(.pageBlock, update: r.id)
             } else {
                 VStack(alignment: .leading, spacing: 2) {
                     DateText(status.primary).font(PlayscribeFont.subheadline.weight(.semibold))
@@ -427,19 +433,21 @@ struct ReleasePage: View {
                 .accessibilityIdentifier("ps5Status")
                 // Copy the console's own number to paste or check against a PS5: long-press (or the VoiceOver action) on the status block.
                 .copyablePS5Version(r, model: model)
+                .tourSpot(.pageBlock, update: r.id)
             }
             // Honest-miss state 4: every update page says when it was checked, unless the no-notes text already gives the time.
             if r.isPS5Listed && !HonestMiss.hasNoNotes(r) {
                 DateText(model.timeLine(r.gameID)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .accessibilityLabel(model.timeLineSpoken(r.gameID))
                     .accessibilityIdentifier("checkedLine")
+                    .tourSpot(.pageBlock, update: r.id)
             }
             if inPlace, r.isPS5Listed, !shareBesideTitle { HStack { ShareUpdateButton(release: r); Spacer(minLength: 0) } }
             }
             .dynamicTypeSize(...(duo.pose == .tabletop ? DynamicTypeSize.accessibility3 : DynamicTypeSize.accessibility5))
-            ForYouCard(release: r)
+            ForYouCard(release: r).tourSpot(.pageBlock, update: r.id)
             if r.notes.contains(where: { $0.items.contains { $0.spoiler == true } }) {
-                SpoilerLine(gameID: r.gameID)
+                SpoilerLine(gameID: r.gameID).tourSpot(.pageBlock, update: r.id)
             }
             ReleaseBody(release: r, headerInPage: true)
             // The link row ends the notes (V-3: it names its destination by brand).
@@ -954,6 +962,7 @@ struct ContentsView: View {
             .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
             .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in liveOffset = y }
             .onAppear(perform: restoreList)
+            .tourBringsIntoView(.row, gameID: gameID, position: $position, offset: $liveOffset)
             .onChange(of: duo.pose) { restoreList() }
             // bug-193 (Terry, beta 6, Book): scrolled down, then another section picked, left the old offset on a page that is now
             // shorter, so the bar and the list were scrolled out of view and the page drew blank. As GamePageColumn does, a section change
@@ -1336,6 +1345,7 @@ struct ReleaseTimeline: View {
         .buttonStyle(.plain)
         .accessibilityIdentifier("releaseRow-\(r.displayName)")
         .readingMark("row-\(r.id)")
+        .tourSpot(.row, update: r.id)
         .accessibilityAddTraits(selected ? .isSelected : [])
         .tappableFrame()
         .readToggleActions(r)
@@ -1561,6 +1571,7 @@ struct ReleaseDetailView: View {
             .environment(\.readingMarks, marks)
         }
         .scrollPosition($position)
+        .tourBringsIntoView(.pageName, gameID: gameID, position: $position, offset: $liveOffset)
         .tourAlertsPinned(gameID: gameID, releaseID: releaseID)
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in

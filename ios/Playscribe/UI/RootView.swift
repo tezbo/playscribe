@@ -215,6 +215,8 @@ struct RootView: View {
                         .zIndex(10)
                 }
             }
+            // VoiceOver reads only the tour's card while it fades the page.
+            .accessibilityHidden(model.tourHidesPage)
             // bug-247: always present, so the tree keeps its identity; outside Add in Tabletop they are the live size and no edges.
             .environment(\.duo, duo)
             .frame(width: duo.size.width, height: duo.size.height, alignment: .topLeading)

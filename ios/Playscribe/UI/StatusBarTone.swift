@@ -35,6 +35,7 @@ final class StatusBarTone {
     private var coverUp = false
     private var tourUp = false
     private var sheets = 0
+    private var faded = false
     private(set) var light = false
 
     /// The status bar's bottom edge in window coordinates.
@@ -104,6 +105,12 @@ final class StatusBarTone {
     /// does not count; a player or trailer over it still holds the glyphs light.
     func setSheet(_ up: Bool) {
         sheets = max(0, sheets + (up ? 1 : -1))
+        recompute()
+    }
+
+    /// The intro tour has faded the whole window, the page under the clock included: dark glyphs are lost on it in light mode.
+    func setFaded(_ on: Bool) {
+        faded = on
         recompute()
     }
 
@@ -222,7 +229,7 @@ final class StatusBarTone {
     private static let logDecisions = ProcessInfo.processInfo.arguments.contains("-qaToneLog")
 
     private func recompute() {
-        let next = Self.isLight(current: light, barBottom: barBottom, art: Array(art.values), coverUp: coverUp, pageLight: pageLight, tour: tourUp, sheetUp: sheets > 0, clockMinX: clockMinX, clockBand: clockBand)
+        let next = faded || Self.isLight(current: light, barBottom: barBottom, art: Array(art.values), coverUp: coverUp, pageLight: pageLight, tour: tourUp, sheetUp: sheets > 0, clockMinX: clockMinX, clockBand: clockBand)
         // bug-137 diagnostic (Jun's white clock on pale pages): every decision with the art frames that drove it.
         if Self.logDecisions {
         let frames = art.map { "\(labels[$0.key] ?? "?"):x\(Int($0.value.minX))..\(Int($0.value.maxX)) y\(Int($0.value.minY))..\(Int($0.value.maxY))" }.sorted().joined(separator: ", ")
