@@ -2569,7 +2569,8 @@ struct EarlyOfferCard: View {
                 .accessibilityLabel("Alerts offer")
                 .accessibilityIdentifier("alertsOffer")
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { model.earlyOfferHeight = $0 }
-                .onDisappear { model.earlyOfferHeight = 0; if model.pinnedCard?.id == pinID { model.pinnedCard = nil } }
+                // The height too: cleared by a card already replaced, it read 0 in Book after an unfold and the right page was cut (bug-341).
+                .onDisappear { if model.pinnedCard?.id == pinID { model.pinnedCard = nil; model.earlyOfferHeight = 0 } }
         }
     }
 }
