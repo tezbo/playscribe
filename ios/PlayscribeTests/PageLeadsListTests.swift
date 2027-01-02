@@ -28,7 +28,7 @@ struct PageLeadsListTests {
 
     @Test("Elden Ring: the page and the tour open on the list's first row, not on a PC patch")
     func pageTourAndListAgree() {
-        let m = model([release("1.17", daysAgo: 120, ps5: .assumed), release("1.14", daysAgo: 800, ps5: .reported), release("1.13", daysAgo: 840, ps5: .official)])
+        let m = model([release("1.17", daysAgo: 500, ps5: .assumed), release("1.14", daysAgo: 800, ps5: .reported), release("1.13", daysAgo: 840, ps5: .official)])
         let list = m.timelineSplit("t")
         #expect(list.ps5.map(\.id) == ["1.14", "1.13"] && list.pc.map(\.id) == ["1.17"])
         m.openGame("t")
@@ -100,7 +100,11 @@ struct PageLeadsListTests {
         var ps5Led = 0, pcLed = 0
         for g in m.fixtures.games {
             let list = m.timelineSplit(g.id)
-            if let first = list.ps5.first {
+            if m.pcUpdatesLead(g.id) {
+                pcLed += 1
+                #expect(m.selectedRelease(g.id)?.id == list.pc.first?.id, "\(g.id)")
+                #expect(AppModel.firstTourRelease(m.tourReleases(g.id)) == nil, "\(g.id), tour")
+            } else if let first = list.ps5.first {
                 ps5Led += 1
                 #expect(m.selectedRelease(g.id)?.id == first.id, "\(g.id)")
                 if let tour = AppModel.firstTourRelease(m.releases(g.id)) { #expect(tour.id == list.ps5.first { $0.launch != true }?.id, "\(g.id), tour") }
@@ -112,6 +116,25 @@ struct PageLeadsListTests {
         }
         // Four bundled games have a history: Dawnwalker's is official on PS5, the other three hold only old likely rows.
         #expect(ps5Led >= 1 && ps5Led + pcLed == 4)
+    }
+
+    @Test("PC updates lead the list, and the page, only once a likely row is more than a year newer than the newest PS5 row; the tour never opens that game")
+    func aYearOldPS5RowStepsBack() {
+        let year = model([release("PC", daysAgo: 40, ps5: .assumed), release("PS5", daysAgo: 404, ps5: .official), release("older", daysAgo: 900, ps5: .official)])
+        #expect(!year.pcUpdatesLead("t") && year.selectedRelease("t")?.id == "PS5")
+        #expect(AppModel.firstTourRelease(year.tourReleases("t"))?.id == "PS5")
+        let past = model([release("seen", daysAgo: 30, ps5: nil), release("PC", daysAgo: 40, ps5: .assumed), release("PS5", daysAgo: 407, ps5: .official), release("older", daysAgo: 900, ps5: .official)])
+        #expect(past.pcUpdatesLead("t") && past.listOrder("t").map(\.id) == ["seen", "PC", "PS5", "older"])
+        #expect(past.selectedRelease("t")?.id == "seen", "the group's first row, a patch with no PS5 row included")
+        #expect(AppModel.firstTourRelease(past.tourReleases("t")) == nil)
+        // An update the page already shows is left out of the list; the order stays.
+        #expect(past.timelineSplit("t", skipping: "seen").pc.map(\.id) == ["PC"])
+        // Patches with no PS5 row never move the group up, however new (Ghost of Tsushima, Hogwarts Legacy).
+        let seenOnly = model([release("seen", daysAgo: 20, ps5: nil), release("PS5", daysAgo: 900, ps5: .official)])
+        #expect(!seenOnly.pcUpdatesLead("t") && seenOnly.selectedRelease("t")?.id == "PS5" && AppModel.firstTourRelease(seenOnly.tourReleases("t"))?.id == "PS5")
+        // An empty PS5 row within the year still leads (Spider-Man 2).
+        let near = model([release("PC", daysAgo: 40, ps5: nil), release("PS5", daysAgo: 43, ps5: .official, notes: false)])
+        #expect(!near.pcUpdatesLead("t") && near.selectedRelease("t")?.id == "PS5")
     }
 
     @Test("A game with PC patches alone lists them, and its page still leads with the game")

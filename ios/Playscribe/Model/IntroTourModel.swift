@@ -44,7 +44,7 @@ extension AppModel {
             await refreshHistories([g.id])
             // bug-228b: "newest" is only said of a history the feed served this session. A bundled or cached list can end at an older
             // update (Update 1.1 where the feed's newest is Hotfix 1.2.1), so a game whose history did not load is skipped, never named.
-            guard tourOpening, historyStamps[g.id] != nil, let r = Self.firstTourRelease(releases(g.id)) else { continue }
+            guard tourOpening, historyStamps[g.id] != nil, let r = Self.firstTourRelease(tourReleases(g.id)) else { continue }
             openRelease(gameID: g.id, releaseID: r.id)
             tourTipRelease = r.id
             tourResumeUpdates = true
@@ -68,7 +68,7 @@ extension AppModel {
     }
 
     private func tourWithoutFirstUpdate(among games: [CatalogGame]) {
-        let plan = Self.tourNoUpdatePlan(hasPS5Update: games.contains { g in !Self.tourListed(releases(g.id)).isEmpty },
+        let plan = Self.tourNoUpdatePlan(hasPS5Update: games.contains { g in !Self.tourListed(tourReleases(g.id)).isEmpty },
                                          anyReadable: games.contains { !cantGetUpdates($0) })
         if plan.offersAlerts, showsNotificationCard { alertsOfferPending = true }
         tourDeadEnd = true
@@ -102,7 +102,7 @@ extension AppModel {
     func tourTipStillNewest(_ releaseID: String) -> Bool {
         if qaHoldTourTip { return true }
         guard let gid = nav.gameID else { return false }
-        return Self.firstTourRelease(releases(gid))?.id == releaseID
+        return Self.firstTourRelease(tourReleases(gid))?.id == releaseID
     }
 
     /// bug-340: the PS5 rows of the game's list, newest first, as `timelineSplit` has them. Never one the list puts under "PC updates"
@@ -270,7 +270,7 @@ extension AppModel {
         let offered = PS5Index.shared.popular(limit: Self.tourSearchDepth).filter { g in g.igdbID.map { !held.contains($0) } ?? true }
         return Self.tourGames(offered, limit: limit) { g in
             guard let i = g.igdbID, let id = byIGDB[i], known.contains(id) else { return false }
-            return Self.newestPS5HasNotes(releases(id))
+            return Self.newestPS5HasNotes(tourReleases(id))
         }
     }
 

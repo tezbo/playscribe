@@ -1011,6 +1011,25 @@ final class AppModel {
         return (ps5, pc)
     }
 
+    /// bug-320 (Quinn on the live feed, Iris 2 Jan: Destiny 2 opened on a PS4 update of 2018, Diablo IV on October 2023): once the newest
+    /// update only assumed on PS5, 30 days on, is more than a year newer than the newest row of the PS5 group, "PC updates" comes first and
+    /// the PS5 rows follow. Nothing shorter: a PC hotfix three days newer would displace Spider-Man 2's PS5 update. A patch with no PS5 row
+    /// never counts, however new: Ghost of Tsushima and Hogwarts Legacy keep their PS5 updates first (Iris and Quinn).
+    func pcUpdatesLead(_ gameID: String) -> Bool {
+        let split = timelineSplit(gameID)
+        guard let ps5 = split.ps5.first, let pc = split.pc.first(where: \.isPS5Listed) else { return false }
+        return pc.listDate.timeIntervalSince(ps5.ps5Date) > 365 * 86_400
+    }
+
+    /// The game's list from its first row down, in the order the page shows it.
+    func listOrder(_ gameID: String) -> [Release] {
+        let split = timelineSplit(gameID)
+        return pcUpdatesLead(gameID) ? split.pc + split.ps5 : split.ps5 + split.pc
+    }
+
+    /// What the tour may open a game on. Nothing where PC updates lead its list: the tour says "This is the newest update."
+    func tourReleases(_ gameID: String) -> [Release] { pcUpdatesLead(gameID) ? [] : releases(gameID) }
+
     /// bug-217: the newest update the app holds for a game with no confirmed PS5 update: a PC-only row ("Out on PC") or a likely row 30
     /// days old (its own stale words). One story for the tile, the list and the game page. Launch markers are history, not updates.
     func newestPCStory(_ gameID: String) -> (lead: String, day: Date)? {
@@ -1046,10 +1065,7 @@ final class AppModel {
     /// The update a game's page opens on: the first row of its list (bug-340: Elden Ring opened on Patch 1.17, seen on PC only, beside a
     /// list that starts at 1.14). With no PS5 update to lead, the newest under "PC updates" where one of them was once thought likely on
     /// PS5; nil for a game with PC patches alone, whose page leads with the game itself and the list.
-    func leadRelease(_ gameID: String) -> Release? {
-        let split = timelineSplit(gameID)
-        return split.ps5.first ?? (ps5Releases(gameID).isEmpty ? nil : split.pc.first)
-    }
+    func leadRelease(_ gameID: String) -> Release? { ps5Releases(gameID).isEmpty ? nil : listOrder(gameID).first }
 
     func isUnread(_ r: Release) -> Bool {
         // QA routes pick which updates start unread, and opening one still reads it (cover/kcd2 stayed "New update" after
@@ -1882,7 +1898,7 @@ final class AppModel {
             // s-tour-b-02: `tour/first[/<game>]` is the page "Add N games" opens: that game's newest PS5 update (the first demo game with
             // notes by default), read, with the tip under its status block.
             case "first":
-                let id = parts.count > 1 ? parts[1] : (data.collection.first { Self.newestPS5HasNotes(releases($0.gameID)) }?.gameID ?? "")
+                let id = parts.count > 1 ? parts[1] : (data.collection.first { Self.newestPS5HasNotes(tourReleases($0.gameID)) }?.gameID ?? "")
                 if let r = Self.firstTourRelease(releases(id)) { qaHoldTourTip = true; openRelease(gameID: id, releaseID: r.id); tourTipRelease = r.id; tourResumeUpdates = true; offerTourAlerts(r.id) }
             // mf-02: `tour/deadend/<igdbID>[/done]` is "Add 1 game" through the real path with that PS5-index game (the CI feed has none of its
             // updates): the tour's dead end. `/done` finishes the tour at once, for the Library with the alerts offer and the Book prompt.

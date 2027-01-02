@@ -1300,33 +1300,47 @@ struct ReleaseTimeline: View {
                     .accessibilityLabel(HonestMiss.aboveListLine(known, spoken: true) ?? line)
                     .accessibilityIdentifier("pcOnlyLine")
             }
-            // One column pushes the update, so no row stands for an open page: plain rows, as in s3.png. Book and Tabletop
-            // keep the selected row filled, beside the page that shows it.
-            let first = (ps5.first ?? pc.first)?.id
-            // bug-143: a run of three or more newest updates with no notes is said once, here; those rows drop their own "No notes".
-            // bug-169: a game whose notes we can never read says so from one update up, in place of "found yet".
-            let runLine = model.notesUnreadable(gameID) ? HonestMiss.unreadableRunLine(ps5All) : HonestMiss.noNotesRunLine(ps5All)
-            let run = runLine == nil ? Set<String>() : Set(HonestMiss.noNotesRun(ps5All).map(\.id))
-            if let line = runLine {
-                Text(line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.bottom, 8)
-                    .accessibilityIdentifier("noNotesRunLine")
-            }
-            ForEach(ps5) { r in
-                row(r, selected: !duo.oneColumn && r.id == selected, divided: r.id != first, noNotesSaid: run.contains(r.id))
-                // Honest-miss state 4: "Checked 12 min ago." always, on the heading's row above (bug-194), not repeated where a state already gives a time.
-            }
-            if !pc.isEmpty, !ps5.isEmpty {
-                Text("PC updates").font(PlayscribeFont.caption).tracking(1).foregroundStyle(PlayscribeRole.textTertiary)
-                    .padding(.top, 14).padding(.bottom, 4)
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityIdentifier("pcUpdatesHeading")
-            }
-            // The "PC updates" heading is the separator above the first PC row (Iris, #1065).
-            ForEach(pc) { row($0, selected: !duo.oneColumn && $0.id == selected, divided: $0.id != pc.first?.id) }
+            // Iris, 2 Jan (bug-320): the PS5 updates lead, unless a likely one 30 days old is more than a year newer. The group that follows
+            // has its heading; "PC updates" has it in both places, so a PC row never reads as a PS5 one.
+            let pcFirst = model.pcUpdatesLead(gameID)
+            if pcFirst { pcRows(pc, selected: selected, heading: !pc.isEmpty) }
+            if pcFirst, !ps5.isEmpty { groupHeading("PS5 updates", id: "ps5UpdatesHeading") }
+            ps5Rows(ps5, all: ps5All, selected: selected)
+            if !pcFirst { pcRows(pc, selected: selected, heading: !pc.isEmpty && !ps5.isEmpty) }
             }
         }
+    }
+
+    private func groupHeading(_ title: String, id: String) -> some View {
+        Text(title).font(PlayscribeFont.caption).tracking(1).foregroundStyle(PlayscribeRole.textTertiary)
+            .padding(.top, 14).padding(.bottom, 4)
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityIdentifier(id)
+    }
+
+    // One column pushes the update, so no row stands for an open page: plain rows, as in s3.png. Book and Tabletop keep the selected
+    // row filled, beside the page that shows it.
+    @ViewBuilder private func ps5Rows(_ ps5: [Release], all: [Release], selected: String?) -> some View {
+        // bug-143: a run of three or more newest updates with no notes is said once, here; those rows drop their own "No notes".
+        // bug-169: a game whose notes we can never read says so from one update up, in place of "found yet".
+        let runLine = model.notesUnreadable(gameID) ? HonestMiss.unreadableRunLine(all) : HonestMiss.noNotesRunLine(all)
+        let run = runLine == nil ? Set<String>() : Set(HonestMiss.noNotesRun(all).map(\.id))
+        if let line = runLine {
+            Text(line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.bottom, 8)
+                .accessibilityIdentifier("noNotesRunLine")
+        }
+        ForEach(ps5) { r in
+            row(r, selected: !duo.oneColumn && r.id == selected, divided: r.id != ps5.first?.id, noNotesSaid: run.contains(r.id))
+            // Honest-miss state 4: "Checked 12 min ago." always, on the heading's row above (bug-194), not repeated where a state already gives a time.
+        }
+    }
+
+    @ViewBuilder private func pcRows(_ pc: [Release], selected: String?, heading: Bool) -> some View {
+        if heading { groupHeading("PC updates", id: "pcUpdatesHeading") }
+        // The "PC updates" heading is the separator above the first PC row (Iris, #1065).
+        ForEach(pc) { row($0, selected: !duo.oneColumn && $0.id == selected, divided: $0.id != pc.first?.id) }
     }
 
     private var checkedLine: some View {
