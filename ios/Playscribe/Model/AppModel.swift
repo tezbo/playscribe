@@ -1033,8 +1033,9 @@ final class AppModel {
     }
 
     /// bug-319 (Jun, Gran Turismo 7): whether any of the game's updates has notes to search. With none there is no notes search field.
+    /// Key changes count: the page shows them as the update's notes and search finds them (Kingdom Come: Deliverance II has only those).
     func hasNotesToSearch(_ gameID: String) -> Bool {
-        releases(gameID).contains { $0.notes.contains { !$0.items.isEmpty } }
+        releases(gameID).contains { r in r.notes.contains { !$0.items.isEmpty } || !(r.keyChanges ?? []).isEmpty }
     }
 
     func pcOnlyReleases(_ gameID: String) -> [Release] {
